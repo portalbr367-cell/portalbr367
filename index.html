@@ -2490,7 +2490,7 @@
                 <button type="button" onclick="reportAdContent('${ad.id}')" class="text-[11px] text-red-700 hover:underline font-semibold">
                   <i class="fa-solid fa-flag mr-1"></i>Denunciar
                 </button>
-                ${(state.isAdmin || state.currentParticipant?.id === ad.authorId) ? `<button type="button" onclick="deleteMyAd('${ad.id}')" class="text-[11px] text-red-700 font-bold hover:underline"><i class="fa-solid fa-trash mr-1"></i>Apagar publicação</button>` : ""}
+                ${`<button type="button" onclick="deleteMyAd('${ad.id}')" class="text-[11px] text-red-700 font-bold hover:underline"><i class="fa-solid fa-trash mr-1"></i>Apagar publicação</button>`}
               </div>
 
               <div class="bg-sand-50 rounded-2xl p-2.5 space-y-2 text-[11px]">
