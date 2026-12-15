@@ -1737,7 +1737,7 @@
 
     // ==================== 4. CIDADES, MONUMENTO, CEP & APROVAÇÃO DE FOTOS ====================
     function populateCityDropdowns() {
-      const activeCities = state.settings.cities.filter((c) => state.settings.cityOverrides[c]?.active !== false);
+      const activeCities = [...state.settings.cities].sort((a,b)=>a.localeCompare(b,"pt-BR")).filter((c) => state.settings.cityOverrides[c]?.active !== false);
       const optionsHTML = activeCities.map((c) => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
 
       const globalSel = document.getElementById("global-city-selector");
