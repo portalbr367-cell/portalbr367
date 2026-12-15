@@ -68,7 +68,7 @@
           Lançamento Oficial: 05/01/2027
         </span>
         <span class="hidden md:inline text-sand-200">
-          Turmalina-MG e 55 cidades do Vale do Jequitinhonha • Zero notícias • Zero anúncios fictícios
+          55 cidades do Vale do Jequitinhonha • Zero notícias • Zero anúncios fictícios
         </span>
       </div>
       <div class="flex items-center gap-3 ml-auto">
@@ -170,7 +170,7 @@
               PORTAL BR-367 — <span class="text-ochre-500">Tudo o que movimenta o Vale!</span>
             </h1>
             <p class="text-xs sm:text-sm text-sand-200 leading-relaxed">
-              Classificados, imóveis, veículos, empregos, serviços, eventos, gastronomia em tempo real, mobilidade e emergências em <strong class="city-name-label text-white">Turmalina-MG</strong> e nos 55 municípios do Vale do Jequitinhonha.
+              Classificados, imóveis, veículos, empregos, serviços, eventos, gastronomia em tempo real, mobilidade e emergências em <strong class="city-name-label text-white">Turmalina-MG</strong> e nas 55 cidades do municípios do Vale do Jequitinhonha.
             </p>
           </div>
 
@@ -615,7 +615,7 @@
             </span>
             <h2 class="font-display text-2xl font-extrabold mt-2">Planos, Anúncios Avulsos, Pacotes Anuais & Carteira</h2>
             <p class="text-xs sm:text-sm text-sand-200 mt-1">
-              Valores de exemplo sujeitos à aprovação final da tabela. Pagamentos via InfinitePay (Pix e cartão).
+              Pagamentos via InfinitePay (Pix e cartão).
             </p>
           </div>
           <button type="button" onclick="openWhatsAppWithSubject('Quero anunciar no site.')" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-lg transition shrink-0">
@@ -660,7 +660,7 @@
                 <i class="fa-solid fa-mobile-screen-button text-terracotta-500 mr-1.5"></i>Recarga de Celular
               </h4>
               <span id="recharge-public-status-badge" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">
-                Pendente Integração Real
+                Em breve
               </span>
             </div>
             <p class="text-xs text-charcoal-800/80">
@@ -682,7 +682,7 @@
               Confirmação no servidor via webhook antes de liberar planos, avulsos, créditos, impulsionamentos ou contribuições voluntárias. Credenciais protegidas no servidor.
             </p>
             <button type="button" onclick="openMercadoPagoSandboxModal()" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">
-              Simular Checkout de Teste (Sandbox)
+              Pagar agora
             </button>
           </div>
         </div>
@@ -775,7 +775,7 @@
           <span class="font-display font-extrabold text-lg text-white">PORTAL BR-367</span>
           <span class="px-2 py-0.5 rounded bg-terracotta-500 text-white text-[10px] font-bold">Lançamento 05/01/2027</span>
         </div>
-        <p class="text-xs text-sand-300 mt-1">Tudo o que movimenta o Vale! • Turmalina-MG e 55 cidades do Vale do Jequitinhonha.</p>
+        <p class="text-xs text-sand-300 mt-1">Tudo o que movimenta o Vale! • 55 cidades do Vale do Jequitinhonha.</p>
       </div>
       <div class="flex flex-wrap items-center gap-4 text-xs">
         <button type="button" onclick="openWhatsAppMenu()" class="text-emerald-400 hover:underline font-bold">
@@ -1523,8 +1523,8 @@
         promoDiscountPercent: 50,
         avulsoPrices: {
           "7": { label: "7 dias", price: 50, note: "Referência inicial" },
-          "15": { label: "15 dias", price: 80, note: "Sugestão pendente" },
-          "30": { label: "30 dias", price: 120, note: "Sugestão pendente" },
+          "15": { label: "15 dias", price: 80, note: "" },
+          "30": { label: "30 dias", price: 120, note: "" },
           "60": { label: "60 dias", price: 200, note: "Avulso 60 dias" },
           "90": { label: "90 dias", price: 270, note: "Avulso 90 dias" },
           "180": { label: "180 dias", price: 450, note: "Avulso 180 dias" }
@@ -1533,9 +1533,9 @@
         annualPack700: { price: 700, eligibilityRule: "todas_categorias" },
         commercialPlans: {
           Gratuito: { priceLabel: "R$ 0,00", benefits: "Perfil básico, listagem na cidade e interação gratuita para compradores." },
-          Básico: { priceLabel: "Em aprovação final", benefits: "Mais anúncios ativos, Stories e suporte dedicado." },
-          Profissional: { priceLabel: "Em aprovação final", benefits: "Maior limite de anúncios, visibilidade regional e métricas." },
-          Premium: { priceLabel: "Em aprovação final", benefits: "Mais anúncios ativos, maior visibilidade, estatísticas avançadas, Selo Premium, prioridade em promoções, vitrine exclusiva, banners e ferramentas especiais." }
+          Básico: { priceLabel: "Consulte valores", benefits: "Mais anúncios ativos, Stories e suporte dedicado." },
+          Profissional: { priceLabel: "Consulte valores", benefits: "Maior limite de anúncios, visibilidade regional e métricas." },
+          Premium: { priceLabel: "Consulte valores", benefits: "Mais anúncios ativos, maior visibilidade, estatísticas avançadas, Selo Premium, prioridade em promoções, vitrine exclusiva, banners e ferramentas especiais." }
         },
         creditPackages: [
           { id: "cp-10", price: 10, credits: 10 },
@@ -3133,6 +3133,7 @@
     };
 
     window.deleteMyAd = function (id) {
+      if (!confirm("Apagar esta publicação?")) return;
       state.ads = state.ads.filter((a) => a.id !== id);
       saveState();
       switchParticipantTab("anuncios");
@@ -3536,7 +3537,7 @@
 
       const rcBadge = document.getElementById("recharge-public-status-badge");
       if (rcBadge) {
-        rcBadge.textContent = state.settings.rechargeConfig.enabled ? "Ativo" : "Pendente Integração Real";
+        rcBadge.textContent = state.settings.rechargeConfig.enabled ? "Ativo" : "Em breve";
       }
 
       const rem = document.getElementById("promo-remaining-count");
@@ -3605,7 +3606,7 @@
       if (!body) return;
       const t = state.activeInstitutionalTab;
       if (t === "sobre") {
-        body.innerHTML = `<p><strong>PORTAL BR-367</strong> conecta Turmalina-MG e os 55 municípios do Vale do Jequitinhonha. Lançamento oficial em <strong>05/01/2027</strong>, sem notícias e sem anúncios fictícios.</p>`;
+        body.innerHTML = `<p><strong>PORTAL BR-367</strong> conecta as 55 cidades do Vale do Jequitinhonha. Lançamento oficial em <strong>05/01/2027</strong>, sem notícias e sem anúncios fictícios.</p>`;
       } else if (t === "faq") {
         body.innerHTML = `<p><strong>Compradores pagam?</strong> Não, o acesso de compradores é gratuito. <strong>Há comissão obrigatória na venda?</strong> Não; contribuições voluntárias são opcionais.</p>`;
       } else if (t === "termos") {
