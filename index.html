@@ -2103,8 +2103,7 @@
     window.deleteCurrentStory = function () {
       const story = getActiveCityStories()[activeStoryIndex];
       if (!story) return;
-      if (!confirm("Apagar este story? Você pode perder o XP que ganhou com ele.")) return;
-      if (story.xpAwarded && state.currentParticipant && !state.currentParticipant.isCEO) { state.currentParticipant.xp = Math.max(0, Number(state.currentParticipant.xp || 0) - Number(story.xpAwarded)); }
+      if (!confirm("Apagar este story?")) return;
       state.stories = (state.stories || []).filter((item) => item.id !== story.id);
       supabaseStories("DELETE", null, "?id=eq." + encodeURIComponent(story.id));
       saveState();
