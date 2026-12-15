@@ -2466,6 +2466,7 @@
                 <i class="fa-brands fa-whatsapp"></i>
                 <span>Conversar no WhatsApp (Contato Protegido)</span>
               </button>
+              ${/emprego|vaga|trabalho/i.test(ad.category + " " + ad.title) ? `<button type="button" onclick="initiateProtectedAdvertiserContact('${ad.id}')" class="w-full py-2.5 rounded-xl bg-charcoal-900 text-white text-xs font-bold">📄 Enviar seu currículo</button>` : ""}
 
               <div class="flex items-center justify-between text-xs pt-1 border-t border-sand-100">
                 <div class="flex items-center gap-3">
