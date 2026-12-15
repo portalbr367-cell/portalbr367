@@ -167,14 +167,14 @@
                 Lançamento 05/01/2027 • 55 Cidades do Vale
               </span>
               <span id="hero-countdown-badge" class="px-3 py-1 rounded-full bg-white/10 text-sand-100 text-[11px] font-bold">
-                Contagem ativa
+                Lançamento em breve
               </span>
             </div>
             <h1 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight">
               PORTAL BR-367 — <span class="text-ochre-500">Tudo o que movimenta o Vale!</span>
             </h1>
             <p class="text-xs sm:text-sm text-sand-200 leading-relaxed">
-              Classificados, imóveis, veículos, empregos, serviços, eventos, gastronomia em tempo real, mobilidade e emergências em <strong class="city-name-label text-white">Turmalina-MG</strong> e nas 55 cidades do municípios do Vale do Jequitinhonha.
+              Classificados, imóveis, veículos, empregos, serviços, eventos, gastronomia em tempo real, mobilidade e emergências nas 55 cidades do Vale do Jequitinhonha.
             </p>
           </div>
 
@@ -1922,7 +1922,7 @@
       saveState(); renderAdsSection();
     }
     loadSupabaseAds();
-    function updatePortalClock(){ const el=document.getElementById("portal-clock"); const h=new Date().getHours(); const greet=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"; const name=state.currentParticipant?.firstName?(" "+state.currentParticipant.firstName):""; if(el) const now=new Date(); el.textContent=greet+name+"! "+now.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})+" "+now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); }
+    function updatePortalClock(){ const el=document.getElementById("portal-clock"); const h=new Date().getHours(); const greet=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"; const name=state.currentParticipant?.firstName?(" "+state.currentParticipant.firstName):""; const now=new Date(); if(el) el.textContent=greet+name+"! "+now.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})+" "+now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); }
     updatePortalClock(); setInterval(updatePortalClock,60000);
     window.toggleFollowPortal = function () {
       const following = localStorage.getItem("PORTAL_BR367_FOLLOWING") === "1";
