@@ -179,6 +179,7 @@
             <button type="button" onclick="openPublishModal('anuncio')" class="px-5 py-3 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-extrabold shadow-lg transition">
               <i class="fa-solid fa-bullhorn mr-1.5"></i>Anunciar no Portal
             </button>
+            <button type="button" id="follow-portal-btn" onclick="toggleFollowPortal()" class="px-5 py-3 rounded-2xl bg-white text-terracotta-700 text-xs font-extrabold transition">+ Seguir o Portal</button>
             <a href="#anuncie-aqui" class="px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold transition">
               <i class="fa-solid fa-crown mr-1.5 text-ochre-500"></i>Ver Planos
             </a>
@@ -1893,6 +1894,14 @@
       renderStoriesBar();
     }
     loadSupabaseStories();
+    window.toggleFollowPortal = function () {
+      const following = localStorage.getItem("PORTAL_BR367_FOLLOWING") === "1";
+      localStorage.setItem("PORTAL_BR367_FOLLOWING", following ? "0" : "1");
+      const btn = document.getElementById("follow-portal-btn");
+      if (btn) btn.textContent = following ? "+ Seguir o Portal" : "✓ Seguindo o Portal";
+      showToast(following ? "Você deixou de seguir o Portal." : "Agora você segue o Portal BR-367!");
+    };
+    if (localStorage.getItem("PORTAL_BR367_FOLLOWING") === "1") { const b = document.getElementById("follow-portal-btn"); if (b) b.textContent = "✓ Seguindo o Portal"; }
     async function supabaseParticipants(method, body, query) {
       try {
         const res = await fetch(SUPABASE_URL + "/rest/v1/participants" + (query || ""), { method, headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: body ? JSON.stringify(body) : undefined });
