@@ -1871,6 +1871,32 @@
     let storyPaused = false;
     let storyTimer = null;
 
+
+    // Supabase: stories compartilhados entre todos os visitantes
+    const SUPABASE_URL = "https://mqiiveyopiljnknikdgn.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_deTuYFoZmpxjTC5_OWSslw_OXSCtdMq";
+    async function supabaseStories(method, body, query) {
+      try {
+        const res = await fetch(SUPABASE_URL + "/rest/v1/stories" + (query || ""), {
+          method,
+          headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+          body: body ? JSON.stringify(body) : undefined
+        });
+        if (method === "GET" && res.ok) return await res.json();
+      } catch (e) {}
+      return null;
+    }
+    async function loadSupabaseStories() {
+      const rows = await supabaseStories("GET", null, "?select=*&order=created_at.desc");
+      if (!Array.isArray(rows)) return;
+      const remote = rows.map((r) => ({ id: r.id, authorName: r.author_name, city: r.city, caption: r.caption, mediaType: r.media_type, mediaUrl: r.media_url, views: r.views || 0, likes: r.likes || [], status: "aprovado", createdAt: new Date(r.created_at).getTime() }));
+      const ids = new Set(remote.map((r) => r.id));
+      state.stories = remote.concat((state.stories || []).filter((item) => !ids.has(item.id) && item.status !== "aprovado"));
+      saveState();
+      renderStoriesBar();
+    }
+    loadSupabaseStories();
+
     function getActiveCityStories() {
       const expMs = Number(state.settings.storyExpirationHours || 24) * 3600 * 1000;
       const now = Date.now();
@@ -1955,6 +1981,7 @@
         createdAt: Date.now()
       });
       saveState();
+      supabaseStories("POST", { id: state.stories[0].id, author_name: state.stories[0].authorName, city: state.stories[0].city, caption: state.stories[0].caption, media_type: state.stories[0].mediaType, media_url: state.stories[0].mediaUrl, views: 0, likes: [] });
       closeModal("create-story-modal");
       e.target.reset();
       renderStoriesBar();
@@ -2067,6 +2094,7 @@
       if (!story) return;
       if (!confirm("Apagar este story?")) return;
       state.stories = (state.stories || []).filter((item) => item.id !== story.id);
+      supabaseStories("DELETE", null, "?id=eq." + encodeURIComponent(story.id));
       saveState();
       closeStoryViewer();
       renderStoriesBar();
