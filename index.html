@@ -1008,7 +1008,7 @@
         <h3 class="font-display font-extrabold text-base text-charcoal-900">InfinitePay — Pagamento</h3>
         <button type="button" onclick="closeModal('mercadopago-sandbox-modal')" class="w-8 h-8 rounded-full bg-sand-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <p class="text-charcoal-800/80 leading-relaxed">Pague com Pix ou cartão pela InfinitePay. Depois de pagar, envie o comprovante no WhatsApp do Portal para liberar seu serviço.</p>
+      <p class="text-charcoal-800/80 leading-relaxed">Pague com Pix ou cartão pela InfinitePay para liberar story, evento e anúncio. Curtir, compartilhar e seguir são grátis.</p>
       <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 space-y-2">
         <label class="font-bold block">O que você vai pagar</label>
         <select id="mp-test-mode" class="w-full px-3 py-2 bg-white border border-sand-300 rounded-xl font-bold">
@@ -1775,6 +1775,7 @@
       });
       const rkCity = document.getElementById("rk-filter-city");
       if (rkCity) rkCity.value = cityName;
+      if (window.loadPortalWeather) loadPortalWeather(cityName);
       renderAllPortalSections();
     };
 
@@ -1922,7 +1923,29 @@
       saveState(); renderAdsSection();
     }
     loadSupabaseAds();
-    function updatePortalClock(){ const el=document.getElementById("portal-clock"); const h=new Date().getHours(); const greet=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"; const name=state.currentParticipant?.firstName?(" "+state.currentParticipant.firstName):""; const now=new Date(); if(el) el.textContent=greet+name+"! "+now.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})+" "+now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+(window.portalWeather?" "+window.portalWeather:""); } if(!window.portalWeatherLoaded){window.portalWeatherLoaded=true; fetch("https://api.open-meteo.com/v1/forecast?latitude=-17.28&longitude=-42.73&current=temperature_2m,weather_code").then(r=>r.json()).then(d=>{const c=d.current.weather_code; const icon=c===0?"☀️":c<3?"🌤️":c<50?"☁️":c<70?"🌧️":"⛈️"; window.portalWeather=icon+" "+Math.round(d.current.temperature_2m)+"°C"; updatePortalClock();}).catch(()=>{});}
+    function updatePortalClock(){ const el=document.getElementById("portal-clock"); const h=new Date().getHours(); const greet=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"; const name=state.currentParticipant?.firstName?(" "+state.currentParticipant.firstName):""; const now=new Date(); if(el) el.textContent=greet+name+"! "+now.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})+" "+now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+(window.portalWeather?" "+window.portalWeather:""); }
+    window.loadPortalWeather = function (cityName) {
+      const city = String(cityName || state.selectedCity || "Turmalina-MG").replace(/-MG$/i, "");
+      window.portalWeather = "";
+      const cacheKey = "portal_weather_" + city;
+      try { const cached = JSON.parse(localStorage.getItem(cacheKey) || "null"); if (cached && Date.now() - cached.at < 1800000) { window.portalWeather = cached.txt; updatePortalClock(); return; } } catch (e) {}
+      fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(city) + "&count=5&language=pt&countryCode=BR")
+        .then(r => r.json())
+        .then(g => {
+          const hit = (g.results || []).find(x => /minas gerais/i.test(x.admin1 || "")) || (g.results || [])[0];
+          if (!hit) return null;
+          return fetch("https://api.open-meteo.com/v1/forecast?latitude=" + hit.latitude + "&longitude=" + hit.longitude + "&current=temperature_2m,weather_code").then(r => r.json());
+        })
+        .then(d => {
+          if (!d || !d.current) return;
+          const c = d.current.weather_code;
+          const icon = c === 0 ? "☀️" : c < 3 ? "🌤️" : c < 50 ? "☁️" : c < 70 ? "🌧️" : "⛈️";
+          window.portalWeather = icon + " " + Math.round(d.current.temperature_2m) + "°C";
+          try { localStorage.setItem(cacheKey, JSON.stringify({ at: Date.now(), txt: window.portalWeather })); } catch (e) {}
+          updatePortalClock();
+        }).catch(() => {});
+    };
+    loadPortalWeather(state.selectedCity);
     updatePortalClock(); setInterval(updatePortalClock,60000);
     window.toggleFollowPortal = function () {
       const following = localStorage.getItem("PORTAL_BR367_FOLLOWING") === "1";
@@ -1988,6 +2011,19 @@
       `).join("");
     }
 
+    // Tudo que POSTA paga (story, evento, anúncio...). Curtir, compartilhar, seguir e ver: grátis.
+    function portalCanPost() {
+      const p = state.currentParticipant;
+      if (state.isAdmin || (p && (p.isCEO || p.role === "ceo_equipe"))) return true;
+      return !!(p && ((p.plan && p.plan !== "Gratuito") || p.storyPaid || p.paid));
+    }
+    function portalRequirePaidPost(oque) {
+      if (portalCanPost()) return true;
+      showToast(oque + " é só para quem paga. Curtir, compartilhar e seguir são grátis.", "error");
+      openModal("mercadopago-sandbox-modal");
+      return false;
+    }
+
     window.openCreateStoryModal = function () {
       if (!state.currentParticipant) {
         showToast("Faça seu cadastro ou login para publicar Stories.", "error");
@@ -1995,12 +2031,7 @@
         return;
       }
       const roleCfg = PARTICIPANT_ROLES_CONFIG[state.currentParticipant.role];
-      const isPaid = state.isAdmin || (state.currentParticipant.plan && state.currentParticipant.plan !== "Gratuito") || state.currentParticipant.storyPaid;
-      if (!isPaid) {
-        showToast("Story é só para quem paga. Pague na InfinitePay e envie o comprovante para liberar.", "error");
-        openModal("mercadopago-sandbox-modal");
-        return;
-      }
+      if (!portalRequirePaidPost("Story")) return;
       if (!roleCfg || !roleCfg.canPublishStory) {
         showToast("Usuário comum/comprador pode visualizar, curtir, compartilhar e denunciar Stories, mas não publicar.", "error");
         return;
@@ -2011,6 +2042,7 @@
     window.handleCreateStory = async function (e) {
       e.preventDefault();
       if (!state.currentParticipant) return;
+      if (!portalRequirePaidPost("Story")) return;
       const media = await readFilesAsCompressedDataURLs(document.getElementById("story-media-file").files, 1);
       if (!media.length) return;
       const caption = document.getElementById("story-caption").value.trim();
@@ -2347,6 +2379,7 @@
         openParticipantGate();
         return;
       }
+      if (!portalRequirePaidPost("Anúncio")) return;
 
       const category = state.selectedCategory !== "ALL" ? state.selectedCategory : state.settings.categories[0];
       const priceMode = document.getElementById("quick-selling-price-mode")?.value || "Preço fixo";
@@ -3289,6 +3322,7 @@
         openParticipantGate();
         return;
       }
+      if (!portalRequirePaidPost("Publicar")) return;
       document.getElementById("pub-type").value = type;
       document.getElementById("pub-ad-fields").classList.toggle("hidden", type !== "anuncio");
       document.getElementById("pub-category-wrapper").classList.toggle("hidden", type !== "anuncio");
@@ -3301,6 +3335,7 @@
 
     window.handleUniversalPublish = async function (e) {
       e.preventDefault();
+      if (!portalRequirePaidPost("Publicar")) return;
       const type = document.getElementById("pub-type").value;
       const city = document.getElementById("pub-city").value || state.selectedCity;
       const title = document.getElementById("pub-title").value.trim();
