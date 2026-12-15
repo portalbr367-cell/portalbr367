@@ -3359,7 +3359,7 @@
       const period = document.getElementById("rk-filter-period")?.value || "geral";
       const role = document.getElementById("rk-filter-role")?.value || "ALL";
 
-      let list = state.participants.filter((p) => !p.suspendedFromRanking && p.status !== "suspenso");
+      let list = state.participants.filter((p) => !p.isCEO && p.role !== "ceo_equipe" && !/adellia/i.test((p.firstName||"")+" "+(p.lastName||"")+" "+(p.commercialName||"")) && !p.suspendedFromRanking && p.status !== "suspenso");
       if (scope === "city") list = list.filter((p) => normalizeCity(p.city) === normalizeCity(city));
       if (cat !== "ALL") list = list.filter((p) => p.category === cat);
       if (role !== "ALL") list = list.filter((p) => p.role === role);
