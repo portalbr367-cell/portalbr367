@@ -1987,8 +1987,10 @@
         views: 0,
         likes: [],
         status: "aprovado",
+        xpAwarded: state.currentParticipant.isCEO ? 0 : 15,
         createdAt: Date.now()
       });
+      awardLegitimateXP(state.currentParticipant, state.stories[0].xpAwarded, "Novo Story");
       saveState();
       supabaseStories("POST", { id: state.stories[0].id, author_name: state.stories[0].authorName, city: state.stories[0].city, caption: state.stories[0].caption, media_type: state.stories[0].mediaType, media_url: state.stories[0].mediaUrl, views: 0, likes: [] });
       closeModal("create-story-modal");
@@ -2101,7 +2103,8 @@
     window.deleteCurrentStory = function () {
       const story = getActiveCityStories()[activeStoryIndex];
       if (!story) return;
-      if (!confirm("Apagar este story?")) return;
+      if (!confirm("Apagar este story? Você pode perder o XP que ganhou com ele.")) return;
+      if (story.xpAwarded && state.currentParticipant && !state.currentParticipant.isCEO) { state.currentParticipant.xp = Math.max(0, Number(state.currentParticipant.xp || 0) - Number(story.xpAwarded)); }
       state.stories = (state.stories || []).filter((item) => item.id !== story.id);
       supabaseStories("DELETE", null, "?id=eq." + encodeURIComponent(story.id));
       saveState();
@@ -2740,7 +2743,7 @@
     }
 
     function awardLegitimateXP(participant, points, reason) {
-      if (!participant || points <= 0) return;
+      if (!participant || points <= 0 || participant.isCEO) return;
       participant.xp = Number(participant.xp || 0) + Number(points);
       if (!Array.isArray(participant.xpHistory)) participant.xpHistory = [];
       participant.xpHistory.unshift({ points, reason, timestamp: Date.now() });
@@ -3657,6 +3660,10 @@
         return;
       }
       state.isAdmin = true;
+      let ceo = state.participants.find((item) => item.isCEO);
+      if (!ceo) { ceo = { id: "ceo-adellia", firstName: "Adellia", lastName: "Sena", commercialName: "CEO Portal BR-367", city: state.selectedCity, role: "parceiro", plan: "CEO", xp: 0, xpHistory: [], credits: 0, followers: [], verified: true, status: "ativo", isCEO: true, createdAt: Date.now() }; state.participants.push(ceo); }
+      state.currentParticipant = ceo;
+      saveState(); updateParticipantTopbarUI();
       localStorage.setItem("PORTAL_BR367_ADMIN_SESSION", ADMIN_AUTHORIZED_EMAIL);
       updateAdminHeaderLabels();
       closeModal("admin-login-modal");
