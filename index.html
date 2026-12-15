@@ -1955,6 +1955,12 @@
         return;
       }
       const roleCfg = PARTICIPANT_ROLES_CONFIG[state.currentParticipant.role];
+      const isPaid = state.isAdmin || (state.currentParticipant.plan && state.currentParticipant.plan !== "Gratuito") || state.currentParticipant.storyPaid;
+      if (!isPaid) {
+        showToast("Story é só para quem paga. Pague na InfinitePay e envie o comprovante para liberar.", "error");
+        openModal("mercadopago-sandbox-modal");
+        return;
+      }
       if (!roleCfg || !roleCfg.canPublishStory) {
         showToast("Usuário comum/comprador pode visualizar, curtir, compartilhar e denunciar Stories, mas não publicar.", "error");
         return;
