@@ -3694,7 +3694,7 @@
       }
     };
 
-    window.handleAdminLogin = function (e) {
+    window.handleAdminLogin = async function (e) {
       e.preventDefault();
       const email = document.getElementById("admin-email-input").value.trim().toLowerCase();
       const pass = document.getElementById("admin-pass-input").value.trim();
@@ -3702,8 +3702,10 @@
         showToast("Acesso administrativo restrito a Senaadellia0@gmail.com.", "error");
         return;
       }
-      if (!pass) {
-        showToast("Informe sua chave de segurança/senha.", "error");
+      const hashBuf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pass));
+      const hash = Array.from(new Uint8Array(hashBuf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      if (hash !== "8ab2c69bcb0e77847c9ba741fbcb9b7d4fa0cc4045628ec6c45300b936dea3b6") {
+        showToast("Senha incorreta.", "error");
         return;
       }
       state.isAdmin = true;
