@@ -2526,6 +2526,10 @@
     window.registerAdView = function (adId) {
       const ad = state.ads.find((a) => a.id === adId);
       if (!ad) return;
+      const viewedAds = JSON.parse(localStorage.getItem("portalbr367_viewed_ads") || "[]");
+      if (viewedAds.includes(adId)) return;
+      viewedAds.push(adId);
+      localStorage.setItem("portalbr367_viewed_ads", JSON.stringify(viewedAds));
       ad.views = Number(ad.views || 0) + 1;
       saveState();
       const el = document.getElementById(`ad-views-count-${adId}`);
