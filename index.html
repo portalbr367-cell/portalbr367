@@ -1922,7 +1922,7 @@
       saveState(); renderAdsSection();
     }
     loadSupabaseAds();
-    function updatePortalClock(){ const el=document.getElementById("portal-clock"); const h=new Date().getHours(); const greet=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"; const name=state.currentParticipant?.firstName?(" "+state.currentParticipant.firstName):""; const now=new Date(); if(el) el.textContent=greet+name+"! "+now.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})+" "+now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); }
+    function updatePortalClock(){ const el=document.getElementById("portal-clock"); const h=new Date().getHours(); const greet=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"; const name=state.currentParticipant?.firstName?(" "+state.currentParticipant.firstName):""; const now=new Date(); if(el) el.textContent=greet+name+"! "+now.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})+" "+now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+(window.portalWeather?" "+window.portalWeather:""); } if(!window.portalWeatherLoaded){window.portalWeatherLoaded=true; fetch("https://api.open-meteo.com/v1/forecast?latitude=-17.28&longitude=-42.73&current=temperature_2m,weather_code").then(r=>r.json()).then(d=>{const c=d.current.weather_code; const icon=c===0?"☀️":c<3?"🌤️":c<50?"☁️":c<70?"🌧️":"⛈️"; window.portalWeather=icon+" "+Math.round(d.current.temperature_2m)+"°C"; updatePortalClock();}).catch(()=>{});}
     updatePortalClock(); setInterval(updatePortalClock,60000);
     window.toggleFollowPortal = function () {
       const following = localStorage.getItem("PORTAL_BR367_FOLLOWING") === "1";
