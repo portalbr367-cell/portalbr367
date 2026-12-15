@@ -1224,6 +1224,9 @@
             <button type="button" onclick="shareCurrentStory()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 font-bold transition">
               <i class="fa-solid fa-share-nodes"></i>
             </button>
+            <button type="button" onclick="deleteCurrentStory()" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 font-bold transition" title="Apagar Story">
+              <i class="fa-solid fa-trash"></i>
+            </button>
             <button type="button" onclick="reportCurrentStory()" class="px-3 py-1.5 rounded-xl bg-red-600/70 hover:bg-red-600 font-bold transition" title="Denunciar Story">
               <i class="fa-solid fa-flag"></i>
             </button>
@@ -1976,7 +1979,14 @@
         closeStoryViewer();
         return;
       }
-      story.views = Number(story.views || 0) + 1;
+      const viewedKey = "portalbr367_viewed_stories";
+      let viewed = [];
+      try { viewed = JSON.parse(localStorage.getItem(viewedKey) || "[]"); } catch (e) { viewed = []; }
+      if (!viewed.includes(story.id)) {
+        story.views = Number(story.views || 0) + 1;
+        viewed.push(story.id);
+        try { localStorage.setItem(viewedKey, JSON.stringify(viewed)); } catch (e) {}
+      }
       saveState();
       renderStoriesBar();
 
@@ -2050,6 +2060,17 @@
       const story = getActiveCityStories()[activeStoryIndex];
       if (!story) return;
       copyTextToClipboard(`Story de ${story.authorName} (${story.city}): ${story.caption}`, "Story");
+    };
+
+    window.deleteCurrentStory = function () {
+      const story = getActiveCityStories()[activeStoryIndex];
+      if (!story) return;
+      if (!confirm("Apagar este story?")) return;
+      state.stories = (state.stories || []).filter((item) => item.id !== story.id);
+      saveState();
+      closeStoryViewer();
+      renderStoriesBar();
+      showToast("Story apagado!");
     };
 
     window.reportCurrentStory = function () {
