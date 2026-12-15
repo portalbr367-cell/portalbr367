@@ -141,7 +141,7 @@
         <a href="#agenda-eventos" class="px-3 py-1.5 rounded-xl bg-purple-700 text-white whitespace-nowrap transition">🎉 O que tá tendo na cidade</a>
         <span id="portal-clock" class="px-4 py-2 rounded-xl bg-charcoal-900 text-white whitespace-nowrap text-base font-extrabold"></span>
         <a href="#stories-bar" class="px-3 py-1.5 rounded-xl bg-terracotta-500/10 text-terracotta-700 whitespace-nowrap hover:bg-terracotta-500 hover:text-white transition">Stories</a>
-        <a href="#categorias-classificados" class="px-3 py-1.5 rounded-xl bg-white text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">23 Categorias & Classificados</a>
+        <a href="#categorias-classificados" class="px-3 py-1.5 rounded-xl bg-white text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Categorias & Classificados</a>
         <a href="#agenda-eventos" class="px-3 py-1.5 rounded-xl bg-white text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Agenda & Eventos</a>
         <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-white text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Onde Comer & Sair</a>
         <a href="#mobilidade-socorro" class="px-3 py-1.5 rounded-xl bg-white text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Uber/Táxi & Socorro</a>
@@ -246,7 +246,7 @@
           <div>
             <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Destaques, Ofertas, Novidades & Classificados</span>
             <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">
-              23 Categorias Expansíveis — <span class="city-name-label text-terracotta-600">Turmalina-MG</span>
+              Categorias — <span class="city-name-label text-terracotta-600">Turmalina-MG</span>
             </h2>
             <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">
               Zero comissão obrigatória sobre vendas. Contribuição voluntária opcional ao final da negociação.
@@ -254,7 +254,7 @@
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" id="toggle-expand-categories-btn" onclick="toggleExpandCategories()" class="px-3.5 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300 text-xs font-bold text-charcoal-900 transition">
-              <i class="fa-solid fa-layer-group mr-1.5 text-terracotta-500"></i>Expandir Todas as 23 Categorias
+              <i class="fa-solid fa-layer-group mr-1.5 text-terracotta-500"></i>Ver todas as categorias
             </button>
             <button type="button" onclick="openPublishModal('anuncio')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">
               <i class="fa-solid fa-plus mr-1.5"></i>Anunciar Agora
@@ -1406,11 +1406,12 @@
     const ALL_55_CITY_NAMES = VALE_CITIES_DATA.map((c) => c.name);
 
     const NATIVE_23_CATEGORIES = [
-      "Produtos novos e usados", "Roupas", "Calçados", "Bolsas e acessórios",
-      "Eletrônicos", "Celulares", "Móveis", "Eletrodomésticos",
-      "Veículos", "Motos", "Imóveis", "Casas", "Terrenos", "Aluguel e locação",
-      "Serviços", "Profissionais", "Empresas e comércios", "Alimentação e delivery",
-      "Empregos e vagas", "Ofertas e promoções", "Eventos", "Oportunidades", "Classificados gerais"
+      "Produtos novos e usados", "Roupas", "Calçados", "Bolsas e acessórios", "Beleza e cosméticos", "Bebês e crianças",
+      "Eletrônicos", "Celulares", "Computadores", "Móveis", "Eletrodomésticos", "Casa e decoração",
+      "Veículos", "Motos", "Peças e acessórios", "Imóveis", "Casas", "Terrenos", "Aluguel e locação", "Chácaras e sítios",
+      "Serviços", "Profissionais", "Empresas e comércios", "Alimentação e delivery", "Restaurantes e lanchonetes",
+      "Empregos e vagas", "Procuro emprego", "Ofertas e promoções", "Eventos e festas", "Agro e animais", "Esporte e lazer",
+      "Saúde e bem-estar", "Educação e cursos", "Turismo e hospedagem", "Oportunidades", "Classificados gerais"
     ];
 
     const TURMALINA_TRADITIONAL_EVENTS = [
