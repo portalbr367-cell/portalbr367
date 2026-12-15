@@ -1895,6 +1895,28 @@
       renderStoriesBar();
     }
     loadSupabaseStories();
+    async function supabaseAds(method, body, query) {
+      try {
+        const res = await fetch(SUPABASE_URL + "/rest/v1/ads" + (query || ""), {
+          method,
+          headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal,resolution=merge-duplicates" },
+          body: body ? JSON.stringify(body) : undefined
+        });
+        if (method === "GET" && res.ok) return await res.json();
+      } catch (e) {}
+      return null;
+    }
+    window.syncAdToSupabase = function (ad) { if (ad) supabaseAds("POST", { id: ad.id, data: ad }); };
+    window.deleteAdFromSupabase = function (id) { supabaseAds("DELETE", null, "?id=eq." + encodeURIComponent(id)); };
+    async function loadSupabaseAds() {
+      const rows = await supabaseAds("GET", null, "?select=*&order=created_at.desc");
+      if (!Array.isArray(rows)) return;
+      const remote = rows.map((r) => r.data).filter(Boolean);
+      const ids = new Set(remote.map((a) => a.id));
+      state.ads = remote.concat((state.ads || []).filter((a) => !ids.has(a.id)));
+      saveState(); renderAdsSection();
+    }
+    loadSupabaseAds();
     window.toggleFollowPortal = function () {
       const following = localStorage.getItem("PORTAL_BR367_FOLLOWING") === "1";
       localStorage.setItem("PORTAL_BR367_FOLLOWING", following ? "0" : "1");
@@ -2351,6 +2373,7 @@
         createdAt: Date.now()
       });
 
+      syncAdToSupabase(state.ads[0]);
       if (qInp) qInp.value = "";
       const pPrice = document.getElementById("quick-selling-price");
       if (pPrice) pPrice.value = "";
@@ -2522,7 +2545,7 @@
 
     window.deleteMyAd = function (adId) {
       if (!confirm("Apagar esta publicação?")) return;
-      state.ads = state.ads.filter((a) => a.id !== adId);
+      deleteAdFromSupabase(adId); state.ads = state.ads.filter((a) => a.id !== adId);
       saveState(); renderAdsSection(); showToast("Publicação apagada!");
     };
     window.registerAdView = function (adId) {
@@ -3134,7 +3157,7 @@
 
     window.deleteMyAd = function (id) {
       if (!confirm("Apagar esta publicação?")) return;
-      state.ads = state.ads.filter((a) => a.id !== id);
+      deleteAdFromSupabase(id); state.ads = state.ads.filter((a) => a.id !== id);
       saveState();
       switchParticipantTab("anuncios");
       renderCategoriesAndAds();
@@ -3300,6 +3323,7 @@
           photos, views: 0, likes: [], comments: [],
           status: initialStatus, createdAt: Date.now()
         });
+        syncAdToSupabase(state.ads[0]);
       } else if (type === "evento") {
         state.events.unshift({
           id: "ev-" + Date.now(), authorId, authorName, city, title, description,
