@@ -57,7 +57,7 @@
       padding: 2.5px;
     }
   </style>
-</head>
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIlBvcnRhbCBCUi0zNjciLCAic2hvcnRfbmFtZSI6ICJCUi0zNjciLCAic3RhcnRfdXJsIjogIi4iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgImJhY2tncm91bmRfY29sb3IiOiAiI2ZmZmZmZiIsICJ0aGVtZV9jb2xvciI6ICIjYzI0MTBjIiwgImljb25zIjogW3sic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTAwIDEwMCclM0UlM0NyZWN0IHdpZHRoPScxMDAnIGhlaWdodD0nMTAwJyByeD0nMjAnIGZpbGw9JyUyM2MyNDEwYycvJTNFJTNDdGV4dCB4PSc1MCcgeT0nNjInIGZvbnQtc2l6ZT0nMzgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGZpbGw9J3doaXRlJyBmb250LWZhbWlseT0nQXJpYWwnIGZvbnQtd2VpZ2h0PSdib2xkJyUzRTM2NyUzQy90ZXh0JTNFJTNDL3N2ZyUzRSIsICJzaXplcyI6ICJhbnkiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIn1dfQ=="><meta name="theme-color" content="#c2410c"></head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
   <!-- ==================== FAIXA SUPERIOR: LANÇAMENTO & ATALHOS ==================== -->
@@ -1896,6 +1896,13 @@
       renderStoriesBar();
     }
     loadSupabaseStories();
+    async function supabaseParticipants(method, body, query) {
+      try {
+        const res = await fetch(SUPABASE_URL + "/rest/v1/participants" + (query || ""), { method, headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: body ? JSON.stringify(body) : undefined });
+        if (method === "GET" && res.ok) return await res.json();
+      } catch (e) {}
+      return null;
+    }
 
     function getActiveCityStories() {
       const expMs = Number(state.settings.storyExpirationHours || 24) * 3600 * 1000;
@@ -2805,6 +2812,7 @@
       }
 
       state.participants.push(user);
+      supabaseParticipants("POST", { id: user.id, whatsapp: user.phoneDigits, password: user.password, data: user, blocked: false });
       state.currentParticipant = user;
       localStorage.setItem("PORTAL_BR367_USER_ID", user.id);
       saveState();
@@ -2814,11 +2822,20 @@
       showToast(`Cadastro concluído, ${firstName}!`);
     };
 
-    window.handleParticipantLogin = function (e) {
+    window.handleParticipantLogin = async function (e) {
       e.preventDefault();
       const phoneDigits = document.getElementById("login-whatsapp").value.replace(/\D/g, "");
       const password = document.getElementById("login-password").value;
-      const found = state.participants.find((p) => p.phoneDigits === phoneDigits && p.password === password);
+      let found = state.participants.find((p) => p.phoneDigits === phoneDigits && p.password === password);
+      if (!found) {
+        const rows = await supabaseParticipants("GET", null, "?whatsapp=eq." + phoneDigits + "&password=eq." + encodeURIComponent(password) + "&select=*");
+        if (Array.isArray(rows) && rows.length) {
+          if (rows[0].blocked) { showToast("Conta bloqueada pela administração.", "error"); return; }
+          found = rows[0].data;
+          state.participants.push(found);
+          saveState();
+        }
+      }
       if (!found) {
         showToast("Credenciais inválidas.", "error");
         return;
