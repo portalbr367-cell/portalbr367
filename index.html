@@ -193,8 +193,9 @@
         <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3 sm:p-4 flex flex-col md:flex-row items-stretch md:items-center gap-3">
           <div class="flex-1 flex items-center gap-2 bg-white text-charcoal-900 rounded-xl px-3.5 py-2.5">
             <i class="fa-solid fa-magnifying-glass text-terracotta-500"></i>
-            <input type="text" id="hero-search-input" oninput="syncHeroSearch(this.value)" placeholder="Buscar produto, casa, moto, vaga, empresa ou serviço na cidade..." class="w-full text-xs sm:text-sm font-medium bg-transparent focus:outline-none" />
+            <input type="text" id="hero-search-input" oninput="syncHeroSearch(this.value)" onkeydown="if(event.key==='Enter')goSearch()" placeholder="Buscar produto, casa, moto, vaga, empresa ou serviço na cidade..." class="w-full text-xs sm:text-sm font-medium bg-transparent focus:outline-none" />
           </div>
+          <button type="button" onclick="goSearch()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-extrabold">Pesquisar</button>
           <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
             <a href="#rankings-melhor-mes" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white">Rankings & XP</a>
             <button type="button" onclick="openParticipantDashboard('carteira')" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white">Carteira</button>
@@ -2186,6 +2187,7 @@
     let quickSellingPhotoDataUrl = "";
     let quickSellingPhotoFileName = "";
 
+    window.goSearch = function () { renderAdsSection(); document.getElementById("categorias-classificados")?.scrollIntoView({behavior:"smooth"}); };
     window.syncHeroSearch = function (val) {
       const inp = document.getElementById("filter-ad-search");
       if (inp) {
