@@ -603,7 +603,7 @@
       </div>
     </section>
 
-    <!-- ==================== PLANOS, AVULSOS, PACOTES ANUAIS, CARTEIRA, RECARGA & MERCADO PAGO ==================== -->
+    <!-- ==================== PLANOS, AVULSOS, PACOTES ANUAIS, CARTEIRA, RECARGA & INFINITEPAY ==================== -->
     <section id="anuncie-aqui" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-8">
         <div class="bg-gradient-to-r from-terracotta-600 to-charcoal-900 text-white rounded-3xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -613,7 +613,7 @@
             </span>
             <h2 class="font-display text-2xl font-extrabold mt-2">Planos, Anúncios Avulsos, Pacotes Anuais & Carteira</h2>
             <p class="text-xs sm:text-sm text-sand-200 mt-1">
-              Valores de exemplo sujeitos à aprovação final da tabela. Pagamentos via Mercado Pago confirmados no servidor via API e webhooks (modo de testes ativo).
+              Valores de exemplo sujeitos à aprovação final da tabela. Pagamentos via InfinitePay (Pix e cartão).
             </p>
           </div>
           <button type="button" onclick="openWhatsAppWithSubject('Quero anunciar no site.')" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-lg transition shrink-0">
@@ -634,7 +634,7 @@
           <div id="pricing-commercial-tiers-box" class="space-y-4"></div>
         </div>
 
-        <!-- Carteira de Créditos, Recarga de Celular & Mercado Pago -->
+        <!-- Carteira de Créditos, Recarga de Celular & InfinitePay -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 pt-4 border-t border-sand-200">
           <div class="bg-sand-50 border border-sand-200 rounded-3xl p-5 space-y-3">
             <div class="flex items-center justify-between">
@@ -672,7 +672,7 @@
           <div class="bg-sand-50 border border-sand-200 rounded-3xl p-5 space-y-3">
             <div class="flex items-center justify-between">
               <h4 class="font-display font-extrabold text-base text-charcoal-900">
-                <i class="fa-solid fa-shield-check text-emerald-700 mr-1.5"></i>Mercado Pago (Sandbox)
+                <i class="fa-solid fa-shield-check text-emerald-700 mr-1.5"></i>InfinitePay
               </h4>
               <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">API & Webhooks</span>
             </div>
@@ -995,18 +995,16 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: CHECKOUT MERCADO PAGO SANDBOX ==================== -->
+  <!-- ==================== MODAL: CHECKOUT INFINITEPAY SANDBOX ==================== -->
   <div id="mercadopago-sandbox-modal" class="fixed inset-0 z-50 hidden bg-charcoal-900/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-3xl border border-sand-300 p-6 shadow-2xl space-y-4 text-xs">
       <div class="flex items-center justify-between">
-        <h3 class="font-display font-extrabold text-base text-charcoal-900">Mercado Pago — Ambiente de Testes (Sandbox)</h3>
+        <h3 class="font-display font-extrabold text-base text-charcoal-900">InfinitePay — Pagamento</h3>
         <button type="button" onclick="closeModal('mercadopago-sandbox-modal')" class="w-8 h-8 rounded-full bg-sand-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <p class="text-charcoal-800/80 leading-relaxed">
-        <strong>Regra de Segurança:</strong> O frontend nunca libera serviços apenas pela tela de retorno do navegador. A liberação ocorre somente após confirmação no servidor via API e Webhook do Mercado Pago, sem expor credenciais no cliente.
-      </p>
+      <p class="text-charcoal-800/80 leading-relaxed">Pague com Pix ou cartão pela InfinitePay. Depois de pagar, envie o comprovante no WhatsApp do Portal para liberar seu serviço.</p>
       <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 space-y-2">
-        <label class="font-bold block">Modalidade de Cobrança de Teste</label>
+        <label class="font-bold block">O que você vai pagar</label>
         <select id="mp-test-mode" class="w-full px-3 py-2 bg-white border border-sand-300 rounded-xl font-bold">
           <option value="avulso">Anúncio Avulso</option>
           <option value="plano">Plano Comercial / Pacote Anual</option>
@@ -1015,9 +1013,7 @@
           <option value="contribuicao">Contribuição Voluntária</option>
         </select>
       </div>
-      <button type="button" onclick="simulateWebhookPaymentConfirmation()" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold">
-        Simular Confirmação via Webhook do Servidor (Teste)
-      </button>
+      <a href="https://link.infinitepay.io/adelliasena" target="_blank" rel="noopener" class="block text-center w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold">Pagar na InfinitePay</a>
     </div>
   </div>
 
@@ -3179,7 +3175,7 @@
     window.simulateWebhookPaymentConfirmation = function () {
       const mode = document.getElementById("mp-test-mode").value;
       closeModal("mercadopago-sandbox-modal");
-      pushNotification("Pagamento confirmado", "Webhook Mercado Pago (Sandbox)", `Confirmação de teste registrada para: ${mode}`);
+      pushNotification("Pagamento confirmado", "Webhook InfinitePay", `Confirmação de teste registrada para: ${mode}`);
       showToast("Confirmação de teste registrada via fluxo seguro (Sandbox).");
     };
 
@@ -3624,7 +3620,7 @@
       { id: "anuncios", label: "Anúncios, Eventos & Locais", icon: "fa-bullhorn" },
       { id: "stories", label: "Stories & Mídia", icon: "fa-clapperboard" },
       { id: "planos", label: "Planos, Avulsos & Anuais", icon: "fa-tags" },
-      { id: "pagamentos", label: "Pagamentos & Mercado Pago", icon: "fa-credit-card" },
+      { id: "pagamentos", label: "Pagamentos & InfinitePay", icon: "fa-credit-card" },
       { id: "carteira_recarga", label: "Carteira & Recarga", icon: "fa-wallet" },
       { id: "xp_rankings", label: "XP, Rankings & Melhor do Mês", icon: "fa-trophy" },
       { id: "premio", label: "Prêmio PORTAL BR-367", icon: "fa-award" },
@@ -3835,7 +3831,7 @@
         `;
       } else if (mod === "pagamentos") {
         ws.innerHTML = `
-          <h3 class="font-display font-extrabold text-lg">Pagamentos & Mercado Pago (${state.payments.length})</h3>
+          <h3 class="font-display font-extrabold text-lg">Pagamentos & InfinitePay (${state.payments.length})</h3>
           <div class="space-y-2">${state.payments.map((pay) => `
             <div class="p-3 rounded-2xl bg-white border border-sand-300 flex justify-between items-center">
               <div><strong>${escapeHTML(pay.type)}</strong> • ${escapeHTML(pay.participantName)} • R$ ${Number(pay.amount).toFixed(2)} • <span class="uppercase font-bold">${escapeHTML(pay.status)}</span></div>
