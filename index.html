@@ -1921,7 +1921,7 @@
       saveState(); renderAdsSection();
     }
     loadSupabaseAds();
-    function updatePortalClock(){ const el=document.getElementById("portal-clock"); const h=new Date().getHours(); const greet=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"; const name=state.currentParticipant?.firstName?(", "+state.currentParticipant.firstName):""; if(el) el.textContent=greet+name+"! • "+new Date().toLocaleString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}); }
+    function updatePortalClock(){ const el=document.getElementById("portal-clock"); const h=new Date().getHours(); const greet=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"; const name=state.currentParticipant?.firstName?(" "+state.currentParticipant.firstName):""; if(el) const now=new Date(); el.textContent=greet+name+"! "+now.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})+" "+now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); }
     updatePortalClock(); setInterval(updatePortalClock,60000);
     window.toggleFollowPortal = function () {
       const following = localStorage.getItem("PORTAL_BR367_FOLLOWING") === "1";
