@@ -858,8 +858,8 @@
       <!-- Navegação Rápida -->
       <nav class="mt-2 pt-2 border-t border-sand-200 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-bold">
         <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-white border border-emerald-600/40 text-emerald-700 whitespace-nowrap transition"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#22ff66;animation:portalBlink .7s infinite alternate"></span><style>@keyframes portalBlink{from{opacity:1;transform:scale(1)}to{opacity:.25;transform:scale(1.5)}}</style> Aberto agora</a>
-        <a href="#onde-comer" id="nav-onde-almocar" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">🍽️ Onde almoçar</a>
-        <a href="#onde-comer" id="nav-lanche-pizza" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">🍕 Pedir um lanche/pizza</a>
+        <!-- ALMOCAR-LANCHE-TROCA-16-12: um botao so, trocando pelo horario (dia: almocar / noite: lanche e pizza) -->
+        <a href="#onde-comer" id="nav-almocar-lanche" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">🍽️ Onde almoçar</a>
         <a href="#agenda-eventos" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">🎉 O que tá tendo na cidade</a>
         <a href="#artesanato-vale" class="px-3 py-1.5 rounded-xl bg-terracotta-500 text-white whitespace-nowrap transition">🏺 Artesanato do Vale</a>
         <a href="#conheca-turmalina" id="nav-conheca-turmalina" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">📍 Conheça Turmalina</a>
@@ -3015,18 +3015,21 @@
       window.portalFollowersByCity = by; window.portalFollowersTotal = total;
       window.updatePortalTopFollowers();
     }
-    /* TOPO-SEGUIDORES-STORIES-16-12: destaque por horario — de dia almoco, a noite lanche/pizza */
+    /* ALMOCAR-LANCHE-TROCA-16-12: um botao so trocando pelo horario,
+       como um relogio — de dia (5h-17h59) "Onde almocar", a noite
+       "Pedir um lanche/pizza" no mesmo lugar. Roda ao abrir e a cada
+       minuto junto do relogio (updatePortalClock), sem recarregar. */
     window.updateFoodTimeHighlight = function () {
+      const el = document.getElementById("nav-almocar-lanche");
+      if (!el) return;
       const h = new Date().getHours();
-      const lunch = document.getElementById("nav-onde-almocar");
-      const night = document.getElementById("nav-lanche-pizza");
       const isDay = h >= 5 && h < 18;
-      [[lunch, isDay], [night, !isDay]].forEach(([el, on]) => {
-        if (!el) return;
-        el.classList.toggle("portal-horario-destaque", Boolean(on));
-        if (on) { el.setAttribute("aria-current", "true"); el.title = "Destaque agora pelo horário"; }
-        else { el.removeAttribute("aria-current"); el.removeAttribute("title"); }
-      });
+      const label = isDay ? "🍽️ Onde almoçar" : "🍕 Pedir um lanche/pizza";
+      if (el.textContent !== label) el.textContent = label;
+      el.setAttribute("aria-label", isDay ? "Onde almoçar agora" : "Pedir um lanche ou pizza agora");
+      el.setAttribute("aria-current", "true");
+      el.title = "Destaque agora pelo horário";
+      el.classList.add("portal-horario-destaque");
     };
     window.updateFoodTimeHighlight();
     async function loadSupabaseAds() {
