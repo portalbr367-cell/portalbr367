@@ -1480,6 +1480,129 @@
       .portal-sky-fx .fx-moon::before, .portal-sky-fx .fx-moon::after { animation: none !important; }
     }
   </style>
+
+  <style id="portal-ceu-noturno-escuro-16-12">
+    /* CEU-NOTURNO-ESCURO-16-12: noite de verdade nos dois modos.
+       Adellia: "Tem que ficar a noite ceu escuro" + "Estrelado".
+       So o ceu do topo escurece; no modo claro o resto da pagina
+       (cartoes, busca, versiculo) continua claro. */
+    header.portal-main-header[data-sky="noite"],
+    header.portal-main-header[data-sky="madrugada"],
+    html[data-theme="light"] header.portal-main-header[data-sky="noite"],
+    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"],
+    html.portal-dark header.portal-main-header[data-sky="noite"],
+    html.portal-dark header.portal-main-header[data-sky="madrugada"] {
+      background: linear-gradient(180deg,#10162E 0%,#1A2142 42%,#2B1B2E 78%,#3D2417 100%) !important;
+    }
+    header.portal-main-header[data-sky="noite"] .portal-sky-shade,
+    header.portal-main-header[data-sky="madrugada"] .portal-sky-shade,
+    html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-sky-shade,
+    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-sky-shade {
+      background: linear-gradient(180deg, rgba(10,14,34,.35) 0%, rgba(10,14,34,.08) 55%, rgba(10,14,34,0) 82%) !important;
+      box-shadow: none !important;
+    }
+    header.portal-main-header[data-sky="noite"][data-weather="nublado"] .portal-sky-shade,
+    header.portal-main-header[data-sky="madrugada"][data-weather="nublado"] .portal-sky-shade {
+      box-shadow: inset 0 0 0 999px rgba(30,36,64,.35) !important;
+    }
+    header.portal-main-header[data-sky="noite"][data-weather="chuva"] .portal-sky-shade,
+    header.portal-main-header[data-sky="noite"][data-weather="tempestade"] .portal-sky-shade,
+    header.portal-main-header[data-sky="madrugada"][data-weather="chuva"] .portal-sky-shade,
+    header.portal-main-header[data-sky="madrugada"][data-weather="tempestade"] .portal-sky-shade {
+      box-shadow: inset 0 0 0 999px rgba(16,20,44,.45) !important;
+    }
+    /* muitas estrelinhas piscando, atras das letras */
+    header.portal-main-header[data-sky="noite"] .fx-stars,
+    header.portal-main-header[data-sky="madrugada"] .fx-stars,
+    html[data-theme="light"] header.portal-main-header[data-sky="noite"] .fx-stars,
+    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .fx-stars {
+      opacity: 1 !important; height: 230px !important;
+      background-image:
+        radial-gradient(circle, #FFFFFF 2.1px, transparent 2.8px),
+        radial-gradient(circle, #FFE9BE 1.7px, transparent 2.4px),
+        radial-gradient(circle, #FFF7EA 1.3px, transparent 2px),
+        radial-gradient(circle, #FFD9A0 1px, transparent 1.7px),
+        radial-gradient(circle, #FFFFFF .8px, transparent 1.4px) !important;
+      background-size: 170px 110px, 230px 140px, 120px 84px, 300px 170px, 84px 64px !important;
+      background-position: 24px 14px, 104px 38px, 62px 6px, 150px 70px, 10px 52px !important;
+    }
+    header.portal-main-header[data-sky="noite"][data-weather="nublado"] .fx-stars,
+    header.portal-main-header[data-sky="madrugada"][data-weather="nublado"] .fx-stars { opacity: .25 !important; }
+    header.portal-main-header[data-sky="noite"][data-weather="chuva"] .fx-stars,
+    header.portal-main-header[data-sky="noite"][data-weather="tempestade"] .fx-stars,
+    header.portal-main-header[data-sky="madrugada"][data-weather="chuva"] .fx-stars,
+    header.portal-main-header[data-sky="madrugada"][data-weather="tempestade"] .fx-stars { opacity: 0 !important; }
+    /* lua nova: contorno fraquinho e estrelas no maximo */
+    header.portal-main-header[data-moon-phase="nova"] .fx-stars { opacity: 1 !important; }
+    /* nuvens da noite escurinhas, andando atras das letras */
+    header.portal-main-header[data-sky="noite"] .fx-cloud,
+    header.portal-main-header[data-sky="madrugada"] .fx-cloud,
+    html[data-theme="light"] header.portal-main-header[data-sky="noite"] .fx-cloud,
+    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .fx-cloud {
+      background: rgba(52,60,96,.55) !important;
+    }
+    /* casinhas/igreja em silhueta com luzinhas acesas */
+    header.portal-main-header[data-sky="noite"] .portal-sky-scene,
+    header.portal-main-header[data-sky="madrugada"] .portal-sky-scene,
+    html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-sky-scene,
+    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-sky-scene {
+      filter: none !important;
+    }
+    header.portal-main-header[data-sky="noite"] .portal-sky-scene svg > path:nth-of-type(1),
+    header.portal-main-header[data-sky="madrugada"] .portal-sky-scene svg > path:nth-of-type(1) { fill-opacity: .5 !important; }
+    header.portal-main-header[data-sky="noite"] .portal-sky-scene svg > path:nth-of-type(2),
+    header.portal-main-header[data-sky="madrugada"] .portal-sky-scene svg > path:nth-of-type(2) { fill-opacity: .72 !important; }
+    header.portal-main-header[data-sky="noite"] .sky-windows,
+    header.portal-main-header[data-sky="madrugada"] .sky-windows {
+      filter: drop-shadow(0 0 7px rgba(255,190,100,1)) drop-shadow(0 0 20px rgba(255,150,60,.8)) !important;
+    }
+    /* letra clara forte sobre o ceu escuro, sem painel branco */
+    header.portal-main-header[data-sky="noite"] .portal-header-text,
+    header.portal-main-header[data-sky="madrugada"] .portal-header-text,
+    html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-header-text,
+    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-header-text {
+      background: transparent !important; box-shadow: none !important;
+      backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      color: #FFF7EA !important;
+      text-shadow: 0 1px 2px rgba(8,10,26,.9), 0 0 9px rgba(8,10,26,.8), 0 0 20px rgba(8,10,26,.6) !important;
+    }
+    html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-header-text a[href="#hero-portal"],
+    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-header-text a[href="#hero-portal"],
+    html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-header-text a[href="#hero-portal"] .font-display,
+    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-header-text a[href="#hero-portal"] .font-display { color: #FFCF99 !important; }
+    html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-header-text > p:nth-of-type(1),
+    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-header-text > p:nth-of-type(1),
+    html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-header-text a[href="#hero-portal"] p,
+    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-header-text a[href="#hero-portal"] p { color: #FFF7EA !important; }
+    html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-header-text #portal-city-hero-name,
+    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-header-text #portal-city-hero-name {
+      color: #FFFFFF !important;
+      text-shadow: 0 1px 2px rgba(8,10,26,.9), 0 0 10px rgba(8,10,26,.85), 0 0 22px rgba(8,10,26,.65) !important;
+    }
+    html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-header-text #portal-clock,
+    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-header-text #portal-clock {
+      color: #FFD9A0 !important;
+      text-shadow: 0 1px 2px rgba(8,10,26,.9), 0 0 9px rgba(8,10,26,.85) !important;
+    }
+    html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-header-text .flex > span,
+    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-header-text .flex > span {
+      background: transparent !important; color: #FFD9A0 !important; border: 1px solid rgba(255,217,160,.75) !important;
+    }
+    html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-header-text #portal-weather,
+    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-header-text #portal-weather,
+    html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-followers-pill,
+    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-followers-pill {
+      background: transparent !important; color: #FFF7EA !important;
+      border: 1.5px solid rgba(255,217,160,.8) !important;
+    }
+    html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-followers-pill strong,
+    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-followers-pill strong { color: #FFCF99 !important; }
+    html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-follow-top-btn.is-following,
+    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-follow-top-btn.is-following {
+      background: transparent !important; color: #FFF7EA !important;
+      border: 1.5px solid rgba(255,217,160,.85) !important;
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
@@ -7502,6 +7625,64 @@
       if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", init);
       } else { init(); }
+    })();
+  </script>
+
+  <script>
+    /* CEU-NOTURNO-ESCURO-16-12: fase de verdade da lua, pela data.
+       Adellia: "E conforme a lua esta". Conta os dias desde uma lua
+       nova conhecida (06/01/2000) no ciclo de 29,53 dias e desenha a
+       parte iluminada; muda sozinha dia a dia, sem internet. */
+    (function () {
+      var SYNODIC = 29.530588853;
+      var KNOWN_NEW = Date.UTC(2000, 0, 6, 18, 14);
+      function moonPhase(now) {
+        var days = ((now || new Date()).getTime() - KNOWN_NEW) / 86400000;
+        var age = ((days % SYNODIC) + SYNODIC) % SYNODIC;
+        var p = age / SYNODIC;
+        var illum = (1 - Math.cos(2 * Math.PI * p)) / 2;
+        var name = illum < 0.03 ? "nova"
+          : p < 0.22 ? "crescente"
+          : p < 0.28 ? "quarto-crescente"
+          : p < 0.47 ? "crescente-gibosa"
+          : p < 0.53 ? "cheia"
+          : p < 0.72 ? "minguante-gibosa"
+          : p < 0.78 ? "quarto-minguante"
+          : "minguante";
+        var label = { "nova": "Lua nova", "crescente": "Lua crescente",
+          "quarto-crescente": "Quarto crescente", "crescente-gibosa": "Lua crescente",
+          "cheia": "Lua cheia", "minguante-gibosa": "Lua minguante",
+          "quarto-minguante": "Quarto minguante", "minguante": "Lua minguante" }[name];
+        return { age: age, p: p, illum: illum, name: name, label: label, waxing: p < 0.5 };
+      }
+      function applyMoon() {
+        var header = document.querySelector("header.portal-main-header");
+        var moon = document.querySelector(".portal-sky-fx .fx-moon");
+        if (!header || !moon) return;
+        var m = moonPhase(new Date());
+        header.setAttribute("data-moon-phase", m.name);
+        var size = moon.clientWidth || 76;
+        /* hemisferio sul: crescente acende do lado esquerdo,
+           minguante do direito. A sombra interna dourada cresce
+           conforme a parte iluminada: nova = so contorno, cheia = disco. */
+        var off = Math.round(size * (0.10 + 0.95 * m.illum));
+        var x = m.waxing ? off : -off;
+        var y = Math.round(size * 0.16);
+        moon.style.background = "transparent";
+        moon.style.boxShadow = "inset " + x + "px " + y + "px 0 0 #F6C453";
+        moon.style.border = m.illum < 0.03
+          ? "1.5px solid rgba(246,196,83,.45)" : "1.5px solid transparent";
+        moon.style.filter = "drop-shadow(0 0 " + Math.round(6 + 14 * m.illum) +
+          "px rgba(246,196,83," + (0.35 + 0.5 * m.illum).toFixed(2) + "))";
+        moon.setAttribute("title", m.label);
+        moon.setAttribute("aria-label", m.label);
+      }
+      window.portalMoonPhase = moonPhase;
+      window.applyPortalMoon = applyMoon;
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", applyMoon);
+      } else { applyMoon(); }
+      setInterval(applyMoon, 3600000);
     })();
   </script>
 </body>
