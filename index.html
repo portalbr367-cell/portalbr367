@@ -1489,7 +1489,7 @@
             <p class="mt-1.5"><span id="portal-weather" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sand-200 border border-terracotta-500/30 text-[11px] sm:text-xs font-bold text-charcoal-800"></span></p>
             <!-- TOPO-SEGUIDORES-STORIES-16-12: total do Portal + cidade selecionada, bem no topo -->
             <p class="portal-followers-top" aria-live="polite">
-              <span class="portal-followers-pill">👥 <strong id="portal-followers-total">0</strong> seguidores no Portal</span>
+              <span class="portal-followers-pill">👥 <strong id="portal-followers-total">0</strong> <span id="portal-followers-label">seguidores</span> no Portal</span>
               <span class="portal-followers-pill">📍 <strong id="city-followers-count">0</strong> seguindo <span class="city-name-label">Turmalina-MG</span></span>
               <!-- SEGUIR-NO-TOPO-16-12: seguir bem do lado dos seguidores -->
               <button type="button" id="follow-portal-btn" class="portal-follow-top-btn" aria-pressed="false" onclick="toggleFollowPortal()">+ Seguir o Portal</button>
@@ -3711,6 +3711,8 @@
       if (c) c.textContent = ((window.portalFollowersByCity || {})[state.selectedCity] || 0).toLocaleString("pt-BR");
       const t = document.getElementById("portal-followers-total");
       if (t) t.textContent = (window.portalFollowersTotal || 0).toLocaleString("pt-BR");
+      const l = document.getElementById("portal-followers-label");
+      if (l) l.textContent = (window.portalFollowersTotal || 0) === 1 ? "seguidor" : "seguidores";
     };
     function applyPortalFollowers(rows) {
       const by = {}; let total = 0;
