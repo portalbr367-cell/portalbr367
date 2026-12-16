@@ -479,6 +479,90 @@
     @media (max-width: 640px) {
       header.portal-main-header .portal-header-text { padding: .1rem 0 .2rem !important; border-radius: 0 !important; }
     }
+
+    /* ===== NUVENS-ATRAS-BARRA-FIXA-16-12 =====
+       Print da Adellia 17:47: nuvem na frente das letras, sol fraco
+       e o topo grande nao subia ao rolar (header sticky).
+       Agora: ceu inteiro ATRAS do texto, nuvens andando, sol forte
+       e barrinha fixa so com cidade + secao que a pessoa esta vendo. */
+    header.portal-main-header { position: relative !important; top: auto !important; }
+    .portal-sky-fx { z-index: 1 !important; }
+    header.portal-main-header > .max-w-7xl { position: relative; z-index: 2 !important; }
+
+    /* nuvens andando de verdade (atras da letra) */
+    @keyframes portalCloudWalk1 {
+      from { transform: translateX(-64px); }
+      to   { transform: translateX(84px); }
+    }
+    @keyframes portalCloudWalk2 {
+      from { transform: translateX(58px) scale(.78); }
+      to   { transform: translateX(-76px) scale(.78); }
+    }
+    @keyframes portalCloudWalk3 {
+      from { transform: translateX(-46px) scale(.62); }
+      to   { transform: translateX(66px) scale(.62); }
+    }
+    .portal-sky-fx .fx-cloud-1 { animation: portalCloudWalk1 16s ease-in-out infinite alternate !important; }
+    .portal-sky-fx .fx-cloud-2 { animation: portalCloudWalk2 22s ease-in-out infinite alternate !important; }
+    .portal-sky-fx .fx-cloud-3 { animation: portalCloudWalk3 13s ease-in-out infinite alternate !important; }
+
+    /* sol forte e bonito, brilhando; entardecer descendo laranja */
+    .portal-sky-fx .fx-sun {
+      background: radial-gradient(circle, #FFF7C2 0 30%, #FFD23F 52%, #F59E0B 82%, #E4572E 100%) !important;
+      box-shadow: 0 0 0 12px rgba(255,210,63,.34), 0 0 54px 26px rgba(245,158,11,.58),
+                  0 0 96px 44px rgba(228,87,46,.30) !important;
+      filter: saturate(1.25) brightness(1.12);
+    }
+    .portal-sky-fx .fx-sun::before, .portal-sky-fx .fx-sun::after {
+      background: repeating-conic-gradient(from 0deg,
+        rgba(245,158,11,.98) 0deg 6deg, transparent 6deg 28deg) !important;
+    }
+    header.portal-main-header[data-sky="entardecer"] .fx-sun {
+      background: radial-gradient(circle, #FFE8A8 0 28%, #FFB347 52%, #F97316 82%, #C2410C 100%) !important;
+      box-shadow: 0 0 0 12px rgba(249,115,22,.30), 0 0 58px 28px rgba(249,115,22,.62),
+                  0 0 104px 48px rgba(194,65,12,.34) !important;
+    }
+    header.portal-main-header[data-weather="nublado"] .fx-sun { opacity: .45 !important; }
+    @media (max-width: 640px) {
+      .portal-sky-fx .fx-sun { top: 4px; right: 6px; width: 70px; height: 70px; }
+      .portal-sky-fx .fx-cloud-1 { top: 2px; }
+      .portal-sky-fx .fx-cloud-3 { top: 54px; }
+    }
+
+    /* barrinha fixa: so cidade selecionada + secao atual.
+       Some no topo da pagina, nao cobre botao (pointer-events none)
+       e fica abaixo dos modais (z-50). */
+    #portal-mini-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+      transform: translateY(-110%); transition: transform .28s ease;
+      pointer-events: none;
+      background: linear-gradient(90deg, #241610 0%, #3D2417 58%, #2B1B12 100%);
+      border-bottom: 3px solid #C2593F;
+      box-shadow: 0 8px 22px rgba(43,27,18,.38);
+      color: #FFF7EA;
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    #portal-mini-bar.is-visible { transform: translateY(0); }
+    #portal-mini-bar .portal-mini-inner {
+      max-width: 80rem; margin: 0 auto; padding: .5rem 1rem;
+      display: flex; align-items: center; gap: .55rem;
+      font-size: 13px; font-weight: 800; line-height: 1.25;
+      white-space: nowrap; overflow: hidden;
+    }
+    #portal-mini-bar .portal-mini-city { color: #FFCF99; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; }
+    #portal-mini-bar .portal-mini-sep { color: #D98A2B; flex: 0 0 auto; }
+    #portal-mini-bar #portal-mini-section {
+      flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+    }
+    html.portal-dark #portal-mini-bar {
+      background: linear-gradient(90deg, #17100B 0%, #2B1B12 58%, #1E130C 100%);
+    }
+    section[id] { scroll-margin-top: 64px !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .portal-sky-fx .fx-cloud-1, .portal-sky-fx .fx-cloud-2,
+      .portal-sky-fx .fx-cloud-3 { animation: none !important; }
+      #portal-mini-bar { transition: none !important; }
+    }
   </style>
 <link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIlBvcnRhbCBCUi0zNjciLCAic2hvcnRfbmFtZSI6ICJCUi0zNjciLCAic3RhcnRfdXJsIjogIi4iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgImJhY2tncm91bmRfY29sb3IiOiAiI2ZmZmZmZiIsICJ0aGVtZV9jb2xvciI6ICIjYzI0MTBjIiwgImljb25zIjogW3sic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTAwIDEwMCclM0UlM0NyZWN0IHdpZHRoPScxMDAnIGhlaWdodD0nMTAwJyByeD0nMjAnIGZpbGw9JyUyM2MyNDEwYycvJTNFJTNDdGV4dCB4PSc1MCcgeT0nNjInIGZvbnQtc2l6ZT0nMzgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGZpbGw9J3doaXRlJyBmb250LWZhbWlseT0nQXJpYWwnIGZvbnQtd2VpZ2h0PSdib2xkJyUzRTM2NyUzQy90ZXh0JTNFJTNDL3N2ZyUzRSIsICJzaXplcyI6ICJhbnkiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIn1dfQ=="><meta name="theme-color" content="#c2410c">
   <!-- MODO-ESCURO-CLARO-16-12: escolha claro/escuro salva no aparelho.
@@ -1327,6 +1411,16 @@
       </nav>
     </div>
   </header>
+
+
+  <!-- NUVENS-ATRAS-BARRA-FIXA-16-12: barrinha fixa ao rolar -->
+  <div id="portal-mini-bar" aria-hidden="true">
+    <div class="portal-mini-inner">
+      <span class="portal-mini-city">📍 <span class="city-name-label">Turmalina-MG</span></span>
+      <span class="portal-mini-sep">•</span>
+      <span id="portal-mini-section">Início</span>
+    </div>
+  </div>
 
   <main class="flex-1">
 
@@ -7070,6 +7164,74 @@
           navigator.serviceWorker.register("/sw.js").catch(function () {});
         });
       }
+    })();
+  </script>
+
+  <script>
+    /* NUVENS-ATRAS-BARRA-FIXA-16-12: barrinha fixa ao rolar.
+       Aparece so depois que o topo grande sai da tela e mostra
+       a cidade selecionada + a secao que a pessoa esta vendo. */
+    (function () {
+      var LABELS = {
+        "hero-portal": "Início",
+        "versiculo-topo": "Versículo do dia",
+        "stories-bar": "Stories ao Vivo",
+        "cidade-monumento-card": "Igreja Matriz",
+        "conheca-turmalina": "Conheça a cidade",
+        "conheca-cidade": "Conheça a cidade",
+        "artesanato-vale": "Artesanato do Vale",
+        "receita-versiculo": "Receita do dia",
+        "portal-banners-slot": "Destaques",
+        "categorias-classificados": "Classificados",
+        "agenda-eventos": "O que tá tendo na cidade",
+        "onde-comer": "Onde Comer & Sair",
+        "mobilidade-socorro": "Uber/Táxi & Socorro",
+        "guia-turismo": "Empresas & Profissionais",
+        "rankings-melhor-mes": "Rankings & XP",
+        "premio-br367": "Prêmio Portal BR-367",
+        "anuncie-aqui": "Planos & Carteira",
+        "central-ajuda": "Central de Ajuda",
+        "institucional-lgpd": "Institucional & LGPD"
+      };
+      var bar, label, header, ticking = false;
+      function cityName() {
+        var el = document.querySelector("#portal-city-hero-name .city-name-label");
+        return el ? el.textContent.trim() : "Turmalina-MG";
+      }
+      function currentSection() {
+        var ids = Object.keys(LABELS), found = "hero-portal";
+        for (var i = 0; i < ids.length; i++) {
+          var el = document.getElementById(ids[i]);
+          if (!el || el.offsetHeight === 0) continue;
+          if (el.getBoundingClientRect().top <= 120) found = ids[i];
+        }
+        return found;
+      }
+      function update() {
+        ticking = false;
+        if (!bar || !header) return;
+        bar.classList.toggle("is-visible", header.getBoundingClientRect().bottom <= 8);
+        var id = currentSection();
+        var text = (id === "conheca-turmalina" || id === "conheca-cidade")
+          ? "Conheça " + cityName() : LABELS[id];
+        if (label.textContent !== text) label.textContent = text;
+      }
+      function requestUpdate() {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+      }
+      function init() {
+        bar = document.getElementById("portal-mini-bar");
+        label = document.getElementById("portal-mini-section");
+        header = document.querySelector("header.portal-main-header");
+        if (!bar || !label || !header) return;
+        window.addEventListener("scroll", requestUpdate, { passive: true });
+        window.addEventListener("resize", requestUpdate);
+        window.addEventListener("hashchange", requestUpdate);
+        update();
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else { init(); }
     })();
   </script>
 </body>
