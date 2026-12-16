@@ -1353,8 +1353,8 @@
 
   <!-- SAUDACAO-CEU-16-12: saudacao e ceu combinando com o horario.
        00:00-04:59 madrugada | 05:00-07:59 amanhecer | 08:00-16:59 dia
-       17:00-18:59 entardecer (boa tarde, sol descendo, janelinhas acesas)
-       19:00-23:59 noite (boa noite, lua/estrelas, janelinhas acesas) -->
+       17:00-18:29 entardecer (boa tarde, sol descendo, janelinhas acesas)
+       18:30-23:59 noite (boa noite, lua/estrelas, janelinhas acesas) -->
   <style id="portal-saudacao-ceu">
     /* sol na altura certa de cada horario: alto de dia, baixo no entardecer */
     header.portal-main-header[data-sky="dia"] .portal-sky-fx .fx-sun { top: 10px !important; }
@@ -3838,7 +3838,7 @@
        Horario local do aparelho (cidades do Vale, mesmo fuso); clima vem do
        Open-Meteo que o site ja busca. Sem clima, vale so o horario. */
     window.__portalWeatherKind = null;
-    function portalDayPart(now){ const d=now||new Date(); const m=d.getHours()*60+d.getMinutes(); return m<300?"madrugada":m<480?"amanhecer":m<1020?"dia":m<1140?"entardecer":"noite"; }
+    function portalDayPart(now){ const d=now||new Date(); const m=d.getHours()*60+d.getMinutes(); return m<300?"madrugada":m<480?"amanhecer":m<1020?"dia":m<1110?"entardecer":"noite"; }
     function portalGreetingFor(now){ const d=now||new Date(); const part=portalDayPart(d); if(part==="noite"||part==="madrugada") return "Boa noite"; if(part==="entardecer"||d.getHours()>=12) return "Boa tarde"; return "Bom dia"; }
     function portalFoodIsDay(now){ const d=now||new Date(); const m=d.getHours()*60+d.getMinutes(); return m>=300&&m<1080; }
     function portalSkyPeriod(hour){ return hour==null?portalDayPart():portalDayPart(new Date(2000,0,1,hour,0)); }
