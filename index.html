@@ -234,6 +234,153 @@
     [class*="text-[11px]"] { font-size: 12px !important; }
     img { max-width: 100%; }
     #portal-offline-banner { position: fixed; left: 12px; right: 12px; bottom: 92px; z-index: 120; }
+  
+    /* ===== CEU-VISIVEL-16-12: sol e nuvens de verdade =====
+       O sol/nuvens do SVG ficavam altos, cortados pelo slice, palidos
+       sobre o bege e atras do painel/seletor. Esta camada fica nas
+       bordas superiores do topo, visivel no celular, tablet e desktop,
+       sem cobrir a letra (pointer-events:none). */
+    .portal-sky-scene .sky-sun, .portal-sky-scene .sky-moon,
+    .portal-sky-scene .sky-stars, .portal-sky-scene .sky-clouds,
+    .portal-sky-scene .sky-rain { opacity: 0 !important; }
+    .portal-sky-fx {
+      position: absolute; inset: 0; z-index: 3; overflow: hidden;
+      pointer-events: none;
+    }
+    .portal-sky-fx .fx-sun, .portal-sky-fx .fx-moon,
+    .portal-sky-fx .fx-cloud, .portal-sky-fx .fx-stars,
+    .portal-sky-fx .fx-rain {
+      position: absolute; opacity: 0; transition: opacity .8s ease;
+      will-change: transform, opacity;
+    }
+    /* sol grande e saturado, no canto superior direito */
+    .portal-sky-fx .fx-sun {
+      top: 10px; right: clamp(14px, 5vw, 72px);
+      width: clamp(64px, 8vw, 92px); height: clamp(64px, 8vw, 92px);
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFE29A 0 34%, #F6C453 55%, #E8A33D 100%);
+      box-shadow: 0 0 0 10px rgba(246,196,83,.28), 0 0 42px 18px rgba(232,163,61,.45);
+    }
+    .portal-sky-fx .fx-sun::before, .portal-sky-fx .fx-sun::after {
+      content: ""; position: absolute; inset: -17px; border-radius: 50%;
+      background: repeating-conic-gradient(from 0deg,
+        rgba(232,163,61,.85) 0deg 5deg, transparent 5deg 30deg);
+      -webkit-mask: radial-gradient(circle, transparent 0 58%, #000 59% 72%, transparent 73%);
+              mask: radial-gradient(circle, transparent 0 58%, #000 59% 72%, transparent 73%);
+      animation: portalFxRays 46s linear infinite;
+    }
+    .portal-sky-fx .fx-sun::after { animation-direction: reverse; opacity: .55; }
+    @keyframes portalFxRays { to { transform: rotate(360deg); } }
+    @keyframes portalFxSunDay {
+      from { transform: translate(-26px, 6px); }
+      to   { transform: translate(10px, -4px); }
+    }
+    @keyframes portalFxSunRise {
+      from { transform: translate(-34px, 30px); }
+      to   { transform: translate(-6px, 2px); }
+    }
+    @keyframes portalFxSunSet {
+      from { transform: translate(-18px, -2px); }
+      to   { transform: translate(16px, 34px); }
+    }
+    /* nuvens brancas com contorno suave: visiveis sobre o bege */
+    .portal-sky-fx .fx-cloud {
+      width: 168px; height: 46px; border-radius: 999px;
+      background: #FFFDF7;
+      box-shadow: 0 6px 18px rgba(125,80,40,.22),
+                  inset 0 -8px 14px rgba(216,190,155,.55);
+    }
+    .portal-sky-fx .fx-cloud::before, .portal-sky-fx .fx-cloud::after {
+      content: ""; position: absolute; border-radius: 50%; background: inherit;
+    }
+    .portal-sky-fx .fx-cloud::before { width: 76px; height: 76px; left: 28px; top: -38px; }
+    .portal-sky-fx .fx-cloud::after  { width: 54px; height: 54px; right: 24px; top: -26px; }
+    .portal-sky-fx .fx-cloud-1 { top: 16px; right: clamp(118px, 17vw, 250px); }
+    .portal-sky-fx .fx-cloud-2 { top: 4px; left: 44%; transform: scale(.78); }
+    .portal-sky-fx .fx-cloud-3 { top: 58px; right: clamp(150px, 24vw, 360px); transform: scale(.62); }
+    @keyframes portalFxDrift {
+      from { margin-left: -22px; }
+      to   { margin-left: 30px; }
+    }
+    .portal-sky-fx .fx-cloud { animation: portalFxDrift 18s ease-in-out infinite alternate; }
+    .portal-sky-fx .fx-cloud-2 { animation-duration: 24s; animation-delay: -8s; }
+    .portal-sky-fx .fx-cloud-3 { animation-duration: 15s; animation-delay: -5s; }
+    /* lua, estrelas e chuva */
+    .portal-sky-fx .fx-moon {
+      top: 14px; right: clamp(20px, 6vw, 84px);
+      width: 58px; height: 58px; border-radius: 50%;
+      box-shadow: inset -16px 8px 0 0 #F8EBCB, 0 0 34px 8px rgba(248,235,203,.35);
+      animation: portalFxMoon 9s ease-in-out infinite alternate;
+    }
+    @keyframes portalFxMoon {
+      from { transform: translate(0, 0); }
+      to   { transform: translate(-12px, 10px); }
+    }
+    .portal-sky-fx .fx-stars {
+      inset: 0 0 auto 0; height: 118px;
+      background-image:
+        radial-gradient(circle, #FFF3D6 1.8px, transparent 2.4px),
+        radial-gradient(circle, #FFE9BE 1.4px, transparent 2px),
+        radial-gradient(circle, #FFF9EE 1.1px, transparent 1.8px);
+      background-size: 190px 92px, 260px 118px, 140px 76px;
+      background-position: 30px 12px, 110px 30px, 70px 4px;
+      animation: portalFxTwinkle 3.2s ease-in-out infinite alternate;
+    }
+    @keyframes portalFxTwinkle { from { opacity: .45; } to { opacity: 1; } }
+    .portal-sky-fx .fx-rain {
+      inset: -40px 0 0 0;
+      background-image: repeating-linear-gradient(102deg,
+        transparent 0 18px, rgba(255,250,238,.75) 18px 20px, transparent 20px 34px);
+      background-size: 90px 120px;
+      animation: portalFxRain .55s linear infinite;
+    }
+    @keyframes portalFxRain {
+      from { background-position: 0 -120px; }
+      to   { background-position: -28px 0; }
+    }
+    /* estados: horario + clima real */
+    header[data-sky="dia"] .fx-sun,
+    header[data-sky="amanhecer"] .fx-sun,
+    header[data-sky="entardecer"] .fx-sun { opacity: 1; }
+    header[data-sky="dia"] .fx-sun { animation: portalFxSunDay 24s ease-in-out infinite alternate; }
+    header[data-sky="amanhecer"] .fx-sun { animation: portalFxSunRise 20s ease-in-out infinite alternate; }
+    header[data-sky="entardecer"] .fx-sun { animation: portalFxSunSet 18s ease-in-out infinite alternate; }
+    header[data-weather="limpo"] .fx-cloud { opacity: .62; }
+    header[data-weather="sol-nuvens"] .fx-cloud { opacity: .98; }
+    header[data-weather="nublado"] .fx-cloud { opacity: 1; background: #E7DAC6; }
+    header[data-weather="nublado"] .fx-sun { opacity: .28; }
+    header[data-weather="chuva"] .fx-cloud,
+    header[data-weather="tempestade"] .fx-cloud { opacity: 1; background: #CBB79E; }
+    header[data-weather="chuva"] .fx-rain { opacity: .5; }
+    header[data-weather="tempestade"] .fx-rain { opacity: .72; animation-duration: .38s; }
+    header[data-weather="chuva"] .fx-sun, header[data-weather="tempestade"] .fx-sun,
+    header[data-weather="chuva"] .fx-stars, header[data-weather="tempestade"] .fx-stars { opacity: 0 !important; }
+    header[data-sky="noite"] .fx-moon, header[data-sky="madrugada"] .fx-moon { opacity: 1; }
+    header[data-sky="noite"] .fx-stars, header[data-sky="madrugada"] .fx-stars { opacity: .95; }
+    header[data-sky="entardecer"] .fx-stars { opacity: .35; }
+    header[data-sky="noite"][data-weather="sol-nuvens"] .fx-cloud,
+    header[data-sky="madrugada"][data-weather="sol-nuvens"] .fx-cloud { opacity: .45; background: #D8C7B4; }
+    header[data-sky="noite"][data-weather="nublado"] .fx-stars,
+    header[data-sky="madrugada"][data-weather="nublado"] .fx-stars { opacity: .18; }
+    header[data-sky="entardecer"] .fx-cloud { background: #F7D9AE; }
+    header[data-sky="amanhecer"] .fx-cloud { background: #FFF3DF; }
+    /* celular: sol/nuvem no canto livre do painel, sem cobrir a letra */
+    @media (max-width: 640px) {
+      .portal-sky-fx .fx-sun { top: 8px; right: 10px; width: 62px; height: 62px; }
+      .portal-sky-fx .fx-moon { top: 10px; right: 14px; width: 48px; height: 48px; }
+      .portal-sky-fx .fx-cloud { width: 126px; height: 36px; }
+      .portal-sky-fx .fx-cloud::before { width: 56px; height: 56px; left: 20px; top: -28px; }
+      .portal-sky-fx .fx-cloud::after { width: 40px; height: 40px; right: 18px; top: -19px; }
+      .portal-sky-fx .fx-cloud-1 { top: 12px; right: 82px; }
+      .portal-sky-fx .fx-cloud-2 { display: none; }
+      .portal-sky-fx .fx-cloud-3 { top: 62px; right: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .portal-sky-fx .fx-sun, .portal-sky-fx .fx-sun::before,
+      .portal-sky-fx .fx-sun::after, .portal-sky-fx .fx-cloud,
+      .portal-sky-fx .fx-moon, .portal-sky-fx .fx-stars,
+      .portal-sky-fx .fx-rain { animation: none !important; }
+    }
   </style>
 <link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIlBvcnRhbCBCUi0zNjciLCAic2hvcnRfbmFtZSI6ICJCUi0zNjciLCAic3RhcnRfdXJsIjogIi4iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgImJhY2tncm91bmRfY29sb3IiOiAiI2ZmZmZmZiIsICJ0aGVtZV9jb2xvciI6ICIjYzI0MTBjIiwgImljb25zIjogW3sic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTAwIDEwMCclM0UlM0NyZWN0IHdpZHRoPScxMDAnIGhlaWdodD0nMTAwJyByeD0nMjAnIGZpbGw9JyUyM2MyNDEwYycvJTNFJTNDdGV4dCB4PSc1MCcgeT0nNjInIGZvbnQtc2l6ZT0nMzgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGZpbGw9J3doaXRlJyBmb250LWZhbWlseT0nQXJpYWwnIGZvbnQtd2VpZ2h0PSdib2xkJyUzRTM2NyUzQy90ZXh0JTNFJTNDL3N2ZyUzRSIsICJzaXplcyI6ICJhbnkiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIn1dfQ=="><meta name="theme-color" content="#c2410c">
   <!-- MODO-ESCURO-CLARO-16-12: escolha claro/escuro salva no aparelho.
@@ -1002,6 +1149,16 @@
       </svg>
     </div>
     <div class="portal-sky-shade" aria-hidden="true"></div>
+    <!-- CEU-VISIVEL-16-12: sol/nuvens/lua/chuva visiveis no topo -->
+    <div class="portal-sky-fx" aria-hidden="true">
+      <span class="fx-stars"></span>
+      <span class="fx-cloud fx-cloud-1"></span>
+      <span class="fx-cloud fx-cloud-2"></span>
+      <span class="fx-cloud fx-cloud-3"></span>
+      <span class="fx-sun"></span>
+      <span class="fx-moon"></span>
+      <span class="fx-rain"></span>
+    </div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <!-- Marca -->
@@ -1129,8 +1286,16 @@
     </section>
 
     <!-- ==================== CARTÃO DA CIDADE: MONUMENTO HISTÓRICO + CÓDIGO POSTAL (CEP) ==================== -->
-    <section id="cidade-monumento-card" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <div id="city-monument-container" class="bg-white rounded-3xl border border-sand-300 shadow-sm overflow-hidden"></div>
+    <!-- IGREJA-MATRIZ-DESTAQUE-16-12: cartao da cidade/igreja em destaque,
+         logo antes do Conheca a cidade e de Categorias, sem repetir. -->
+    <section id="cidade-monumento-card" aria-label="Igreja Matriz e cartão da cidade" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-2">
+      <div id="city-monument-container" class="bg-white rounded-3xl border-2 border-terracotta-500/40 shadow-md overflow-hidden min-h-[15rem]">
+        <div class="p-5 sm:p-6">
+          <p class="text-[11px] font-extrabold uppercase tracking-widest text-terracotta-600">⛪ Cartão da cidade • Turmalina-MG</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900 mt-1">Igreja Matriz de Nossa Senhora da Piedade</h2>
+          <p class="text-xs sm:text-sm text-charcoal-800/80 mt-2">Referência cultural e regional na BR-367. Logo abaixo fica o “Conheça Turmalina-MG”.</p>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== CONHEÇA TURMALINA-MG (conteúdo público, 16/12) ==================== -->
@@ -3036,13 +3201,32 @@
         monument: `Praça da Matriz — ${cityName}`,
         desc: "Município do Vale do Jequitinhonha."
       };
-      const ov = state.settings.cityOverrides[cityName] || {};
-      const approvedPhoto = state.reports.find((r) => r.targetType === "Foto do Monumento" && r.city === cityName && r.status === "aprovado");
+      /* IGREJA-MATRIZ-DESTAQUE-16-12: nao perder a foto que a Adellia
+         ja colocou/aprovou por diferenca de escrita da cidade, do
+         status ou do nome do campo da imagem. */
+      const cityKey = (value) => String(value || "")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase().replace(/\s*-\s*mg\s*$/, "").trim();
+      const overrides = state.settings.cityOverrides || {};
+      const ov = overrides[cityName]
+        || Object.entries(overrides).find(([name]) => cityKey(name) === cityKey(cityName))?.[1]
+        || {};
+      const approvedPhoto = (state.reports || [])
+        .filter((r) => {
+          const type = String(r.targetType || r._type || "").toLowerCase();
+          const status = String(r.status || "").toLowerCase();
+          return (type.includes("monumento") || type === "monument_photo")
+            && cityKey(r.city) === cityKey(cityName)
+            && ["aprovado", "aprovada", "publicado", "publicada"].includes(status)
+            && (r.imageUrl || r.url || r.photoUrl);
+        })
+        .sort((a, b) => Number(b.createdAt || b.updatedAt || 0) - Number(a.createdAt || a.updatedAt || 0))[0];
       return {
         ...base,
         cep: ov.cep || base.cep,
         monument: ov.monument || base.monument,
-        imageUrl: ov.imageUrl || approvedPhoto?.imageUrl || ""
+        imageUrl: ov.imageUrl || ov.url || ov.photoUrl
+          || approvedPhoto?.imageUrl || approvedPhoto?.url || approvedPhoto?.photoUrl || ""
       };
     }
 
@@ -3054,20 +3238,24 @@
       const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cityInfo.monument + " " + cityInfo.name)}`;
 
       const fallbackSVG = `
-        <svg viewBox="0 0 400 220" class="w-full h-full object-cover bg-gradient-to-br from-sand-200 via-sand-100 to-terracotta-500/20">
+        <svg viewBox="0 0 400 220" role="img" aria-label="Ilustração de igreja" class="w-full h-full object-cover bg-gradient-to-br from-sand-200 via-sand-100 to-terracotta-500/20">
           <rect width="400" height="220" fill="#F5EFE6"/>
           <circle cx="330" cy="48" r="22" fill="#D98A2B" opacity="0.35"/>
-          <path d="M0 175 Q110 140 220 170 T400 160 L400 220 L0 220 Z" fill="#D6C4A5"/>
-          <rect x="155" y="75" width="90" height="105" rx="4" fill="#FAF7F2" stroke="#9E422B" stroke-width="2.5"/>
-          <polygon points="150,75 200,32 250,75" fill="#C2593F"/>
-          <rect x="192" y="14" width="16" height="22" fill="#9E422B"/>
-          <path d="M186 180 L186 142 A14 14 0 0 1 214 142 L214 180 Z" fill="#7D3220"/>
+          <path d="M0 178 Q110 142 220 172 T400 162 L400 220 L0 220 Z" fill="#D6C4A5"/>
+          <rect x="132" y="92" width="136" height="90" rx="4" fill="#FAF7F2" stroke="#9E422B" stroke-width="2.5"/>
+          <polygon points="124,94 200,48 276,94" fill="#C2593F"/>
+          <rect x="178" y="38" width="44" height="62" rx="3" fill="#FAF7F2" stroke="#9E422B" stroke-width="2.5"/>
+          <polygon points="172,40 200,16 228,40" fill="#9E422B"/>
+          <path d="M200 2 V18 M193 9 H207" stroke="#7D3220" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="200" cy="64" r="10" fill="#F3D194" stroke="#9E422B" stroke-width="2"/>
+          <path d="M184 182 L184 138 A16 16 0 0 1 216 138 L216 182 Z" fill="#7D3220"/>
+          <path d="M146 182 L146 146 A10 10 0 0 1 166 146 L166 182 Z M234 182 L234 146 A10 10 0 0 1 254 146 L254 182 Z" fill="#E8D9BE" stroke="#9E422B" stroke-width="1.6"/>
         </svg>
       `;
 
       container.innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12">
-          <div class="lg:col-span-5 h-52 sm:h-60 relative bg-sand-200 overflow-hidden">
+          <div class="lg:col-span-6 h-64 sm:h-72 relative bg-sand-200 overflow-hidden">
             <button type="button" onclick="openMonumentPhoto()" aria-label="Abrir foto do monumento" class="block w-full h-full cursor-pointer">
             ${cityInfo.imageUrl
               ? `<img loading="lazy" decoding="async" src="${escapeHTML(cityInfo.imageUrl)}" alt="${escapeHTML(cityInfo.monument)}" class="w-full h-full object-cover" />`
@@ -3079,18 +3267,19 @@
               <i class="fa-solid fa-landmark text-ochre-500 mr-1"></i>${escapeHTML(cityInfo.micro)}
             </span>
           </div>
-          <div class="lg:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="lg:col-span-6 p-5 sm:p-6 flex flex-col justify-between gap-4">
             <div>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-charcoal-900">${escapeHTML(cityInfo.name)}</h2>
+              <p class="text-[11px] font-extrabold uppercase tracking-widest text-terracotta-600">⛪ Cartão da cidade • ${escapeHTML(cityInfo.name)}</p>
+              <div class="flex flex-wrap items-start justify-between gap-2 mt-1">
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight text-charcoal-900">${escapeHTML(cityInfo.monument)}</h2>
                 <button type="button" onclick="copyTextToClipboard('${escapeHTML(cityInfo.cep)}', 'CEP de ${escapeHTML(cityInfo.name)}')" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-terracotta-500 hover:text-white border border-sand-300 text-xs font-extrabold text-charcoal-900 transition flex items-center gap-1.5">
                   <i class="fa-solid fa-envelopes-bulk text-terracotta-500"></i>
                   <span>CEP: ${escapeHTML(cityInfo.cep)}</span>
                   <i class="fa-regular fa-copy text-[11px]"></i>
                 </button>
               </div>
-              <p class="text-xs sm:text-sm font-bold text-terracotta-700 mt-1.5">
-                <i class="fa-solid fa-church mr-1.5"></i>Monumento / Matriz${(cityPage.status === "aprovada" || cityPage.status === "publicada") ? "" : " (referência em conferência)"}: ${escapeHTML(cityInfo.monument)}
+              <p class="text-xs sm:text-sm font-bold text-terracotta-700 mt-2">
+                <i class="fa-solid fa-church mr-1.5"></i>${escapeHTML(cityInfo.name)}${(cityPage.status === "aprovada" || cityPage.status === "publicada") ? "" : " • referência em conferência"}
               </p>
               <p class="text-xs text-charcoal-800/80 mt-1.5">${(cityPage.status === "nao-iniciada" || cityPage.status === "pesquisando") ? `Página de ${escapeHTML(cityInfo.name)} em construção: pesquisando com moradores e fontes locais, sem inventar história, festa ou foto.` : escapeHTML(cityInfo.desc)}</p>
               <p class="text-[11px] font-bold text-terracotta-700 mt-1.5">${escapeHTML(cityPageStatusText(cityPage))}</p>
