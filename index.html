@@ -236,7 +236,263 @@
     img { max-width: 100%; }
     #portal-offline-banner { position: fixed; left: 12px; right: 12px; bottom: 92px; z-index: 120; }
   </style>
-<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIlBvcnRhbCBCUi0zNjciLCAic2hvcnRfbmFtZSI6ICJCUi0zNjciLCAic3RhcnRfdXJsIjogIi4iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgImJhY2tncm91bmRfY29sb3IiOiAiI2ZmZmZmZiIsICJ0aGVtZV9jb2xvciI6ICIjYzI0MTBjIiwgImljb25zIjogW3sic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTAwIDEwMCclM0UlM0NyZWN0IHdpZHRoPScxMDAnIGhlaWdodD0nMTAwJyByeD0nMjAnIGZpbGw9JyUyM2MyNDEwYycvJTNFJTNDdGV4dCB4PSc1MCcgeT0nNjInIGZvbnQtc2l6ZT0nMzgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGZpbGw9J3doaXRlJyBmb250LWZhbWlseT0nQXJpYWwnIGZvbnQtd2VpZ2h0PSdib2xkJyUzRTM2NyUzQy90ZXh0JTNFJTNDL3N2ZyUzRSIsICJzaXplcyI6ICJhbnkiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIn1dfQ=="><meta name="theme-color" content="#c2410c"></head>
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIlBvcnRhbCBCUi0zNjciLCAic2hvcnRfbmFtZSI6ICJCUi0zNjciLCAic3RhcnRfdXJsIjogIi4iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgImJhY2tncm91bmRfY29sb3IiOiAiI2ZmZmZmZiIsICJ0aGVtZV9jb2xvciI6ICIjYzI0MTBjIiwgImljb25zIjogW3sic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTAwIDEwMCclM0UlM0NyZWN0IHdpZHRoPScxMDAnIGhlaWdodD0nMTAwJyByeD0nMjAnIGZpbGw9JyUyM2MyNDEwYycvJTNFJTNDdGV4dCB4PSc1MCcgeT0nNjInIGZvbnQtc2l6ZT0nMzgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGZpbGw9J3doaXRlJyBmb250LWZhbWlseT0nQXJpYWwnIGZvbnQtd2VpZ2h0PSdib2xkJyUzRTM2NyUzQy90ZXh0JTNFJTNDL3N2ZyUzRSIsICJzaXplcyI6ICJhbnkiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIn1dfQ=="><meta name="theme-color" content="#c2410c">
+  <!-- MODO-ESCURO-CLARO-16-12: escolha claro/escuro salva no aparelho.
+       Roda no <head>, antes do corpo, pra nao piscar a tela errada.
+       Primeira visita: respeita o modo do celular (prefers-color-scheme). -->
+  <script>
+    (function () {
+      var KEY = "PORTAL_BR367_THEME";
+      function savedTheme() {
+        try { var v = localStorage.getItem(KEY); return (v === "dark" || v === "light") ? v : null; }
+        catch (e) { return null; }
+      }
+      function systemTheme() {
+        try { return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
+        catch (e) { return "light"; }
+      }
+      function applyTheme(theme) {
+        var dark = theme === "dark";
+        var root = document.documentElement;
+        root.setAttribute("data-theme", dark ? "dark" : "light");
+        if (dark) { root.classList.add("portal-dark"); } else { root.classList.remove("portal-dark"); }
+        root.style.colorScheme = dark ? "dark" : "light";
+        var metas = document.querySelectorAll('meta[name="theme-color"]');
+        for (var i = 0; i < metas.length; i++) {
+          metas[i].setAttribute("content", dark ? "#17100B" : "#c2410c");
+        }
+        var btn = document.getElementById("portal-theme-toggle");
+        if (btn) {
+          btn.setAttribute("aria-pressed", dark ? "true" : "false");
+          btn.setAttribute("aria-label", dark ? "Mudar para o modo claro" : "Mudar para o modo escuro");
+          btn.setAttribute("title", dark ? "Mudar para o modo claro" : "Mudar para o modo escuro");
+          var label = document.getElementById("portal-theme-toggle-label");
+          if (label) label.textContent = dark ? "Modo claro" : "Modo escuro";
+          var icon = document.getElementById("portal-theme-toggle-icon");
+          if (icon) icon.textContent = dark ? "\u2600\uFE0F" : "\uD83C\uDF19";
+        }
+        return dark ? "dark" : "light";
+      }
+      window.portalCurrentTheme = applyTheme(savedTheme() || systemTheme());
+      window.togglePortalTheme = function () {
+        var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        window.portalCurrentTheme = applyTheme(next);
+        try { localStorage.setItem(KEY, next); } catch (e) {}
+      };
+      document.addEventListener("DOMContentLoaded", function () {
+        applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+        if (window.requestAnimationFrame) {
+          window.requestAnimationFrame(function () {
+            document.documentElement.classList.add("portal-theme-ready");
+          });
+        }
+      });
+      try {
+        var mq = window.matchMedia("(prefers-color-scheme: dark)");
+        var onSystemChange = function (ev) {
+          if (!savedTheme()) window.portalCurrentTheme = applyTheme(ev.matches ? "dark" : "light");
+        };
+        if (mq.addEventListener) mq.addEventListener("change", onSystemChange);
+        else if (mq.addListener) mq.addListener(onSystemChange);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    /* Botao claro/escuro na faixa do topo (vale pros dois modos) */
+    #portal-theme-toggle {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .3rem .8rem; border-radius: 999px !important;
+      border: 1px solid rgba(255, 178, 94, .65);
+      background: rgba(255, 247, 234, .12); color: #FFF7EA;
+      font-weight: 700; line-height: 1.2; cursor: pointer;
+    }
+    #portal-theme-toggle:hover { background: rgba(255, 247, 234, .24); color: #FFB25E; }
+    #portal-theme-toggle-icon { font-size: 13px; line-height: 1; }
+    html.portal-theme-ready body,
+    html.portal-theme-ready .bg-white,
+    html.portal-theme-ready .clay-card,
+    html.portal-theme-ready .portal-tab-panel {
+      transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html.portal-theme-ready body,
+      html.portal-theme-ready .bg-white,
+      html.portal-theme-ready .clay-card,
+      html.portal-theme-ready .portal-tab-panel { transition: none; }
+    }
+
+    /* ===== MODO ESCURO: paleta do site adaptada (marrom/terracota/areia) =====
+       O modo claro nao muda nada: tudo abaixo so vale com .portal-dark. */
+    html.portal-dark { color-scheme: dark; background-color: #17100B; }
+    html.portal-dark body {
+      background: linear-gradient(180deg, #1D130C 0%, #17100B 320px, #1A110A 100%) !important;
+      color: #FFF3E0 !important;
+    }
+    html.portal-dark ::selection { background: #C2593F; color: #FFFFFF; }
+    html.portal-dark hr { border-color: #543D2A !important; }
+
+    /* superficies claras viram marrom escuro */
+    html.portal-dark .bg-white { background-color: #2A1D14 !important; }
+    html.portal-dark .bg-sand-50 { background-color: #241811 !important; }
+    html.portal-dark .bg-sand-50\/95 { background-color: rgba(36, 24, 17, .95) !important; }
+    html.portal-dark .bg-sand-100 { background-color: #2E2015 !important; }
+    html.portal-dark .bg-sand-100\/95 { background-color: rgba(46, 32, 21, .95) !important; }
+    html.portal-dark .bg-sand-200 { background-color: #3A2A1C !important; }
+    html.portal-dark .hover\:bg-sand-100:hover { background-color: #3A2A1C !important; }
+    html.portal-dark .hover\:bg-sand-200:hover { background-color: #46331F !important; }
+    html.portal-dark .clay-card {
+      background: linear-gradient(150deg, #322216 0%, #2A1D14 58%, #241811 100%) !important;
+      border-top-color: #E4572E !important;
+    }
+    html.portal-dark main .bg-white.rounded-3xl,
+    html.portal-dark main .clay-card {
+      border-color: #543D2A !important;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, .45), 0 3px 10px rgba(0, 0, 0, .35) !important;
+    }
+    html.portal-dark .portal-search-pill { box-shadow: inset 0 2px 8px rgba(0,0,0,.45), 0 8px 20px rgba(0,0,0,.35); }
+    html.portal-dark .portal-tab { background: #2E2015; color: #F3E6CF; border-color: #543D2A; }
+    html.portal-dark .portal-tab:hover { background: #3A2A1C; }
+    html.portal-dark .portal-tab.is-active {
+      background: linear-gradient(90deg, #C2593F 0%, #E4572E 100%);
+      color: #FFFFFF; border-color: #E4572E;
+    }
+    html.portal-dark .portal-tab-panel { background: #241811; border-color: #543D2A; }
+    html.portal-dark .portal-tab-panel h3 { color: #FFF3E0; }
+    html.portal-dark .portal-subcat {
+      background: #2A1D14; color: #F3E6CF; border-color: #543D2A;
+      box-shadow: 0 3px 9px rgba(0,0,0,.35);
+    }
+    html.portal-dark .portal-subcat:hover { background: #3A2A1C; }
+    html.portal-dark header.portal-main-header nav a {
+      background: #3A2A1C !important; color: #FFF7EA !important; border-color: #6B4A2E !important;
+    }
+    html.portal-dark header.portal-main-header nav a:hover {
+      background: #46331F !important; color: #FFB25E !important;
+    }
+    html.portal-dark .bg-charcoal-900 { background-color: #4A2A18 !important; }
+    html.portal-dark .bg-charcoal-900\/75 { background-color: rgba(10, 6, 3, .78) !important; }
+    html.portal-dark .bg-charcoal-900\/80 { background-color: rgba(10, 6, 3, .82) !important; }
+    html.portal-dark .bg-charcoal-900\/85 { background-color: rgba(10, 6, 3, .87) !important; }
+    html.portal-dark .bg-charcoal-900\/90 { background-color: rgba(10, 6, 3, .9) !important; }
+    html.portal-dark .bg-charcoal-800\/80 { background-color: rgba(20, 13, 8, .85) !important; }
+    html.portal-dark footer { background: linear-gradient(180deg, #241610 0%, #120B06 100%) !important; }
+
+    /* textos escuros viram areia clara (letra nunca sumida) */
+    html.portal-dark .text-charcoal-900 { color: #FFF3E0 !important; }
+    html.portal-dark .text-charcoal-800 { color: #F7E8D2 !important; }
+    html.portal-dark .text-charcoal-800\/85 { color: #F0DEC4 !important; }
+    html.portal-dark .text-charcoal-800\/80 { color: #EDD8BC !important; }
+    html.portal-dark .text-charcoal-800\/75 { color: #E9D2B2 !important; }
+    html.portal-dark .text-charcoal-800\/70 { color: #E5CBA8 !important; }
+    html.portal-dark .text-charcoal-800\/60 { color: #DEC39C !important; }
+    html.portal-dark .text-charcoal-800\/50 { color: #D8BA90 !important; }
+    html.portal-dark .text-charcoal-800\/40 { color: #D2B184 !important; }
+    html.portal-dark .hover\:text-charcoal-900:hover { color: #FFB25E !important; }
+    html.portal-dark .text-terracotta-500,
+    html.portal-dark .text-terracotta-600,
+    html.portal-dark .text-terracotta-700 { color: #FFA07A !important; }
+    html.portal-dark .hover\:text-terracotta-600:hover { color: #FFB25E !important; }
+    html.portal-dark .text-ochre-500,
+    html.portal-dark .text-ochre-600 { color: #FFB25E !important; }
+    html.portal-dark .text-sand-300,
+    html.portal-dark .text-sand-400 { color: #DEC39C !important; }
+
+    /* bordas areia viram marrom visivel */
+    html.portal-dark .border-sand-100 { border-color: #46331F !important; }
+    html.portal-dark .border-sand-200 { border-color: #543D2A !important; }
+    html.portal-dark .border-sand-200\/70 { border-color: rgba(107, 74, 46, .7) !important; }
+    html.portal-dark .border-sand-300 { border-color: #6B4A2E !important; }
+    html.portal-dark .border-sand-400\/30 { border-color: rgba(214, 196, 165, .35) !important; }
+    html.portal-dark .border-charcoal-800 { border-color: #8A6238 !important; }
+    html.portal-dark .border-terracotta-500\/30,
+    html.portal-dark .border-terracotta-500\/40 { border-color: rgba(255, 160, 122, .5) !important; }
+    html.portal-dark .border-ochre-500\/40,
+    html.portal-dark .border-ochre-500\/50 { border-color: rgba(255, 178, 94, .55) !important; }
+
+    /* avisos coloridos: fundo escuro tingido + letra clara */
+    html.portal-dark .bg-amber-50 { background-color: #3A2A10 !important; }
+    html.portal-dark .bg-amber-100 { background-color: #463311 !important; }
+    html.portal-dark .hover\:bg-amber-100:hover { background-color: #543D14 !important; }
+    html.portal-dark .bg-amber-400\/20 { background-color: rgba(217, 138, 43, .25) !important; }
+    html.portal-dark .text-amber-700,
+    html.portal-dark .text-amber-800,
+    html.portal-dark .text-amber-900 { color: #FFCF99 !important; }
+    html.portal-dark .text-amber-200 { color: #FFE3B8 !important; }
+    html.portal-dark .border-amber-200,
+    html.portal-dark .border-amber-300 { border-color: #8A6238 !important; }
+    html.portal-dark .border-amber-300\/40 { border-color: rgba(217, 138, 43, .5) !important; }
+    html.portal-dark .bg-emerald-50 { background-color: #0E2E22 !important; }
+    html.portal-dark .bg-emerald-100 { background-color: #123B2C !important; }
+    html.portal-dark .bg-emerald-500\/20 { background-color: rgba(16, 185, 129, .22) !important; }
+    html.portal-dark .text-emerald-600,
+    html.portal-dark .text-emerald-700,
+    html.portal-dark .text-emerald-800,
+    html.portal-dark .text-emerald-900 { color: #6EE7B7 !important; }
+    html.portal-dark .text-emerald-300,
+    html.portal-dark .text-emerald-400,
+    html.portal-dark .text-emerald-100 { color: #A7F3D0 !important; }
+    html.portal-dark .border-emerald-200 { border-color: #1F5C44 !important; }
+    html.portal-dark .border-emerald-600\/40 { border-color: rgba(110, 231, 183, .45) !important; }
+    html.portal-dark .bg-red-50 { background-color: #3A1712 !important; }
+    html.portal-dark .bg-red-100 { background-color: #471D16 !important; }
+    html.portal-dark .hover\:bg-red-100:hover { background-color: #57241B !important; }
+    html.portal-dark .text-red-600,
+    html.portal-dark .text-red-700,
+    html.portal-dark .text-red-800 { color: #FCA5A5 !important; }
+    html.portal-dark .border-red-200 { border-color: #7F2D22 !important; }
+    html.portal-dark .border-red-400 { border-color: #B4533F !important; }
+    html.portal-dark .bg-orange-50 { background-color: #3A2110 !important; }
+    html.portal-dark .hover\:bg-orange-100:hover { background-color: #54300F !important; }
+    html.portal-dark .text-orange-700,
+    html.portal-dark .text-orange-800 { color: #FDBA74 !important; }
+    html.portal-dark .border-orange-200 { border-color: #8A4B1F !important; }
+    html.portal-dark .bg-blue-100 { background-color: #17293F !important; }
+    html.portal-dark .text-blue-800 { color: #93C5FD !important; }
+    html.portal-dark .bg-slate-200 { background-color: #334155 !important; }
+    html.portal-dark .text-slate-700 { color: #E2E8F0 !important; }
+    html.portal-dark .bg-yellow-100 { background-color: #3F3410 !important; }
+    html.portal-dark .text-yellow-800 { color: #FDE68A !important; }
+    html.portal-dark .bg-cyan-100 { background-color: #0E3038 !important; }
+    html.portal-dark .text-cyan-800 { color: #67E8F9 !important; }
+    html.portal-dark .bg-rose-100 { background-color: #3F1622 !important; }
+    html.portal-dark .text-rose-800 { color: #FDA4AF !important; }
+    html.portal-dark .bg-indigo-100 { background-color: #232344 !important; }
+    html.portal-dark .text-indigo-800 { color: #A5B4FC !important; }
+    html.portal-dark .bg-ochre-500\/20 { background-color: rgba(217, 138, 43, .28) !important; }
+    html.portal-dark .bg-terracotta-500\/10 { background-color: rgba(228, 87, 46, .16) !important; }
+    html.portal-dark .bg-terracotta-500\/15 { background-color: rgba(228, 87, 46, .22) !important; }
+    html.portal-dark .bg-terracotta-500\/20 { background-color: rgba(228, 87, 46, .28) !important; }
+
+    /* botoes coloridos: um tom mais fundo pra letra branca ler bem */
+    html.portal-dark .bg-terracotta-500 { background-color: #B04A30 !important; }
+    html.portal-dark .bg-terracotta-600 { background-color: #9E422B !important; }
+    html.portal-dark .hover\:bg-terracotta-500:hover { background-color: #C2593F !important; }
+    html.portal-dark .hover\:bg-terracotta-600:hover { background-color: #B04A30 !important; }
+    html.portal-dark .bg-ochre-500,
+    html.portal-dark .bg-ochre-600 { background-color: #B86E19 !important; }
+    html.portal-dark .hover\:bg-ochre-500:hover { background-color: #D98A2B !important; }
+    html.portal-dark .bg-amber-600 { background-color: #B45309 !important; }
+    html.portal-dark .bg-emerald-600 { background-color: #047857 !important; }
+    html.portal-dark .bg-emerald-700,
+    html.portal-dark .bg-emerald-800 { background-color: #065F46 !important; }
+
+    /* formularios, modais e admin (mesmas classes acima) */
+    html.portal-dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    html.portal-dark select,
+    html.portal-dark textarea {
+      background-color: #1E140D !important;
+      color: #FFF3E0 !important;
+      border-color: #6B4A2E !important;
+      color-scheme: dark;
+    }
+    html.portal-dark input::placeholder,
+    html.portal-dark textarea::placeholder { color: #C9A87C !important; opacity: 1; }
+    html.portal-dark input[type="checkbox"],
+    html.portal-dark input[type="radio"] { accent-color: #E4572E; }
+    html.portal-dark option { background-color: #2A1D14; color: #FFF3E0; }
+    html.portal-dark #portal-offline-banner { color: #FFF3E0; }
+  </style>
+</head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
   <!-- ==================== FAIXA SUPERIOR: LANÇAMENTO & ATALHOS ==================== -->
@@ -249,6 +505,11 @@
       </div>
       <div class="flex items-center gap-3 ml-auto">
         
+        <button type="button" id="portal-theme-toggle" onclick="togglePortalTheme()" aria-pressed="false" aria-label="Mudar para o modo escuro" title="Mudar para o modo escuro">
+          <span id="portal-theme-toggle-icon" aria-hidden="true">🌙</span>
+          <span id="portal-theme-toggle-label">Modo escuro</span>
+        </button>
+        <span class="text-sand-400">|</span>
         <button type="button" onclick="triggerInstallApp()" class="hover:text-ochre-500 transition font-semibold flex items-center gap-1">
           <i class="fa-solid fa-download text-ochre-500"></i>
           <span>Instalar App</span>
