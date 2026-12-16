@@ -491,6 +491,48 @@
     html.portal-dark input[type="radio"] { accent-color: #E4572E; }
     html.portal-dark option { background-color: #2A1D14; color: #FFF3E0; }
     html.portal-dark #portal-offline-banner { color: #FFF3E0; }
+
+    /* ===== TOPO-SEGUIDORES-STORIES-16-12: seguidores no topo, destaque por horario, foto de evento ===== */
+    .portal-followers-top { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.45rem; }
+    .portal-followers-top .portal-followers-pill {
+      display:inline-flex; align-items:center; gap:.35rem;
+      padding:.28rem .7rem; border-radius:999px;
+      background:#FFF7EA; border:1px solid rgba(194,89,63,.45);
+      color:#7D3220; font-size:11px; font-weight:800; line-height:1.25;
+    }
+    .portal-followers-top .portal-followers-pill strong { color:#9E422B; font-size:13px; }
+    html.portal-dark .portal-followers-top .portal-followers-pill {
+      background:#3A2A1C !important; border-color:rgba(255,160,122,.55) !important; color:#FFF3E0 !important;
+    }
+    html.portal-dark .portal-followers-top .portal-followers-pill strong { color:#FFB25E !important; }
+    header.portal-main-header nav a.portal-horario-destaque {
+      background:linear-gradient(90deg,#C2593F 0%,#E4572E 100%) !important;
+      color:#FFFFFF !important; border-color:#9E422B !important;
+      box-shadow:0 4px 14px rgba(194,89,63,.45);
+    }
+    header.portal-main-header nav a.portal-horario-destaque::after {
+      content:"agora"; margin-left:.45rem; padding:.05rem .45rem; border-radius:999px;
+      background:#FFF7EA; color:#9E422B; font-size:10px; font-weight:900; text-transform:uppercase;
+    }
+    html.portal-dark header.portal-main-header nav a.portal-horario-destaque {
+      background:linear-gradient(90deg,#B04A30 0%,#C2593F 100%) !important; color:#FFFFFF !important;
+      border-color:#FFA07A !important;
+    }
+    .portal-event-photo-placeholder {
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.3rem;
+      min-height:7.5rem; padding:1rem; text-align:center;
+      background:linear-gradient(150deg,#F5EFE6 0%,#EFE3D2 100%);
+      border-bottom:1px dashed rgba(194,89,63,.5); color:#7D3220;
+      font-size:11px; font-weight:700;
+    }
+    .portal-event-photo-placeholder .portal-event-photo-icon { font-size:26px; line-height:1; }
+    html.portal-dark .portal-event-photo-placeholder {
+      background:linear-gradient(150deg,#2E2015 0%,#241811 100%) !important; color:#F0DEC4 !important;
+      border-bottom-color:rgba(255,160,122,.5) !important;
+    }
+    .portal-photo-credit { font-size:10px; color:rgba(60,40,25,.72); padding:.3rem .9rem 0; }
+    html.portal-dark .portal-photo-credit { color:#DEC39C !important; }
+    .portal-photo-credit a { text-decoration:underline; font-weight:700; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
@@ -538,6 +580,11 @@
             <p class="text-[11px] sm:text-xs font-medium text-charcoal-800/80">Tudo o que movimenta o Vale!</p>
             <p id="portal-clock" class="text-sm sm:text-2xl font-extrabold text-terracotta-700 leading-tight"></p>
             <p class="mt-1.5"><span id="portal-weather" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sand-200 border border-terracotta-500/30 text-[11px] sm:text-xs font-bold text-charcoal-800"></span></p>
+            <!-- TOPO-SEGUIDORES-STORIES-16-12: total do Portal + cidade selecionada, bem no topo -->
+            <p class="portal-followers-top" aria-live="polite">
+              <span class="portal-followers-pill">👥 <strong id="portal-followers-total">0</strong> seguidores no Portal</span>
+              <span class="portal-followers-pill">📍 <strong id="city-followers-count">0</strong> seguindo <span class="city-name-label">Turmalina-MG</span></span>
+            </p>
           </div>
         </a>
 
@@ -566,8 +613,8 @@
       <!-- Navegação Rápida -->
       <nav class="mt-2 pt-2 border-t border-sand-200 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-bold">
         <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-white border border-emerald-600/40 text-emerald-700 whitespace-nowrap transition"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#22ff66;animation:portalBlink .7s infinite alternate"></span><style>@keyframes portalBlink{from{opacity:1;transform:scale(1)}to{opacity:.25;transform:scale(1.5)}}</style> Aberto agora</a>
-        <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">🍽️ Onde almoçar</a>
-        <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">🍕 Pedir um lanche/pizza</a>
+        <a href="#onde-comer" id="nav-onde-almocar" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">🍽️ Onde almoçar</a>
+        <a href="#onde-comer" id="nav-lanche-pizza" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">🍕 Pedir um lanche/pizza</a>
         <a href="#agenda-eventos" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">🎉 O que tá tendo na cidade</a>
         <a href="#artesanato-vale" class="px-3 py-1.5 rounded-xl bg-terracotta-500 text-white whitespace-nowrap transition">🏺 Artesanato do Vale</a>
         <a href="#conheca-turmalina" id="nav-conheca-turmalina" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">📍 Conheça Turmalina</a>
@@ -625,6 +672,27 @@
       </div>
     </section>
 
+    <!-- ==================== STORIES FUNCIONAIS EM TELA CHEIA ==================== -->
+    <section id="stories-bar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-3">
+      <div class="bg-white rounded-3xl border border-sand-300 p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-terracotta-500 animate-pulse"></span>
+            <h2 class="font-display font-extrabold text-sm sm:text-base text-charcoal-900">
+              Stories ao Vivo — <span class="city-name-label text-terracotta-600">Turmalina-MG</span>
+            </h2>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <button type="button" onclick="openCreateStoryModal()" class="px-3 py-1.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-camera"></i>
+              <span>Adicionar Story</span>
+            </button>
+          </div>
+        </div>
+        <div id="stories-carousel" class="flex items-center gap-4 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+    </section>
+
     <!-- ==================== CARTÃO DA CIDADE: MONUMENTO HISTÓRICO + CÓDIGO POSTAL (CEP) ==================== -->
     <section id="cidade-monumento-card" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
       <div id="city-monument-container" class="bg-white rounded-3xl border border-sand-300 shadow-sm overflow-hidden"></div>
@@ -673,7 +741,7 @@
     <section id="receita-versiculo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
       <div class="clay-card border border-sand-300 rounded-3xl p-4 sm:p-6 shadow-sm">
         <img id="receita-dia-foto" class="portal-recipe-photo" alt="Foto da receita do dia" loading="lazy" />
-        <p class="text-[10px] text-charcoal-800/60 -mt-1 mb-2">Foto ilustrativa: Wikimedia Commons</p>
+        <p id="receita-dia-credito" class="text-[10px] text-charcoal-800/60 -mt-1 mb-2"></p>
         <h2 class="font-display font-extrabold text-lg sm:text-xl text-charcoal-900">🍲 Receita do dia</h2>
         <h3 id="receita-dia-titulo" class="font-bold text-terracotta-700 mt-2 text-sm sm:text-base"></h3>
         <p id="receita-dia-texto" class="text-xs sm:text-sm text-charcoal-800/85 mt-1.5"></p>
@@ -683,26 +751,6 @@
     <!-- ==================== BANNERS PROMOCIONAIS GERENCIÁVEIS ==================== -->
     <section id="portal-banners-slot" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 hidden"></section>
 
-    <!-- ==================== STORIES FUNCIONAIS EM TELA CHEIA ==================== -->
-    <section id="stories-bar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-3">
-      <div class="bg-white rounded-3xl border border-sand-300 p-4 sm:p-5 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-terracotta-500 animate-pulse"></span>
-            <h2 class="font-display font-extrabold text-sm sm:text-base text-charcoal-900">
-              Stories ao Vivo — <span class="city-name-label text-terracotta-600">Turmalina-MG</span>
-            </h2>
-          </div>
-          <div class="flex items-center gap-2 text-xs">
-            <button type="button" onclick="openCreateStoryModal()" class="px-3 py-1.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold transition flex items-center gap-1.5">
-              <i class="fa-solid fa-camera"></i>
-              <span>Adicionar Story</span>
-            </button>
-          </div>
-        </div>
-        <div id="stories-carousel" class="flex items-center gap-4 overflow-x-auto no-scrollbar pb-1"></div>
-      </div>
-    </section>
 
     <!-- ==================== 23 CATEGORIAS EXPANSÍVEIS, FILTROS PRÓPRIOS & ANÚNCIOS ==================== -->
     <section id="categorias-classificados" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -1631,6 +1679,14 @@
             <label id="pub-photos-label" class="font-bold text-charcoal-800 block mb-1">Fotos da Galeria (até 4 imagens)</label>
             <input type="file" id="pub-photos" accept="image/*" multiple class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" />
           </div>
+          <div id="pub-photo-credit-wrapper" class="hidden sm:col-span-2">
+            <label for="pub-photo-credit" class="font-bold text-charcoal-800 block mb-1">Crédito da foto do evento (quem tirou / fonte)</label>
+            <input type="text" id="pub-photo-credit" placeholder="Ex: Foto de Maria Silva, autorizada pela organização" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+            <label class="flex items-start gap-2 mt-2 font-semibold text-charcoal-800 cursor-pointer">
+              <input type="checkbox" id="pub-photo-authorized" class="mt-0.5" />
+              <span>Confirmo que a foto é minha ou autorizada para publicar no Portal. <!-- TOPO-SEGUIDORES-STORIES-16-12 --></span>
+            </label>
+          </div>
           <div>
             <label class="font-bold text-charcoal-800 block mb-1">Vídeo (URL)</label>
             <input type="url" id="pub-video-url" placeholder="https://..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
@@ -2129,15 +2185,15 @@
     ];
 
     const TURMALINA_TRADITIONAL_EVENTS = [
-      { title: "Festa de São Sebastião", period: "Janeiro", statusLabel: "Pendente confirmação oficial" },
-      { title: "Carnaval de Turmalina", period: "Fevereiro / Março", statusLabel: "Pendente confirmação oficial" },
-      { title: "Semana Santa & Tradições", period: "Março / Abril", statusLabel: "Pendente confirmação oficial" },
-      { title: "Festa do Trabalhador", period: "Maio", statusLabel: "Pendente confirmação oficial" },
-      { title: "Festa de Santo Antônio", period: "Junho", statusLabel: "Pendente confirmação oficial" },
-      { title: "Festur", period: "Julho", statusLabel: "Pendente confirmação oficial" },
-      { title: "Festa de Nossa Senhora do Rosário", period: "Agosto / Outubro", statusLabel: "Pendente confirmação oficial" },
-      { title: "Encontro Cultural & Artesanato", period: "Setembro / Novembro", statusLabel: "Pendente confirmação oficial" },
-      { title: "Natal & Réveillon", period: "Dezembro", statusLabel: "Pendente confirmação oficial" }
+      { title: "Festa de São Sebastião", period: "Janeiro", statusLabel: "Pendente confirmação oficial", foto: "", fotoCredito: "", fotoFonte: "" },
+      { title: "Carnaval de Turmalina", period: "Fevereiro / Março", statusLabel: "Pendente confirmação oficial", foto: "", fotoCredito: "", fotoFonte: "" },
+      { title: "Semana Santa & Tradições", period: "Março / Abril", statusLabel: "Pendente confirmação oficial", foto: "", fotoCredito: "", fotoFonte: "" },
+      { title: "Festa do Trabalhador", period: "Maio", statusLabel: "Pendente confirmação oficial", foto: "", fotoCredito: "", fotoFonte: "" },
+      { title: "Festa de Santo Antônio", period: "Junho", statusLabel: "Pendente confirmação oficial", foto: "", fotoCredito: "", fotoFonte: "" },
+      { title: "Festur", period: "Julho", statusLabel: "Pendente confirmação oficial", foto: "", fotoCredito: "", fotoFonte: "" },
+      { title: "Festa de Nossa Senhora do Rosário", period: "Agosto / Outubro", statusLabel: "Pendente confirmação oficial", foto: "", fotoCredito: "", fotoFonte: "" },
+      { title: "Encontro Cultural & Artesanato", period: "Setembro / Novembro", statusLabel: "Pendente confirmação oficial", foto: "", fotoCredito: "", fotoFonte: "" },
+      { title: "Natal & Réveillon", period: "Dezembro", statusLabel: "Pendente confirmação oficial", foto: "", fotoCredito: "", fotoFonte: "" }
     ];
 
     const PARTICIPANT_ROLES_CONFIG = {
@@ -2526,6 +2582,7 @@
       const rkCity = document.getElementById("rk-filter-city");
       if (rkCity) rkCity.value = cityName;
       renderAllPortalSections();
+      if (window.updatePortalTopFollowers) updatePortalTopFollowers(); /* TOPO-SEGUIDORES-STORIES-16-12 */
       renderCityPage(); /* MODELO-CIDADES-16-12 */
       if (window.loadPortalWeather) loadPortalWeather(cityName);
     };
@@ -2594,7 +2651,6 @@
               </p>
               <p class="text-xs text-charcoal-800/80 mt-1.5">${(cityPage.status === "nao-iniciada" || cityPage.status === "pesquisando") ? `Página de ${escapeHTML(cityInfo.name)} em construção: pesquisando com moradores e fontes locais, sem inventar história, festa ou foto.` : escapeHTML(cityInfo.desc)}</p>
               <p class="text-[11px] font-bold text-terracotta-700 mt-1.5">${escapeHTML(cityPageStatusText(cityPage))}</p>
-            <p class="text-xs font-extrabold text-charcoal-900 mt-2">👥 <span id="city-followers-count">${(window.portalFollowersByCity?.[cityInfo.name] || 0).toLocaleString("pt-BR")}</span> seguindo ${escapeHTML(cityInfo.name)} • <span id="portal-followers-total">${(window.portalFollowersTotal || 0).toLocaleString("pt-BR")}</span> seguindo o Portal todo</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-sand-200">
               <a href="${mapsUrl}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-xs font-bold transition">
@@ -2694,13 +2750,33 @@
     window.syncPortalItem = function (kind, item) { const t = PORTAL_SYNC_KINDS[kind]; if (t && item) supabaseAds("POST", { id: item.id, data: { _type: t, ...item } }); };
     window.deletePortalItem = function (id) { if (id) supabaseAds("DELETE", null, "?id=eq." + encodeURIComponent(id)); };
     window.portalFollowersByCity = {}; window.portalFollowersTotal = 0;
+    /* TOPO-SEGUIDORES-STORIES-16-12: numeros reais sincronizados, mostrados no topo */
+    window.updatePortalTopFollowers = function () {
+      const c = document.getElementById("city-followers-count");
+      if (c) c.textContent = ((window.portalFollowersByCity || {})[state.selectedCity] || 0).toLocaleString("pt-BR");
+      const t = document.getElementById("portal-followers-total");
+      if (t) t.textContent = (window.portalFollowersTotal || 0).toLocaleString("pt-BR");
+    };
     function applyPortalFollowers(rows) {
       const by = {}; let total = 0;
       rows.forEach((d) => { if (d && d._type === "portal_follow" && d.following) { total++; if (d.city) by[d.city] = (by[d.city] || 0) + 1; } });
       window.portalFollowersByCity = by; window.portalFollowersTotal = total;
-      const c = document.getElementById("city-followers-count"); if (c) c.textContent = (by[state.selectedCity] || 0).toLocaleString("pt-BR");
-      const t = document.getElementById("portal-followers-total"); if (t) t.textContent = total.toLocaleString("pt-BR");
+      window.updatePortalTopFollowers();
     }
+    /* TOPO-SEGUIDORES-STORIES-16-12: destaque por horario — de dia almoco, a noite lanche/pizza */
+    window.updateFoodTimeHighlight = function () {
+      const h = new Date().getHours();
+      const lunch = document.getElementById("nav-onde-almocar");
+      const night = document.getElementById("nav-lanche-pizza");
+      const isDay = h >= 5 && h < 18;
+      [[lunch, isDay], [night, !isDay]].forEach(([el, on]) => {
+        if (!el) return;
+        el.classList.toggle("portal-horario-destaque", Boolean(on));
+        if (on) { el.setAttribute("aria-current", "true"); el.title = "Destaque agora pelo horário"; }
+        else { el.removeAttribute("aria-current"); el.removeAttribute("title"); }
+      });
+    };
+    window.updateFoodTimeHighlight();
     async function loadSupabaseAds() {
       const rows = await supabaseAds("GET", null, "?select=*&order=created_at.desc");
       if (!Array.isArray(rows)) return;
@@ -2713,6 +2789,7 @@
       const pids = new Set(photos.map((a) => a.id));
       state.reports = photos.concat((state.reports || []).filter((r) => !pids.has(r.id)));
       applyPortalFollowers(all);
+      window.traditionalEventPhotos = {}; all.filter((a) => a._type === "traditional_event_photo" && a.title && a.url).forEach((a) => { window.traditionalEventPhotos[a.title] = a; }); /* TOPO-SEGUIDORES-STORIES-16-12 */
       [["portal_event", "events", "evento"], ["portal_food", "foodPlaces", "gastronomia"], ["portal_mobility", "mobilityDrivers", "mobilidade"], ["portal_emergency", "emergencyProviders", "socorro"]].forEach(([type, key, kind]) => {
         const remoteItems = all.filter((a) => a._type === type).map((a) => { const { _type, ...item } = a; return item; });
         const remoteIds = new Set(remoteItems.map((a) => a.id));
@@ -2731,17 +2808,17 @@
       if (state.isAdmin) renderAdminCentralModule();
     }
     loadSupabaseAds();
-    function updatePortalClock(){ const el=document.getElementById("portal-clock"); const h=new Date().getHours(); const greet=(h>=5&&h<12)?"Bom dia":(h>=12&&h<18)?"Boa tarde":"Boa noite"; const name=state.currentParticipant?.firstName?(" "+state.currentParticipant.firstName):""; const now=new Date(); if(el) el.textContent=greet+name+"! "+now.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})+" • "+now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); }
+    function updatePortalClock(){ const el=document.getElementById("portal-clock"); const h=new Date().getHours(); const greet=(h>=5&&h<12)?"Bom dia":(h>=12&&h<18)?"Boa tarde":"Boa noite"; const name=state.currentParticipant?.firstName?(" "+state.currentParticipant.firstName):""; const now=new Date(); if(el) el.textContent=greet+name+"! "+now.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})+" • "+now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); if(window.updateFoodTimeHighlight) updateFoodTimeHighlight(); }
     window.loadPortalWeather = function(cityName){ const el=document.getElementById("portal-weather"); if(!el) return; const city=(cityName||state.selectedCity||"Turmalina-MG"); el.textContent="🌡️ Clima em "+city+"…"; const nome=city.replace(/-MG$/,"").trim(); const cacheKey="PORTAL_WEATHER_"+nome; try{ const c=JSON.parse(localStorage.getItem(cacheKey)||"null"); if(c&&Date.now()-c.t<1800000){ el.textContent=c.txt; return; } }catch(e){} fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(nome)+"&count=1&language=pt&countryCode=BR").then(r=>r.json()).then(g=>{ const p=g.results&&g.results[0]; if(!p) throw 0; return fetch("https://api.open-meteo.com/v1/forecast?latitude="+p.latitude+"&longitude="+p.longitude+"&current=temperature_2m,weather_code,is_day"); }).then(r=>r.json()).then(d=>{ const c=d.current.weather_code, dia=d.current.is_day===1; const icon=c>=95?"⛈️":c>=51?"🌧️":c>=45?"🌫️":c>=3?"☁️":dia?"🌤️":"🌙"; const txt=icon+" "+Math.round(d.current.temperature_2m)+"°C em "+city; el.textContent=txt; try{ localStorage.setItem(cacheKey,JSON.stringify({t:Date.now(),txt})); }catch(e){} }).catch(()=>{ el.textContent="🌡️ Clima de "+city+" indisponível agora"; }); };
     updatePortalClock(); setInterval(updatePortalClock,60000); loadPortalWeather(state.selectedCity);
     const PORTAL_RECEITAS_DIA = [
-      { titulo: "Bolo de fubá da roça", foto: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Bolo_de_Fub%C3%A1.jpg/500px-Bolo_de_Fub%C3%A1.jpg", texto: "Bata 3 ovos, 1 xícara de açúcar, 1/2 xícara de óleo e 1 xícara de leite. Misture 2 xícaras de fubá, 1 xícara de farinha e 1 colher de fermento. Asse em forma untada a 180°C por uns 35 minutos, até dourar." },
-      { titulo: "Mandioca cozida com manteiga", foto: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/The_cooked_cassava_in_a_basin_after_being_removed_from_the_hot_pot.jpg/500px-The_cooked_cassava_in_a_basin_after_being_removed_from_the_hot_pot.jpg", texto: "Descasque e corte a mandioca, cozinhe em água com sal até ficar macia. Escorra, passe manteiga por cima e sirva quentinha. Simples e com gosto de casa." },
-      { titulo: "Angu com couve refogada", foto: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Angu_%C3%A0_mineira.jpg/500px-Angu_%C3%A0_mineira.jpg", texto: "Dissolva 1 xícara de fubá em água fria, junte a 4 xícaras de água fervendo com sal e mexa até engrossar. Refogue couve fatiada no alho e sirva por cima do angu." },
-      { titulo: "Feijão tropeiro simples", foto: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Feij%C3%A3o_tropeiro.jpg/500px-Feij%C3%A3o_tropeiro.jpg", texto: "Cozinhe o feijão sem desmanchar e escorra. Frite bacon e linguiça, junte cebola, alho, o feijão, farinha de mandioca aos poucos e couve fatiada. Acerte o sal e sirva." },
-      { titulo: "Canjiquinha com costelinha", foto: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Canjiquinha_em_Coronel_Fabriciano_MG.JPG/500px-Canjiquinha_em_Coronel_Fabriciano_MG.JPG", texto: "Refogue a costelinha até dourar, junte cebola, alho e tomate. Acrescente a canjiquinha lavada e água quente, cozinhando e mexendo até ficar cremosa. Cheiro-verde no final." },
-      { titulo: "Frango caipira com quiabo", foto: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Brunswick_stew.jpg/500px-Brunswick_stew.jpg", texto: "Doure o frango temperado, junte cebola, alho e tomate e cozinhe com pouca água. No final, coloque o quiabo cortado e deixe só murchar, pra não babar. Sirva com arroz branco." },
-      { titulo: "Biscoito de polvilho assado", foto: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Biscoito_de_Polvilho.jpg/500px-Biscoito_de_Polvilho.jpg", texto: "Escalde 2 xícaras de polvilho com 1/2 xícara de leite quente com óleo e sal. Junte 1 ovo, amasse, modele palitinhos e asse a 200°C até crescer e dourar levemente." }
+      { titulo: "Bolo de fubá da roça", foto: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Bolo_de_Fub%C3%A1.jpg/500px-Bolo_de_Fub%C3%A1.jpg", credito: "Foto real do prato: Wikimedia Commons (arquivo Bolo de Fubá.jpg, licença livre)", fonte: "https://commons.wikimedia.org/wiki/File:Bolo_de_Fubá.jpg", texto: "Bata 3 ovos, 1 xícara de açúcar, 1/2 xícara de óleo e 1 xícara de leite. Misture 2 xícaras de fubá, 1 xícara de farinha e 1 colher de fermento. Asse em forma untada a 180°C por uns 35 minutos, até dourar." },
+      { titulo: "Mandioca cozida com manteiga", foto: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/The_cooked_cassava_in_a_basin_after_being_removed_from_the_hot_pot.jpg/500px-The_cooked_cassava_in_a_basin_after_being_removed_from_the_hot_pot.jpg", credito: "Foto real do prato: Wikimedia Commons (mandioca cozida, licença livre)", fonte: "https://commons.wikimedia.org/wiki/File:The_cooked_cassava_in_a_basin_after_being_removed_from_the_hot_pot.jpg", texto: "Descasque e corte a mandioca, cozinhe em água com sal até ficar macia. Escorra, passe manteiga por cima e sirva quentinha. Simples e com gosto de casa." },
+      { titulo: "Angu com couve refogada", foto: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Angu_%C3%A0_mineira.jpg/500px-Angu_%C3%A0_mineira.jpg", credito: "Foto real do prato: Wikimedia Commons (arquivo Angu à mineira.jpg, licença livre)", fonte: "https://commons.wikimedia.org/wiki/File:Angu_à_mineira.jpg", texto: "Dissolva 1 xícara de fubá em água fria, junte a 4 xícaras de água fervendo com sal e mexa até engrossar. Refogue couve fatiada no alho e sirva por cima do angu." },
+      { titulo: "Feijão tropeiro simples", foto: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Feij%C3%A3o_tropeiro.jpg/500px-Feij%C3%A3o_tropeiro.jpg", credito: "Foto real do prato: Wikimedia Commons (arquivo Feijão tropeiro.jpg, licença livre)", fonte: "https://commons.wikimedia.org/wiki/File:Feijão_tropeiro.jpg", texto: "Cozinhe o feijão sem desmanchar e escorra. Frite bacon e linguiça, junte cebola, alho, o feijão, farinha de mandioca aos poucos e couve fatiada. Acerte o sal e sirva." },
+      { titulo: "Canjiquinha com costelinha", foto: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Canjiquinha_em_Coronel_Fabriciano_MG.JPG/500px-Canjiquinha_em_Coronel_Fabriciano_MG.JPG", credito: "Foto real do prato: Wikimedia Commons (canjiquinha em Coronel Fabriciano-MG, licença livre)", fonte: "https://commons.wikimedia.org/wiki/File:Canjiquinha_em_Coronel_Fabriciano_MG.JPG", texto: "Refogue a costelinha até dourar, junte cebola, alho e tomate. Acrescente a canjiquinha lavada e água quente, cozinhando e mexendo até ficar cremosa. Cheiro-verde no final." },
+      { titulo: "Frango caipira com quiabo", foto: "", credito: "Ainda sem foto livre confirmada deste prato — não usamos foto de outro prato.", fonte: "", texto: "Doure o frango temperado, junte cebola, alho e tomate e cozinhe com pouca água. No final, coloque o quiabo cortado e deixe só murchar, pra não babar. Sirva com arroz branco." },
+      { titulo: "Biscoito de polvilho assado", foto: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Biscoito_de_Polvilho.jpg/500px-Biscoito_de_Polvilho.jpg", credito: "Foto real do prato: Wikimedia Commons (arquivo Biscoito de Polvilho.jpg, licença livre)", fonte: "https://commons.wikimedia.org/wiki/File:Biscoito_de_Polvilho.jpg", texto: "Escalde 2 xícaras de polvilho com 1/2 xícara de leite quente com óleo e sal. Junte 1 ovo, amasse, modele palitinhos e asse a 200°C até crescer e dourar levemente." }
     ];
     const PORTAL_VERSICULOS_DIA = [
       { texto: "\u201cEste é o dia que o Senhor fez; regozijemo-nos e alegremo-nos nele.\u201d", ref: "Salmos 118:24" },
@@ -2752,7 +2829,9 @@
       { texto: "\u201cConfia no Senhor de todo o teu coração e não te apoies no teu próprio entendimento.\u201d", ref: "Provérbios 3:5" },
       { texto: "\u201cSê forte e corajoso; não temas, porque o Senhor teu Deus é contigo por onde quer que andares.\u201d", ref: "Josué 1:9" }
     ];
-    (function renderReceitaVersiculoDoDia(){ const agora=new Date(); const inicio=new Date(agora.getFullYear(),0,0); const diaDoAno=Math.floor((agora-inicio)/86400000); const r=PORTAL_RECEITAS_DIA[diaDoAno%PORTAL_RECEITAS_DIA.length]; const v=PORTAL_VERSICULOS_DIA[diaDoAno%PORTAL_VERSICULOS_DIA.length]; const rf=document.getElementById("receita-dia-foto"); if(rf && r.foto){ rf.src=r.foto; rf.alt="Foto: "+r.titulo; } const rt=document.getElementById("receita-dia-titulo"), rx=document.getElementById("receita-dia-texto"), vx=document.getElementById("versiculo-dia-texto"), vr=document.getElementById("versiculo-dia-ref"); if(rt) rt.textContent=r.titulo; if(rx) rx.textContent=r.texto; if(vx) vx.textContent=v.texto; if(vr) vr.textContent=v.ref; })();
+    (function renderReceitaVersiculoDoDia(){ const agora=new Date(); const inicio=new Date(agora.getFullYear(),0,0); const diaDoAno=Math.floor((agora-inicio)/86400000); const r=PORTAL_RECEITAS_DIA[diaDoAno%PORTAL_RECEITAS_DIA.length]; const v=PORTAL_VERSICULOS_DIA[diaDoAno%PORTAL_VERSICULOS_DIA.length]; const rf=document.getElementById("receita-dia-foto"); const rc=document.getElementById("receita-dia-credito"); /* TOPO-SEGUIDORES-STORIES-16-12 */
+      if(rf){ if(r.foto){ rf.src=r.foto; rf.alt="Foto real: "+r.titulo; rf.classList.remove("hidden"); } else { rf.removeAttribute("src"); rf.alt=""; rf.classList.add("hidden"); } }
+      if(rc){ rc.textContent=""; if(r.credito){ rc.appendChild(document.createTextNode(r.credito+" ")); if(r.fonte){ const a=document.createElement("a"); a.href=r.fonte; a.target="_blank"; a.rel="noopener"; a.className="underline font-bold"; a.textContent="Ver fonte e licença"; rc.appendChild(a); } } } const rt=document.getElementById("receita-dia-titulo"), rx=document.getElementById("receita-dia-texto"), vx=document.getElementById("versiculo-dia-texto"), vr=document.getElementById("versiculo-dia-ref"); if(rt) rt.textContent=r.titulo; if(rx) rx.textContent=r.texto; if(vx) vx.textContent=v.texto; if(vr) vr.textContent=v.ref; })();
 
     window.toggleFollowPortal = function () {
       const following = localStorage.getItem("PORTAL_BR367_FOLLOWING") === "1";
@@ -3011,15 +3090,27 @@
 
       if (tradBox) tradBox.classList.toggle("hidden", state.selectedCity !== "Turmalina-MG");
       if (tradGrid && state.selectedCity === "Turmalina-MG") {
-        tradGrid.innerHTML = TURMALINA_TRADITIONAL_EVENTS.map((ev) => `
-          <div class="bg-white border border-sand-300 rounded-2xl p-4 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-terracotta-500/15 text-terracotta-700 text-[10px] font-bold uppercase">${escapeHTML(ev.period)}</span>
-              <span class="text-[10px] font-bold text-ochre-600">${escapeHTML(ev.statusLabel)}</span>
+        /* TOPO-SEGUIDORES-STORIES-16-12: foto propria de cada festa; sem foto livre/autorizada, espaco honesto */
+        tradGrid.innerHTML = TURMALINA_TRADITIONAL_EVENTS.map((ev) => {
+          const up = (window.traditionalEventPhotos || {})[ev.title] || {};
+          const foto = up.url || ev.foto || "";
+          const credito = up.credit || ev.fotoCredito || "";
+          const fonte = up.source || ev.fotoFonte || "";
+          return `
+          <div class="bg-white border border-sand-300 rounded-2xl overflow-hidden">
+            ${foto
+              ? `<img loading="lazy" decoding="async" src="${escapeHTML(foto)}" alt="Foto: ${escapeHTML(ev.title)}" class="w-full h-36 object-cover" />${credito ? `<p class="portal-photo-credit">${escapeHTML(credito)}${fonte ? ` · <a href="${escapeHTML(fonte)}" target="_blank" rel="noopener">fonte</a>` : ""}</p>` : ""}`
+              : `<div class="portal-event-photo-placeholder"><span class="portal-event-photo-icon" aria-hidden="true">📷</span><span>Foto de ${escapeHTML(ev.title)}: aguardando foto autorizada</span></div>`}
+            <div class="p-4 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-terracotta-500/15 text-terracotta-700 text-[10px] font-bold uppercase">${escapeHTML(ev.period)}</span>
+                <span class="text-[10px] font-bold text-ochre-600">${escapeHTML(ev.statusLabel)}</span>
+              </div>
+              <h4 class="font-display font-bold text-sm text-charcoal-900">${escapeHTML(ev.title)}</h4>
+              ${state.isAdmin ? `<label class="inline-flex px-3 py-1.5 rounded-lg bg-sand-100 border border-sand-300 text-[11px] font-bold cursor-pointer">📷 ${foto ? "Trocar" : "Enviar"} foto autorizada<input type="file" accept="image/*" class="hidden" onchange="uploadTraditionalEventPhoto('${escapeHTML(ev.title)}', this)" /></label>${up.url ? `<button type="button" onclick="removeTraditionalEventPhoto('${escapeHTML(ev.title)}')" class="ml-1.5 px-3 py-1.5 rounded-lg bg-red-600 text-white text-[11px] font-bold">Remover foto</button>` : ""}` : ""}
             </div>
-            <h4 class="font-display font-bold text-sm text-charcoal-900">${escapeHTML(ev.title)}</h4>
-          </div>
-        `).join("");
+          </div>`;
+        }).join("");
       }
 
       if (!grid) return;
@@ -3033,7 +3124,7 @@
 
       grid.innerHTML = list.map((ev) => `
         <div class="bg-white border border-sand-300 rounded-3xl overflow-hidden shadow-sm">
-          ${ev.photos?.[0] ? `<img loading="lazy" decoding="async" src="${escapeHTML(ev.photos[0])}" alt="${escapeHTML(ev.title)}" class="w-full h-44 object-cover" />` : ""}
+          ${ev.photos?.[0] ? `<img loading="lazy" decoding="async" src="${escapeHTML(ev.photos[0])}" alt="Foto: ${escapeHTML(ev.title)}" class="w-full h-44 object-cover" />${ev.photoCredit ? `<p class="portal-photo-credit">${escapeHTML(ev.photoCredit)}</p>` : ""}` : `<div class="portal-event-photo-placeholder"><span class="portal-event-photo-icon" aria-hidden="true">📷</span><span>Foto de ${escapeHTML(ev.title)}: aguardando foto autorizada</span></div>`}
           <div class="p-5 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 py-0.5 rounded-full bg-terracotta-500 text-white text-[10px] font-bold uppercase">${escapeHTML(ev.eventPhase || "Anunciado")}</span>
@@ -3041,11 +3132,56 @@
             </div>
             <h3 class="font-display font-extrabold text-base text-charcoal-900">${escapeHTML(ev.title)}</h3>
             <p class="text-xs text-charcoal-800/80">${escapeHTML(ev.description)}</p>
-            ${(state.isAdmin || state.currentParticipant?.isCEO || (state.currentParticipant && ev.authorId === state.currentParticipant.id)) ? `<button type="button" onclick="deleteMyEvent('${ev.id}')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-[11px] font-bold">🗑️ Apagar evento</button>` : ""}
+            ${(state.isAdmin || state.currentParticipant?.isCEO || (state.currentParticipant && ev.authorId === state.currentParticipant.id)) ? `<label class="inline-flex px-3 py-1.5 rounded-lg bg-sand-100 border border-sand-300 text-[11px] font-bold cursor-pointer">📷 ${ev.photos?.[0] ? "Trocar" : "Enviar"} foto do evento<input type="file" accept="image/*" class="hidden" onchange="updateEventPhoto('${ev.id}', this)" /></label> <button type="button" onclick="deleteMyEvent('${ev.id}')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-[11px] font-bold">🗑️ Apagar evento</button>` : ""}
           </div>
         </div>
       `).join("");
     }
+
+    /* TOPO-SEGUIDORES-STORIES-16-12: foto autorizada das festas tradicionais, sincronizada pra todos */
+    window.traditionalEventPhotos = window.traditionalEventPhotos || {};
+    function traditionalEventPhotoId(title) {
+      return "trad-photo-" + String(title || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    }
+    window.uploadTraditionalEventPhoto = async function (title, input) {
+      if (!state.isAdmin) { showToast("Só a administração envia foto das festas tradicionais.", "error"); return; }
+      const files = input && input.files;
+      if (!files || !files.length) return;
+      if (!confirm("Você confirma que esta foto de " + title + " é sua ou autorizada para publicar no Portal?")) { input.value = ""; return; }
+      const credit = (prompt("Crédito da foto (quem tirou / fonte):", "") || "").trim();
+      const compressed = await readFilesAsCompressedDataURLs(files, 1);
+      if (!compressed.length) return;
+      const rec = { _type: "traditional_event_photo", id: traditionalEventPhotoId(title), title, url: compressed[0].url, credit, source: "", city: "Turmalina-MG", updatedAt: Date.now() };
+      window.traditionalEventPhotos[title] = rec;
+      supabaseAds("POST", { id: rec.id, data: rec });
+      renderEventsSection();
+      showToast("Foto de " + title + " publicada!");
+    };
+    window.removeTraditionalEventPhoto = function (title) {
+      if (!state.isAdmin) return;
+      if (!confirm("Remover a foto de " + title + "?")) return;
+      delete window.traditionalEventPhotos[title];
+      supabaseAds("DELETE", null, "?id=eq." + encodeURIComponent(traditionalEventPhotoId(title)));
+      renderEventsSection();
+      showToast("Foto removida.");
+    };
+    window.updateEventPhoto = async function (id, input) {
+      const ev = state.events.find((e) => e.id === id);
+      if (!ev) return;
+      if (!(state.isAdmin || state.currentParticipant?.isCEO || ev.authorId === state.currentParticipant?.id)) { showToast("Só quem publicou ou a administração troca a foto.", "error"); return; }
+      const files = input && input.files;
+      if (!files || !files.length) return;
+      if (!confirm("Você confirma que esta foto do evento é sua ou autorizada para publicar no Portal?")) { input.value = ""; return; }
+      const credit = (prompt("Crédito da foto (quem tirou / fonte):", ev.photoCredit || "") || "").trim();
+      const compressed = await readFilesAsCompressedDataURLs(files, 1);
+      if (!compressed.length) return;
+      ev.photos = [compressed[0].url].concat((ev.photos || []).slice(1));
+      ev.photoCredit = credit;
+      ev.photoAuthorized = true;
+      if (window.syncPortalItem) syncPortalItem("evento", ev);
+      saveState(); renderEventsSection();
+      showToast("Foto do evento atualizada!");
+    };
 
     window.deleteMyEvent = function (id) {
       const ev = state.events.find((e) => e.id === id);
@@ -4518,7 +4654,8 @@
       document.getElementById("publish-modal-title").textContent = type === "mobilidade" ? "Cadastrar motorista" : type === "socorro" ? "Cadastrar socorro" : "Publicar no PORTAL BR-367";
       document.getElementById("pub-submit-btn").textContent = type === "mobilidade" ? "Cadastrar motorista" : type === "socorro" ? "Cadastrar socorro" : "Enviar Publicação";
       document.getElementById("pub-description-label").textContent = isDriver ? "Descrição dos serviços *" : "Descrição Completa *";
-      document.getElementById("pub-photos-label").textContent = isDriver ? "Foto do veículo (opcional, até 4 imagens)" : "Fotos da Galeria (até 4 imagens)";
+      document.getElementById("pub-photos-label").textContent = isDriver ? "Foto do veículo (opcional, até 4 imagens)" : type === "evento" ? "Foto do evento (autorizada, até 4 imagens)" : "Fotos da Galeria (até 4 imagens)";
+      document.getElementById("pub-photo-credit-wrapper").classList.toggle("hidden", type !== "evento");
       if (isDriver) {
         document.getElementById("pub-driver-fields-title").textContent = type === "mobilidade" ? "Dados do motorista" : "Dados do socorro";
         document.getElementById("pub-service-types-label").textContent = (type === "mobilidade" ? "Tipo de transporte" : "Tipo de serviço de socorro") + " (pode marcar mais de um) *";
@@ -4638,12 +4775,15 @@
         });
         syncAdToSupabase(state.ads[0]);
       } else if (type === "evento") {
+        if (photos.length && !document.getElementById("pub-photo-authorized").checked) { showToast("Confirme que a foto do evento é sua ou autorizada.", "error"); return; }
         state.events.unshift({
           id: "ev-" + Date.now(), authorId, authorName, city, title, description,
           address: document.getElementById("pub-address").value.trim(),
           openTime: document.getElementById("pub-open-time").value.trim(),
           eventPhase: document.getElementById("pub-close-time").value.trim() || "Anunciado",
-          photos, status: initialStatus, createdAt: Date.now()
+          photos, photoCredit: document.getElementById("pub-photo-credit").value.trim(),
+          photoAuthorized: Boolean(photos.length && document.getElementById("pub-photo-authorized").checked),
+          status: initialStatus, createdAt: Date.now()
         });
         syncPortalItem("evento", state.events[0]);
       } else if (type === "gastronomia") {
