@@ -533,6 +533,126 @@
     .portal-photo-credit { font-size:10px; color:rgba(60,40,25,.72); padding:.3rem .9rem 0; }
     html.portal-dark .portal-photo-credit { color:#DEC39C !important; }
     .portal-photo-credit a { text-decoration:underline; font-weight:700; }
+
+    /* ===== TOPO-VIVO-CIDADE-16-12: vitrine da cidade, ceu vivo =====
+       Fundo muda pelo horario e pelo clima real; cena SVG leve nas cores
+       da paleta (areia/terracota/ocre/marrom). Sem imagem gerada. */
+    header.portal-main-header {
+      position: sticky; isolation: isolate; overflow: hidden;
+      transition: background 1.2s ease;
+    }
+    header.portal-main-header > .max-w-7xl { position: relative; z-index: 2; }
+    .portal-sky-scene { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .portal-sky-scene svg { width: 100%; height: 100%; display: block; }
+    .portal-sky-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: background 1.2s ease; }
+
+    /* ceus por horario */
+    header.portal-main-header[data-sky="madrugada"] { background: linear-gradient(180deg,#17100B 0%,#2B1B12 62%,#3D2417 100%) !important; }
+    header.portal-main-header[data-sky="amanhecer"] { background: linear-gradient(180deg,#F9E3BC 0%,#F3C48B 55%,#E39A63 100%) !important; }
+    header.portal-main-header[data-sky="dia"]       { background: linear-gradient(180deg,#FDEBC8 0%,#F8DCAC 55%,#EFC98C 100%) !important; }
+    header.portal-main-header[data-sky="entardecer"]{ background: linear-gradient(180deg,#54301B 0%,#9E422B 58%,#D98A2B 130%) !important; }
+    header.portal-main-header[data-sky="noite"]     { background: linear-gradient(180deg,#241610 0%,#3D2417 62%,#54301B 100%) !important; }
+    /* veu de leitura a esquerda/embaixo nos ceus escuros; claro nos ceus claros */
+    header.portal-main-header .portal-sky-shade {
+      background: linear-gradient(90deg, rgba(23,16,11,.52) 0%, rgba(23,16,11,.18) 55%, rgba(23,16,11,0) 82%),
+                  linear-gradient(0deg, rgba(23,16,11,.34) 0%, rgba(23,16,11,0) 42%);
+    }
+    header.portal-main-header[data-sky="dia"] .portal-sky-shade,
+    header.portal-main-header[data-sky="amanhecer"] .portal-sky-shade {
+      background: linear-gradient(90deg, rgba(253,246,230,.55) 0%, rgba(253,246,230,.16) 58%, rgba(253,246,230,0) 84%);
+    }
+    /* clima fecha o ceu */
+    header.portal-main-header[data-weather="nublado"] .portal-sky-shade { box-shadow: inset 0 0 0 999px rgba(79,61,49,.20); }
+    header.portal-main-header[data-weather="chuva"] .portal-sky-shade,
+    header.portal-main-header[data-weather="tempestade"] .portal-sky-shade { box-shadow: inset 0 0 0 999px rgba(43,27,18,.68); }
+
+    /* nome da cidade bem grande; marca presente sem competir */
+    header.portal-main-header a[href="#hero-portal"] .font-display { font-size: clamp(1.02rem, 2.6vw, 1.45rem) !important; }
+    #portal-city-hero-name {
+      font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-weight: 800;
+      font-size: clamp(2rem, 7.2vw, 4.1rem); line-height: .98; letter-spacing: -.015em;
+      text-transform: uppercase; overflow-wrap: break-word; max-width: 12ch;
+      color: #FFF7EA; text-shadow: 0 3px 18px rgba(23,16,11,.45); margin-top: .1rem;
+    }
+    /* texto escuro nos ceus claros (leitura conferida) */
+    header.portal-main-header[data-sky="dia"] #portal-city-hero-name,
+    header.portal-main-header[data-sky="amanhecer"] #portal-city-hero-name {
+      color: #3D2E24; text-shadow: 0 2px 14px rgba(253,246,230,.75);
+    }
+    header.portal-main-header[data-sky="dia"] a[href="#hero-portal"] .font-display,
+    header.portal-main-header[data-sky="amanhecer"] a[href="#hero-portal"] .font-display { color: #7D3220 !important; text-shadow: none; }
+    header.portal-main-header[data-sky="dia"] a[href="#hero-portal"] p,
+    header.portal-main-header[data-sky="amanhecer"] a[href="#hero-portal"] p { color: #4F3D31 !important; }
+    header.portal-main-header[data-sky="dia"] #portal-clock,
+    header.portal-main-header[data-sky="amanhecer"] #portal-clock { color: #7D3220 !important; }
+    header.portal-main-header[data-sky="dia"] #portal-weather,
+    header.portal-main-header[data-sky="amanhecer"] #portal-weather {
+      background: rgba(255,247,234,.72) !important; border-color: rgba(158,66,43,.5) !important; color: #3D2E24 !important;
+    }
+    header.portal-main-header[data-sky="dia"] nav,
+    header.portal-main-header[data-sky="amanhecer"] nav { border-top-color: rgba(125,50,32,.28) !important; }
+    /* chuva/tempestade: texto claro em qualquer horario */
+    header.portal-main-header[data-weather="chuva"] #portal-city-hero-name,
+    header.portal-main-header[data-weather="tempestade"] #portal-city-hero-name { color: #FFF7EA; text-shadow: 0 3px 18px rgba(23,16,11,.55); }
+    header.portal-main-header[data-weather="chuva"] a[href="#hero-portal"] .font-display,
+    header.portal-main-header[data-weather="tempestade"] a[href="#hero-portal"] .font-display { color: #FFF7EA !important; }
+    header.portal-main-header[data-weather="chuva"] a[href="#hero-portal"] p,
+    header.portal-main-header[data-weather="tempestade"] a[href="#hero-portal"] p { color: #F3DFC8 !important; }
+    header.portal-main-header[data-weather="chuva"] #portal-clock,
+    header.portal-main-header[data-weather="tempestade"] #portal-clock { color: #FFE3B8 !important; }
+    header.portal-main-header[data-weather="chuva"] #portal-weather,
+    header.portal-main-header[data-weather="tempestade"] #portal-weather {
+      background: rgba(255,247,234,.16) !important; border-color: rgba(255,178,94,.55) !important; color: #FFF7EA !important;
+    }
+    /* modo escuro do usuario: cena escurece, nao volta o marrom chapado */
+    html.portal-dark header.portal-main-header .portal-sky-scene { filter: brightness(.72) saturate(.92); }
+    html.portal-dark header.portal-main-header .portal-sky-shade {
+      background: linear-gradient(90deg, rgba(23,16,11,.62) 0%, rgba(23,16,11,.28) 58%, rgba(23,16,11,.08) 84%),
+                  linear-gradient(0deg, rgba(23,16,11,.4) 0%, rgba(23,16,11,0) 45%);
+    }
+    html.portal-dark header.portal-main-header #portal-city-hero-name { color: #FFF7EA; }
+    html.portal-dark header.portal-main-header a[href="#hero-portal"] .font-display { color: #FFF7EA !important; }
+    html.portal-dark header.portal-main-header a[href="#hero-portal"] p { color: #F3DFC8 !important; }
+    html.portal-dark header.portal-main-header #portal-clock { color: #FFB25E !important; }
+    html.portal-dark header.portal-main-header #portal-weather {
+      background: rgba(255,247,234,.14) !important; border-color: rgba(255,178,94,.55) !important; color: #FFF7EA !important;
+    }
+
+    /* cena: sol, lua, estrelas, nuvens, chuva, montanhas e casinhas */
+    .portal-sky-scene .sky-sun, .portal-sky-scene .sky-moon,
+    .portal-sky-scene .sky-stars, .portal-sky-scene .sky-clouds,
+    .portal-sky-scene .sky-rain { opacity: 0; transition: opacity 1.2s ease; }
+    header[data-sky="amanhecer"] .sky-sun { opacity: 1; transform: translate(-330px, 118px); }
+    header[data-sky="dia"] .sky-sun { opacity: 1; transform: translate(-120px, -6px); }
+    header[data-sky="entardecer"] .sky-sun { opacity: 1; transform: translate(30px, 128px); }
+    header[data-sky="noite"] .sky-moon, header[data-sky="madrugada"] .sky-moon { opacity: 1; }
+    header[data-sky="noite"] .sky-stars, header[data-sky="madrugada"] .sky-stars { opacity: .95; }
+    header[data-sky="entardecer"] .sky-stars { opacity: .35; }
+    header[data-weather="nublado"] .sky-clouds { opacity: .92; }
+    header[data-weather="chuva"] .sky-clouds, header[data-weather="tempestade"] .sky-clouds { opacity: 1; }
+    header[data-weather="chuva"] .sky-rain, header[data-weather="tempestade"] .sky-rain { opacity: .8; }
+    header[data-weather="chuva"] .sky-sun, header[data-weather="tempestade"] .sky-sun,
+    header[data-weather="chuva"] .sky-stars, header[data-weather="tempestade"] .sky-stars { opacity: 0 !important; }
+    header[data-weather="nublado"] .sky-sun { opacity: .35; }
+    .portal-sky-scene .sky-sun { transition: opacity 1.2s ease, transform 1.6s ease; }
+    .portal-sky-scene .sky-clouds { animation: portalSkyDrift 46s ease-in-out infinite alternate; }
+    .portal-sky-scene .sky-rain line { animation: portalSkyRain .72s linear infinite; }
+    .portal-sky-scene .sky-rain line:nth-child(3n) { animation-delay: .24s; }
+    .portal-sky-scene .sky-rain line:nth-child(3n+1) { animation-delay: .48s; }
+    .portal-sky-scene .sky-stars circle { animation: portalSkyTwinkle 3.4s ease-in-out infinite alternate; }
+    .portal-sky-scene .sky-stars circle:nth-child(2n) { animation-delay: 1.4s; }
+    @keyframes portalSkyDrift { from { transform: translateX(-16px); } to { transform: translateX(22px); } }
+    @keyframes portalSkyRain { from { transform: translateY(-14px); } to { transform: translateY(20px); } }
+    @keyframes portalSkyTwinkle { from { opacity: .35; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .portal-sky-scene .sky-clouds, .portal-sky-scene .sky-rain line,
+      .portal-sky-scene .sky-stars circle { animation: none !important; }
+      header.portal-main-header, .portal-sky-shade,
+      .portal-sky-scene .sky-sun, .portal-sky-scene .sky-moon,
+      .portal-sky-scene .sky-stars, .portal-sky-scene .sky-clouds,
+      .portal-sky-scene .sky-rain { transition: none !important; }
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
@@ -566,7 +686,58 @@
   </div>
 
   <!-- ==================== CABEÇALHO PRINCIPAL ==================== -->
-  <header class="portal-main-header sticky top-0 z-40 bg-sand-100/95 backdrop-blur-md border-b border-sand-300 shadow-sm">
+  <header class="portal-main-header sticky top-0 z-40 bg-sand-100/95 backdrop-blur-md border-b border-sand-300 shadow-sm" data-sky="dia" data-weather="limpo">
+    <!-- TOPO-VIVO-CIDADE-16-12: ceu vivo da cidade (horario + clima), SVG leve -->
+    <div class="portal-sky-scene" aria-hidden="true">
+      <svg viewBox="0 0 1440 380" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <g class="sky-stars" fill="#FFF3D6">
+          <circle cx="90" cy="42" r="2.4"/><circle cx="230" cy="84" r="1.8"/><circle cx="390" cy="36" r="2.2"/>
+          <circle cx="560" cy="70" r="1.6"/><circle cx="720" cy="30" r="2.3"/><circle cx="880" cy="78" r="1.7"/>
+          <circle cx="1030" cy="40" r="2.2"/><circle cx="1180" cy="88" r="1.6"/><circle cx="1330" cy="34" r="2.4"/>
+          <circle cx="470" cy="112" r="1.5"/><circle cx="960" cy="118" r="1.5"/><circle cx="150" cy="128" r="1.5"/>
+        </g>
+        <g class="sky-sun">
+          <circle cx="1210" cy="86" r="74" fill="#D98A2B" opacity=".28"/>
+          <circle cx="1210" cy="86" r="46" fill="#E8A33D"/>
+          <circle cx="1210" cy="86" r="34" fill="#F6C453"/>
+        </g>
+        <g class="sky-moon">
+          <circle cx="1246" cy="72" r="58" fill="#F5EFE6" opacity=".16"/>
+          <path d="M1278 34a42 42 0 1 0 26 66 34 34 0 0 1-26-66Z" fill="#F8EBCB"/>
+        </g>
+        <g class="sky-clouds" fill="#EDE3D3">
+          <g opacity=".92"><ellipse cx="240" cy="66" rx="150" ry="34"/><ellipse cx="330" cy="48" rx="105" ry="30"/><ellipse cx="150" cy="52" rx="88" ry="26"/></g>
+          <g opacity=".85"><ellipse cx="760" cy="52" rx="170" ry="32"/><ellipse cx="860" cy="36" rx="110" ry="27"/><ellipse cx="660" cy="40" rx="92" ry="24"/></g>
+          <g opacity=".95"><ellipse cx="1240" cy="70" rx="180" ry="36"/><ellipse cx="1345" cy="50" rx="115" ry="29"/><ellipse cx="1140" cy="54" rx="96" ry="25"/></g>
+        </g>
+        <g class="sky-rain" stroke="#F5EFE6" stroke-width="3" stroke-linecap="round" opacity=".8">
+          <line x1="120" y1="104" x2="108" y2="132"/><line x1="240" y1="96" x2="228" y2="124"/><line x1="360" y1="108" x2="348" y2="136"/>
+          <line x1="480" y1="98" x2="468" y2="126"/><line x1="600" y1="106" x2="588" y2="134"/><line x1="720" y1="96" x2="708" y2="124"/>
+          <line x1="840" y1="108" x2="828" y2="136"/><line x1="960" y1="98" x2="948" y2="126"/><line x1="1080" y1="106" x2="1068" y2="134"/>
+          <line x1="1200" y1="96" x2="1188" y2="124"/><line x1="1320" y1="108" x2="1308" y2="136"/><line x1="180" y1="150" x2="168" y2="178"/>
+          <line x1="420" y1="146" x2="408" y2="174"/><line x1="660" y1="152" x2="648" y2="180"/><line x1="900" y1="146" x2="888" y2="174"/>
+          <line x1="1140" y1="152" x2="1128" y2="180"/><line x1="1380" y1="146" x2="1368" y2="174"/>
+        </g>
+        <path d="M0 292 Q210 224 430 272 T860 258 T1440 276 L1440 380 L0 380 Z" fill="#7D3220" opacity=".34"/>
+        <path d="M0 330 Q260 272 540 316 T1080 306 T1440 322 L1440 380 L0 380 Z" fill="#3D2417" opacity=".5"/>
+        <g fill="#2B1B12" opacity=".62">
+          <rect x="1058" y="300" width="54" height="42"/><polygon points="1052,300 1085,276 1118,300"/>
+          <rect x="1124" y="310" width="44" height="32"/><polygon points="1119,310 1146,290 1173,310"/>
+          <rect x="1196" y="252" width="34" height="90"/><polygon points="1190,252 1213,222 1236,252"/>
+          <rect x="1209" y="202" width="8" height="24"/><rect x="1201" y="210" width="24" height="7"/>
+          <rect x="1242" y="304" width="58" height="38"/><polygon points="1236,304 1271,280 1306,304"/>
+          <rect x="1314" y="314" width="42" height="28"/><polygon points="1309,314 1335,295 1361,314"/>
+          <rect x="70" y="316" width="46" height="28"/><polygon points="64,316 93,296 122,316"/>
+          <rect x="128" y="322" width="38" height="22"/><polygon points="123,322 147,305 171,322"/>
+        </g>
+        <g fill="#FFB25E" opacity=".85">
+          <rect x="1076" y="316" width="9" height="11"/><rect x="1140" y="322" width="8" height="10"/>
+          <rect x="1208" y="282" width="10" height="16"/><rect x="1262" y="318" width="9" height="11"/>
+          <rect x="1329" y="324" width="8" height="9"/><rect x="88" y="326" width="8" height="9"/>
+        </g>
+      </svg>
+    </div>
+    <div class="portal-sky-shade" aria-hidden="true"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <!-- Marca -->
@@ -578,6 +749,8 @@
               <span class="hidden sm:inline-block px-2 py-0.5 rounded-md bg-terracotta-500/15 text-terracotta-700 text-[10px] font-bold uppercase">Vale do Jequitinhonha</span>
             </div>
             <p class="text-[11px] sm:text-xs font-medium text-charcoal-800/80">Tudo o que movimenta o Vale!</p>
+            <!-- TOPO-VIVO-CIDADE-16-12: vitrine da cidade selecionada -->
+            <p id="portal-city-hero-name"><span class="city-name-label">Turmalina-MG</span></p>
             <p id="portal-clock" class="text-sm sm:text-2xl font-extrabold text-terracotta-700 leading-tight"></p>
             <p class="mt-1.5"><span id="portal-weather" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sand-200 border border-terracotta-500/30 text-[11px] sm:text-xs font-bold text-charcoal-800"></span></p>
             <!-- TOPO-SEGUIDORES-STORIES-16-12: total do Portal + cidade selecionada, bem no topo -->
@@ -2593,6 +2766,7 @@
       renderAllPortalSections();
       if (window.updatePortalTopFollowers) updatePortalTopFollowers(); /* TOPO-SEGUIDORES-STORIES-16-12 */
       renderCityPage(); /* MODELO-CIDADES-16-12 */
+      if (window.updatePortalSky) updatePortalSky(); /* TOPO-VIVO-CIDADE-16-12 */
       if (window.loadPortalWeather) loadPortalWeather(cityName);
     };
 
@@ -2818,10 +2992,64 @@
     }
     loadSupabaseAds();
     /* SAUDACAO-COM-NOME-16-12: saudacao com o primeiro nome de quem esta logado (conta comum e CEO/Equipe); visitante sem nome */
+    /* TOPO-VIVO-CIDADE-16-12: ceu do topo por horario + clima real.
+       Horario local do aparelho (cidades do Vale, mesmo fuso); clima vem do
+       Open-Meteo que o site ja busca. Sem clima, vale so o horario. */
+    window.__portalWeatherKind = null;
+    function portalSkyPeriod(hour){ return hour<5?"madrugada":hour<8?"amanhecer":hour<17?"dia":hour<19?"entardecer":"noite"; }
+    function portalWeatherKind(code){
+      if(code==null||isNaN(code)) return null;
+      if(code>=95) return "tempestade";
+      if(code>=51) return "chuva";
+      if(code>=2) return "nublado";
+      return "limpo";
+    }
+    window.updatePortalSky = function(){
+      const header=document.querySelector("header.portal-main-header");
+      if(!header) return;
+      header.setAttribute("data-sky", portalSkyPeriod(new Date().getHours()));
+      header.setAttribute("data-weather", window.__portalWeatherKind || "limpo");
+    };
+    window.portalSkyPeriod = portalSkyPeriod;
+    window.portalWeatherKind = portalWeatherKind;
     function portalGreetingFirstName(){ const p=state.currentParticipant; const raw=p?(p.firstName||p.name||""):""; const first=String(raw).trim().split(/\s+/)[0]||""; return first; }
-    function updatePortalClock(){ const el=document.getElementById("portal-clock"); const h=new Date().getHours(); const greet=(h>=5&&h<12)?"Bom dia":(h>=12&&h<18)?"Boa tarde":"Boa noite"; const first=portalGreetingFirstName(); const name=first?(", "+first):""; const now=new Date(); if(el) el.textContent=greet+name+"! "+now.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})+" • "+now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); if(window.updateFoodTimeHighlight) updateFoodTimeHighlight(); }
+    function updatePortalClock(){ const el=document.getElementById("portal-clock"); const h=new Date().getHours(); const greet=(h>=5&&h<12)?"Bom dia":(h>=12&&h<18)?"Boa tarde":"Boa noite"; const first=portalGreetingFirstName(); const name=first?(", "+first):""; const now=new Date(); if(el) el.textContent=greet+name+"! "+now.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})+" • "+now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); if(window.updateFoodTimeHighlight) updateFoodTimeHighlight(); if(window.updatePortalSky) updatePortalSky(); }
     window.updatePortalClock = updatePortalClock;
-    window.loadPortalWeather = function(cityName){ const el=document.getElementById("portal-weather"); if(!el) return; const city=(cityName||state.selectedCity||"Turmalina-MG"); el.textContent="🌡️ Clima em "+city+"…"; const nome=city.replace(/-MG$/,"").trim(); const cacheKey="PORTAL_WEATHER_"+nome; try{ const c=JSON.parse(localStorage.getItem(cacheKey)||"null"); if(c&&Date.now()-c.t<1800000){ el.textContent=c.txt; return; } }catch(e){} fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(nome)+"&count=1&language=pt&countryCode=BR").then(r=>r.json()).then(g=>{ const p=g.results&&g.results[0]; if(!p) throw 0; return fetch("https://api.open-meteo.com/v1/forecast?latitude="+p.latitude+"&longitude="+p.longitude+"&current=temperature_2m,weather_code,is_day"); }).then(r=>r.json()).then(d=>{ const c=d.current.weather_code, dia=d.current.is_day===1; const icon=c>=95?"⛈️":c>=51?"🌧️":c>=45?"🌫️":c>=3?"☁️":dia?"🌤️":"🌙"; const txt=icon+" "+Math.round(d.current.temperature_2m)+"°C em "+city; el.textContent=txt; try{ localStorage.setItem(cacheKey,JSON.stringify({t:Date.now(),txt})); }catch(e){} }).catch(()=>{ el.textContent="🌡️ Clima de "+city+" indisponível agora"; }); };
+    window.loadPortalWeather = function(cityName){
+      const el=document.getElementById("portal-weather"); if(!el) return;
+      const city=(cityName||state.selectedCity||"Turmalina-MG");
+      el.textContent="🌡️ Clima em "+city+"…";
+      window.__portalWeatherKind=null; if(window.updatePortalSky) updatePortalSky();
+      const nome=city.replace(/-MG$/,"").trim();
+      const cacheKey="PORTAL_WEATHER_"+nome;
+      try{
+        const c=JSON.parse(localStorage.getItem(cacheKey)||"null");
+        if(c&&Date.now()-c.t<1800000&&c.txt){
+          el.textContent=c.txt;
+          if(c.code!=null){ window.__portalWeatherKind=portalWeatherKind(c.code); if(window.updatePortalSky) updatePortalSky(); return; }
+          /* cache antigo sem codigo: mostra o texto e busca o codigo pro ceu */
+        }
+      }catch(e){}
+      fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(nome)+"&count=1&language=pt&countryCode=BR")
+        .then(r=>r.json())
+        .then(g=>{ const p=g.results&&g.results[0]; if(!p) throw 0;
+          return fetch("https://api.open-meteo.com/v1/forecast?latitude="+p.latitude+"&longitude="+p.longitude+"&current=temperature_2m,weather_code,is_day"); })
+        .then(r=>r.json())
+        .then(d=>{
+          const c=d.current.weather_code, dia=d.current.is_day===1;
+          const icon=c>=95?"⛈️":c>=51?"🌧️":c>=45?"🌫️":c>=3?"☁️":dia?"🌤️":"🌙";
+          const txt=icon+" "+Math.round(d.current.temperature_2m)+"°C em "+city;
+          el.textContent=txt;
+          window.__portalWeatherKind=portalWeatherKind(c);
+          if(window.updatePortalSky) updatePortalSky();
+          try{ localStorage.setItem(cacheKey,JSON.stringify({t:Date.now(),txt,code:c})); }catch(e){}
+        })
+        .catch(()=>{
+          if(el.textContent.indexOf("°C")<0) el.textContent="🌡️ Clima de "+city+" indisponível agora";
+          window.__portalWeatherKind=null;
+          if(window.updatePortalSky) updatePortalSky();
+        });
+    };
     updatePortalClock(); setInterval(updatePortalClock,60000); loadPortalWeather(state.selectedCity);
     const PORTAL_RECEITAS_DIA = [
       { titulo: "Bolo de fubá da roça", foto: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Bolo_de_Fub%C3%A1.jpg/500px-Bolo_de_Fub%C3%A1.jpg", credito: "Foto real do prato: Wikimedia Commons (arquivo Bolo de Fubá.jpg, licença livre)", fonte: "https://commons.wikimedia.org/wiki/File:Bolo_de_Fubá.jpg", texto: "Bata 3 ovos, 1 xícara de açúcar, 1/2 xícara de óleo e 1 xícara de leite. Misture 2 xícaras de fubá, 1 xícara de farinha e 1 colher de fermento. Asse em forma untada a 180°C por uns 35 minutos, até dourar." },
