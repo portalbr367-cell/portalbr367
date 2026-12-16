@@ -1228,6 +1228,7 @@
       </div>
       <form id="universal-publish-form" onsubmit="handleUniversalPublish(event)" class="p-5 sm:p-6 space-y-3 text-xs max-h-[82vh] overflow-y-auto">
         <input type="hidden" id="pub-type" value="anuncio" />
+        <input type="hidden" id="pub-edit-id" value="" />
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -1236,7 +1237,7 @@
           </div>
           <div id="pub-category-wrapper">
             <label class="font-bold text-charcoal-800 block mb-1">Categoria *</label>
-            <select id="pub-category" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></select>
+            <select id="pub-category" onchange="renderPubSpecificFields()" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></select>
           </div>
         </div>
 
@@ -1276,10 +1277,12 @@
             </div>
           </div>
 
+          <div id="pub-specific-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label class="font-bold text-charcoal-800 block mb-1">Informações Específicas da Categoria</label>
-              <input type="text" id="pub-specific-info" placeholder="Ex: Ano, Tamanho, Quartos, Regime..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+              <label class="font-bold text-charcoal-800 block mb-1">Outro detalhe (opcional)</label>
+              <input type="text" id="pub-specific-info" placeholder="Ex: aceito troca, entrego no centro..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
             </div>
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Prazo de Permanência</label>
@@ -2598,7 +2601,7 @@
       renderAdsSection(); renderDirectorySection();
       const term = currentSearchTerm();
       const companyHit = term && ((state.directoryItems || []).some((i) => i.status === "aprovado" && normalizeCity(i.city) === normalizeCity(state.selectedCity) && normalizeSearchText([i.title, i.description, i.category].join(" ")).includes(term)) || (state.participants || []).some((u) => !u.isCEO && u.commercialName && normalizeCity(u.city) === normalizeCity(state.selectedCity) && normalizeSearchText(u.commercialName).includes(term)));
-      const adHit = term && (state.ads || []).some((a) => a.status === "aprovado" && !a.concludedStatus && !a.paused && normalizeCity(a.city) === normalizeCity(state.selectedCity) && normalizeSearchText([a.title, a.description, a.category, a.authorName].join(" ")).includes(term));
+      const adHit = term && (state.ads || []).some((a) => a.status === "aprovado" && !a.concludedStatus && !a.paused && !isAdExpired(a) && normalizeCity(a.city) === normalizeCity(state.selectedCity) && normalizeSearchText([a.title, a.description, a.category, a.authorName].join(" ")).includes(term));
       const ct = document.getElementById("conheca-turmalina");
       if (term && term.length >= 3 && !companyHit && !adHit && ct && !ct.classList.contains("hidden") && normalizeSearchText(ct.textContent).includes(term)) {
         ct.querySelectorAll("details").forEach((d) => { if (normalizeSearchText(d.textContent).includes(term)) d.open = true; });
@@ -2766,14 +2769,16 @@
         priceMode,
         price,
         condition: "Não aplicável",
+        specificFields: {},
         specificInfo: "",
         duration: "30",
+        expiresAt: Date.now() + 30 * 86400000,
         videoUrl: "",
         photos: [quickSellingPhotoDataUrl],
         views: 0,
         likes: [],
         comments: [],
-        status: "aprovado",
+        status: state.isAdmin ? "aprovado" : "pendente",
         createdAt: Date.now()
       });
 
@@ -2787,7 +2792,7 @@
 
       saveState();
       renderCategoriesAndAds();
-      showToast(`"${title}" com foto publicado em ${state.selectedCity} (${category})!`);
+      showToast(state.isAdmin ? `"${title}" com foto publicado em ${state.selectedCity} (${category})!` : `"${title}" enviado para aprovação em ${state.selectedCity} (${category})!`);
     };
 
     window.resetCategoryFilters = function () {
@@ -2873,6 +2878,128 @@
       renderAdsSection();
     }
 
+
+    // CLASSIFICADOS-16-12: campos específicos por tipo, editar/pausar/renovar e expiração pelo prazo
+    const CATEGORY_SPECIFIC_FIELDS = {
+      "Veículos": ["Ano", "KM rodados", "Combustível", "Câmbio"],
+      "Motos": ["Ano", "KM rodados", "Cilindrada"],
+      "Peças e acessórios": ["Serve para (marca/modelo)", "Ano do veículo"],
+      "Imóveis": ["Quartos", "Banheiros", "Vagas de garagem", "Área (m²)"],
+      "Casas": ["Quartos", "Banheiros", "Vagas de garagem", "Área (m²)"],
+      "Aluguel e locação": ["Quartos", "Banheiros", "Vagas de garagem", "Área (m²)", "Mobiliado?"],
+      "Terrenos": ["Área (m²)", "Frente x fundo", "Documentação"],
+      "Chácaras e sítios": ["Área", "Quartos", "Tem água e luz?"],
+      "Roupas": ["Tamanho", "Cor", "Marca"],
+      "Calçados": ["Número", "Cor", "Marca"],
+      "Bolsas e acessórios": ["Marca", "Cor", "Material"],
+      "Beleza e cosméticos": ["Marca", "Validade"],
+      "Bebês e crianças": ["Idade indicada", "Tamanho"],
+      "Celulares": ["Marca/modelo", "Memória", "Bateria"],
+      "Eletrônicos": ["Marca/modelo", "Garantia"],
+      "Computadores": ["Marca/modelo", "Memória RAM", "Armazenamento"],
+      "Móveis": ["Medidas", "Material"],
+      "Eletrodomésticos": ["Marca/modelo", "Voltagem"],
+      "Casa e decoração": ["Medidas", "Material"],
+      "Artesanato de barro do Vale": ["Material", "Tamanho/medidas", "Feito sob encomenda?"],
+      "Receitas": ["Tipo (doce/salgado)", "Tempo de preparo"],
+      "Serviços": ["Tipo de serviço", "Atende onde", "Horário de atendimento"],
+      "Profissionais": ["Tipo de serviço", "Atende onde", "Horário de atendimento"],
+      "Empresas e comércios": ["Ramo", "Horário de funcionamento"],
+      "Alimentação e delivery": ["Tipo de comida", "Faz entrega?", "Horário"],
+      "Restaurantes e lanchonetes": ["Tipo de comida", "Faz entrega?", "Horário"],
+      "Empregos e vagas": ["Cargo/função", "Regime", "Experiência exigida", "Salário/benefícios"],
+      "Procuro emprego": ["Área/função", "Experiência", "Disponibilidade"],
+      "Agro e animais": ["Tipo/raça", "Idade", "Quantidade"],
+      "Esporte e lazer": ["Tipo", "Tamanho/medida"],
+      "Saúde e bem-estar": ["Tipo de atendimento", "Horário"],
+      "Educação e cursos": ["Curso/área", "Formato (presencial/online)", "Duração"],
+      "Turismo e hospedagem": ["Tipo", "Capacidade de pessoas", "Diária inclui?"],
+      "Eventos e festas": ["Tipo de evento", "Data", "Local"],
+      "Ofertas e promoções": ["Validade da oferta", "Condição da oferta"],
+      "Oportunidades": ["Bairro/local de retirada"],
+      "Classificados gerais": ["Bairro/local de retirada"],
+      "Produtos novos e usados": ["Bairro/local de retirada"]
+    };
+    window.renderPubSpecificFields = function (values) {
+      const box = document.getElementById("pub-specific-fields");
+      if (!box) return;
+      const cat = document.getElementById("pub-category")?.value || "";
+      const fields = CATEGORY_SPECIFIC_FIELDS[cat] || ["Bairro/local de retirada"];
+      box.innerHTML = fields.map((label) =>
+        `<div><label class="font-bold text-charcoal-800 block mb-1">${escapeHTML(label)}</label>` +
+        `<input type="text" data-specific-label="${escapeHTML(label)}" value="${escapeHTML((values && values[label]) || "")}" placeholder="${escapeHTML(label)}" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>`
+      ).join("");
+    };
+    function collectPubSpecificFields() {
+      const out = {};
+      document.querySelectorAll("[data-specific-label]").forEach((el) => {
+        const v = el.value.trim();
+        if (v) out[el.dataset.specificLabel] = v;
+      });
+      return out;
+    }
+    function composeSpecificInfo(specificFields, extra) {
+      const parts = Object.entries(specificFields || {}).map(([k, v]) => `${k}: ${v}`);
+      if (extra) parts.push(extra);
+      return parts.join(" • ");
+    }
+    function adExpiresAt(ad) {
+      if (ad && Number(ad.expiresAt) > 0) return Number(ad.expiresAt);
+      const created = Number(ad && ad.createdAt) || 0;
+      if (!created) return 0;
+      const days = Number(ad.duration) > 0 ? Number(ad.duration) : 30;
+      return created + days * 86400000;
+    }
+    function isAdExpired(ad) {
+      const exp = adExpiresAt(ad);
+      return exp > 0 && Date.now() > exp;
+    }
+    function adExpiryLabel(ad) {
+      const exp = adExpiresAt(ad);
+      if (!exp) return "";
+      if (Date.now() > exp) return "Expirado";
+      const daysLeft = Math.ceil((exp - Date.now()) / 86400000);
+      return daysLeft <= 1 ? "Vence hoje" : `Vence em ${daysLeft} dias`;
+    }
+    window.editMyAd = function (id) {
+      const ad = state.ads.find((a) => a.id === id);
+      if (!ad) return;
+      if (!state.isAdmin && state.currentParticipant?.id !== ad.authorId) return;
+      closeModal("participant-dashboard-modal");
+      openPublishModal("anuncio");
+      document.getElementById("pub-edit-id").value = ad.id;
+      document.getElementById("publish-modal-title").textContent = "Editar anúncio";
+      document.getElementById("pub-submit-btn").textContent = "Salvar alterações";
+      document.getElementById("pub-payment-box").classList.add("hidden");
+      document.getElementById("pub-city").value = ad.city || state.selectedCity;
+      document.getElementById("pub-category").value = ad.category || "";
+      document.getElementById("pub-title").value = ad.title || "";
+      document.getElementById("pub-description").value = ad.description || "";
+      document.getElementById("pub-price-mode").value = ad.priceMode || "Preço fixo";
+      document.getElementById("pub-price").value = ad.price || "";
+      document.getElementById("pub-condition").value = ad.condition || "Não aplicável";
+      document.getElementById("pub-duration").value = String(ad.duration || "30");
+      document.getElementById("pub-video-url").value = ad.videoUrl || "";
+      const extra = ad.specificFields ? "" : (ad.specificInfo || "");
+      document.getElementById("pub-specific-info").value = extra;
+      renderPubSpecificFields(ad.specificFields || {});
+      showToast("Editando seu anúncio — as fotos atuais ficam se você não enviar novas.");
+    };
+    window.renewMyAd = function (id) {
+      const ad = state.ads.find((a) => a.id === id);
+      if (!ad) return;
+      if (!state.isAdmin && state.currentParticipant?.id !== ad.authorId) return;
+      const days = Number(ad.duration) > 0 ? Number(ad.duration) : 30;
+      ad.expiresAt = Math.max(Date.now(), adExpiresAt(ad)) + days * 86400000;
+      ad.renewedAt = Date.now();
+      ad.paused = false;
+      saveState();
+      syncAdToSupabase(ad);
+      switchParticipantTab("anuncios");
+      renderCategoriesAndAds();
+      showToast(`Anúncio renovado por mais ${days} dias!`);
+    };
+
     function renderAdsSection() {
       const grid = document.getElementById("ads-grid");
       if (!grid) return;
@@ -2932,8 +3059,10 @@
                 <p class="text-xs text-charcoal-800/80">${escapeHTML(ad.description)}</p>
                 <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
                   ${ad.condition && ad.condition !== "Não aplicável" ? `<span class="px-2 py-0.5 rounded bg-sand-100">${escapeHTML(ad.condition)}</span>` : ""}
-                  ${ad.specificInfo ? `<span class="px-2 py-0.5 rounded bg-sand-100">${escapeHTML(ad.specificInfo)}</span>` : ""}
-                  ${ad.duration ? `<span class="px-2 py-0.5 rounded bg-sand-100">${escapeHTML(ad.duration)} dias</span>` : ""}
+                  ${ad.specificFields && Object.keys(ad.specificFields).length
+                    ? Object.entries(ad.specificFields).map(([k, v]) => `<span class="px-2 py-0.5 rounded bg-sand-100">${escapeHTML(k)}: ${escapeHTML(v)}</span>`).join("")
+                    : (ad.specificInfo ? `<span class="px-2 py-0.5 rounded bg-sand-100">${escapeHTML(ad.specificInfo)}</span>` : "")}
+                  ${adExpiryLabel(ad) ? `<span class="px-2 py-0.5 rounded bg-sand-100">⏳ ${escapeHTML(adExpiryLabel(ad))}</span>` : ""}
                 </div>
                 <div class="pt-2 border-t border-sand-100 flex items-center justify-between text-[11px]">
                   <button type="button" onclick="event.stopPropagation(); openPublicProfileModal('${ad.authorId}')" class="font-bold text-charcoal-900 hover:text-terracotta-600">
@@ -3538,10 +3667,12 @@
               <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <strong>${escapeHTML(ad.title)}</strong> <span class="text-[10px] uppercase text-terracotta-600 font-bold">[${escapeHTML(ad.status)}]</span>
-                  <span class="block text-[11px] text-charcoal-800/70">${escapeHTML(ad.city)} • ${escapeHTML(ad.category)} • ${Number(ad.views || 0)} visualizações</span>
+                  <span class="block text-[11px] text-charcoal-800/70">${escapeHTML(ad.city)} • ${escapeHTML(ad.category)} • ${Number(ad.views || 0)} visualizações${ad.paused ? " • Pausado" : ""}${adExpiryLabel(ad) ? " • " + escapeHTML(adExpiryLabel(ad)) : ""}</span>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="editMyAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-sand-300 font-bold">Editar</button>
                   <button type="button" onclick="togglePauseMyAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-sand-300 font-bold">${ad.paused ? "Reativar" : "Pausar"}</button>
+                  <button type="button" onclick="renewMyAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-terracotta-500 text-white font-bold">Renovar</button>
                   <button type="button" onclick="boostMyAdWithCredits('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-ochre-500/20 text-ochre-600 font-bold">Impulsionar (5 créd.)</button>
                   <select onchange="concludeMyAd('${ad.id}', this.value)" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">
                     <option value="">Concluir como...</option>
@@ -3675,6 +3806,7 @@
       if (!ad) return;
       ad.paused = !ad.paused;
       saveState();
+      syncAdToSupabase(ad);
       switchParticipantTab("anuncios");
       renderCategoriesAndAds();
     };
@@ -3685,6 +3817,7 @@
       if (!ad) return;
       ad.concludedStatus = val;
       saveState();
+      syncAdToSupabase(ad);
       switchParticipantTab("anuncios");
       renderCategoriesAndAds();
       openModal("voluntary-tip-modal");
@@ -3724,6 +3857,7 @@
       if (!ad) return;
       p.credits -= 5;
       ad.boosted = true;
+      syncAdToSupabase(ad);
       state.boosts.unshift({ id: "bst-" + Date.now(), adId: ad.id, title: ad.title, city: ad.city, creditsSpent: 5, status: "ativo" });
       saveState();
       switchParticipantTab("anuncios");
@@ -3857,6 +3991,8 @@
       }
       const pubCat = document.getElementById("pub-category");
       if (pubCat && state.selectedCategory !== "ALL") pubCat.value = state.selectedCategory;
+      document.getElementById("pub-edit-id").value = "";
+      if (type === "anuncio") renderPubSpecificFields();
       renderQuickSellingSuggestions();
       openModal("publish-modal");
     };
@@ -3913,6 +4049,34 @@
 
       if (type === "anuncio") {
         const chosenCat = document.getElementById("pub-category").value;
+        const specificFields = collectPubSpecificFields();
+        const specificExtra = document.getElementById("pub-specific-info").value.trim();
+        const durationDays = Number(document.getElementById("pub-duration").value) || 30;
+        const editId = document.getElementById("pub-edit-id").value;
+        const existing = editId ? state.ads.find((a) => a.id === editId) : null;
+        if (existing && (state.isAdmin || existing.authorId === authorId)) {
+          Object.assign(existing, {
+            category: chosenCat, title, description,
+            priceMode: document.getElementById("pub-price-mode").value,
+            price: Number(document.getElementById("pub-price").value || 0),
+            condition: document.getElementById("pub-condition").value,
+            specificFields,
+            specificInfo: composeSpecificInfo(specificFields, specificExtra),
+            duration: String(durationDays),
+            videoUrl: document.getElementById("pub-video-url").value.trim(),
+            updatedAt: Date.now()
+          });
+          if (photos.length) existing.photos = photos;
+          if (!existing.expiresAt) existing.expiresAt = adExpiresAt(existing);
+          syncAdToSupabase(existing);
+          saveState();
+          closeModal("publish-modal");
+          e.target.reset();
+          document.getElementById("pub-edit-id").value = "";
+          renderAllPortalSections();
+          showToast("Anúncio atualizado!");
+          return;
+        }
         state.ads.unshift({
           id: "ad-" + Date.now(),
           authorId, authorName, protectedPhone, city,
@@ -3921,8 +4085,10 @@
           priceMode: document.getElementById("pub-price-mode").value,
           price: Number(document.getElementById("pub-price").value || 0),
           condition: document.getElementById("pub-condition").value,
-          specificInfo: document.getElementById("pub-specific-info").value.trim(),
-          duration: document.getElementById("pub-duration").value,
+          specificFields,
+          specificInfo: composeSpecificInfo(specificFields, specificExtra),
+          duration: String(durationDays),
+          expiresAt: Date.now() + durationDays * 86400000,
           videoUrl: document.getElementById("pub-video-url").value.trim(),
           photos, views: 0, likes: [], comments: [],
           status: initialStatus, createdAt: Date.now()
