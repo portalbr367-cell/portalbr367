@@ -58,6 +58,8 @@
     header nav a { flex: 0 0 auto; }
     section[id] { scroll-margin-top: 190px; }
     @media (min-width: 640px) { section[id] { scroll-margin-top: 150px; } }
+    .clay-strip { height: 10px; background: repeating-linear-gradient(45deg, #C2593F 0 12px, #D98A2B 12px 24px, #3D2E24 24px 36px, #EDE3D3 36px 48px); }
+    .clay-card { background: linear-gradient(135deg, #FAF7F2 0%, #F5EFE6 55%, #EDE3D3 100%); border-top: 6px solid #C2593F; }
     .story-ring {
       background: linear-gradient(135deg, #C2593F 0%, #D98A2B 50%, #9E422B 100%);
       padding: 2.5px;
@@ -78,12 +80,7 @@
         </span>
       </div>
       <div class="flex items-center gap-3 ml-auto">
-        <button type="button" onclick="openNotificationsModal()" class="hover:text-ochre-500 transition font-semibold flex items-center gap-1 relative">
-          <i class="fa-solid fa-bell text-ochre-500"></i>
-          <span>Notificações</span>
-          <span id="header-notif-badge" class="hidden px-1.5 py-0.2 rounded-full bg-terracotta-500 text-white text-[9px] font-extrabold">0</span>
-        </button>
-        <span class="text-sand-400">|</span>
+        
         <button type="button" onclick="triggerInstallApp()" class="hover:text-ochre-500 transition font-semibold flex items-center gap-1">
           <i class="fa-solid fa-download text-ochre-500"></i>
           <span>Instalar App</span>
@@ -111,6 +108,7 @@
             </div>
             <p class="text-[11px] sm:text-xs font-medium text-charcoal-800/80">Tudo o que movimenta o Vale!</p>
             <p id="portal-clock" class="text-sm sm:text-2xl font-extrabold text-terracotta-700 leading-tight"></p>
+            <p class="mt-1.5"><span id="portal-weather" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sand-200 border border-terracotta-500/30 text-[11px] sm:text-xs font-bold text-charcoal-800"></span></p>
           </div>
         </a>
 
@@ -142,26 +140,29 @@
         <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">🍽️ Onde almoçar</a>
         <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">🌙 Onde jantar</a>
         <a href="#agenda-eventos" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">🎉 O que tá tendo na cidade</a>
+        <a href="#artesanato-vale" class="px-3 py-1.5 rounded-xl bg-terracotta-500 text-white whitespace-nowrap transition">🏺 Artesanato do Vale</a>
+        <a href="#receita-versiculo" class="px-3 py-1.5 rounded-xl bg-ochre-500/20 border border-ochre-500/40 text-charcoal-800 whitespace-nowrap transition">🍲 Receita do dia</a>
         <a href="#stories-bar" class="px-3 py-1.5 rounded-xl bg-terracotta-500/10 text-terracotta-700 whitespace-nowrap hover:bg-terracotta-500 hover:text-white transition">Stories</a>
-        <a href="#categorias-classificados" class="px-3 py-1.5 rounded-xl bg-white text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Categorias & Classificados</a>
-        <a href="#agenda-eventos" class="px-3 py-1.5 rounded-xl bg-white text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Agenda & Eventos</a>
-        <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-white text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Onde Comer & Sair</a>
-        <a href="#mobilidade-socorro" class="px-3 py-1.5 rounded-xl bg-white text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Uber/Táxi & Socorro</a>
-        <a href="#guia-turismo" class="px-3 py-1.5 rounded-xl bg-white text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Empresas, Artistas & Turismo</a>
-        <a href="#rankings-melhor-mes" class="px-3 py-1.5 rounded-xl bg-white text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Rankings & XP</a>
-        <a href="#premio-br367" class="px-3 py-1.5 rounded-xl bg-white text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Prêmio PORTAL BR-367</a>
+        <a href="#categorias-classificados" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Categorias & Classificados</a>
+        <a href="#agenda-eventos" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Agenda & Eventos</a>
+        <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Onde Comer & Sair</a>
+        <a href="#mobilidade-socorro" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Uber/Táxi & Socorro</a>
+        <a href="#guia-turismo" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Empresas, Artistas & Turismo</a>
+        <a href="#rankings-melhor-mes" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Rankings & XP</a>
+        <a href="#premio-br367" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Prêmio PORTAL BR-367</a>
         <a href="#anuncie-aqui" class="px-3 py-1.5 rounded-xl bg-ochre-500/20 text-ochre-600 whitespace-nowrap hover:bg-ochre-500 hover:text-white transition">Planos, Carteira & Recarga</a>
-        <a href="#central-ajuda" class="px-3 py-1.5 rounded-xl bg-white text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Central de Ajuda</a>
-        <a href="#institucional-lgpd" class="px-3 py-1.5 rounded-xl bg-white text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Institucional & LGPD</a>
+        <a href="#central-ajuda" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Central de Ajuda</a>
+        <a href="#institucional-lgpd" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Institucional & LGPD</a>
       </nav>
     </div>
   </header>
+  <div class="clay-strip" aria-hidden="true"></div>
 
   <main class="flex-1">
 
     <!-- ==================== HERO DA PÁGINA INICIAL ==================== -->
     <section id="hero-portal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3">
-      <div class="bg-white border border-sand-300 text-charcoal-900 rounded-3xl p-3 sm:p-5 shadow-sm space-y-3">
+      <div class="clay-card border border-sand-300 text-charcoal-900 rounded-3xl p-3 sm:p-5 shadow-sm space-y-3">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div class="space-y-2 max-w-2xl">
             <div class="inline-flex flex-wrap items-center gap-2">
@@ -190,6 +191,36 @@
       </div>
     </section>
 
+
+
+    <!-- ==================== ARTESANATO DE BARRO DO VALE + RECEITA & VERSÍCULO DO DIA ==================== -->
+    <section id="artesanato-vale" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+      <div class="clay-card border border-sand-300 rounded-3xl p-4 sm:p-6 shadow-sm">
+        <div class="clay-strip rounded-full mb-4" aria-hidden="true"></div>
+        <h2 class="font-display font-extrabold text-lg sm:text-2xl text-charcoal-900">🏺 Artesanato de barro do Vale do Jequitinhonha</h2>
+        <p class="text-xs sm:text-sm text-charcoal-800/85 mt-2 max-w-3xl">A cerâmica de barro é a cara do nosso Vale: bonecas, panelas, moringas e peças feitas à mão, uma a uma, pelas artesãs e artesãos das nossas cidades. Aqui no Portal, quem faz artesanato pode anunciar suas peças e quem quer comprar encontra direto com quem fez.</p>
+        <div class="flex flex-wrap gap-2.5 mt-4">
+          <button type="button" onclick="selectCategoryFilter('Artesanato de barro do Vale');document.getElementById('categorias-classificados').scrollIntoView({behavior:'smooth'})" class="px-4 py-2.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-extrabold transition">Ver artesanato anunciado</button>
+          <button type="button" onclick="openPublishModal('anuncio')" class="px-4 py-2.5 rounded-2xl bg-white border border-terracotta-500/40 text-terracotta-700 text-xs font-extrabold transition">Anunciar meu artesanato</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="receita-versiculo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="clay-card border border-sand-300 rounded-3xl p-4 sm:p-6 shadow-sm">
+          <h2 class="font-display font-extrabold text-lg sm:text-xl text-charcoal-900">🍲 Receita do dia</h2>
+          <h3 id="receita-dia-titulo" class="font-bold text-terracotta-700 mt-2 text-sm sm:text-base"></h3>
+          <p id="receita-dia-texto" class="text-xs sm:text-sm text-charcoal-800/85 mt-1.5"></p>
+          <button type="button" onclick="selectCategoryFilter('Receitas');document.getElementById('categorias-classificados').scrollIntoView({behavior:'smooth'})" class="mt-4 px-4 py-2.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-extrabold transition">Ver receitas anunciadas</button>
+        </div>
+        <div class="clay-card border border-sand-300 rounded-3xl p-4 sm:p-6 shadow-sm">
+          <h2 class="font-display font-extrabold text-lg sm:text-xl text-charcoal-900">🙏 Versículo do dia</h2>
+          <p id="versiculo-dia-texto" class="text-sm sm:text-base text-charcoal-800 mt-2 italic"></p>
+          <p id="versiculo-dia-ref" class="text-xs font-bold text-terracotta-700 mt-2"></p>
+        </div>
+      </div>
+    </section>
 
     <!-- ==================== BANNERS PROMOCIONAIS GERENCIÁVEIS ==================== -->
     <section id="portal-banners-slot" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 hidden"></section>
@@ -755,6 +786,7 @@
   </main>
 
   <!-- ==================== RODAPÉ ==================== -->
+  <div class="clay-strip" aria-hidden="true"></div>
   <footer class="bg-charcoal-900 text-sand-200 py-10 px-4 border-t border-charcoal-800">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div>
@@ -1394,7 +1426,7 @@
 
     const NATIVE_23_CATEGORIES = [
       "Produtos novos e usados", "Roupas", "Calçados", "Bolsas e acessórios", "Beleza e cosméticos", "Bebês e crianças",
-      "Eletrônicos", "Celulares", "Computadores", "Móveis", "Eletrodomésticos", "Casa e decoração",
+      "Eletrônicos", "Celulares", "Computadores", "Móveis", "Eletrodomésticos", "Casa e decoração", "Artesanato de barro do Vale", "Receitas",
       "Veículos", "Motos", "Peças e acessórios", "Imóveis", "Casas", "Terrenos", "Aluguel e locação", "Chácaras e sítios",
       "Serviços", "Profissionais", "Empresas e comércios", "Alimentação e delivery", "Restaurantes e lanchonetes",
       "Empregos e vagas", "Procuro emprego", "Ofertas e promoções", "Eventos e festas", "Agro e animais", "Esporte e lazer",
@@ -1599,6 +1631,7 @@
           }
         });
         if (!state.legalInfo.corporateName) state.legalInfo.corporateName = "Adellia Pinheiro Sena";
+        ["Artesanato de barro do Vale", "Receitas"].forEach((c) => { if (!state.settings.categories.includes(c)) state.settings.categories.splice(12, 0, c); });
         const uid = localStorage.getItem("PORTAL_BR367_USER_ID");
         if (uid) state.currentParticipant = state.participants.find((p) => p.id === uid) || null;
         if (localStorage.getItem("PORTAL_BR367_ADMIN_SESSION") === ADMIN_AUTHORIZED_EMAIL) state.isAdmin = true;
@@ -1765,6 +1798,7 @@
       const rkCity = document.getElementById("rk-filter-city");
       if (rkCity) rkCity.value = cityName;
       renderAllPortalSections();
+      if (window.loadPortalWeather) loadPortalWeather(cityName);
     };
 
     function getCityFullData(cityName) {
@@ -1946,8 +1980,29 @@
       if (state.isAdmin) renderAdminCentralModule();
     }
     loadSupabaseAds();
-    function updatePortalClock(){ const el=document.getElementById("portal-clock"); const h=new Date().getHours(); const greet=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"; const name=state.currentParticipant?.firstName?(" "+state.currentParticipant.firstName):""; const now=new Date(); if(el) el.textContent=greet+name+"! "+now.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})+" "+now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+(window.portalWeather?" "+window.portalWeather:""); } if(!window.portalWeatherLoaded){window.portalWeatherLoaded=true; fetch("https://api.open-meteo.com/v1/forecast?latitude=-17.28&longitude=-42.73&current=temperature_2m,weather_code").then(r=>r.json()).then(d=>{const c=d.current.weather_code; const icon=c===0?"☀️":c<3?"🌤️":c<50?"☁️":c<70?"🌧️":"⛈️"; window.portalWeather=icon+" "+Math.round(d.current.temperature_2m)+"°C"; updatePortalClock();}).catch(()=>{});}
-    updatePortalClock(); setInterval(updatePortalClock,60000);
+    function updatePortalClock(){ const el=document.getElementById("portal-clock"); const h=new Date().getHours(); const greet=(h>=5&&h<12)?"Bom dia":(h>=12&&h<18)?"Boa tarde":"Boa noite"; const name=state.currentParticipant?.firstName?(" "+state.currentParticipant.firstName):""; const now=new Date(); if(el) el.textContent=greet+name+"! "+now.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})+" • "+now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); }
+    window.loadPortalWeather = function(cityName){ const el=document.getElementById("portal-weather"); if(!el) return; const city=(cityName||state.selectedCity||"Turmalina-MG"); el.textContent="🌡️ Clima em "+city+"…"; const nome=city.replace(/-MG$/,"").trim(); const cacheKey="PORTAL_WEATHER_"+nome; try{ const c=JSON.parse(localStorage.getItem(cacheKey)||"null"); if(c&&Date.now()-c.t<1800000){ el.textContent=c.txt; return; } }catch(e){} fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(nome)+"&count=1&language=pt&countryCode=BR").then(r=>r.json()).then(g=>{ const p=g.results&&g.results[0]; if(!p) throw 0; return fetch("https://api.open-meteo.com/v1/forecast?latitude="+p.latitude+"&longitude="+p.longitude+"&current=temperature_2m,weather_code,is_day"); }).then(r=>r.json()).then(d=>{ const c=d.current.weather_code, dia=d.current.is_day===1; const icon=c>=95?"⛈️":c>=51?"🌧️":c>=45?"🌫️":c>=3?"☁️":dia?"🌤️":"🌙"; const txt=icon+" "+Math.round(d.current.temperature_2m)+"°C em "+city; el.textContent=txt; try{ localStorage.setItem(cacheKey,JSON.stringify({t:Date.now(),txt})); }catch(e){} }).catch(()=>{ el.textContent="🌡️ Clima de "+city+" indisponível agora"; }); };
+    updatePortalClock(); setInterval(updatePortalClock,60000); loadPortalWeather(state.selectedCity);
+    const PORTAL_RECEITAS_DIA = [
+      { titulo: "Bolo de fubá da roça", texto: "Bata 3 ovos, 1 xícara de açúcar, 1/2 xícara de óleo e 1 xícara de leite. Misture 2 xícaras de fubá, 1 xícara de farinha e 1 colher de fermento. Asse em forma untada a 180°C por uns 35 minutos, até dourar." },
+      { titulo: "Mandioca cozida com manteiga", texto: "Descasque e corte a mandioca, cozinhe em água com sal até ficar macia. Escorra, passe manteiga por cima e sirva quentinha. Simples e com gosto de casa." },
+      { titulo: "Angu com couve refogada", texto: "Dissolva 1 xícara de fubá em água fria, junte a 4 xícaras de água fervendo com sal e mexa até engrossar. Refogue couve fatiada no alho e sirva por cima do angu." },
+      { titulo: "Feijão tropeiro simples", texto: "Cozinhe o feijão sem desmanchar e escorra. Frite bacon e linguiça, junte cebola, alho, o feijão, farinha de mandioca aos poucos e couve fatiada. Acerte o sal e sirva." },
+      { titulo: "Canjiquinha com costelinha", texto: "Refogue a costelinha até dourar, junte cebola, alho e tomate. Acrescente a canjiquinha lavada e água quente, cozinhando e mexendo até ficar cremosa. Cheiro-verde no final." },
+      { titulo: "Frango caipira com quiabo", texto: "Doure o frango temperado, junte cebola, alho e tomate e cozinhe com pouca água. No final, coloque o quiabo cortado e deixe só murchar, pra não babar. Sirva com arroz branco." },
+      { titulo: "Biscoito de polvilho assado", texto: "Escalde 2 xícaras de polvilho com 1/2 xícara de leite quente com óleo e sal. Junte 1 ovo, amasse, modele palitinhos e asse a 200°C até crescer e dourar levemente." }
+    ];
+    const PORTAL_VERSICULOS_DIA = [
+      { texto: "\u201cEste é o dia que o Senhor fez; regozijemo-nos e alegremo-nos nele.\u201d", ref: "Salmos 118:24" },
+      { texto: "\u201cAs misericórdias do Senhor são a causa de não sermos consumidos; novas são cada manhã.\u201d", ref: "Lamentações 3:22-23" },
+      { texto: "\u201cNão temas, porque eu sou contigo; não te assombres, porque eu sou teu Deus; eu te fortaleço e te ajudo.\u201d", ref: "Isaías 41:10" },
+      { texto: "\u201cTudo posso naquele que me fortalece.\u201d", ref: "Filipenses 4:13" },
+      { texto: "\u201cO Senhor é o meu pastor, nada me faltará.\u201d", ref: "Salmos 23:1" },
+      { texto: "\u201cConfia no Senhor de todo o teu coração e não te apoies no teu próprio entendimento.\u201d", ref: "Provérbios 3:5" },
+      { texto: "\u201cSê forte e corajoso; não temas, porque o Senhor teu Deus é contigo por onde quer que andares.\u201d", ref: "Josué 1:9" }
+    ];
+    (function renderReceitaVersiculoDoDia(){ const agora=new Date(); const inicio=new Date(agora.getFullYear(),0,0); const diaDoAno=Math.floor((agora-inicio)/86400000); const r=PORTAL_RECEITAS_DIA[diaDoAno%PORTAL_RECEITAS_DIA.length]; const v=PORTAL_VERSICULOS_DIA[diaDoAno%PORTAL_VERSICULOS_DIA.length]; const rt=document.getElementById("receita-dia-titulo"), rx=document.getElementById("receita-dia-texto"), vx=document.getElementById("versiculo-dia-texto"), vr=document.getElementById("versiculo-dia-ref"); if(rt) rt.textContent=r.titulo; if(rx) rx.textContent=r.texto; if(vx) vx.textContent=v.texto; if(vr) vr.textContent=v.ref; })();
+
     window.toggleFollowPortal = function () {
       const following = localStorage.getItem("PORTAL_BR367_FOLLOWING") === "1";
       localStorage.setItem("PORTAL_BR367_FOLLOWING", following ? "0" : "1");
