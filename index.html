@@ -52,6 +52,12 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* topo enxuto 16/12: menu rola no dedo e seção não esconde atrás do cabeçalho */
+    header nav { -webkit-overflow-scrolling: touch; scroll-padding-left: 4px; padding-bottom: 2px; }
+    header nav a { flex: 0 0 auto; }
+    section[id] { scroll-margin-top: 190px; }
+    @media (min-width: 640px) { section[id] { scroll-margin-top: 150px; } }
     .story-ring {
       background: linear-gradient(135deg, #C2593F 0%, #D98A2B 50%, #9E422B 100%);
       padding: 2.5px;
@@ -68,7 +74,7 @@
           Lançamento Oficial: 05/01/2027
         </span>
         <span class="hidden md:inline text-sand-200">
-          55 cidades do Vale do Jequitinhonha • 🔥 Notícia do dia • Zero anúncios fictícios
+          55 cidades do Vale do Jequitinhonha • Zero anúncios fictícios
         </span>
       </div>
       <div class="flex items-center gap-3 ml-auto">
@@ -93,7 +99,7 @@
 
   <!-- ==================== CABEÇALHO PRINCIPAL ==================== -->
   <header class="sticky top-0 z-40 bg-sand-100/95 backdrop-blur-md border-b border-sand-300 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <!-- Marca -->
         <a href="#hero-portal" class="flex items-center gap-3 group">
@@ -104,7 +110,7 @@
               <span class="hidden sm:inline-block px-2 py-0.5 rounded-md bg-terracotta-500/15 text-terracotta-700 text-[10px] font-bold uppercase">Vale do Jequitinhonha</span>
             </div>
             <p class="text-[11px] sm:text-xs font-medium text-charcoal-800/80">Tudo o que movimenta o Vale!</p>
-            <p id="portal-clock" class="text-lg sm:text-2xl font-extrabold text-terracotta-700"></p>
+            <p id="portal-clock" class="text-sm sm:text-2xl font-extrabold text-terracotta-700 leading-tight"></p>
           </div>
         </a>
 
@@ -135,11 +141,10 @@
       </div>
 
       <!-- Navegação Rápida -->
-      <nav class="mt-3 pt-2.5 border-t border-sand-200 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-bold">
+      <nav class="mt-2 pt-2 border-t border-sand-200 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-bold">
         <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white whitespace-nowrap transition"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#22ff66;animation:portalBlink .7s infinite alternate"></span><style>@keyframes portalBlink{from{opacity:1;transform:scale(1)}to{opacity:.25;transform:scale(1.5)}}</style> Aberto agora</a>
-        <a href="#noticia-do-dia" class="px-3 py-1.5 rounded-xl bg-red-600 text-white whitespace-nowrap transition">🔥 Notícia do dia</a>
         <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-orange-600 text-white whitespace-nowrap transition">🍽️ Onde almoçar</a>
-        <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-red-700 text-white whitespace-nowrap transition">🌙 Onde jantar</a>
+        <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-charcoal-800 text-white whitespace-nowrap transition">🌙 Onde jantar</a>
         <a href="#agenda-eventos" class="px-3 py-1.5 rounded-xl bg-purple-700 text-white whitespace-nowrap transition">🎉 O que tá tendo na cidade</a>
         <a href="#stories-bar" class="px-3 py-1.5 rounded-xl bg-terracotta-500/10 text-terracotta-700 whitespace-nowrap hover:bg-terracotta-500 hover:text-white transition">Stories</a>
         <a href="#categorias-classificados" class="px-3 py-1.5 rounded-xl bg-white text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Categorias & Classificados</a>
@@ -159,8 +164,8 @@
   <main class="flex-1">
 
     <!-- ==================== HERO DA PÁGINA INICIAL ==================== -->
-    <section id="hero-portal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
-      <div class="bg-gradient-to-br from-charcoal-900 via-charcoal-800 to-terracotta-700 text-white rounded-3xl p-6 sm:p-8 shadow-md space-y-5">
+    <section id="hero-portal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3">
+      <div class="bg-gradient-to-br from-charcoal-900 via-charcoal-800 to-terracotta-700 text-white rounded-3xl p-4 sm:p-8 shadow-md space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div class="space-y-2 max-w-2xl">
             <div class="inline-flex flex-wrap items-center gap-2">
@@ -171,7 +176,7 @@
                 Lançamento em breve
               </span>
             </div>
-            <h1 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight">
+            <h1 class="font-display text-xl sm:text-4xl font-extrabold leading-tight">
               PORTAL BR-367 — <span class="text-ochre-500">Tudo o que movimenta o Vale!</span>
             </h1>
             <p class="text-xs sm:text-sm text-sand-200 leading-relaxed">
@@ -208,24 +213,6 @@
       </div>
     </section>
 
-    <!-- ==================== NOTÍCIA DO DIA ==================== -->
-    <section id="noticia-do-dia" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
-      <div class="bg-red-700 text-white rounded-3xl p-5 sm:p-7 shadow-md space-y-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="px-3 py-1 rounded-full bg-white text-red-700 text-[11px] font-extrabold uppercase tracking-wider">🔥 Notícia do dia</span>
-          <span class="text-xs font-bold text-red-100">O que todo mundo tem que ficar sabendo no Vale</span>
-        </div>
-        <h2 class="font-display text-xl sm:text-3xl font-extrabold leading-tight">Morreu, nasceu, tem festa hoje? É aqui.</h2>
-        <p class="text-xs sm:text-sm text-red-50 leading-relaxed">Ainda não tem notícia do dia publicada. Quando tiver babado, falecimento, nascimento ou festa na cidade, aparece aqui em destaque pra todo mundo ver e curtir de graça.</p>
-        <div class="flex flex-wrap gap-2 text-xs font-bold">
-          <span class="px-3 py-1.5 rounded-xl bg-white/15">⚫ Falecimento</span>
-          <span class="px-3 py-1.5 rounded-xl bg-white/15">👶 Nascimento</span>
-          <span class="px-3 py-1.5 rounded-xl bg-white/15">🎉 Festa hoje</span>
-          <span class="px-3 py-1.5 rounded-xl bg-white/15">🔥 Babado da cidade</span>
-        </div>
-        <a href="https://wa.me/5538999401269?text=Oi!%20Tenho%20uma%20not%C3%ADcia%20do%20dia%20pro%20Portal%20BR-367%3A" target="_blank" rel="noopener" class="inline-block px-5 py-3 rounded-2xl bg-white text-red-700 text-xs font-extrabold transition">Enviar notícia pelo WhatsApp</a>
-      </div>
-    </section>
 
     <!-- ==================== BANNERS PROMOCIONAIS GERENCIÁVEIS ==================== -->
     <section id="portal-banners-slot" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 hidden"></section>
@@ -458,6 +445,7 @@
           <p class="text-xs text-charcoal-800/75">
             Contatos comerciais aparecem apenas quando cadastrados e aprovados em <strong class="city-name-label">Turmalina-MG</strong>.
           </p>
+          <p class="text-[11px] text-charcoal-800/70 bg-sand-50 border border-sand-200 rounded-2xl p-2.5">Confirme preço, disponibilidade e segurança diretamente com o prestador antes de fechar. O Portal não é central de emergência.</p>
           <div id="mobility-list" class="space-y-3"></div>
         </div>
 
@@ -491,6 +479,7 @@
             </a>
           </div>
 
+          <p class="text-[11px] text-charcoal-800/70 bg-sand-50 border border-sand-200 rounded-2xl p-2.5">Os números 190, 192, 193 e 199 são oficiais e nacionais. Em emergência, ligue direto para eles — o Portal não substitui os serviços oficiais. Confirme preço e disponibilidade com o prestador.</p>
           <div id="emergency-mechanics-list" class="space-y-3"></div>
         </div>
       </div>
@@ -948,17 +937,13 @@
         </form>
 
         <form id="participant-recover-form" onsubmit="handleParticipantRecover(event)" class="hidden space-y-3 text-xs">
-          <p class="text-charcoal-800/80">Informe o WhatsApp cadastrado para solicitar recuperação de acesso e redefinição de senha.</p>
+          <p class="text-charcoal-800/80">Por segurança, a senha não é trocada só com o número. Informe seu WhatsApp cadastrado e confirme pelo WhatsApp oficial do Portal para recuperar o acesso.</p>
           <div>
             <label class="font-bold text-charcoal-800 block mb-1">WhatsApp Cadastrado *</label>
             <input type="tel" id="recover-whatsapp" required placeholder="(38) 99999-9999" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
           </div>
-          <div>
-            <label class="font-bold text-charcoal-800 block mb-1">Nova Senha *</label>
-            <input type="password" id="recover-new-password" required minlength="4" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
-          </div>
           <button type="submit" class="w-full py-3 rounded-xl bg-ochre-600 hover:bg-ochre-500 text-white font-bold transition">
-            Redefinir Senha com Segurança
+            Pedir recuperação pelo WhatsApp oficial
           </button>
         </form>
       </div>
@@ -2556,7 +2541,7 @@
             : ad.priceMode;
 
         return `
-          <article onclick="registerAdView('${ad.id}')" class="bg-white border ${ad.boosted ? "border-ochre-500 ring-2 ring-ochre-500/20" : "border-sand-300"} rounded-3xl overflow-hidden shadow-sm flex flex-col justify-between cursor-pointer">
+          <article id="ad-card-${ad.id}" onclick="registerAdView('${ad.id}')" class="bg-white border ${ad.boosted ? "border-ochre-500 ring-2 ring-ochre-500/20" : "border-sand-300"} rounded-3xl overflow-hidden shadow-sm flex flex-col justify-between cursor-pointer">
             <div>
               <div class="relative h-48 bg-sand-200">
                 ${ad.photos?.[0]
@@ -2601,7 +2586,7 @@
                   <button type="button" onclick="toggleLikeAd('${ad.id}')" class="font-bold text-charcoal-800 hover:text-terracotta-600">
                     <i class="fa-solid fa-heart text-terracotta-500 mr-1"></i>${likesCount}
                   </button>
-                  <button type="button" onclick="copyTextToClipboard('${escapeHTML(ad.title)} - ${escapeHTML(ad.city)}', 'Anúncio')" class="font-bold text-charcoal-800 hover:text-terracotta-600">
+                  <button type="button" onclick="sharePortalAd('${ad.id}')" class="font-bold text-charcoal-800 hover:text-terracotta-600">
                     <i class="fa-solid fa-share-nodes mr-1"></i>Compartilhar
                   </button>
                 </div>
@@ -2636,6 +2621,39 @@
       }).join("");
     }
 
+    window.portalNormalizeWhatsApp = function (value) {
+      let d = String(value || "").replace(/\D/g, "");
+      if ((d.length === 12 || d.length === 13) && d.startsWith("55")) d = d.slice(2);
+      return d;
+    };
+    window.portalValidWhatsApp = function (value) {
+      const d = window.portalNormalizeWhatsApp(value);
+      return (d.length === 10 || d.length === 11) && Number(d.slice(0, 2)) >= 11 && (d.length === 10 || d[2] === "9");
+    };
+    window.sharePortalAd = async function (adId) {
+      const ad = state.ads.find((a) => a.id === adId);
+      if (!ad) return;
+      const url = location.origin + location.pathname + "?cidade=" + encodeURIComponent(ad.city) + "&anuncio=" + encodeURIComponent(ad.id);
+      const text = ad.title + " - " + ad.city + " no PORTAL BR-367";
+      try {
+        if (navigator.share) { await navigator.share({ title: text, text, url }); return; }
+        throw new Error("sem share");
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+        try { await navigator.clipboard.writeText(text + "\n" + url); showToast("Link do anúncio copiado!"); }
+        catch (_) { showToast(url); }
+      }
+    };
+    window.portalOpenSharedAdFromUrl = function () {
+      const id = new URLSearchParams(location.search).get("anuncio");
+      if (!id) return;
+      let tries = 0;
+      const timer = setInterval(() => {
+        const el = document.getElementById("ad-card-" + id);
+        if (el) { clearInterval(timer); el.scrollIntoView({ behavior: "smooth", block: "center" }); el.style.outline = "3px solid #c2410c"; setTimeout(() => { el.style.outline = ""; }, 4000); }
+        else if (++tries > 20) clearInterval(timer);
+      }, 500);
+    };
     window.deleteMyAd = function (adId) {
       if (!confirm("Apagar esta publicação?")) return;
       deleteAdFromSupabase(adId); state.ads = state.ads.filter((a) => a.id !== adId);
@@ -2670,7 +2688,8 @@
       }
       const targetPhone = rawPhone.startsWith("55") ? rawPhone : "55" + rawPhone;
       pushNotification("Novo interessado", `Interesse em "${ad.title}"`, `${state.currentParticipant.firstName} iniciou contato.`, ad.authorId);
-      const msg = encodeURIComponent(`Olá! Vi "${ad.title}" em ${ad.city} no PORTAL BR-367.`);
+      const adLink = location.origin + location.pathname + "?cidade=" + encodeURIComponent(ad.city) + "&anuncio=" + encodeURIComponent(ad.id);
+      const msg = encodeURIComponent(`Olá! Vi "${ad.title}" em ${ad.city} no PORTAL BR-367. Anúncio: ${adLink}`);
       window.open(`https://wa.me/${targetPhone}?text=${msg}`, "_blank", "noopener");
     };
 
@@ -2903,18 +2922,18 @@
       const firstName = document.getElementById("reg-first-name").value.trim();
       const lastName = document.getElementById("reg-last-name").value.trim();
       const whatsapp = document.getElementById("reg-whatsapp").value.trim();
-      const phoneDigits = whatsapp.replace(/\D/g, "");
+      const phoneDigits = window.portalNormalizeWhatsApp(whatsapp);
       const city = document.getElementById("reg-city").value;
       const role = document.getElementById("reg-role").value;
       const password = document.getElementById("reg-password").value;
       const referralCode = document.getElementById("reg-referral-code").value.trim().toUpperCase();
       const whatsappOptIn = Boolean(document.getElementById("reg-whatsapp-optin").checked);
 
-      if (phoneDigits.length < 10) {
-        showToast("Informe um WhatsApp válido com DDD.", "error");
+      if (!window.portalValidWhatsApp(whatsapp)) {
+        showToast("Informe um WhatsApp válido com DDD, ex.: (38) 99999-9999.", "error");
         return;
       }
-      if (state.participants.some((p) => p.phoneDigits === phoneDigits)) {
+      if (state.participants.some((p) => window.portalNormalizeWhatsApp(p.phoneDigits || p.whatsapp) === phoneDigits)) {
         showToast("Este WhatsApp já está cadastrado.", "error");
         return;
       }
@@ -2947,7 +2966,7 @@
         createdAt: Date.now()
       };
 
-      awardLegitimateXP(user, state.settings.xpRules.confirmWhatsApp, "Cadastro e confirmação de WhatsApp");
+      // Sem XP de confirmação de WhatsApp até existir verificação de verdade no servidor.
       if (referralCode) {
         const ref = state.participants.find((p) => p.referralCode === referralCode && p.phoneDigits !== phoneDigits);
         if (ref) awardLegitimateXP(ref, state.settings.xpRules.activeReferral, `Indicação ativa: ${firstName}`);
@@ -2966,7 +2985,7 @@
 
     window.handleParticipantLogin = async function (e) {
       e.preventDefault();
-      const phoneDigits = document.getElementById("login-whatsapp").value.replace(/\D/g, "");
+      const phoneDigits = window.portalNormalizeWhatsApp(document.getElementById("login-whatsapp").value);
       const password = document.getElementById("login-password").value;
       let found = state.participants.find((p) => p.phoneDigits === phoneDigits && p.password === password);
       if (!found) {
@@ -2995,17 +3014,15 @@
 
     window.handleParticipantRecover = function (e) {
       e.preventDefault();
-      const phoneDigits = document.getElementById("recover-whatsapp").value.replace(/\D/g, "");
-      const newPass = document.getElementById("recover-new-password").value;
-      const found = state.participants.find((p) => p.phoneDigits === phoneDigits);
-      if (!found) {
-        showToast("WhatsApp não encontrado.", "error");
+      const raw = document.getElementById("recover-whatsapp").value;
+      if (!window.portalValidWhatsApp(raw)) {
+        showToast("Informe um WhatsApp válido com DDD, ex.: (38) 99999-9999.", "error");
         return;
       }
-      found.password = newPass;
-      saveState();
-      switchAuthMode("login");
-      showToast("Senha redefinida! Entre agora com sua nova senha.");
+      const phoneDigits = window.portalNormalizeWhatsApp(raw);
+      const msg = encodeURIComponent("Olá! Preciso recuperar meu acesso ao PORTAL BR-367. Meu WhatsApp cadastrado é " + phoneDigits + ".");
+      window.open("https://wa.me/" + SUPPORT_WHATSAPP + "?text=" + msg, "_blank", "noopener");
+      showToast("Confirme pelo WhatsApp oficial para recuperar seu acesso.");
     };
 
     window.logoutParticipant = function () {
@@ -3724,7 +3741,7 @@
       if (!body) return;
       const t = state.activeInstitutionalTab;
       if (t === "sobre") {
-        body.innerHTML = `<p><strong>PORTAL BR-367</strong> conecta as 55 cidades do Vale do Jequitinhonha. Lançamento oficial em <strong>05/01/2027</strong>, com a Notícia do dia do Vale e sem anúncios fictícios.</p>`;
+        body.innerHTML = `<p><strong>PORTAL BR-367</strong> conecta as 55 cidades do Vale do Jequitinhonha. Lançamento oficial em <strong>05/01/2027</strong> e sem anúncios fictícios.</p>`;
       } else if (t === "faq") {
         body.innerHTML = `<p><strong>Compradores pagam?</strong> Não, o acesso de compradores é gratuito. <strong>Há comissão obrigatória na venda?</strong> Não; contribuições voluntárias são opcionais.</p>`;
       } else if (t === "termos") {
@@ -4267,6 +4284,7 @@
       updateNotificationBadge();
       updateLaunchCountdown();
       renderAllPortalSections();
+      window.portalOpenSharedAdFromUrl();
     });
   </script>
 </body>
