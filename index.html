@@ -2248,7 +2248,14 @@
     let quickSellingPhotoDataUrl = "";
     let quickSellingPhotoFileName = "";
 
-    window.goSearch = function () { renderAdsSection(); document.getElementById("categorias-classificados")?.scrollIntoView({behavior:"smooth"}); };
+    function normalizeSearchText(v) { return String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    function currentSearchTerm() { return normalizeSearchText(document.getElementById("hero-search-input")?.value || document.getElementById("filter-ad-search")?.value || "").trim(); }
+    window.goSearch = function () {
+      renderAdsSection(); renderDirectorySection();
+      const term = currentSearchTerm();
+      const companyHit = term && ((state.directoryItems || []).some((i) => i.status === "aprovado" && normalizeCity(i.city) === normalizeCity(state.selectedCity) && normalizeSearchText([i.title, i.description, i.category].join(" ")).includes(term)) || (state.participants || []).some((u) => !u.isCEO && u.commercialName && normalizeCity(u.city) === normalizeCity(state.selectedCity) && normalizeSearchText(u.commercialName).includes(term)));
+      document.getElementById(companyHit ? "guia-turismo" : "categorias-classificados")?.scrollIntoView({behavior:"smooth"});
+    };
     window.syncHeroSearch = function (val) {
       const inp = document.getElementById("filter-ad-search");
       if (inp) {
