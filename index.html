@@ -1666,6 +1666,34 @@
       .portal-sky-fx .fx-moon::after { animation: none !important; }
     }
   </style>
+
+  <style id="portal-lua-sem-raios-16-12">
+    /* LUA-SEM-RAIOS-16-12: lua nao raia igual sol.
+       Adellia: "Por que a lua ta raiando?" Eram dois brilhinhos de
+       estrela de quatro pontas grudados na lua, piscando, mais o
+       brilho forte ao redor. Saem os brilhinhos; fica so o disco
+       na fase de verdade, paradinho, com brilho suave e redondo.
+       Raios girando ficam so no sol, que mexe. */
+    .portal-sky-fx .fx-moon::before,
+    .portal-sky-fx .fx-moon::after {
+      content: none !important;
+      display: none !important;
+      animation: none !important;
+    }
+    header.portal-main-header .portal-sky-fx .fx-moon {
+      animation: none !important;
+      transform: none !important;
+      filter: drop-shadow(0 0 10px rgba(246,196,83,.45)) !important;
+    }
+    /* estrelinhas separadas da lua, piscando de leve */
+    header.portal-main-header[data-sky="noite"] .fx-stars,
+    header.portal-main-header[data-sky="madrugada"] .fx-stars {
+      animation-duration: 5s !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      header.portal-main-header .fx-stars { animation: none !important; }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
