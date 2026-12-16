@@ -739,6 +739,7 @@
             </div>
           </div>
           <div id="public-rankings-list" class="space-y-3"></div>
+          <div id="xp-how-it-works" class="space-y-3"></div>
         </div>
 
         <div id="rm-panel-bestmonth" class="hidden p-5 sm:p-8 space-y-6">
@@ -807,6 +808,8 @@
           <div id="pricing-annual-packs-box" class="space-y-4"></div>
           <div id="pricing-commercial-tiers-box" class="space-y-4"></div>
         </div>
+
+        <div id="pricing-compare-box" class="space-y-3"></div>
 
         <!-- Carteira de Créditos, Recarga de Celular & InfinitePay -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 pt-4 border-t border-sand-200">
@@ -890,6 +893,15 @@
                 <option value="Denúncia ou moderação">Denúncia ou moderação</option>
                 <option value="Prêmio PORTAL BR-367">Prêmio PORTAL BR-367</option>
                 <option value="Outro assunto">Outro assunto</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-bold text-charcoal-800 block mb-1">Prioridade</label>
+              <select id="ticket-priority" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
+                <option value="Baixa">Baixa</option>
+                <option value="Normal" selected>Normal</option>
+                <option value="Alta">Alta</option>
+                <option value="Urgente">Urgente</option>
               </select>
             </div>
             <div>
@@ -1287,10 +1299,12 @@
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Prazo de Permanência</label>
               <select id="pub-duration" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold">
+                <option value="7">7 dias</option>
                 <option value="15">15 dias</option>
                 <option value="30" selected>30 dias</option>
                 <option value="60">60 dias</option>
                 <option value="90">90 dias</option>
+                <option value="180">180 dias</option>
               </select>
             </div>
           </div>
@@ -1382,9 +1396,17 @@
             </div>
           </div>
           <div>
+            <label class="font-bold text-charcoal-800 block mb-1">Endereço ou base de atendimento (opcional, para o botão de rota)</label>
+            <input type="text" id="pub-provider-address" placeholder="Ex: Rua das Flores, 123, Centro" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+          </div>
+          <div>
             <label class="font-bold text-charcoal-800 block mb-1">Observações</label>
             <textarea id="pub-observations" rows="2" placeholder="Informações adicionais..." class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl"></textarea>
           </div>
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" id="pub-show-phone" class="mt-0.5 rounded text-terracotta-500" />
+            <span class="text-[11px] text-charcoal-800 leading-snug">Autorizo mostrar meu telefone/WhatsApp no cartão público, para o cliente ligar ou chamar direto. Sem marcar, o contato continua protegido pelo botão do Portal.</span>
+          </label>
           <label class="flex items-start gap-2.5 cursor-pointer">
             <input type="checkbox" id="pub-accept-terms" class="mt-0.5 rounded text-terracotta-500" />
             <span class="text-[11px] text-charcoal-800 leading-snug">Aceito os <strong>Termos de Uso</strong> do PORTAL BR-367. *</span>
@@ -1780,9 +1802,12 @@
       boosts: [],
       notifications: [],
       banners: [],
+      creditLedger: [],
+      adminAuditLog: [],
       awardData: {
         edition: "1ª Edição — 2027",
         votingEnabled: false,
+        inscriptionsOpen: false,
         regulations: "Regulamento oficial em definição pela administração do PORTAL BR-367.",
         categories: ["Empresa Destaque", "Profissional Destaque", "Vendedor Destaque", "Cultura & Eventos Tradicionais", "Turismo & Gastronomia", "Destaque Comunitário"],
         inscriptions: [],
@@ -1834,6 +1859,7 @@
         ],
         rechargeConfig: {
           enabled: false,
+          providerIntegrated: false,
           providerName: "Pendente integração e testes com fornecedor real",
           operators: ["Vivo", "Claro", "TIM", "Oi (se disponível)", "Algar", "Outras"]
         },
@@ -1873,6 +1899,8 @@
           boosts: state.boosts,
           notifications: state.notifications,
           banners: state.banners,
+          creditLedger: state.creditLedger,
+          adminAuditLog: state.adminAuditLog,
           awardData: state.awardData,
           bestOfMonth: state.bestOfMonth,
           legalInfo: state.legalInfo,
@@ -1899,7 +1927,12 @@
         ["Artesanato de barro do Vale", "Receitas"].forEach((c) => { if (!state.settings.categories.includes(c)) state.settings.categories.splice(12, 0, c); });
         const uid = localStorage.getItem("PORTAL_BR367_USER_ID");
         if (uid) state.currentParticipant = state.participants.find((p) => p.id === uid) || null;
-        if (localStorage.getItem("PORTAL_BR367_ADMIN_SESSION") === ADMIN_AUTHORIZED_EMAIL) state.isAdmin = true;
+        if (localStorage.getItem("PORTAL_BR367_ADMIN_SESSION") === ADMIN_AUTHORIZED_EMAIL) {
+          const sessAt = Number(localStorage.getItem("PORTAL_BR367_ADMIN_SESSION_AT") || 0);
+          if (!sessAt) { localStorage.setItem("PORTAL_BR367_ADMIN_SESSION_AT", String(Date.now())); state.isAdmin = true; }
+          else if (Date.now() - sessAt < 12 * 3600 * 1000) state.isAdmin = true;
+          else { localStorage.removeItem("PORTAL_BR367_ADMIN_SESSION"); localStorage.removeItem("PORTAL_BR367_ADMIN_SESSION_AT"); }
+        }
       } catch (e) {
         console.warn("Erro ao carregar estado:", e);
       }
@@ -1949,13 +1982,14 @@
       showToast(`${label} copiado: ${text}`);
     }
 
-    function pushNotification(eventType, title, detail, targetUserId = null) {
+    function pushNotification(eventType, title, detail, targetUserId = null, link = null) {
       state.notifications.unshift({
         id: "ntf-" + Date.now() + "-" + Math.floor(Math.random() * 99),
         eventType,
         title,
         detail,
         targetUserId,
+        link,
         read: false,
         createdAt: Date.now()
       });
@@ -1966,7 +2000,7 @@
     function updateNotificationBadge() {
       const badge = document.getElementById("header-notif-badge");
       if (!badge) return;
-      const unread = state.notifications.filter((n) => !n.read).length;
+      const unread = visibleNotifications().filter((n) => !n.read).length;
       if (unread > 0) {
         badge.textContent = unread;
         badge.classList.remove("hidden");
@@ -2226,7 +2260,7 @@
     };
     // Sincronização entre aparelhos: eventos, gastronomia, mobilidade e socorro
     // (mesma tabela ads do Supabase, separados pelo campo _type, como o perfil da empresa)
-    const PORTAL_SYNC_KINDS = { evento: "portal_event", gastronomia: "portal_food", mobilidade: "portal_mobility", socorro: "portal_emergency" };
+    const PORTAL_SYNC_KINDS = { evento: "portal_event", gastronomia: "portal_food", mobilidade: "portal_mobility", socorro: "portal_emergency", chamado: "portal_ticket", denuncia: "portal_report", trilha: "portal_admin_audit" };
     window.syncPortalItem = function (kind, item) { const t = PORTAL_SYNC_KINDS[kind]; if (t && item) supabaseAds("POST", { id: item.id, data: { _type: t, ...item } }); };
     window.deletePortalItem = function (id) { if (id) supabaseAds("DELETE", null, "?id=eq." + encodeURIComponent(id)); };
     window.portalFollowersByCity = {}; window.portalFollowersTotal = 0;
@@ -2261,7 +2295,9 @@
         if (!dev) { dev = "dev-" + Date.now() + "-" + Math.floor(Math.random() * 1e9); localStorage.setItem("PORTAL_BR367_DEVICE_ID", dev); }
         if (!rows.some((r) => r.id === "follow-" + dev)) supabaseAds("POST", { id: "follow-" + dev, data: { _type: "portal_follow", city: state.currentParticipant?.city || state.selectedCity, following: true } });
       }
+      mergePortalTicketsReportsAudit(all);
       saveState(); renderAdsSection(); renderCityMonumentCard(); if (typeof renderDirectorySection === "function") renderDirectorySection(); if (typeof renderEventsSection === "function") renderEventsSection(); if (typeof renderFoodSection === "function") renderFoodSection(); if (typeof renderMobilityAndEmergency === "function") renderMobilityAndEmergency();
+      if (typeof renderPublicTickets === "function") renderPublicTickets();
       if (state.isAdmin) renderAdminCentralModule();
     }
     loadSupabaseAds();
@@ -3247,6 +3283,7 @@
         createdAt: Date.now()
       });
       saveState();
+      if (window.syncPortalItem) syncPortalItem("denuncia", state.reports[0]);
       showToast("Comentário denunciado para moderação.");
     };
 
@@ -3272,6 +3309,7 @@
         createdAt: Date.now()
       });
       saveState();
+      if (window.syncPortalItem) syncPortalItem("denuncia", state.reports[0]);
       showToast("Denúncia enviada para moderação.");
     };
 
@@ -3357,7 +3395,10 @@
               <p class="text-[11px] text-charcoal-800/75">${escapeHTML(d.description)}</p>
               ${driverCardExtra(d)}
             </div>
-            <button type="button" onclick="initiateProtectedAdvertiserContact('${d.id}')" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold shrink-0">Chamar</button>
+            <div class="flex flex-col gap-1.5 shrink-0">
+              <button type="button" onclick="initiateProtectedAdvertiserContact('${d.id}')" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Chamar</button>
+              ${providerCardActions(d, "mobilidade")}
+            </div>
           </div>
         `).join("") : `<div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 text-xs text-charcoal-800/75">Nenhum motorista cadastrado em <strong>${escapeHTML(state.selectedCity)}</strong> ainda.</div>`;
       }
@@ -3371,7 +3412,10 @@
               <p class="text-[11px] text-charcoal-800/75">${escapeHTML(m.description)}</p>
               ${driverCardExtra(m)}
             </div>
-            <button type="button" onclick="initiateProtectedAdvertiserContact('${m.id}')" class="px-3 py-2 rounded-xl bg-terracotta-500 text-white text-xs font-bold shrink-0">Socorro</button>
+            <div class="flex flex-col gap-1.5 shrink-0">
+              <button type="button" onclick="initiateProtectedAdvertiserContact('${m.id}')" class="px-3 py-2 rounded-xl bg-terracotta-500 text-white text-xs font-bold">Socorro</button>
+              ${providerCardActions(m, "socorro")}
+            </div>
           </div>
         `).join("") : `<div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 text-xs text-charcoal-800/75">Nenhum mecânico, borracharia ou guincho cadastrado em <strong>${escapeHTML(state.selectedCity)}</strong> ainda.</div>`;
       }
@@ -3432,11 +3476,18 @@
     }
 
     function awardLegitimateXP(participant, points, reason) {
-      if (!participant || points <= 0 || participant.isCEO) return;
-      participant.xp = Number(participant.xp || 0) + Number(points);
+      if (!participant || points <= 0 || participant.isCEO || participant.role === "ceo_equipe") return 0;
       if (!Array.isArray(participant.xpHistory)) participant.xpHistory = [];
+      // FALTANTES-CODIGO-16-12: teto diário por ação repetida (valores de XP não mudam)
+      const caps = { "Novo Story": 3, "Perfil completo": 1 };
+      const cap = caps[reason] || (String(reason).startsWith("Indicação ativa") ? 5 : 5);
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const sameToday = participant.xpHistory.filter((h) => Number(h.timestamp) >= today.getTime() && (h.reason === reason || (String(reason).startsWith("Indicação ativa") && String(h.reason).startsWith("Indicação ativa")))).length;
+      if (sameToday >= cap) return 0;
+      participant.xp = Number(participant.xp || 0) + Number(points);
       participant.xpHistory.unshift({ points, reason, timestamp: Date.now() });
-      pushNotification("Conquista de XP", `+${points} XP conquistados`, reason, participant.id);
+      pushNotification("Conquista de XP", `+${points} XP conquistados`, reason, participant.id, { sectionId: "rankings-melhor-mes" });
+      return points;
     }
 
     window.openParticipantGate = function () {
@@ -3652,6 +3703,7 @@
               <div class="w-full h-2.5 bg-sand-200 rounded-full overflow-hidden"><div class="h-full bg-terracotta-500" style="width:${lvl.progress}%"></div></div>
               <p class="text-[11px] text-charcoal-800/75">Código de indicação: <strong>${escapeHTML(p.referralCode)}</strong></p>
             </div>
+            ${xpStatementHTML(p)}
           </div>
         `;
       } else if (tab === "anuncios") {
@@ -3731,13 +3783,16 @@
                 </div>
               `).join("")}
             </div>
+            <p class="text-[11px] text-charcoal-800/75">Impulsionar um anúncio custa <strong>5 créditos</strong>: o anúncio ganha destaque e aparece na frente da lista da cidade/categoria enquanto estiver ativo e aprovado. Hoje o impulsionamento não tem prazo próprio — ele vale enquanto o anúncio estiver ativo (até vencer, pausar ou concluir).</p>
+            ${creditStatementHTML(p)}
+            ${myPaymentsHTML(p)}
           </div>
         `;
       } else if (tab === "recarga") {
         const rc = state.settings.rechargeConfig;
         body.innerHTML = `
           <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 space-y-2">
-            <strong>Recarga de Celular:</strong> ${rc.enabled ? "Ativa" : "Aguardando integração e testes com fornecedor real."}
+            <strong>Recarga de Celular:</strong> ${rechargeReallyActive() ? "Ativa" : "Em breve — aguardando integração e testes com fornecedor real."}
             <p class="text-[11px]">Operadoras previstas: ${rc.operators.join(", ")}.</p>
           </div>
         `;
@@ -3828,6 +3883,7 @@
       state.payments.unshift({
         id: "pay-" + Date.now(),
         type: "Contribuição Voluntária",
+        participantId: state.currentParticipant ? state.currentParticipant.id : null,
         participantName: state.currentParticipant ? `${state.currentParticipant.firstName} ${state.currentParticipant.lastName}` : "Anunciante",
         city: state.selectedCity,
         amount,
@@ -3857,8 +3913,11 @@
       if (!ad) return;
       p.credits -= 5;
       ad.boosted = true;
+      ad.boostedAt = Date.now();
       syncAdToSupabase(ad);
-      state.boosts.unshift({ id: "bst-" + Date.now(), adId: ad.id, title: ad.title, city: ad.city, creditsSpent: 5, status: "ativo" });
+      const boostRec = { id: "bst-" + Date.now(), adId: ad.id, title: ad.title, city: ad.city, creditsSpent: 5, status: "ativo", participantId: p.id, createdAt: Date.now() };
+      state.boosts.unshift(boostRec);
+      addCreditLedgerEntry(p, "gasto", -5, `Impulsionamento: ${ad.title}`, "ledger-" + boostRec.id);
       saveState();
       switchParticipantTab("anuncios");
       renderCategoriesAndAds();
@@ -3881,6 +3940,7 @@
         createdAt: Date.now()
       });
       saveState();
+      switchParticipantTab("carteira");
       openWhatsAppWithSubject(`Tenho dúvidas sobre pagamentos. Pacote de ${cp.credits} créditos (R$ ${cp.price}).`);
     };
 
@@ -3921,19 +3981,17 @@
 
     window.openNotificationsModal = function () {
       const body = document.getElementById("notifications-modal-body");
-      state.notifications.forEach((n) => (n.read = true));
-      saveState();
-      updateNotificationBadge();
-
+      const mine = visibleNotifications();
       body.innerHTML = `
         <div class="space-y-2">
           <h4 class="font-display font-bold text-sm">Histórico de Notificações</h4>
-          ${state.notifications.length ? state.notifications.map((n) => `
-            <div class="p-3 rounded-xl bg-sand-50 border border-sand-200">
-              <span class="text-[10px] font-bold uppercase text-terracotta-600">${escapeHTML(n.eventType)}</span>
+          ${mine.length ? mine.map((n) => `
+            <button type="button" onclick="openNotificationItem('${n.id}')" class="w-full text-left p-3 rounded-xl ${n.read ? "bg-sand-50 border-sand-200" : "bg-terracotta-500/10 border-terracotta-500/40"} border">
+              <span class="text-[10px] font-bold uppercase text-terracotta-600">${escapeHTML(n.eventType)}${n.read ? "" : " • nova"}</span>
               <p class="font-bold">${escapeHTML(n.title)}</p>
               <p class="text-charcoal-800/75">${escapeHTML(n.detail)}</p>
-            </div>
+              <span class="text-[10px] text-charcoal-800/60">${new Date(Number(n.createdAt)).toLocaleString("pt-BR")} — toque para abrir</span>
+            </button>
           `).join("") : `<p class="text-charcoal-800/70">Nenhuma notificação registrada ainda.</p>`}
         </div>
         <div class="border-t border-sand-200 pt-3">
@@ -4042,6 +4100,9 @@
             otherCities: document.querySelector('input[name="pub-other-cities"]:checked')?.value || ""
           },
           observations: document.getElementById("pub-observations").value.trim(),
+          providerAddress: document.getElementById("pub-provider-address")?.value.trim() || "",
+          showPhone: Boolean(document.getElementById("pub-show-phone")?.checked),
+          publicPhone: document.getElementById("pub-show-phone")?.checked ? protectedPhone : "",
           termsAcceptedAt: new Date().toISOString(),
           photos
         };
@@ -4238,6 +4299,17 @@
       const aw = state.awardData;
       if (state.activeAwardTab === "categorias") {
         box.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">${aw.categories.map((c) => `<div class="p-4 rounded-2xl bg-sand-50 border border-sand-200"><h4 class="font-display font-bold text-sm">${escapeHTML(c)}</h4><p class="text-[11px] text-charcoal-800/75 mt-1">${escapeHTML(aw.edition)}</p></div>`).join("")}</div>`;
+      } else if (state.activeAwardTab === "inscricoes" && !awardInscriptionsOpen()) {
+        box.innerHTML = `
+          <div class="max-w-xl space-y-3 text-xs">
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 space-y-2">
+              <strong class="font-display text-sm">Inscrições ainda não abertas</strong>
+              <p>O regulamento do Prêmio PORTAL BR-367 ainda está em definição (categorias, cronograma, critérios, jurados e votação). Enquanto ele não for publicado, esta área é só apresentação informativa: <strong>nenhuma inscrição e nenhum voto são coletados</strong>.</p>
+              <p>Quando o regulamento final sair, a abertura das inscrições será anunciada aqui no Portal.</p>
+            </div>
+            <p class="text-charcoal-800/75">Categorias previstas: ${aw.categories.map((c) => escapeHTML(c)).join(" • ")} (${escapeHTML(aw.edition)}).</p>
+          </div>
+        `;
       } else if (state.activeAwardTab === "inscricoes") {
         box.innerHTML = `
           <form onsubmit="submitAwardInscription(event)" class="max-w-xl space-y-3 text-xs">
@@ -4261,6 +4333,7 @@
 
     window.submitAwardInscription = function (e) {
       e.preventDefault();
+      if (!awardInscriptionsOpen()) { showToast("Inscrições do Prêmio ainda não abertas — regulamento em definição.", "error"); return; }
       state.awardData.inscriptions.unshift({
         id: "ins-" + Date.now(),
         name: document.getElementById("aw-ins-name").value.trim(),
@@ -4335,9 +4408,10 @@
         `).join("");
       }
 
+      renderPricingCompareBox();
       const rcBadge = document.getElementById("recharge-public-status-badge");
       if (rcBadge) {
-        rcBadge.textContent = state.settings.rechargeConfig.enabled ? "Ativo" : "Em breve";
+        rcBadge.textContent = rechargeReallyActive() ? "Ativo" : "Em breve";
       }
 
       const rem = document.getElementById("promo-remaining-count");
@@ -4359,12 +4433,18 @@
         subject, requester, description,
         attachmentUrl: files[0]?.url || "",
         city: state.selectedCity,
+        priority: document.getElementById("ticket-priority")?.value || "Normal",
+        participantId: state.currentParticipant ? state.currentParticipant.id : null,
         status: "Recebido",
         messages: [{ sender: requester, text: description, timestamp: Date.now() }],
-        createdAt: Date.now()
+        rating: null,
+        createdAt: Date.now(),
+        updatedAt: Date.now()
       };
       state.tickets.unshift(ticket);
+      rememberMyTicket(ticket.id);
       saveState();
+      if (window.syncPortalItem) syncPortalItem("chamado", ticket);
       e.target.reset();
       renderPublicTickets();
       if (state.isAdmin) renderAdminCentralModule();
@@ -4374,23 +4454,12 @@
     function renderPublicTickets() {
       const box = document.getElementById("public-tickets-list");
       if (!box) return;
-      if (!state.tickets.length) {
-        box.innerHTML = `<div class="p-5 rounded-2xl bg-sand-50 border border-sand-200 text-xs text-charcoal-800/75">Nenhum chamado aberto ainda.</div>`;
+      const mine = visibleTickets();
+      if (!mine.length) {
+        box.innerHTML = `<div class="p-5 rounded-2xl bg-sand-50 border border-sand-200 text-xs text-charcoal-800/75">Nenhum chamado seu por aqui ainda. Abra um chamado ao lado e acompanhe a resposta nesta lista.</div>`;
         return;
       }
-      box.innerHTML = state.tickets.map((t) => `
-        <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 space-y-2 text-xs">
-          <div class="flex justify-between items-center gap-2">
-            <strong>#${escapeHTML(t.id)} • ${escapeHTML(t.subject)}</strong>
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-sand-200 text-charcoal-900">${escapeHTML(t.status)}</span>
-          </div>
-          <p>${escapeHTML(t.description)}</p>
-          ${t.attachmentUrl ? `<img src="${t.attachmentUrl}" class="h-20 rounded-xl object-cover" />` : ""}
-          <div class="space-y-1 pt-2 border-t border-sand-200">
-            ${(t.messages || []).map((m) => `<p class="text-[11px]"><strong>${escapeHTML(m.sender)}:</strong> ${escapeHTML(m.text)}</p>`).join("")}
-          </div>
-        </div>
-      `).join("");
+      box.innerHTML = mine.map((t) => ticketCardHTML(t, false)).join("");
     }
 
     window.switchInstitutionalTab = function (tab) {
@@ -4489,7 +4558,7 @@
       if (!ceo) { ceo = { id: "ceo-adellia", firstName: "Adellia", lastName: "Sena", commercialName: "CEO Portal BR-367", city: state.selectedCity, role: "parceiro", plan: "CEO", xp: 0, xpHistory: [], credits: 0, followers: [], verified: true, status: "ativo", isCEO: true, createdAt: Date.now() }; state.participants.push(ceo); }
       state.currentParticipant = ceo;
       saveState(); updateParticipantTopbarUI();
-      localStorage.setItem("PORTAL_BR367_ADMIN_SESSION", ADMIN_AUTHORIZED_EMAIL);
+      localStorage.setItem("PORTAL_BR367_ADMIN_SESSION", ADMIN_AUTHORIZED_EMAIL); localStorage.setItem("PORTAL_BR367_ADMIN_SESSION_AT", String(Date.now()));
       updateAdminHeaderLabels();
       closeModal("admin-login-modal");
       openModal("admin-central-modal");
@@ -4500,6 +4569,7 @@
     window.logoutAdmin = function () {
       state.isAdmin = false;
       localStorage.removeItem("PORTAL_BR367_ADMIN_SESSION");
+      localStorage.removeItem("PORTAL_BR367_ADMIN_SESSION_AT");
       updateAdminHeaderLabels();
       closeModal("admin-central-modal");
       showToast("Sessão administrativa encerrada.");
@@ -4691,7 +4761,10 @@
           <div class="space-y-2">${state.payments.map((pay) => `
             <div class="p-3 rounded-2xl bg-white border border-sand-300 flex justify-between items-center">
               <div><strong>${escapeHTML(pay.type)}</strong> • ${escapeHTML(pay.participantName)} • R$ ${Number(pay.amount).toFixed(2)} • <span class="uppercase font-bold">${escapeHTML(pay.status)}</span></div>
-              ${pay.status === "pendente" ? `<button type="button" onclick="adminConfirmPayment('${pay.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Confirmar</button>` : ""}
+              <span class="flex gap-1.5 shrink-0">
+                ${pay.status === "pendente" ? `<button type="button" onclick="adminConfirmPayment('${pay.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Confirmar</button><button type="button" onclick="adminRefusePayment('${pay.id}')" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 font-bold">Recusar</button>` : ""}
+                ${pay.status === "confirmado" ? `<button type="button" onclick="adminRefundPayment('${pay.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-800 font-bold">Estornar</button>` : ""}
+              </span>
             </div>
           `).join("") || `<p class="text-charcoal-800/70">Nenhum pagamento registrado.</p>`}</div>
         `;
@@ -4719,26 +4792,17 @@
           <div class="bg-white border border-sand-300 rounded-2xl p-4 space-y-3 max-w-2xl">
             <h3 class="font-display font-bold text-sm">Prêmio PORTAL BR-367 — Regulamento</h3>
             <textarea id="adm-award-reg" rows="4" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">${escapeHTML(state.awardData.regulations)}</textarea>
+            <label class="flex items-start gap-2 font-bold cursor-pointer">
+              <input type="checkbox" id="adm-award-open" ${state.awardData.inscriptionsOpen ? "checked" : ""} class="mt-0.5" />
+              <span>Abrir inscrições (só marque depois que o regulamento final estiver publicado acima)</span>
+            </label>
             <button type="button" onclick="adminSaveAwardReg()" class="px-4 py-2 rounded-xl bg-terracotta-500 text-white font-bold">Salvar Regulamento</button>
           </div>
         `;
       } else if (mod === "chamados") {
         ws.innerHTML = `
           <h3 class="font-display font-extrabold text-lg">Chamados de Suporte (${state.tickets.length})</h3>
-          <div class="space-y-2.5">${state.tickets.map((t) => `
-            <div class="p-3.5 rounded-2xl bg-white border border-sand-300 space-y-2">
-              <div class="flex justify-between items-center">
-                <strong>#${escapeHTML(t.id)} • ${escapeHTML(t.subject)} (${escapeHTML(t.requester)})</strong>
-                <select onchange="adminUpdateTicketStatus('${t.id}', this.value)" class="px-2.5 py-1 bg-sand-50 border border-sand-300 rounded-lg font-bold">
-                  <option value="Recebido" ${t.status === "Recebido" ? "selected" : ""}>Recebido</option>
-                  <option value="Em andamento" ${t.status === "Em andamento" ? "selected" : ""}>Em andamento</option>
-                  <option value="Aguardando usuário" ${t.status === "Aguardando usuário" ? "selected" : ""}>Aguardando usuário</option>
-                  <option value="Resolvido" ${t.status === "Resolvido" ? "selected" : ""}>Resolvido</option>
-                </select>
-              </div>
-              <p>${escapeHTML(t.description)}</p>
-            </div>
-          `).join("") || `<p class="text-charcoal-800/70">Nenhum chamado.</p>`}</div>
+          <div class="space-y-2.5">${[...state.tickets].sort(ticketQueueSort).map((t) => ticketCardHTML(t, true)).join("") || `<p class="text-charcoal-800/70">Nenhum chamado.</p>`}</div>
         `;
       } else if (mod === "institucional_legal") {
         const li = state.legalInfo;
@@ -4881,19 +4945,36 @@
 
     window.adminConfirmPayment = function (id) {
       const pay = state.payments.find((p) => p.id === id);
-      if (!pay) return;
+      if (!pay || pay.status === "confirmado") return;
       pay.status = "confirmado";
-      if (pay.creditsToGrant && pay.participantId) {
+      pay.confirmedAt = Date.now();
+      if (pay.creditsToGrant && pay.participantId && !pay.creditsGranted) {
         const u = state.participants.find((x) => x.id === pay.participantId);
-        if (u) u.credits = Number(u.credits || 0) + Number(pay.creditsToGrant);
+        if (u) {
+          u.credits = Number(u.credits || 0) + Number(pay.creditsToGrant);
+          pay.creditsGranted = true;
+          const base = Math.min(Number(pay.amount || pay.creditsToGrant), Number(pay.creditsToGrant));
+          addCreditLedgerEntry(u, "compra", base, `Compra de créditos (${pay.type})`, "ledger-pay-" + pay.id);
+          if (Number(pay.creditsToGrant) > base) addCreditLedgerEntry(u, "bonus", Number(pay.creditsToGrant) - base, `Bônus do pacote (${pay.type})`, "ledger-pay-bonus-" + pay.id);
+        }
       }
-      saveState();
+      if (pay.participantId) pushNotification("Pagamento confirmado", "Pagamento aprovado", `${pay.type} — R$ ${Number(pay.amount || 0).toFixed(2)}`, pay.participantId, { dashboardTab: "carteira" });
+      saveState(); updateNotificationBadge();
       renderAdminCentralModule();
       showToast("Pagamento confirmado!");
     };
 
     window.adminSaveRechargeConfig = function () {
-      state.settings.rechargeConfig.enabled = Boolean(document.getElementById("adm-recharge-enabled").checked);
+      const want = Boolean(document.getElementById("adm-recharge-enabled").checked);
+      if (want && !state.settings.rechargeConfig.providerIntegrated) {
+        state.settings.rechargeConfig.enabled = false;
+        document.getElementById("adm-recharge-enabled").checked = false;
+        saveState();
+        renderPricingAndCommercialSection();
+        showToast("Recarga continua Em breve: só ativa depois de fornecedor real integrado e testado.", "error");
+        return;
+      }
+      state.settings.rechargeConfig.enabled = want;
       saveState();
       renderPricingAndCommercialSection();
       showToast("Estado da recarga atualizado!");
@@ -4908,6 +4989,7 @@
 
     window.adminSaveAwardReg = function () {
       state.awardData.regulations = document.getElementById("adm-award-reg").value.trim();
+      state.awardData.inscriptionsOpen = Boolean(document.getElementById("adm-award-open")?.checked);
       saveState();
       renderAwardSection();
       showToast("Regulamento atualizado!");
@@ -4917,7 +4999,11 @@
       const t = state.tickets.find((x) => x.id === id);
       if (!t) return;
       t.status = status;
+      t.updatedAt = Date.now();
       saveState();
+      if (window.syncPortalItem) syncPortalItem("chamado", t);
+      if (t.participantId) pushNotification("Resposta de suporte", `Chamado ${t.id}: ${status}`, t.subject, t.participantId, { sectionId: "central-ajuda", ticketId: t.id });
+      saveState(); updateNotificationBadge();
       renderPublicTickets();
       renderAdminCentralModule();
     };
@@ -4950,6 +5036,449 @@
       URL.revokeObjectURL(url);
       showToast("Backup JSON exportado!");
     };
+
+
+    // FALTANTES-CODIGO-16-12: prêmio fechado, planos, transporte, XP, carteira,
+    // ajuda sincronizada, admin (confirmação/paginação/trilha) e trava da recarga.
+    if (!Array.isArray(state.creditLedger)) state.creditLedger = [];
+    if (!Array.isArray(state.adminAuditLog)) state.adminAuditLog = [];
+    if (!state.settings.rechargeConfig.providerIntegrated) state.settings.rechargeConfig.enabled = false;
+
+    function awardInscriptionsOpen() { return Boolean(state.awardData && state.awardData.inscriptionsOpen); }
+    function rechargeReallyActive() { const rc = state.settings.rechargeConfig || {}; return Boolean(rc.enabled && rc.providerIntegrated); }
+
+    function mergePortalTicketsReportsAudit(all) {
+      const strip = (a) => { const { _type, ...item } = a; return item; };
+      // Chamados
+      const remoteTickets = all.filter((a) => a._type === "portal_ticket").map(strip);
+      const tById = new Map(remoteTickets.map((t) => [t.id, t]));
+      (state.tickets || []).forEach((t) => {
+        const r = tById.get(t.id);
+        if (!r) { tById.set(t.id, t); if (window.syncPortalItem) syncPortalItem("chamado", t); }
+        else if (Number(t.updatedAt || t.createdAt || 0) > Number(r.updatedAt || r.createdAt || 0)) { tById.set(t.id, t); if (window.syncPortalItem) syncPortalItem("chamado", t); }
+      });
+      state.tickets = [...tById.values()].sort((a, b) => Number(b.updatedAt || b.createdAt || 0) - Number(a.updatedAt || a.createdAt || 0));
+      // Denúncias (fotos de monumento seguem no fluxo próprio)
+      const remoteReports = all.filter((a) => a._type === "portal_report").map(strip);
+      const rIds = new Set(remoteReports.map((r) => r.id));
+      const photoReports = (state.reports || []).filter((r) => r.targetType === "Foto do Monumento");
+      const localReports = (state.reports || []).filter((r) => r.targetType !== "Foto do Monumento" && !rIds.has(r.id));
+      localReports.forEach((r) => { if (window.syncPortalItem) syncPortalItem("denuncia", r); });
+      state.reports = photoReports.concat(remoteReports, localReports);
+      // Trilha de ações do admin
+      const remoteAudit = all.filter((a) => a._type === "portal_admin_audit").map(strip);
+      const aById = new Map(remoteAudit.map((e) => [e.id, e]));
+      (state.adminAuditLog || []).forEach((e) => { if (!aById.has(e.id)) { aById.set(e.id, e); if (window.syncPortalItem) syncPortalItem("trilha", e); } });
+      state.adminAuditLog = [...aById.values()].sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0)).slice(0, 300);
+    }
+
+    // ----- Transporte/socorro: rota, telefone autorizado, denunciar -----
+    function providerCardActions(d, kind) {
+      const dest = d.providerAddress || d.serviceArea?.neighborhoods || d.serviceArea?.communities || d.serviceArea?.cities || d.city || state.selectedCity;
+      const routeUrl = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(dest + " " + (d.city || state.selectedCity));
+      const phone = d.showPhone ? String(d.publicPhone || d.protectedPhone || "").replace(/\D/g, "") : "";
+      const wa = phone ? (phone.startsWith("55") ? phone : "55" + phone) : "";
+      return `
+        ${phone ? `<a href="tel:+${wa}" class="px-3 py-2 rounded-xl bg-white border border-sand-300 text-charcoal-900 text-xs font-bold text-center">📞 ${escapeHTML(d.publicPhone || d.protectedPhone)}</a>
+        <a href="https://wa.me/${wa}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold text-center">WhatsApp direto</a>` : ""}
+        <a href="${routeUrl}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-charcoal-900 text-white text-xs font-bold text-center">🧭 Rota</a>
+        <button type="button" onclick="reportProvider('${kind}', '${d.id}')" class="px-3 py-1.5 rounded-xl bg-white border border-red-200 text-red-700 text-[11px] font-bold">Denunciar</button>`;
+    }
+    window.reportProvider = function (kind, id) {
+      const list = kind === "socorro" ? state.emergencyProviders : state.mobilityDrivers;
+      const item = (list || []).find((x) => x.id === id);
+      if (!item) return;
+      const reason = prompt("Motivo da denúncia (opcional):", "");
+      if (reason === null) return;
+      state.reports.unshift({
+        id: "rep-" + Date.now(),
+        targetType: kind === "socorro" ? "Socorro" : "Motorista",
+        targetId: item.id,
+        city: item.city,
+        title: `${kind === "socorro" ? "Socorro" : "Motorista"} denunciado: "${item.title}"${reason.trim() ? " — " + reason.trim() : ""}`,
+        status: "pendente",
+        createdAt: Date.now()
+      });
+      saveState();
+      if (window.syncPortalItem) syncPortalItem("denuncia", state.reports[0]);
+      showToast("Denúncia enviada para moderação.");
+    };
+
+    // ----- XP público + extrato -----
+    function renderXpHowItWorks() {
+      const box = document.getElementById("xp-how-it-works");
+      if (!box) return;
+      const r = state.settings.xpRules || {};
+      const active = [["Completar o perfil", r.completeProfile], ["Indicação ativa de novo participante", r.activeReferral], ["Publicar um Story", 15]];
+      const planned = [["Confirmar o WhatsApp", r.confirmWhatsApp], ["Anúncio aprovado", r.approvedAd], ["Atualização legítima", r.legitimateUpdate], ["Avaliação válida", r.validReview], ["Participar de campanha", r.campaignJoin]];
+      const levels = [...(state.settings.xpLevels || [])].sort((a, b) => a.minXP - b.minXP);
+      box.innerHTML = `
+        <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-3 text-xs">
+          <h4 class="font-display font-bold text-sm text-charcoal-900">Como funciona o XP</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <p class="font-bold mb-1">Ações que já pontuam hoje</p>
+              <ul class="space-y-1">${active.map(([label, pts]) => `<li class="flex justify-between gap-2"><span>${escapeHTML(label)}</span><strong class="text-terracotta-600">+${Number(pts || 0)} XP</strong></li>`).join("")}</ul>
+              <p class="text-[11px] text-charcoal-800/70 mt-2">Limite por dia contra repetição: Story até 3 por dia, indicação até 5 por dia. Curtir, ver e compartilhar não dão XP. Conta CEO/Equipe não ganha XP e fica fora do ranking.</p>
+            </div>
+            <div>
+              <p class="font-bold mb-1">Previsto no código, ainda não ativado</p>
+              <ul class="space-y-1">${planned.map(([label, pts]) => `<li class="flex justify-between gap-2"><span>${escapeHTML(label)}</span><span class="font-bold text-charcoal-800/60">+${Number(pts || 0)} XP</span></li>`).join("")}</ul>
+              <p class="text-[11px] text-charcoal-800/70 mt-2">Essas ações só passam a pontuar quando forem ativadas. Hoje o XP total não expira; no ranking por período contam os últimos 30, 90 ou 365 dias. Achou erro na sua pontuação? Abra um chamado na Central de Ajuda.</p>
+            </div>
+          </div>
+          <div>
+            <p class="font-bold mb-1.5">Os 8 níveis</p>
+            <div class="flex flex-wrap gap-1.5">${levels.map((l) => `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${escapeHTML(l.color || "bg-sand-100 text-charcoal-800")}">${escapeHTML(l.name)} • ${Number(l.minXP).toLocaleString("pt-BR")} XP</span>`).join("")}</div>
+          </div>
+        </div>`;
+    }
+    function xpStatementHTML(p) {
+      const hist = [...(p.xpHistory || [])].sort((a, b) => Number(b.timestamp) - Number(a.timestamp)).slice(0, 30);
+      return `
+        <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-2">
+          <h4 class="font-display font-bold text-sm">Extrato de XP (${Number(p.xp || 0)} XP no total)</h4>
+          ${hist.length ? hist.map((h) => `
+            <div class="flex justify-between gap-2 text-[11px] border-b border-sand-200/70 pb-1.5">
+              <span>${escapeHTML(h.reason)}<span class="block text-charcoal-800/60">${new Date(Number(h.timestamp)).toLocaleString("pt-BR")}</span></span>
+              <strong class="text-terracotta-600">+${Number(h.points || 0)} XP</strong>
+            </div>`).join("") : `<p class="text-[11px] text-charcoal-800/70">Nenhum XP registrado ainda. Complete o perfil, indique amigos ou publique um Story para começar.</p>`}
+        </div>`;
+    }
+
+    // ----- Planos: comparativo só com fatos do site/código -----
+    function renderPricingCompareBox() {
+      const box = document.getElementById("pricing-compare-box");
+      if (!box) return;
+      const cards = [
+        ["Anúncio avulso", "Para anunciar um item só, sem mensalidade. Você escolhe o prazo (7 a 180 dias) e o anúncio vence sozinho no fim do prazo, podendo renovar."],
+        ["Pacote anual R$ 500", "Para quem anuncia sempre: 1 nova publicação por dia, cada anúncio ativo por 30 dias, até 365 publicações no ano."],
+        ["Pacote anual R$ 700", "Para quem anuncia muito: publicações legítimas ilimitadas, sem limite diário, cada anúncio ativo por 30 dias, com regra anti-spam."],
+        ["Plano comercial", "Perfil da empresa no guia da cidade com os benefícios de cada nível (Gratuito, Básico, Profissional e Premium). Valores dos planos pagos: consulte no WhatsApp."],
+        ["Créditos da carteira", "Para impulsionar anúncio já publicado: 5 créditos colocam o anúncio em destaque, na frente da lista da cidade/categoria, enquanto ele estiver ativo e aprovado. Sem saque ou transferência entre usuários."]
+      ];
+      box.innerHTML = `
+        <h3 class="font-display text-lg font-extrabold text-charcoal-900">Qual serve pra quê?</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+          ${cards.map(([title, text]) => `<div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 space-y-1"><strong class="font-display text-sm">${escapeHTML(title)}</strong><p class="text-[11px] text-charcoal-800/80">${escapeHTML(text)}</p></div>`).join("")}
+        </div>
+        <p class="text-[11px] text-charcoal-800/70">Tudo que postar no Portal é pago; curtir, compartilhar, seguir e ver são grátis. O impulsionamento hoje não tem prazo próprio: vale enquanto o anúncio estiver ativo.</p>`;
+    }
+
+    // ----- Carteira: extrato, status, recusar/estornar -----
+    function addCreditLedgerEntry(p, kind, amount, label, id) {
+      if (!p || !amount) return;
+      if (!Array.isArray(state.creditLedger)) state.creditLedger = [];
+      const entryId = id || ("ledger-" + Date.now() + "-" + Math.floor(Math.random() * 9999));
+      if (state.creditLedger.some((e) => e.id === entryId)) return;
+      state.creditLedger.unshift({ id: entryId, participantId: p.id, kind, amount: Number(amount), balanceAfter: Number(p.credits || 0), label, createdAt: Date.now() });
+    }
+    function ensureCreditLedger(p) {
+      if (!Array.isArray(state.creditLedger)) state.creditLedger = [];
+      const mine = () => state.creditLedger.filter((e) => e.participantId === p.id);
+      (state.payments || []).filter((pay) => pay.participantId === p.id && pay.status === "confirmado" && pay.creditsToGrant).forEach((pay) => {
+        const base = Math.min(Number(pay.amount || pay.creditsToGrant), Number(pay.creditsToGrant));
+        if (!state.creditLedger.some((e) => e.id === "ledger-pay-" + pay.id))
+          state.creditLedger.push({ id: "ledger-pay-" + pay.id, participantId: p.id, kind: "compra", amount: base, balanceAfter: null, label: `Compra de créditos (${pay.type})`, createdAt: Number(pay.confirmedAt || pay.createdAt || Date.now()) });
+        if (Number(pay.creditsToGrant) > base && !state.creditLedger.some((e) => e.id === "ledger-pay-bonus-" + pay.id))
+          state.creditLedger.push({ id: "ledger-pay-bonus-" + pay.id, participantId: p.id, kind: "bonus", amount: Number(pay.creditsToGrant) - base, balanceAfter: null, label: `Bônus do pacote (${pay.type})`, createdAt: Number(pay.confirmedAt || pay.createdAt || Date.now()) + 1 });
+      });
+      (state.boosts || []).forEach((b) => {
+        const ownerId = b.participantId || (state.ads.find((a) => a.id === b.adId) || {}).authorId;
+        if (ownerId !== p.id) return;
+        if (!state.creditLedger.some((e) => e.id === "ledger-" + b.id))
+          state.creditLedger.push({ id: "ledger-" + b.id, participantId: p.id, kind: "gasto", amount: -Number(b.creditsSpent || 5), balanceAfter: null, label: `Impulsionamento: ${b.title || "anúncio"}`, createdAt: Number(b.createdAt || Date.now()) });
+      });
+      const sum = mine().reduce((acc, e) => acc + Number(e.amount || 0), 0);
+      const balance = Number(p.credits || 0);
+      if (sum !== balance && !state.creditLedger.some((e) => e.id === "ledger-opening-" + p.id)) {
+        const firstAt = mine().length ? Math.min(...mine().map((e) => Number(e.createdAt || Date.now()))) - 1000 : Date.now();
+        state.creditLedger.push({ id: "ledger-opening-" + p.id, participantId: p.id, kind: "ajuste", amount: balance - sum, balanceAfter: null, label: "Ajuste de abertura (saldo anterior ao extrato)", createdAt: firstAt });
+      }
+      let running = 0;
+      [...mine()].sort((a, b) => Number(a.createdAt) - Number(b.createdAt)).forEach((e) => { running += Number(e.amount || 0); if (e.balanceAfter === null || e.balanceAfter === undefined) e.balanceAfter = running; });
+    }
+    function creditStatementHTML(p) {
+      ensureCreditLedger(p);
+      const labels = { compra: "Compra", bonus: "Bônus", gasto: "Gasto", estorno: "Estorno", ajuste: "Ajuste" };
+      const entries = state.creditLedger.filter((e) => e.participantId === p.id).sort((a, b) => Number(b.createdAt) - Number(a.createdAt)).slice(0, 50);
+      return `
+        <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-2">
+          <h4 class="font-display font-bold text-sm">Extrato de créditos</h4>
+          ${entries.length ? entries.map((e) => `
+            <div class="flex justify-between gap-2 text-[11px] border-b border-sand-200/70 pb-1.5">
+              <span><strong>${escapeHTML(labels[e.kind] || e.kind)}:</strong> ${escapeHTML(e.label)}<span class="block text-charcoal-800/60">${new Date(Number(e.createdAt)).toLocaleString("pt-BR")}</span></span>
+              <span class="text-right"><strong class="${Number(e.amount) >= 0 ? "text-emerald-700" : "text-red-700"}">${Number(e.amount) >= 0 ? "+" : ""}${Number(e.amount)} créd.</strong><span class="block text-charcoal-800/60">saldo ${Number(e.balanceAfter ?? p.credits)}</span></span>
+            </div>`).join("") : `<p class="text-[11px] text-charcoal-800/70">Nenhuma movimentação de créditos ainda.</p>`}
+        </div>`;
+    }
+    function paymentStatusLabel(status) {
+      return { pendente: "Aguardando confirmação", confirmado: "Aprovado", recusado: "Recusado", estornado: "Estornado", expirado: "Expirado" }[status] || status;
+    }
+    function myPaymentsHTML(p) {
+      const mine = (state.payments || []).filter((pay) => pay.participantId === p.id).sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+      return `
+        <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-2">
+          <h4 class="font-display font-bold text-sm">Meus pagamentos</h4>
+          ${mine.length ? mine.map((pay) => `
+            <div class="flex justify-between gap-2 text-[11px] border-b border-sand-200/70 pb-1.5">
+              <span><strong>${escapeHTML(pay.type)}</strong> • R$ ${Number(pay.amount || 0).toFixed(2).replace(".", ",")}<span class="block text-charcoal-800/60">${new Date(Number(pay.createdAt || Date.now())).toLocaleString("pt-BR")}</span></span>
+              <strong class="uppercase text-terracotta-600">${escapeHTML(paymentStatusLabel(pay.status))}</strong>
+            </div>`).join("") : `<p class="text-[11px] text-charcoal-800/70">Nenhum pagamento registrado ainda.</p>`}
+          <p class="text-[10px] text-charcoal-800/60">A confirmação automática pelo servidor ainda está sendo preparada; por enquanto o status muda quando a administração confirma o pagamento.</p>
+        </div>`;
+    }
+    window.adminRefusePayment = function (id) {
+      const pay = state.payments.find((p) => p.id === id);
+      if (!pay || pay.status !== "pendente") return;
+      if (!confirm(`Recusar o pagamento "${pay.type}" de ${pay.participantName}?`)) return;
+      pay.status = "recusado"; pay.refusedAt = Date.now();
+      if (pay.participantId) pushNotification("Pagamento recusado", "Pagamento recusado", `${pay.type} — fale com a Central de Ajuda se tiver dúvida.`, pay.participantId, { dashboardTab: "carteira" });
+      saveState(); updateNotificationBadge(); renderAdminCentralModule();
+      showToast("Pagamento recusado.");
+    };
+    window.adminRefundPayment = function (id) {
+      const pay = state.payments.find((p) => p.id === id);
+      if (!pay || pay.status !== "confirmado") return;
+      if (!confirm(`Estornar o pagamento "${pay.type}" de ${pay.participantName}? Os créditos concedidos serão retirados do saldo.`)) return;
+      pay.status = "estornado"; pay.refundedAt = Date.now();
+      if (pay.creditsGranted && pay.participantId) {
+        const u = state.participants.find((x) => x.id === pay.participantId);
+        if (u) {
+          const debit = Math.min(Number(u.credits || 0), Number(pay.creditsToGrant || 0));
+          u.credits = Number(u.credits || 0) - debit;
+          if (debit > 0) addCreditLedgerEntry(u, "estorno", -debit, `Estorno de créditos (${pay.type})`, "ledger-refund-" + pay.id);
+          pay.creditsGranted = false;
+        }
+      }
+      if (pay.participantId) pushNotification("Pagamento estornado", "Pagamento estornado", `${pay.type} — veja o extrato na sua carteira.`, pay.participantId, { dashboardTab: "carteira" });
+      saveState(); updateNotificationBadge(); renderAdminCentralModule();
+      showToast("Pagamento estornado.");
+    };
+
+    // ----- Central de Ajuda: meus chamados, resposta, encerrar/reabrir, avaliar -----
+    function myTicketIds() { try { return JSON.parse(localStorage.getItem("PORTAL_MY_TICKETS") || "[]"); } catch (e) { return []; } }
+    function rememberMyTicket(id) { const ids = myTicketIds(); if (!ids.includes(id)) { ids.push(id); localStorage.setItem("PORTAL_MY_TICKETS", JSON.stringify(ids.slice(-100))); } }
+    function visibleTickets() {
+      const all = [...(state.tickets || [])].sort(ticketQueueSort);
+      if (state.isAdmin) return all;
+      const mine = new Set(myTicketIds());
+      const pid = state.currentParticipant?.id;
+      return all.filter((t) => mine.has(t.id) || (pid && t.participantId === pid));
+    }
+    function ticketQueueSort(a, b) {
+      const prio = { Urgente: 0, Alta: 1, Normal: 2, Baixa: 3 };
+      const openA = ["Resolvido", "Encerrado"].includes(a.status) ? 1 : 0;
+      const openB = ["Resolvido", "Encerrado"].includes(b.status) ? 1 : 0;
+      return openA - openB || (prio[a.priority] ?? 2) - (prio[b.priority] ?? 2) || Number(b.updatedAt || b.createdAt || 0) - Number(a.updatedAt || a.createdAt || 0);
+    }
+    function syncTicket(t) { t.updatedAt = Date.now(); saveState(); if (window.syncPortalItem) syncPortalItem("chamado", t); }
+    function ticketCardHTML(t, isAdminView) {
+      const closed = ["Resolvido", "Encerrado"].includes(t.status);
+      const replyId = (isAdminView ? "adm-ticket-reply-" : "ticket-reply-") + t.id;
+      return `
+        <div id="ticket-card-${escapeHTML(t.id)}" class="p-4 rounded-2xl ${isAdminView ? "bg-white border-sand-300" : "bg-sand-50 border-sand-200"} border space-y-2 text-xs">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <strong>#${escapeHTML(t.id)} • ${escapeHTML(t.subject)}${isAdminView ? ` (${escapeHTML(t.requester)} • ${escapeHTML(t.city || "")})` : ""}</strong>
+            <span class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-100 text-amber-900">${escapeHTML(t.priority || "Normal")}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-sand-200 text-charcoal-900">${escapeHTML(t.status)}</span>
+            </span>
+          </div>
+          <p>${escapeHTML(t.description)}</p>
+          ${t.attachmentUrl ? `<img src="${t.attachmentUrl}" class="h-20 rounded-xl object-cover" />` : ""}
+          <div class="space-y-1.5 pt-2 border-t border-sand-200">
+            ${(t.messages || []).map((m) => `<p class="text-[11px]"><strong>${escapeHTML(m.sender)}:</strong> ${escapeHTML(m.text)} <span class="text-charcoal-800/50">${new Date(Number(m.timestamp)).toLocaleString("pt-BR")}</span></p>`).join("")}
+          </div>
+          ${t.rating ? `<p class="text-[11px] font-bold text-ochre-600">Avaliação do atendimento: ${"★".repeat(Number(t.rating))}${"☆".repeat(5 - Number(t.rating))}</p>` : ""}
+          ${isAdminView ? `
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <select onchange="adminUpdateTicketStatus('${t.id}', this.value)" class="px-2.5 py-1.5 bg-sand-50 border border-sand-300 rounded-lg font-bold">
+                ${["Recebido", "Em andamento", "Aguardando usuário", "Resolvido", "Encerrado"].map((s) => `<option value="${s}" ${t.status === s ? "selected" : ""}>${s}</option>`).join("")}
+              </select>
+            </div>` : ""}
+          <div class="flex gap-2 pt-1">
+            <input type="text" id="${replyId}" placeholder="${isAdminView ? "Responder ao usuário..." : "Responder / complementar..."}" class="flex-1 px-3 py-2 bg-white border border-sand-300 rounded-xl" />
+            <button type="button" onclick="replyTicket('${t.id}', ${isAdminView ? "true" : "false"})" class="px-3.5 py-2 rounded-xl bg-terracotta-500 text-white font-bold">Enviar</button>
+          </div>
+          ${!isAdminView ? `
+            <div class="flex flex-wrap items-center gap-2">
+              ${closed
+                ? `<button type="button" onclick="reopenTicket('${t.id}')" class="px-3 py-1.5 rounded-lg bg-white border border-sand-300 font-bold">Reabrir chamado</button>`
+                : `<button type="button" onclick="closeTicket('${t.id}')" class="px-3 py-1.5 rounded-lg bg-white border border-sand-300 font-bold">Encerrar chamado</button>`}
+              ${closed && !t.rating ? `
+                <select id="ticket-rating-${escapeHTML(t.id)}" class="px-2.5 py-1.5 bg-white border border-sand-300 rounded-lg font-bold">
+                  <option value="5">★★★★★ Ótimo</option><option value="4">★★★★ Bom</option><option value="3">★★★ Regular</option><option value="2">★★ Ruim</option><option value="1">★ Péssimo</option>
+                </select>
+                <button type="button" onclick="rateTicket('${t.id}')" class="px-3 py-1.5 rounded-lg bg-ochre-500/20 text-ochre-600 font-bold">Avaliar atendimento</button>` : ""}
+            </div>` : ""}
+        </div>`;
+    }
+    window.replyTicket = function (id, isAdminView) {
+      const t = state.tickets.find((x) => x.id === id);
+      const input = document.getElementById((isAdminView ? "adm-ticket-reply-" : "ticket-reply-") + id);
+      const text = input?.value.trim();
+      if (!t || !text) return;
+      const sender = isAdminView ? "Portal BR-367 (suporte)" : (state.currentParticipant ? `${state.currentParticipant.firstName} ${state.currentParticipant.lastName}` : t.requester);
+      if (!Array.isArray(t.messages)) t.messages = [];
+      t.messages.push({ sender, text, timestamp: Date.now() });
+      if (isAdminView && !["Resolvido", "Encerrado"].includes(t.status)) t.status = "Aguardando usuário";
+      if (!isAdminView && t.status === "Aguardando usuário") t.status = "Em andamento";
+      if (!isAdminView && ["Resolvido", "Encerrado"].includes(t.status)) t.status = "Em andamento";
+      syncTicket(t);
+      if (isAdminView && t.participantId) { pushNotification("Resposta de suporte", `Resposta no chamado ${t.id}`, text.slice(0, 120), t.participantId, { sectionId: "central-ajuda", ticketId: t.id }); saveState(); updateNotificationBadge(); }
+      renderPublicTickets();
+      if (state.isAdmin) renderAdminCentralModule();
+      showToast("Mensagem enviada no chamado!");
+    };
+    window.closeTicket = function (id) {
+      const t = state.tickets.find((x) => x.id === id);
+      if (!t || !confirm(`Encerrar o chamado ${id}?`)) return;
+      t.status = "Encerrado"; t.closedAt = Date.now();
+      syncTicket(t); renderPublicTickets();
+      showToast("Chamado encerrado. Você pode avaliar o atendimento.");
+    };
+    window.reopenTicket = function (id) {
+      const t = state.tickets.find((x) => x.id === id);
+      if (!t) return;
+      t.status = "Em andamento"; t.closedAt = null;
+      syncTicket(t); renderPublicTickets();
+      showToast("Chamado reaberto!");
+    };
+    window.rateTicket = function (id) {
+      const t = state.tickets.find((x) => x.id === id);
+      const sel = document.getElementById("ticket-rating-" + id);
+      if (!t || !sel) return;
+      t.rating = Number(sel.value);
+      syncTicket(t); renderPublicTickets();
+      showToast("Obrigado pela avaliação!");
+    };
+
+    // ----- Notificações visíveis e clicáveis -----
+    function visibleNotifications() {
+      const pid = state.currentParticipant?.id;
+      return (state.notifications || []).filter((n) => state.isAdmin || !n.targetUserId || (pid && n.targetUserId === pid));
+    }
+    window.openNotificationItem = function (id) {
+      const n = state.notifications.find((x) => x.id === id);
+      if (!n) return;
+      n.read = true;
+      saveState(); updateNotificationBadge();
+      closeModal("notifications-modal");
+      const link = n.link || {};
+      if (link.dashboardTab && state.currentParticipant) { openParticipantDashboard(link.dashboardTab); return; }
+      const target = (link.ticketId && document.getElementById("ticket-card-" + link.ticketId)) || (link.sectionId && document.getElementById(link.sectionId));
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.style.outline = "3px solid #c2410c";
+        setTimeout(() => { target.style.outline = ""; }, 2500);
+      }
+    };
+
+    // ----- Admin: confirmação ao excluir, trilha de ações, paginação -----
+    function logAdminAction(action, detail) {
+      if (!Array.isArray(state.adminAuditLog)) state.adminAuditLog = [];
+      const entry = { id: "audit-" + Date.now() + "-" + Math.floor(Math.random() * 9999), actor: ADMIN_AUTHORIZED_EMAIL, action, detail: String(detail || ""), createdAt: Date.now() };
+      state.adminAuditLog.unshift(entry);
+      state.adminAuditLog = state.adminAuditLog.slice(0, 300);
+      if (window.syncPortalItem) syncPortalItem("trilha", entry);
+    }
+    const ADMIN_ACTION_LABELS = {
+      adminToggleParticipantSuspend: "Suspender/reativar usuário", adminDeleteParticipant: "Excluir usuário",
+      adminToggleCityActive: "Pausar/ativar cidade", adminApproveMonumentPhoto: "Aprovar foto de monumento",
+      adminRejectMonumentPhoto: "Recusar foto de monumento", adminResolveReport: "Manter/resolver denúncia",
+      adminDeleteReport: "Excluir denúncia", adminSetAdStatus: "Mudar status de anúncio", adminDeleteAd: "Excluir anúncio",
+      adminDeleteStory: "Excluir story", adminSetPortalItemStatus: "Mudar status de item", adminDeletePortalItem: "Excluir item",
+      adminSavePricingConfig: "Salvar preços de pacotes", adminConfirmPayment: "Confirmar pagamento",
+      adminRefusePayment: "Recusar pagamento", adminRefundPayment: "Estornar pagamento",
+      adminSaveRechargeConfig: "Salvar estado da recarga", adminSaveBestOfMonthRef: "Salvar mês Melhor do Mês",
+      adminSaveAwardReg: "Salvar regulamento do Prêmio", adminUpdateTicketStatus: "Mudar status de chamado",
+      adminSaveLegalInfo: "Salvar dados legais", adminSaveGlobalSettings: "Salvar configurações globais"
+    };
+    Object.keys(ADMIN_ACTION_LABELS).forEach((name) => {
+      const original = window[name];
+      if (typeof original !== "function" || original._auditWrapped) return;
+      const wrapped = function (...args) {
+        if (/Delete/.test(name) && !confirm("Tem certeza? Esta exclusão vale para todo mundo e não tem desfazer.")) return;
+        const result = original.apply(this, args);
+        logAdminAction(ADMIN_ACTION_LABELS[name], args.filter((a) => typeof a === "string" || typeof a === "number").join(" • "));
+        saveState();
+        return result;
+      };
+      wrapped._auditWrapped = true;
+      window[name] = wrapped;
+    });
+
+    const ADMIN_PAGE_SIZE = 12;
+    window.adminGoPage = function (boxIdx, page) {
+      const box = document.querySelector(`[data-admin-page-box="${boxIdx}"]`);
+      if (!box) return;
+      const totalPages = Math.max(1, Math.ceil(box.children.length / ADMIN_PAGE_SIZE));
+      const p = Math.min(Math.max(1, page), totalPages);
+      box.dataset.adminPage = p;
+      [...box.children].forEach((child, i) => { child.style.display = (i >= (p - 1) * ADMIN_PAGE_SIZE && i < p * ADMIN_PAGE_SIZE) ? "" : "none"; });
+      const label = document.getElementById("admin-page-label-" + boxIdx);
+      if (label) label.textContent = `Página ${p} de ${totalPages} (${box.children.length} itens)`;
+      const prev = document.getElementById("admin-page-prev-" + boxIdx);
+      const next = document.getElementById("admin-page-next-" + boxIdx);
+      if (prev) prev.disabled = p <= 1;
+      if (next) next.disabled = p >= totalPages;
+    };
+    function applyAdminPagination() {
+      const ws = document.getElementById("admin-central-workspace");
+      if (!ws) return;
+      let idx = 0;
+      ws.querySelectorAll(".space-y-2\\.5, .space-y-2, .grid").forEach((box) => {
+        if (box.children.length <= ADMIN_PAGE_SIZE) return;
+        if (box.querySelector(":scope > .space-y-2\\.5, :scope > .grid")) return;
+        const boxIdx = idx++;
+        box.dataset.adminPageBox = boxIdx;
+        const controls = document.createElement("div");
+        controls.className = "flex items-center justify-between gap-2 pt-2";
+        controls.innerHTML = `
+          <button type="button" id="admin-page-prev-${boxIdx}" onclick="adminGoPage(${boxIdx}, Number(document.querySelector('[data-admin-page-box=\\"${boxIdx}\\"]').dataset.adminPage || 1) - 1)" class="px-3 py-1.5 rounded-lg bg-white border border-sand-300 font-bold disabled:opacity-40">← Anterior</button>
+          <span id="admin-page-label-${boxIdx}" class="font-bold text-charcoal-800/70"></span>
+          <button type="button" id="admin-page-next-${boxIdx}" onclick="adminGoPage(${boxIdx}, Number(document.querySelector('[data-admin-page-box=\\"${boxIdx}\\"]').dataset.adminPage || 1) + 1)" class="px-3 py-1.5 rounded-lg bg-white border border-sand-300 font-bold disabled:opacity-40">Próxima →</button>`;
+        box.after(controls);
+        window.adminGoPage(boxIdx, 1);
+      });
+    }
+    function appendAdminOverviewExtras() {
+      if (state.activeAdminModule !== "relatorios") return;
+      const ws = document.getElementById("admin-central-workspace");
+      if (!ws || document.getElementById("admin-overview-extras")) return;
+      const pendingPayments = (state.payments || []).filter((p) => p.status === "pendente").length;
+      const openTickets = (state.tickets || []).filter((t) => !["Resolvido", "Encerrado"].includes(t.status)).length;
+      const pendingModeration = (state.ads || []).filter((a) => a.status === "pendente").length
+        + ["events", "foodPlaces", "mobilityDrivers", "emergencyProviders"].reduce((acc, k) => acc + (state[k] || []).filter((i) => i.status === "pendente").length, 0)
+        + (state.reports || []).filter((r) => r.status === "pendente").length;
+      const div = document.createElement("div");
+      div.id = "admin-overview-extras";
+      div.className = "space-y-4";
+      div.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200"><span class="text-[10px] uppercase text-charcoal-800/60">Pagamentos pendentes</span><p class="font-display font-extrabold text-2xl mt-1">${pendingPayments}</p></div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200"><span class="text-[10px] uppercase text-charcoal-800/60">Chamados abertos</span><p class="font-display font-extrabold text-2xl mt-1">${openTickets}</p></div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200"><span class="text-[10px] uppercase text-charcoal-800/60">Moderação pendente</span><p class="font-display font-extrabold text-2xl mt-1">${pendingModeration}</p></div>
+        </div>
+        <div class="bg-white border border-sand-300 rounded-2xl p-4 space-y-2">
+          <h4 class="font-display font-bold text-sm">Trilha de ações do admin (últimas ${(state.adminAuditLog || []).slice(0, 30).length})</h4>
+          ${(state.adminAuditLog || []).slice(0, 30).map((e) => `<p class="text-[11px] border-b border-sand-200/70 pb-1"><strong>${escapeHTML(e.action)}</strong>${e.detail ? " • " + escapeHTML(e.detail) : ""}<span class="block text-charcoal-800/60">${escapeHTML(e.actor)} • ${new Date(Number(e.createdAt)).toLocaleString("pt-BR")}</span></p>`).join("") || `<p class="text-[11px] text-charcoal-800/70">Nenhuma ação registrada ainda nesta versão.</p>`}
+        </div>`;
+      ws.appendChild(div);
+    }
+    const _renderAdminCentralModuleOriginal = renderAdminCentralModule;
+    renderAdminCentralModule = function () {
+      _renderAdminCentralModuleOriginal();
+      appendAdminOverviewExtras();
+      applyAdminPagination();
+    };
+    const _renderAllPortalSectionsOriginal = renderAllPortalSections;
+    renderAllPortalSections = function () {
+      _renderAllPortalSectionsOriginal();
+      renderXpHowItWorks();
+    };
+    renderXpHowItWorks();
 
     // ==================== 14. INICIALIZAÇÃO ====================
     function updateLaunchCountdown() {
