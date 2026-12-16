@@ -1219,6 +1219,111 @@
     header[data-weather="nublado"] .sky-sun { opacity: .16; }
     header[data-weather="nublado"] .sky-stars { opacity: .18; }
   </style>
+  <!-- CLARO-CLARO-16-12: claro claro de verdade, escuro noite.
+       Adellia 17:54: "Ta no modo claro e ta escuro" (entardecer marrom).
+       Agora o MODO manda no fundo: claro = ceu claro o dia todo,
+       com sol de dia e lua a noite, sem escurecer a pagina;
+       escuro = fundo escuro, ceu de noite, letra clara forte. -->
+  <style id="portal-claro-claro">
+    /* ============ MODO CLARO: claro de verdade em qualquer horario ============ */
+    html[data-theme="light"] body { background-color: #FFF8EC !important; }
+    html[data-theme="light"] header.portal-main-header[data-sky="dia"] {
+      background: linear-gradient(180deg,#FFF6DC 0%,#FBE7BC 55%,#F6D9A3 100%) !important; }
+    html[data-theme="light"] header.portal-main-header[data-sky="amanhecer"] {
+      background: linear-gradient(180deg,#FFF1D4 0%,#FBE0B2 55%,#F5CF9C 100%) !important; }
+    html[data-theme="light"] header.portal-main-header[data-sky="entardecer"] {
+      background: linear-gradient(180deg,#FFEEC9 0%,#FBD9A0 55%,#F3C98E 100%) !important; }
+    html[data-theme="light"] header.portal-main-header[data-sky="noite"],
+    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] {
+      background: linear-gradient(180deg,#FDF0D5 0%,#F6E3C2 55%,#EDD7B4 100%) !important; }
+    /* veu claro, nunca escurece; chuva so um cinza bem leve */
+    html[data-theme="light"] header.portal-main-header .portal-sky-shade {
+      background: linear-gradient(180deg, rgba(255,248,236,.45) 0%, rgba(255,248,236,.10) 55%, rgba(255,248,236,0) 80%) !important;
+      box-shadow: none !important; }
+    html[data-theme="light"] header.portal-main-header[data-weather="nublado"] .portal-sky-shade {
+      box-shadow: inset 0 0 0 999px rgba(214,196,165,.18) !important; }
+    html[data-theme="light"] header.portal-main-header[data-weather="chuva"] .portal-sky-shade,
+    html[data-theme="light"] header.portal-main-header[data-weather="tempestade"] .portal-sky-shade {
+      box-shadow: inset 0 0 0 999px rgba(190,170,150,.22) !important; }
+    /* casinhas/igreja visiveis, morros leves no claro */
+    html[data-theme="light"] header.portal-main-header .portal-sky-scene { filter: none !important; }
+    html[data-theme="light"] header.portal-main-header .portal-sky-scene svg > path:nth-of-type(1) { fill-opacity: .16 !important; }
+    html[data-theme="light"] header.portal-main-header .portal-sky-scene svg > path:nth-of-type(2) { fill-opacity: .26 !important; }
+    /* letra escura forte no claro, qualquer horario/clima, sem painel branco */
+    html[data-theme="light"] header.portal-main-header .portal-header-text {
+      background: transparent !important; box-shadow: none !important;
+      backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      color: #2B1B12 !important;
+      text-shadow: 0 1px 0 rgba(255,250,238,.95), 0 0 8px rgba(255,250,238,.9) !important; }
+    html[data-theme="light"] header.portal-main-header .portal-header-text a[href="#hero-portal"],
+    html[data-theme="light"] header.portal-main-header .portal-header-text a[href="#hero-portal"] .font-display { color: #5C2415 !important; }
+    html[data-theme="light"] header.portal-main-header .portal-header-text > p:nth-of-type(1),
+    html[data-theme="light"] header.portal-main-header .portal-header-text a[href="#hero-portal"] p { color: #3D2E24 !important; }
+    html[data-theme="light"] header.portal-main-header .portal-header-text #portal-city-hero-name {
+      color: #2B1B12 !important;
+      text-shadow: 0 1px 0 rgba(255,250,238,.95), 0 0 10px rgba(255,250,238,.9) !important; }
+    html[data-theme="light"] header.portal-main-header .portal-header-text #portal-clock {
+      color: #7D3220 !important;
+      text-shadow: 0 1px 0 rgba(255,250,238,.95), 0 0 8px rgba(255,250,238,.9) !important; }
+    html[data-theme="light"] header.portal-main-header .portal-header-text .flex > span {
+      background: transparent !important; color: #7D3220 !important; border: 1px solid rgba(125,50,32,.65) !important; }
+    html[data-theme="light"] header.portal-main-header .portal-header-text #portal-weather,
+    html[data-theme="light"] .portal-followers-top .portal-followers-pill {
+      background: transparent !important; color: #2B1B12 !important;
+      border: 1.5px solid rgba(92,36,21,.65) !important; }
+    html[data-theme="light"] .portal-followers-top .portal-followers-pill strong { color: #7D3220 !important; }
+    html[data-theme="light"] .portal-followers-top .portal-follow-top-btn.is-following {
+      background: transparent !important; color: #2B1B12 !important;
+      border: 1.5px solid rgba(92,36,21,.7) !important; }
+    /* sol de verdade de dia/entardecer; lua a noite, tudo sobre ceu claro */
+    html[data-theme="light"] header[data-sky="dia"] .fx-sun,
+    html[data-theme="light"] header[data-sky="amanhecer"] .fx-sun,
+    html[data-theme="light"] header[data-sky="entardecer"] .fx-sun { opacity: 1 !important; }
+    html[data-theme="light"] header[data-weather="nublado"] .fx-sun { opacity: .55 !important; }
+    html[data-theme="light"] header[data-weather="chuva"] .fx-sun,
+    html[data-theme="light"] header[data-weather="tempestade"] .fx-sun { opacity: 0 !important; }
+    html[data-theme="light"] header[data-sky="noite"] .fx-moon,
+    html[data-theme="light"] header[data-sky="madrugada"] .fx-moon { opacity: 1 !important; }
+    html[data-theme="light"] header .fx-stars { opacity: 0 !important; }
+    html[data-theme="light"] header .fx-cloud { background: #FFFDF6 !important; }
+    html[data-theme="light"] header[data-weather="chuva"] .fx-cloud,
+    html[data-theme="light"] header[data-weather="tempestade"] .fx-cloud { background: #EFE3D2 !important; }
+    /* chuva visivel sobre ceu claro, so quando chover */
+    html[data-theme="light"] header .portal-sky-fx .fx-rain {
+      background-image: repeating-linear-gradient(102deg,
+        transparent 0 18px, rgba(125,80,50,.55) 18px 20px, transparent 20px 34px) !important; }
+    /* barrinha fixa clara no modo claro */
+    html[data-theme="light"] #portal-mini-bar {
+      background: linear-gradient(90deg,#FFF7EA 0%,#FBE7BC 58%,#FFF3D6 100%) !important;
+      color: #2B1B12 !important; border-bottom: 3px solid #C2593F !important;
+      box-shadow: 0 8px 22px rgba(125,50,32,.22) !important; }
+    html[data-theme="light"] #portal-mini-bar .portal-mini-city { color: #9E422B !important; }
+
+    /* ============ MODO ESCURO: fundo escuro, ceu de noite ============ */
+    html.portal-dark header.portal-main-header[data-sky] {
+      background: linear-gradient(180deg,#1B110A 0%,#2B1B12 58%,#3D2417 100%) !important; }
+    html.portal-dark header.portal-main-header .portal-sky-shade {
+      background: linear-gradient(180deg, rgba(23,16,11,.5) 0%, rgba(23,16,11,.16) 55%, rgba(23,16,11,0) 82%) !important;
+      box-shadow: none !important; }
+    html.portal-dark header.portal-main-header .portal-sky-scene { filter: brightness(.78) saturate(.95) !important; }
+    html.portal-dark header.portal-main-header .portal-header-text {
+      background: transparent !important; box-shadow: none !important;
+      backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      color: #FFF7EA !important;
+      text-shadow: 0 1px 2px rgba(23,16,11,.9), 0 0 10px rgba(23,16,11,.7) !important; }
+    html.portal-dark header.portal-main-header .portal-header-text #portal-city-hero-name { color: #FFF7EA !important; }
+    html.portal-dark header.portal-main-header .portal-header-text #portal-clock { color: #FFCF99 !important; }
+    /* ceu de noite no escuro: lua e estrelas, sem sol */
+    html.portal-dark header .fx-sun { opacity: 0 !important; }
+    html.portal-dark header .fx-moon { opacity: 1 !important; }
+    html.portal-dark header .fx-stars { opacity: .9 !important; }
+    html.portal-dark header[data-weather="chuva"] .fx-stars,
+    html.portal-dark header[data-weather="tempestade"] .fx-stars,
+    html.portal-dark header[data-weather="nublado"] .fx-stars { opacity: .2 !important; }
+    html.portal-dark header .fx-cloud { background: #D8C7B4 !important; }
+    html.portal-dark header[data-weather="chuva"] .fx-cloud,
+    html.portal-dark header[data-weather="tempestade"] .fx-cloud { background: #A98F76 !important; }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
