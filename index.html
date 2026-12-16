@@ -589,19 +589,21 @@
         for (var i = 0; i < metas.length; i++) {
           metas[i].setAttribute("content", dark ? "#17100B" : "#c2410c");
         }
-        var btn = document.getElementById("portal-theme-toggle");
-        if (btn) {
-          btn.setAttribute("aria-pressed", dark ? "true" : "false");
-          btn.setAttribute("aria-label", dark ? "Mudar para o modo claro" : "Mudar para o modo escuro");
-          btn.setAttribute("title", dark ? "Mudar para o modo claro" : "Mudar para o modo escuro");
-          var label = document.getElementById("portal-theme-toggle-label");
-          if (label) label.textContent = dark ? "Modo claro" : "Modo escuro";
-          var icon = document.getElementById("portal-theme-toggle-icon");
-          if (icon) icon.textContent = dark ? "\u2600\uFE0F" : "\uD83C\uDF19";
+        // CLARO-ESCURO-CLARO-16-12: os dois botoes visiveis, escolhido destacado.
+        var opts = document.querySelectorAll(".portal-theme-option");
+        for (var j = 0; j < opts.length; j++) {
+          var isThis = opts[j].getAttribute("data-theme-option") === (dark ? "dark" : "light");
+          opts[j].classList.toggle("is-active", isThis);
+          opts[j].setAttribute("aria-pressed", isThis ? "true" : "false");
         }
         return dark ? "dark" : "light";
       }
       window.portalCurrentTheme = applyTheme(savedTheme() || systemTheme());
+      window.setPortalTheme = function (theme) {
+        var next = theme === "dark" ? "dark" : "light";
+        window.portalCurrentTheme = applyTheme(next);
+        try { localStorage.setItem(KEY, next); } catch (e) {}
+      };
       window.togglePortalTheme = function () {
         var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
         window.portalCurrentTheme = applyTheme(next);
@@ -1324,6 +1326,30 @@
     html.portal-dark header[data-weather="chuva"] .fx-cloud,
     html.portal-dark header[data-weather="tempestade"] .fx-cloud { background: #A98F76 !important; }
   </style>
+
+  <style id="portal-claro-escuro-claro">
+    /* CLARO-ESCURO-CLARO-16-12: escolha visivel, sem confusao */
+    .portal-theme-choice { display:inline-flex; align-items:center; gap:2px; padding:2px;
+      border-radius:999px; border:1.5px solid rgba(255,178,94,.8); background:rgba(255,247,234,.14); }
+    .portal-theme-option { display:inline-flex; align-items:center; gap:.3rem; min-height:34px;
+      padding:.3rem .75rem; border-radius:999px; border:0; background:transparent;
+      color:inherit; font-weight:700; line-height:1.2; cursor:pointer; opacity:.75; }
+    .portal-theme-option.is-active { background:#C2593F; color:#FFF7EA; opacity:1;
+      box-shadow:0 2px 8px rgba(92,36,21,.35); }
+    html[data-theme="light"] .portal-theme-choice { border-color:rgba(125,50,32,.55); background:rgba(255,255,255,.55); }
+    html[data-theme="light"] .portal-theme-option { color:#5C2415; }
+    html[data-theme="light"] .portal-theme-option.is-active { background:#C2593F; color:#FFF7EA; }
+    /* faixa do topo tambem clara no modo claro (pagina inteira clara) */
+    html[data-theme="light"] .portal-top-strip {
+      background:linear-gradient(90deg,#FFF7EA,#FBE7BC) !important; color:#2B1B12 !important;
+      border-bottom:1px solid rgba(125,50,32,.25); }
+    html[data-theme="light"] .portal-top-strip .text-sand-100,
+    html[data-theme="light"] .portal-top-strip .text-sand-200,
+    html[data-theme="light"] .portal-top-strip .text-sand-400 { color:#5C2415 !important; }
+    /* cartoes/busca/versiculo claros no claro, em qualquer horario */
+    html[data-theme="light"] .clay-card, html[data-theme="light"] main .bg-white {
+      background:linear-gradient(135deg,#FFFDF8 0%,#FAF3E6 100%) !important; color:#2B1B12 !important; }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
@@ -1337,10 +1363,10 @@
       </div>
       <div class="flex items-center gap-3 ml-auto">
         
-        <button type="button" id="portal-theme-toggle" onclick="togglePortalTheme()" aria-pressed="false" aria-label="Mudar para o modo escuro" title="Mudar para o modo escuro">
-          <span id="portal-theme-toggle-icon" aria-hidden="true">🌙</span>
-          <span id="portal-theme-toggle-label">Modo escuro</span>
-        </button>
+        <div class="portal-theme-choice" role="group" aria-label="Escolher modo claro ou escuro">
+          <button type="button" class="portal-theme-option" data-theme-option="light" onclick="setPortalTheme('light')" aria-pressed="false" aria-label="Usar modo claro" title="Modo claro">☀️ Claro</button>
+          <button type="button" class="portal-theme-option" data-theme-option="dark" onclick="setPortalTheme('dark')" aria-pressed="false" aria-label="Usar modo escuro" title="Modo escuro">🌙 Escuro</button>
+        </div>
         <span class="text-sand-400">|</span>
         <button type="button" onclick="triggerInstallApp()" class="hover:text-ochre-500 transition font-semibold flex items-center gap-1">
           <i class="fa-solid fa-download text-ochre-500"></i>
