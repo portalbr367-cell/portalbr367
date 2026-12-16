@@ -1415,6 +1415,71 @@
       header.portal-main-header .sky-windows rect { animation: none !important; }
     }
   </style>
+  <style id="portal-lua-visivel-16-12">
+    /* LUA-VISIVEL-16-12: lua grande e clara no canto do topo, atras
+       das letras (ceu z1 x texto z2) mas acima das nuvens, nos dois
+       modos. Crescente dourado forte pra aparecer no ceu creme do
+       modo claro; estrelinhas piscando ao redor tambem no claro. */
+    .portal-sky-fx .fx-stars { z-index: 0; }
+    .portal-sky-fx .fx-cloud { z-index: 1; }
+    .portal-sky-fx .fx-sun   { z-index: 2; }
+    .portal-sky-fx .fx-moon {
+      z-index: 3;
+      top: 8px; right: clamp(10px, 4vw, 64px);
+      width: 76px; height: 76px;
+      box-shadow: inset -25px 13px 0 0 #E8A33D;
+      filter: drop-shadow(0 0 16px rgba(232,163,61,.80))
+              drop-shadow(0 2px 3px rgba(125,80,40,.40));
+    }
+    /* brilhinho de estrela grudado na lua */
+    .portal-sky-fx .fx-moon::before, .portal-sky-fx .fx-moon::after {
+      content: ""; position: absolute; background: #D98A2B;
+      clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+      animation: portalFxTwinkle 2.6s ease-in-out infinite alternate;
+    }
+    .portal-sky-fx .fx-moon::before { width: 20px; height: 20px; left: -6px; top: 0; }
+    .portal-sky-fx .fx-moon::after  { width: 13px; height: 13px; left: 4px; bottom: -2px; animation-delay: -1.3s; }
+    /* noite/madrugada: lua acesa nos dois modos, mesmo nublado;
+       chuva de verdade ela fica fraquinha atras da chuva */
+    header.portal-main-header[data-sky="noite"] .fx-moon,
+    header.portal-main-header[data-sky="madrugada"] .fx-moon { opacity: 1 !important; }
+    header.portal-main-header[data-weather="nublado"] .fx-moon { opacity: .8 !important; }
+    header.portal-main-header[data-weather="chuva"] .fx-moon { opacity: .3 !important; }
+    header.portal-main-header[data-weather="tempestade"] .fx-moon { opacity: .18 !important; }
+    /* estrelas a noite nos dois modos; no claro, douradas/terracota
+       pra aparecer no ceu creme (antes opacity 0 no claro) */
+    header.portal-main-header[data-sky="noite"] .fx-stars,
+    header.portal-main-header[data-sky="madrugada"] .fx-stars {
+      opacity: .95 !important; height: 150px;
+    }
+    html[data-theme="light"] header.portal-main-header[data-sky="noite"] .fx-stars,
+    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .fx-stars {
+      background-image:
+        radial-gradient(circle, #C2593F 2.2px, transparent 2.9px),
+        radial-gradient(circle, #D98A2B 1.9px, transparent 2.6px),
+        radial-gradient(circle, #9E422B 1.5px, transparent 2.2px) !important;
+    }
+    html[data-theme="light"] header.portal-main-header[data-sky="noite"] .fx-moon,
+    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .fx-moon {
+      box-shadow: inset -26px 13px 0 0 #D98A2B;
+    }
+    /* escuro: lua clarinha brilhando no ceu de noite */
+    html.portal-dark header.portal-main-header .fx-moon {
+      box-shadow: inset -25px 13px 0 0 #F8EBCB;
+      filter: drop-shadow(0 0 18px rgba(248,235,203,.75));
+    }
+    /* celular: lua grande no canto livre, nuvem da noite longe dela */
+    @media (max-width: 640px) {
+      .portal-sky-fx .fx-moon { top: 4px; right: 6px; width: 66px; height: 66px; }
+      header.portal-main-header[data-sky="noite"] .fx-cloud-1,
+      header.portal-main-header[data-sky="madrugada"] .fx-cloud-1 { right: 128px; }
+      header.portal-main-header[data-sky="noite"] .fx-cloud-3,
+      header.portal-main-header[data-sky="madrugada"] .fx-cloud-3 { top: 78px; right: 118px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .portal-sky-fx .fx-moon::before, .portal-sky-fx .fx-moon::after { animation: none !important; }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
