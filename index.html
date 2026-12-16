@@ -838,6 +838,57 @@
       header.portal-main-header .portal-header-text #portal-clock { font-size: clamp(1rem, 4.8vw, 1.25rem); }
       header.portal-main-header .portal-header-text #portal-city-hero-name { font-size: clamp(1.7rem, 9vw, 4.1rem); }
     }
+    /* ===== CEU-SOL-NUVENS-16-12: igual a previsao do tempo =====
+       Sol/parcialmente nublado: sol visivel em movimento E nuvens
+       passando ao lado. Nublado pesado fecha mais o ceu. Chuva so
+       quando chover de verdade. Letra forte do topo-legivel intacta. */
+    header.portal-main-header[data-weather="sol-nuvens"] .portal-sky-shade {
+      box-shadow: none;
+    }
+    header[data-weather="sol-nuvens"] .sky-clouds { opacity: .78; }
+    header[data-weather="sol-nuvens"] .sky-clouds ellipse { fill: #FFF9EE; }
+    /* nuvens menores e afastadas do sol (que fica no centro-direita):
+       uma a esquerda, outra a direita, terceira baixa e leve */
+    header[data-weather="sol-nuvens"] .sky-clouds > g {
+      transition: transform 1.2s ease, opacity 1.2s ease;
+    }
+    header[data-weather="sol-nuvens"] .sky-clouds > g:nth-child(1) {
+      transform: translate(-105px, -6px) scale(.82);
+      transform-origin: 590px 55px;
+    }
+    header[data-weather="sol-nuvens"] .sky-clouds > g:nth-child(2) {
+      transform: translate(205px, -20px) scale(.76);
+      transform-origin: 880px 48px;
+    }
+    header[data-weather="sol-nuvens"] .sky-clouds > g:nth-child(3) {
+      transform: translate(0, 26px) scale(.9);
+      transform-origin: 740px 66px;
+      opacity: .5;
+    }
+    /* sol inteiro, em movimento, de manha/tarde/entardecer */
+    header[data-sky="amanhecer"][data-weather="sol-nuvens"] .sky-sun,
+    header[data-sky="dia"][data-weather="sol-nuvens"] .sky-sun,
+    header[data-sky="entardecer"][data-weather="sol-nuvens"] .sky-sun { opacity: 1; }
+    /* amanhecer/entardecer: nuvem dourada, sol descendo com nuvens */
+    header[data-sky="amanhecer"][data-weather="sol-nuvens"] .sky-clouds { opacity: .72; }
+    header[data-sky="amanhecer"][data-weather="sol-nuvens"] .sky-clouds ellipse { fill: #FFF1DC; }
+    header[data-sky="entardecer"][data-weather="sol-nuvens"] .sky-clouds { opacity: .66; }
+    header[data-sky="entardecer"][data-weather="sol-nuvens"] .sky-clouds ellipse { fill: #F2C894; }
+    /* noite/madrugada parcialmente nublado: lua, estrelas e nuvem leve */
+    header[data-sky="noite"][data-weather="sol-nuvens"] .sky-clouds,
+    header[data-sky="madrugada"][data-weather="sol-nuvens"] .sky-clouds { opacity: .42; }
+    header[data-sky="noite"][data-weather="sol-nuvens"] .sky-clouds ellipse,
+    header[data-sky="madrugada"][data-weather="sol-nuvens"] .sky-clouds ellipse { fill: #D8C7B4; }
+    header[data-sky="noite"][data-weather="sol-nuvens"] .sky-stars,
+    header[data-sky="madrugada"][data-weather="sol-nuvens"] .sky-stars { opacity: .62; }
+    /* nublado pesado (codigo 3/nevoa): fecha mais, sol so um brilho */
+    header.portal-main-header[data-weather="nublado"] .portal-sky-shade {
+      box-shadow: inset 0 0 0 999px rgba(79,61,49,.30);
+    }
+    header[data-weather="nublado"] .sky-clouds { opacity: .96; }
+    header[data-weather="nublado"] .sky-clouds ellipse { fill: #E3D5C2; }
+    header[data-weather="nublado"] .sky-sun { opacity: .16; }
+    header[data-weather="nublado"] .sky-stars { opacity: .18; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
@@ -3213,7 +3264,8 @@
       if(code==null||isNaN(code)) return null;
       if(code>=95) return "tempestade";
       if(code>=51) return "chuva";
-      if(code>=2) return "nublado";
+      if(code===3||code===45||code===48) return "nublado";
+      if(code===1||code===2) return "sol-nuvens";
       return "limpo";
     }
     window.updatePortalSky = function(){
