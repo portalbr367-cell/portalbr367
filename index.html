@@ -3827,7 +3827,7 @@
     window.portalCompanyProfiles = [];
     window.syncCompanyProfile = function (p) {
       if (!p || p.isCEO || p.role === "ceo_equipe" || !p.commercialName) return;
-      supabaseAds("POST", { id: "company-" + p.id, data: { _type: "company_profile", id: "company-" + p.id, participantId: p.id, title: p.commercialName, category: p.category || "", description: p.bio || "", avatarUrl: p.avatarUrl || "", coverUrl: p.coverUrl || "", city: p.city || "", neighborhood: p.neighborhood || "", whatsapp: p.publicWhatsapp ? (p.phoneDigits || "") : "", status: "aprovado", updatedAt: Date.now() } });
+      supabaseAds("POST", { id: "company-" + p.id, data: { _type: "company_profile", id: "company-" + p.id, participantId: p.id, title: p.commercialName, category: p.category || "", description: p.bio || "", avatarUrl: p.avatarUrl || "", coverUrl: p.coverUrl || "", city: p.city || "", neighborhood: p.neighborhood || "", whatsapp: p.publicWhatsapp ? (p.phoneDigits || "") : "", status: ((p.plan && p.plan !== "Gratuito") || state.isAdmin) ? "aprovado" : "pendente", updatedAt: Date.now() } });
     };
     // Sincronização entre aparelhos: eventos, gastronomia, mobilidade e socorro
     // (mesma tabela ads do Supabase, separados pelo campo _type, como o perfil da empresa)
@@ -4092,6 +4092,10 @@
     window.handleCreateStory = async function (e) {
       e.preventDefault();
       if (!state.currentParticipant) return;
+      if (!(state.isAdmin || (state.currentParticipant.plan && state.currentParticipant.plan !== "Gratuito") || state.currentParticipant.storyPaid)) {
+        showToast("Story é só para quem paga. Pague na InfinitePay e envie o comprovante para liberar.", "error");
+        return;
+      }
       const media = await readFilesAsCompressedDataURLs(document.getElementById("story-media-file").files, 1);
       if (!media.length) return;
       const caption = document.getElementById("story-caption").value.trim();
@@ -5174,7 +5178,7 @@
         (window.portalCompanyProfiles || []).filter((u) => normalizeCity(u.city) === normalizeCity(state.selectedCity) && (!term || normalizeSearchText([u.title, u.description, u.category].join(" ")).includes(term))).forEach((u) => items.push(u));
       }
       if (term) {
-        (state.participants || []).filter((u) => !u.isCEO && u.commercialName && normalizeCity(u.city) === normalizeCity(state.selectedCity) && normalizeSearchText(u.commercialName).includes(term) && !(window.portalCompanyProfiles || []).some((c) => c.participantId === u.id)).forEach((u) => items.push({ title: u.commercialName, description: "Empresa cadastrada no Portal BR-367 em " + (u.city || state.selectedCity) + "." }));
+        (state.participants || []).filter((u) => !u.isCEO && u.role !== "ceo_equipe" && u.plan && u.plan !== "Gratuito" && u.commercialName && normalizeCity(u.city) === normalizeCity(state.selectedCity) && normalizeSearchText(u.commercialName).includes(term) && !(window.portalCompanyProfiles || []).some((c) => c.participantId === u.id)).forEach((u) => items.push({ title: u.commercialName, description: "Empresa cadastrada no Portal BR-367 em " + (u.city || state.selectedCity) + "." }));
       }
       if (!items.length) {
         grid.innerHTML = `<div class="col-span-full bg-sand-50 border border-sand-200 rounded-2xl p-6 text-center text-xs text-charcoal-800/75">Nenhum registro aprovado nesta aba para <strong>${escapeHTML(state.selectedCity)}</strong>.</div>`;
