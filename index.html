@@ -201,7 +201,12 @@
     html { font-size: 12.5px; }
     body { font-size: 13px; }
     main section { padding-top: .55rem !important; padding-bottom: .55rem !important; }
-    .clay-flower { position: absolute; pointer-events: none; z-index: 1; filter: drop-shadow(0 3px 5px rgba(61,46,36,.25)); }
+    .clay-flower { position: absolute; pointer-events: none; z-index: 0; filter: drop-shadow(0 3px 5px rgba(61,46,36,.25)); }
+    /* 16/12: letra do menu do topo legível (Receita/Stories estavam apagados no marrom) */
+    header.portal-main-header nav a { background: #FFF7EA !important; color: #3D2E24 !important; border: 1px solid #E8DEC8 !important; }
+    header.portal-main-header nav a:hover { background: #F3E6CF !important; color: #3D2E24 !important; }
+    /* flor no cantinho de cima, sem passar por cima do título */
+    main section > div h2 { padding-right: 58px; }
     main section > div { position: relative; }
     .portal-recipe-photo { width: 100%; max-height: 210px; object-fit: cover; border-radius: 1rem; margin-bottom: .6rem; }
   </style>
@@ -4520,11 +4525,10 @@
         img.alt = ""; img.setAttribute("aria-hidden", "true");
         img.className = "clay-flower";
         const grande = (idx % 6 === 0);
-        const tam = grande ? 74 : 42;
+        const tam = grande ? 52 : 36;
         img.style.width = tam + "px"; img.style.height = tam + "px";
         img.style.objectFit = "contain";
-        if (idx % 4 === 0) { img.style.top = "-14px"; img.style.right = "10px"; }
-        else { img.style.bottom = "-10px"; img.style.left = "8px"; }
+        img.style.top = "6px"; img.style.right = "6px";
         img.style.transform = "rotate(" + ((idx * 37) % 50 - 25) + "deg)";
         card.appendChild(img);
       });
