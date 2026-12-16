@@ -1603,6 +1603,69 @@
       border: 1.5px solid rgba(255,217,160,.85) !important;
     }
   </style>
+
+  <style id="portal-sol-mexe-lua-parada-16-12">
+    /* SOL-MEXE-LUA-PARADA-16-12: sol que mexe, lua paradinha.
+       Adellia: "quero a lua mais parada" / "Sol que mexe". */
+
+    /* LUA PARADA: sem flutuar, sem pulsar, sem andar pelo ceu.
+       Fica no cantinho dela, grande, na fase de verdade do dia;
+       so as estrelinhas grudadas piscam bem devagarinho. */
+    header.portal-main-header .portal-sky-fx .fx-moon {
+      animation: none !important;
+      transform: none !important;
+    }
+    header.portal-main-header .portal-sky-scene .sky-moon {
+      animation: none !important;
+    }
+    .portal-sky-fx .fx-moon::before,
+    .portal-sky-fx .fx-moon::after {
+      animation-duration: 7s !important;
+    }
+
+    /* SOL QUE MEXE: sobe no amanhecer, atravessa o dia em arco,
+       desce e vai embora no entardecer. Raios girando devagar,
+       um pra cada lado. */
+    .portal-sky-fx .fx-sun::before { animation-duration: 36s !important; }
+    .portal-sky-fx .fx-sun::after  { animation-duration: 52s !important; }
+
+    header.portal-main-header[data-sky="amanhecer"] .portal-sky-fx .fx-sun {
+      animation: portalSolSubindo 22s ease-in-out infinite alternate !important;
+    }
+    header.portal-main-header[data-sky="dia"] .portal-sky-fx .fx-sun {
+      animation: portalSolAtravessando 28s ease-in-out infinite alternate !important;
+    }
+    header.portal-main-header[data-sky="entardecer"] .portal-sky-fx .fx-sun {
+      animation: portalSolIndoEmbora 20s ease-in-out infinite alternate !important;
+    }
+    @keyframes portalSolSubindo {
+      from { transform: translate(-52px, 46px); }
+      to   { transform: translate(-8px, -4px); }
+    }
+    @keyframes portalSolAtravessando {
+      0%   { transform: translate(-46px, 14px); }
+      50%  { transform: translate(-8px, -10px); }
+      100% { transform: translate(30px, 12px); }
+    }
+    @keyframes portalSolIndoEmbora {
+      from { transform: translate(-30px, -14px); }
+      to   { transform: translate(24px, 54px); }
+    }
+
+    /* chuva de verdade continua escondendo o sol; lua fraquinha */
+    header.portal-main-header[data-weather="chuva"] .portal-sky-fx .fx-sun,
+    header.portal-main-header[data-weather="tempestade"] .portal-sky-fx .fx-sun {
+      opacity: 0 !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      header.portal-main-header .portal-sky-fx .fx-sun,
+      header.portal-main-header .portal-sky-fx .fx-sun::before,
+      header.portal-main-header .portal-sky-fx .fx-sun::after,
+      .portal-sky-fx .fx-moon::before,
+      .portal-sky-fx .fx-moon::after { animation: none !important; }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
