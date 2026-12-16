@@ -133,19 +133,15 @@
             <i class="fa-solid fa-plus"></i>
             <span>Anunciar</span>
           </button>
-          <button type="button" onclick="openAdminGate()" id="topbar-admin-quick-btn" class="px-3 py-2.5 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 text-sand-100 text-xs font-bold shadow-sm transition flex items-center gap-1.5" title="Painel Administrativo (Senaadellia0@gmail.com)">
-            <i class="fa-solid fa-shield-halved text-ochre-500"></i>
-            <span id="topbar-admin-quick-label">Admin</span>
-          </button>
         </div>
       </div>
 
       <!-- Navegação Rápida -->
       <nav class="mt-2 pt-2 border-t border-sand-200 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-bold">
-        <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white whitespace-nowrap transition"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#22ff66;animation:portalBlink .7s infinite alternate"></span><style>@keyframes portalBlink{from{opacity:1;transform:scale(1)}to{opacity:.25;transform:scale(1.5)}}</style> Aberto agora</a>
-        <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-orange-600 text-white whitespace-nowrap transition">🍽️ Onde almoçar</a>
-        <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-charcoal-800 text-white whitespace-nowrap transition">🌙 Onde jantar</a>
-        <a href="#agenda-eventos" class="px-3 py-1.5 rounded-xl bg-purple-700 text-white whitespace-nowrap transition">🎉 O que tá tendo na cidade</a>
+        <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-white border border-emerald-600/40 text-emerald-700 whitespace-nowrap transition"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#22ff66;animation:portalBlink .7s infinite alternate"></span><style>@keyframes portalBlink{from{opacity:1;transform:scale(1)}to{opacity:.25;transform:scale(1.5)}}</style> Aberto agora</a>
+        <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">🍽️ Onde almoçar</a>
+        <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">🌙 Onde jantar</a>
+        <a href="#agenda-eventos" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">🎉 O que tá tendo na cidade</a>
         <a href="#stories-bar" class="px-3 py-1.5 rounded-xl bg-terracotta-500/10 text-terracotta-700 whitespace-nowrap hover:bg-terracotta-500 hover:text-white transition">Stories</a>
         <a href="#categorias-classificados" class="px-3 py-1.5 rounded-xl bg-white text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Categorias & Classificados</a>
         <a href="#agenda-eventos" class="px-3 py-1.5 rounded-xl bg-white text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Agenda & Eventos</a>
@@ -165,50 +161,31 @@
 
     <!-- ==================== HERO DA PÁGINA INICIAL ==================== -->
     <section id="hero-portal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3">
-      <div class="bg-gradient-to-br from-charcoal-900 via-charcoal-800 to-terracotta-700 text-white rounded-3xl p-4 sm:p-8 shadow-md space-y-4">
+      <div class="bg-white border border-sand-300 text-charcoal-900 rounded-3xl p-3 sm:p-5 shadow-sm space-y-3">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div class="space-y-2 max-w-2xl">
             <div class="inline-flex flex-wrap items-center gap-2">
-              <span class="px-3 py-1 rounded-full bg-ochre-500/25 text-ochre-500 border border-ochre-500/40 text-[11px] font-extrabold uppercase tracking-wider">
+              <span class="px-3 py-1 rounded-full bg-terracotta-500/10 text-terracotta-700 border border-terracotta-500/30 text-[11px] font-extrabold uppercase tracking-wider">
                 Lançamento 05/01/2027 • 55 Cidades do Vale
               </span>
-              <span id="hero-countdown-badge" class="px-3 py-1 rounded-full bg-white/10 text-sand-100 text-[11px] font-bold">
+              <span id="hero-countdown-badge" class="px-3 py-1 rounded-full bg-sand-100 text-charcoal-800 text-[11px] font-bold">
                 Lançamento em breve
               </span>
             </div>
-            <h1 class="font-display text-xl sm:text-4xl font-extrabold leading-tight">
-              PORTAL BR-367 — <span class="text-ochre-500">Tudo o que movimenta o Vale!</span>
-            </h1>
-            <p class="text-xs sm:text-sm text-sand-200 leading-relaxed">
-              Classificados, imóveis, veículos, empregos, serviços, eventos, gastronomia em tempo real, mobilidade e emergências nas 55 cidades do Vale do Jequitinhonha.
-            </p>
           </div>
 
           <div class="flex flex-wrap gap-2.5 shrink-0">
-            <button type="button" onclick="openPublishModal('anuncio')" class="px-5 py-3 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-extrabold shadow-lg transition">
-              <i class="fa-solid fa-bullhorn mr-1.5"></i>Anunciar no Portal
-            </button>
-            <a href="https://instagram.com/portalbr367" target="_blank" rel="noopener" class="px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold transition">@portalbr367</a>
-            <button type="button" id="follow-portal-btn" onclick="toggleFollowPortal()" class="px-5 py-3 rounded-2xl bg-white text-terracotta-700 text-xs font-extrabold transition">+ Seguir o Portal</button>
-            <a href="#anuncie-aqui" class="px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold transition">
-              <i class="fa-solid fa-crown mr-1.5 text-ochre-500"></i>Ver Planos
-            </a>
+            <button type="button" id="follow-portal-btn" onclick="toggleFollowPortal()" class="px-4 py-2.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-extrabold transition">+ Seguir o Portal</button>
           </div>
         </div>
 
         <!-- Busca Geral de Anúncios na Cidade + Atalhos Rápidos -->
-        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3 sm:p-4 flex flex-col md:flex-row items-stretch md:items-center gap-3">
-          <div class="flex-1 flex items-center gap-2 bg-white text-charcoal-900 rounded-xl px-3.5 py-2.5">
+        <div class="bg-sand-50 border border-sand-200 rounded-2xl p-2.5 sm:p-3 flex flex-col md:flex-row items-stretch md:items-center gap-2.5">
+          <div class="flex-1 flex items-center gap-2 bg-white border border-sand-300 text-charcoal-900 rounded-xl px-3.5 py-2.5">
             <i class="fa-solid fa-magnifying-glass text-terracotta-500"></i>
             <input type="text" id="hero-search-input" oninput="syncHeroSearch(this.value)" onkeydown="if(event.key==='Enter')goSearch()" placeholder="Buscar produto, casa, moto, vaga, empresa ou serviço na cidade..." class="w-full text-xs sm:text-sm font-medium bg-transparent focus:outline-none" />
           </div>
           <button type="button" onclick="goSearch()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-extrabold">Pesquisar</button>
-          <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-            <a href="#rankings-melhor-mes" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white">Rankings & XP</a>
-            <button type="button" onclick="openParticipantDashboard('carteira')" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white">Carteira</button>
-            <button type="button" onclick="openParticipantDashboard('recarga')" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white">Recargas</button>
-            <a href="#central-ajuda" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white">Central de Ajuda</a>
-          </div>
         </div>
       </div>
     </section>
@@ -513,7 +490,7 @@
         <div class="bg-gradient-to-r from-charcoal-900 via-charcoal-800 to-terracotta-700 text-white p-6 sm:p-8">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
-              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-ochre-500/25 text-ochre-500 border border-ochre-500/40">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-terracotta-500/10 text-terracotta-700 border border-terracotta-500/30">
                 <i class="fa-solid fa-medal"></i> XP, 8 Níveis, Rankings & Melhor do Mês
               </span>
               <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-2">Rankings Oficiais & Programa Melhor do Mês</h2>
