@@ -2221,6 +2221,11 @@
       if (!p || p.isCEO || p.role === "ceo_equipe" || !p.commercialName) return;
       supabaseAds("POST", { id: "company-" + p.id, data: { _type: "company_profile", id: "company-" + p.id, participantId: p.id, title: p.commercialName, category: p.category || "", description: p.bio || "", avatarUrl: p.avatarUrl || "", coverUrl: p.coverUrl || "", city: p.city || "", neighborhood: p.neighborhood || "", whatsapp: p.publicWhatsapp ? (p.phoneDigits || "") : "", status: "aprovado", updatedAt: Date.now() } });
     };
+    // Sincronização entre aparelhos: eventos, gastronomia, mobilidade e socorro
+    // (mesma tabela ads do Supabase, separados pelo campo _type, como o perfil da empresa)
+    const PORTAL_SYNC_KINDS = { evento: "portal_event", gastronomia: "portal_food", mobilidade: "portal_mobility", socorro: "portal_emergency" };
+    window.syncPortalItem = function (kind, item) { const t = PORTAL_SYNC_KINDS[kind]; if (t && item) supabaseAds("POST", { id: item.id, data: { _type: t, ...item } }); };
+    window.deletePortalItem = function (id) { if (id) supabaseAds("DELETE", null, "?id=eq." + encodeURIComponent(id)); };
     window.portalFollowersByCity = {}; window.portalFollowersTotal = 0;
     function applyPortalFollowers(rows) {
       const by = {}; let total = 0;
@@ -2241,12 +2246,19 @@
       const pids = new Set(photos.map((a) => a.id));
       state.reports = photos.concat((state.reports || []).filter((r) => !pids.has(r.id)));
       applyPortalFollowers(all);
+      [["portal_event", "events", "evento"], ["portal_food", "foodPlaces", "gastronomia"], ["portal_mobility", "mobilityDrivers", "mobilidade"], ["portal_emergency", "emergencyProviders", "socorro"]].forEach(([type, key, kind]) => {
+        const remoteItems = all.filter((a) => a._type === type).map((a) => { const { _type, ...item } = a; return item; });
+        const remoteIds = new Set(remoteItems.map((a) => a.id));
+        const localOnly = (state[key] || []).filter((a) => !remoteIds.has(a.id));
+        localOnly.forEach((item) => window.syncPortalItem(kind, item));
+        state[key] = remoteItems.concat(localOnly);
+      });
       if (localStorage.getItem("PORTAL_BR367_FOLLOWING") === "1") {
         let dev = localStorage.getItem("PORTAL_BR367_DEVICE_ID");
         if (!dev) { dev = "dev-" + Date.now() + "-" + Math.floor(Math.random() * 1e9); localStorage.setItem("PORTAL_BR367_DEVICE_ID", dev); }
         if (!rows.some((r) => r.id === "follow-" + dev)) supabaseAds("POST", { id: "follow-" + dev, data: { _type: "portal_follow", city: state.currentParticipant?.city || state.selectedCity, following: true } });
       }
-      saveState(); renderAdsSection(); renderCityMonumentCard(); if (typeof renderDirectorySection === "function") renderDirectorySection();
+      saveState(); renderAdsSection(); renderCityMonumentCard(); if (typeof renderDirectorySection === "function") renderDirectorySection(); if (typeof renderEventsSection === "function") renderEventsSection(); if (typeof renderFoodSection === "function") renderFoodSection(); if (typeof renderMobilityAndEmergency === "function") renderMobilityAndEmergency();
       if (state.isAdmin) renderAdminCentralModule();
     }
     loadSupabaseAds();
@@ -2572,6 +2584,7 @@
       if (!(state.isAdmin || state.currentParticipant?.isCEO || ev.authorId === state.currentParticipant?.id)) { showToast("Só quem publicou ou a administração apaga este evento.", "error"); return; }
       if (!confirm("Apagar este evento de vez?")) return;
       state.events = state.events.filter((e) => e.id !== id);
+      if (window.deletePortalItem) deletePortalItem(id);
       saveState(); renderEventsSection(); showToast("Evento apagado.");
     };
 
@@ -3923,6 +3936,7 @@
           eventPhase: document.getElementById("pub-close-time").value.trim() || "Anunciado",
           photos, status: initialStatus, createdAt: Date.now()
         });
+        syncPortalItem("evento", state.events[0]);
       } else if (type === "gastronomia") {
         state.foodPlaces.unshift({
           id: "fd-" + Date.now(), authorId, authorName, city, title, description,
@@ -3931,18 +3945,21 @@
           closeTime: document.getElementById("pub-close-time").value.trim() || "22:00",
           photos, status: initialStatus, createdAt: Date.now()
         });
+        syncPortalItem("gastronomia", state.foodPlaces[0]);
       } else if (type === "mobilidade") {
         state.mobilityDrivers.unshift({
           id: "mob-" + Date.now(), authorId, authorName, protectedPhone, city, title, description,
           ...driverData,
           status: initialStatus, createdAt: Date.now()
         });
+        syncPortalItem("mobilidade", state.mobilityDrivers[0]);
       } else if (type === "socorro") {
         state.emergencyProviders.unshift({
           id: "emg-" + Date.now(), authorId, authorName, protectedPhone, city, title, description,
           ...driverData,
           status: initialStatus, createdAt: Date.now()
         });
+        syncPortalItem("socorro", state.emergencyProviders[0]);
       }
 
       saveState();
@@ -4448,6 +4465,22 @@
               </div>
             </div>
           `).join("") || `<p class="text-charcoal-800/70">Nenhuma denúncia pendente.</p>`}</div>
+          ${[["evento", "🎉 Eventos", state.events], ["gastronomia", "🍲 Gastronomia", state.foodPlaces], ["mobilidade", "🚗 Mobilidade", state.mobilityDrivers], ["socorro", "🛠️ Socorro", state.emergencyProviders]].map(([kind, label, items]) => `
+            <h4 class="font-display font-bold text-sm mt-5 mb-2">${label} (${items.length}) — de todas as cidades</h4>
+            <div class="space-y-2.5">${items.map((a) => `
+              <div class="p-3.5 rounded-2xl bg-white border border-sand-300 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <strong>${escapeHTML(a.title)}</strong> • ${escapeHTML(a.city)} • <span class="uppercase font-bold text-terracotta-600">${escapeHTML(a.status)}</span>
+                  <p class="text-[11px] text-charcoal-800/75">${escapeHTML(a.authorName || "")}</p>
+                </div>
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="adminSetPortalItemStatus('${kind}', '${a.id}', 'aprovado')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Aprovar</button>
+                  <button type="button" onclick="adminSetPortalItemStatus('${kind}', '${a.id}', 'rejeitado')" class="px-2.5 py-1.5 rounded-lg bg-amber-600 text-white font-bold">Recusar</button>
+                  <button type="button" onclick="adminDeletePortalItem('${kind}', '${a.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-600 text-white font-bold">Excluir</button>
+                </div>
+              </div>
+            `).join("") || `<p class="text-charcoal-800/70">Nada cadastrado ainda.</p>`}</div>
+          `).join("")}
         `;
       } else if (mod === "anuncios") {
         ws.innerHTML = `
@@ -4646,6 +4679,28 @@
       supabaseStories("DELETE", null, "?id=eq." + encodeURIComponent(id));
       saveState();
       renderStoriesBar();
+      renderAdminCentralModule();
+    };
+
+    const PORTAL_KIND_KEYS = { evento: "events", gastronomia: "foodPlaces", mobilidade: "mobilityDrivers", socorro: "emergencyProviders" };
+    window.adminSetPortalItemStatus = function (kind, id, status) {
+      const key = PORTAL_KIND_KEYS[kind];
+      const item = key && (state[key] || []).find((x) => x.id === id);
+      if (!item) return;
+      item.status = status;
+      if (window.syncPortalItem) syncPortalItem(kind, item);
+      saveState();
+      renderEventsSection(); renderFoodSection(); renderMobilityAndEmergency();
+      renderAdminCentralModule();
+    };
+
+    window.adminDeletePortalItem = function (kind, id) {
+      const key = PORTAL_KIND_KEYS[kind];
+      if (!key) return;
+      state[key] = (state[key] || []).filter((x) => x.id !== id);
+      if (window.deletePortalItem) deletePortalItem(id);
+      saveState();
+      renderEventsSection(); renderFoodSection(); renderMobilityAndEmergency();
       renderAdminCentralModule();
     };
 
