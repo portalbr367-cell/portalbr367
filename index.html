@@ -1350,6 +1350,71 @@
     html[data-theme="light"] .clay-card, html[data-theme="light"] main .bg-white {
       background:linear-gradient(135deg,#FFFDF8 0%,#FAF3E6 100%) !important; color:#2B1B12 !important; }
   </style>
+
+  <!-- SAUDACAO-CEU-16-12: saudacao e ceu combinando com o horario.
+       00:00-04:59 madrugada | 05:00-07:59 amanhecer | 08:00-16:59 dia
+       17:00-18:59 entardecer (boa tarde, sol descendo, janelinhas acesas)
+       19:00-23:59 noite (boa noite, lua/estrelas, janelinhas acesas) -->
+  <style id="portal-saudacao-ceu">
+    /* sol na altura certa de cada horario: alto de dia, baixo no entardecer */
+    header.portal-main-header[data-sky="dia"] .portal-sky-fx .fx-sun { top: 10px !important; }
+    header.portal-main-header[data-sky="amanhecer"] .portal-sky-fx .fx-sun { top: clamp(52px, 9vw, 86px) !important; }
+    header.portal-main-header[data-sky="entardecer"] .portal-sky-fx .fx-sun {
+      top: clamp(78px, 13vw, 126px) !important;
+      animation: portalSunSetLow 18s ease-in-out infinite alternate !important;
+    }
+    @keyframes portalSunSetLow {
+      from { transform: translate(-26px, -10px); }
+      to   { transform: translate(18px, 40px); }
+    }
+    @media (max-width: 640px) {
+      header.portal-main-header[data-sky="amanhecer"] .portal-sky-fx .fx-sun { top: 58px !important; }
+      header.portal-main-header[data-sky="entardecer"] .portal-sky-fx .fx-sun { top: 88px !important; }
+    }
+    /* chuva de verdade esconde o sol em qualquer modo */
+    header.portal-main-header[data-weather="chuva"] .portal-sky-fx .fx-sun,
+    header.portal-main-header[data-weather="tempestade"] .portal-sky-fx .fx-sun { opacity: 0 !important; }
+
+    /* casinhas e igreja: janelinhas apagadas de dia, acesas do entardecer em diante */
+    header.portal-main-header[data-sky="dia"] .sky-windows,
+    header.portal-main-header[data-sky="amanhecer"] .sky-windows {
+      opacity: .20 !important; animation: none !important; filter: none !important;
+    }
+    header.portal-main-header[data-sky="dia"] .sky-windows rect,
+    header.portal-main-header[data-sky="amanhecer"] .sky-windows rect {
+      fill: #8A6238 !important; animation: none !important;
+    }
+    header.portal-main-header[data-sky="entardecer"] .sky-windows,
+    header.portal-main-header[data-sky="noite"] .sky-windows,
+    header.portal-main-header[data-sky="madrugada"] .sky-windows {
+      opacity: 1 !important;
+      filter: drop-shadow(0 0 5px rgba(255,178,94,.95)) drop-shadow(0 0 14px rgba(255,150,60,.55)) !important;
+    }
+    header.portal-main-header[data-sky="entardecer"] .sky-windows rect,
+    header.portal-main-header[data-sky="noite"] .sky-windows rect,
+    header.portal-main-header[data-sky="madrugada"] .sky-windows rect {
+      fill: #FFC46B !important;
+      animation: portalWindowFlicker 3.6s ease-in-out infinite alternate;
+    }
+    header.portal-main-header .sky-windows rect:nth-child(2n) { animation-duration: 4.4s; animation-delay: -1.3s; }
+    header.portal-main-header .sky-windows rect:nth-child(3n) { animation-duration: 5.1s; animation-delay: -2.2s; }
+    header.portal-main-header .sky-windows rect:nth-child(4n) { animation-duration: 3.1s; animation-delay: -.7s; }
+    @keyframes portalWindowFlicker {
+      0%, 100% { opacity: .74; }
+      45% { opacity: 1; }
+      70% { opacity: .84; }
+    }
+    /* no escuro o brilho quente aparece ainda mais, sem cobrir letra */
+    html.portal-dark header.portal-main-header[data-sky="entardecer"] .sky-windows,
+    html.portal-dark header.portal-main-header[data-sky="noite"] .sky-windows,
+    html.portal-dark header.portal-main-header[data-sky="madrugada"] .sky-windows {
+      filter: drop-shadow(0 0 7px rgba(255,190,100,1)) drop-shadow(0 0 20px rgba(255,150,60,.75)) !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      header.portal-main-header[data-sky="entardecer"] .portal-sky-fx .fx-sun,
+      header.portal-main-header .sky-windows rect { animation: none !important; }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
@@ -3721,14 +3786,14 @@
       window.updatePortalTopFollowers();
     }
     /* ALMOCAR-LANCHE-TROCA-16-12: um botao so trocando pelo horario,
-       como um relogio — de dia (5h-17h59) "Onde almocar", a noite
+       como um relogio — de dia (5h-17h59) "Onde almocar", do entardecer/noite
        "Pedir um lanche/pizza" no mesmo lugar. Roda ao abrir e a cada
        minuto junto do relogio (updatePortalClock), sem recarregar. */
     window.updateFoodTimeHighlight = function () {
       const el = document.getElementById("nav-almocar-lanche");
       if (!el) return;
       const h = new Date().getHours();
-      const isDay = h >= 5 && h < 18;
+      const isDay = (window.portalFoodIsDay ? portalFoodIsDay() : (h >= 5 && h < 18));
       const label = isDay ? "🍽️ Onde almoçar" : "🍕 Pedir um lanche/pizza";
       if (el.textContent !== label) el.textContent = label;
       el.setAttribute("aria-label", isDay ? "Onde almoçar agora" : "Pedir um lanche ou pizza agora");
@@ -3773,7 +3838,10 @@
        Horario local do aparelho (cidades do Vale, mesmo fuso); clima vem do
        Open-Meteo que o site ja busca. Sem clima, vale so o horario. */
     window.__portalWeatherKind = null;
-    function portalSkyPeriod(hour){ return hour<5?"madrugada":hour<8?"amanhecer":hour<17?"dia":hour<19?"entardecer":"noite"; }
+    function portalDayPart(now){ const d=now||new Date(); const m=d.getHours()*60+d.getMinutes(); return m<300?"madrugada":m<480?"amanhecer":m<1020?"dia":m<1140?"entardecer":"noite"; }
+    function portalGreetingFor(now){ const d=now||new Date(); const part=portalDayPart(d); if(part==="noite"||part==="madrugada") return "Boa noite"; if(part==="entardecer"||d.getHours()>=12) return "Boa tarde"; return "Bom dia"; }
+    function portalFoodIsDay(now){ const d=now||new Date(); const m=d.getHours()*60+d.getMinutes(); return m>=300&&m<1080; }
+    function portalSkyPeriod(hour){ return hour==null?portalDayPart():portalDayPart(new Date(2000,0,1,hour,0)); }
     function portalWeatherKind(code){
       if(code==null||isNaN(code)) return null;
       if(code>=95) return "tempestade";
@@ -3785,13 +3853,13 @@
     window.updatePortalSky = function(){
       const header=document.querySelector("header.portal-main-header");
       if(!header) return;
-      header.setAttribute("data-sky", portalSkyPeriod(new Date().getHours()));
+      const part=portalDayPart(); header.setAttribute("data-sky", part); header.setAttribute("data-daypart", part);
       header.setAttribute("data-weather", window.__portalWeatherKind || "limpo");
     };
-    window.portalSkyPeriod = portalSkyPeriod;
+    window.portalSkyPeriod = portalSkyPeriod; window.portalDayPart = portalDayPart; window.portalGreetingFor = portalGreetingFor; window.portalFoodIsDay = portalFoodIsDay;
     window.portalWeatherKind = portalWeatherKind;
     function portalGreetingFirstName(){ const p=state.currentParticipant; const raw=p?(p.firstName||p.name||""):""; const first=String(raw).trim().split(/\s+/)[0]||""; return first; }
-    function updatePortalClock(){ const el=document.getElementById("portal-clock"); const h=new Date().getHours(); const greet=(h>=5&&h<12)?"Bom dia":(h>=12&&h<18)?"Boa tarde":"Boa noite"; const first=portalGreetingFirstName(); const name=first?(", "+first):""; const now=new Date(); if(el) el.textContent=greet+name+"! "+now.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})+" • "+now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); if(window.updateFoodTimeHighlight) updateFoodTimeHighlight(); if(window.updatePortalSky) updatePortalSky(); }
+    function updatePortalClock(){ const el=document.getElementById("portal-clock"); const h=new Date().getHours(); const greet=portalGreetingFor(); const first=portalGreetingFirstName(); const name=first?(", "+first):""; const now=new Date(); if(el) el.textContent=greet+name+"! "+now.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})+" • "+now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); if(window.updateFoodTimeHighlight) updateFoodTimeHighlight(); if(window.updatePortalSky) updatePortalSky(); }
     window.updatePortalClock = updatePortalClock;
     window.loadPortalWeather = function(cityName){
       const el=document.getElementById("portal-weather"); if(!el) return;
