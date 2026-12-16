@@ -2399,6 +2399,12 @@
           if (!sessAt) { localStorage.setItem("PORTAL_BR367_ADMIN_SESSION_AT", String(Date.now())); state.isAdmin = true; }
           else if (Date.now() - sessAt < 12 * 3600 * 1000) state.isAdmin = true;
           else { localStorage.removeItem("PORTAL_BR367_ADMIN_SESSION"); localStorage.removeItem("PORTAL_BR367_ADMIN_SESSION_AT"); }
+          // SAUDACAO-COM-NOME-16-12: admin restaurado = conta CEO ativa, igual ao login admin
+          if (state.isAdmin && !state.currentParticipant) {
+            let ceo = state.participants.find((item) => item.isCEO);
+            if (!ceo) { ceo = { id: "ceo-adellia", firstName: "Adellia", lastName: "Sena", commercialName: "CEO Portal BR-367", city: state.selectedCity, role: "parceiro", plan: "CEO", xp: 0, xpHistory: [], credits: 0, followers: [], verified: true, status: "ativo", isCEO: true, createdAt: Date.now() }; state.participants.push(ceo); }
+            state.currentParticipant = ceo;
+          }
         }
       } catch (e) {
         console.warn("Erro ao carregar estado:", e);
@@ -2811,7 +2817,10 @@
       if (state.isAdmin) renderAdminCentralModule();
     }
     loadSupabaseAds();
-    function updatePortalClock(){ const el=document.getElementById("portal-clock"); const h=new Date().getHours(); const greet=(h>=5&&h<12)?"Bom dia":(h>=12&&h<18)?"Boa tarde":"Boa noite"; const name=state.currentParticipant?.firstName?(" "+state.currentParticipant.firstName):""; const now=new Date(); if(el) el.textContent=greet+name+"! "+now.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})+" • "+now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); if(window.updateFoodTimeHighlight) updateFoodTimeHighlight(); }
+    /* SAUDACAO-COM-NOME-16-12: saudacao com o primeiro nome de quem esta logado (conta comum e CEO/Equipe); visitante sem nome */
+    function portalGreetingFirstName(){ const p=state.currentParticipant; const raw=p?(p.firstName||p.name||""):""; const first=String(raw).trim().split(/\s+/)[0]||""; return first; }
+    function updatePortalClock(){ const el=document.getElementById("portal-clock"); const h=new Date().getHours(); const greet=(h>=5&&h<12)?"Bom dia":(h>=12&&h<18)?"Boa tarde":"Boa noite"; const first=portalGreetingFirstName(); const name=first?(", "+first):""; const now=new Date(); if(el) el.textContent=greet+name+"! "+now.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})+" • "+now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); if(window.updateFoodTimeHighlight) updateFoodTimeHighlight(); }
+    window.updatePortalClock = updatePortalClock;
     window.loadPortalWeather = function(cityName){ const el=document.getElementById("portal-weather"); if(!el) return; const city=(cityName||state.selectedCity||"Turmalina-MG"); el.textContent="🌡️ Clima em "+city+"…"; const nome=city.replace(/-MG$/,"").trim(); const cacheKey="PORTAL_WEATHER_"+nome; try{ const c=JSON.parse(localStorage.getItem(cacheKey)||"null"); if(c&&Date.now()-c.t<1800000){ el.textContent=c.txt; return; } }catch(e){} fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(nome)+"&count=1&language=pt&countryCode=BR").then(r=>r.json()).then(g=>{ const p=g.results&&g.results[0]; if(!p) throw 0; return fetch("https://api.open-meteo.com/v1/forecast?latitude="+p.latitude+"&longitude="+p.longitude+"&current=temperature_2m,weather_code,is_day"); }).then(r=>r.json()).then(d=>{ const c=d.current.weather_code, dia=d.current.is_day===1; const icon=c>=95?"⛈️":c>=51?"🌧️":c>=45?"🌫️":c>=3?"☁️":dia?"🌤️":"🌙"; const txt=icon+" "+Math.round(d.current.temperature_2m)+"°C em "+city; el.textContent=txt; try{ localStorage.setItem(cacheKey,JSON.stringify({t:Date.now(),txt})); }catch(e){} }).catch(()=>{ el.textContent="🌡️ Clima de "+city+" indisponível agora"; }); };
     updatePortalClock(); setInterval(updatePortalClock,60000); loadPortalWeather(state.selectedCity);
     const PORTAL_RECEITAS_DIA = [
@@ -4275,6 +4284,8 @@
       if (label) {
         label.textContent = state.currentParticipant ? `Minha Conta (${state.currentParticipant.firstName})` : "Entrar / Cadastrar";
       }
+      // SAUDACAO-COM-NOME-16-12: nome entra/sai da saudacao sem recarregar a pagina
+      if (typeof updatePortalClock === "function") updatePortalClock();
     }
 
     function getCityLockStatus(p) {
@@ -5283,6 +5294,9 @@
       state.isAdmin = false;
       localStorage.removeItem("PORTAL_BR367_ADMIN_SESSION");
       localStorage.removeItem("PORTAL_BR367_ADMIN_SESSION_AT");
+      // SAUDACAO-COM-NOME-16-12: sem sessao admin, a conta CEO nao fica logada na saudacao
+      if (state.currentParticipant?.isCEO && !localStorage.getItem("PORTAL_BR367_USER_ID")) state.currentParticipant = null;
+      updateParticipantTopbarUI();
       updateAdminHeaderLabels();
       closeModal("admin-central-modal");
       showToast("Sessão administrativa encerrada.");
@@ -6228,7 +6242,8 @@
       populateCityDropdowns();
       const cidadeUrl = new URLSearchParams(location.search).get("cidade");
       changeSelectedCity(ALL_55_CITY_NAMES.includes(cidadeUrl) ? cidadeUrl : state.selectedCity);
-      updateParticipantTopbarUI();
+      updateParticipantTopbarUI(); // SAUDACAO-COM-NOME-16-12: tambem atualiza a saudacao com nome
+      if (typeof updatePortalClock === "function") updatePortalClock();
       updateAdminHeaderLabels();
       updateNotificationBadge();
       updateLaunchCountdown();
