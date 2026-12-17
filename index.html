@@ -2037,6 +2037,88 @@
       #hero-portal .portal-search-pill > button { width: 100%; }
     }
   </style>
+
+  <style>
+    /* BOTOES-VIVOS-17-12: o essencial nao espera o Tailwind chegar.
+       Sem isso, camada escondida podia cobrir a tela capturando o
+       toque e a pagina nao rolava nem respondia. */
+    .hidden { display: none !important; }
+    html, body { overflow-y: auto !important; touch-action: pan-y; }
+    body { position: static !important; }
+    #portal-weather:empty { display: none !important; }
+  </style>
+  <script>
+    /* BOTOES-VIVOS-17-12: faxina do estado guardado de versoes
+       anteriores, antes de qualquer outro script usar. Estado
+       quebrado e limpo e a pagina recomeca; cadastro, login,
+       cidade escolhida e tema NAO sao apagados. */
+    (function () {
+      try {
+        var LISTAS = ["participants","ads","events","stories","foodPlaces",
+          "mobilityDrivers","emergencyProviders","directoryItems","tickets",
+          "reports","payments","boosts","notifications","banners",
+          "creditLedger","adminAuditLog"];
+        var raw = null;
+        try { raw = localStorage.getItem("PORTAL_BR367_COMPLETE_STATE_V1"); } catch (e) {}
+        if (raw) {
+          var parsed = null, ok = true;
+          try { parsed = JSON.parse(raw); } catch (e) { ok = false; }
+          if (!ok || !parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+            try {
+              localStorage.setItem("PORTAL_BR367_STATE_QUEBRADO", String(raw).slice(0, 200000));
+              localStorage.removeItem("PORTAL_BR367_COMPLETE_STATE_V1");
+            } catch (e) {}
+          } else {
+            var mudou = false;
+            LISTAS.forEach(function (k) {
+              if (parsed[k] !== undefined && !Array.isArray(parsed[k])) { delete parsed[k]; mudou = true; }
+              else if (Array.isArray(parsed[k])) {
+                var limpa = parsed[k].filter(function (x) { return x && typeof x === "object"; });
+                if (limpa.length !== parsed[k].length) { parsed[k] = limpa; mudou = true; }
+              }
+            });
+            ["settings","legalInfo","awardData","bestOfMonth"].forEach(function (k) {
+              if (parsed[k] !== undefined &&
+                  (!parsed[k] || typeof parsed[k] !== "object" || Array.isArray(parsed[k]))) {
+                delete parsed[k]; mudou = true;
+              }
+            });
+            if (parsed.settings) {
+              ["cities","categories","xpLevels"].forEach(function (k) {
+                if (parsed.settings[k] !== undefined && !Array.isArray(parsed.settings[k])) {
+                  delete parsed.settings[k]; mudou = true;
+                }
+              });
+              if (parsed.settings.cityOverrides !== undefined &&
+                  (!parsed.settings.cityOverrides || typeof parsed.settings.cityOverrides !== "object")) {
+                delete parsed.settings.cityOverrides; mudou = true;
+              }
+            }
+            if (parsed.selectedCity !== undefined && typeof parsed.selectedCity !== "string") {
+              delete parsed.selectedCity; mudou = true;
+            }
+            if (mudou) {
+              try { localStorage.setItem("PORTAL_BR367_COMPLETE_STATE_V1", JSON.stringify(parsed)); } catch (e) {}
+            }
+          }
+        }
+        /* Chaves soltas em JSON: quebrada sai, o resto fica. */
+        var chaves = [];
+        try {
+          for (var i = 0; i < localStorage.length; i++) chaves.push(localStorage.key(i));
+        } catch (e) {}
+        chaves.forEach(function (k) {
+          if (!k) return;
+          if (k === "PORTAL_BR367_INSTALL_SENT" || k === "portalbr367_viewed_ads" ||
+              k === "PORTAL_MY_TICKETS" || k.indexOf("PORTAL_WEATHER_") === 0 ||
+              k.indexOf("PORTAL_BR367_LOGIN_TRIES_") === 0) {
+            try { JSON.parse(localStorage.getItem(k) || "null"); }
+            catch (e) { try { localStorage.removeItem(k); } catch (e2) {} }
+          }
+        });
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
@@ -2318,6 +2400,103 @@
       </nav>
     </div>
   </header>
+  <script>
+    /* BOTOES-VIVOS-17-12: topo vivo assim que nasce, sem esperar o
+       script principal (que e grande e pode atrasar ou tropecar num
+       estado antigo). Seletor, clima e saudacao preenchidos; botoes
+       do topo com reserva; rolagem destravada. O script principal,
+       quando chega, assume por cima sem brigar. */
+    (function () {
+      var CIDADES = ["Turmalina-MG","Diamantina-MG","Capelinha-MG","Araçuaí-MG","Almenara-MG","Itaobim-MG","Jequitinhonha-MG","Pedra Azul-MG","Medina-MG","Minas Novas-MG","Itamarandiba-MG","Serro-MG","Padre Paraíso-MG","Virgem da Lapa-MG","Berilo-MG","Chapada do Norte-MG","Francisco Badaró-MG","Jenipapo de Minas-MG","José Gonçalves de Minas-MG","Leme do Prado-MG","Veredinha-MG","Carbonita-MG","Angelândia-MG","Aricanduva-MG","Água Boa-MG","Setubinha-MG","Malacacheta-MG","Novo Cruzeiro-MG","Caraí-MG","Catuji-MG","Itaipé-MG","Ladainha-MG","Poté-MG","Coronel Murta-MG","Rubelita-MG","Salinas-MG","Taiobeiras-MG","Grão Mogol-MG","Cristália-MG","Botumirim-MG","Itacambira-MG","Jacinto-MG","Jordânia-MG","Salto da Divisa-MG","Santa Maria do Salto-MG","Santo Antônio do Jacinto-MG","Rubim-MG","Palmópolis-MG","Rio do Prado-MG","Felisburgo-MG","Joaíma-MG","Cachoeira de Pajeú-MG","Comercinho-MG","Divisa Alegre-MG","Divisópolis-MG"];
+      function cidadeAtual() {
+        var c = window.__portalInitialCity || "Turmalina-MG";
+        return CIDADES.indexOf(c) >= 0 ? c : "Turmalina-MG";
+      }
+      function preencherTopo() {
+        try {
+          var sel = document.getElementById("global-city-selector");
+          if (sel && !sel.options.length) {
+            CIDADES.slice().sort(function (a, b) { return a.localeCompare(b, "pt-BR"); })
+              .forEach(function (c) {
+                var o = document.createElement("option");
+                o.value = c; o.textContent = c; sel.appendChild(o);
+              });
+            sel.value = cidadeAtual();
+          }
+          var clima = document.getElementById("portal-weather");
+          if (clima && !clima.textContent.trim()) {
+            clima.textContent = "🌡️ Clima em " + cidadeAtual() + "…";
+          }
+          var relogio = document.getElementById("portal-clock");
+          if (relogio && !relogio.textContent.trim()) {
+            var agora = new Date(), h = agora.getHours();
+            var saud = h >= 18 || h < 5 ? "Boa noite" : h >= 12 ? "Boa tarde" : "Bom dia";
+            relogio.textContent = saud + "! " +
+              agora.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "long" }) +
+              " • " + agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+          }
+        } catch (e) {}
+      }
+      function destravar() {
+        try {
+          [document.documentElement, document.body].forEach(function (el) {
+            if (!el) return;
+            if (el.style.overflow === "hidden" || el.style.overflowY === "hidden") {
+              el.style.overflowY = "auto";
+            }
+            if (el.style.position === "fixed") el.style.position = "";
+          });
+          /* Camada invisivel por cima capturando o toque: some. */
+          document.querySelectorAll("body > div").forEach(function (el) {
+            var st = window.getComputedStyle ? getComputedStyle(el) : null;
+            if (!st || st.position !== "fixed") return;
+            var invisivel = st.visibility === "hidden" || Number(st.opacity) === 0;
+            if (invisivel && st.pointerEvents !== "none" && st.display !== "none") {
+              el.style.pointerEvents = "none";
+            }
+          });
+        } catch (e) {}
+      }
+      /* Reservas dos botoes do topo ate o script principal chegar. */
+      if (!window.changeSelectedCity) {
+        window.changeSelectedCity = function (c) {
+          if (CIDADES.indexOf(c) < 0) c = "Turmalina-MG";
+          window.__portalInitialCity = c;
+          try { localStorage.setItem("PORTAL_BR367_SELECTED_CITY", c); } catch (e) {}
+          document.querySelectorAll(".city-name-label").forEach(function (el) { el.textContent = c; });
+          var titulo = document.getElementById("portal-search-title");
+          if (titulo) titulo.textContent = "O que você procura em " + c + "?";
+          var clima = document.getElementById("portal-weather");
+          if (clima) clima.textContent = "🌡️ Clima em " + c + "…";
+        };
+      }
+      if (!window.openParticipantGate) {
+        window.openParticipantGate = function () {
+          var m = document.getElementById("participant-auth-modal");
+          if (m) m.classList.remove("hidden");
+        };
+      }
+      if (!window.openPublishModal) {
+        window.openPublishModal = function () {
+          var m = document.getElementById("publish-modal");
+          if (m) m.classList.remove("hidden");
+        };
+      }
+      if (!window.closeModal) {
+        window.closeModal = function (id) {
+          var m = document.getElementById(id);
+          if (m) m.classList.add("hidden");
+        };
+      }
+      preencherTopo();
+      destravar();
+      document.addEventListener("DOMContentLoaded", function () {
+        preencherTopo(); destravar();
+        setTimeout(function () { preencherTopo(); destravar(); }, 2500);
+      });
+    })();
+  </script>
+
 
 
   <!-- NUVENS-ATRAS-BARRA-FIXA-16-12: barrinha fixa ao rolar -->
@@ -4129,23 +4308,40 @@
     }
 
     function loadState() {
+      /* BOTOES-VIVOS-17-12: campo guardado com tipo errado nao entra;
+         o padrao de fabrica fica e a pagina abre. Cadastro fica. */
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
-        const parsed = JSON.parse(raw);
-        Object.keys(parsed).forEach((k) => {
-          if (parsed[k] !== undefined && parsed[k] !== null) {
-            if (k === "settings") state.settings = { ...state.settings, ...parsed.settings };
-            else if (k === "legalInfo") state.legalInfo = { ...state.legalInfo, ...parsed.legalInfo };
-            else state[k] = parsed[k];
-          }
+        let parsed = null;
+        try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          return;
+        }
+        const LISTAS = ["participants","ads","events","stories","foodPlaces","mobilityDrivers","emergencyProviders","directoryItems","tickets","reports","payments","boosts","notifications","banners","creditLedger","adminAuditLog"];
+        LISTAS.forEach((k) => {
+          if (Array.isArray(parsed[k])) state[k] = parsed[k].filter((x) => x && typeof x === "object");
         });
+        if (parsed.settings && typeof parsed.settings === "object" && !Array.isArray(parsed.settings)) {
+          const padrao = state.settings;
+          state.settings = { ...padrao, ...parsed.settings };
+          ["cities","categories","xpLevels"].forEach((k) => {
+            if (!Array.isArray(state.settings[k]) || !state.settings[k].length) state.settings[k] = padrao[k];
+          });
+          if (!state.settings.cityOverrides || typeof state.settings.cityOverrides !== "object") state.settings.cityOverrides = padrao.cityOverrides || {};
+        }
+        if (parsed.legalInfo && typeof parsed.legalInfo === "object" && !Array.isArray(parsed.legalInfo)) {
+          state.legalInfo = { ...state.legalInfo, ...parsed.legalInfo };
+        }
+        ["awardData","bestOfMonth"].forEach((k) => {
+          if (parsed[k] && typeof parsed[k] === "object" && !Array.isArray(parsed[k])) state[k] = parsed[k];
+        });
+        if (typeof parsed.selectedCity === "string") state.selectedCity = parsed.selectedCity;
         if (!state.legalInfo.corporateName) state.legalInfo.corporateName = "Adellia Pinheiro Sena";
-        // NIVEL-LENDA-DO-VALE-16-12: "Sena" sai do nível máximo e da marca (razão social/e-mail ficam)
         if (state.legalInfo.brandName === "SENA CONECTA") state.legalInfo.brandName = "PORTAL BR-367";
         (state.settings.xpLevels || []).forEach((l) => { if (l && l.name === "Lenda SENA") l.name = "Lenda do Vale"; });
         ["Artesanato de barro do Vale", "Receitas"].forEach((c) => { if (!state.settings.categories.includes(c)) state.settings.categories.splice(12, 0, c); });
-        /* CIDADE-SEM-PISCAR-17-12: volta na cidade que ela escolheu */
         if (!ALL_55_CITY_NAMES.includes(state.selectedCity)) {
           const salva = localStorage.getItem("PORTAL_BR367_SELECTED_CITY");
           state.selectedCity = ALL_55_CITY_NAMES.includes(salva) ? salva : "Turmalina-MG";
@@ -4157,7 +4353,6 @@
           if (!sessAt) { localStorage.setItem("PORTAL_BR367_ADMIN_SESSION_AT", String(Date.now())); state.isAdmin = true; }
           else if (Date.now() - sessAt < 12 * 3600 * 1000) state.isAdmin = true;
           else { localStorage.removeItem("PORTAL_BR367_ADMIN_SESSION"); localStorage.removeItem("PORTAL_BR367_ADMIN_SESSION_AT"); }
-          // SAUDACAO-COM-NOME-16-12: admin restaurado = conta CEO ativa, igual ao login admin
           if (state.isAdmin && !state.currentParticipant) {
             let ceo = state.participants.find((item) => item.isCEO);
             if (!ceo) { ceo = { id: "ceo-adellia", firstName: "Adellia", lastName: "Sena", commercialName: "CEO Portal BR-367", city: state.selectedCity, role: "parceiro", plan: "CEO", xp: 0, xpHistory: [], credits: 0, followers: [], verified: true, status: "ativo", isCEO: true, createdAt: Date.now() }; state.participants.push(ceo); }
@@ -4293,6 +4488,10 @@
 
     // ==================== 4. CIDADES, MONUMENTO, CEP & APROVAÇÃO DE FOTOS ====================
     function populateCityDropdowns() {
+      /* BOTOES-VIVOS-SELETOR-17-12: sem lista valida, usa as 55 */
+      if (!Array.isArray(state.settings.cities) || !state.settings.cities.length) state.settings.cities = [...ALL_55_CITY_NAMES];
+      if (!Array.isArray(state.settings.categories)) state.settings.categories = [];
+      if (!state.settings.cityOverrides || typeof state.settings.cityOverrides !== "object") state.settings.cityOverrides = {};
       const activeCities = [...state.settings.cities].sort((a,b)=>a.localeCompare(b,"pt-BR")).filter((c) => state.settings.cityOverrides[c]?.active !== false);
       const optionsHTML = activeCities.map((c) => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
 
@@ -4360,9 +4559,9 @@
       });
       const rkCity = document.getElementById("rk-filter-city");
       if (rkCity) rkCity.value = cityName;
-      renderAllPortalSections();
+      try { renderAllPortalSections(); } catch (e) { console.warn(e); } /* BOTOES-VIVOS-CIDADE-17-12 */
       if (window.updatePortalTopFollowers) updatePortalTopFollowers(); /* TOPO-SEGUIDORES-STORIES-16-12 */
-      renderCityPage(); /* MODELO-CIDADES-16-12 */
+      try { renderCityPage(); } catch (e) { console.warn(e); } /* MODELO-CIDADES-16-12 */
       if (window.updatePortalSky) updatePortalSky(); /* TOPO-VIVO-CIDADE-16-12 */
       if (window.loadPortalWeather) loadPortalWeather(cityName);
     };
@@ -4528,7 +4727,7 @@
       saveState();
       renderStoriesBar();
     }
-    loadSupabaseStories();
+    try { loadSupabaseStories().catch(function () {}); } catch (e) {} /* BOTOES-VIVOS-17-12 */
     async function supabaseAds(method, body, query) {
       try {
         const res = await fetch(SUPABASE_URL + "/rest/v1/ads" + (query || ""), {
@@ -4688,7 +4887,7 @@
       el.title = "Destaque agora pelo horário";
       el.classList.add("portal-horario-destaque");
     };
-    window.updateFoodTimeHighlight();
+    try { window.updateFoodTimeHighlight(); } catch (e) {} /* BOTOES-VIVOS-17-12 */
     async function loadSupabaseAds() {
       const rows = await supabaseAds("GET", null, "?select=*&order=created_at.desc");
       if (!Array.isArray(rows)) return;
@@ -4722,7 +4921,7 @@
       if (typeof renderPublicTickets === "function") renderPublicTickets();
       if (state.isAdmin) renderAdminCentralModule();
     }
-    loadSupabaseAds();
+    try { loadSupabaseAds().catch(function () {}); } catch (e) {} /* BOTOES-VIVOS-17-12 */
     /* SAUDACAO-COM-NOME-16-12: saudacao com o primeiro nome de quem esta logado (conta comum e CEO/Equipe); visitante sem nome */
     /* TOPO-VIVO-CIDADE-16-12: ceu do topo por horario + clima real.
        Horario local do aparelho (cidades do Vale, mesmo fuso); clima vem do
@@ -4851,7 +5050,7 @@
       if (followCity) window.portalFollowersByCity[followCity] = Math.max(0, (window.portalFollowersByCity[followCity] || 0) + delta);
       if (window.updatePortalTopFollowers) window.updatePortalTopFollowers();
       window.portalFollowSave(window.portalFollowKey(), !following, followCity).then(loadSupabaseAds);
-      window.renderFollowPortalButton();
+      try { window.renderFollowPortalButton(); } catch (e) {} /* BOTOES-VIVOS-17-12 */
       showToast(following ? "Você deixou de seguir o Portal." : "Agora você segue o Portal BR-367!");
     };
     window.renderFollowPortalButton();
@@ -4881,7 +5080,7 @@
       if (localStorage.getItem("PORTAL_BR367_WHATSAPP_ALERT") === "1") {
         localStorage.setItem("PORTAL_BR367_WHATSAPP_ALERT", "0");
         window.portalWhatsAppAlertSave(false, localStorage.getItem("PORTAL_BR367_WHATSAPP_ALERT_NUMBER") || "");
-        window.renderWhatsAppAlertButton();
+        try { window.renderWhatsAppAlertButton(); } catch (e) {} /* BOTOES-VIVOS-17-12 */
         showToast("Aviso no WhatsApp desligado.");
         return;
       }
@@ -8390,7 +8589,7 @@
     const _renderAllPortalSectionsOriginal = renderAllPortalSections;
     renderAllPortalSections = function () {
       _renderAllPortalSectionsOriginal();
-      renderXpHowItWorks();
+      try { renderXpHowItWorks(); } catch (e) {} /* BOTOES-VIVOS-17-12 */
     };
     renderXpHowItWorks();
 
@@ -8409,32 +8608,32 @@
     }
 
     function renderAllPortalSections() {
-      renderCityMonumentCard();
-      renderStoriesBar();
-      renderCategoriesAndAds();
-      renderEventsSection();
-      renderFoodSection();
-      renderMobilityAndEmergency();
-      renderDirectorySection();
-      initRankingsAndBestOfMonthUI();
-      renderAwardSection();
-      renderPricingAndCommercialSection();
-      renderPublicTickets();
-      renderInstitutionalSection();
+      /* BOTOES-VIVOS-SECOES-17-12: cada secao por si */
+      [renderCityMonumentCard, renderStoriesBar, renderCategoriesAndAds,
+       renderEventsSection, renderFoodSection, renderMobilityAndEmergency,
+       renderDirectorySection, initRankingsAndBestOfMonthUI, renderAwardSection,
+       renderPricingAndCommercialSection, renderPublicTickets,
+       renderInstitutionalSection].forEach((fn) => { try { fn(); } catch (e) { console.warn(e); } });
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      loadState();
-      populateCityDropdowns();
-      const cidadeUrl = new URLSearchParams(location.search).get("cidade");
-      changeSelectedCity(ALL_55_CITY_NAMES.includes(cidadeUrl) ? cidadeUrl : state.selectedCity);
-      updateParticipantTopbarUI(); // SAUDACAO-COM-NOME-16-12: tambem atualiza a saudacao com nome
-      if (typeof updatePortalClock === "function") updatePortalClock();
-      updateAdminHeaderLabels();
-      updateNotificationBadge();
-      updateLaunchCountdown();
-      renderAllPortalSections();
-      window.portalOpenSharedAdFromUrl();
+      /* BOTOES-VIVOS-ABERTURA-17-12: passo a passo, um erro nao
+         mata os outros; seletor, saudacao e clima vem primeiro. */
+      const passo = (fn) => { try { fn(); } catch (e) { console.warn(e); } };
+      passo(loadState);
+      passo(populateCityDropdowns);
+      passo(() => { if (typeof updatePortalClock === "function") updatePortalClock(); });
+      passo(() => {
+        const cidadeUrl = new URLSearchParams(location.search).get("cidade");
+        changeSelectedCity(ALL_55_CITY_NAMES.includes(cidadeUrl) ? cidadeUrl : state.selectedCity);
+      });
+      passo(updateParticipantTopbarUI);
+      passo(() => { if (typeof updatePortalClock === "function") updatePortalClock(); });
+      passo(updateAdminHeaderLabels);
+      passo(updateNotificationBadge);
+      passo(updateLaunchCountdown);
+      passo(renderAllPortalSections);
+      passo(() => window.portalOpenSharedAdFromUrl());
     });
   </script>
 
