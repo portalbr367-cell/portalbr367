@@ -2912,7 +2912,7 @@
               </span>
               <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-2">Rankings Oficiais & Programa Melhor do Mês</h2>
               <p class="text-sand-200 text-xs sm:text-sm mt-1.5 max-w-2xl">
-                Níveis Bronze, Prata, Ouro, Platina, Esmeralda, Rubi, Diamante e Lenda do Vale. A troca de cidade principal só pode ser feita a cada 30 dias.
+                Níveis Bronze, Prata, Ouro, Platina, Esmeralda, Rubi, Diamante e Lenda do Vale. A troca da cidade de origem só pode ser feita a cada 30 dias.
               </p>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -3286,11 +3286,24 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
+              <label class="font-bold text-charcoal-800 block mb-1">Nome de usuário (@) *</label>
+              <input type="text" id="reg-username" required autocomplete="username" placeholder="@seunome" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+              <p class="text-[11px] text-charcoal-800/70 mt-1">Exclusivo, fica vinculado à sua conta e serve pra entrar. Letras, números, ponto ou underline.</p>
+            </div>
+            <div>
+              <label class="font-bold text-charcoal-800 block mb-1">CPF (opcional)</label>
+              <input type="text" id="reg-cpf" inputmode="numeric" autocomplete="off" placeholder="Só se quiser informar" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+              <p class="text-[11px] text-charcoal-800/70 mt-1">Opcional, só pra impedir conta duplicada. Nunca aparece publicamente.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
               <label class="font-bold text-charcoal-800 block mb-1">Número de WhatsApp *</label>
               <input type="tel" id="reg-whatsapp" required placeholder="(38) 99999-9999" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
             </div>
             <div>
-              <label class="font-bold text-charcoal-800 block mb-1">Cidade Principal *</label>
+              <label class="font-bold text-charcoal-800 block mb-1">Cidade onde você mora (origem) *</label>
               <select id="reg-city" required class="city-dropdown-target w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select>
             </div>
           </div>
@@ -3316,9 +3329,9 @@
           </div>
 
           <div>
-            <label class="font-bold text-charcoal-800 block mb-1">Bairro onde você mora *</label>
-            <select id="reg-neighborhood" required class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold">
-              <option value="">Escolha seu bairro</option>
+            <label class="font-bold text-charcoal-800 block mb-1">Bairro ou comunidade (opcional)</label>
+            <select id="reg-neighborhood" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold">
+              <option value="">Escolha seu bairro ou comunidade (opcional)</option>
               <option value="Alphavile">Alphavile</option>
               <option value="Centro">Centro</option>
               <option value="Campo">Campo</option>
@@ -3341,6 +3354,15 @@
               <option value="Pau D'Óleo">Pau D'Óleo</option>
               <option value="Não moro em Turmalina">Não moro em Turmalina</option>
             </select>
+          </div>
+
+          <div class="space-y-2.5 rounded-2xl bg-sand-50 border border-sand-200 p-3">
+            <p class="font-bold text-charcoal-800">Se for empresa ou profissional</p>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Endereço da empresa</label>
+            <input type="text" id="reg-company-address" placeholder="Rua, número, bairro" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Cidades onde atende (pode marcar várias)</label>
+            <select id="reg-service-cities" multiple size="4" class="city-dropdown-target w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold"></select>
+            <p class="text-[11px] text-charcoal-800/70 mt-1">Sua conta pessoal pode gerenciar sua empresa. O alcance só vale com sua autorização ao publicar.</p></div>
           </div>
 
           <div>
@@ -3369,26 +3391,31 @@
 
         <form id="participant-login-form" onsubmit="handleParticipantLogin(event)" class="hidden space-y-3 text-xs">
           <div>
-            <label class="font-bold text-charcoal-800 block mb-1">WhatsApp Cadastrado *</label>
-            <input type="tel" id="login-whatsapp" required placeholder="(38) 99999-9999" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+            <label class="font-bold text-charcoal-800 block mb-1">Nome de usuário (@) ou WhatsApp *</label>
+            <input type="text" id="login-whatsapp" required autocomplete="username" placeholder="@seunome ou (38) 99999-9999" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
           </div>
           <div>
             <label class="font-bold text-charcoal-800 block mb-1">Senha *</label>
             <input type="password" id="login-password" required class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
           </div>
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" id="login-remember" checked class="mt-0.5 rounded text-terracotta-500" />
+            <span>Lembrar minha senha neste aparelho (manter conectada). Sua senha nunca fica guardada em texto puro aqui.</span>
+          </label>
           <button type="submit" class="w-full py-3 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white font-bold transition">
             Entrar na Minha Conta
           </button>
+          <p class="text-center font-bold">Perdeu sua conta? Fale com o ADM que nós recuperamos sua conta pra você. <button type="button" onclick="switchAuthMode('recover')" class="text-terracotta-600 underline">Recuperar conta</button></p>
         </form>
 
         <form id="participant-recover-form" onsubmit="handleParticipantRecover(event)" class="hidden space-y-3 text-xs">
-          <p class="text-charcoal-800/80">Por segurança, a senha não é trocada só com o número. Informe seu WhatsApp cadastrado e confirme pelo WhatsApp oficial do Portal para recuperar o acesso.</p>
+          <p class="text-charcoal-800/80"><strong>Perdeu sua conta? Fale com o ADM que nós recuperamos sua conta pra você.</strong> Informe seu @ ou WhatsApp cadastrado e confirme pelo WhatsApp oficial do Portal; o ADM confere sua identidade pelo WhatsApp cadastrado e redefine sua senha, sem ver a senha antiga.</p>
           <div>
-            <label class="font-bold text-charcoal-800 block mb-1">WhatsApp Cadastrado *</label>
-            <input type="tel" id="recover-whatsapp" required placeholder="(38) 99999-9999" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+            <label class="font-bold text-charcoal-800 block mb-1">Nome de usuário (@) ou WhatsApp cadastrado *</label>
+            <input type="text" id="recover-whatsapp" required placeholder="@seunome ou (38) 99999-9999" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
           </div>
           <button type="submit" class="w-full py-3 rounded-xl bg-ochre-600 hover:bg-ochre-500 text-white font-bold transition">
-            Pedir recuperação pelo WhatsApp oficial
+            Falar com o ADM pelo WhatsApp oficial
           </button>
         </form>
       </div>
@@ -3517,6 +3544,16 @@
             <label class="font-bold text-charcoal-800 block mb-1">Categoria *</label>
             <select id="pub-category" onchange="renderPubSpecificFields()" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></select>
           </div>
+        </div>
+
+        <div id="pub-reach-box" class="space-y-2 rounded-2xl bg-sand-50 border border-sand-200 p-3">
+          <p class="font-bold text-charcoal-800">Origem e alcance</p>
+          <p id="pub-reach-origin" class="text-[11px] text-charcoal-800/75"></p>
+          <label class="flex items-start gap-2 cursor-pointer"><input type="radio" name="pub-reach" value="autorizado" class="mt-0.5" /><span>Autorizo aparecer nas cidades selecionadas onde atendo, sem anúncio duplicado.</span></label>
+          <label class="flex items-start gap-2 cursor-pointer"><input type="radio" name="pub-reach" value="origem" checked class="mt-0.5" /><span>Mostrar só na minha cidade de origem.</span></label>
+          <label class="font-bold text-charcoal-800 block">Cidades onde atende (empresa, pode marcar várias)</label>
+          <select id="pub-service-cities" multiple size="4" class="city-dropdown-target w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold"></select>
+          <p class="text-[11px] text-charcoal-800/70">Pessoa comum publica só na cidade selecionada. Você quer publicar em outra cidade? Entre na cidade desejada para anunciar.</p>
         </div>
 
         <div>
@@ -3790,6 +3827,11 @@
 
       <div class="relative z-20 p-4 bg-gradient-to-t from-black/90 to-transparent text-white space-y-3">
         <p id="story-viewer-caption" class="text-xs font-medium"></p>
+        <div id="story-reaction-bar" class="flex items-center gap-1.5 flex-wrap"></div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="portalOrderStory('pedido')" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold"><i class="fa-brands fa-whatsapp mr-1"></i>Fazer pedido</button>
+          <button type="button" onclick="portalOrderStory('disponivel')" class="py-2.5 rounded-xl bg-white/15 border border-white/40 text-white text-xs font-extrabold">Esse item está disponível?</button>
+        </div>
         <div class="flex items-center justify-between text-xs">
           <span id="story-viewer-views" class="px-2.5 py-1 rounded-full bg-white/15 text-amber-200 font-extrabold"><i class="fa-solid fa-eye mr-1"></i>0 visualizações</span>
           <div class="flex items-center gap-2">
@@ -4389,7 +4431,7 @@ function loadState() {
       const salva = localStorage.getItem("PORTAL_BR367_SELECTED_CITY");
       state.selectedCity = ALL_55_CITY_NAMES.includes(salva) ? salva : "Turmalina-MG";
     }
-    const uid = localStorage.getItem("PORTAL_BR367_USER_ID");
+    const uid = localStorage.getItem("PORTAL_BR367_USER_ID") || sessionStorage.getItem("PORTAL_BR367_USER_ID"); /* USUARIO-UNICO-17-12 */
     if (uid) state.currentParticipant = state.participants.find((p) => p.id === uid) || null;
     if (localStorage.getItem("PORTAL_BR367_ADMIN_SESSION") === ADMIN_AUTHORIZED_EMAIL) {
       const sessAt = Number(localStorage.getItem("PORTAL_BR367_ADMIN_SESSION_AT") || 0);
@@ -4961,7 +5003,7 @@ window.syncMonumentPhoto = function(r) {
 window.portalCompanyProfiles = [];
 window.syncCompanyProfile = function(p) {
   if (!p || p.isCEO || p.role === "ceo_equipe" || !p.commercialName || window.portalDeletedIds.has("company-" + p.id)) return;
-  supabaseAds("POST", { id: "company-" + p.id, data: { _type: "company_profile", id: "company-" + p.id, participantId: p.id, title: p.commercialName, category: p.category || "", description: p.bio || "", avatarUrl: p.avatarUrl || "", coverUrl: p.coverUrl || "", city: p.city || "", neighborhood: p.neighborhood || "", whatsapp: p.publicWhatsapp ? p.phoneDigits || "" : "", status: p.plan && p.plan !== "Gratuito" || state.isAdmin ? "aprovado" : "pendente", updatedAt: Date.now() } });
+  supabaseAds("POST", { id: "company-" + p.id, data: { _type: "company_profile", id: "company-" + p.id, participantId: p.id, title: p.commercialName, category: p.category || "", description: p.bio || "", avatarUrl: p.avatarUrl || "", coverUrl: p.coverUrl || "", city: p.city || "", originCity: window.portalOriginCity ? window.portalOriginCity(p) : p.city || "", serviceCities: p.serviceCities || [], reachAuthorized: !!p.reachAuthorized, companyAddress: p.companyAddress || "", username: p.username || "", neighborhood: p.neighborhood || "", whatsapp: p.publicWhatsapp ? p.phoneDigits || "" : "", status: p.plan && p.plan !== "Gratuito" || state.isAdmin ? "aprovado" : "pendente", updatedAt: Date.now() } });
 };
 const PORTAL_SYNC_KINDS = { evento: "portal_event", gastronomia: "portal_food", mobilidade: "portal_mobility", socorro: "portal_emergency", chamado: "portal_ticket", denuncia: "portal_report", trilha: "portal_admin_audit", notificacao: "portal_notification", pagamento: "portal_payment", credito: "portal_credit_ledger" };
 window.syncPortalItem = function(kind, item) {
@@ -5123,6 +5165,7 @@ async function loadSupabaseAds() {
   state.reports = photos.concat((state.reports || []).filter((r) => !pids.has(r.id)));
   applyPortalFollowers(all);
   applyPortalInstalls(all);
+  if (window.applyPortalReactions) window.applyPortalReactions(all);
   window.traditionalEventPhotos = {};
   all.filter((a) => a._type === "traditional_event_photo" && a.title && a.url).forEach((a) => {
     window.traditionalEventPhotos[a.title] = a;
@@ -5651,7 +5694,8 @@ function renderCurrentStorySlide() {
   document.getElementById("story-viewer-caption").textContent = story.caption;
   document.getElementById("story-viewer-top-views").textContent = String(story.views);
   document.getElementById("story-viewer-views").innerHTML = `<i class="fa-solid fa-eye mr-1"></i>${story.views} visualiza\xE7\xF5es`;
-  document.getElementById("story-viewer-likes").textContent = Array.isArray(story.likes) ? story.likes.length : 0;
+  document.getElementById("story-viewer-likes").textContent = window.portalReactionTotal ? window.portalReactionTotal(story) : (Array.isArray(story.likes) ? story.likes.length : 0);
+  if (window.portalRenderStoryReactions) window.portalRenderStoryReactions(story);
   const stage = document.getElementById("story-media-stage");
   stage.innerHTML = story.mediaType === "video" ? `<video src="${story.mediaUrl}" autoplay playsinline controls class="w-full h-full object-contain"></video>` : `<img loading="lazy" decoding="async" src="${escapeHTML(story.mediaUrl)}" alt="${escapeHTML(story.caption)}" class="w-full h-full object-contain" />`;
   if (!storyPaused && story.mediaType !== "video") {
@@ -5870,8 +5914,8 @@ window.goSearch = function() {
   renderAdsSection();
   renderDirectorySection();
   const term = currentSearchTerm();
-  const companyHit = term && ((state.directoryItems || []).some((i) => i.status === "aprovado" && normalizeCity(i.city) === normalizeCity(state.selectedCity) && normalizeSearchText([i.title, i.description, i.category].join(" ")).includes(term)) || (state.participants || []).some((u) => !u.isCEO && u.commercialName && normalizeCity(u.city) === normalizeCity(state.selectedCity) && normalizeSearchText(u.commercialName).includes(term)));
-  const adHit = term && (state.ads || []).some((a) => a.status === "aprovado" && !a.concludedStatus && !a.paused && !isAdExpired(a) && normalizeCity(a.city) === normalizeCity(state.selectedCity) && normalizeSearchText([a.title, a.description, a.category, a.authorName].join(" ")).includes(term));
+  const companyHit = term && ((state.directoryItems || []).some((i) => i.status === "aprovado" && window.portalItemInSelectedCity(i) && normalizeSearchText([i.title, i.description, i.category].join(" ")).includes(term)) || (state.participants || []).some((u) => !u.isCEO && u.commercialName && window.portalItemInSelectedCity(u) && normalizeSearchText(u.commercialName).includes(term)));
+  const adHit = term && (state.ads || []).some((a) => a.status === "aprovado" && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a) && normalizeSearchText([a.title, a.description, a.category, a.authorName].join(" ")).includes(term));
   const ct = [document.getElementById("conheca-turmalina"), document.getElementById("conheca-cidade")].find((el) => el && !el.classList.contains("hidden"));
   if (term && term.length >= 3 && !companyHit && !adHit && ct && !ct.classList.contains("hidden") && normalizeSearchText(ct.textContent).includes(term)) {
     ct.querySelectorAll("details").forEach((d) => {
@@ -6005,11 +6049,8 @@ window.handleQuickSellingPublish = function() {
     openParticipantGate();
     return;
   }
-  if (state.currentParticipant && !state.currentParticipant.isCEO && normalizeCity(state.selectedCity) !== normalizeCity(state.currentParticipant.city)) {
-    showToast(`Voc\xEA s\xF3 anuncia na sua cidade principal: ${state.currentParticipant.city}.`, "error");
-    changeSelectedCity(state.currentParticipant.city);
-    return;
-  }
+  const quickReach = window.portalIsCompanyAccount(state.currentParticipant) && state.currentParticipant.reachAuthorized;
+  const quickService = quickReach ? window.portalServiceCities(state.currentParticipant) : [];
   if (window.__portalQuickPosting) return;
   window.__portalQuickPosting = true;
   const quickId = "ad-" + Date.now();
@@ -6028,6 +6069,9 @@ window.handleQuickSellingPublish = function() {
     authorAvatarUrl: state.currentParticipant ? state.currentParticipant.avatarUrl || "" : "",
     protectedPhone,
     city: state.selectedCity,
+    originCity: state.currentParticipant ? window.portalOriginCity(state.currentParticipant) : state.selectedCity,
+    serviceCities: quickService,
+    reachAuthorized: quickReach,
     category,
     title,
     description: `${title} dispon\xEDvel em ${state.selectedCity} (${category}).`,
@@ -6109,7 +6153,7 @@ function renderCategoriesAndAds() {
   renderQuickSellingSuggestions();
   const pillsBox = document.getElementById("categories-pills-container");
   if (pillsBox) {
-    const cityAds = state.ads.filter((a) => a.status === "aprovado" && !a.concludedStatus && !a.paused && !isAdExpired(a) && normalizeCity(a.city) === normalizeCity(state.selectedCity));
+    const cityAds = state.ads.filter((a) => a.status === "aprovado" && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a));
     const groups = portalCategoryGroupsWithAll();
     const subcatBtn = (cat) => {
       const count = cityAds.filter((a) => a.category === cat).length;
@@ -6223,6 +6267,8 @@ window.editMyAd = function(id) {
   document.getElementById("pub-submit-btn").textContent = "Salvar altera\xE7\xF5es";
   document.getElementById("pub-payment-box").classList.add("hidden");
   document.getElementById("pub-city").value = ad.city || state.selectedCity;
+  window.portalSetSelectedCities("pub-service-cities", ad.serviceCities || []);
+  document.querySelectorAll('input[name="pub-reach"]').forEach((r) => { r.checked = r.value === (ad.reachAuthorized ? "autorizado" : "origem"); });
   document.getElementById("pub-category").value = ad.category || "";
   document.getElementById("pub-title").value = ad.title || "";
   document.getElementById("pub-description").value = ad.description || "";
@@ -6269,7 +6315,7 @@ function renderAdsSection() {
   const maxPrice = Number(((_d = document.getElementById("filter-ad-max-price")) == null ? void 0 : _d.value) || 0);
   const specific = (((_e = document.getElementById("filter-ad-specific")) == null ? void 0 : _e.value) || "").trim().toLowerCase();
   let list = state.ads.filter(
-    (a) => a.status === "aprovado" && !a.concludedStatus && !a.paused && !isAdExpired(a) && normalizeCity(a.city) === normalizeCity(state.selectedCity)
+    (a) => a.status === "aprovado" && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a)
   );
   if (state.selectedCategory !== "ALL") list = list.filter((a) => a.category === state.selectedCategory);
   if (priceMode !== "ALL") list = list.filter((a) => a.priceMode === priceMode);
@@ -6318,23 +6364,23 @@ function renderAdsSection() {
                   <button type="button" onclick="event.stopPropagation(); openPublicProfileModal('${ad.authorId}')" class="font-bold text-charcoal-900 hover:text-terracotta-600">
                     <span class="inline-flex items-center gap-1.5">${window.portalAuthorAvatarHTML(ad, "w-7 h-7 text-[10px]")}${escapeHTML(ad.authorName)}</span>
                   </button>
-                  <span class="text-charcoal-800/60">${escapeHTML(ad.city)}</span>
+                  <span class="text-charcoal-800/60">${escapeHTML(window.portalReachLabel(ad))}</span>
                 </div>
               </div>
             </div>
 
             <div class="p-4 pt-0 space-y-3" onclick="event.stopPropagation()">
-              <button type="button" onclick="initiateProtectedAdvertiserContact('${ad.id}')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
-                <i class="fa-brands fa-whatsapp"></i>
-                <span>Conversar no WhatsApp (Contato Protegido)</span>
-              </button>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="portalOrderAd('${ad.id}','pedido')" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition flex items-center justify-center gap-1.5">
+                  <i class="fa-brands fa-whatsapp"></i><span>Fazer pedido</span>
+                </button>
+                <button type="button" onclick="portalOrderAd('${ad.id}','disponivel')" class="py-2.5 rounded-xl bg-white border-2 border-emerald-600 text-emerald-700 text-xs font-extrabold transition">Esse item está disponível?</button>
+              </div>
               ${/emprego|vaga|trabalho/i.test(ad.category + " " + ad.title) ? `<button type="button" onclick="initiateProtectedAdvertiserContact('${ad.id}')" class="w-full py-2.5 rounded-xl bg-charcoal-900 text-white text-xs font-bold">\u{1F4C4} Enviar seu curr\xEDculo</button>` : ""}
 
               <div class="flex items-center justify-between text-xs pt-1 border-t border-sand-100">
                 <div class="flex items-center gap-3">
-                  <button type="button" onclick="toggleLikeAd('${ad.id}')" class="font-bold text-charcoal-800 hover:text-terracotta-600">
-                    <i class="fa-solid fa-heart text-terracotta-500 mr-1"></i>${likesCount}
-                  </button>
+                  <span class="portal-reaction-slot" data-kind="ad" data-id="${ad.id}">${window.portalReactionBarHTML ? window.portalReactionBarHTML(ad, "ad") : ""}</span>
                   <button type="button" onclick="sharePortalAd('${ad.id}')" class="font-bold text-charcoal-800 hover:text-terracotta-600">
                     <i class="fa-solid fa-share-nodes mr-1"></i>Compartilhar
                   </button>
@@ -6650,13 +6696,13 @@ function renderDirectorySection() {
   if (!grid) return;
   const term = currentSearchTerm();
   let items = state.directoryItems.filter(
-    (i) => i.status === "aprovado" && normalizeCity(i.city) === normalizeCity(state.selectedCity) && (term ? normalizeSearchText([i.title, i.description, i.category].join(" ")).includes(term) : i.dirType === state.activeDirectoryTab)
+    (i) => i.status === "aprovado" && window.portalItemInSelectedCity(i) && (term ? normalizeSearchText([i.title, i.description, i.category].join(" ")).includes(term) : i.dirType === state.activeDirectoryTab)
   );
   if (state.activeDirectoryTab === "guia" || term) {
-    (window.portalCompanyProfiles || []).filter((u) => normalizeCity(u.city) === normalizeCity(state.selectedCity) && (!term || normalizeSearchText([u.title, u.description, u.category].join(" ")).includes(term))).forEach((u) => items.push(u));
+    (window.portalCompanyProfiles || []).filter((u) => window.portalItemInSelectedCity(u) && (!term || normalizeSearchText([u.title, u.description, u.category].join(" ")).includes(term))).forEach((u) => items.push(u));
   }
   if (term) {
-    (state.participants || []).filter((u) => !u.isCEO && u.role !== "ceo_equipe" && u.plan && u.plan !== "Gratuito" && u.commercialName && normalizeCity(u.city) === normalizeCity(state.selectedCity) && normalizeSearchText(u.commercialName).includes(term) && !(window.portalCompanyProfiles || []).some((c) => c.participantId === u.id)).forEach((u) => items.push({ title: u.commercialName, description: "Empresa cadastrada no Portal BR-367 em " + (u.city || state.selectedCity) + "." }));
+    (state.participants || []).filter((u) => !u.isCEO && u.role !== "ceo_equipe" && u.plan && u.plan !== "Gratuito" && u.commercialName && window.portalItemInSelectedCity(u) && normalizeSearchText(u.commercialName).includes(term) && !(window.portalCompanyProfiles || []).some((c) => c.participantId === u.id)).forEach((u) => items.push({ title: u.commercialName, description: "Empresa cadastrada no Portal BR-367 em " + (u.city || state.selectedCity) + "." }));
   }
   if (!items.length) {
     grid.innerHTML = `<div class="col-span-full bg-sand-50 border border-sand-200 rounded-2xl p-6 text-center text-xs text-charcoal-800/75">Nenhum registro aprovado nesta aba para <strong>${escapeHTML(state.selectedCity)}</strong>.</div>`;
@@ -6669,7 +6715,7 @@ function renderDirectorySection() {
             ${window.portalAvatarHTML(i.title, window.portalAvatarUrlFor(i), "w-10 h-10 text-xs")}
             <h4 class="font-display font-bold text-sm text-charcoal-900">${escapeHTML(i.title)}</h4>
           </div>
-          ${i.category ? `<p class="text-[11px] font-bold text-terracotta-700">${escapeHTML(i.category)}${i.neighborhood ? " \u2022 " + escapeHTML(i.neighborhood) : ""} \u2022 ${escapeHTML(i.city || state.selectedCity)}</p>` : ""}
+          ${i.category ? `<p class="text-[11px] font-bold text-terracotta-700">${escapeHTML(i.category)}${i.neighborhood ? " \u2022 " + escapeHTML(i.neighborhood) : ""} \u2022 ${escapeHTML(window.portalReachLabel(i))}${i.companyAddress ? " \u2022 " + escapeHTML(i.companyAddress) : ""}</p>` : ""}
           <p class="text-xs text-charcoal-800/80">${escapeHTML(i.description || "")}</p>
           ${i.whatsapp ? `<a href="https://wa.me/${String(i.whatsapp).replace(/\D/g, "").startsWith("55") ? String(i.whatsapp).replace(/\D/g, "") : "55" + String(i.whatsapp).replace(/\D/g, "")}" target="_blank" rel="noopener" class="inline-block px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-bold">Chamar no WhatsApp</a>` : ""}
         </div>
@@ -6812,6 +6858,52 @@ window.deleteMyAccount = async function() {
   renderAllPortalSections();
   showToast("Conta exclu\xEDda. Agradecemos por ter feito parte do Portal BR-367.");
 };
+
+/* USUARIO-UNICO-17-12 / ORIGEM-ALCANCE-17-12 */
+window.portalNormalizeUsername=function(v){return String(v||"").trim().replace(/^@+/,"").toLowerCase();};
+window.portalValidUsername=function(v){return /^[a-z0-9][a-z0-9._]{2,29}$/.test(window.portalNormalizeUsername(v));};
+window.portalCpfDigits=function(v){return String(v||"").replace(/\D/g,"");};
+window.portalCpfHash=async function(v){const d=window.portalCpfDigits(v);if(!d)return "";if(crypto&&crypto.subtle){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("portalbr367-cpf:"+d));return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");}let h1=0x811c9dc5,h2=0x01000193;const t="portalbr367-cpf:"+d;for(let i=0;i<t.length;i++){h1=Math.imul(h1^t.charCodeAt(i),0x01000193)>>>0;h2=Math.imul(h2+t.charCodeAt(i),0x85ebca6b)>>>0;}return "fnv"+h1.toString(16)+h2.toString(16);};
+window.portalIsCompanyAccount=function(p){return !!(p&&(p.commercialName||["loja_empresa","profissional_autonomo","prestador_servicos","corretor_imobiliaria","loja_veiculos","parceiro"].includes(p.role)));};
+window.portalOriginCity=function(p){return (p&&(p.originCity||p.city))||state.selectedCity;};
+window.portalServiceCities=function(p){const list=p&&Array.isArray(p.serviceCities)?p.serviceCities:[];return Array.from(new Set(list.filter(c=>state.settings.cities.includes(c))));};
+window.portalItemInSelectedCity=function(item){if(!item)return false;const sel=normalizeCity(state.selectedCity);if(normalizeCity(item.city)===sel||normalizeCity(item.originCity||"")===sel)return true;return !!(item.reachAuthorized&&Array.isArray(item.serviceCities)&&item.serviceCities.some(c=>normalizeCity(c)===sel));};
+window.portalReachLabel=function(item){const o=item&&(item.originCity||item.city)||"";const s=item&&item.reachAuthorized&&Array.isArray(item.serviceCities)?item.serviceCities:[];return "Origem: "+o+(s.length?" • Atende: "+s.join(", "):"");};
+window.portalSelectedCities=function(id){const el=document.getElementById(id);return el?Array.from(el.selectedOptions||[]).map(o=>o.value).filter(Boolean):[];};
+window.portalSetSelectedCities=function(id,cities){const el=document.getElementById(id);if(!el)return;const set=new Set(cities||[]);Array.from(el.options).forEach(o=>o.selected=set.has(o.value));};
+window.portalRemoteParticipants=async function(){const rows=await supabaseParticipants("GET",null,"?select=id,whatsapp,data");return Array.isArray(rows)?rows.map(r=>r.data||{}).filter(p=>p&&p.id):[];};
+window.portalDuplicateAccount=async function(username,phoneDigits,cpfHash,excludeId){
+  const all=[...(state.participants||[])];
+  const remote=await window.portalRemoteParticipants();
+  remote.forEach(p=>{if(!all.some(x=>x.id===p.id))all.push(p);});
+  return all.find(p=>p.id!==excludeId&&((username&&window.portalNormalizeUsername(p.username)===username)||(phoneDigits&&window.portalNormalizeWhatsApp(p.phoneDigits||p.whatsapp)===phoneDigits)||(cpfHash&&p.cpfHash===cpfHash)))||null;
+};
+window.portalRememberSession=function(id,remember){try{if(remember){localStorage.setItem("PORTAL_BR367_USER_ID",id);sessionStorage.removeItem("PORTAL_BR367_USER_ID");}else{sessionStorage.setItem("PORTAL_BR367_USER_ID",id);localStorage.removeItem("PORTAL_BR367_USER_ID");}}catch(e){}};
+window.portalEnsureUsername=async function(p){
+  if(!p||p.isCEO||p.role==="ceo_equipe"||window.portalValidUsername(p.username))return true;
+  for(let i=0;i<3;i++){
+    const typed=prompt("Escolha seu nome de usuário (@) do Portal BR-367. Ele é exclusivo e fica vinculado à sua conta:","@"+window.portalNormalizeUsername((p.firstName||"")+"." +(p.lastName||"")));
+    if(typed===null){showToast("Escolha seu @ em Minha Conta para concluir.","error");return false;}
+    const username=window.portalNormalizeUsername(typed);
+    if(!window.portalValidUsername(username)){showToast("Use 3 a 30 caracteres: letras, números, ponto ou underline.","error");continue;}
+    if(await window.portalDuplicateAccount(username,"","",p.id)){showToast("Esse @ já está em uso. Escolha outro.","error");continue;}
+    p.username=username;p.usernameSetAt=Date.now();saveState();if(window.syncParticipantRecord)syncParticipantRecord(p);showToast("Seu @ ficou @"+username+".");return true;
+  }
+  return false;
+};
+window.adminResetParticipantPassword=async function(id){
+  if(!state.isAdmin)return;
+  const p=state.participants.find(u=>u.id===id);
+  if(!p||p.isCEO||p.role==="ceo_equipe")return;
+  if(!confirm("Você conferiu a identidade pelo WhatsApp cadastrado ("+(p.whatsapp||"")+")? Só continue depois dessa conferência."))return;
+  const nova=prompt("Digite a nova senha temporária da pessoa (mínimo 8, com letra e número). Você não vê a senha antiga:");
+  if(!nova||nova.length<8||!/[A-Za-zÀ-ÿ]/.test(nova)||!/[0-9]/.test(nova)){showToast("Senha temporária inválida.","error");return;}
+  p.passwordHash=await portalHashPassword(nova);delete p.password;p.passwordResetAt=Date.now();p.passwordResetBy="ADM";
+  await supabaseParticipants("PATCH",{password:"pbkdf2$"+p.passwordHash.salt+"$"+p.passwordHash.hash,data:p},"?id=eq."+encodeURIComponent(p.id));
+  saveState();
+  if(typeof logAdminAction==="function")logAdminAction("Recuperação de conta","Senha redefinida pelo ADM para @"+(p.username||"sem-@")+" ("+p.id+"), identidade conferida pelo WhatsApp cadastrado.");
+  showToast("Conta recuperada: senha redefinida. Passe a senha temporária só pelo WhatsApp cadastrado.");
+};
 window.handleParticipantRegister = async function(e) {
   e.preventDefault();
   const firstName = document.getElementById("reg-first-name").value.trim();
@@ -6823,6 +6915,10 @@ window.handleParticipantRegister = async function(e) {
   const password = document.getElementById("reg-password").value;
   const neighborhood = document.getElementById("reg-neighborhood").value;
   const referralCode = document.getElementById("reg-referral-code").value.trim().toUpperCase();
+  const username = window.portalNormalizeUsername(document.getElementById("reg-username").value);
+  const cpfRaw = document.getElementById("reg-cpf").value.trim();
+  const companyAddress = document.getElementById("reg-company-address").value.trim();
+  const serviceCities = window.portalSelectedCities("reg-service-cities");
   const whatsappOptIn = Boolean(document.getElementById("reg-whatsapp-optin").checked);
   if (!window.portalValidWhatsApp(whatsapp)) {
     showToast("Informe um WhatsApp v\xE1lido com DDD, ex.: (38) 99999-9999.", "error");
@@ -6832,13 +6928,14 @@ window.handleParticipantRegister = async function(e) {
     showToast("Crie uma senha com pelo menos 8 caracteres, com letra e n\xFAmero.", "error");
     return;
   }
-  if (state.participants.some((p) => window.portalNormalizeWhatsApp(p.phoneDigits || p.whatsapp) === phoneDigits)) {
-    showToast("Este WhatsApp j\xE1 est\xE1 cadastrado. Use Entrar ou Recuperar.", "error");
-    return;
-  }
-  const existingRows = await supabaseParticipants("GET", null, "?whatsapp=eq." + phoneDigits + "&select=id");
-  if (Array.isArray(existingRows) && existingRows.length) {
-    showToast("Este WhatsApp j\xE1 est\xE1 cadastrado. Use Entrar ou Recuperar.", "error");
+  if (!window.portalValidUsername(username)) { showToast("Escolha um nome de usuário (@) válido: 3 a 30 caracteres, letras, números, ponto ou underline.", "error"); return; }
+  if (cpfRaw && window.portalCpfDigits(cpfRaw).length !== 11) { showToast("Confira o CPF informado ou deixe o campo vazio.", "error"); return; }
+  const cpfHash = cpfRaw ? await window.portalCpfHash(cpfRaw) : "";
+  const duplicate = await window.portalDuplicateAccount(username, phoneDigits, cpfHash, "");
+  if (duplicate) {
+    const samePerson = window.portalNormalizeWhatsApp(duplicate.phoneDigits || duplicate.whatsapp) === phoneDigits || (cpfHash && duplicate.cpfHash === cpfHash);
+    showToast(samePerson ? "Você já possui uma conta no Portal BR-367. Entre na sua conta em vez de criar outra." : "Esse @ já está em uso. Escolha outro nome de usuário.", "error");
+    if (samePerson) switchAuthMode("login");
     return;
   }
   const prefs = {};
@@ -6848,6 +6945,13 @@ window.handleParticipantRegister = async function(e) {
   const user = {
     id: "usr-" + Date.now(),
     referralCode: "BR367-" + Math.floor(1e3 + Math.random() * 9e3),
+    username,
+    usernameSetAt: Date.now(),
+    cpfHash,
+    originCity: city,
+    companyAddress,
+    serviceCities,
+    reachAuthorized: false,
     firstName,
     lastName,
     commercialName: "",
@@ -6884,7 +6988,7 @@ window.handleParticipantRegister = async function(e) {
   state.participants.push(user);
   supabaseParticipants("POST", { id: user.id, whatsapp: user.phoneDigits, password: "pbkdf2$" + user.passwordHash.salt + "$" + user.passwordHash.hash, data: user, blocked: false });
   state.currentParticipant = user;
-  localStorage.setItem("PORTAL_BR367_USER_ID", user.id);
+  window.portalRememberSession(user.id, true);
   saveState();
   updateParticipantTopbarUI();
   closeModal("participant-auth-modal");
@@ -6893,7 +6997,10 @@ window.handleParticipantRegister = async function(e) {
 };
 window.handleParticipantLogin = async function(e) {
   e.preventDefault();
-  const phoneDigits = window.portalNormalizeWhatsApp(document.getElementById("login-whatsapp").value);
+  const loginId = document.getElementById("login-whatsapp").value.trim();
+  const loginUsername = window.portalNormalizeUsername(loginId);
+  const phoneDigits = window.portalNormalizeWhatsApp(loginId);
+  const remember = Boolean(document.getElementById("login-remember") && document.getElementById("login-remember").checked);
   const password = document.getElementById("login-password").value;
   const lockMin = portalLoginLock("user");
   if (lockMin) {
@@ -6901,10 +7008,12 @@ window.handleParticipantLogin = async function(e) {
     return;
   }
   let found = null;
-  const local = state.participants.find((p) => p.phoneDigits === phoneDigits);
+  const local = state.participants.find((p) => window.portalNormalizeUsername(p.username) === loginUsername || p.phoneDigits === phoneDigits);
   if (local && await portalVerifyPassword(password, local)) found = local;
   if (!found) {
-    const rows = await supabaseParticipants("GET", null, "?whatsapp=eq." + phoneDigits + "&select=*");
+    const remote = await window.portalRemoteParticipants();
+    const cand0 = remote.find((p) => window.portalNormalizeUsername(p.username) === loginUsername || window.portalNormalizeWhatsApp(p.phoneDigits || p.whatsapp) === phoneDigits);
+    const rows = cand0 ? [{ data: cand0, blocked: cand0.status === "suspenso" }] : [];
     if (Array.isArray(rows) && rows.length) {
       if (rows[0].blocked) {
         showToast("Conta bloqueada pela administra\xE7\xE3o.", "error");
@@ -6923,7 +7032,7 @@ window.handleParticipantLogin = async function(e) {
   }
   if (!found) {
     portalLoginFail("user");
-    showToast("WhatsApp ou senha n\xE3o conferem. Confira e tente de novo.", "error");
+    showToast("@/WhatsApp ou senha não conferem. Perdeu sua conta? Fale com o ADM que nós recuperamos sua conta pra você.", "error");
     return;
   }
   portalLoginOk("user");
@@ -6932,26 +7041,26 @@ window.handleParticipantLogin = async function(e) {
     return;
   }
   state.currentParticipant = found;
-  localStorage.setItem("PORTAL_BR367_USER_ID", found.id);
+  window.portalRememberSession(found.id, remember);
+  await window.portalEnsureUsername(found);
   updateParticipantTopbarUI();
   closeModal("participant-auth-modal");
   showToast(`Bem-vindo(a), ${found.firstName}!`);
 };
 window.handleParticipantRecover = function(e) {
   e.preventDefault();
-  const raw = document.getElementById("recover-whatsapp").value;
-  if (!window.portalValidWhatsApp(raw)) {
-    showToast("Informe um WhatsApp v\xE1lido com DDD, ex.: (38) 99999-9999.", "error");
+  const raw = document.getElementById("recover-whatsapp").value.trim();
+  if (!window.portalValidWhatsApp(raw) && !window.portalValidUsername(raw)) {
+    showToast("Informe seu @ ou WhatsApp cadastrado.", "error");
     return;
   }
-  const phoneDigits = window.portalNormalizeWhatsApp(raw);
-  const msg = encodeURIComponent("Ol\xE1! Preciso recuperar meu acesso ao PORTAL BR-367. Meu WhatsApp cadastrado \xE9 " + phoneDigits + ".");
+  const msg = encodeURIComponent("Olá, ADM! Perdi minha conta do PORTAL BR-367. Meu @ ou WhatsApp cadastrado é " + raw + ". Vocês recuperam minha conta pra mim?");
   window.open("https://wa.me/" + SUPPORT_WHATSAPP + "?text=" + msg, "_blank", "noopener");
-  showToast("Confirme pelo WhatsApp oficial para recuperar seu acesso.");
+  showToast("Fale com o ADM pelo WhatsApp oficial que nós recuperamos sua conta pra você.");
 };
 window.logoutParticipant = function() {
   state.currentParticipant = null;
-  localStorage.removeItem("PORTAL_BR367_USER_ID");
+  localStorage.removeItem("PORTAL_BR367_USER_ID"); sessionStorage.removeItem("PORTAL_BR367_USER_ID");
   updateParticipantTopbarUI();
   closeModal("participant-dashboard-modal");
   showToast("Sess\xE3o encerrada.");
@@ -6983,7 +7092,7 @@ window.openParticipantDashboard = function(tab = "resumo") {
   if (window.portalCheckLevelUpOnOpen) window.portalCheckLevelUpOnOpen(p);
   const roleCfg = PARTICIPANT_ROLES_CONFIG[p.role] || PARTICIPANT_ROLES_CONFIG.usuario_comum;
   document.getElementById("part-dash-role-badge").textContent = `${roleCfg.label} \u2022 ${p.city}`;
-  document.getElementById("part-dash-fullname").innerHTML = '<span class="inline-flex flex-wrap items-center gap-2">' + window.portalAvatarHTML(p.commercialName || p.firstName + " " + p.lastName, p.avatarUrl, "w-10 h-10 text-xs") + escapeHTML(p.commercialName || `${p.firstName} ${p.lastName}`) + window.portalCreditXpBadgeHTML(p) + '</span>';
+  document.getElementById("part-dash-fullname").innerHTML = '<span class="inline-flex flex-wrap items-center gap-2">' + window.portalAvatarHTML(p.commercialName || p.firstName + " " + p.lastName, p.avatarUrl, "w-10 h-10 text-xs") + escapeHTML(p.commercialName || `${p.firstName} ${p.lastName}`) + (p.username ? ` <span class="text-sm text-ochre-500">@${escapeHTML(p.username)}</span>` : "") + window.portalCreditXpBadgeHTML(p) + '</span>';
   openModal("participant-dashboard-modal");
   switchParticipantTab(tab);
 };
@@ -7118,9 +7227,23 @@ window.switchParticipantTab = function(tab) {
   } else if (tab === "config") {
     body.innerHTML = `
           <form onsubmit="saveParticipantAccountConfig(event)" class="space-y-4 max-w-xl">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="font-bold block mb-1">Nome</label><input type="text" id="cfg-first-name" value="${escapeHTML(p.firstName || "")}" required class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+              <div><label class="font-bold block mb-1">Sobrenome</label><input type="text" id="cfg-last-name" value="${escapeHTML(p.lastName || "")}" required class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            </div>
+            <div><label class="font-bold block mb-1">Nome de usuário (@)</label>
+              ${p.username ? `<input type="text" value="@${escapeHTML(p.username)}" disabled class="w-full px-3 py-2 bg-sand-100 border border-sand-300 rounded-xl font-bold" /><p class="text-[11px] text-charcoal-800/70 mt-1">Vinculado permanentemente à sua conta.</p>` : `<input type="text" id="cfg-username" placeholder="@seunome" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /><p class="text-[11px] text-charcoal-800/70 mt-1">Escolha seu @ exclusivo.</p>`}
+            </div>
+            <div><label class="font-bold block mb-1">CPF (opcional, nunca público)</label><input type="text" id="cfg-cpf" inputmode="numeric" placeholder="${p.cpfHash ? "Já informado — deixe vazio pra manter" : "Só se quiser informar"}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold block mb-1">Bairro ou comunidade (opcional)</label><input type="text" id="cfg-neighborhood" value="${escapeHTML(p.neighborhood || "")}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold block mb-1">Endereço da empresa</label><input type="text" id="cfg-company-address" value="${escapeHTML(p.companyAddress || "")}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold block mb-1">Cidades onde atende (empresa, várias)</label>
+              <select id="cfg-service-cities" multiple size="4" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">${state.settings.cities.map((c) => `<option value="${escapeHTML(c)}" ${(p.serviceCities || []).includes(c) ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}</select>
+            </div>
+            <label class="flex items-start gap-2.5 cursor-pointer"><input type="checkbox" id="cfg-reach-authorized" ${p.reachAuthorized ? "checked" : ""} class="mt-0.5" /><span>Autorizo minha empresa aparecer nas cidades selecionadas onde atendo, sem anúncio duplicado. Desmarcado: só na cidade de origem.</span></label>
             <div><label class="font-bold block mb-1">WhatsApp</label><input type="tel" id="cfg-whatsapp" value="${escapeHTML(p.whatsapp)}" required class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             <div>
-              <label class="font-bold block mb-1">Cidade Principal ${cityLock.locked ? `(Bloqueada por ${cityLock.daysLeft}d)` : ""}</label>
+              <label class="font-bold block mb-1">Cidade onde mora (origem) ${cityLock.locked ? `(Bloqueada por ${cityLock.daysLeft}d)` : ""}</label>
               <select id="cfg-city" ${cityLock.locked ? "disabled" : ""} class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">
                 ${state.settings.cities.map((c) => `<option value="${escapeHTML(c)}" ${c === p.city ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}
               </select>
@@ -7166,7 +7289,7 @@ window.saveParticipantProfileEdits = async function(e) {
   switchParticipantTab("resumo");
   showToast("Perfil salvo!");
 };
-window.saveParticipantAccountConfig = function(e) {
+window.saveParticipantAccountConfig = async function(e) {
   e.preventDefault();
   const p = state.currentParticipant;
   if (!p) return;
@@ -7181,11 +7304,32 @@ window.saveParticipantAccountConfig = function(e) {
     showToast("Este WhatsApp j\xE1 est\xE1 em outra conta.", "error");
     return;
   }
+  const cfgUsernameEl = document.getElementById("cfg-username");
+  if (!p.username && cfgUsernameEl && cfgUsernameEl.value.trim()) {
+    const username = window.portalNormalizeUsername(cfgUsernameEl.value);
+    if (!window.portalValidUsername(username)) { showToast("Escolha um @ válido.", "error"); return; }
+    if (await window.portalDuplicateAccount(username, "", "", p.id)) { showToast("Esse @ já está em uso. Escolha outro.", "error"); return; }
+    p.username = username; p.usernameSetAt = Date.now();
+  }
+  const cfgCpf = document.getElementById("cfg-cpf").value.trim();
+  if (cfgCpf) {
+    if (window.portalCpfDigits(cfgCpf).length !== 11) { showToast("Confira o CPF ou deixe vazio.", "error"); return; }
+    const cpfHash = await window.portalCpfHash(cfgCpf);
+    if (await window.portalDuplicateAccount("", "", cpfHash, p.id)) { showToast("Você já possui uma conta no Portal BR-367. Entre na sua conta em vez de criar outra.", "error"); return; }
+    p.cpfHash = cpfHash;
+  }
+  p.firstName = document.getElementById("cfg-first-name").value.trim() || p.firstName;
+  p.lastName = document.getElementById("cfg-last-name").value.trim() || p.lastName;
+  p.neighborhood = document.getElementById("cfg-neighborhood").value.trim();
+  p.companyAddress = document.getElementById("cfg-company-address").value.trim();
+  p.serviceCities = window.portalSelectedCities("cfg-service-cities");
+  p.reachAuthorized = Boolean(document.getElementById("cfg-reach-authorized").checked);
   p.whatsapp = wpp;
   p.phoneDigits = newDigits;
   p.whatsappOptIn = Boolean(document.getElementById("cfg-optin").checked);
   if (city && city !== p.city && !getCityLockStatus(p).locked) {
     p.city = city;
+    p.originCity = city;
     p.lastCityChangeAt = Date.now();
   }
   saveState();
@@ -7390,6 +7534,12 @@ window.openPublishModal = function(type = "anuncio") {
   if (pubCat && state.selectedCategory !== "ALL") pubCat.value = state.selectedCategory;
   document.getElementById("pub-edit-id").value = "";
   if (type === "anuncio") renderPubSpecificFields();
+  document.getElementById("pub-city").value = state.selectedCity;
+  const reachP = state.currentParticipant;
+  const reachOriginEl = document.getElementById("pub-reach-origin");
+  if (reachOriginEl) reachOriginEl.textContent = reachP ? "Cidade de origem: " + window.portalOriginCity(reachP) + " • Cidade selecionada: " + state.selectedCity : "";
+  window.portalSetSelectedCities("pub-service-cities", reachP ? window.portalServiceCities(reachP) : []);
+  document.querySelectorAll('input[name="pub-reach"]').forEach((r) => { r.checked = r.value === (reachP && reachP.reachAuthorized && window.portalIsCompanyAccount(reachP) ? "autorizado" : "origem"); });
   renderQuickSellingSuggestions();
   openModal("publish-modal");
 };
@@ -7403,9 +7553,19 @@ window.handleUniversalPublish = async function(e) {
 window.__portalUniversalPublishInner = async function(e) {
   var _a, _b, _c, _d, _e, _f, _g;
   const type = document.getElementById("pub-type").value;
-  const mainCity = state.currentParticipant && !state.currentParticipant.isCEO ? state.currentParticipant.city : null;
-  const city = mainCity || document.getElementById("pub-city").value || state.selectedCity;
-  if (mainCity && normalizeCity(document.getElementById("pub-city").value) !== normalizeCity(mainCity)) showToast(`Publicado na sua cidade principal: ${mainCity}.`);
+  const pubP = state.currentParticipant;
+  const isCompany = window.portalIsCompanyAccount(pubP);
+  const reachChoice = (document.querySelector('input[name="pub-reach"]:checked') || {}).value || "origem";
+  const reachAuthorized = Boolean(isCompany && reachChoice === "autorizado");
+  const serviceCities = reachAuthorized ? window.portalSelectedCities("pub-service-cities") : [];
+  const originCity = pubP && !pubP.isCEO ? window.portalOriginCity(pubP) : document.getElementById("pub-city").value || state.selectedCity;
+  if (pubP && !pubP.isCEO && !isCompany && normalizeCity(document.getElementById("pub-city").value) !== normalizeCity(state.selectedCity)) {
+    showToast("Você quer publicar em outra cidade? Entre na cidade desejada para anunciar.", "error");
+    return;
+  }
+  if (reachAuthorized && !serviceCities.length) { showToast("Marque pelo menos uma cidade onde sua empresa atende.", "error"); return; }
+  if (isCompany && pubP) { pubP.serviceCities = serviceCities.length ? serviceCities : pubP.serviceCities; pubP.reachAuthorized = reachAuthorized; }
+  const city = isCompany ? originCity : state.selectedCity;
   const title = document.getElementById("pub-title").value.trim();
   const description = document.getElementById("pub-description").value.trim();
   const photosData = await readFilesAsCompressedDataURLs(document.getElementById("pub-photos").files, 4);
@@ -7482,6 +7642,7 @@ window.__portalUniversalPublishInner = async function(e) {
     const existing = editId ? state.ads.find((a) => a.id === editId) : null;
     if (existing && (state.isAdmin || existing.authorId === authorId)) {
       Object.assign(existing, {
+        originCity, serviceCities, reachAuthorized,
         category: chosenCat,
         title,
         description,
@@ -7513,6 +7674,7 @@ window.__portalUniversalPublishInner = async function(e) {
       authorAvatarUrl: state.currentParticipant ? state.currentParticipant.avatarUrl || "" : "",
       protectedPhone,
       city,
+      originCity, serviceCities, reachAuthorized,
       category: chosenCat,
       title,
       description,
@@ -7542,6 +7704,7 @@ window.__portalUniversalPublishInner = async function(e) {
       authorId,
       authorName,
       city,
+      originCity, serviceCities, reachAuthorized,
       title,
       description,
       address: document.getElementById("pub-address").value.trim(),
@@ -7560,6 +7723,7 @@ window.__portalUniversalPublishInner = async function(e) {
       authorId,
       authorName,
       city,
+      originCity, serviceCities, reachAuthorized,
       title,
       description,
       address: document.getElementById("pub-address").value.trim(),
@@ -7578,6 +7742,7 @@ window.__portalUniversalPublishInner = async function(e) {
       authorAvatarUrl: state.currentParticipant ? state.currentParticipant.avatarUrl || "" : "",
       protectedPhone,
       city,
+      originCity, serviceCities, reachAuthorized,
       title,
       description,
       ...driverData,
@@ -7593,6 +7758,7 @@ window.__portalUniversalPublishInner = async function(e) {
       authorAvatarUrl: state.currentParticipant ? state.currentParticipant.avatarUrl || "" : "",
       protectedPhone,
       city,
+      originCity, serviceCities, reachAuthorized,
       title,
       description,
       ...driverData,
@@ -7883,7 +8049,7 @@ function renderInstitutionalSection() {
     body.innerHTML = H("Sobre o Portal BR-367") + P("O <strong>Portal BR-367</strong> conecta as 55 cidades do Vale do Jequitinhonha: classificados, empregos, empresas, eventos, gastronomia, transporte e socorro, tudo organizado por cidade. Sem an\xFAncios fict\xEDcios: o que aparece aqui foi publicado por pessoas e empresas de verdade, ou \xE9 conte\xFAdo p\xFAblico do Portal.") + H("Como funciona") + UL([
       "Ver, curtir, compartilhar e seguir \xE9 <strong>gr\xE1tis</strong>.",
       "Tudo que a pessoa <strong>posta</strong> (an\xFAncio, story, evento e demais publica\xE7\xF5es) passa pela regra de pagamento do Portal. Quem pagou \xE9 liberado sem precisar de aprova\xE7\xE3o manual; a administra\xE7\xE3o s\xF3 interv\xE9m em publica\xE7\xE3o errada, den\xFAncia ou direito autoral.",
-      "Cada conta anuncia na sua <strong>cidade principal</strong>, para o conte\xFAdo ficar organizado por cidade.",
+      "Pessoa comum publica na cidade selecionada. Empresa pode, com autorização, aparecer nas cidades onde atende, sem anúncio duplicado.",
       "A conta da CEO/Equipe n\xE3o ganha XP e n\xE3o entra no ranking nem no guia de empresas."
     ]) + H("An\xFAncios s\xE3o de terceiros \u2014 negocie com seguran\xE7a") + P("Os an\xFAncios, produtos, servi\xE7os e pre\xE7os s\xE3o de responsabilidade de quem anuncia. O Portal n\xE3o vende os produtos anunciados, n\xE3o recebe o pagamento da negocia\xE7\xE3o entre comprador e vendedor e n\xE3o garante entrega. Para negociar com seguran\xE7a:") + UL([
       "Desconfie de pre\xE7o muito abaixo do normal e de pressa para fechar.",
@@ -7893,11 +8059,11 @@ function renderInstitutionalSection() {
       "Viu algo errado ou golpe? Use o bot\xE3o <strong>Denunciar</strong> ou abra um chamado na Central de Ajuda."
     ]) + H("Contato oficial") + P("Fale com o Portal pelo bot\xE3o de WhatsApp oficial do site ou pela Central de Ajuda. Em emerg\xEAncia, ligue direto para os n\xFAmeros oficiais: 190 (Pol\xEDcia Militar), 192 (SAMU), 193 (Bombeiros) e 199 (Defesa Civil). O Portal n\xE3o \xE9 central de emerg\xEAncia.");
   } else if (t === "faq") {
-    body.innerHTML = H("Perguntas Frequentes") + P("<strong>Compradores pagam?</strong> N\xE3o. Ver an\xFAncios, curtir, compartilhar e seguir s\xE3o gr\xE1tis.") + P("<strong>H\xE1 comiss\xE3o obrigat\xF3ria na venda?</strong> N\xE3o. Contribui\xE7\xF5es volunt\xE1rias s\xE3o opcionais.") + P("<strong>O que \xE9 pago?</strong> Publicar: an\xFAncio, story, evento e demais publica\xE7\xF5es seguem os planos e valores mostrados na \xE1rea de Planos do site.") + P("<strong>Posso anunciar em v\xE1rias cidades?</strong> Cada conta anuncia na sua cidade principal. A troca de cidade segue a regra de prazo mostrada na sua conta.") + P("<strong>Como denuncio um an\xFAncio?</strong> Pelo bot\xE3o Denunciar no conte\xFAdo ou pela Central de Ajuda, assunto Den\xFAncia ou modera\xE7\xE3o.") + P("<strong>Como excluo minha conta e meus dados?</strong> Em Minha Conta, bot\xE3o Excluir conta, ou pedindo pela Central de Ajuda, assunto Privacidade e LGPD.");
+    body.innerHTML = H("Perguntas Frequentes") + P("<strong>Compradores pagam?</strong> N\xE3o. Ver an\xFAncios, curtir, compartilhar e seguir s\xE3o gr\xE1tis.") + P("<strong>H\xE1 comiss\xE3o obrigat\xF3ria na venda?</strong> N\xE3o. Contribui\xE7\xF5es volunt\xE1rias s\xE3o opcionais.") + P("<strong>O que \xE9 pago?</strong> Publicar: an\xFAncio, story, evento e demais publica\xE7\xF5es seguem os planos e valores mostrados na \xE1rea de Planos do site.") + P("<strong>Posso anunciar em várias cidades?</strong> Pessoa comum publica só na cidade selecionada: você quer publicar em outra cidade? Entre na cidade desejada para anunciar. Empresa cadastra as cidades onde atende e, autorizando, aparece nelas sem anúncio duplicado.") + P("<strong>Como denuncio um an\xFAncio?</strong> Pelo bot\xE3o Denunciar no conte\xFAdo ou pela Central de Ajuda, assunto Den\xFAncia ou modera\xE7\xE3o.") + P("<strong>Como excluo minha conta e meus dados?</strong> Em Minha Conta, bot\xE3o Excluir conta, ou pedindo pela Central de Ajuda, assunto Privacidade e LGPD.");
   } else if (t === "termos") {
     body.innerHTML = H(`Termos de Uso (${escapeHTML(li.termsVersion || "vers\xE3o atual")})`) + P("Ao criar conta ou publicar no Portal BR-367, voc\xEA aceita estes Termos. Se n\xE3o concordar, n\xE3o use a \xE1rea de publica\xE7\xE3o.") + H("1. O que \xE9 o Portal") + P("O Portal BR-367 \xE9 uma vitrine regional das 55 cidades do Vale do Jequitinhonha. Quem anuncia \xE9 respons\xE1vel pelo que publica, pelo pre\xE7o, pela entrega e pelo atendimento. O Portal n\xE3o \xE9 parte da negocia\xE7\xE3o entre comprador e vendedor.") + H("2. Conta") + UL([
       "Use dados verdadeiros e mantenha sua senha em segredo. A conta \xE9 pessoal.",
-      "Voc\xEA anuncia na sua cidade principal. Contas falsas, duplicadas para burlar regras ou usadas para golpe podem ser suspensas ou exclu\xEDdas.",
+      "Pessoa comum publica na cidade selecionada; empresa autorizada aparece nas cidades onde atende. Contas falsas, duplicadas para burlar regras ou usadas para golpe podem ser suspensas ou exclu\xEDdas.",
       "Menores de idade s\xF3 devem usar com conhecimento e autoriza\xE7\xE3o do respons\xE1vel."
     ]) + H("3. O que \xE9 gr\xE1tis e o que \xE9 pago") + P("Ver, curtir, compartilhar e seguir \xE9 gr\xE1tis. Publicar conte\xFAdo (an\xFAncio, story, evento e demais publica\xE7\xF5es) segue os planos, pacotes e valores exibidos no site no momento da contrata\xE7\xE3o. Quem pagou \xE9 liberado sem aprova\xE7\xE3o manual, conforme a confirma\xE7\xE3o do pagamento; a administra\xE7\xE3o pode intervir em publica\xE7\xE3o errada, den\xFAncia ou direito autoral.") + H("Regras de Publica\xE7\xE3o") + UL([
       "Proibido: conte\xFAdo il\xEDcito, golpe, spam, duplica\xE7\xE3o abusiva, produto proibido por lei, e exposi\xE7\xE3o p\xFAblica indevida de telefone ou dados de terceiros.",
@@ -8064,7 +8230,7 @@ function renderAdminCentralModule() {
     let list = [...state.participants];
     if (f.city !== "ALL") list = list.filter((p) => normalizeCity(p.city) === normalizeCity(f.city));
     if (f.role !== "ALL") list = list.filter((p) => p.role === f.role);
-    if (f.q) list = list.filter((p) => `${p.firstName} ${p.lastName} ${p.whatsapp} ${p.city}`.toLowerCase().includes(f.q));
+    if (f.q) list = list.filter((p) => `${p.firstName} ${p.lastName} @${p.username || ""} ${p.whatsapp} ${p.city}`.toLowerCase().includes(f.q));
     ws.innerHTML = `
           <h3 class="font-display font-extrabold text-lg">Usu\xE1rios & Participantes (${list.length})</h3>
           <div class="space-y-2.5">${list.map((p) => {
@@ -8072,10 +8238,11 @@ function renderAdminCentralModule() {
       return `
             <div class="p-3.5 rounded-2xl bg-white border border-sand-300 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <strong>${escapeHTML(p.firstName)} ${escapeHTML(p.lastName)}</strong> \u2022 <span class="text-terracotta-600 font-bold">${escapeHTML(p.city)}</span>
+                <strong>${escapeHTML(p.firstName)} ${escapeHTML(p.lastName)}</strong>${p.username ? ` <span class="font-bold text-terracotta-600">@${escapeHTML(p.username)}</span>` : ""} \u2022 <span class="text-terracotta-600 font-bold">${escapeHTML(p.originCity || p.city)}</span>
                 <span class="block text-[11px] text-charcoal-800/75">${escapeHTML(((_a = PARTICIPANT_ROLES_CONFIG[p.role]) == null ? void 0 : _a.label) || p.role)} \u2022 XP: ${window.portalFormatXP(p.xp)} \u2022 WhatsApp: ${escapeHTML(p.whatsapp)}</span>
               </div>
               <div class="flex gap-1.5">
+                <button type="button" onclick="adminResetParticipantPassword('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 font-bold">Recuperar conta</button>
                 <button type="button" onclick="adminToggleParticipantSuspend('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 font-bold">${p.status === "suspenso" ? "Reativar" : "Suspender"}</button>
                 <button type="button" onclick="adminDeleteParticipant('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-800 font-bold">Excluir</button>
               </div>
@@ -9390,6 +9557,120 @@ window.addEventListener("DOMContentLoaded", () => {
       b.onclick = function () { location.reload(); };
       document.body.appendChild(b);
     }, 9000);
+  </script>
+
+  <style>
+    /* REACOES-PEDIDO-17-12 */
+    .portal-reaction-bar{display:inline-flex;align-items:center;gap:2px;flex-wrap:wrap}
+    .portal-reaction-btn{border:1px solid #E7D8C3;background:#FFF9F0;border-radius:999px;padding:3px 7px;font-size:13px;line-height:1.2;font-weight:700;color:#3B2A20;cursor:pointer}
+    .portal-reaction-btn small{font-size:10px;margin-left:2px}
+    .portal-reaction-btn.mine{background:#9E422B;border-color:#9E422B;color:#fff}
+    #story-reaction-bar .portal-reaction-btn{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35);color:#fff}
+    #story-reaction-bar .portal-reaction-btn.mine{background:#9E422B;border-color:#E8A33D}
+  </style>
+  <script>
+    /* REACOES-PEDIDO-17-12: reação com emoji (uma por pessoa, pode trocar) + pedido profissional */
+    (function () {
+      var EMOJIS = ["❤️", "👍", "😍", "👏", "🔥", "😮"];
+      function uid() {
+        try { if (typeof state !== "undefined" && state.currentParticipant) return state.currentParticipant.id; } catch (e) {}
+        var id = localStorage.getItem("portalbr367_guest_id");
+        if (!id) { id = "guest-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8); localStorage.setItem("portalbr367_guest_id", id); }
+        return id;
+      }
+      function reactionsOf(item) {
+        if (!item.reactions || typeof item.reactions !== "object") item.reactions = {};
+        (Array.isArray(item.likes) ? item.likes : []).forEach(function (u) { if (!item.reactions[u]) item.reactions[u] = "❤️"; });
+        return item.reactions;
+      }
+      window.portalReactionTotal = function (item) { return Object.keys(reactionsOf(item)).length; };
+      function counts(item) {
+        var r = reactionsOf(item), c = {};
+        Object.keys(r).forEach(function (u) { c[r[u]] = (c[r[u]] || 0) + 1; });
+        return c;
+      }
+      window.portalReactionBarHTML = function (item, kind) {
+        var mine = reactionsOf(item)[uid()], c = counts(item);
+        return '<span class="portal-reaction-bar" role="group" aria-label="Reagir com emoji">' + EMOJIS.map(function (e) {
+          return '<button type="button" class="portal-reaction-btn' + (mine === e ? " mine" : "") + '" aria-pressed="' + (mine === e) + '" title="Reagir ' + e + '" onclick="event.stopPropagation();portalReact(\'' + kind + '\',\'' + item.id + '\',\'' + e + '\')">' + e + (c[e] ? "<small>" + c[e] + "</small>" : "") + "</button>";
+        }).join("") + "</span>";
+      };
+      function findItem(kind, id) {
+        try {
+          if (kind === "story") return (state.stories || []).find(function (s) { return s.id === id; });
+          return (state.ads || []).find(function (a) { return a.id === id; });
+        } catch (e) { return null; }
+      }
+      window.portalReact = function (kind, id, emoji) {
+        var item = findItem(kind, id); if (!item) return;
+        var r = reactionsOf(item), me = uid();
+        if (r[me] === emoji) delete r[me]; else r[me] = emoji;
+        item.likes = Object.keys(r);
+        try { saveState(); } catch (e) {}
+        try {
+          if (typeof supabaseAds === "function") supabaseAds("POST", { id: "react-" + id + "-" + me, data: { _type: "portal_reaction", id: "react-" + id + "-" + me, targetKind: kind, targetId: id, userId: me, emoji: r[me] || "", updatedAt: Date.now() } });
+        } catch (e) {}
+        if (kind === "story") { window.portalRenderStoryReactions(item); var el = document.getElementById("story-viewer-likes"); if (el) el.textContent = window.portalReactionTotal(item); }
+        else if (typeof renderAdsSection === "function") renderAdsSection();
+      };
+      window.portalRenderStoryReactions = function (story) {
+        var bar = document.getElementById("story-reaction-bar");
+        if (bar && story) bar.innerHTML = window.portalReactionBarHTML(story, "story");
+      };
+      window.applyPortalReactions = function (all) {
+        (all || []).filter(function (a) { return a._type === "portal_reaction" && a.targetId && a.userId; })
+          .sort(function (a, b) { return Number(a.updatedAt || 0) - Number(b.updatedAt || 0); })
+          .forEach(function (a) {
+            var item = findItem(a.targetKind, a.targetId); if (!item) return;
+            var r = reactionsOf(item);
+            if (a.emoji) r[a.userId] = a.emoji; else delete r[a.userId];
+            item.likes = Object.keys(r);
+          });
+      };
+      function openOrder(phone, msg) {
+        var d = String(phone || "").replace(/\D/g, "");
+        if (!d) { if (typeof showToast === "function") showToast("Contato indisponível no momento.", "error"); return; }
+        if (!d.startsWith("55")) d = "55" + d;
+        window.open("https://wa.me/" + d + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+      }
+      function requireLogin() {
+        try {
+          if (typeof state !== "undefined" && state.currentParticipant) return true;
+        } catch (e) {}
+        if (typeof showToast === "function") showToast("Faça seu cadastro ou login antes de fazer o pedido.", "error");
+        if (typeof openParticipantGate === "function") openParticipantGate();
+        return false;
+      }
+      window.portalOrderAd = function (adId, tipo) {
+        if (!requireLogin()) return;
+        var ad = null;
+        try { ad = (state.ads || []).find(function (a) { return a.id === adId; }) || (state.mobilityDrivers || []).find(function (a) { return a.id === adId; }) || (state.emergencyProviders || []).find(function (a) { return a.id === adId; }); } catch (e) {}
+        if (!ad) return;
+        var owner = null;
+        try { owner = (state.participants || []).find(function (p) { return p.id === ad.authorId; }); } catch (e) {}
+        var phone = (owner && owner.whatsapp) || ad.protectedPhone || "";
+        var link = location.origin + location.pathname + "?cidade=" + encodeURIComponent(ad.city || "") + "&anuncio=" + encodeURIComponent(ad.id);
+        var msg = tipo === "disponivel"
+          ? "Olá! Vi seu anúncio \"" + ad.title + "\" (" + (ad.city || "") + ") no Portal BR-367. Esse item ainda está disponível? " + link
+          : "Olá! Vi seu anúncio no Portal BR-367. Esse item ainda está disponível? Quero fazer um pedido: \"" + ad.title + "\" (" + (ad.city || "") + "). " + link;
+        try { pushNotification("Novo pedido", "Pedido em \"" + ad.title + "\"", state.currentParticipant.firstName + " quer fazer um pedido.", ad.authorId); } catch (e) {}
+        openOrder(phone, msg);
+      };
+      window.portalOrderStory = function (tipo) {
+        if (!requireLogin()) return;
+        var story = null;
+        try { story = getActiveCityStories()[activeStoryIndex]; } catch (e) {}
+        if (!story) return;
+        var owner = null;
+        try { owner = (state.participants || []).find(function (p) { return p.id === story.authorId; }); } catch (e) {}
+        var phone = (owner && owner.whatsapp) || story.protectedPhone || "";
+        var item = story.caption || ("story de " + (story.authorName || ""));
+        var msg = tipo === "disponivel"
+          ? "Olá! Vi seu story no Portal BR-367 (" + (story.city || "") + "): \"" + item + "\". Esse item ainda está disponível?"
+          : "Olá! Vi seu story no Portal BR-367. Esse item ainda está disponível? Quero fazer um pedido: \"" + item + "\" (" + (story.city || "") + ").";
+        openOrder(phone, msg);
+      };
+    })();
   </script>
 </body>
 </html>
