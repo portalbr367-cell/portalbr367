@@ -6385,7 +6385,7 @@
           <h3 class="font-display text-lg font-extrabold text-charcoal-900">2. Pacotes Anuais</h3>
           <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 space-y-1 text-xs">
             <strong>Pacote Anual R$ ${p500.price}/ano</strong>
-            <p class="text-charcoal-800/80">1 nova publicação por dia • Cada anúncio ativo por 30 dias • Até 365 publicações/ano • Regra diária: <strong>${p500.unusedDailyRule === "acumula" ? "Acumula" : "Perdida no dia (a definir)"}</strong>.</p>
+            <p class="text-charcoal-800/80">1 anúncio novo por dia • Cada anúncio ativo por 30 dias • Até 365 publicações/ano • ${p500.unusedDailyRule === "acumula" ? "Se não publicar num dia, acumula para o dia seguinte." : "Se não publicar num dia, a regra ainda está em definição e será confirmada antes do lançamento."}</p>
           </div>
           <div class="p-4 rounded-2xl bg-sand-50 border border-ochre-500/50 space-y-1 text-xs">
             <strong>Pacote Anual R$ ${p700.price}/ano</strong>
