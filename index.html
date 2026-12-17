@@ -2499,6 +2499,7 @@
             <h2 class="font-display text-2xl font-extrabold text-charcoal-900">Central de Ajuda & Chamados</h2>
             <p class="text-xs text-charcoal-800/80 mt-0.5">
               Status: <strong>Recebido</strong>, <strong>Em andamento</strong>, <strong>Aguardando usuário</strong> e <strong>Resolvido</strong>.
+              As mensagens com o Portal ficam dentro do seu chamado, aqui embaixo. Para falar com um anunciante, use o botão de WhatsApp do anúncio.
             </p>
           </div>
           <button type="button" onclick="openWhatsAppMenu()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
@@ -2842,7 +2843,7 @@
         <h3 class="font-display font-extrabold text-base text-charcoal-900">InfinitePay — Pagamento</h3>
         <button type="button" onclick="closeModal('mercadopago-sandbox-modal')" class="w-8 h-8 rounded-full bg-sand-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <p class="text-charcoal-800/80 leading-relaxed">Pague com Pix ou cartão pela InfinitePay. Depois de pagar, envie o comprovante no WhatsApp do Portal para liberar seu serviço.</p>
+      <p class="text-charcoal-800/80 leading-relaxed">Pague com Pix ou cartão pela InfinitePay. Depois de pagar, envie o comprovante no WhatsApp do Portal para liberar seu serviço. A confirmação automática ainda está sendo preparada — por enquanto, quem libera é a administração depois de conferir o comprovante.</p>
       <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 space-y-2">
         <label class="font-bold block">O que você vai pagar</label>
         <select id="mp-test-mode" class="w-full px-3 py-2 bg-white border border-sand-300 rounded-xl font-bold">
@@ -3738,18 +3739,21 @@
     }
 
     function pushNotification(eventType, title, detail, targetUserId = null, link = null) {
-      state.notifications.unshift({
-        id: "ntf-" + Date.now() + "-" + Math.floor(Math.random() * 99),
+      const n = {
+        id: "ntf-" + Date.now() + "-" + Math.floor(Math.random() * 99999),
         eventType,
         title,
         detail,
         targetUserId,
         link,
         read: false,
-        createdAt: Date.now()
-      });
+        createdAt: Date.now(),
+        updatedAt: Date.now()
+      };
+      state.notifications.unshift(n);
       saveState();
       updateNotificationBadge();
+      if (window.syncPortalItem) syncPortalItem("notificacao", n);
     }
 
     function updateNotificationBadge() {
@@ -3768,7 +3772,7 @@
       if (!file) return { ok: false, reason: "Arquivo ausente." };
       const allowed = ["image/jpeg", "image/png", "image/webp", "image/gif", "video/mp4", "video/webm"];
       if (!allowed.includes(file.type)) {
-        return { ok: false, reason: "Formato de arquivo não permitido." };
+        return { ok: false, reason: "Formato não aceito. Envie foto JPG, PNG ou WEBP (foto HEIC do iPhone precisa ser convertida antes)." };
       }
       if (file.size > maxSizeMB * 1024 * 1024) {
         return { ok: false, reason: `Arquivo excede o limite de ${maxSizeMB}MB.` };
@@ -3804,8 +3808,10 @@
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
             resolve({ type: "image", url: canvas.toDataURL("image/jpeg", 0.78), name: file.name });
           };
+          img.onerror = () => { showToast("Não consegui ler essa foto. Tente outra imagem JPG ou PNG.", "error"); resolve(null); };
           img.src = ev.target.result;
         };
+        reader.onerror = () => { showToast("Não consegui ler esse arquivo. Tente de novo.", "error"); resolve(null); };
         reader.readAsDataURL(file);
       }))).then((arr) => arr.filter(Boolean));
     }
@@ -4056,19 +4062,27 @@
       } catch (e) {}
       return null;
     }
-    window.syncAdToSupabase = function (ad) { if (ad) supabaseAds("POST", { id: ad.id, data: ad }); };
-    window.deleteAdFromSupabase = function (id) { supabaseAds("DELETE", null, "?id=eq." + encodeURIComponent(id)); };
+    /* CADASTRO-FUNCIONALIDADES-16-12: exclusão vale pra todo mundo — registro de apagado
+       impede outro aparelho com cópia local de republicar o que foi excluído. */
+    window.portalDeletedIds = new Set();
+    window.portalMarkDeleted = function (id) {
+      if (!id) return;
+      window.portalDeletedIds.add(id);
+      supabaseAds("POST", { id: "deleted-" + id, data: { _type: "portal_deleted", id: "deleted-" + id, targetId: id, deletedAt: Date.now() } });
+    };
+    window.syncAdToSupabase = function (ad) { if (ad && !window.portalDeletedIds.has(ad.id)) supabaseAds("POST", { id: ad.id, data: ad }); };
+    window.deleteAdFromSupabase = function (id) { window.portalMarkDeleted(id); supabaseAds("DELETE", null, "?id=eq." + encodeURIComponent(id)); };
     window.syncMonumentPhoto = function (r) { if (r) supabaseAds("POST", { id: r.id, data: { _type: "monument_photo", ...r } }); };
     window.portalCompanyProfiles = [];
     window.syncCompanyProfile = function (p) {
-      if (!p || p.isCEO || p.role === "ceo_equipe" || !p.commercialName) return;
+      if (!p || p.isCEO || p.role === "ceo_equipe" || !p.commercialName || window.portalDeletedIds.has("company-" + p.id)) return;
       supabaseAds("POST", { id: "company-" + p.id, data: { _type: "company_profile", id: "company-" + p.id, participantId: p.id, title: p.commercialName, category: p.category || "", description: p.bio || "", avatarUrl: p.avatarUrl || "", coverUrl: p.coverUrl || "", city: p.city || "", neighborhood: p.neighborhood || "", whatsapp: p.publicWhatsapp ? (p.phoneDigits || "") : "", status: ((p.plan && p.plan !== "Gratuito") || state.isAdmin) ? "aprovado" : "pendente", updatedAt: Date.now() } });
     };
     // Sincronização entre aparelhos: eventos, gastronomia, mobilidade e socorro
     // (mesma tabela ads do Supabase, separados pelo campo _type, como o perfil da empresa)
-    const PORTAL_SYNC_KINDS = { evento: "portal_event", gastronomia: "portal_food", mobilidade: "portal_mobility", socorro: "portal_emergency", chamado: "portal_ticket", denuncia: "portal_report", trilha: "portal_admin_audit" };
-    window.syncPortalItem = function (kind, item) { const t = PORTAL_SYNC_KINDS[kind]; if (t && item) supabaseAds("POST", { id: item.id, data: { _type: t, ...item } }); };
-    window.deletePortalItem = function (id) { if (id) supabaseAds("DELETE", null, "?id=eq." + encodeURIComponent(id)); };
+    const PORTAL_SYNC_KINDS = { evento: "portal_event", gastronomia: "portal_food", mobilidade: "portal_mobility", socorro: "portal_emergency", chamado: "portal_ticket", denuncia: "portal_report", trilha: "portal_admin_audit", notificacao: "portal_notification", pagamento: "portal_payment", credito: "portal_credit_ledger" };
+    window.syncPortalItem = function (kind, item) { const t = PORTAL_SYNC_KINDS[kind]; if (t && item && !window.portalDeletedIds.has(item.id)) supabaseAds("POST", { id: item.id, data: { _type: t, ...item } }); };
+    window.deletePortalItem = function (id) { if (id) { window.portalMarkDeleted(id); supabaseAds("DELETE", null, "?id=eq." + encodeURIComponent(id)); } };
     window.portalFollowersByCity = {}; window.portalFollowersTotal = 0;
     /* TOPO-SEGUIDORES-STORIES-16-12: numeros reais sincronizados, mostrados no topo */
     window.updatePortalTopFollowers = function () {
@@ -4105,11 +4119,14 @@
     async function loadSupabaseAds() {
       const rows = await supabaseAds("GET", null, "?select=*&order=created_at.desc");
       if (!Array.isArray(rows)) return;
-      const all = rows.map((r) => r.data).filter(Boolean);
+      const rawAll = rows.map((r) => r.data).filter(Boolean);
+      rawAll.filter((a) => a._type === "portal_deleted" && a.targetId).forEach((a) => window.portalDeletedIds.add(a.targetId));
+      const all = rawAll.filter((a) => a._type !== "portal_deleted" && !window.portalDeletedIds.has(a.id));
       const remote = all.filter((a) => !a._type);
       const ids = new Set(remote.map((a) => a.id));
-      state.ads = remote.concat((state.ads || []).filter((a) => !ids.has(a.id)));
-      window.portalCompanyProfiles = all.filter((a) => a._type === "company_profile" && a.status === "aprovado");
+      state.ads = remote.concat((state.ads || []).filter((a) => !ids.has(a.id) && !window.portalDeletedIds.has(a.id)));
+      window.portalCompanyProfilesAll = all.filter((a) => a._type === "company_profile");
+      window.portalCompanyProfiles = window.portalCompanyProfilesAll.filter((a) => a.status === "aprovado");
       const photos = all.filter((a) => a._type === "monument_photo");
       const pids = new Set(photos.map((a) => a.id));
       state.reports = photos.concat((state.reports || []).filter((r) => !pids.has(r.id)));
@@ -4118,7 +4135,7 @@
       [["portal_event", "events", "evento"], ["portal_food", "foodPlaces", "gastronomia"], ["portal_mobility", "mobilityDrivers", "mobilidade"], ["portal_emergency", "emergencyProviders", "socorro"]].forEach(([type, key, kind]) => {
         const remoteItems = all.filter((a) => a._type === type).map((a) => { const { _type, ...item } = a; return item; });
         const remoteIds = new Set(remoteItems.map((a) => a.id));
-        const localOnly = (state[key] || []).filter((a) => !remoteIds.has(a.id));
+        const localOnly = (state[key] || []).filter((a) => !remoteIds.has(a.id) && !window.portalDeletedIds.has(a.id));
         localOnly.forEach((item) => window.syncPortalItem(kind, item));
         state[key] = remoteItems.concat(localOnly);
       });
@@ -4256,6 +4273,17 @@
       return null;
     }
 
+    window.syncParticipantRecord = function (p) {
+      if (!p || p.isCEO || p.role === "ceo_equipe") return;
+      supabaseParticipants("PATCH", { whatsapp: p.phoneDigits || window.portalNormalizeWhatsApp(p.whatsapp), data: p, blocked: p.status === "suspenso" }, "?id=eq." + encodeURIComponent(p.id));
+    };
+    async function portalFetchParticipantById(id) {
+      const local = state.participants.find((u) => u.id === id);
+      if (local) return local;
+      const rows = await supabaseParticipants("GET", null, "?id=eq." + encodeURIComponent(id) + "&select=*");
+      if (Array.isArray(rows) && rows.length && rows[0].data) { state.participants.push(rows[0].data); return rows[0].data; }
+      return null;
+    }
     function getActiveCityStories() {
       const expMs = Number(state.settings.storyExpirationHours || 24) * 3600 * 1000;
       const now = Date.now();
@@ -4862,7 +4890,7 @@
       renderQuickSellingSuggestions();
       const pillsBox = document.getElementById("categories-pills-container");
       if (pillsBox) {
-        const cityAds = state.ads.filter((a) => a.status === "aprovado" && !a.concludedStatus && !a.paused && normalizeCity(a.city) === normalizeCity(state.selectedCity));
+        const cityAds = state.ads.filter((a) => a.status === "aprovado" && !a.concludedStatus && !a.paused && !isAdExpired(a) && normalizeCity(a.city) === normalizeCity(state.selectedCity));
         const groups = portalCategoryGroupsWithAll();
         const subcatBtn = (cat) => {
           const count = cityAds.filter((a) => a.category === cat).length;
@@ -4998,6 +5026,8 @@
       const ad = state.ads.find((a) => a.id === id);
       if (!ad) return;
       if (!state.isAdmin && state.currentParticipant?.id !== ad.authorId) return;
+      if (ad.concludedStatus) { showToast("Anúncio concluído não renova. Crie um anúncio novo.", "error"); return; }
+      if (ad.status === "rejeitado") { showToast("Anúncio recusado não renova. Edite e envie de novo ou fale na Central de Ajuda.", "error"); return; }
       const days = Number(ad.duration) > 0 ? Number(ad.duration) : 30;
       ad.expiresAt = Math.max(Date.now(), adExpiresAt(ad)) + days * 86400000;
       ad.renewedAt = Date.now();
@@ -5020,7 +5050,7 @@
       const specific = (document.getElementById("filter-ad-specific")?.value || "").trim().toLowerCase();
 
       let list = state.ads.filter(
-        (a) => a.status === "aprovado" && !a.concludedStatus && !a.paused && normalizeCity(a.city) === normalizeCity(state.selectedCity)
+        (a) => a.status === "aprovado" && !a.concludedStatus && !a.paused && !isAdExpired(a) && normalizeCity(a.city) === normalizeCity(state.selectedCity)
       );
       if (state.selectedCategory !== "ALL") list = list.filter((a) => a.category === state.selectedCategory);
       if (priceMode !== "ALL") list = list.filter((a) => a.priceMode === priceMode);
@@ -5565,7 +5595,12 @@
         return;
       }
       if (state.participants.some((p) => window.portalNormalizeWhatsApp(p.phoneDigits || p.whatsapp) === phoneDigits)) {
-        showToast("Este WhatsApp já está cadastrado.", "error");
+        showToast("Este WhatsApp já está cadastrado. Use Entrar ou Recuperar.", "error");
+        return;
+      }
+      const existingRows = await supabaseParticipants("GET", null, "?whatsapp=eq." + phoneDigits + "&select=id");
+      if (Array.isArray(existingRows) && existingRows.length) {
+        showToast("Este WhatsApp já está cadastrado. Use Entrar ou Recuperar.", "error");
         return;
       }
 
@@ -5861,6 +5896,7 @@
         awardLegitimateXP(p, state.settings.xpRules.completeProfile, "Perfil completo");
       }
       saveState();
+      if (window.syncParticipantRecord) syncParticipantRecord(p);
       if (window.syncCompanyProfile) syncCompanyProfile(p);
       switchParticipantTab("resumo");
       showToast("Perfil salvo!");
@@ -5872,14 +5908,21 @@
       if (!p) return;
       const wpp = document.getElementById("cfg-whatsapp").value.trim();
       const city = document.getElementById("cfg-city").value;
+      if (!window.portalValidWhatsApp(wpp)) { showToast("Informe um WhatsApp válido com DDD, ex.: (38) 99999-9999.", "error"); return; }
+      const newDigits = window.portalNormalizeWhatsApp(wpp);
+      if (state.participants.some((u) => u.id !== p.id && window.portalNormalizeWhatsApp(u.phoneDigits || u.whatsapp) === newDigits)) {
+        showToast("Este WhatsApp já está em outra conta.", "error"); return;
+      }
       p.whatsapp = wpp;
-      p.phoneDigits = wpp.replace(/\D/g, "");
+      p.phoneDigits = newDigits;
       p.whatsappOptIn = Boolean(document.getElementById("cfg-optin").checked);
       if (city && city !== p.city && !getCityLockStatus(p).locked) {
         p.city = city;
         p.lastCityChangeAt = Date.now();
       }
       saveState();
+      if (window.syncParticipantRecord) syncParticipantRecord(p);
+      if (window.syncCompanyProfile) syncCompanyProfile(p);
       renderPublicRankings();
       showToast("Configurações salvas!");
     };
@@ -5916,9 +5959,11 @@
         city: state.selectedCity,
         amount,
         status: "pendente",
-        createdAt: Date.now()
+        createdAt: Date.now(),
+        updatedAt: Date.now()
       });
       saveState();
+      if (window.syncPaymentRecord) syncPaymentRecord(state.payments[0]);
       closeModal("voluntary-tip-modal");
       openWhatsAppWithSubject(`Outro assunto. Contribuição voluntária de R$ ${amount},00 ao PORTAL BR-367.`);
     };
@@ -5952,6 +5997,7 @@
       showToast("Anúncio impulsionado!");
     };
 
+    window.syncPaymentRecord = function (pay) { if (pay && window.syncPortalItem) { pay.updatedAt = Date.now(); syncPortalItem("pagamento", pay); } };
     window.requestCreditPackagePurchase = function (pkgId) {
       const cp = state.settings.creditPackages.find((x) => x.id === pkgId);
       const p = state.currentParticipant;
@@ -5965,9 +6011,11 @@
         amount: cp.price,
         creditsToGrant: cp.credits,
         status: "pendente",
-        createdAt: Date.now()
+        createdAt: Date.now(),
+        updatedAt: Date.now()
       });
       saveState();
+      if (window.syncPaymentRecord) syncPaymentRecord(state.payments[0]);
       switchParticipantTab("carteira");
       openWhatsAppWithSubject(`Tenho dúvidas sobre pagamentos. Pacote de ${cp.credits} créditos (R$ ${cp.price}).`);
     };
@@ -5976,7 +6024,7 @@
       const p = state.participants.find((u) => u.id === pid);
       if (!p) return;
       const lvl = computeLevelFromXP(Number(p.xp || 0));
-      const userAds = state.ads.filter((a) => a.authorId === p.id && a.status === "aprovado" && !a.concludedStatus);
+      const userAds = state.ads.filter((a) => a.authorId === p.id && a.status === "aprovado" && !a.concludedStatus && !a.paused && !isAdExpired(a));
       document.getElementById("public-profile-content").innerHTML = `
         <div class="h-32 bg-gradient-to-r from-charcoal-900 to-terracotta-700 relative">
           ${p.coverUrl ? `<img loading="lazy" decoding="async" src="${escapeHTML(p.coverUrl)}" alt="Foto de capa" class="w-full h-full object-cover" />` : ""}
@@ -5998,13 +6046,6 @@
 
     window.openMercadoPagoSandboxModal = function () {
       openModal("mercadopago-sandbox-modal");
-    };
-
-    window.simulateWebhookPaymentConfirmation = function () {
-      const mode = document.getElementById("mp-test-mode").value;
-      closeModal("mercadopago-sandbox-modal");
-      pushNotification("Pagamento confirmado", "Webhook InfinitePay", `Confirmação de teste registrada para: ${mode}`);
-      showToast("Confirmação de teste registrada via fluxo seguro (Sandbox).");
     };
 
     window.openNotificationsModal = function () {
@@ -6828,6 +6869,20 @@
               </div>
             </div>
           `).join("") || `<p class="text-charcoal-800/70">Nenhuma denúncia pendente.</p>`}</div>
+          <h4 class="font-display font-bold text-sm mt-5 mb-2">🏢 Empresas & profissionais no guia (${(window.portalCompanyProfilesAll || []).length}) — de todas as cidades</h4>
+          <div class="space-y-2.5">${(window.portalCompanyProfilesAll || []).map((c) => `
+            <div class="p-3.5 rounded-2xl bg-white border border-sand-300 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <strong>${escapeHTML(c.title || "")}</strong> • ${escapeHTML(c.city || "")} • ${escapeHTML(c.category || "")} • <span class="uppercase font-bold text-terracotta-600">${escapeHTML(c.status || "")}</span>
+                <p class="text-[11px] text-charcoal-800/75">${escapeHTML(c.description || "")}</p>
+              </div>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="adminSetCompanyStatus('${c.id}', 'aprovado')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Aprovar</button>
+                <button type="button" onclick="adminSetCompanyStatus('${c.id}', 'rejeitado')" class="px-2.5 py-1.5 rounded-lg bg-amber-600 text-white font-bold">Recusar</button>
+                <button type="button" onclick="adminDeleteCompany('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-600 text-white font-bold">Excluir</button>
+              </div>
+            </div>
+          `).join("") || `<p class="text-charcoal-800/70">Nenhum perfil de empresa cadastrado ainda.</p>`}</div>
           ${[["evento", "🎉 Eventos", state.events], ["gastronomia", "🍲 Gastronomia", state.foodPlaces], ["mobilidade", "🚗 Mobilidade", state.mobilityDrivers], ["socorro", "🛠️ Socorro", state.emergencyProviders]].map(([kind, label, items]) => `
             <h4 class="font-display font-bold text-sm mt-5 mb-2">${label} (${items.length}) — de todas as cidades</h4>
             <div class="space-y-2.5">${items.map((a) => `
@@ -6958,16 +7013,43 @@
 
     window.adminToggleParticipantSuspend = function (id) {
       const p = state.participants.find((u) => u.id === id);
-      if (!p) return;
+      if (!p || p.isCEO || p.role === "ceo_equipe") return;
       p.status = p.status === "suspenso" ? "ativo" : "suspenso";
       saveState();
+      if (window.syncParticipantRecord) syncParticipantRecord(p);
       renderAdminCentralModule();
+      showToast(p.status === "suspenso" ? "Usuário suspenso." : "Usuário reativado.");
     };
 
     window.adminDeleteParticipant = function (id) {
+      const p = state.participants.find((u) => u.id === id);
+      if (p && (p.isCEO || p.role === "ceo_equipe")) { showToast("A conta CEO/Equipe não é excluída por aqui.", "error"); return; }
       state.participants = state.participants.filter((u) => u.id !== id);
+      supabaseParticipants("DELETE", null, "?id=eq." + encodeURIComponent(id));
+      if (window.deletePortalItem) deletePortalItem("company-" + id);
       saveState();
       renderAdminCentralModule();
+      showToast("Usuário excluído.");
+    };
+
+    window.adminSetCompanyStatus = function (companyId, status) {
+      const list = window.portalCompanyProfilesAll || [];
+      const c = list.find((x) => x.id === companyId);
+      if (!c) return;
+      c.status = status; c.updatedAt = Date.now();
+      supabaseAds("POST", { id: c.id, data: { _type: "company_profile", ...c } });
+      window.portalCompanyProfiles = list.filter((x) => x.status === "aprovado");
+      if (typeof renderDirectorySection === "function") renderDirectorySection();
+      renderAdminCentralModule();
+      showToast(status === "aprovado" ? "Empresa aprovada no guia!" : "Empresa recusada.");
+    };
+    window.adminDeleteCompany = function (companyId) {
+      window.portalCompanyProfilesAll = (window.portalCompanyProfilesAll || []).filter((x) => x.id !== companyId);
+      window.portalCompanyProfiles = window.portalCompanyProfilesAll.filter((x) => x.status === "aprovado");
+      if (window.deletePortalItem) deletePortalItem(companyId);
+      if (typeof renderDirectorySection === "function") renderDirectorySection();
+      renderAdminCentralModule();
+      showToast("Perfil de empresa excluído.");
     };
 
     window.adminToggleCityActive = function (city) {
@@ -7070,13 +7152,13 @@
       showToast("Pacotes anuais atualizados!");
     };
 
-    window.adminConfirmPayment = function (id) {
+    window.adminConfirmPayment = async function (id) {
       const pay = state.payments.find((p) => p.id === id);
       if (!pay || pay.status === "confirmado") return;
       pay.status = "confirmado";
       pay.confirmedAt = Date.now();
       if (pay.creditsToGrant && pay.participantId && !pay.creditsGranted) {
-        const u = state.participants.find((x) => x.id === pay.participantId);
+        const u = await portalFetchParticipantById(pay.participantId);
         if (u) {
           u.credits = Number(u.credits || 0) + Number(pay.creditsToGrant);
           pay.creditsGranted = true;
@@ -7086,6 +7168,9 @@
         }
       }
       if (pay.participantId) pushNotification("Pagamento confirmado", "Pagamento aprovado", `${pay.type} — R$ ${Number(pay.amount || 0).toFixed(2)}`, pay.participantId, { dashboardTab: "carteira" });
+      const credited = pay.participantId ? state.participants.find((x) => x.id === pay.participantId) : null;
+      if (credited && window.syncParticipantRecord) syncParticipantRecord(credited);
+      if (window.syncPaymentRecord) syncPaymentRecord(pay);
       saveState(); updateNotificationBadge();
       renderAdminCentralModule();
       showToast("Pagamento confirmado!");
@@ -7197,6 +7282,23 @@
       const aById = new Map(remoteAudit.map((e) => [e.id, e]));
       (state.adminAuditLog || []).forEach((e) => { if (!aById.has(e.id)) { aById.set(e.id, e); if (window.syncPortalItem) syncPortalItem("trilha", e); } });
       state.adminAuditLog = [...aById.values()].sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0)).slice(0, 300);
+      // Notificações, pagamentos e extrato de créditos: mesmo registro em qualquer aparelho
+      const mergeByUpdated = (key, type, kind) => {
+        const byId = new Map(all.filter((a) => a._type === type).map(strip).map((x) => [x.id, x]));
+        (state[key] || []).forEach((x) => {
+          const r = byId.get(x.id);
+          if (!r) { byId.set(x.id, x); if (window.syncPortalItem) syncPortalItem(kind, x); }
+          else if (Number(x.updatedAt || x.createdAt || 0) > Number(r.updatedAt || r.createdAt || 0)) { byId.set(x.id, x); if (window.syncPortalItem) syncPortalItem(kind, x); }
+          else if (key === "notifications" && x.read && !r.read) { r.read = true; if (window.syncPortalItem) syncPortalItem(kind, r); }
+        });
+        state[key] = [...byId.values()].sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+      };
+      mergeByUpdated("notifications", "portal_notification", "notificacao");
+      mergeByUpdated("payments", "portal_payment", "pagamento");
+      const ledgerById = new Map(all.filter((a) => a._type === "portal_credit_ledger").map(strip).map((x) => [x.id, x]));
+      (state.creditLedger || []).forEach((x) => { if (!ledgerById.has(x.id)) { ledgerById.set(x.id, x); if (window.syncPortalItem) syncPortalItem("credito", x); } });
+      state.creditLedger = [...ledgerById.values()].sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+      if (typeof updateNotificationBadge === "function") updateNotificationBadge();
     }
 
     // ----- Transporte/socorro: rota, telefone autorizado, denunciar -----
@@ -7298,7 +7400,9 @@
       if (!Array.isArray(state.creditLedger)) state.creditLedger = [];
       const entryId = id || ("ledger-" + Date.now() + "-" + Math.floor(Math.random() * 9999));
       if (state.creditLedger.some((e) => e.id === entryId)) return;
-      state.creditLedger.unshift({ id: entryId, participantId: p.id, kind, amount: Number(amount), balanceAfter: Number(p.credits || 0), label, createdAt: Date.now() });
+      const entry = { id: entryId, participantId: p.id, kind, amount: Number(amount), balanceAfter: Number(p.credits || 0), label, createdAt: Date.now() };
+      state.creditLedger.unshift(entry);
+      if (window.syncPortalItem) syncPortalItem("credito", entry);
     }
     function ensureCreditLedger(p) {
       if (!Array.isArray(state.creditLedger)) state.creditLedger = [];
@@ -7361,16 +7465,17 @@
       if (!confirm(`Recusar o pagamento "${pay.type}" de ${pay.participantName}?`)) return;
       pay.status = "recusado"; pay.refusedAt = Date.now();
       if (pay.participantId) pushNotification("Pagamento recusado", "Pagamento recusado", `${pay.type} — fale com a Central de Ajuda se tiver dúvida.`, pay.participantId, { dashboardTab: "carteira" });
+      if (window.syncPaymentRecord) syncPaymentRecord(pay);
       saveState(); updateNotificationBadge(); renderAdminCentralModule();
       showToast("Pagamento recusado.");
     };
-    window.adminRefundPayment = function (id) {
+    window.adminRefundPayment = async function (id) {
       const pay = state.payments.find((p) => p.id === id);
       if (!pay || pay.status !== "confirmado") return;
       if (!confirm(`Estornar o pagamento "${pay.type}" de ${pay.participantName}? Os créditos concedidos serão retirados do saldo.`)) return;
       pay.status = "estornado"; pay.refundedAt = Date.now();
       if (pay.creditsGranted && pay.participantId) {
-        const u = state.participants.find((x) => x.id === pay.participantId);
+        const u = await portalFetchParticipantById(pay.participantId);
         if (u) {
           const debit = Math.min(Number(u.credits || 0), Number(pay.creditsToGrant || 0));
           u.credits = Number(u.credits || 0) - debit;
@@ -7379,6 +7484,9 @@
         }
       }
       if (pay.participantId) pushNotification("Pagamento estornado", "Pagamento estornado", `${pay.type} — veja o extrato na sua carteira.`, pay.participantId, { dashboardTab: "carteira" });
+      const debited = pay.participantId ? state.participants.find((x) => x.id === pay.participantId) : null;
+      if (debited && window.syncParticipantRecord) syncParticipantRecord(debited);
+      if (window.syncPaymentRecord) syncPaymentRecord(pay);
       saveState(); updateNotificationBadge(); renderAdminCentralModule();
       showToast("Pagamento estornado.");
     };
@@ -7489,8 +7597,9 @@
     window.openNotificationItem = function (id) {
       const n = state.notifications.find((x) => x.id === id);
       if (!n) return;
-      n.read = true;
+      n.read = true; n.updatedAt = Date.now();
       saveState(); updateNotificationBadge();
+      if (window.syncPortalItem) syncPortalItem("notificacao", n);
       closeModal("notifications-modal");
       const link = n.link || {};
       if (link.dashboardTab && state.currentParticipant) { openParticipantDashboard(link.dashboardTab); return; }
@@ -7520,7 +7629,8 @@
       adminRefusePayment: "Recusar pagamento", adminRefundPayment: "Estornar pagamento",
       adminSaveRechargeConfig: "Salvar estado da recarga", adminSaveBestOfMonthRef: "Salvar mês Melhor do Mês",
       adminSaveAwardReg: "Salvar regulamento do Prêmio", adminUpdateTicketStatus: "Mudar status de chamado",
-      adminSaveLegalInfo: "Salvar dados legais", adminSaveGlobalSettings: "Salvar configurações globais"
+      adminSaveLegalInfo: "Salvar dados legais", adminSaveGlobalSettings: "Salvar configurações globais",
+      adminSetCompanyStatus: "Mudar status de empresa", adminDeleteCompany: "Excluir empresa"
     };
     Object.keys(ADMIN_ACTION_LABELS).forEach((name) => {
       const original = window[name];
@@ -7579,6 +7689,11 @@
       const pendingModeration = (state.ads || []).filter((a) => a.status === "pendente").length
         + ["events", "foodPlaces", "mobilityDrivers", "emergencyProviders"].reduce((acc, k) => acc + (state[k] || []).filter((i) => i.status === "pendente").length, 0)
         + (state.reports || []).filter((r) => r.status === "pendente").length;
+      const pays = state.payments || [];
+      const sumBy = (status) => pays.filter((p) => p.status === status).reduce((acc, p) => acc + Number(p.amount || 0), 0);
+      const money = (v) => "R$ " + Number(v || 0).toFixed(2).replace(".", ",");
+      const creditsIn = (state.creditLedger || []).filter((e) => Number(e.amount) > 0).reduce((acc, e) => acc + Number(e.amount), 0);
+      const creditsOut = (state.creditLedger || []).filter((e) => Number(e.amount) < 0).reduce((acc, e) => acc - Number(e.amount), 0);
       const div = document.createElement("div");
       div.id = "admin-overview-extras";
       div.className = "space-y-4";
@@ -7587,6 +7702,18 @@
           <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200"><span class="text-[10px] uppercase text-charcoal-800/60">Pagamentos pendentes</span><p class="font-display font-extrabold text-2xl mt-1">${pendingPayments}</p></div>
           <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200"><span class="text-[10px] uppercase text-charcoal-800/60">Chamados abertos</span><p class="font-display font-extrabold text-2xl mt-1">${openTickets}</p></div>
           <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200"><span class="text-[10px] uppercase text-charcoal-800/60">Moderação pendente</span><p class="font-display font-extrabold text-2xl mt-1">${pendingModeration}</p></div>
+        </div>
+        <div class="bg-white border border-sand-300 rounded-2xl p-4 space-y-2">
+          <h4 class="font-display font-bold text-sm">Movimentações financeiras registradas no Portal</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+            <p><span class="block text-charcoal-800/60">Confirmado</span><strong class="text-emerald-700">${money(sumBy("confirmado"))}</strong></p>
+            <p><span class="block text-charcoal-800/60">Aguardando confirmação</span><strong class="text-amber-700">${money(sumBy("pendente"))}</strong></p>
+            <p><span class="block text-charcoal-800/60">Recusado</span><strong>${money(sumBy("recusado"))}</strong></p>
+            <p><span class="block text-charcoal-800/60">Estornado</span><strong class="text-red-700">${money(sumBy("estornado"))}</strong></p>
+            <p><span class="block text-charcoal-800/60">Créditos concedidos</span><strong>${creditsIn} créd.</strong></p>
+            <p><span class="block text-charcoal-800/60">Créditos usados/estornados</span><strong>${creditsOut} créd.</strong></p>
+          </div>
+          <p class="text-[10px] text-charcoal-800/60">Valores dos registros do Portal (solicitações e confirmações da administração). A confirmação automática da InfinitePay ainda não está pronta: confira o valor recebido no aplicativo da InfinitePay antes de confirmar.</p>
         </div>
         <div class="bg-white border border-sand-300 rounded-2xl p-4 space-y-2">
           <h4 class="font-display font-bold text-sm">Trilha de ações do admin (últimas ${(state.adminAuditLog || []).slice(0, 30).length})</h4>
