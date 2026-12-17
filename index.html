@@ -1777,6 +1777,40 @@
       .portal-top-strip > div > div:last-child { margin-left: 0; }
     }
   </style>
+
+  <style>
+    /* BARRA-FINA-17-12: faixa superior fininha, uma linha so. */
+    .portal-top-strip { padding-top: .3rem; padding-bottom: .3rem; }
+    .portal-top-strip > div { flex-wrap: nowrap; gap: .5rem; }
+    .portal-top-strip > div > div:last-child {
+      flex-wrap: nowrap; gap: .55rem; margin-left: auto;
+    }
+    .portal-theme-option { min-height: 36px; padding: .25rem .65rem; }
+    .portal-top-strip > div > div:last-child > button {
+      min-height: 36px; white-space: nowrap;
+    }
+    #header-admin-status-label {
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      overflow-wrap: normal; word-break: normal; max-width: 9rem;
+    }
+    @media (max-width: 640px) {
+      .portal-top-strip {
+        padding: .25rem .5rem; font-size: 11px; line-height: 1.15;
+      }
+      .portal-top-strip > div > div:first-child { display: none; }
+      .portal-top-strip > div > div:last-child {
+        width: 100%; justify-content: space-between; gap: .4rem;
+      }
+      .portal-top-strip .text-sand-400 { display: none; }
+      .portal-theme-choice { padding: 1px; }
+      .portal-theme-option { padding: .25rem .55rem; gap: .2rem; }
+      .portal-top-strip > div > div:last-child > button { gap: .3rem; }
+    }
+    @media (max-width: 380px) {
+      .portal-theme-option { padding: .25rem .45rem; }
+      .portal-top-strip > div > div:last-child > button i { display: none; }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
@@ -1797,12 +1831,12 @@
         <span class="text-sand-400">|</span>
         <button type="button" onclick="triggerInstallApp()" class="hover:text-ochre-500 transition font-semibold flex items-center gap-1">
           <i class="fa-solid fa-download text-ochre-500"></i>
-          <span>Instalar o aplicativo</span>
+          <span>Instalar app</span>
         </button>
         <span class="text-sand-400">|</span>
         <button type="button" onclick="openAdminGate()" class="hover:text-ochre-500 transition font-semibold flex items-center gap-1">
           <i class="fa-solid fa-shield-halved text-ochre-500"></i>
-          <span id="header-admin-status-label">Painel Admin Central</span>
+          <span id="header-admin-status-label">Admin</span>
         </button>
       </div>
     </div>
@@ -6932,7 +6966,7 @@
     function updateAdminHeaderLabels() {
       const lbl = document.getElementById("header-admin-status-label");
       const topLbl = document.getElementById("topbar-admin-quick-label");
-      if (lbl) lbl.textContent = state.isAdmin ? "Admin Ativo (Senaadellia0@gmail.com)" : "Painel Admin Central";
+      if (lbl) lbl.textContent = state.isAdmin ? "Admin ativo" : "Admin";
       if (topLbl) topLbl.textContent = state.isAdmin ? "Painel Admin" : "Admin";
     }
 
