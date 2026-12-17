@@ -2629,6 +2629,7 @@
         <h2 class="font-display font-extrabold text-lg sm:text-xl text-charcoal-900">🍲 Receita do dia</h2>
         <h3 id="receita-dia-titulo" class="font-bold text-terracotta-700 mt-2 text-sm sm:text-base"></h3>
         <p id="receita-dia-texto" class="text-xs sm:text-sm text-charcoal-800/85 mt-1.5"></p>
+        <div id="receitas-comunidade" class="hidden"></div>
       </div>
     </section>
 
@@ -3543,7 +3544,7 @@
           </div>
           <div id="pub-category-wrapper">
             <label class="font-bold text-charcoal-800 block mb-1">Categoria *</label>
-            <select id="pub-category" onchange="renderPubSpecificFields()" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></select>
+            <select id="pub-category" onchange="renderPubSpecificFields();renderQuickSellingSuggestions()" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></select>
           </div>
         </div>
 
@@ -4169,7 +4170,6 @@ const NATIVE_23_CATEGORIES = [
   "Eletrodom\xE9sticos",
   "Casa e decora\xE7\xE3o",
   "Artesanato de barro do Vale",
-  "Receitas",
   "Ve\xEDculos",
   "Motos",
   "Pe\xE7as e acess\xF3rios",
@@ -4186,7 +4186,6 @@ const NATIVE_23_CATEGORIES = [
   "Empregos e vagas",
   "Procuro emprego",
   "Ofertas e promo\xE7\xF5es",
-  "Eventos e festas",
   "Agro e animais",
   "Esporte e lazer",
   "Sa\xFAde e bem-estar",
@@ -4432,9 +4431,10 @@ function loadState() {
     if (state.legalInfo.brandName === "SENA CONECTA") state.legalInfo.brandName = "PORTAL BR-367";
     if (window.portalNormalizeXpScale) window.portalNormalizeXpScale();
     if (window.portalCreditConfig) window.portalCreditConfig();
-    ["Artesanato de barro do Vale", "Receitas"].forEach((c) => {
+    ["Artesanato de barro do Vale"].forEach((c) => {
       if (!state.settings.categories.includes(c)) state.settings.categories.splice(12, 0, c);
     });
+    if (window.portalMigrateEventAds) window.portalMigrateEventAds(false); /* EVENTOS-SEPARADO-17-12 */
     if (ALL_55_CITY_NAMES.includes(window.__portalInitialCity)) {
       /* CEU-DINAMICO-17-12: cidade inicial (URL/ultima escolhida)
          manda no estado, no clima e no ceu. */
@@ -4468,6 +4468,97 @@ function loadState() {
     console.warn("Erro ao carregar estado:", e);
   }
 }
+
+/* EVENTOS-SEPARADO-17-12: Eventos e festas não é categoria de classificado.
+   Fica só na Agenda de Eventos. Anúncio antigo nessa categoria migra para
+   Eventos com o mesmo id (a linha sincronizada vira portal_event). */
+window.portalIsEventCategory = function(cat) {
+  return String(cat || "").trim().toLowerCase() === "eventos e festas";
+};
+window.portalIsRecipeCategory = function(cat) {
+  return String(cat || "").trim().toLowerCase() === "receitas";
+};
+window.portalIsOwnSectionCategory = function(cat) {
+  return window.portalIsEventCategory(cat) || window.portalIsRecipeCategory(cat);
+};
+window.portalRenderCommunityRecipes = function() {
+  var box = document.getElementById("receitas-comunidade");
+  if (!box) return;
+  var list = (state.ads || []).filter(function(a) {
+    return a && window.portalIsRecipeCategory(a.category) && a.status === "aprovado" && !a.concludedStatus && !a.paused && !(typeof isAdExpired === "function" && isAdExpired(a)) && window.portalItemInSelectedCity(a);
+  }).sort(function(a, b) { return Number(b.createdAt || 0) - Number(a.createdAt || 0); });
+  if (!list.length) { box.innerHTML = ""; box.classList.add("hidden"); return; }
+  box.classList.remove("hidden");
+  box.innerHTML = '<h3 class="font-display font-extrabold text-base text-charcoal-900 mt-5">Receitas da comunidade — ' + escapeHTML(state.selectedCity) + '</h3>'
+    + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">'
+    + list.map(function(ad) {
+        var foto = ad.photos && ad.photos[0] ? '<img loading="lazy" decoding="async" src="' + escapeHTML(ad.photos[0]) + '" alt="' + escapeHTML(ad.title || "Receita") + '" class="w-full h-36 object-cover rounded-2xl" />' : "";
+        var apagar = state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId)
+          ? '<button type="button" onclick="deleteMyAd(\'' + escapeHTML(ad.id) + '\')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-[11px] font-bold">Apagar receita</button>' : "";
+        return '<article class="bg-white border border-sand-300 rounded-3xl overflow-hidden p-4 space-y-2">' + foto
+          + '<h4 class="font-display font-bold text-sm text-charcoal-900">' + escapeHTML(ad.title || "Receita") + '</h4>'
+          + '<p class="text-xs text-charcoal-800/80">' + escapeHTML(ad.description || "") + '</p>'
+          + (ad.specificInfo ? '<p class="text-[11px] text-charcoal-800/75">' + escapeHTML(ad.specificInfo) + '</p>' : "")
+          + (ad.authorName ? '<p class="text-[11px] text-charcoal-800/60">' + escapeHTML(ad.authorName) + ' • ' + escapeHTML(window.portalReachLabel(ad)) + '</p>' : "")
+          + apagar + '</article>';
+      }).join("") + '</div>';
+};
+window.portalEventFromClassifiedAd = function(ad) {
+  var sf = ad.specificFields || {};
+  var clean = { ...ad };
+  delete clean.category;
+  delete clean._rowId;
+  var created = Number(ad.createdAt) || 0;
+  var expires = Number(ad.expiresAt) || (created ? created + (Number(ad.duration) > 0 ? Number(ad.duration) : 30) * 864e5 : 0);
+  var encerrado = Boolean(ad.concludedStatus || ad.paused || (expires && expires < Date.now()));
+  return {
+    ...clean,
+    id: ad.id,
+    migratedFromAdId: ad.id,
+    migratedFromCategory: "Eventos e festas",
+    city: ad.city || ad.originCity || state.selectedCity,
+    originCity: ad.originCity || ad.city || state.selectedCity,
+    serviceCities: Array.isArray(ad.serviceCities) ? ad.serviceCities : [],
+    reachAuthorized: Boolean(ad.reachAuthorized),
+    title: ad.title || "Evento",
+    description: ad.description || "",
+    address: ad.address || sf["Local"] || "",
+    openTime: ad.openTime || sf["Data"] || "",
+    eventPhase: encerrado ? "Encerrado" : (ad.eventPhase || "Anunciado"),
+    photos: Array.isArray(ad.photos) ? ad.photos : [],
+    photoCredit: ad.photoCredit || "",
+    photoAuthorized: Boolean(ad.photoAuthorized),
+    status: ad.status || "pendente",
+    createdAt: created || Date.now()
+  };
+};
+window.portalMigrateEventAds = function(syncRemote) {
+  if (!state.settings) state.settings = {};
+  if (Array.isArray(state.settings.categories)) {
+    state.settings.categories = state.settings.categories.filter(function(c) { return !window.portalIsOwnSectionCategory(c); });
+  }
+  if (window.portalIsOwnSectionCategory(state.selectedCategory)) state.selectedCategory = "ALL";
+  if (!Array.isArray(state.ads)) state.ads = [];
+  if (!Array.isArray(state.events)) state.events = [];
+  var antigos = state.ads.filter(function(a) { return a && window.portalIsEventCategory(a.category); });
+  if (!antigos.length) return 0;
+  state.ads = state.ads.filter(function(a) { return !(a && window.portalIsEventCategory(a.category)); });
+  antigos.forEach(function(ad) {
+    var ev = window.portalEventFromClassifiedAd(ad);
+    var idx = state.events.findIndex(function(e) { return e && e.id === ev.id; });
+    if (idx >= 0) {
+      state.events[idx] = { ...ev, ...state.events[idx], migratedFromAdId: ev.id, migratedFromCategory: "Eventos e festas" };
+      ev = state.events[idx];
+    } else {
+      state.events.push(ev);
+    }
+    if (syncRemote && window.syncPortalItem && !(window.portalDeletedIds && window.portalDeletedIds.has(ev.id))) {
+      window.syncPortalItem("evento", ev);
+    }
+  });
+  state.events.sort(function(a, b) { return Number(b.createdAt || 0) - Number(a.createdAt || 0); });
+  return antigos.length;
+};
 function escapeHTML(str) {
   return String(str != null ? str : "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
@@ -4747,6 +4838,7 @@ function readFilesAsCompressedDataURLs(fileList, maxFiles = 4) {
   }))).then((arr) => arr.filter(Boolean));
 }
 function populateCityDropdowns() {
+  if (window.portalMigrateEventAds) window.portalMigrateEventAds(false);
   if (!Array.isArray(state.settings.cities) || !state.settings.cities.length) state.settings.cities = [...ALL_55_CITY_NAMES];
   if (!Array.isArray(state.settings.categories)) state.settings.categories = [];
   if (!state.settings.cityOverrides || typeof state.settings.cityOverrides !== "object") state.settings.cityOverrides = {};
@@ -5194,6 +5286,8 @@ async function loadSupabaseAds() {
     localOnly.forEach((item) => window.syncPortalItem(kind, item));
     state[key] = remoteItems.concat(localOnly);
   });
+  if (window.portalMigrateEventAds) window.portalMigrateEventAds(true); /* EVENTOS-SEPARADO-17-12 */
+  if (window.portalRenderCommunityRecipes) window.portalRenderCommunityRecipes();
   if (localStorage.getItem("PORTAL_BR367_FOLLOWING") === "1" && window.portalFollowMine !== true) {
     window.portalFollowSave(window.portalFollowKey(), true, ((_a = state.currentParticipant) == null ? void 0 : _a.city) || state.selectedCity).then(loadSupabaseAds);
   }
@@ -5825,7 +5919,8 @@ function renderEventsSection() {
     }).join("");
   }
   if (!grid) return;
-  let list = state.events.filter((e) => e.status === "aprovado" && normalizeCity(e.city) === normalizeCity(state.selectedCity));
+  if (window.portalMigrateEventAds) window.portalMigrateEventAds(false);
+  let list = state.events.filter((e) => e.status === "aprovado" && window.portalItemInSelectedCity(e));
   if (statusFilter !== "ALL") list = list.filter((e) => (e.eventPhase || "Anunciado") === statusFilter);
   if (!list.length) {
     grid.innerHTML = `<div class="col-span-full bg-white border border-sand-300 rounded-3xl p-6 text-center text-xs text-charcoal-800/75">Nenhum evento cadastrado nesta situa\xE7\xE3o em <strong>${escapeHTML(state.selectedCity)}</strong>.</div>`;
@@ -5843,6 +5938,10 @@ function renderEventsSection() {
             </div>
             <h3 class="font-display font-extrabold text-base text-charcoal-900">${escapeHTML(ev.title)}</h3>
             <p class="text-xs text-charcoal-800/80">${escapeHTML(ev.description)}</p>
+            ${ev.address ? `<p class="text-[11px] font-bold text-charcoal-800/75">📍 ${escapeHTML(ev.address)}</p>` : ""}
+            ${ev.specificInfo ? `<p class="text-[11px] text-charcoal-800/75">${escapeHTML(ev.specificInfo)}</p>` : ""}
+            ${Number(ev.price) > 0 ? `<p class="text-[11px] font-extrabold text-terracotta-600">R$ ${Number(ev.price).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</p>` : ""}
+            ${ev.authorName ? `<p class="text-[11px] text-charcoal-800/60">${escapeHTML(ev.authorName)} • ${escapeHTML(window.portalReachLabel(ev))}</p>` : ""}
             ${state.isAdmin || ((_b = state.currentParticipant) == null ? void 0 : _b.isCEO) || state.currentParticipant && ev.authorId === state.currentParticipant.id ? `<label class="inline-flex px-3 py-1.5 rounded-lg bg-sand-100 border border-sand-300 text-[11px] font-bold cursor-pointer">\u{1F4F7} ${((_c = ev.photos) == null ? void 0 : _c[0]) ? "Trocar" : "Enviar"} foto do evento<input type="file" accept="image/*" class="hidden" onchange="updateEventPhoto('${ev.id}', this)" /></label> <button type="button" onclick="deleteMyEvent('${ev.id}')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-[11px] font-bold">\u{1F5D1}\uFE0F Apagar evento</button>` : ""}
           </div>
         </div>
@@ -5936,7 +6035,7 @@ window.goSearch = function() {
   renderDirectorySection();
   const term = currentSearchTerm();
   const companyHit = term && ((state.directoryItems || []).some((i) => i.status === "aprovado" && window.portalItemInSelectedCity(i) && normalizeSearchText([i.title, i.description, i.category].join(" ")).includes(term)) || (state.participants || []).some((u) => !u.isCEO && u.commercialName && window.portalItemInSelectedCity(u) && normalizeSearchText(u.commercialName).includes(term)));
-  const adHit = term && (state.ads || []).some((a) => a.status === "aprovado" && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a) && normalizeSearchText([a.title, a.description, a.category, a.authorName].join(" ")).includes(term));
+  const adHit = term && (state.ads || []).some((a) => a.status === "aprovado" && !window.portalIsOwnSectionCategory(a.category) && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a) && normalizeSearchText([a.title, a.description, a.category, a.authorName].join(" ")).includes(term));
   const ct = [document.getElementById("conheca-turmalina"), document.getElementById("conheca-cidade")].find((el) => el && !el.classList.contains("hidden"));
   if (term && term.length >= 3 && !companyHit && !adHit && ct && !ct.classList.contains("hidden") && normalizeSearchText(ct.textContent).includes(term)) {
     ct.querySelectorAll("details").forEach((d) => {
@@ -5962,6 +6061,17 @@ window.toggleExpandCategories = function() {
   renderCategoriesAndAds();
 };
 window.selectCategoryFilter = function(cat) {
+  if (window.portalIsOwnSectionCategory(cat)) {
+    state.selectedCategory = "ALL";
+    if (window.portalMigrateEventAds) window.portalMigrateEventAds(false);
+    renderCategoriesAndAds();
+    const isReceita = window.portalIsRecipeCategory(cat);
+    if (isReceita) { if (window.portalRenderCommunityRecipes) window.portalRenderCommunityRecipes(); }
+    else if (typeof renderEventsSection === "function") renderEventsSection();
+    const sec = document.getElementById(isReceita ? "receita-versiculo" : "agenda-eventos");
+    if (sec) sec.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
   state.selectedCategory = cat;
   if (cat !== "ALL") {
     const grp = portalCategoryGroupsWithAll().find((g) => g.categories.includes(cat));
@@ -5985,9 +6095,9 @@ function getCategorySellingSuggestions(cat) {
     "Bolsas e acess\xF3rios": ["Bolsa feminina", "Mochila", "Rel\xF3gio", "\xD3culos"],
     "M\xF3veis": ["Sof\xE1", "Guarda-roupa", "Mesa de jantar", "Cama"],
     "Eletrodom\xE9sticos": ["Geladeira", "M\xE1quina de lavar", "Fog\xE3o", "Micro-ondas"],
-    "Ve\xEDculos": ["Carro popular", "Picape", "SUV", "Utilit\xE1rio"],
+    "Ve\xEDculos": ["Carro popular", "Moto", "Picape", "SUV"],
     "Motos": ["Honda CG 160", "Honda Biz", "Yamaha Fazer", "Moto usada"],
-    "Im\xF3veis": ["Casa", "Apartamento", "S\xEDtio / Ch\xE1cara", "Ponto comercial"],
+    "Im\xF3veis": ["Casa", "Terreno", "Apartamento", "S\xEDtio / Ch\xE1cara"],
     "Casas": ["Casa no Centro", "Casa com quintal", "Casa de 3 quartos", "Casa financiada"],
     "Terrenos": ["Lote urbano", "Terreno murado", "Terreno na BR-367", "Ch\xE1cara"],
     "Aluguel e loca\xE7\xE3o": ["Casa para alugar", "Quarto / Kitnet", "Ponto comercial", "Loca\xE7\xE3o de som"],
@@ -5997,22 +6107,49 @@ function getCategorySellingSuggestions(cat) {
     "Alimenta\xE7\xE3o e delivery": ["Marmitex", "Lanches / Hamb\xFArguer", "Salgados / Doces", "Bebidas / Delivery"],
     "Empregos e vagas": ["Vendedor(a)", "Atendente", "Motorista", "Auxiliar"],
     "Ofertas e promo\xE7\xF5es": ["Queima de estoque", "Promo\xE7\xE3o do dia", "Combo especial", "Desconto \xE0 vista"],
-    "Eventos": ["Show / Festa", "Encontro cultural", "Torneio esportivo", "Feira local"],
-    "Oportunidades": ["Sociedade / Parceria", "Ponto comercial", "Repasse", "Oportunidade regional"]
+    "Oportunidades": ["Sociedade / Parceria", "Ponto comercial", "Repasse", "Oportunidade regional"],
+    "Produtos novos e usados": ["Produto usado", "Item seminovo", "Kit completo", "Peça avulsa"],
+    "Artesanato de barro do Vale": ["Panela de barro", "Vaso de barro", "Boneca do Vale", "Peça sob encomenda"],
+    "Peças e acessórios": ["Peça de moto", "Acessório de carro", "Pneu usado", "Som automotivo"],
+    "Chácaras e sítios": ["Chácara com casa", "Sítio com água", "Terreno rural", "Chácara para lazer"],
+    "Restaurantes e lanchonetes": ["Almoço do dia", "Lanche artesanal", "Pizza da casa", "Marmita pronta"],
+    "Procuro emprego": ["Procuro vaga de atendente", "Procuro trabalho de motorista", "Disponível para serviços gerais", "Procuro oportunidade"],
+    "Agro e animais": ["Bezerro", "Galinha caipira", "Ração", "Muda de planta"],
+    "Esporte e lazer": ["Bicicleta", "Chuteira", "Equipamento de pesca", "Violão"],
+    "Saúde e bem-estar": ["Massagem", "Atendimento domiciliar", "Produto natural", "Aula de alongamento"],
+    "Educação e cursos": ["Aula particular", "Curso profissionalizante", "Reforço escolar", "Aula de música"],
+    "Turismo e hospedagem": ["Pousada familiar", "Quarto para temporada", "Passeio guiado", "Casa para fim de semana"],
+    "Classificados gerais": ["Item para vender", "Doação", "Troca", "Achados e perdidos"],
+    "Casa e decoração": ["Quadro decorativo", "Tapete", "Cortina", "Enfeite de mesa"],
+    "Bebês e crianças": ["Carrinho de bebê", "Berço", "Roupinha infantil", "Brinquedo"],
+    "Beleza e cosméticos": ["Kit de maquiagem", "Perfume", "Creme corporal", "Escova de cabelo"],
+    "Computadores": ["Notebook usado", "Computador completo", "Monitor", "Teclado e mouse"]
   };
-  return map[cat] || ["Produto / Item", "Servi\xE7o / M\xE3o de obra", "Ve\xEDculo / Moto", "Casa / Terreno"];
+  if (!cat || cat === "ALL") return ["Celular usado", "Moto Honda CG", "Casa para alugar", "Serviço de pedreiro"];
+  return map[cat] || [cat + " para anunciar", "Item de " + cat, "Oferta de " + cat, "Novidade de " + cat];
 }
 function renderQuickSellingSuggestions() {
   const box = document.getElementById("quick-selling-suggestions");
   const mBox = document.getElementById("modal-selling-suggestions");
-  const list = getCategorySellingSuggestions(state.selectedCategory);
-  const html = list.map((item) => `
+  const suggestionButtons = (list) => list.map((item) => `
         <button type="button" onclick="applySellingSuggestion('${escapeHTML(item)}')" class="px-2 py-1 rounded-lg bg-sand-100 hover:bg-terracotta-500 hover:text-white border border-sand-200 font-semibold text-charcoal-800 transition">
           + ${escapeHTML(item)}
         </button>
       `).join("");
-  if (box) box.innerHTML = `<span class="text-charcoal-800/60 font-bold mr-1">Sugest\xF5es:</span>` + html;
-  if (mBox) mBox.innerHTML = html;
+  const quickList = getCategorySellingSuggestions(state.selectedCategory);
+  if (box) box.innerHTML = `<span class="text-charcoal-800/60 font-bold mr-1">Sugestões:</span>` + suggestionButtons(quickList);
+  const quickInput = document.getElementById("quick-selling-input");
+  if (quickInput) {
+    const exemplos = quickList.slice(0, 3);
+    quickInput.placeholder = "Ex: " + exemplos.join(", ") + "...";
+  }
+  const pubTypeEl = document.getElementById("pub-type");
+  const pubCatEl = document.getElementById("pub-category");
+  const isEvento = pubTypeEl && pubTypeEl.value === "evento";
+  const modalList = isEvento ? ["Festa da comunidade", "Show na praça", "Feira local", "Encontro cultural"] : getCategorySellingSuggestions((pubCatEl && pubCatEl.value) || state.selectedCategory);
+  if (mBox) mBox.innerHTML = suggestionButtons(modalList);
+  const pubTitle = document.getElementById("pub-title");
+  if (pubTitle) pubTitle.placeholder = "Ex: " + modalList.slice(0, 3).join(", ") + "...";
 }
 window.applySellingSuggestion = function(text) {
   const qInp = document.getElementById("quick-selling-input");
@@ -6068,6 +6205,19 @@ window.handleQuickSellingPublish = function() {
   if (!state.currentParticipant && !state.isAdmin) {
     showToast("Fa\xE7a seu cadastro ou login para publicar o que est\xE1 vendendo.", "error");
     openParticipantGate();
+    return;
+  }
+  if (window.portalIsOwnSectionCategory(state.selectedCategory)) {
+    const eraReceita = window.portalIsRecipeCategory(state.selectedCategory);
+    state.selectedCategory = "ALL";
+    if (eraReceita) {
+      showToast("Receita fica na parte da Receita do dia, separada dos classificados.", "error");
+      const secR = document.getElementById("receita-versiculo");
+      if (secR) secR.scrollIntoView({ behavior: "smooth" });
+    } else {
+      showToast("Evento e festa fica na Agenda de Eventos, separado dos classificados.", "error");
+      openPublishModal("evento");
+    }
     return;
   }
   const quickReach = window.portalIsCompanyAccount(state.currentParticipant) && state.currentParticipant.reachAuthorized;
@@ -6144,17 +6294,17 @@ window.resetCategoryFilters = function() {
   renderCategoriesAndAds();
 };
 const PORTAL_CATEGORY_GROUPS = [
-  { id: "produtos", label: "\u{1F6CD}\uFE0F Produtos", categories: ["Artesanato de barro do Vale", "Beb\xEAs e crian\xE7as", "Beleza e cosm\xE9ticos", "Bolsas e acess\xF3rios", "Cal\xE7ados", "Casa e decora\xE7\xE3o", "Celulares", "Computadores", "Eletrodom\xE9sticos", "Eletr\xF4nicos", "M\xF3veis", "Produtos novos e usados", "Receitas", "Roupas"] },
+  { id: "produtos", label: "\u{1F6CD}\uFE0F Produtos", categories: ["Artesanato de barro do Vale", "Beb\xEAs e crian\xE7as", "Beleza e cosm\xE9ticos", "Bolsas e acess\xF3rios", "Cal\xE7ados", "Casa e decora\xE7\xE3o", "Celulares", "Computadores", "Eletrodom\xE9sticos", "Eletr\xF4nicos", "M\xF3veis", "Produtos novos e usados", "Roupas"] },
   { id: "imoveis", label: "\u{1F3E0} Im\xF3veis", categories: ["Aluguel e loca\xE7\xE3o", "Casas", "Ch\xE1caras e s\xEDtios", "Im\xF3veis", "Terrenos"] },
   { id: "veiculos", label: "\u{1F697} Ve\xEDculos", categories: ["Motos", "Pe\xE7as e acess\xF3rios", "Ve\xEDculos"] },
   { id: "empregos", label: "\u{1F4BC} Empregos", categories: ["Empregos e vagas", "Procuro emprego"] },
   { id: "servicos", label: "\u{1F6E0}\uFE0F Servi\xE7os e empresas", categories: ["Alimenta\xE7\xE3o e delivery", "Educa\xE7\xE3o e cursos", "Empresas e com\xE9rcios", "Profissionais", "Restaurantes e lanchonetes", "Sa\xFAde e bem-estar", "Servi\xE7os", "Turismo e hospedagem"] },
-  { id: "mais", label: "\u2728 Mais", categories: ["Agro e animais", "Classificados gerais", "Esporte e lazer", "Eventos e festas", "Ofertas e promo\xE7\xF5es", "Oportunidades"] }
+  { id: "mais", label: "\u2728 Mais", categories: ["Agro e animais", "Classificados gerais", "Esporte e lazer", "Ofertas e promo\xE7\xF5es", "Oportunidades"] }
 ];
 let activeCategoryTab = "produtos";
 function portalCategoryGroupsWithAll() {
   const known = new Set(PORTAL_CATEGORY_GROUPS.flatMap((g) => g.categories));
-  const extras = state.settings.categories.filter((c) => !known.has(c));
+  const extras = state.settings.categories.filter((c) => !known.has(c) && !window.portalIsOwnSectionCategory(c));
   return PORTAL_CATEGORY_GROUPS.map((g) => {
     const cats = (g.id === "mais" ? g.categories.concat(extras) : g.categories.slice()).filter((c) => state.settings.categories.includes(c)).sort((a, b) => a.localeCompare(b, "pt-BR"));
     return { id: g.id, label: g.label, categories: cats };
@@ -6175,7 +6325,7 @@ function renderCategoriesAndAds() {
   renderQuickSellingSuggestions();
   const pillsBox = document.getElementById("categories-pills-container");
   if (pillsBox) {
-    const cityAds = state.ads.filter((a) => a.status === "aprovado" && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a));
+    const cityAds = state.ads.filter((a) => a.status === "aprovado" && !window.portalIsOwnSectionCategory(a.category) && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a));
     const groups = portalCategoryGroupsWithAll();
     const subcatBtn = (cat) => {
       const count = cityAds.filter((a) => a.category === cat).length;
@@ -6186,7 +6336,7 @@ function renderCategoriesAndAds() {
     if (state.categoriesExpanded) {
       panelsHtml = groups.map((g) => `<div class="portal-tab-panel"><h3>${escapeHTML(g.label)}</h3><div class="portal-subcat-row">${g.categories.map(subcatBtn).join("")}</div></div>`).join("");
     } else if (activeCategoryTab === "todas") {
-      const allCats = state.settings.categories.slice().sort((a, b) => a.localeCompare(b, "pt-BR"));
+      const allCats = state.settings.categories.filter((c) => !window.portalIsOwnSectionCategory(c)).slice().sort((a, b) => a.localeCompare(b, "pt-BR"));
       panelsHtml = `<div class="portal-tab-panel"><div class="portal-subcat-row">${allCats.map(subcatBtn).join("")}</div></div>`;
     } else {
       const group = groups.find((g) => g.id === activeCategoryTab) || groups[0];
@@ -6217,7 +6367,6 @@ const CATEGORY_SPECIFIC_FIELDS = {
   "Eletrodom\xE9sticos": ["Marca/modelo", "Voltagem"],
   "Casa e decora\xE7\xE3o": ["Medidas", "Material"],
   "Artesanato de barro do Vale": ["Material", "Tamanho/medidas", "Feito sob encomenda?"],
-  "Receitas": ["Tipo (doce/salgado)", "Tempo de preparo"],
   "Servi\xE7os": ["Tipo de servi\xE7o", "Atende onde", "Hor\xE1rio de atendimento"],
   "Profissionais": ["Tipo de servi\xE7o", "Atende onde", "Hor\xE1rio de atendimento"],
   "Empresas e com\xE9rcios": ["Ramo", "Hor\xE1rio de funcionamento"],
@@ -6230,7 +6379,6 @@ const CATEGORY_SPECIFIC_FIELDS = {
   "Sa\xFAde e bem-estar": ["Tipo de atendimento", "Hor\xE1rio"],
   "Educa\xE7\xE3o e cursos": ["Curso/\xE1rea", "Formato (presencial/online)", "Dura\xE7\xE3o"],
   "Turismo e hospedagem": ["Tipo", "Capacidade de pessoas", "Di\xE1ria inclui?"],
-  "Eventos e festas": ["Tipo de evento", "Data", "Local"],
   "Ofertas e promo\xE7\xF5es": ["Validade da oferta", "Condi\xE7\xE3o da oferta"],
   "Oportunidades": ["Bairro/local de retirada"],
   "Classificados gerais": ["Bairro/local de retirada"],
@@ -6281,6 +6429,18 @@ window.editMyAd = function(id) {
   var _a;
   const ad = state.ads.find((a) => a.id === id);
   if (!ad) return;
+  if (window.portalIsOwnSectionCategory(ad.category)) {
+    const eraReceita = window.portalIsRecipeCategory(ad.category);
+    window.portalMigrateEventAds(false);
+    saveState();
+    renderCategoriesAndAds();
+    if (eraReceita) { if (window.portalRenderCommunityRecipes) window.portalRenderCommunityRecipes(); }
+    else if (typeof renderEventsSection === "function") renderEventsSection();
+    const sec = document.getElementById(eraReceita ? "receita-versiculo" : "agenda-eventos");
+    if (sec) sec.scrollIntoView({ behavior: "smooth" });
+    showToast(eraReceita ? "Essa receita agora fica na parte da Receita do dia, separada dos classificados." : "Esse item agora fica na Agenda de Eventos, separado dos classificados.");
+    return;
+  }
   if (!state.isAdmin && ((_a = state.currentParticipant) == null ? void 0 : _a.id) !== ad.authorId) return;
   closeModal("participant-dashboard-modal");
   openPublishModal("anuncio");
@@ -6292,6 +6452,7 @@ window.editMyAd = function(id) {
   window.portalSetSelectedCities("pub-service-cities", ad.serviceCities || []);
   document.querySelectorAll('input[name="pub-reach"]').forEach((r) => { r.checked = r.value === (ad.reachAuthorized ? "autorizado" : "origem"); });
   document.getElementById("pub-category").value = ad.category || "";
+  renderQuickSellingSuggestions();
   document.getElementById("pub-title").value = ad.title || "";
   document.getElementById("pub-description").value = ad.description || "";
   document.getElementById("pub-price-mode").value = ad.priceMode || "Pre\xE7o fixo";
@@ -6337,7 +6498,7 @@ function renderAdsSection() {
   const maxPrice = Number(((_d = document.getElementById("filter-ad-max-price")) == null ? void 0 : _d.value) || 0);
   const specific = (((_e = document.getElementById("filter-ad-specific")) == null ? void 0 : _e.value) || "").trim().toLowerCase();
   let list = state.ads.filter(
-    (a) => a.status === "aprovado" && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a)
+    (a) => a.status === "aprovado" && !window.portalIsOwnSectionCategory(a.category) && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a)
   );
   if (state.selectedCategory !== "ALL") list = list.filter((a) => a.category === state.selectedCategory);
   if (priceMode !== "ALL") list = list.filter((a) => a.priceMode === priceMode);
@@ -7494,6 +7655,7 @@ window.deleteMyAd = function(id) {
   saveState();
   switchParticipantTab("anuncios");
   renderCategoriesAndAds();
+  if (window.portalRenderCommunityRecipes) window.portalRenderCommunityRecipes();
 };
 window.boostMyAdWithCredits = function(id) {
   const p = state.currentParticipant;
@@ -7739,6 +7901,18 @@ window.__portalUniversalPublishInner = async function(e) {
   const editingExisting = editIdCheck ? state.ads.find((a) => a.id === editIdCheck) : null;
   if (type === "evento" && photos.length && !document.getElementById("pub-photo-authorized").checked) {
     showToast("Confirme que a foto do evento \xE9 sua ou autorizada.", "error");
+    return;
+  }
+  if (type === "anuncio" && window.portalIsOwnSectionCategory(document.getElementById("pub-category").value)) {
+    if (window.portalIsRecipeCategory(document.getElementById("pub-category").value)) {
+      showToast("Receita fica na parte da Receita do dia, separada dos classificados.", "error");
+      closeModal("publish-modal");
+      const secR = document.getElementById("receita-versiculo");
+      if (secR) secR.scrollIntoView({ behavior: "smooth" });
+    } else {
+      showToast("Evento e festa fica na Agenda de Eventos, separado dos classificados.", "error");
+      openPublishModal("evento");
+    }
     return;
   }
   let charge = { ok: true, exempt: true, cost: 0 };
@@ -9385,6 +9559,7 @@ function renderAllPortalSections() {
     renderStoriesBar,
     renderCategoriesAndAds,
     renderEventsSection,
+    window.portalRenderCommunityRecipes,
     renderFoodSection,
     renderMobilityAndEmergency,
     renderDirectorySection,
