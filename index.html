@@ -1047,6 +1047,15 @@
     header[data-weather="chuva"] .sky-sun, header[data-weather="tempestade"] .sky-sun,
     header[data-weather="chuva"] .sky-stars, header[data-weather="tempestade"] .sky-stars { opacity: 0 !important; }
     header[data-weather="nublado"] .sky-sun { opacity: .35; }
+    /* CEU-DINAMICO-17-12: sem dados de clima, ceu so pelo horario.
+       Nao inventa sol forte nem chuva; texto segue legivel. */
+    header[data-weather="sem-dados"] .sky-sun { opacity: .45; }
+    header[data-weather="sem-dados"] .fx-sun { opacity: .4; }
+    header[data-weather="sem-dados"] .sky-clouds,
+    header[data-weather="sem-dados"] .fx-cloud { opacity: .35; }
+    header[data-weather="sem-dados"] .sky-rain,
+    header[data-weather="sem-dados"] .fx-rain { opacity: 0 !important; }
+
     .portal-sky-scene .sky-sun-rays {
       transform-box: fill-box; transform-origin: center;
       animation: portalSunRays 40s linear infinite;
@@ -4330,6 +4339,7 @@ function saveState() {
 }
 function loadState() {
   try {
+    if (ALL_55_CITY_NAMES.includes(window.__portalInitialCity)) state.selectedCity = window.__portalInitialCity;
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return;
     let parsed = null;
@@ -4371,7 +4381,11 @@ function loadState() {
     ["Artesanato de barro do Vale", "Receitas"].forEach((c) => {
       if (!state.settings.categories.includes(c)) state.settings.categories.splice(12, 0, c);
     });
-    if (!ALL_55_CITY_NAMES.includes(state.selectedCity)) {
+    if (ALL_55_CITY_NAMES.includes(window.__portalInitialCity)) {
+      /* CEU-DINAMICO-17-12: cidade inicial (URL/ultima escolhida)
+         manda no estado, no clima e no ceu. */
+      state.selectedCity = window.__portalInitialCity;
+    } else if (!ALL_55_CITY_NAMES.includes(state.selectedCity)) {
       const salva = localStorage.getItem("PORTAL_BR367_SELECTED_CITY");
       state.selectedCity = ALL_55_CITY_NAMES.includes(salva) ? salva : "Turmalina-MG";
     }
@@ -5177,7 +5191,7 @@ window.updatePortalSky = function() {
   const part = portalDayPart();
   header.setAttribute("data-sky", part);
   header.setAttribute("data-daypart", part);
-  header.setAttribute("data-weather", window.__portalWeatherKind || "limpo");
+  header.setAttribute("data-weather", window.__portalWeatherKind || "sem-dados"); /* CEU-DINAMICO-17-12 */
 };
 window.portalSkyPeriod = portalSkyPeriod;
 window.portalDayPart = portalDayPart;
@@ -5207,7 +5221,7 @@ window.loadPortalWeather = function(cityName) {
   if (!el) return;
   const city = cityName || state.selectedCity || "Turmalina-MG";
   const seq = window.__portalWeatherSeq = (window.__portalWeatherSeq || 0) + 1;
-  const aindaVale = () => seq === window.__portalWeatherSeq && city === state.selectedCity;
+  const aindaVale = () => seq === window.__portalWeatherSeq && (city === state.selectedCity || city === window.__portalInitialCity);
   el.textContent = "\u{1F321}\uFE0F Clima em " + city + "\u2026";
   window.__portalWeatherKind = null;
   if (window.updatePortalSky) updatePortalSky();
@@ -5215,13 +5229,13 @@ window.loadPortalWeather = function(cityName) {
   const cacheKey = "PORTAL_WEATHER_" + nome;
   try {
     const c = JSON.parse(localStorage.getItem(cacheKey) || "null");
-    if (c && Date.now() - c.t < 18e5 && c.txt) {
+    if (c && c.txt && c.code != null) {
+      /* CEU-DINAMICO-17-12: ultimo clima real conhecido segura o ceu
+         enquanto busca de novo; sem rede, nao inventa nem apaga. */
       el.textContent = c.txt;
-      if (c.code != null) {
-        window.__portalWeatherKind = portalWeatherKind(c.code);
-        if (window.updatePortalSky) updatePortalSky();
-        return;
-      }
+      window.__portalWeatherKind = portalWeatherKind(c.code);
+      if (window.updatePortalSky) updatePortalSky();
+      if (Date.now() - c.t < 18e5) return;
     }
   } catch (e) {
   }
@@ -5243,14 +5257,23 @@ window.loadPortalWeather = function(cityName) {
     }
   }).catch(() => {
     if (!aindaVale()) return;
-    if (el.textContent.indexOf("\xB0C") < 0) el.textContent = "\u{1F321}\uFE0F Clima de " + city + " indispon\xEDvel agora";
-    window.__portalWeatherKind = null;
+    if (el.textContent.indexOf("\xB0C") < 0) {
+      el.textContent = "\u{1F321}\uFE0F Clima de " + city + " indispon\xEDvel agora";
+      window.__portalWeatherKind = null;
+    }
     if (window.updatePortalSky) updatePortalSky();
   });
 };
 updatePortalClock();
 setInterval(updatePortalClock, 6e4);
 loadPortalWeather(window.__portalInitialCity || state.selectedCity);
+/* CEU-DINAMICO-17-12: clima real se atualiza sozinho, sem recarregar. */
+setInterval(function() {
+  if (!document.hidden && window.loadPortalWeather) loadPortalWeather(state.selectedCity);
+}, 9e5);
+document.addEventListener("visibilitychange", function() {
+  if (!document.hidden && window.loadPortalWeather) loadPortalWeather(state.selectedCity);
+});
 const PORTAL_RECEITAS_DIA = [
   {
     titulo: "Bolo de fub\xE1 da ro\xE7a",
