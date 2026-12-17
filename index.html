@@ -2684,7 +2684,7 @@
                 <label class="w-full py-2.5 px-2.5 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300 text-charcoal-900 font-bold cursor-pointer flex items-center justify-center gap-1.5 transition">
                   <i class="fa-solid fa-camera text-terracotta-500"></i>
                   <span id="quick-photo-btn-label">Colocar foto *</span>
-                  <input type="file" id="quick-selling-photo" accept="image/*" capture="environment" onchange="handleQuickSellingPhotoChange(this)" class="hidden" />
+                  <input type="file" id="quick-selling-photo" accept="image/*" capture="environment" onchange="handleQuickSellingPhotoChange(this)" class="hidden" /><p class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900">🚫 Proibido foto de rosto/selfie na postagem. Aqui só foto do produto, do serviço ou do negócio. Foto da pessoa é só no perfil.</p>
                 </label>
               </div>
               <div class="sm:col-span-2">
@@ -3585,7 +3585,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label id="pub-photos-label" class="font-bold text-charcoal-800 block mb-1">Fotos da Galeria (até 4 imagens)</label>
-            <input type="file" id="pub-photos" accept="image/*" multiple class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" />
+            <input type="file" id="pub-photos" accept="image/*" multiple class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" /><p class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900">🚫 Proibido foto de rosto/selfie na postagem. Aqui só foto do produto, do serviço ou do negócio. Foto da pessoa é só no perfil.</p>
           </div>
           <div id="pub-photo-credit-wrapper" class="hidden sm:col-span-2">
             <label for="pub-photo-credit" class="font-bold text-charcoal-800 block mb-1">Crédito da foto do evento (quem tirou / fonte)</label>
@@ -3735,7 +3735,7 @@
         <p class="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800"><span class="portal-pago-selo">Pago</span> Postar story é pago. Ver, curtir e compartilhar são grátis.</p>
         <div>
           <label class="font-bold text-charcoal-800 block mb-1">Foto ou Vídeo da Galeria *</label>
-          <input type="file" id="story-media-file" accept="image/*,video/*" required class="w-full bg-sand-50 border border-sand-300 rounded-xl p-2" />
+          <input type="file" id="story-media-file" accept="image/*,video/*" required class="w-full bg-sand-50 border border-sand-300 rounded-xl p-2" /><p class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900">🚫 Proibido foto de rosto/selfie na postagem. Aqui só foto do produto, do serviço ou do negócio. Foto da pessoa é só no perfil.</p>
         </div>
         <div>
           <label class="font-bold text-charcoal-800 block mb-1">Legenda *</label>
@@ -4402,6 +4402,38 @@ function loadState() {
 function escapeHTML(str) {
   return String(str != null ? str : "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
+/* FOTO-PERFIL-17-12 */
+window.portalInitials = function(name) {
+  var parts = String(name || "?").trim().split(/\s+/).filter(Boolean);
+  return ((parts[0] || "?")[0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+};
+window.portalAvatarHTML = function(name, url, cls) {
+  cls = cls || "w-9 h-9 text-xs";
+  if (url) return '<img loading="lazy" decoding="async" src="' + escapeHTML(url) + '" alt="Foto de perfil de ' + escapeHTML(name || "") + '" class="' + cls + ' rounded-full object-cover shrink-0 border border-sand-300" onerror="this.outerHTML=window.portalAvatarHTML(this.alt.replace(/^Foto de perfil de /,\'\'),\'\',\'' + cls + '\')" />';
+  return '<span aria-hidden="true" class="' + cls + ' rounded-full shrink-0 inline-flex items-center justify-center font-display font-extrabold text-white" style="background:linear-gradient(135deg,#b4532a,#d97706)">' + escapeHTML(window.portalInitials(name)) + '</span>';
+};
+window.portalAvatarUrlFor = function(item) {
+  if (!item) return "";
+  if (item.authorAvatarUrl) return item.authorAvatarUrl;
+  if (item.avatarUrl) return item.avatarUrl;
+  var id = item.authorId || item.participantId || item.id;
+  var person = (state.participants || []).find(function(u) { return u.id === id; });
+  if (person && person.avatarUrl) return person.avatarUrl;
+  var comp = (window.portalCompanyProfilesAll || window.portalCompanyProfiles || []).find(function(c) { return c.participantId === id || (item.authorName && c.title === item.authorName); });
+  return comp ? comp.avatarUrl || "" : "";
+};
+window.portalAuthorAvatarHTML = function(item, cls) {
+  return window.portalAvatarHTML(item && (item.authorName || item.title || item.participantName) || "", window.portalAvatarUrlFor(item), cls);
+};
+window.portalSyncAvatarEverywhere = function(person) {
+  if (!person) return;
+  var url = person.avatarUrl || "";
+  (state.ads || []).forEach(function(a) { if (a.authorId === person.id) { a.authorAvatarUrl = url; if (window.syncAdToSupabase) syncAdToSupabase(a); } });
+  [["evento", state.events], ["gastronomia", state.foodPlaces], ["mobilidade", state.mobilityDrivers], ["socorro", state.emergencyProviders]].forEach(function(pair) {
+    (pair[1] || []).forEach(function(x) { if (x.authorId === person.id) { x.authorAvatarUrl = url; if (window.syncPortalItem) syncPortalItem(pair[0], x); } });
+  });
+  (state.stories || []).forEach(function(x) { if (x.authorId === person.id) x.authorAvatarUrl = url; });
+};
 function normalizeCity(c) {
   return String(c || "").trim().toLowerCase();
 }
@@ -5354,7 +5386,7 @@ function renderStoriesBar() {
         <button type="button" onclick="openStoryViewer(${idx})" class="flex flex-col items-center gap-1.5 shrink-0">
           <div class="w-16 h-16 rounded-full story-ring">
             <div class="w-full h-full rounded-full bg-white p-0.5 overflow-hidden">
-              ${s.mediaType === "video" ? `<div class="w-full h-full bg-charcoal-900 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-play"></i></div>` : `<img loading="lazy" decoding="async" src="${escapeHTML(s.mediaUrl)}" alt="${escapeHTML(s.authorName)}" class="w-full h-full object-cover rounded-full" />`}
+              ${window.portalAuthorAvatarHTML(s, "w-full h-full text-lg")}
             </div>
           </div>
           <span class="text-[11px] font-bold text-charcoal-900 max-w-[76px] truncate">${escapeHTML(s.authorName)}</span>
@@ -5398,6 +5430,7 @@ window.handleCreateStory = async function(e) {
     id: "st-" + Date.now(),
     authorId: state.currentParticipant.id,
     authorName: state.currentParticipant.commercialName || `${state.currentParticipant.firstName} ${state.currentParticipant.lastName}`,
+    authorAvatarUrl: state.currentParticipant.avatarUrl || "",
     city,
     caption,
     mediaType: media[0].type,
@@ -5453,7 +5486,7 @@ function renderCurrentStorySlide() {
   document.getElementById("story-progress-bars").innerHTML = list.map((_, i) => `
         <div class="h-1 flex-1 rounded-full ${i <= activeStoryIndex ? "bg-terracotta-500" : "bg-white/30"}"></div>
       `).join("");
-  document.getElementById("story-viewer-author").textContent = story.authorName;
+  document.getElementById("story-viewer-author").innerHTML = '<span class="inline-flex items-center gap-2">' + window.portalAuthorAvatarHTML(story, "w-8 h-8 text-[11px]") + escapeHTML(story.authorName) + '</span>';
   document.getElementById("story-viewer-meta").textContent = `${story.city} \u2022 Expira em ${state.settings.storyExpirationHours}h`;
   document.getElementById("story-viewer-caption").textContent = story.caption;
   document.getElementById("story-viewer-top-views").textContent = String(story.views);
@@ -5827,6 +5860,7 @@ window.handleQuickSellingPublish = function() {
     id: "ad-" + Date.now(),
     authorId,
     authorName,
+    authorAvatarUrl: state.currentParticipant ? state.currentParticipant.avatarUrl || "" : "",
     protectedPhone,
     city: state.selectedCity,
     category,
@@ -6114,7 +6148,7 @@ function renderAdsSection() {
                 </div>
                 <div class="pt-2 border-t border-sand-100 flex items-center justify-between text-[11px]">
                   <button type="button" onclick="event.stopPropagation(); openPublicProfileModal('${ad.authorId}')" class="font-bold text-charcoal-900 hover:text-terracotta-600">
-                    <i class="fa-solid fa-user-shield text-terracotta-500 mr-1"></i>${escapeHTML(ad.authorName)}
+                    <span class="inline-flex items-center gap-1.5">${window.portalAuthorAvatarHTML(ad, "w-7 h-7 text-[10px]")}${escapeHTML(ad.authorName)}</span>
                   </button>
                   <span class="text-charcoal-800/60">${escapeHTML(ad.city)}</span>
                 </div>
@@ -6149,7 +6183,7 @@ function renderAdsSection() {
       var _a3;
       return `
                     <div class="flex items-start justify-between gap-2 bg-white p-1.5 rounded-lg border border-sand-200">
-                      <div><strong>${escapeHTML(c.authorName)}:</strong> ${escapeHTML(c.text)}</div>
+                      <div class="flex items-center gap-2">${window.portalAuthorAvatarHTML(c, "w-7 h-7 text-[10px]")}<span><strong>${escapeHTML(c.authorName)}:</strong> ${escapeHTML(c.text)}</span></div>
                       <div class="flex items-center gap-1.5 shrink-0">
                         <button type="button" onclick="reportComment('${ad.id}', '${c.id}')" class="text-[10px] text-amber-700 hover:underline">Denunciar</button>
                         ${state.isAdmin || ((_a3 = state.currentParticipant) == null ? void 0 : _a3.id) === c.authorId ? `<button type="button" onclick="deleteAdComment('${ad.id}', '${c.id}')" class="text-[10px] text-red-700 font-bold hover:underline">Remover</button>` : ""}
@@ -6283,6 +6317,7 @@ window.submitAdComment = function(e, adId) {
     id: "cmt-" + Date.now(),
     authorId: state.currentParticipant.id,
     authorName: `${state.currentParticipant.firstName} ${state.currentParticipant.lastName}`,
+    authorAvatarUrl: state.currentParticipant.avatarUrl || "",
     text,
     createdAt: Date.now()
   });
@@ -6463,7 +6498,7 @@ function renderDirectorySection() {
         <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-1.5">
           ${i.coverUrl ? `<img loading="lazy" decoding="async" src="${escapeHTML(i.coverUrl)}" alt="Foto da empresa" class="w-full h-24 object-cover rounded-xl" />` : ""}
           <div class="flex items-center gap-2.5">
-            ${i.avatarUrl ? `<img loading="lazy" decoding="async" src="${escapeHTML(i.avatarUrl)}" alt="Foto de perfil" class="w-10 h-10 rounded-full object-cover" />` : ""}
+            ${window.portalAvatarHTML(i.title, window.portalAvatarUrlFor(i), "w-10 h-10 text-xs")}
             <h4 class="font-display font-bold text-sm text-charcoal-900">${escapeHTML(i.title)}</h4>
           </div>
           ${i.category ? `<p class="text-[11px] font-bold text-terracotta-700">${escapeHTML(i.category)}${i.neighborhood ? " \u2022 " + escapeHTML(i.neighborhood) : ""} \u2022 ${escapeHTML(i.city || state.selectedCity)}</p>` : ""}
@@ -6752,7 +6787,8 @@ window.logoutParticipant = function() {
 function updateParticipantTopbarUI() {
   const label = document.getElementById("topbar-participant-label");
   if (label) {
-    label.textContent = state.currentParticipant ? `Minha Conta (${state.currentParticipant.firstName})` : "Entrar / Cadastrar";
+    if (state.currentParticipant) label.innerHTML = '<span class="inline-flex items-center gap-1.5">' + window.portalAvatarHTML(state.currentParticipant.commercialName || state.currentParticipant.firstName + " " + (state.currentParticipant.lastName || ""), state.currentParticipant.avatarUrl, "w-6 h-6 text-[9px]") + "Minha Conta (" + escapeHTML(state.currentParticipant.firstName) + ")</span>";
+    else label.textContent = "Entrar / Cadastrar";
   }
   if (typeof updatePortalClock === "function") updatePortalClock();
   if (window.renderFollowPortalButton) window.renderFollowPortalButton();
@@ -6774,7 +6810,7 @@ window.openParticipantDashboard = function(tab = "resumo") {
   const p = state.currentParticipant;
   const roleCfg = PARTICIPANT_ROLES_CONFIG[p.role] || PARTICIPANT_ROLES_CONFIG.usuario_comum;
   document.getElementById("part-dash-role-badge").textContent = `${roleCfg.label} \u2022 ${p.city}`;
-  document.getElementById("part-dash-fullname").textContent = p.commercialName || `${p.firstName} ${p.lastName}`;
+  document.getElementById("part-dash-fullname").innerHTML = '<span class="inline-flex items-center gap-2">' + window.portalAvatarHTML(p.commercialName || p.firstName + " " + p.lastName, p.avatarUrl, "w-10 h-10 text-xs") + escapeHTML(p.commercialName || `${p.firstName} ${p.lastName}`) + '</span>';
   openModal("participant-dashboard-modal");
   switchParticipantTab(tab);
 };
@@ -6857,7 +6893,11 @@ window.switchParticipantTab = function(tab) {
             </div>
             <div><label class="font-bold block mb-1">Descri\xE7\xE3o</label><textarea id="edit-prof-bio" rows="3" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">${escapeHTML(p.bio || "")}</textarea></div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div><label class="font-bold block mb-1">Foto de Perfil</label><input type="file" id="edit-prof-avatar" accept="image/*" class="w-full bg-sand-50 border border-sand-300 rounded-xl p-2" /></div>
+              <div><label class="font-bold block mb-1">Foto de Perfil</label>
+                <div class="flex items-center gap-3 mb-2">${window.portalAvatarHTML(p.commercialName || `${p.firstName} ${p.lastName}`, p.avatarUrl, "w-16 h-16 text-base")}<span class="text-[11px] text-charcoal-800/75">${p.avatarUrl ? "Essa é sua foto atual. Escolha outra pra trocar." : "Sem foto ainda: aparece suas iniciais. Escolha uma foto sua ou da empresa."}</span></div>
+                <input type="file" id="edit-prof-avatar" accept="image/jpeg,image/png,image/webp" class="w-full bg-sand-50 border border-sand-300 rounded-xl p-2" />
+                ${p.avatarUrl ? `<label class="flex items-center gap-2 mt-2 cursor-pointer"><input type="checkbox" id="edit-prof-avatar-remove" /> <span class="text-xs font-bold text-red-800">Remover minha foto de perfil</span></label>` : ""}
+              </div>
               <div><label class="font-bold block mb-1">Foto de Capa</label><input type="file" id="edit-prof-cover" accept="image/*" class="w-full bg-sand-50 border border-sand-300 rounded-xl p-2" /></div>
             </div>
             <label class="flex items-start gap-2.5 cursor-pointer">
@@ -6924,17 +6964,26 @@ window.saveParticipantProfileEdits = async function(e) {
   p.category = document.getElementById("edit-prof-cat").value;
   p.bio = document.getElementById("edit-prof-bio").value.trim();
   p.publicWhatsapp = Boolean((_a = document.getElementById("edit-prof-public-whatsapp")) == null ? void 0 : _a.checked);
-  const av = await readFilesAsCompressedDataURLs(document.getElementById("edit-prof-avatar").files, 1);
+  const avatarFiles = document.getElementById("edit-prof-avatar").files;
+  const av = await readFilesAsCompressedDataURLs(avatarFiles, 1);
   const cv = await readFilesAsCompressedDataURLs(document.getElementById("edit-prof-cover").files, 1);
-  if (av[0]) p.avatarUrl = av[0].url;
+  var removeAvatar = document.getElementById("edit-prof-avatar-remove");
+  if (removeAvatar && removeAvatar.checked) p.avatarUrl = "";
+  else if (av[0]) p.avatarUrl = av[0].url;
+  else if (avatarFiles && avatarFiles.length) showToast("Essa foto não deu pra usar. Seu perfil foi salvo sem trocar a foto.", "error");
   if (cv[0]) p.coverUrl = cv[0].url;
   if (!p.profileRewarded && p.bio && p.avatarUrl) {
     p.profileRewarded = true;
     awardLegitimateXP(p, state.settings.xpRules.completeProfile, "Perfil completo");
   }
+  if (window.portalSyncAvatarEverywhere) window.portalSyncAvatarEverywhere(p);
   saveState();
   if (window.syncParticipantRecord) syncParticipantRecord(p);
   if (window.syncCompanyProfile) syncCompanyProfile(p);
+  updateParticipantTopbarUI();
+  if (typeof renderStoriesBar === "function") renderStoriesBar();
+  if (typeof renderCategoriesAndAds === "function") renderCategoriesAndAds();
+  if (typeof renderDirectorySection === "function") renderDirectorySection();
   switchParticipantTab("resumo");
   showToast("Perfil salvo!");
 };
@@ -7070,7 +7119,7 @@ window.openPublicProfileModal = function(pid) {
           <button type="button" onclick="closeModal('public-profile-modal')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 text-white"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="p-6 space-y-3 text-xs">
-          <h3 class="font-display font-extrabold text-lg">${escapeHTML(p.commercialName || `${p.firstName} ${p.lastName}`)}</h3>
+          <div class="flex items-center gap-3 -mt-12">${window.portalAvatarHTML(p.commercialName || `${p.firstName} ${p.lastName}`, p.avatarUrl, "w-20 h-20 text-xl ring-4 ring-white bg-white")}<h3 class="font-display font-extrabold text-lg mt-10">${escapeHTML(p.commercialName || `${p.firstName} ${p.lastName}`)}</h3></div>
           <p class="text-charcoal-800/75">${escapeHTML(p.city)} \u2022 ${escapeHTML(p.category || "")}</p>
           <p>${escapeHTML(p.bio || "")}</p>
           <div class="flex flex-wrap gap-2">
@@ -7265,6 +7314,7 @@ window.handleUniversalPublish = async function(e) {
       id: "ad-" + Date.now(),
       authorId,
       authorName,
+      authorAvatarUrl: state.currentParticipant ? state.currentParticipant.avatarUrl || "" : "",
       protectedPhone,
       city,
       category: chosenCat,
@@ -7329,6 +7379,7 @@ window.handleUniversalPublish = async function(e) {
       id: "mob-" + Date.now(),
       authorId,
       authorName,
+      authorAvatarUrl: state.currentParticipant ? state.currentParticipant.avatarUrl || "" : "",
       protectedPhone,
       city,
       title,
@@ -7343,6 +7394,7 @@ window.handleUniversalPublish = async function(e) {
       id: "emg-" + Date.now(),
       authorId,
       authorName,
+      authorAvatarUrl: state.currentParticipant ? state.currentParticipant.avatarUrl || "" : "",
       protectedPhone,
       city,
       title,
@@ -7399,6 +7451,7 @@ function renderPublicRankings() {
         <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <span class="w-9 h-9 rounded-xl bg-charcoal-900 text-white font-display font-extrabold flex items-center justify-center text-xs">#${i + 1}</span>
+            ${window.portalAvatarHTML(p.commercialName || `${p.firstName} ${p.lastName}`, p.avatarUrl, "w-10 h-10 text-xs")}
             <div>
               <strong class="text-sm">${escapeHTML(p.commercialName || `${p.firstName} ${p.lastName}`)}</strong>
               <span class="block text-[11px] text-charcoal-800/75">${escapeHTML(p.city)} \u2022 ${escapeHTML(p.lvl.name)}</span>
@@ -7651,6 +7704,7 @@ function renderInstitutionalSection() {
     ]) + H("3. O que \xE9 gr\xE1tis e o que \xE9 pago") + P("Ver, curtir, compartilhar e seguir \xE9 gr\xE1tis. Publicar conte\xFAdo (an\xFAncio, story, evento e demais publica\xE7\xF5es) segue os planos, pacotes e valores exibidos no site no momento da contrata\xE7\xE3o. Quem pagou \xE9 liberado sem aprova\xE7\xE3o manual, conforme a confirma\xE7\xE3o do pagamento; a administra\xE7\xE3o pode intervir em publica\xE7\xE3o errada, den\xFAncia ou direito autoral.") + H("Regras de Publica\xE7\xE3o") + UL([
       "Proibido: conte\xFAdo il\xEDcito, golpe, spam, duplica\xE7\xE3o abusiva, produto proibido por lei, e exposi\xE7\xE3o p\xFAblica indevida de telefone ou dados de terceiros.",
       "Use foto e texto seus ou com autoriza\xE7\xE3o. N\xE3o copie foto, marca ou texto de outra pessoa sem permiss\xE3o.",
+      "Nas postagens (an\xFAncio, story, evento, gastronomia e demais) \xE9 proibido foto de rosto/selfie: s\xF3 foto do produto, do servi\xE7o ou do neg\xF3cio. Foto da pessoa \xE9 s\xF3 na foto de perfil. Postagem com foto de rosto pode ser recusada ou removida na modera\xE7\xE3o.",
       "Pre\xE7o, medida, estado do produto e disponibilidade devem ser verdadeiros e atualizados.",
       "Nada de discurso de \xF3dio, amea\xE7a, ass\xE9dio ou conte\xFAdo sexual envolvendo menores \u2014 isso \xE9 removido e pode ser comunicado \xE0s autoridades.",
       "Transporte e socorro: informe \xE1rea atendida, hor\xE1rio e tipo de servi\xE7o verdadeiros. O Portal n\xE3o \xE9 central de emerg\xEAncia."
@@ -7920,7 +7974,7 @@ function renderAdminCentralModule() {
         `;
   } else if (mod === "anuncios") {
     ws.innerHTML = `
-          <h3 class="font-display font-extrabold text-lg">An\xFAncios (${state.ads.length})</h3>
+          <h3 class="font-display font-extrabold text-lg">An\xFAncios (${state.ads.length})</h3><p class="text-[11px] font-bold text-red-800">Motivo de recusa: foto de rosto/selfie na postagem — só produto, serviço ou negócio. Foto da pessoa é só no perfil.</p>
           <div class="space-y-2.5">${state.ads.map((a) => `
             <div class="p-3.5 rounded-2xl bg-white border border-sand-300 flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -7936,7 +7990,7 @@ function renderAdminCentralModule() {
         `;
   } else if (mod === "stories") {
     ws.innerHTML = `
-          <h3 class="font-display font-extrabold text-lg">Stories (${state.stories.length})</h3>
+          <h3 class="font-display font-extrabold text-lg">Stories (${state.stories.length})</h3><p class="text-[11px] font-bold text-red-800">Motivo de recusa: foto de rosto/selfie no story — só produto, serviço ou negócio. Foto da pessoa é só no perfil.</p>
           <div class="space-y-2.5">${state.stories.map((s) => `
             <div class="p-3.5 rounded-2xl bg-white border border-sand-300 flex items-center justify-between gap-2">
               <div><strong>${escapeHTML(s.authorName)}</strong> (${escapeHTML(s.city)}): ${escapeHTML(s.caption)} \u2014 <span class="font-bold">${Number(s.views || 0)} visualiza\xE7\xF5es</span></div>
