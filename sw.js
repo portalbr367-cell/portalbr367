@@ -1,17 +1,21 @@
-/* Portal BR-367 — service worker v2 (17/12).
-   Correcao do travamento na tela de abertura do aplicativo instalado:
-   a navegacao esperava a rede sem limite de tempo; com internet lenta
-   ou dados parados, o app ficava preso no icone. Agora a rede tem
-   prazo curto: passou dele, abre a copia guardada e atualiza atras.
-   Sem copia e sem rede, mostra aviso com caminho pra abrir no navegador.
-   Dados, login e pagamento: sempre rede, nunca cache. */
-const CACHE = "portal-br367-v2";
-const CORE = ["/og-image.jpg", "/apple-touch-icon.png"];
-const NAV_TIMEOUT_MS = 3500;
+/* Portal BR-367 - service worker v3 (OFFLINE-17-12).
+   App instalado abre sem internet com a ultima versao guardada.
+   Navegacao: rede com prazo curto; passou dele, abre a copia salva
+   (nunca tela congelada) e atualiza atras. Conteudo ja carregado
+   fica no aparelho pela pagina. Login, dados e pagamento: sempre
+   rede, nunca cache. */
+const CACHE = "portal-br367-v3";
+const CORE = ["/", "/og-image.jpg", "/apple-touch-icon.png", "/bolo-fuba.jpg",
+  "/receita-mandioca.jpg", "/receita-angu.jpg", "/receita-feijao-tropeiro.jpg",
+  "/receita-canjiquinha.jpg", "/receita-biscoito.jpg", "/receita-frango-quiabo.jpg"];
+const NAV_TIMEOUT_MS = 2500;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(CORE)).catch(() => {}).then(() => self.skipWaiting())
+    caches.open(CACHE)
+      .then((c) => Promise.all(CORE.map((u) => c.add(u).catch(() => {}))))
+      .catch(() => {})
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -29,18 +33,27 @@ function fallbackPage() {
     "<title>Portal BR-367</title>" +
     "<body style='font-family:sans-serif;background:#fff7ed;color:#431407;padding:32px 20px;text-align:center'>" +
     "<h1 style='color:#c2410c'>Portal BR-367</h1>" +
-    "<p>A internet demorou pra responder. Confira sua conexao e tente de novo.</p>" +
+    "<p>Você está offline e ainda não há uma cópia do Portal salva neste aparelho. " +
+    "Abra uma vez com internet e depois ele funciona sem internet.</p>" +
     "<p><a href='/' style='display:inline-block;background:#c2410c;color:#fff;padding:14px 22px;border-radius:14px;text-decoration:none;font-weight:bold'>Tentar abrir de novo</a></p>" +
-    "<p>Se continuar, abra no navegador: portalbr367.vercel.app</p></body></html>";
+    "</body></html>";
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+}
+
+function neverCache(url) {
+  return url.hostname.endsWith("supabase.co") ||
+    url.hostname.includes("open-meteo") ||
+    url.hostname.includes("infinitepay") ||
+    url.hostname === "wa.me" ||
+    url.pathname.startsWith("/rest/") ||
+    /auth|token|password|senha|checkout|payment|pagamento/i.test(url.pathname + url.search);
 }
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.hostname.endsWith("supabase.co") || url.hostname.includes("open-meteo") ||
-      url.hostname.includes("infinitepay") || url.pathname.startsWith("/rest/")) return;
+  if (neverCache(url)) return;
 
   if (req.mode === "navigate") {
     const network = fetch(req).then((res) => {
@@ -52,10 +65,13 @@ self.addEventListener("fetch", (event) => {
     });
     const timed = new Promise((resolve) => {
       let done = false;
+      const fromCache = () =>
+        caches.match("/").then((hit) => hit || caches.match("/index.html"))
+          .then((hit) => resolve(hit || fallbackPage()));
       const timer = setTimeout(() => {
         if (done) return;
         done = true;
-        caches.match("/").then((hit) => resolve(hit || network.catch(() => fallbackPage())));
+        fromCache();
       }, NAV_TIMEOUT_MS);
       network.then((res) => {
         if (done) return;
@@ -66,7 +82,7 @@ self.addEventListener("fetch", (event) => {
         if (done) return;
         done = true;
         clearTimeout(timer);
-        caches.match("/").then((hit) => resolve(hit || fallbackPage()));
+        fromCache();
       });
     });
     event.respondWith(timed);
@@ -74,15 +90,22 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.origin === self.location.origin) {
-    event.respondWith(
-      caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-        if (res.ok) {
+  const cacheableDest = ["style", "script", "font", "image", ""].includes(req.destination);
+  if (!cacheableDest) return;
+  event.respondWith(
+    caches.match(req).then((hit) => {
+      const network = fetch(req).then((res) => {
+        if (res && (res.ok || res.type === "opaque")) {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
         }
         return res;
-      }))
-    );
-  }
+      });
+      if (hit) {
+        event.waitUntil(network.catch(() => {}));
+        return hit;
+      }
+      return network.catch(() => new Response("", { status: 504 }));
+    })
+  );
 });
