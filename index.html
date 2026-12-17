@@ -1693,6 +1693,8 @@
     @media (prefers-reduced-motion: reduce) {
       header.portal-main-header .fx-stars { animation: none !important; }
     }
+      /* GRATIS-PAGO-CLARO-16-12: selo Pago nos botoes de postar */
+    .portal-pago-selo { display:inline-block; margin-left:.35rem; padding:.08rem .45rem; border-radius:999px; background:#F2C14E; color:#3A2410; font-size:10px; font-weight:800; line-height:1.5; vertical-align:middle; white-space:nowrap; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
@@ -1714,7 +1716,7 @@
         <span class="text-sand-400">|</span>
         <button type="button" onclick="triggerInstallApp()" class="hover:text-ochre-500 transition font-semibold flex items-center gap-1">
           <i class="fa-solid fa-download text-ochre-500"></i>
-          <span>Instalar App</span>
+          <span>Instalar o aplicativo</span>
         </button>
         <span class="text-sand-400">|</span>
         <button type="button" onclick="openAdminGate()" class="hover:text-ochre-500 transition font-semibold flex items-center gap-1">
@@ -1845,7 +1847,7 @@
         <div class="portal-city-pill flex items-center gap-2 bg-white border border-sand-300 rounded-2xl px-3 py-1.5 shadow-sm flex-1 sm:flex-initial max-w-xs">
           <i class="fa-solid fa-location-dot text-terracotta-500 text-sm"></i>
           <div class="w-full">
-            <label for="global-city-selector" class="block text-[9px] font-bold uppercase tracking-wider text-charcoal-800/60">Cidade Selecionada (55)</label>
+            <label for="global-city-selector" class="block text-[9px] font-bold uppercase tracking-wider text-charcoal-800/60">Cidade selecionada (55 cidades)</label>
             <select id="global-city-selector" onchange="changeSelectedCity(this.value)" class="w-full text-xs sm:text-sm font-bold text-charcoal-900 bg-transparent focus:outline-none cursor-pointer"></select>
           </div>
         </div>
@@ -1858,7 +1860,7 @@
           </button>
           <button type="button" onclick="openPublishModal('anuncio')" class="px-3.5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold shadow-md transition flex items-center gap-1.5">
             <i class="fa-solid fa-plus"></i>
-            <span>Anunciar</span>
+            <span>Anunciar</span><span class="portal-pago-selo">Pago</span>
           </button>
         </div>
       </div>
@@ -1944,7 +1946,7 @@
           <div class="flex items-center gap-2 text-xs">
             <button type="button" onclick="openCreateStoryModal()" class="px-3 py-1.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold transition flex items-center gap-1.5">
               <i class="fa-solid fa-camera"></i>
-              <span>Adicionar Story</span>
+              <span>Adicionar Story</span><span class="portal-pago-selo">Pago</span>
             </button>
           </div>
         </div>
@@ -1969,7 +1971,7 @@
     <section id="conheca-turmalina" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-4">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Conteúdo público gratuito</span>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Conheça a cidade</span>
           <h2 class="font-display text-2xl font-extrabold text-charcoal-900">📍 Conheça Turmalina-MG</h2>
           <p class="text-xs text-charcoal-800/80 mt-1">Turmalina, no Vale do Jequitinhonha. Levantamento inicial, em conferência: o que é relato local está marcado assim, sem data nem programação inventada. Empresas, lojas e restaurantes aparecem no Portal como anúncio pago, não aqui.</p>
           <p id="conheca-cidade-status" class="text-[11px] font-bold text-terracotta-700 mt-1"></p>
@@ -1979,9 +1981,9 @@
         <details class="rounded-2xl border border-sand-300 bg-sand-50 p-3"><summary class="text-sm font-extrabold text-charcoal-900 cursor-pointer">🌱 Comunidades rurais (17)</summary><div class="mt-2.5 text-xs text-charcoal-800/85 space-y-2"><div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Grilo</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">São João</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Morro Redondo</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Boa Vista</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Alto Boa Vista</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Imburanal</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">São Miguel</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Leão</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Vargem Grande</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Alto Lourenço</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Lourenço</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Ponte do Funil</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Olaria</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Gentio</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Córrego dos Gomes</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Campo Alegre</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">José Silva</span></div></div></details>
         <details class="rounded-2xl border border-sand-300 bg-sand-50 p-3"><summary class="text-sm font-extrabold text-charcoal-900 cursor-pointer">✊🏾 Comunidades quilombolas (12)</summary><div class="mt-2.5 text-xs text-charcoal-800/85 space-y-2"><div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Córrego do Rocha</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Porto Servano</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Porto dos Alves</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Batieiro</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Poções</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Córrego da Misericórdia</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Córrego do Cuba</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Córrego de Santa Rita</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Faceira</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Córrego das Almas</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Curralinho</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Córrego Maria Pinto</span></div></div></details>
         <details class="rounded-2xl border border-sand-300 bg-sand-50 p-3"><summary class="text-sm font-extrabold text-charcoal-900 cursor-pointer">🎉 Festas, eventos e esportes</summary><div class="mt-2.5 text-xs text-charcoal-800/85 space-y-2"><div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Festa do Divino Espírito Santo</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Festa do Bom Jesus do Peixe Cru</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Trilhão da Balsa</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">FESTUR – Festival da Canção</span><span class="px-2.5 py-1 rounded-full bg-sand-100 border border-sand-300 text-[11px] font-bold text-charcoal-800">Campeonato de Bairros de Turmalina</span></div><p class="text-[11px]">Sem data confirmada aqui — confira a programação oficial de cada ano antes de ir.</p></div></details>
-        <details class="rounded-2xl border border-sand-300 bg-sand-50 p-3"><summary class="text-sm font-extrabold text-charcoal-900 cursor-pointer">🏞️ Rios e turismo</summary><div class="mt-2.5 text-xs text-charcoal-800/85 space-y-2"><p>Rios da região: <strong>Rio Jequitinhonha</strong> e <strong>Rio Araçuaí</strong>. Atrativos levantados na região de Caçaratiba, cada um com o espaço da sua própria foto (sem foto repetida nem de outro lugar):</p><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"><div class="rounded-2xl border border-sand-300 bg-white overflow-hidden"><div class="h-24 bg-sand-200 flex items-center justify-center text-[11px] font-bold text-charcoal-800/60 px-3 text-center">📷 Foto própria deste lugar em breve</div><p class="p-2.5 text-xs font-extrabold text-charcoal-900">Cachoeira Rainha da Cordilheira</p></div><div class="rounded-2xl border border-sand-300 bg-white overflow-hidden"><div class="h-24 bg-sand-200 flex items-center justify-center text-[11px] font-bold text-charcoal-800/60 px-3 text-center">📷 Foto própria deste lugar em breve</div><p class="p-2.5 text-xs font-extrabold text-charcoal-900">Cachoeira Três Irmãs</p></div><div class="rounded-2xl border border-sand-300 bg-white overflow-hidden"><div class="h-24 bg-sand-200 flex items-center justify-center text-[11px] font-bold text-charcoal-800/60 px-3 text-center">📷 Foto própria deste lugar em breve</div><p class="p-2.5 text-xs font-extrabold text-charcoal-900">Cachoeira do Lago Verde</p></div><div class="rounded-2xl border border-sand-300 bg-white overflow-hidden"><div class="h-24 bg-sand-200 flex items-center justify-center text-[11px] font-bold text-charcoal-800/60 px-3 text-center">📷 Foto própria deste lugar em breve</div><p class="p-2.5 text-xs font-extrabold text-charcoal-900">Mandassaia</p></div><div class="rounded-2xl border border-sand-300 bg-white overflow-hidden"><div class="h-24 bg-sand-200 flex items-center justify-center text-[11px] font-bold text-charcoal-800/60 px-3 text-center">📷 Foto própria deste lugar em breve</div><p class="p-2.5 text-xs font-extrabold text-charcoal-900">Brejinho</p></div><div class="rounded-2xl border border-sand-300 bg-white overflow-hidden"><div class="h-24 bg-sand-200 flex items-center justify-center text-[11px] font-bold text-charcoal-800/60 px-3 text-center">📷 Foto própria deste lugar em breve</div><p class="p-2.5 text-xs font-extrabold text-charcoal-900">Cachoeira da Barra da Caiçara</p></div><div class="rounded-2xl border border-sand-300 bg-white overflow-hidden"><div class="h-24 bg-sand-200 flex items-center justify-center text-[11px] font-bold text-charcoal-800/60 px-3 text-center">📷 Foto própria deste lugar em breve</div><p class="p-2.5 text-xs font-extrabold text-charcoal-900">Cânion Lapa do Veado</p></div><div class="rounded-2xl border border-sand-300 bg-white overflow-hidden"><div class="h-24 bg-sand-200 flex items-center justify-center text-[11px] font-bold text-charcoal-800/60 px-3 text-center">📷 Foto própria deste lugar em breve</div><p class="p-2.5 text-xs font-extrabold text-charcoal-900">Pinturas rupestres</p></div><div class="rounded-2xl border border-sand-300 bg-white overflow-hidden"><div class="h-24 bg-sand-200 flex items-center justify-center text-[11px] font-bold text-charcoal-800/60 px-3 text-center">📷 Foto própria deste lugar em breve</div><p class="p-2.5 text-xs font-extrabold text-charcoal-900">Praião do Vale</p></div></div><p class="text-[11px]">O nome “Cachoeira da Caçara”, dito localmente, ainda não foi confirmado como a Cachoeira da Barra da Caiçara — por isso não misturamos os nomes.</p></div></details>
-        <details class="rounded-2xl border border-sand-300 bg-sand-50 p-3"><summary class="text-sm font-extrabold text-charcoal-900 cursor-pointer">🏥 Saúde (relato local, em conferência)</summary><div class="mt-2.5 text-xs text-charcoal-800/85 space-y-2"><ul class="list-disc pl-4 space-y-1"><li>Hospital público com emergência 24 horas; SAMU e ambulância.</li><li>Postos de saúde nas comunidades rurais, com vacinação e atendimento odontológico pelo SUS.</li><li>Farmácia Municipal (“Farmacinha”), com medicamentos gratuitos.</li><li>Pré-natal e acompanhamento de bebês pelo SUS; atendimento de idosos nas unidades.</li><li>Saúde mental com psicologia, psiquiatria e CAPS; fisioterapia, psicologia e fonoaudiologia pelo SUS e pela rede particular.</li><li>Transporte de pacientes para outras cidades e das comunidades rurais, pela Secretaria Municipal de Saúde.</li><li>Vigilância Sanitária e controle de doenças, como a dengue.</li></ul><p class="text-[11px]">Detalhes em conferência com a Secretaria Municipal de Saúde. Em emergência, ligue 192 (SAMU).</p></div></details>
-        <details class="rounded-2xl border border-sand-300 bg-sand-50 p-3"><summary class="text-sm font-extrabold text-charcoal-900 cursor-pointer">🎓 Educação (relato local, em conferência)</summary><div class="mt-2.5 text-xs text-charcoal-800/85 space-y-2"><ul class="list-disc pl-4 space-y-1"><li>Creches municipais e unidades do Proinfância; escolas municipais e estaduais, inclusive nas comunidades rurais.</li><li>Escola particular Mestra e escola de idiomas KNN (particulares, pagas); SENAI e faculdades EAD.</li><li>Educação de Jovens e Adultos (EJA); transporte escolar gratuito para a zona rural.</li><li>Biblioteca Pública Municipal Mestra Augusta; alimentação escolar gratuita.</li><li>Professores de apoio para alunos que precisam de acompanhamento; Educação Física nas escolas.</li></ul></div></details>
+        <details class="rounded-2xl border border-sand-300 bg-sand-50 p-3"><summary class="text-sm font-extrabold text-charcoal-900 cursor-pointer">🏞️ Rios e turismo</summary><div class="mt-2.5 text-xs text-charcoal-800/85 space-y-2"><p>Rios da região: <strong>Rio Jequitinhonha</strong> e <strong>Rio Araçuaí</strong>. Atrativos levantados na região de Caçaratiba, cada um com o espaço da sua própria foto (sem foto repetida nem de outro lugar):</p><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"><div class="rounded-2xl border border-sand-300 bg-white overflow-hidden"><div class="h-24 bg-sand-200 flex items-center justify-center text-[11px] font-bold text-charcoal-800/60 px-3 text-center">📷 Foto em breve</div><p class="p-2.5 text-xs font-extrabold text-charcoal-900">Cachoeira Rainha da Cordilheira</p></div><div class="rounded-2xl border border-sand-300 bg-white overflow-hidden"><div class="h-24 bg-sand-200 flex items-center justify-center text-[11px] font-bold text-charcoal-800/60 px-3 text-center">📷 Foto em breve</div><p class="p-2.5 text-xs font-extrabold text-charcoal-900">Cachoeira Três Irmãs</p></div><div class="rounded-2xl border border-sand-300 bg-white overflow-hidden"><div class="h-24 bg-sand-200 flex items-center justify-center text-[11px] font-bold text-charcoal-800/60 px-3 text-center">📷 Foto em breve</div><p class="p-2.5 text-xs font-extrabold text-charcoal-900">Cachoeira do Lago Verde</p></div><div class="rounded-2xl border border-sand-300 bg-white overflow-hidden"><div class="h-24 bg-sand-200 flex items-center justify-center text-[11px] font-bold text-charcoal-800/60 px-3 text-center">📷 Foto em breve</div><p class="p-2.5 text-xs font-extrabold text-charcoal-900">Mandassaia</p></div><div class="rounded-2xl border border-sand-300 bg-white overflow-hidden"><div class="h-24 bg-sand-200 flex items-center justify-center text-[11px] font-bold text-charcoal-800/60 px-3 text-center">📷 Foto em breve</div><p class="p-2.5 text-xs font-extrabold text-charcoal-900">Brejinho</p></div><div class="rounded-2xl border border-sand-300 bg-white overflow-hidden"><div class="h-24 bg-sand-200 flex items-center justify-center text-[11px] font-bold text-charcoal-800/60 px-3 text-center">📷 Foto em breve</div><p class="p-2.5 text-xs font-extrabold text-charcoal-900">Cachoeira da Barra da Caiçara</p></div><div class="rounded-2xl border border-sand-300 bg-white overflow-hidden"><div class="h-24 bg-sand-200 flex items-center justify-center text-[11px] font-bold text-charcoal-800/60 px-3 text-center">📷 Foto em breve</div><p class="p-2.5 text-xs font-extrabold text-charcoal-900">Cânion Lapa do Veado</p></div><div class="rounded-2xl border border-sand-300 bg-white overflow-hidden"><div class="h-24 bg-sand-200 flex items-center justify-center text-[11px] font-bold text-charcoal-800/60 px-3 text-center">📷 Foto em breve</div><p class="p-2.5 text-xs font-extrabold text-charcoal-900">Pinturas rupestres</p></div><div class="rounded-2xl border border-sand-300 bg-white overflow-hidden"><div class="h-24 bg-sand-200 flex items-center justify-center text-[11px] font-bold text-charcoal-800/60 px-3 text-center">📷 Foto em breve</div><p class="p-2.5 text-xs font-extrabold text-charcoal-900">Praião do Vale</p></div></div><p class="text-[11px]">O nome “Cachoeira da Caçara”, dito localmente, ainda não foi confirmado como a Cachoeira da Barra da Caiçara — por isso não misturamos os nomes.</p></div></details>
+        <details class="rounded-2xl border border-sand-300 bg-sand-50 p-3"><summary class="text-sm font-extrabold text-charcoal-900 cursor-pointer">🏥 Saúde (relato local, em conferência)</summary><div class="mt-2.5 text-xs text-charcoal-800/85 space-y-2"><ul class="list-disc pl-4 space-y-1"><li>Hospital público com emergência 24 horas; SAMU e ambulância.</li><li>Postos de saúde nas comunidades rurais, com vacinação e atendimento odontológico pelo SUS.</li><li>Farmácia Municipal (“Farmacinha”), com medicamentos gratuitos.</li><li>Pré-natal e acompanhamento de bebês pelo SUS; atendimento de idosos nas unidades.</li><li>Saúde mental com psicologia, psiquiatria e CAPS; fisioterapia e fonoaudiologia pelo SUS e pela rede particular.</li><li>Transporte de pacientes para outras cidades e das comunidades rurais, pela Secretaria Municipal de Saúde.</li><li>Vigilância Sanitária e controle de doenças, como a dengue.</li></ul><p class="text-[11px]">Detalhes em conferência com a Secretaria Municipal de Saúde. Em emergência, ligue 192 (SAMU).</p></div></details>
+        <details class="rounded-2xl border border-sand-300 bg-sand-50 p-3"><summary class="text-sm font-extrabold text-charcoal-900 cursor-pointer">🎓 Educação (relato local, em conferência)</summary><div class="mt-2.5 text-xs text-charcoal-800/85 space-y-2"><ul class="list-disc pl-4 space-y-1"><li>Creches municipais e unidades do Proinfância; escolas municipais e estaduais, inclusive nas comunidades rurais.</li><li>Escola Mestra e escola de idiomas KNN (particulares, pagas); SENAI e faculdades EAD.</li><li>Educação de Jovens e Adultos (EJA); transporte escolar gratuito para a zona rural.</li><li>Biblioteca Pública Municipal Mestra Augusta; alimentação escolar gratuita.</li><li>Professores de apoio para alunos que precisam de acompanhamento; Educação Física nas escolas.</li></ul></div></details>
         <p class="text-[11px] text-charcoal-800/70">Fontes para conferir: <a class="underline font-bold" href="https://cidades.ibge.gov.br/brasil/mg/turmalina" target="_blank" rel="noopener">IBGE</a> · <a class="underline font-bold" href="https://www.turmalina.mg.gov.br/" target="_blank" rel="noopener">Prefeitura de Turmalina</a> · <a class="underline font-bold" href="https://www.minasgerais.com.br/se-inspire/blog-daqui-de-minas/descubra-cacaratiba" target="_blank" rel="noopener">Turismo de Minas Gerais</a> · <a class="underline font-bold" href="https://www.ipatrimonio.org/turmalina-festa-do-bom-jesus-de-peixe-cru/" target="_blank" rel="noopener">iPatrimônio</a>. Achou algo errado? Avise na Central de Ajuda que a gente corrige.</p>
       </div>
     </section>
@@ -1999,7 +2001,7 @@
         <p class="text-xs sm:text-sm text-charcoal-800/85 mt-2 max-w-3xl">A cerâmica de barro é a cara do nosso Vale: bonecas, panelas, moringas e peças feitas à mão, uma a uma, pelas artesãs e artesãos das nossas cidades. Aqui no Portal, quem faz artesanato pode anunciar suas peças e quem quer comprar encontra direto com quem fez.</p>
         <div class="flex flex-wrap gap-2.5 mt-4">
           <button type="button" onclick="selectCategoryFilter('Artesanato de barro do Vale');document.getElementById('categorias-classificados').scrollIntoView({behavior:'smooth'})" class="px-4 py-2.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-extrabold transition">Ver artesanato anunciado</button>
-          <button type="button" onclick="openPublishModal('anuncio')" class="px-4 py-2.5 rounded-2xl bg-white border border-terracotta-500/40 text-terracotta-700 text-xs font-extrabold transition">Anunciar meu artesanato</button>
+          <button type="button" onclick="openPublishModal('anuncio')" class="px-4 py-2.5 rounded-2xl bg-white border border-terracotta-500/40 text-terracotta-700 text-xs font-extrabold transition">Anunciar meu artesanato<span class="portal-pago-selo">Pago</span></button>
         </div>
       </div>
     </section>
@@ -2036,7 +2038,7 @@
               <i class="fa-solid fa-layer-group mr-1.5 text-terracotta-500"></i>Ver todas as categorias
             </button>
             <button type="button" onclick="openPublishModal('anuncio')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">
-              <i class="fa-solid fa-plus mr-1.5"></i>Anunciar Agora
+              <i class="fa-solid fa-plus mr-1.5"></i>Anunciar Agora<span class="portal-pago-selo">Pago</span>
             </button>
           </div>
         </div>
@@ -2081,7 +2083,7 @@
               <div class="sm:col-span-2">
                 <button type="button" onclick="handleQuickSellingPublish()" class="w-full py-2.5 px-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-extrabold transition shadow flex items-center justify-center gap-1.5">
                   <i class="fa-solid fa-bolt"></i>
-                  <span>Publicar</span>
+                  <span>Publicar</span><span class="portal-pago-selo">Pago</span>
                 </button>
               </div>
             </div>
@@ -2138,7 +2140,7 @@
             Agenda de Eventos — <span class="city-name-label text-terracotta-600">Turmalina-MG</span>
           </h2>
           <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">
-            Programação isolada por cidade. Filtre por status e cadastre novos eventos para aprovação.
+            Eventos separados por cidade. Filtre pela situação ou cadastre um evento.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -2150,7 +2152,7 @@
             <option value="Encerrado">Encerrado</option>
           </select>
           <button type="button" onclick="openPublishModal('evento')" class="px-4 py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-xs font-bold transition">
-            <i class="fa-solid fa-calendar-plus mr-1.5"></i>Cadastrar Evento
+            <i class="fa-solid fa-calendar-plus mr-1.5"></i>Cadastrar Evento<span class="portal-pago-selo">Pago</span>
           </button>
         </div>
       </div>
@@ -2187,7 +2189,7 @@
               Onde Comer & Sair — <span class="city-name-label text-terracotta-600">Turmalina-MG</span>
             </h2>
             <p class="text-xs text-charcoal-800/80 mt-0.5">
-              Status calculado em tempo real pelo horário local com filtro <strong>Aberto agora</strong> e rota direta.
+              Veja quem está aberto agora pelo horário e toque para traçar a rota.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -2196,7 +2198,7 @@
               <span>Aberto agora</span>
             </label>
             <button type="button" onclick="openPublishModal('gastronomia')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition">
-              <i class="fa-solid fa-utensils mr-1.5"></i>Cadastrar Local
+              <i class="fa-solid fa-utensils mr-1.5"></i>Cadastrar Local<span class="portal-pago-selo">Pago</span>
             </button>
           </div>
         </div>
@@ -2214,7 +2216,7 @@
               <h3 class="font-display text-xl font-extrabold text-charcoal-900">Chamar Uber, Táxi ou Mototáxi</h3>
             </div>
             <button type="button" onclick="openPublishModal('mobilidade')" class="px-3 py-2 rounded-xl bg-charcoal-900 text-white text-xs font-bold hover:bg-terracotta-600 transition">
-              + Cadastrar Motorista
+              + Cadastrar Motorista<span class="portal-pago-selo">Pago</span>
             </button>
           </div>
           <p class="text-xs text-charcoal-800/75">
@@ -2231,7 +2233,7 @@
               <h3 class="font-display text-xl font-extrabold text-charcoal-900">Mecânicos, Borracharias & Guincho</h3>
             </div>
             <button type="button" onclick="openPublishModal('socorro')" class="px-3 py-2 rounded-xl bg-terracotta-500 text-white text-xs font-bold hover:bg-terracotta-600 transition">
-              + Cadastrar Socorro
+              + Cadastrar Socorro<span class="portal-pago-selo">Pago</span>
             </button>
           </div>
 
@@ -2294,7 +2296,7 @@
               </span>
               <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-2">Rankings Oficiais & Programa Melhor do Mês</h2>
               <p class="text-sand-200 text-xs sm:text-sm mt-1.5 max-w-2xl">
-                Níveis Bronze, Prata, Ouro, Platina, Esmeralda, Rubi, Diamante e Lenda do Vale. Trava de 30 dias contra trocas oportunistas de cidade.
+                Níveis Bronze, Prata, Ouro, Platina, Esmeralda, Rubi, Diamante e Lenda do Vale. A troca de cidade principal só pode ser feita a cada 30 dias.
               </p>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -2378,7 +2380,7 @@
           </span>
           <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-2">PRÊMIO PORTAL BR-367</h2>
           <p class="text-sand-100 text-xs sm:text-sm mt-1 max-w-2xl">
-            Estrutura completa para categorias, inscrições, regulamento, critérios de avaliação, votação, jurados, vencedores, certificados, divulgação e histórico de edições.
+            Categorias, inscrições, regulamento, votação, jurados, vencedores e certificados do prêmio.
           </p>
           <div class="mt-4 flex flex-wrap gap-2 text-xs font-bold">
             <button type="button" onclick="switchAwardTab('categorias')" class="award-tab-btn px-3.5 py-2 rounded-xl bg-white text-charcoal-900">Categorias & Critérios</button>
@@ -2399,12 +2401,25 @@
           <div>
             <h2 class="font-display text-2xl font-extrabold mt-2">Planos, Anúncios Avulsos, Pacotes Anuais & Carteira</h2>
             <p class="text-xs sm:text-sm text-sand-200 mt-1">
-              Pagamentos via InfinitePay (Pix e cartão).
+              Escolha como quer anunciar: avulso, plano ou pacote anual.
             </p>
           </div>
           <button type="button" onclick="openWhatsAppWithSubject('Quero anunciar no site.')" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-lg transition shrink-0">
             <i class="fa-brands fa-whatsapp mr-1.5 text-base"></i>Falar no WhatsApp (38) 99940-1269
           </button>
+        </div>
+
+        <!-- GRATIS-PAGO-CLARO-16-12: quadro Gratis x Pago -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" aria-label="O que é grátis e o que é pago">
+          <div class="bg-emerald-50 border border-emerald-600/40 rounded-3xl p-4 space-y-1.5">
+            <h3 class="font-display font-extrabold text-base text-charcoal-900">✅ Grátis pra todo mundo</h3>
+            <p class="text-xs sm:text-sm text-charcoal-800 leading-relaxed"><strong>Ver, curtir, compartilhar e seguir</strong> — sem pagar nada.</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-300 rounded-3xl p-4 space-y-1.5">
+            <h3 class="font-display font-extrabold text-base text-charcoal-900">💳 Pago pra postar</h3>
+            <p class="text-xs sm:text-sm text-charcoal-800 leading-relaxed"><strong>Story, evento, anúncio, classificado, gastronomia, motorista/socorro e aparecer no guia de empresas.</strong> Tudo que postar é pago.</p>
+          </div>
+          <p class="sm:col-span-2 text-[11px] text-charcoal-800/75 leading-snug">Pagou, sua publicação é liberada sem precisar da aprovação da dona. A confirmação automática do pagamento ainda está sendo preparada: por enquanto, pague na InfinitePay e envie o comprovante no WhatsApp do Portal.</p>
         </div>
 
         <!-- Anúncios Avulsos -->
@@ -2453,7 +2468,7 @@
               Operadoras: <strong>Vivo, Claro, TIM, Oi (se disponível), Algar e Outras</strong>. Liberada somente após integração e testes com fornecedor real.
             </p>
             <button type="button" onclick="openParticipantDashboard('recarga')" class="w-full py-2.5 rounded-xl bg-white border border-sand-300 hover:bg-sand-200 text-charcoal-900 text-xs font-bold transition">
-              Fluxo & Histórico de Recarga
+              Histórico de recargas
             </button>
           </div>
 
@@ -2462,10 +2477,10 @@
               <h4 class="font-display font-extrabold text-base text-charcoal-900">
                 <i class="fa-solid fa-shield-check text-emerald-700 mr-1.5"></i>InfinitePay
               </h4>
-              <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">API & Webhooks</span>
+              <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">Pagamento confirmado</span>
             </div>
             <p class="text-xs text-charcoal-800/80">
-              Confirmação no servidor via webhook antes de liberar planos, avulsos, créditos, impulsionamentos ou contribuições voluntárias. Credenciais protegidas no servidor.
+              O pagamento é confirmado antes de liberar planos, avulsos, créditos e destaques.
             </p>
             <button type="button" onclick="openMercadoPagoSandboxModal()" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">
               Pagar agora
@@ -2848,11 +2863,12 @@
       <div class="bg-terracotta-600 text-white p-5 flex items-center justify-between">
         <div>
           <h3 id="publish-modal-title" class="font-display font-extrabold text-lg">Publicar no PORTAL BR-367</h3>
-          <p class="text-[11px] text-sand-100">Envio para aprovação administrativa ou publicação imediata conforme permissão.</p>
+          <p class="text-[11px] text-sand-100">Preencha os dados da sua publicação.</p>
         </div>
         <button type="button" onclick="closeModal('publish-modal')" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form id="universal-publish-form" onsubmit="handleUniversalPublish(event)" class="p-5 sm:p-6 space-y-3 text-xs max-h-[82vh] overflow-y-auto">
+        <p class="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800"><span class="portal-pago-selo">Pago</span> Tudo que postar é pago: anúncio, classificado, evento, gastronomia, motorista e socorro.</p>
         <input type="hidden" id="pub-type" value="anuncio" />
         <input type="hidden" id="pub-edit-id" value="" />
 
@@ -2989,7 +3005,7 @@
               <input type="number" id="pub-passengers" min="0" placeholder="Ex: 4" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
             </div>
           </div>
-          <p class="text-[11px] text-charcoal-800/80">📷 Foto do veículo (opcional): use o campo <strong>Fotos</strong> logo abaixo.</p>
+          <p class="text-[11px] text-charcoal-800/80">📷 A foto do veículo é opcional e entra no campo <strong>Fotos</strong>, logo abaixo.</p>
           <div>
             <span class="font-bold text-charcoal-800 block mb-1">Possui CNH? *</span>
             <label class="inline-flex items-center gap-1.5 mr-4"><input type="radio" name="pub-has-cnh" value="Sim" /> Sim</label>
@@ -3089,6 +3105,7 @@
         <button type="button" onclick="closeModal('create-story-modal')"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form onsubmit="handleCreateStory(event)" class="p-5 space-y-3 text-xs">
+        <p class="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800"><span class="portal-pago-selo">Pago</span> Postar story é pago. Ver, curtir e compartilhar são grátis.</p>
         <div>
           <label class="font-bold text-charcoal-800 block mb-1">Foto ou Vídeo da Galeria *</label>
           <input type="file" id="story-media-file" accept="image/*,video/*" required class="w-full bg-sand-50 border border-sand-300 rounded-xl p-2" />
@@ -3163,7 +3180,7 @@
     <figure class="max-w-4xl w-full text-center">
       <img loading="lazy" decoding="async" id="monument-photo-img" src="" alt="Foto do monumento" class="w-full max-h-[82vh] object-contain rounded-2xl" />
       <figcaption id="monument-photo-caption" class="text-white text-sm font-bold mt-3"></figcaption>
-      <button type="button" class="mt-3 px-5 py-2.5 rounded-xl bg-white text-charcoal-900 text-xs font-extrabold">Fechar</button>
+      <button type="button" onclick="closeModal('monument-photo-modal')" class="mt-3 px-5 py-2.5 rounded-xl bg-white text-charcoal-900 text-xs font-extrabold">Fechar</button>
     </figure>
   </div>
 
@@ -3176,7 +3193,7 @@
           </div>
           <div>
             <h3 class="font-display font-extrabold text-base text-charcoal-900">Painel Administrativo Central</h3>
-            <p class="text-[11px] text-charcoal-800/75">Acesso restrito a Senaadellia0@gmail.com</p>
+            <p class="text-[11px] text-charcoal-800/75">Acesso restrito à administração do Portal.</p>
           </div>
         </div>
         <button type="button" onclick="closeModal('admin-login-modal')" class="w-8 h-8 rounded-full bg-sand-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
@@ -3187,7 +3204,7 @@
           <input type="email" id="admin-email-input" required value="Senaadellia0@gmail.com" class="w-full px-3.5 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold" />
         </div>
         <div>
-          <label class="font-bold text-charcoal-800 block mb-1">Chave de Segurança / Senha *</label>
+          <label class="font-bold text-charcoal-800 block mb-1">Senha *</label>
           <input type="password" id="admin-pass-input" required placeholder="Digite sua senha" class="w-full px-3.5 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
         </div>
         <button type="submit" class="w-full py-3 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white font-bold transition">
@@ -3414,7 +3431,7 @@
         legacy.classList.remove("hidden");
         if (generic) generic.classList.add("hidden");
         const statusEl = document.getElementById("conheca-cidade-status");
-        if (statusEl) statusEl.textContent = cityPageStatusText(page) + ". Conteúdo em conferência com moradores e fontes locais — nada aqui é inventado.";
+        if (statusEl) statusEl.textContent = cityPageStatusText(page) + "Conteúdo em conferência com moradores e fontes locais — nada aqui é inventado.";
         return;
       }
       if (legacy) legacy.classList.add("hidden");
@@ -3425,7 +3442,7 @@
       if (!box) return;
       box.innerHTML = `
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Conteúdo público gratuito</span>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Conheça a cidade</span>
           <h2 class="font-display text-2xl font-extrabold text-charcoal-900">📍 Conheça ${escapeHTML(cityName)}</h2>
           <p class="text-[11px] font-bold text-terracotta-700 mt-1">${escapeHTML(cityPageStatusText(page))}</p>
         </div>
@@ -3575,7 +3592,7 @@
         annualPack500: { price: 500, unusedDailyRule: "perde_no_dia" },
         annualPack700: { price: 700, eligibilityRule: "todas_categorias" },
         commercialPlans: {
-          Gratuito: { priceLabel: "R$ 0,00", benefits: "Perfil básico, listagem na cidade e interação gratuita para compradores." },
+          Gratuito: { priceLabel: "R$ 0,00", benefits: "Perfil básico e interação gratuita para compradores. Aparecer no guia de empresas é pago." },
           Básico: { priceLabel: "Consulte valores", benefits: "Mais anúncios ativos, Stories e suporte dedicado." },
           Profissional: { priceLabel: "Consulte valores", benefits: "Maior limite de anúncios, visibilidade regional e métricas." },
           Premium: { priceLabel: "Consulte valores", benefits: "Mais anúncios ativos, maior visibilidade, estatísticas avançadas, Selo Premium, prioridade em promoções, vitrine exclusiva, banners e ferramentas especiais." }
@@ -3595,7 +3612,7 @@
         mercadoPagoConfig: {
           mode: "sandbox",
           webhookConfirmedOnly: true,
-          note: "Credenciais mantidas exclusivamente no servidor; liberação apenas após confirmação de webhook."
+          note: "Liberação depois da confirmação do pagamento."
         },
         xpRules: {
           completeProfile: 50,
@@ -3972,7 +3989,7 @@
 
     window.openMonumentPhoto = function () {
       const cityInfo = getCityFullData(state.selectedCity);
-      if (!cityInfo.imageUrl) { showToast("Ainda não tem foto do monumento dessa cidade. Envia uma pra gente!"); return; }
+      if (!cityInfo.imageUrl) { showToast("Ainda não há foto do monumento desta cidade. Envie uma pra gente!"); return; }
       document.getElementById("monument-photo-img").src = cityInfo.imageUrl;
       document.getElementById("monument-photo-caption").textContent = cityInfo.monument + " — " + cityInfo.name;
       openModal("monument-photo-modal");
@@ -4257,7 +4274,7 @@
           <div class="w-16 h-16 rounded-full border-2 border-dashed border-terracotta-500 bg-sand-50 group-hover:bg-terracotta-500/10 flex items-center justify-center text-terracotta-600 transition">
             <i class="fa-solid fa-plus text-lg"></i>
           </div>
-          <span class="text-[11px] font-bold text-charcoal-900 max-w-[74px] truncate">Adicionar Story</span>
+          <span class="text-[11px] font-bold text-charcoal-900 max-w-[74px] truncate">Adicionar Story</span><span class="portal-pago-selo">Pago</span>
         </button>
       `;
 
@@ -5523,7 +5540,7 @@
       saveState(); updateParticipantTopbarUI();
       closeModal("participant-dashboard-modal");
       renderAllPortalSections();
-      showToast("Conta excluída. Obrigado por ter feito parte do Portal BR-367.");
+      showToast("Conta excluída. Agradecemos por ter feito parte do Portal BR-367.");
     };
 
     window.handleParticipantRegister = async function (e) {
@@ -5775,6 +5792,7 @@
               <input type="checkbox" id="edit-prof-public-whatsapp" ${p.publicWhatsapp ? "checked" : ""} class="mt-0.5" />
               <span class="text-xs">Mostrar meu WhatsApp no perfil público da empresa (pra cliente chamar direto)</span>
             </label>
+            <p class="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800"><span class="portal-pago-selo">Pago</span> Aparecer no guia de empresas é pago. Sem plano pago, seu perfil fica guardado e só entra no guia depois do pagamento.</p>
             <button type="submit" class="px-5 py-2.5 rounded-xl bg-terracotta-500 text-white font-bold">Salvar Perfil</button>
           </form>
         `;
@@ -6094,7 +6112,7 @@
         if (!hasCNH) { showToast("Informe se possui CNH (Sim ou Não).", "error"); return; }
         if (!serviceTypes.length) { showToast("Marque pelo menos um tipo de " + (type === "mobilidade" ? "transporte." : "serviço de socorro."), "error"); return; }
         if (!document.getElementById("pub-accept-terms").checked || !document.getElementById("pub-accept-privacy").checked) {
-          showToast("Aceite os Termos de Uso e a Política de Privacidade para cadastrar.", "error"); return;
+          showToast("Aceite os Termos de Uso e a Política de Privacidade para continuar.", "error"); return;
         }
         driverData = {
           vehicleType, vehicleModel, vehiclePlate,
@@ -6386,10 +6404,12 @@
           <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 space-y-1 text-xs">
             <strong>Pacote Anual R$ ${p500.price}/ano</strong>
             <p class="text-charcoal-800/80">1 anúncio novo por dia • Cada anúncio ativo por 30 dias • Até 365 publicações/ano • ${p500.unusedDailyRule === "acumula" ? "Se não publicar num dia, acumula para o dia seguinte." : "Se não publicar num dia, a regra ainda está em definição e será confirmada antes do lançamento."}</p>
+            <button type="button" onclick="openWhatsAppWithSubject('Quero o Pacote Anual de R$ 500.')" class="w-full py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-[11px] font-bold">Contratar</button>
           </div>
           <div class="p-4 rounded-2xl bg-sand-50 border border-ochre-500/50 space-y-1 text-xs">
             <strong>Pacote Anual R$ ${p700.price}/ano</strong>
             <p class="text-charcoal-800/80">Publicações legítimas ilimitadas • Sem limite diário • Cada anúncio ativo por 30 dias • Anti-spam • Elegibilidade: <strong>${p700.eligibilityRule === "todas_categorias" ? "Todas as categorias" : "Regras especiais empresas/imobiliárias/veículos"}</strong>.</p>
+            <button type="button" onclick="openWhatsAppWithSubject('Quero o Pacote Anual de R$ 700.')" class="w-full py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-[11px] font-bold">Contratar</button>
           </div>
         `;
       }
@@ -6406,6 +6426,7 @@
                   <span class="text-[10px] font-bold ${name === "Premium" ? "text-ochre-500" : "text-terracotta-600"}">${escapeHTML(cfg.priceLabel)}</span>
                 </div>
                 <p class="text-[11px] ${name === "Premium" ? "text-sand-200" : "text-charcoal-800/80"}">${escapeHTML(cfg.benefits)}</p>
+                ${name === "Gratuito" ? `<button type="button" onclick="openParticipantGate()" class="w-full py-1.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-[11px] font-bold">Criar conta grátis</button>` : `<button type="button" onclick="openWhatsAppWithSubject('Quero o plano ${escapeHTML(name)}.')" class="w-full py-1.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-[11px] font-bold">Contratar</button>`}
               </div>
             `).join("")}
           </div>
@@ -6516,7 +6537,7 @@
       } else if (t === "faq") {
         body.innerHTML =
           H("Perguntas Frequentes") +
-          P("<strong>Compradores pagam?</strong> Não. Ver anúncios, curtir, compartilhar e seguir é gratuito.") +
+          P("<strong>Compradores pagam?</strong> Não. Ver anúncios, curtir, compartilhar e seguir são grátis.") +
           P("<strong>Há comissão obrigatória na venda?</strong> Não. Contribuições voluntárias são opcionais.") +
           P("<strong>O que é pago?</strong> Publicar: anúncio, story, evento e demais publicações seguem os planos e valores mostrados na área de Planos do site.") +
           P("<strong>Posso anunciar em várias cidades?</strong> Cada conta anuncia na sua cidade principal. A troca de cidade segue a regra de prazo mostrada na sua conta.") +
@@ -6553,7 +6574,7 @@
           H("Política de Privacidade e LGPD") +
           P(`<strong>Controladora:</strong> Adellia Pinheiro Sena, responsável pelo Portal BR-367. CNPJ, endereço e encarregado de privacidade: <em>em aberto, a preencher</em>. Enquanto isso, o canal para falar de privacidade é a <strong>Central de Ajuda</strong> do site, assunto <strong>Privacidade e LGPD</strong>, ou o WhatsApp oficial do Portal.`) +
           H("Quais dados coletamos") + UL([
-            "Cadastro: nome, WhatsApp, cidade, bairro, tipo de conta e senha guardada de forma embaralhada (nunca a senha do jeito que você digitou).",
+            "Cadastro: nome, WhatsApp, cidade, bairro, tipo de conta e senha guardada com proteção (nunca do jeito que você digitou).",
             "Perfil e publicações: nome comercial, categoria, descrição, fotos e o conteúdo que você publica.",
             "Uso do site: cidade escolhida, curtidas, seguidores, chamados de ajuda, denúncias e registros de pagamento necessários para liberar o que foi contratado.",
             "Não pedimos CPF nem data de nascimento no cadastro principal. Não envie esses dados sem necessidade.",
@@ -6579,7 +6600,7 @@
           H("Tutoriais rápidos") +
           H("1. Escolher a cidade") + P("Toque no nome da cidade no topo do site e escolha a sua. O conteúdo muda para aquela cidade: anúncios, eventos, empresas e clima.") +
           H("2. Criar conta") + P("Toque em Entrar / Cadastrar, preencha nome, WhatsApp com DDD, cidade, bairro e uma senha com pelo menos 8 caracteres, com letra e número. Aceite os Termos e confirme. Guarde a senha: ela é sua chave de entrada.") +
-          H("3. Anunciar") + P("Entre na conta, toque em anunciar, escolha a categoria, coloque foto, título, descrição e preço verdadeiros. Publicar segue a regra de pagamento mostrada na tela. Você anuncia na sua cidade principal. Depois acompanhe, edite, pause ou renove em Minha Conta, Meus Anúncios.") +
+          H("3. Anunciar") + P("Entre na conta, toque em Anunciar, escolha a categoria, coloque foto, título, descrição e preço verdadeiros. Publicar segue a regra de pagamento mostrada na tela. Você anuncia na sua cidade principal. Depois acompanhe, edite, pause ou renove em Minha Conta, Meus Anúncios.") +
           H("4. Encontrar serviços") + P("Escolha a cidade, use a busca ou as categorias, e abra Empresas, Gastronomia, Transporte ou Socorro. Confira área atendida e horário, e confirme preço e disponibilidade direto com o prestador. Em emergência, ligue 190, 192, 193 ou 199.") +
           H("5. Denunciar") + P("Viu anúncio errado, golpe ou conteúdo proibido? Toque em Denunciar no conteúdo ou abra um chamado na Central de Ajuda, assunto Denúncia ou moderação, contando o que aconteceu. A administração analisa e pode pausar ou remover o conteúdo.");
       } else {
@@ -7077,7 +7098,7 @@
         document.getElementById("adm-recharge-enabled").checked = false;
         saveState();
         renderPricingAndCommercialSection();
-        showToast("Recarga continua Em breve: só ativa depois de fornecedor real integrado e testado.", "error");
+        showToast("Recarga continua em breve: só ativa depois de fornecedor real integrado e testado.", "error");
         return;
       }
       state.settings.rechargeConfig.enabled = want;
@@ -7268,7 +7289,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
           ${cards.map(([title, text]) => `<div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 space-y-1"><strong class="font-display text-sm">${escapeHTML(title)}</strong><p class="text-[11px] text-charcoal-800/80">${escapeHTML(text)}</p></div>`).join("")}
         </div>
-        <p class="text-[11px] text-charcoal-800/70">Tudo que postar no Portal é pago; curtir, compartilhar, seguir e ver são grátis. O impulsionamento hoje não tem prazo próprio: vale enquanto o anúncio estiver ativo.</p>`;
+        <p class="text-[11px] text-charcoal-800/70">O impulsionamento hoje não tem prazo próprio: vale enquanto o anúncio estiver ativo.</p>`;
     }
 
     // ----- Carteira: extrato, status, recusar/estornar -----
