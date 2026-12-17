@@ -8182,5 +8182,47 @@
       setInterval(applyMoon, 3600000);
     })();
   </script>
+
+  <script>
+    /* ABAS-NAO-FECHAM-17-12: aba que a pessoa abriu fica aberta
+       rolando pra cima/baixo e nas atualizacoes automaticas;
+       so fecha quando ela tocar pra fechar. */
+    (function () {
+      var KEY = "PORTAL_ABAS_ABERTAS";
+      var abertas = {};
+      try { abertas = JSON.parse(sessionStorage.getItem(KEY) || "{}") || {}; } catch (e) { abertas = {}; }
+      function salvar() { try { sessionStorage.setItem(KEY, JSON.stringify(abertas)); } catch (e) {} }
+      function chave(d) {
+        var sec = d.closest("section[id], [id]");
+        var sum = d.querySelector("summary");
+        var titulo = sum ? sum.textContent.replace(/\s+/g, " ").trim() : "";
+        return (sec ? sec.id : "") + "|" + titulo;
+      }
+      function reaplicar() {
+        document.querySelectorAll("details").forEach(function (d) {
+          if (abertas[chave(d)] && !d.open) d.open = true;
+        });
+      }
+      document.addEventListener("toggle", function (ev) {
+        var d = ev.target;
+        if (!d || d.tagName !== "DETAILS") return;
+        if (d.open) abertas[chave(d)] = 1; else delete abertas[chave(d)];
+        salvar();
+      }, true);
+      var agendado = false;
+      function observar() {
+        if (!document.body) return;
+        new MutationObserver(function () {
+          if (agendado) return;
+          agendado = true;
+          requestAnimationFrame(function () { agendado = false; reaplicar(); });
+        }).observe(document.body, { childList: true, subtree: true });
+        reaplicar();
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", observar);
+      } else { observar(); }
+    })();
+  </script>
 </body>
 </html>
