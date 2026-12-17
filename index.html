@@ -3366,8 +3366,9 @@
           </div>
 
           <div>
-            <label class="font-bold text-charcoal-800 block mb-1">Código de Indicação (Opcional)</label>
-            <input type="text" id="reg-referral-code" placeholder="Ex: BR367-1024" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" />
+            <label class="font-bold text-charcoal-800 block mb-1">Quem te indicou? (@ da pessoa, opcional)</label>
+            <input type="text" id="reg-referral-code" placeholder="Ex: @maria.loja" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" />
+            <p class="text-[11px] text-charcoal-800/70 mt-1">Se você entrou pelo link de alguém, já vem preenchido. Quem te indicou ganha 150 XP pelo seu cadastro.</p>
           </div>
 
           <label class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-sand-50 border border-sand-200 cursor-pointer">
@@ -3554,6 +3555,12 @@
           <label class="font-bold text-charcoal-800 block">Cidades onde atende (empresa, pode marcar várias)</label>
           <select id="pub-service-cities" multiple size="4" class="city-dropdown-target w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold"></select>
           <p class="text-[11px] text-charcoal-800/70">Pessoa comum publica só na cidade selecionada. Você quer publicar em outra cidade? Entre na cidade desejada para anunciar.</p>
+        </div>
+
+        <div>
+          <label for="pub-whatsapp" class="font-bold text-charcoal-800 block mb-1">Seu WhatsApp para pedidos *</label>
+          <input type="tel" id="pub-whatsapp" required placeholder="(38) 99999-9999" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+          <p class="text-[11px] text-charcoal-800/70 mt-1">É para esse número que o cliente chama ao clicar em Fazer pedido. Não aparece escrito no anúncio.</p>
         </div>
 
         <div>
@@ -3790,6 +3797,11 @@
         <div>
           <label class="font-bold text-charcoal-800 block mb-1">Cidade</label>
           <select id="story-city" class="city-dropdown-target w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select>
+        </div>
+        <div>
+          <label class="font-bold text-charcoal-800 block mb-1">Seu WhatsApp para pedidos *</label>
+          <input type="tel" id="story-whatsapp" required placeholder="(38) 99999-9999" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+          <p class="text-[11px] text-charcoal-800/70 mt-1">É para esse número que o cliente chama ao clicar em Fazer pedido no seu story.</p>
         </div>
         <button type="submit" class="w-full py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold">
           Publicar Story
@@ -4344,7 +4356,7 @@ const state = {
       legitimateUpdate: 15,
       validReview: 25,
       campaignJoin: 35,
-      activeReferral: 80
+      activeReferral: 150
     },
     xpLevels: JSON.parse(JSON.stringify(XP_LEVELS_DEFAULT))
   }
@@ -5165,7 +5177,9 @@ async function loadSupabaseAds() {
   state.reports = photos.concat((state.reports || []).filter((r) => !pids.has(r.id)));
   applyPortalFollowers(all);
   applyPortalInstalls(all);
+  window.__portalLastAdsAll = all;
   if (window.applyPortalReactions) window.applyPortalReactions(all);
+  if (window.applyPortalStoryContacts) window.applyPortalStoryContacts(all);
   window.traditionalEventPhotos = {};
   all.filter((a) => a._type === "traditional_event_photo" && a.title && a.url).forEach((a) => {
     window.traditionalEventPhotos[a.title] = a;
@@ -5614,6 +5628,7 @@ window.openCreateStoryModal = function() {
     showToast("Usu\xE1rio comum/comprador pode visualizar, curtir, compartilhar e denunciar Stories, mas n\xE3o publicar.", "error");
     return;
   }
+  const _sw = document.getElementById("story-whatsapp"); if (_sw && !_sw.value) _sw.value = state.currentParticipant.whatsapp || "";
   openModal("create-story-modal");
 };
 window.handleCreateStory = async function(e) {
@@ -5626,6 +5641,8 @@ window.handleCreateStory = async function(e) {
   const storyId = "st-" + Date.now();
   const charge = window.portalChargePublicationCredits("story", "Publicação de story", storyId);
   if (!charge.ok) { window.portalOpenBuyCredits(); return; }
+  const storyWhatsapp = (document.getElementById("story-whatsapp") && document.getElementById("story-whatsapp").value.trim()) || state.currentParticipant.whatsapp || "";
+  if (!window.portalValidWhatsApp(storyWhatsapp)) { showToast("Informe seu WhatsApp para pedidos, com DDD, ex.: (38) 99999-9999.", "error"); return; }
   const caption = document.getElementById("story-caption").value.trim();
   const city = document.getElementById("story-city").value || state.selectedCity;
   state.stories.unshift({
@@ -5633,6 +5650,8 @@ window.handleCreateStory = async function(e) {
     authorId: state.currentParticipant.id,
     authorName: state.currentParticipant.commercialName || `${state.currentParticipant.firstName} ${state.currentParticipant.lastName}`,
     authorAvatarUrl: state.currentParticipant.avatarUrl || "",
+    authorUsername: state.currentParticipant.username || "",
+    protectedPhone: storyWhatsapp,
     city,
     caption,
     mediaType: media[0].type,
@@ -5646,6 +5665,7 @@ window.handleCreateStory = async function(e) {
   awardLegitimateXP(state.currentParticipant, state.stories[0].xpAwarded, "Novo Story");
   saveState();
   supabaseStories("POST", { id: state.stories[0].id, author_name: state.stories[0].authorName, city: state.stories[0].city, caption: state.stories[0].caption, media_type: state.stories[0].mediaType, media_url: state.stories[0].mediaUrl, views: 0, likes: [] });
+  supabaseAds("POST", { id: "story-contact-" + state.stories[0].id, data: { _type: "portal_story_contact", id: "story-contact-" + state.stories[0].id, storyId: state.stories[0].id, authorId: state.stories[0].authorId, authorUsername: state.stories[0].authorUsername, protectedPhone: state.stories[0].protectedPhone, updatedAt: Date.now() } });
   closeModal("create-story-modal");
   e.target.reset();
   renderStoriesBar();
@@ -5748,7 +5768,8 @@ window.likeCurrentStory = function() {
 window.shareCurrentStory = function() {
   const story = getActiveCityStories()[activeStoryIndex];
   if (!story) return;
-  copyTextToClipboard(`Story de ${story.authorName} (${story.city}): ${story.caption}`, "Story");
+  const link = state.currentParticipant && window.portalReferralLink ? window.portalReferralLink(state.currentParticipant) : "";
+  copyTextToClipboard(`Story de ${story.authorName} (${story.city}): ${story.caption}` + (link ? `\nEntre e se cadastre no Portal BR-367 pelo meu link: ${link}` : ""), "Story");
 };
 window.deleteCurrentStory = function() {
   const story = getActiveCityStories()[activeStoryIndex];
@@ -6061,7 +6082,8 @@ window.handleQuickSellingPublish = function() {
   const price = Number(((_c = document.getElementById("quick-selling-price")) == null ? void 0 : _c.value) || 0);
   const authorId = ((_d = state.currentParticipant) == null ? void 0 : _d.id) || "admin";
   const authorName = state.currentParticipant ? state.currentParticipant.commercialName || `${state.currentParticipant.firstName} ${state.currentParticipant.lastName}` : "Administra\xE7\xE3o PORTAL BR-367";
-  const protectedPhone = ((_e = state.currentParticipant) == null ? void 0 : _e.whatsapp) || SUPPORT_WHATSAPP;
+  const protectedPhone = ((_e = state.currentParticipant) == null ? void 0 : _e.whatsapp) || "";
+  if (!window.portalValidWhatsApp(protectedPhone)) { showToast("Complete seu WhatsApp no cadastro para receber pedidos.", "error"); return; }
   state.ads.unshift({
     id: quickId,
     authorId,
@@ -6428,8 +6450,9 @@ window.portalValidWhatsApp = function(value) {
 window.sharePortalAd = async function(adId) {
   const ad = state.ads.find((a) => a.id === adId);
   if (!ad) return;
-  const url = location.origin + location.pathname + "?cidade=" + encodeURIComponent(ad.city) + "&anuncio=" + encodeURIComponent(ad.id);
-  const text = ad.title + " - " + ad.city + " no PORTAL BR-367";
+  const refU = state.currentParticipant && window.portalReferralUsername ? window.portalReferralUsername(state.currentParticipant) : "";
+  const url = location.origin + location.pathname + "?cidade=" + encodeURIComponent(ad.city) + "&anuncio=" + encodeURIComponent(ad.id) + (refU ? "&indicacao=" + encodeURIComponent("@" + refU) : "");
+  const text = ad.title + " - " + ad.city + " no PORTAL BR-367" + (refU ? ". Entre pelo meu link e faça seu cadastro!" : "");
   try {
     if (navigator.share) {
       await navigator.share({ title: text, text, url });
@@ -6499,7 +6522,7 @@ window.initiateProtectedAdvertiserContact = function(adId) {
   const targetPhone = rawPhone.startsWith("55") ? rawPhone : "55" + rawPhone;
   pushNotification("Novo interessado", `Interesse em "${ad.title}"`, `${state.currentParticipant.firstName} iniciou contato.`, ad.authorId);
   const adLink = location.origin + location.pathname + "?cidade=" + encodeURIComponent(ad.city) + "&anuncio=" + encodeURIComponent(ad.id);
-  const msg = encodeURIComponent(`Ol\xE1! Vi "${ad.title}" em ${ad.city} no PORTAL BR-367. An\xFAncio: ${adLink}`);
+  const msg = encodeURIComponent(`Ol\xE1! Vim pelo Portal BR-367. Vi "${ad.title}" em ${ad.city}. An\xFAncio: ${adLink}`);
   window.open(`https://wa.me/${targetPhone}?text=${msg}`, "_blank", "noopener");
 };
 window.toggleLikeAd = function(adId) {
@@ -6734,18 +6757,19 @@ function computeLevelFromXP(xp) {
   const progress = next ? Math.min(100, Math.round((xp - current.minXP) / Math.max(1, next.minXP - current.minXP) * 100)) : 100;
   return { ...current, nextLevel: next, progress };
 }
-function awardLegitimateXP(participant, points, reason) {
+function awardLegitimateXP(participant, points, reason, meta) {
   if (!participant || points <= 0 || participant.isCEO || participant.role === "ceo_equipe") return 0;
   if (!Array.isArray(participant.xpHistory)) participant.xpHistory = [];
   const caps = { "Novo Story": 3, "Perfil completo": 1 };
-  const cap = caps[reason] || (String(reason).startsWith("Indica\xE7\xE3o ativa") ? 5 : 5);
+  const cap = caps[reason] || (String(reason).startsWith("Indica\xE7\xE3o") ? 10 : 5); /* INDICACAO-150XP-17-12 */
   const today = /* @__PURE__ */ new Date();
   today.setHours(0, 0, 0, 0);
-  const sameToday = participant.xpHistory.filter((h) => Number(h.timestamp) >= today.getTime() && (h.reason === reason || String(reason).startsWith("Indica\xE7\xE3o ativa") && String(h.reason).startsWith("Indica\xE7\xE3o ativa"))).length;
+  if (meta && meta.refId && participant.xpHistory.some((h) => h.refId === meta.refId)) return 0;
+  const sameToday = participant.xpHistory.filter((h) => Number(h.timestamp) >= today.getTime() && (h.reason === reason || String(reason).startsWith("Indica\xE7\xE3o") && String(h.reason).startsWith("Indica\xE7\xE3o"))).length;
   if (sameToday >= cap) return 0;
   const xpAntes = Number(participant.xp || 0);
   participant.xp = xpAntes + Number(points);
-  participant.xpHistory.unshift({ points, reason, timestamp: Date.now() });
+  participant.xpHistory.unshift({ points, reason, timestamp: Date.now(), ...(meta && meta.refId ? { refId: meta.refId } : {}) });
   if (window.portalMaybeAnnounceLevelUp) window.portalMaybeAnnounceLevelUp(participant, xpAntes);
   pushNotification("Conquista de XP", `+${points} XP conquistados`, reason, participant.id, { sectionId: "rankings-melhor-mes" });
   return points;
@@ -6904,6 +6928,95 @@ window.adminResetParticipantPassword=async function(id){
   if(typeof logAdminAction==="function")logAdminAction("Recuperação de conta","Senha redefinida pelo ADM para @"+(p.username||"sem-@")+" ("+p.id+"), identidade conferida pelo WhatsApp cadastrado.");
   showToast("Conta recuperada: senha redefinida. Passe a senha temporária só pelo WhatsApp cadastrado.");
 };
+
+/* INDICACAO-150XP-17-12: compartilhar -> cadastro novo = +150 XP, máx. 10/dia */
+window.portalReferralUsername = function(p) {
+  if (!p || p.isCEO || p.role === "ceo_equipe") return "";
+  return window.portalNormalizeUsername(p.username || "");
+};
+window.portalReferralLink = function(p) {
+  const u = window.portalReferralUsername(p);
+  if (!u) return "";
+  const cidade = (typeof state !== "undefined" && state.selectedCity) || p.city || "Turmalina-MG";
+  return location.origin + location.pathname + "?cidade=" + encodeURIComponent(cidade) + "&indicacao=" + encodeURIComponent("@" + u);
+};
+window.portalReferralShareText = function(p) {
+  return "Conheça o Portal BR-367, o portal do Vale do Jequitinhonha! Entre pelo meu link e faça seu cadastro: " + window.portalReferralLink(p);
+};
+window.portalShareReferral = async function() {
+  const p = state.currentParticipant;
+  if (!p) { openParticipantGate(); return; }
+  if (!window.portalReferralUsername(p)) { showToast("Conta CEO/Equipe não ganha XP de indicação.", "error"); return; }
+  const url = window.portalReferralLink(p);
+  const text = "Conheça o Portal BR-367, o portal do Vale do Jequitinhonha! Entre pelo meu link e faça seu cadastro.";
+  try {
+    if (navigator.share) { await navigator.share({ title: "Portal BR-367", text, url }); return; }
+    throw new Error("sem share");
+  } catch (e) {
+    if (e && e.name === "AbortError") return;
+    try { await navigator.clipboard.writeText(text + "\n" + url); showToast("Link de indicação copiado! Quem se cadastrar por ele te dá 150 XP."); }
+    catch (_) { copyTextToClipboard(url, "Link de indicação"); }
+  }
+};
+window.portalCopyReferralLink = async function() {
+  const p = state.currentParticipant;
+  if (!p || !window.portalReferralUsername(p)) { showToast("Entre na sua conta para copiar seu link de indicação.", "error"); return; }
+  const url = window.portalReferralLink(p);
+  try { await navigator.clipboard.writeText(url); showToast("Link de indicação copiado!"); }
+  catch (_) { copyTextToClipboard(url, "Link de indicação"); }
+};
+window.portalReferralBoxHTML = function(p) {
+  const u = window.portalReferralUsername(p);
+  if (!u) return "";
+  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const premiadasHoje = (p.xpHistory || []).filter((h) => Number(h.timestamp) >= hoje.getTime() && String(h.reason || "").startsWith("Indicação")).length;
+  return `<div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 space-y-2">
+    <p class="font-display font-extrabold text-sm text-charcoal-900">🎁 Indique e ganhe 150 XP</p>
+    <p class="text-[11px] text-charcoal-800/80">Compartilhe seu link: quando a pessoa entrar e <strong>se cadastrar</strong> por ele, você ganha <strong>150 XP</strong>. Máximo de <strong>10 indicações premiadas por dia</strong> (hoje: ${premiadasHoje}/10). Só compartilhar, sem cadastro, não dá XP.</p>
+    <p class="text-[11px] break-all bg-white border border-amber-200 rounded-xl px-3 py-2 font-semibold text-charcoal-800">${escapeHTML(window.portalReferralLink(p))}</p>
+    <div class="flex flex-wrap gap-2">
+      <button type="button" onclick="portalShareReferral()" class="px-3.5 py-2 rounded-xl bg-terracotta-500 text-white text-xs font-extrabold">Compartilhar meu link</button>
+      <button type="button" onclick="portalCopyReferralLink()" class="px-3.5 py-2 rounded-xl bg-white border border-sand-300 text-xs font-extrabold text-charcoal-800">Copiar link</button>
+    </div>
+  </div>`;
+};
+window.portalApplyReferralFromUrl = function() {
+  let ref = "";
+  try { const q = new URLSearchParams(location.search); ref = q.get("indicacao") || q.get("ref") || ""; } catch (e) {}
+  if (ref) { try { localStorage.setItem("PORTAL_BR367_REFERRAL", ref); } catch (e) {} }
+  if (!ref) { try { ref = localStorage.getItem("PORTAL_BR367_REFERRAL") || ""; } catch (e) {} }
+  if (!ref) return;
+  const input = document.getElementById("reg-referral-code");
+  if (input && !input.value) input.value = ref;
+  if (ref && !state.currentParticipant && new URLSearchParams(location.search).get("indicacao")) {
+    openModal("participant-auth-modal"); switchAuthMode("register");
+    showToast("Você entrou por indicação! Faça seu cadastro no Portal BR-367.");
+  }
+};
+window.portalAwardReferralForNewUser = async function(user, referralRaw) {
+  const raw = String(referralRaw || "").trim();
+  if (!raw || !user) return 0;
+  const refUsername = window.portalNormalizeUsername(raw);
+  const refCode = raw.toUpperCase();
+  let ref = (state.participants || []).find((p) => window.portalNormalizeUsername(p.username) === refUsername || String(p.referralCode || "").toUpperCase() === refCode);
+  if (!ref && window.portalRemoteParticipants) {
+    const remote = await window.portalRemoteParticipants();
+    ref = remote.find((p) => window.portalNormalizeUsername(p.username) === refUsername || String(p.referralCode || "").toUpperCase() === refCode);
+    if (ref && !(state.participants || []).some((p) => p.id === ref.id)) state.participants.push(ref);
+  }
+  if (!ref) return 0;
+  /* sem autoindicação: mesmo @, WhatsApp ou CPF */
+  if (ref.id === user.id || window.portalNormalizeUsername(ref.username) === window.portalNormalizeUsername(user.username)) return 0;
+  if (window.portalNormalizeWhatsApp(ref.phoneDigits || ref.whatsapp) === window.portalNormalizeWhatsApp(user.phoneDigits || user.whatsapp)) return 0;
+  if (user.cpfHash && ref.cpfHash && user.cpfHash === ref.cpfHash) return 0;
+  user.referredById = ref.id;
+  user.referredByUsername = window.portalNormalizeUsername(ref.username);
+  const nome = ((user.firstName || "") + " " + (user.lastName || "")).trim() || ("@" + user.username);
+  const awarded = awardLegitimateXP(ref, 150, "Indicação: " + nome + " se cadastrou pelo seu link", { refId: "referral:" + user.id });
+  user.referralXpAwarded = awarded > 0;
+  if (awarded > 0 && window.syncParticipantRecord) syncParticipantRecord(ref);
+  return awarded;
+};
 window.handleParticipantRegister = async function(e) {
   e.preventDefault();
   const firstName = document.getElementById("reg-first-name").value.trim();
@@ -6914,7 +7027,7 @@ window.handleParticipantRegister = async function(e) {
   const role = document.getElementById("reg-role").value;
   const password = document.getElementById("reg-password").value;
   const neighborhood = document.getElementById("reg-neighborhood").value;
-  const referralCode = document.getElementById("reg-referral-code").value.trim().toUpperCase();
+  const referralCode = document.getElementById("reg-referral-code").value.trim();
   const username = window.portalNormalizeUsername(document.getElementById("reg-username").value);
   const cpfRaw = document.getElementById("reg-cpf").value.trim();
   const companyAddress = document.getElementById("reg-company-address").value.trim();
@@ -6979,10 +7092,7 @@ window.handleParticipantRegister = async function(e) {
     status: "ativo",
     createdAt: Date.now()
   };
-  if (referralCode) {
-    const ref = state.participants.find((p) => p.referralCode === referralCode && p.phoneDigits !== phoneDigits);
-    if (ref) awardLegitimateXP(ref, state.settings.xpRules.activeReferral, `Indica\xE7\xE3o ativa: ${firstName}`);
-  }
+  if (referralCode && window.portalAwardReferralForNewUser) await window.portalAwardReferralForNewUser(user, referralCode);
   if (window.portalGrantWelcomeCredits) window.portalGrantWelcomeCredits(user);
   if (window.portalBaselineXpLevel) window.portalBaselineXpLevel(user);
   state.participants.push(user);
@@ -6993,6 +7103,7 @@ window.handleParticipantRegister = async function(e) {
   updateParticipantTopbarUI();
   closeModal("participant-auth-modal");
   renderAllPortalSections();
+  try { localStorage.removeItem("PORTAL_BR367_REFERRAL"); } catch (e) {}
   showToast(`Cadastro conclu\xEDdo, ${firstName}! Você ganhou ${Number(user.welcomeCreditsAmount || 0)} créditos de boas-vindas.`);
 };
 window.handleParticipantLogin = async function(e) {
@@ -7118,7 +7229,7 @@ window.switchParticipantTab = function(tab) {
             <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-2">
               <div class="flex justify-between font-bold"><span>Progresso: ${lvl.nextLevel ? lvl.nextLevel.name : "M\xE1ximo"}</span><span>${lvl.progress}%</span></div>
               <div class="w-full h-2.5 bg-sand-200 rounded-full overflow-hidden"><div class="h-full bg-terracotta-500" style="width:${lvl.progress}%"></div></div>
-              <p class="text-[11px] text-charcoal-800/75">C\xF3digo de indica\xE7\xE3o: <strong>${escapeHTML(p.referralCode)}</strong></p>
+              ${window.portalReferralBoxHTML ? window.portalReferralBoxHTML(p) : ""}
             </div>
             ${window.portalXpScaleHTML(p)}
             ${xpStatementHTML(p)}
@@ -7535,6 +7646,7 @@ window.openPublishModal = function(type = "anuncio") {
   document.getElementById("pub-edit-id").value = "";
   if (type === "anuncio") renderPubSpecificFields();
   document.getElementById("pub-city").value = state.selectedCity;
+  const _pw = document.getElementById("pub-whatsapp"); if (_pw && state.currentParticipant && !_pw.value) _pw.value = state.currentParticipant.whatsapp || "";
   const reachP = state.currentParticipant;
   const reachOriginEl = document.getElementById("pub-reach-origin");
   if (reachOriginEl) reachOriginEl.textContent = reachP ? "Cidade de origem: " + window.portalOriginCity(reachP) + " • Cidade selecionada: " + state.selectedCity : "";
@@ -7572,7 +7684,8 @@ window.__portalUniversalPublishInner = async function(e) {
   const photos = photosData.map((p) => p.url);
   const authorId = ((_a = state.currentParticipant) == null ? void 0 : _a.id) || "admin";
   const authorName = state.currentParticipant ? state.currentParticipant.commercialName || `${state.currentParticipant.firstName} ${state.currentParticipant.lastName}` : "Administra\xE7\xE3o PORTAL BR-367";
-  const protectedPhone = ((_b = state.currentParticipant) == null ? void 0 : _b.whatsapp) || SUPPORT_WHATSAPP;
+  const protectedPhone = (document.getElementById("pub-whatsapp") && document.getElementById("pub-whatsapp").value.trim()) || ((_b = state.currentParticipant) == null ? void 0 : _b.whatsapp) || "";
+  if (!window.portalValidWhatsApp(protectedPhone)) { showToast("Informe seu WhatsApp para pedidos, com DDD, ex.: (38) 99999-9999.", "error"); return; }
   const initialStatus = "aprovado";
   let driverData = null;
   if (type === "mobilidade" || type === "socorro") {
@@ -8808,7 +8921,7 @@ function renderXpHowItWorks() {
   const box = document.getElementById("xp-how-it-works");
   if (!box) return;
   const r = state.settings.xpRules || {};
-  const active = [["Completar o perfil", r.completeProfile], ["Publicar anúncio, story ou evento aprovado", r.approvedAd], ["Publicar um Story", 15], ["Atualização legítima de anúncio", r.legitimateUpdate], ["Indica\xE7\xE3o ativa de novo participante", r.activeReferral]];
+  const active = [["Completar o perfil", r.completeProfile], ["Publicar anúncio, story ou evento aprovado", r.approvedAd], ["Publicar um Story", 15], ["Atualização legítima de anúncio", r.legitimateUpdate], ["Indica\xE7\xE3o: pessoa se cadastrou pelo seu link", 150]];
   const planned = [["Confirmar o WhatsApp", r.confirmWhatsApp], ["Avalia\xE7\xE3o v\xE1lida", r.validReview], ["Participar de campanha", r.campaignJoin]];
   const levels = window.portalXpScale();
   box.innerHTML = `
@@ -8818,7 +8931,7 @@ function renderXpHowItWorks() {
             <div>
               <p class="font-bold mb-1">A\xE7\xF5es que j\xE1 pontuam hoje</p>
               <ul class="space-y-1">${active.map(([label, pts]) => `<li class="flex justify-between gap-2"><span>${escapeHTML(label)}</span><strong class="text-terracotta-600">+${Number(pts || 0)} XP</strong></li>`).join("")}</ul>
-              <p class="text-[11px] text-charcoal-800/70 mt-2">Vale para usuário comum, vendedor, profissional e empresa. Limite por dia contra repeti\xE7\xE3o: Story at\xE9 3 por dia, publicação e indica\xE7\xE3o at\xE9 5 por dia. Curtir, ver e compartilhar n\xE3o d\xE3o XP. Conta CEO/Equipe n\xE3o ganha XP e fica fora do ranking.</p>
+              <p class="text-[11px] text-charcoal-800/70 mt-2">Vale para usuário comum, vendedor, profissional e empresa. Limite por dia contra repeti\xE7\xE3o: Story at\xE9 3 por dia, publicação at\xE9 5 por dia e indica\xE7\xE3o premiada at\xE9 10 cadastros por dia. Curtir, ver e só compartilhar n\xE3o d\xE3o XP: a indica\xE7\xE3o só pontua quando a pessoa entra pelo seu link e se cadastra. Conta CEO/Equipe n\xE3o ganha XP e fica fora do ranking.</p>
             </div>
             <div>
               <p class="font-bold mb-1">Previsto no c\xF3digo, ainda n\xE3o ativado</p>
@@ -9320,6 +9433,7 @@ window.addEventListener("DOMContentLoaded", () => {
   window.__portalMainReady = true;
   passo(renderAllPortalSections);
   passo(() => window.portalOpenSharedAdFromUrl());
+  passo(() => { if (window.portalApplyReferralFromUrl) window.portalApplyReferralFromUrl(); });
 });
 </script>
 
@@ -9617,6 +9731,13 @@ window.addEventListener("DOMContentLoaded", () => {
         var bar = document.getElementById("story-reaction-bar");
         if (bar && story) bar.innerHTML = window.portalReactionBarHTML(story, "story");
       };
+      window.applyPortalStoryContacts = function (all) {
+        (all || []).filter(function (a) { return a._type === "portal_story_contact" && a.storyId; }).forEach(function (a) {
+          var st = (state.stories || []).find(function (x) { return x.id === a.storyId; });
+          if (st) { st.protectedPhone = a.protectedPhone || st.protectedPhone; st.authorId = a.authorId || st.authorId; st.authorUsername = a.authorUsername || st.authorUsername; }
+        });
+      };
+      if (window.__portalLastAdsAll) window.applyPortalStoryContacts(window.__portalLastAdsAll);
       window.applyPortalReactions = function (all) {
         (all || []).filter(function (a) { return a._type === "portal_reaction" && a.targetId && a.userId; })
           .sort(function (a, b) { return Number(a.updatedAt || 0) - Number(b.updatedAt || 0); })
@@ -9651,8 +9772,8 @@ window.addEventListener("DOMContentLoaded", () => {
         var phone = (owner && owner.whatsapp) || ad.protectedPhone || "";
         var link = location.origin + location.pathname + "?cidade=" + encodeURIComponent(ad.city || "") + "&anuncio=" + encodeURIComponent(ad.id);
         var msg = tipo === "disponivel"
-          ? "Olá! Vi seu anúncio \"" + ad.title + "\" (" + (ad.city || "") + ") no Portal BR-367. Esse item ainda está disponível? " + link
-          : "Olá! Vi seu anúncio no Portal BR-367. Esse item ainda está disponível? Quero fazer um pedido: \"" + ad.title + "\" (" + (ad.city || "") + "). " + link;
+          ? "Olá! Vim pelo Portal BR-367. Vi seu anúncio \"" + ad.title + "\" (" + (ad.city || "") + "). Esse item ainda está disponível? " + link
+          : "Olá! Vim pelo Portal BR-367. Esse item ainda está disponível? Quero fazer um pedido: \"" + ad.title + "\" (" + (ad.city || "") + "). " + link;
         try { pushNotification("Novo pedido", "Pedido em \"" + ad.title + "\"", state.currentParticipant.firstName + " quer fazer um pedido.", ad.authorId); } catch (e) {}
         openOrder(phone, msg);
       };
@@ -9666,8 +9787,8 @@ window.addEventListener("DOMContentLoaded", () => {
         var phone = (owner && owner.whatsapp) || story.protectedPhone || "";
         var item = story.caption || ("story de " + (story.authorName || ""));
         var msg = tipo === "disponivel"
-          ? "Olá! Vi seu story no Portal BR-367 (" + (story.city || "") + "): \"" + item + "\". Esse item ainda está disponível?"
-          : "Olá! Vi seu story no Portal BR-367. Esse item ainda está disponível? Quero fazer um pedido: \"" + item + "\" (" + (story.city || "") + ").";
+          ? "Olá! Vim pelo Portal BR-367. Vi seu story (" + (story.city || "") + "): \"" + item + "\". Esse item ainda está disponível?"
+          : "Olá! Vim pelo Portal BR-367. Esse item ainda está disponível? Quero fazer um pedido: \"" + item + "\" (" + (story.city || "") + ").";
         openOrder(phone, msg);
       };
     })();
