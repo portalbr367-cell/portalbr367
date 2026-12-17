@@ -4636,6 +4636,42 @@
       if (window.renderFollowPortalButton) window.renderFollowPortalButton();
       if (window.renderWhatsAppAlertButton) window.renderWhatsAppAlertButton();
     }
+    /* CONTADOR-INSTALACOES-17-12: quantas pessoas instalaram o
+       aplicativo, pra dona ver no admin. Registro sincronizado na
+       mesma tabela ads (_type portal_app_install), um por aparelho;
+       se a mesma conta aparecer em outro registro, conta uma vez so.
+       Comeca a contar daqui: instalacao antiga nao entra. */
+    window.portalInstallsTotal = 0;
+    function applyPortalInstalls(rows) {
+      const parent = new Map();
+      const find = (x) => { if (!parent.has(x)) parent.set(x, x); let r = x; while (parent.get(r) !== r) r = parent.get(r); while (parent.get(x) !== r) { const n = parent.get(x); parent.set(x, r); x = n; } return r; };
+      const union = (a, b) => { const ra = find(a), rb = find(b); if (ra !== rb) parent.set(ra, rb); };
+      const nodes = [];
+      rows.forEach((d) => {
+        if (!d || d._type !== "portal_app_install") return;
+        const dev = d.deviceId ? "aparelho-" + d.deviceId : "";
+        const conta = d.accountKey || "";
+        if (!dev && !conta) return;
+        if (dev) nodes.push(dev);
+        if (conta) nodes.push(conta);
+        if (dev && conta) union(dev, conta);
+        else find(dev || conta);
+      });
+      window.portalInstallsTotal = new Set(nodes.map(find)).size;
+    }
+    window.portalRecordAppInstall = function (source) {
+      try {
+        const deviceId = window.portalFollowDeviceId();
+        const accountKey = window.portalFollowKey ? window.portalFollowKey() : "";
+        const sig = deviceId + "|" + accountKey;
+        const last = JSON.parse(localStorage.getItem("PORTAL_BR367_INSTALL_SENT") || "null");
+        if (last && last.sig === sig && Date.now() - last.at < 12 * 3600 * 1000) return;
+        let installedAt = Number(localStorage.getItem("PORTAL_BR367_INSTALLED_AT") || 0);
+        if (!installedAt) { installedAt = Date.now(); localStorage.setItem("PORTAL_BR367_INSTALLED_AT", String(installedAt)); }
+        localStorage.setItem("PORTAL_BR367_INSTALL_SENT", JSON.stringify({ sig, at: Date.now() }));
+        supabaseAds("POST", { id: "install-" + deviceId, data: { _type: "portal_app_install", id: "install-" + deviceId, deviceId, accountKey, city: (state.currentParticipant && state.currentParticipant.city) || state.selectedCity, source: source || "", installedAt, updatedAt: Date.now() } });
+      } catch (e) {}
+    };
     /* ALMOCAR-LANCHE-TROCA-16-12: um botao so trocando pelo horario,
        como um relogio — de dia (5h-17h59) "Onde almocar", do entardecer/noite
        "Pedir um lanche/pizza" no mesmo lugar. Roda ao abrir e a cada
@@ -4668,6 +4704,7 @@
       const pids = new Set(photos.map((a) => a.id));
       state.reports = photos.concat((state.reports || []).filter((r) => !pids.has(r.id)));
       applyPortalFollowers(all);
+      applyPortalInstalls(all); /* CONTADOR-INSTALACOES-17-12 */
       window.traditionalEventPhotos = {}; all.filter((a) => a._type === "traditional_event_photo" && a.title && a.url).forEach((a) => { window.traditionalEventPhotos[a.title] = a; }); /* TOPO-SEGUIDORES-STORIES-16-12 */
       [["portal_event", "events", "evento"], ["portal_food", "foodPlaces", "gastronomia"], ["portal_mobility", "mobilityDrivers", "mobilidade"], ["portal_emergency", "emergencyProviders", "socorro"]].forEach(([type, key, kind]) => {
         const remoteItems = all.filter((a) => a._type === type).map((a) => { const { _type, ...item } = a; return item; });
@@ -6686,8 +6723,12 @@
 
     window.triggerInstallApp = function () {
       if (state.deferredInstallPrompt) {
-        state.deferredInstallPrompt.prompt();
+        const promptEvent = state.deferredInstallPrompt;
         state.deferredInstallPrompt = null;
+        promptEvent.prompt();
+        if (promptEvent.userChoice) promptEvent.userChoice.then((choice) => {
+          if (choice && choice.outcome === "accepted" && window.portalRecordAppInstall) window.portalRecordAppInstall("instalacao-aceita");
+        }).catch(() => {});
       } else {
         showToast("Para instalar o PORTAL BR-367 no celular, toque em Compartilhar / Menu do navegador e selecione 'Adicionar à tela inicial'.");
       }
@@ -6697,6 +6738,12 @@
       e.preventDefault();
       state.deferredInstallPrompt = e;
     });
+    /* CONTADOR-INSTALACOES-17-12: instalou de verdade ou abriu pelo
+       aplicativo instalado conta uma vez por aparelho/conta. */
+    window.addEventListener("appinstalled", () => { if (window.portalRecordAppInstall) window.portalRecordAppInstall("instalacao-aceita"); });
+    if ((window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true) {
+      if (window.portalRecordAppInstall) window.portalRecordAppInstall("abertura-instalado");
+    }
 
     // ==================== 10. FORMULÁRIO UNIVERSAL DE PUBLICAÇÃO ====================
     window.openPublishModal = function (type = "anuncio") {
@@ -7403,7 +7450,9 @@
             <div class="p-4 rounded-2xl bg-white border border-sand-300"><span class="text-[10px] uppercase text-charcoal-800/60">Anúncios</span><p class="font-display font-extrabold text-2xl mt-1">${state.ads.length}</p></div>
             <div class="p-4 rounded-2xl bg-white border border-sand-300"><span class="text-[10px] uppercase text-charcoal-800/60">Stories</span><p class="font-display font-extrabold text-2xl mt-1">${state.stories.length}</p></div>
             <div class="p-4 rounded-2xl bg-white border border-sand-300"><span class="text-[10px] uppercase text-charcoal-800/60">Chamados</span><p class="font-display font-extrabold text-2xl mt-1">${state.tickets.length}</p></div>
+            <div class="p-4 rounded-2xl bg-white border border-sand-300"><span class="text-[10px] uppercase text-charcoal-800/60">📲 Aplicativo instalado</span><p class="font-display font-extrabold text-2xl mt-1">${(window.portalInstallsTotal || 0).toLocaleString("pt-BR")} <span class="text-sm">${(window.portalInstallsTotal || 0) === 1 ? "pessoa" : "pessoas"}</span></p></div>
           </div>
+          <p class="text-[11px] text-charcoal-800/70 mt-2">Aplicativo instalado: contando a partir de 17/12/2026, uma vez por pessoa/aparelho. Quem instalou antes disso entra na conta quando abrir o aplicativo de novo.</p>
         `;
       } else if (mod === "usuarios") {
         let list = [...state.participants];
