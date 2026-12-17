@@ -1882,32 +1882,50 @@
     #portal-search-title { color: #9E422B !important; }
     html.portal-dark #portal-search-title { color: #FFB25E !important; }
 
-    /* BUSCA-SEM-FUNDO-17-12: atalhos quebram em linhas arrumadas no
-       celular. A rolagem de lado cortava o selo AGORA e deixava meio
-       botao na borda no aparelho da dona; em linhas, todo atalho aparece
-       inteiro, "Aberto agora" e almoçar/lanche com AGORA inclusive. */
+    /* ATALHOS-UMA-LINHA-17-12: dona pediu "deixa do jeito que tava,
+       mas sem cortar" - fileira de volta a UMA linha rolando de lado,
+       com chips menores pra "Aberto agora" + almocar/lanche com o
+       selo AGORA caberem inteiros na primeira tela do aparelho dela. */
     @media (max-width: 640px) {
       header.portal-main-header nav {
-        flex-wrap: wrap;
-        overflow-x: visible;
-        gap: .35rem;
-        padding-bottom: .35rem;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: .3rem;
+        padding-bottom: .25rem;
+        scroll-snap-type: x proximity;
+        scroll-padding-left: .25rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
       }
+      header.portal-main-header nav::-webkit-scrollbar { display: none; }
       header.portal-main-header nav > a {
-        flex: 0 1 auto;
-        max-width: 100%;
-        white-space: normal;
-        text-align: center;
-        justify-content: center;
+        flex: 0 0 auto;
+        max-width: none;
+        white-space: nowrap;
+        scroll-snap-align: start;
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        padding: .4rem .5rem;
+        font-size: 10px;
+        line-height: 1.15;
       }
       header.portal-main-header nav a.portal-horario-destaque {
         display: inline-flex;
         align-items: center;
-        flex-wrap: wrap;
-        justify-content: center;
+        flex-wrap: nowrap;
       }
       header.portal-main-header nav a.portal-horario-destaque::after {
         flex: 0 0 auto;
+        margin-left: .3rem;
+        padding: .05rem .35rem;
+        font-size: 8px;
+      }
+      /* respiro no fim: ultimo atalho chega inteiro, com folga */
+      header.portal-main-header nav::after {
+        content: "";
+        flex: 0 0 .5rem;
       }
     }
   </style>
