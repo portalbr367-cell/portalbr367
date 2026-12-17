@@ -202,13 +202,11 @@
     .portal-recipe-visual span { filter: drop-shadow(0 10px 14px rgba(43, 27, 18, .45)); }
     .portal-category-tabs { display: block; }
     .portal-tab-row {
-      display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .35rem;
-      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      display: flex; flex-wrap: wrap; gap: .35rem; padding-bottom: .2rem;
     }
-    .portal-tab-row::-webkit-scrollbar { display: none; }
     .portal-tab {
-      flex: 0 0 auto; border-radius: 999px !important;
-      padding: .65rem 1.1rem; font-size: 12px; font-weight: 800;
+      flex: 0 1 auto; max-width: 100%; border-radius: 999px !important;
+      padding: .35rem .7rem; font-size: 11px; font-weight: 800; min-height: 36px;
       background: #F5EFE6; color: #4F3D31; border: 1px solid #E8DEC8;
       transition: all .15s ease;
     }
@@ -219,18 +217,18 @@
       box-shadow: 0 8px 18px rgba(43, 27, 18, .30);
     }
     .portal-tab-panel {
-      margin-top: .8rem; background: #FAF7F2; border: 1px solid #EDE3D3;
-      border-radius: 24px; padding: 1rem;
+      margin-top: .5rem; background: #FAF7F2; border: 1px solid #EDE3D3;
+      border-radius: 18px; padding: .65rem;
     }
     .portal-tab-panel + .portal-tab-panel { margin-top: 1rem; }
     .portal-tab-panel h3 {
       font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
       font-size: 14px; color: #3D2E24; margin-bottom: .65rem;
     }
-    .portal-subcat-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .portal-subcat-row { display: flex; flex-wrap: wrap; gap: .35rem; }
     .portal-subcat {
-      border-radius: 999px !important; padding: .55rem .95rem;
-      font-size: 12px; font-weight: 700;
+      max-width: 100%; border-radius: 999px !important; padding: .35rem .65rem;
+      font-size: 11px; font-weight: 700; min-height: 36px;
       background: #FFFFFF; color: #4F3D31; border: 1px solid #E8DEC8;
       box-shadow: 0 3px 9px rgba(61, 46, 36, .07); transition: all .15s ease;
     }
@@ -5151,10 +5149,10 @@
         const groups = portalCategoryGroupsWithAll();
         const subcatBtn = (cat) => {
           const count = cityAds.filter((a) => a.category === cat).length;
-          return `<button type="button" onclick="selectCategoryFilter(decodeURIComponent('${encodeURIComponent(cat)}'))" class="portal-subcat ${state.selectedCategory === cat ? "is-active" : ""}">${escapeHTML(cat)} <span class="opacity-75">(${count})</span></button>`;
+          return `<button type="button" onclick="selectCategoryFilter(decodeURIComponent('${encodeURIComponent(cat)}'))" class="portal-subcat ${state.selectedCategory === cat ? "is-active" : ""}">${escapeHTML(cat)}${count ? ` <span class="opacity-75">(${count})</span>` : ""}</button>`;
         };
         const tabsHtml = `<div class="portal-tab-row" role="tablist">`
-          + `<button type="button" role="tab" onclick="selectCategoryTab('todas')" class="portal-tab ${activeCategoryTab === "todas" && !state.categoriesExpanded ? "is-active" : ""}">Todas (${cityAds.length})</button>`
+          + `<button type="button" role="tab" onclick="selectCategoryTab('todas')" class="portal-tab ${activeCategoryTab === "todas" && !state.categoriesExpanded ? "is-active" : ""}">Todas${cityAds.length ? ` (${cityAds.length})` : ""}</button>`
           + groups.map((g) => `<button type="button" role="tab" onclick="selectCategoryTab('${g.id}')" class="portal-tab ${activeCategoryTab === g.id && !state.categoriesExpanded ? "is-active" : ""}">${escapeHTML(g.label)}</button>`).join("")
           + `</div>`;
         let panelsHtml;
