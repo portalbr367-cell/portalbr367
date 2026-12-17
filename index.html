@@ -3370,9 +3370,17 @@
       ["destaque", "⭐ Destaque da cidade"],
       ["historia", "📜 História e memória"],
       ["cultura", "🎭 Cultura, artesanato, culinária e festas"],
-      ["pontos", "🏞️ Pontos de interesse e turismo"],
+      ["bairros", "🏘️ Bairros"],
+      ["distritos", "📍 Distritos e povoados"],
+      ["comunidadesRurais", "🌱 Comunidades rurais"],
+      ["comunidadesQuilombolas", "✊ Comunidades quilombolas"],
+      ["pontos", "🏞️ Pontos turísticos e atrativos"],
+      ["natureza", "🌊 Rios, cachoeiras e natureza"],
+      ["educacao", "🎒 Escolas e transporte escolar rural"],
+      ["saude", "🏥 Hospitais, postos de saúde e farmácias"],
+      ["telefonesUteis", "☎️ Telefones úteis"],
       ["agenda", "🗓️ Agenda da cidade"],
-      ["comercio", "🏪 Comércio e empresas"],
+      ["comercio", "🏪 Mercados, comércios, artesãos e fábricas (anúncio pago)"],
       ["gastronomia", "🍽️ Restaurantes e delivery"],
       ["profissionais", "🧑‍🔧 Profissionais e serviços"],
       ["mobilidade", "🚕 Mobilidade e socorro"],
@@ -3432,7 +3440,7 @@
         legacy.classList.remove("hidden");
         if (generic) generic.classList.add("hidden");
         const statusEl = document.getElementById("conheca-cidade-status");
-        if (statusEl) statusEl.textContent = cityPageStatusText(page) + "Conteúdo em conferência com moradores e fontes locais — nada aqui é inventado.";
+        if (statusEl) statusEl.textContent = cityPageStatusText(page) + " • Conteúdo em conferência com moradores e fontes locais — nada aqui é inventado.";
         return;
       }
       if (legacy) legacy.classList.add("hidden");
@@ -3447,10 +3455,21 @@
           <h2 class="font-display text-2xl font-extrabold text-charcoal-900">📍 Conheça ${escapeHTML(cityName)}</h2>
           <p class="text-[11px] font-bold text-terracotta-700 mt-1">${escapeHTML(cityPageStatusText(page))}</p>
         </div>
-        ${blocksHtml || `
+        ${blocksHtml}
+        <div class="rounded-2xl border border-red-200 bg-red-50 p-4 space-y-2">
+          <p class="text-sm font-extrabold text-red-900">🚨 Emergência em ${escapeHTML(cityName)}</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+            <a href="tel:190" class="p-2.5 rounded-2xl bg-white border border-red-200"><span class="block font-display font-extrabold text-base text-red-800">190</span><span class="text-[10px] font-bold text-red-700 uppercase">Polícia Militar</span></a>
+            <a href="tel:192" class="p-2.5 rounded-2xl bg-white border border-red-200"><span class="block font-display font-extrabold text-base text-red-800">192</span><span class="text-[10px] font-bold text-red-700 uppercase">SAMU</span></a>
+            <a href="tel:193" class="p-2.5 rounded-2xl bg-white border border-red-200"><span class="block font-display font-extrabold text-base text-red-800">193</span><span class="text-[10px] font-bold text-red-700 uppercase">Bombeiros</span></a>
+            <a href="tel:199" class="p-2.5 rounded-2xl bg-white border border-red-200"><span class="block font-display font-extrabold text-base text-red-800">199</span><span class="text-[10px] font-bold text-red-700 uppercase">Defesa Civil</span></a>
+          </div>
+          <p class="text-[11px] text-red-900/80">Números oficiais e nacionais. Telefone local só entra aqui depois de conferido com a fonte oficial da cidade — nenhum número é inventado.</p>
+        </div>
+        ${blocksHtml ? "" : `
         <div class="rounded-2xl border border-sand-300 bg-sand-50 p-4 space-y-2">
           <p class="text-sm font-extrabold text-charcoal-900">🏗️ Página de ${escapeHTML(cityName)} em construção</p>
-          <p class="text-xs text-charcoal-800/85">Estamos pesquisando com moradores e fontes locais para contar a história, as festas, os pontos de interesse e o destaque próprio de ${escapeHTML(cityName)} — sem inventar nada. Enquanto isso, os anúncios, empresas, eventos e serviços aprovados da cidade já aparecem nas seções do Portal aqui embaixo.</p>
+          <p class="text-xs text-charcoal-800/85">Estamos pesquisando com moradores e fontes locais: bairros, distritos e povoados, comunidades rurais e quilombolas, pontos turísticos, rios e cachoeiras, escolas e transporte escolar rural, hospitais, postos de saúde e farmácias, telefones úteis e a história de ${escapeHTML(cityName)} — sem inventar nada. Mercados, comércios, artesãos e fábricas aparecem como anúncio pago, pelo cadastro. Enquanto isso, os anúncios, empresas, eventos e serviços aprovados da cidade já aparecem nas seções do Portal aqui embaixo.</p>
           <p class="text-xs text-charcoal-800/85">Você é de ${escapeHTML(cityName)} e quer ajudar a contar a história da sua cidade, enviar foto sua autorizada ou revisar as informações? Fale com a gente na <a class="underline font-bold" href="#central-ajuda">Central de Ajuda</a>.</p>
         </div>`}
       `;
