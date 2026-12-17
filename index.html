@@ -8400,44 +8400,62 @@
   </script>
 
   <script>
-    /* ABAS-NAO-FECHAM-17-12: aba que a pessoa abriu fica aberta
-       rolando pra cima/baixo e nas atualizacoes automaticas;
-       so fecha quando ela tocar pra fechar. */
+    /* ABAS-FECHAM-AO-SAIR-17-12: aba aberta fica aberta enquanto a
+       pessoa esta na parte; rolou pra longe (pra cima ou pra baixo),
+       fecha sozinha. Sem pulo da pagina ao fechar fora da tela. */
     (function () {
-      var KEY = "PORTAL_ABAS_ABERTAS";
-      var abertas = {};
-      try { abertas = JSON.parse(sessionStorage.getItem(KEY) || "{}") || {}; } catch (e) { abertas = {}; }
-      function salvar() { try { sessionStorage.setItem(KEY, JSON.stringify(abertas)); } catch (e) {} }
-      function chave(d) {
-        var sec = d.closest("section[id], [id]");
-        var sum = d.querySelector("summary");
-        var titulo = sum ? sum.textContent.replace(/\s+/g, " ").trim() : "";
-        return (sec ? sec.id : "") + "|" + titulo;
+      var MARGEM = 500; /* px de folga alem da tela antes de fechar */
+      var observadas = new WeakSet();
+      function secaoDe(d) {
+        return d.closest("section[id]") || d.parentElement;
       }
-      function reaplicar() {
-        document.querySelectorAll("details").forEach(function (d) {
-          if (abertas[chave(d)] && !d.open) d.open = true;
+      function fecharSecao(sec) {
+        var abertas = sec.querySelectorAll("details[open]");
+        if (!abertas.length) return;
+        var acima = sec.getBoundingClientRect().bottom < 0;
+        var antes = sec.offsetHeight;
+        var raiz = document.documentElement;
+        var ancoraAntes = raiz.style.overflowAnchor;
+        raiz.style.overflowAnchor = "none";
+        abertas.forEach(function (d) { d.open = false; });
+        if (acima) {
+          /* encolheu acima da tela: compensa pra nao dar pulo */
+          var delta = antes - sec.offsetHeight;
+          if (delta > 0) window.scrollBy(0, -delta);
+        }
+        requestAnimationFrame(function () {
+          raiz.style.overflowAnchor = ancoraAntes;
         });
       }
-      document.addEventListener("toggle", function (ev) {
-        var d = ev.target;
-        if (!d || d.tagName !== "DETAILS") return;
-        if (d.open) abertas[chave(d)] = 1; else delete abertas[chave(d)];
-        salvar();
-      }, true);
+      var io = ("IntersectionObserver" in window) ? new IntersectionObserver(
+        function (entradas) {
+          entradas.forEach(function (e) {
+            if (!e.isIntersecting) fecharSecao(e.target);
+          });
+        }, { rootMargin: MARGEM + "px 0px " + MARGEM + "px 0px" }) : null;
+      function registrar() {
+        if (!io) return;
+        document.querySelectorAll("details").forEach(function (d) {
+          var sec = secaoDe(d);
+          if (sec && !observadas.has(sec)) {
+            observadas.add(sec);
+            io.observe(sec);
+          }
+        });
+      }
       var agendado = false;
-      function observar() {
+      function iniciar() {
+        registrar();
         if (!document.body) return;
         new MutationObserver(function () {
           if (agendado) return;
           agendado = true;
-          requestAnimationFrame(function () { agendado = false; reaplicar(); });
+          requestAnimationFrame(function () { agendado = false; registrar(); });
         }).observe(document.body, { childList: true, subtree: true });
-        reaplicar();
       }
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", observar);
-      } else { observar(); }
+        document.addEventListener("DOMContentLoaded", iniciar);
+      } else { iniciar(); }
     })();
   </script>
 </body>
