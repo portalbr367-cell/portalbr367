@@ -1904,7 +1904,7 @@
       <div class="clay-card border border-sand-300 text-charcoal-900 rounded-3xl p-3 sm:p-5 shadow-sm space-y-3">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div class="space-y-2 max-w-2xl">
-            <p class="text-[11px] font-extrabold uppercase tracking-wider text-terracotta-700">55 Cidades do Vale do Jequitinhonha</p>
+            <p id="portal-search-title" class="text-sm sm:text-base font-extrabold text-terracotta-700">O que você procura em Turmalina-MG?</p>
           </div>
 
         </div>
@@ -3850,6 +3850,8 @@
       if (window.portalUpdateCitySEO) portalUpdateCitySEO(cityName);
       try { const u = new URL(location.href); u.searchParams.set("cidade", cityName); history.replaceState(null, "", u); } catch (e) {}
       document.querySelectorAll(".city-name-label").forEach((el) => (el.textContent = cityName));
+      const searchTitle = document.getElementById("portal-search-title"); /* BUSCA-TITULO-CIDADE-16-12 */
+      if (searchTitle) searchTitle.textContent = `O que você procura em ${cityName}?`;
       document.querySelectorAll(".city-dropdown-target").forEach((sel) => {
         if (sel.id !== "rk-filter-city") sel.value = cityName;
       });
