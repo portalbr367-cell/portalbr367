@@ -35,19 +35,36 @@
         var cidadeInicial = cidadeUrl || cidadeSalva || "Turmalina-MG";
         window.__portalInitialCity = cidadeInicial;
         if (cidadeInicial !== "Turmalina-MG" && window.MutationObserver) {
+          /* RESTO-APARECE-17-12: NUNCA reescrever texto sem conferir.
+             textContent igual tambem e mutacao e o observador se
+             disparava em loop infinito, congelando a pagina inteira
+             (topo sim, resto nao, sem rolagem) em qualquer cidade
+             que nao fosse Turmalina-MG. */
+          var aplicandoCidade = false;
           var aplicarCidadeInicial = function () {
-            document.querySelectorAll(".city-name-label").forEach(function (el) {
-              if (el.textContent !== cidadeInicial) el.textContent = cidadeInicial;
-            });
-            var titulo = document.getElementById("portal-search-title");
-            if (titulo) titulo.textContent = "O que você procura em " + cidadeInicial + "?";
+            if (aplicandoCidade) return;
+            aplicandoCidade = true;
+            try {
+              document.querySelectorAll(".city-name-label").forEach(function (el) {
+                if (el.textContent !== cidadeInicial) el.textContent = cidadeInicial;
+              });
+              var titulo = document.getElementById("portal-search-title");
+              var textoTitulo = "O que você procura em " + cidadeInicial + "?";
+              if (titulo && titulo.textContent !== textoTitulo) {
+                titulo.textContent = textoTitulo;
+              }
+            } finally { aplicandoCidade = false; }
           };
           var obsCidade = new MutationObserver(aplicarCidadeInicial);
           obsCidade.observe(document.documentElement, { childList: true, subtree: true });
-          document.addEventListener("DOMContentLoaded", function () {
+          var desligarObsCidade = function () {
             aplicarCidadeInicial();
-            setTimeout(function () { obsCidade.disconnect(); }, 500);
-          });
+            obsCidade.disconnect();
+          };
+          document.addEventListener("DOMContentLoaded", desligarObsCidade);
+          /* Prazo de seguranca desde ja: observador nenhum fica vivo
+             alem da abertura, aconteca o que acontecer. */
+          setTimeout(desligarObsCidade, 3000);
         }
       } catch (e) {}
     })();
