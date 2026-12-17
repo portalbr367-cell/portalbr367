@@ -3685,7 +3685,7 @@
         <!-- Quadro de pagamento dentro da publicação (pedido 16/12 tarde) -->
         <div id="pub-payment-box" class="hidden rounded-2xl border border-emerald-600/40 bg-emerald-50 p-3.5 space-y-2">
           <p class="font-extrabold text-charcoal-900 text-sm">💳 Pagamento para publicar</p>
-          <p class="text-[11px] text-charcoal-800 leading-snug">Tudo que postar no Portal é pago. Curtir, compartilhar, seguir e ver são grátis. Pague pela InfinitePay e envie o comprovante no WhatsApp do Portal para liberar sua publicação. A liberação automática ainda está sendo preparada — por enquanto, a equipe libera depois do comprovante.</p>
+          <p class="text-[11px] text-charcoal-800 leading-snug">Conta nova ganha 10 créditos de boas-vindas. Cada publicação usa 1 crédito. Acabando, compre créditos na carteira. Curtir, compartilhar, seguir e ver são grátis. A confirmação automática do pagamento ainda está sendo preparada: nenhum crédito comprado é liberado sem confirmação real.</p>
           <a href="https://link.infinitepay.io/adelliasena" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold">Pagar na InfinitePay</a>
         </div>
 
@@ -4144,7 +4144,7 @@ const TURMALINA_TRADITIONAL_EVENTS = [
   { title: "Natal & R\xE9veillon", period: "Dezembro", statusLabel: "Pendente confirma\xE7\xE3o oficial", foto: "", fotoCredito: "", fotoFonte: "" }
 ];
 const PARTICIPANT_ROLES_CONFIG = {
-  usuario_comum: { label: "Usu\xE1rio comum / comprador", canPublishStory: false },
+  usuario_comum: { label: "Usu\xE1rio comum / comprador", canPublishStory: true },
   vendedor_pf: { label: "Vendedor pessoa f\xEDsica", canPublishStory: true },
   loja_empresa: { label: "Loja ou empresa", canPublishStory: true },
   profissional_autonomo: { label: "Profissional aut\xF4nomo", canPublishStory: true },
@@ -4156,13 +4156,13 @@ const PARTICIPANT_ROLES_CONFIG = {
 };
 const XP_LEVELS_DEFAULT = [
   { name: "Bronze", minXP: 0, color: "text-amber-800 bg-amber-100" },
-  { name: "Prata", minXP: 100, color: "text-slate-700 bg-slate-200" },
-  { name: "Ouro", minXP: 300, color: "text-yellow-800 bg-yellow-100" },
-  { name: "Platina", minXP: 600, color: "text-cyan-800 bg-cyan-100" },
-  { name: "Esmeralda", minXP: 1e3, color: "text-emerald-800 bg-emerald-100" },
-  { name: "Rubi", minXP: 1600, color: "text-rose-800 bg-rose-100" },
-  { name: "Diamante", minXP: 2500, color: "text-indigo-800 bg-indigo-100" },
-  { name: "Lenda do Vale", minXP: 4e3, color: "text-white bg-gradient-to-r from-terracotta-600 to-ochre-600" }
+  { name: "Prata", minXP: 10000, color: "text-slate-700 bg-slate-200" },
+  { name: "Ouro", minXP: 50000, color: "text-yellow-800 bg-yellow-100" },
+  { name: "Platina", minXP: 150000, color: "text-cyan-800 bg-cyan-100" },
+  { name: "Esmeralda", minXP: 300000, color: "text-emerald-800 bg-emerald-100" },
+  { name: "Rubi", minXP: 500000, color: "text-white bg-rose-700 ring-2 ring-rose-300" },
+  { name: "Diamante", minXP: 750000, color: "text-indigo-800 bg-indigo-100" },
+  { name: "Lenda do Vale", minXP: 1000000, color: "text-white bg-gradient-to-r from-terracotta-600 to-ochre-600" }
 ];
 const BEST_OF_MONTH_CATEGORIES = [
   { key: "empresa_destaque", title: "Empresa destaque", eligibleRoles: ["loja_empresa", "loja_veiculos", "corretor_imobiliaria"], criteria: ["Perfil completo e ativo", "An\xFAncios leg\xEDtimos sem den\xFAncias procedentes", "Engajamento e avalia\xE7\xF5es reais"] },
@@ -4267,6 +4267,8 @@ const state = {
       Profissional: { priceLabel: "Consulte valores", benefits: "Maior limite de an\xFAncios, visibilidade regional e m\xE9tricas." },
       Premium: { priceLabel: "Consulte valores", benefits: "Mais an\xFAncios ativos, maior visibilidade, estat\xEDsticas avan\xE7adas, Selo Premium, prioridade em promo\xE7\xF5es, vitrine exclusiva, banners e ferramentas especiais." }
     },
+    welcomeCredits: 10,
+    publicationCreditCosts: { anuncio: 1, evento: 1, gastronomia: 1, mobilidade: 1, socorro: 1, story: 1, quick: 1, boost: 5 },
     creditPackages: [
       { id: "cp-10", price: 10, credits: 10 },
       { id: "cp-25", price: 25, credits: 27 },
@@ -4364,9 +4366,8 @@ function loadState() {
     if (typeof parsed.selectedCity === "string") state.selectedCity = parsed.selectedCity;
     if (!state.legalInfo.corporateName) state.legalInfo.corporateName = "Adellia Pinheiro Sena";
     if (state.legalInfo.brandName === "SENA CONECTA") state.legalInfo.brandName = "PORTAL BR-367";
-    (state.settings.xpLevels || []).forEach((l) => {
-      if (l && l.name === "Lenda SENA") l.name = "Lenda do Vale";
-    });
+    if (window.portalNormalizeXpScale) window.portalNormalizeXpScale();
+    if (window.portalCreditConfig) window.portalCreditConfig();
     ["Artesanato de barro do Vale", "Receitas"].forEach((c) => {
       if (!state.settings.categories.includes(c)) state.settings.categories.splice(12, 0, c);
     });
@@ -4434,6 +4435,140 @@ window.portalSyncAvatarEverywhere = function(person) {
   });
   (state.stories || []).forEach(function(x) { if (x.authorId === person.id) x.authorAvatarUrl = url; });
 };
+
+/* CREDITOS-BOAS-VINDAS-17-12 */
+window.portalFormatXP = function(n) {
+  return Math.max(0, Math.floor(Number(n) || 0)).toLocaleString("pt-BR");
+};
+window.portalXpScale = function() {
+  return JSON.parse(JSON.stringify(XP_LEVELS_DEFAULT));
+};
+window.portalNormalizeXpScale = function() {
+  if (!state.settings) state.settings = {};
+  state.settings.xpLevels = window.portalXpScale();
+  return state.settings.xpLevels;
+};
+window.portalCreditConfig = function() {
+  if (!state.settings) state.settings = {};
+  if (state.settings.welcomeCredits === undefined || state.settings.welcomeCredits === null || isNaN(Number(state.settings.welcomeCredits))) state.settings.welcomeCredits = 10;
+  var padrao = { anuncio: 1, evento: 1, gastronomia: 1, mobilidade: 1, socorro: 1, story: 1, quick: 1, boost: 5 };
+  if (!state.settings.publicationCreditCosts || typeof state.settings.publicationCreditCosts !== "object") state.settings.publicationCreditCosts = {};
+  Object.keys(padrao).forEach(function(k) {
+    if (state.settings.publicationCreditCosts[k] === undefined || isNaN(Number(state.settings.publicationCreditCosts[k]))) state.settings.publicationCreditCosts[k] = padrao[k];
+  });
+  return state.settings;
+};
+window.portalPublicationCost = function(type) {
+  var cfg = window.portalCreditConfig();
+  return Math.max(0, Math.floor(Number(cfg.publicationCreditCosts[type] || 0)));
+};
+window.portalIsCeo = function(p) { return Boolean(p && (p.isCEO || p.role === "ceo_equipe")); };
+window.portalHasPaidPlan = function(p) { return Boolean(p && p.plan && p.plan !== "Gratuito"); };
+window.portalCreditXpBadgeHTML = function(p) {
+  if (!p) return "";
+  if (window.portalIsCeo(p)) return '<span class="portal-creditos-xp inline-flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold"><span class="px-2 py-0.5 rounded-full bg-ochre-500/25 text-ochre-600">CEO/Equipe</span><span class="px-2 py-0.5 rounded-full bg-sand-100 text-charcoal-800">sem XP</span></span>';
+  var lvl = computeLevelFromXP(Number(p.xp || 0));
+  return '<span class="portal-creditos-xp inline-flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">'
+    + '<span class="px-2 py-0.5 rounded-full bg-ochre-500/25 text-ochre-600">' + Math.max(0, Number(p.credits || 0)) + ' créditos</span>'
+    + '<span class="px-2 py-0.5 rounded-full ' + escapeHTML(lvl.color || "bg-sand-100 text-charcoal-800") + '">' + escapeHTML(lvl.name) + ' • ' + window.portalFormatXP(p.xp) + ' XP</span></span>';
+};
+window.portalXpScaleHTML = function(p) {
+  var levels = window.portalXpScale();
+  var atual = p && !window.portalIsCeo(p) ? computeLevelFromXP(Number(p.xp || 0)).name : "";
+  return '<div class="portal-xp-escala bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-2">'
+    + '<h4 class="font-display font-bold text-sm">Escala de XP até 1.000.000</h4>'
+    + '<p class="text-[11px] text-charcoal-800/75">O XP é dividido entre os níveis de pedra: Bronze, Prata, Ouro, Platina, Esmeralda, <strong>Rubi</strong>, Diamante e Lenda do Vale.</p>'
+    + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">'
+    + levels.map(function(l, i) {
+        var fim = levels[i + 1] ? window.portalFormatXP(levels[i + 1].minXP - 1) : null;
+        var faixa = fim ? window.portalFormatXP(l.minXP) + ' a ' + fim + ' XP' : window.portalFormatXP(l.minXP) + ' XP ou mais';
+        var destaque = l.name === "Rubi" ? ' ring-2 ring-rose-400 shadow-sm' : '';
+        var voce = atual === l.name ? ' <span class="font-extrabold">(você está aqui)</span>' : '';
+        return '<div class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 ' + escapeHTML(l.color || "bg-sand-100 text-charcoal-800") + destaque + '"><strong>' + (l.name === "Rubi" ? '◆ ' : '') + escapeHTML(l.name) + voce + '</strong><span class="font-bold whitespace-nowrap">' + faixa + '</span></div>';
+      }).join("")
+    + '</div></div>';
+};
+window.portalGrantWelcomeCredits = function(p) {
+  if (!p || window.portalIsCeo(p) || p.welcomeCreditsGranted) return false;
+  var amount = Math.max(0, Math.floor(Number(window.portalCreditConfig().welcomeCredits || 0)));
+  p.credits = Math.max(0, Number(p.credits || 0)) + amount;
+  p.welcomeCreditsGranted = true;
+  p.welcomeCreditsAmount = amount;
+  p.welcomeCreditsAt = Date.now();
+  if (amount > 0 && typeof addCreditLedgerEntry === "function") addCreditLedgerEntry(p, "boas-vindas", amount, "Créditos de boas-vindas", "ledger-welcome-" + p.id);
+  return true;
+};
+window.portalOpenBuyCredits = function() {
+  ["publish-modal", "create-story-modal", "mercadopago-sandbox-modal"].forEach(function(id) { if (typeof closeModal === "function") closeModal(id); });
+  if (state.currentParticipant && typeof openParticipantDashboard === "function") openParticipantDashboard("carteira");
+  else if (typeof openParticipantGate === "function") openParticipantGate();
+  showToast("Compre créditos na carteira para continuar postando.", "error");
+};
+window.portalChargePublicationCredits = function(type, label, refId) {
+  var p = state.currentParticipant;
+  if (state.isAdmin || window.portalIsCeo(p) || window.portalHasPaidPlan(p) || (type === "story" && p && p.storyPaid)) return { ok: true, exempt: true, cost: 0 };
+  if (!p) return { ok: false, cost: window.portalPublicationCost(type) };
+  var cost = window.portalPublicationCost(type);
+  if (cost <= 0) return { ok: true, exempt: true, cost: 0 };
+  var ledgerId = "ledger-publish-" + String(refId || (type + "-" + Date.now()));
+  if ((state.creditLedger || []).some(function(e) { return e.id === ledgerId; })) return { ok: true, alreadyCharged: true, cost: cost };
+  if (Number(p.credits || 0) < cost) {
+    showToast("Você precisa de " + cost + " crédito(s) para postar e tem " + Math.max(0, Number(p.credits || 0)) + ". Compre créditos para continuar.", "error");
+    return { ok: false, cost: cost, insufficient: true };
+  }
+  p.credits = Math.max(0, Number(p.credits || 0) - cost);
+  if (typeof addCreditLedgerEntry === "function") addCreditLedgerEntry(p, "gasto", -cost, label || "Publicação no Portal", ledgerId);
+  if (window.syncParticipantRecord) syncParticipantRecord(p);
+  return { ok: true, cost: cost, balance: p.credits };
+};
+window.portalShowLevelUpNotice = function(levelName) {
+  var old = document.getElementById("portal-level-up-notice");
+  if (old) old.remove();
+  var box = document.createElement("div");
+  box.id = "portal-level-up-notice";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-live", "polite");
+  box.className = "fixed inset-0 z-[90] bg-charcoal-900/70 flex items-center justify-center p-4";
+  box.innerHTML = '<div class="bg-white w-full max-w-sm rounded-3xl border border-sand-300 shadow-2xl p-6 text-center space-y-3">'
+    + '<div class="text-4xl" aria-hidden="true">◆</div>'
+    + '<h3 class="font-display font-extrabold text-xl text-terracotta-600">Você passou de nível!</h3>'
+    + '<p class="text-sm text-charcoal-800">Você está no nível <strong>' + escapeHTML(levelName) + '</strong>.</p>'
+    + '<button type="button" class="w-full py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold" onclick="document.getElementById(\'portal-level-up-notice\').remove()">Continuar</button></div>';
+  document.body.appendChild(box);
+};
+window.portalBaselineXpLevel = function(p) {
+  if (!p || window.portalIsCeo(p)) return;
+  if (p.lastNotifiedXpLevelMin === undefined || p.lastNotifiedXpLevelMin === null) {
+    p.lastNotifiedXpLevelMin = computeLevelFromXP(Number(p.xp || 0)).minXP;
+  }
+};
+window.portalMaybeAnnounceLevelUp = function(p, beforeXP) {
+  if (!p || window.portalIsCeo(p)) return false;
+  var before = computeLevelFromXP(Number(beforeXP || 0));
+  var after = computeLevelFromXP(Number(p.xp || 0));
+  var marker = Number(p.lastNotifiedXpLevelMin || 0);
+  if (after.minXP > before.minXP && after.minXP > marker) {
+    p.lastNotifiedXpLevelMin = after.minXP;
+    window.portalShowLevelUpNotice(after.name);
+    if (typeof saveState === "function") saveState();
+    if (window.syncParticipantRecord) syncParticipantRecord(p);
+    return true;
+  }
+  if (p.lastNotifiedXpLevelMin === undefined || p.lastNotifiedXpLevelMin === null) p.lastNotifiedXpLevelMin = after.minXP;
+  return false;
+};
+window.portalCheckLevelUpOnOpen = function(p) {
+  if (!p || window.portalIsCeo(p)) return;
+  if (p.lastNotifiedXpLevelMin === undefined || p.lastNotifiedXpLevelMin === null) { window.portalBaselineXpLevel(p); return; }
+  var after = computeLevelFromXP(Number(p.xp || 0));
+  if (after.minXP > Number(p.lastNotifiedXpLevelMin || 0)) {
+    p.lastNotifiedXpLevelMin = after.minXP;
+    window.portalShowLevelUpNotice(after.name);
+    if (typeof saveState === "function") saveState();
+    if (window.syncParticipantRecord) syncParticipantRecord(p);
+  }
+};
+
 function normalizeCity(c) {
   return String(c || "").trim().toLowerCase();
 }
@@ -5403,10 +5538,10 @@ window.openCreateStoryModal = function() {
     return;
   }
   const roleCfg = PARTICIPANT_ROLES_CONFIG[state.currentParticipant.role];
-  const isPaid = state.isAdmin || state.currentParticipant.plan && state.currentParticipant.plan !== "Gratuito" || state.currentParticipant.storyPaid;
+  const isPaid = state.isAdmin || window.portalIsCeo(state.currentParticipant) || window.portalHasPaidPlan(state.currentParticipant) || state.currentParticipant.storyPaid || Number(state.currentParticipant.credits || 0) >= window.portalPublicationCost("story");
   if (!isPaid) {
-    showToast("Story \xE9 s\xF3 para quem paga. Pague na InfinitePay e envie o comprovante para liberar.", "error");
-    openModal("mercadopago-sandbox-modal");
+    showToast("Seus créditos acabaram. Compre créditos para postar story.", "error");
+    window.portalOpenBuyCredits();
     return;
   }
   if (!roleCfg || !roleCfg.canPublishStory) {
@@ -5417,17 +5552,18 @@ window.openCreateStoryModal = function() {
 };
 window.handleCreateStory = async function(e) {
   e.preventDefault();
-  if (!state.currentParticipant) return;
-  if (!(state.isAdmin || state.currentParticipant.plan && state.currentParticipant.plan !== "Gratuito" || state.currentParticipant.storyPaid)) {
-    showToast("Story \xE9 s\xF3 para quem paga. Pague na InfinitePay e envie o comprovante para liberar.", "error");
-    return;
-  }
+  if (!state.currentParticipant || e.target.dataset.portalPosting) return;
+  e.target.dataset.portalPosting = "1";
+  try {
   const media = await readFilesAsCompressedDataURLs(document.getElementById("story-media-file").files, 1);
   if (!media.length) return;
+  const storyId = "st-" + Date.now();
+  const charge = window.portalChargePublicationCredits("story", "Publicação de story", storyId);
+  if (!charge.ok) { window.portalOpenBuyCredits(); return; }
   const caption = document.getElementById("story-caption").value.trim();
   const city = document.getElementById("story-city").value || state.selectedCity;
   state.stories.unshift({
-    id: "st-" + Date.now(),
+    id: storyId,
     authorId: state.currentParticipant.id,
     authorName: state.currentParticipant.commercialName || `${state.currentParticipant.firstName} ${state.currentParticipant.lastName}`,
     authorAvatarUrl: state.currentParticipant.avatarUrl || "",
@@ -5448,7 +5584,8 @@ window.handleCreateStory = async function(e) {
   e.target.reset();
   renderStoriesBar();
   pushNotification("Novo Story", `Novo Story em ${city}`, caption);
-  showToast("Story publicado!");
+  showToast(charge.cost ? `Story publicado! ${charge.cost} crédito usado. Saldo: ${Number(state.currentParticipant.credits || 0)}.` : "Story publicado!");
+  } finally { delete e.target.dataset.portalPosting; }
 };
 window.openStoryViewer = function(index) {
   const list = getActiveCityStories();
@@ -5850,6 +5987,11 @@ window.handleQuickSellingPublish = function() {
     changeSelectedCity(state.currentParticipant.city);
     return;
   }
+  if (window.__portalQuickPosting) return;
+  window.__portalQuickPosting = true;
+  const quickId = "ad-" + Date.now();
+  const charge = window.portalChargePublicationCredits("quick", "Publicação de anúncio", quickId);
+  if (!charge.ok) { window.__portalQuickPosting = false; window.portalOpenBuyCredits(); return; }
   const category = state.selectedCategory !== "ALL" ? state.selectedCategory : state.settings.categories[0];
   const priceMode = ((_b = document.getElementById("quick-selling-price-mode")) == null ? void 0 : _b.value) || "Pre\xE7o fixo";
   const price = Number(((_c = document.getElementById("quick-selling-price")) == null ? void 0 : _c.value) || 0);
@@ -5857,7 +5999,7 @@ window.handleQuickSellingPublish = function() {
   const authorName = state.currentParticipant ? state.currentParticipant.commercialName || `${state.currentParticipant.firstName} ${state.currentParticipant.lastName}` : "Administra\xE7\xE3o PORTAL BR-367";
   const protectedPhone = ((_e = state.currentParticipant) == null ? void 0 : _e.whatsapp) || SUPPORT_WHATSAPP;
   state.ads.unshift({
-    id: "ad-" + Date.now(),
+    id: quickId,
     authorId,
     authorName,
     authorAvatarUrl: state.currentParticipant ? state.currentParticipant.avatarUrl || "" : "",
@@ -5878,7 +6020,7 @@ window.handleQuickSellingPublish = function() {
     views: 0,
     likes: [],
     comments: [],
-    status: state.isAdmin ? "aprovado" : "pendente",
+    status: "aprovado",
     createdAt: Date.now()
   });
   syncAdToSupabase(state.ads[0]);
@@ -5888,9 +6030,12 @@ window.handleQuickSellingPublish = function() {
   const sInp = document.getElementById("filter-ad-search");
   if (sInp) sInp.value = "";
   clearQuickSellingPhoto();
+  if (state.currentParticipant) awardLegitimateXP(state.currentParticipant, state.settings.xpRules.approvedAd, "Publicação aprovada");
   saveState();
+  if (state.currentParticipant && window.syncParticipantRecord) syncParticipantRecord(state.currentParticipant);
   renderCategoriesAndAds();
-  showToast(state.isAdmin ? `"${title}" com foto publicado em ${state.selectedCity} (${category})!` : `"${title}" enviado para aprova\xE7\xE3o em ${state.selectedCity} (${category})!`);
+  window.__portalQuickPosting = false;
+  showToast(charge.cost ? `"${title}" publicado em ${state.selectedCity} (${category})! ${charge.cost} crédito usado.` : `"${title}" publicado em ${state.selectedCity} (${category})!`);
 };
 window.resetCategoryFilters = function() {
   state.selectedCategory = "ALL";
@@ -6508,7 +6653,7 @@ function renderDirectorySection() {
       `).join("");
 }
 function computeLevelFromXP(xp) {
-  const levels = [...state.settings.xpLevels].sort((a, b) => a.minXP - b.minXP);
+  const levels = window.portalXpScale ? window.portalXpScale() : [...state.settings.xpLevels].sort((a, b) => a.minXP - b.minXP);
   let current = levels[0];
   let next = null;
   for (let i = 0; i < levels.length; i++) {
@@ -6529,8 +6674,10 @@ function awardLegitimateXP(participant, points, reason) {
   today.setHours(0, 0, 0, 0);
   const sameToday = participant.xpHistory.filter((h) => Number(h.timestamp) >= today.getTime() && (h.reason === reason || String(reason).startsWith("Indica\xE7\xE3o ativa") && String(h.reason).startsWith("Indica\xE7\xE3o ativa"))).length;
   if (sameToday >= cap) return 0;
-  participant.xp = Number(participant.xp || 0) + Number(points);
+  const xpAntes = Number(participant.xp || 0);
+  participant.xp = xpAntes + Number(points);
   participant.xpHistory.unshift({ points, reason, timestamp: Date.now() });
+  if (window.portalMaybeAnnounceLevelUp) window.portalMaybeAnnounceLevelUp(participant, xpAntes);
   pushNotification("Conquista de XP", `+${points} XP conquistados`, reason, participant.id, { sectionId: "rankings-melhor-mes" });
   return points;
 }
@@ -6709,6 +6856,8 @@ window.handleParticipantRegister = async function(e) {
     const ref = state.participants.find((p) => p.referralCode === referralCode && p.phoneDigits !== phoneDigits);
     if (ref) awardLegitimateXP(ref, state.settings.xpRules.activeReferral, `Indica\xE7\xE3o ativa: ${firstName}`);
   }
+  if (window.portalGrantWelcomeCredits) window.portalGrantWelcomeCredits(user);
+  if (window.portalBaselineXpLevel) window.portalBaselineXpLevel(user);
   state.participants.push(user);
   supabaseParticipants("POST", { id: user.id, whatsapp: user.phoneDigits, password: "pbkdf2$" + user.passwordHash.salt + "$" + user.passwordHash.hash, data: user, blocked: false });
   state.currentParticipant = user;
@@ -6717,7 +6866,7 @@ window.handleParticipantRegister = async function(e) {
   updateParticipantTopbarUI();
   closeModal("participant-auth-modal");
   renderAllPortalSections();
-  showToast(`Cadastro conclu\xEDdo, ${firstName}!`);
+  showToast(`Cadastro conclu\xEDdo, ${firstName}! Você ganhou ${Number(user.welcomeCreditsAmount || 0)} créditos de boas-vindas.`);
 };
 window.handleParticipantLogin = async function(e) {
   e.preventDefault();
@@ -6808,9 +6957,10 @@ window.openParticipantDashboard = function(tab = "resumo") {
     return;
   }
   const p = state.currentParticipant;
+  if (window.portalCheckLevelUpOnOpen) window.portalCheckLevelUpOnOpen(p);
   const roleCfg = PARTICIPANT_ROLES_CONFIG[p.role] || PARTICIPANT_ROLES_CONFIG.usuario_comum;
   document.getElementById("part-dash-role-badge").textContent = `${roleCfg.label} \u2022 ${p.city}`;
-  document.getElementById("part-dash-fullname").innerHTML = '<span class="inline-flex items-center gap-2">' + window.portalAvatarHTML(p.commercialName || p.firstName + " " + p.lastName, p.avatarUrl, "w-10 h-10 text-xs") + escapeHTML(p.commercialName || `${p.firstName} ${p.lastName}`) + '</span>';
+  document.getElementById("part-dash-fullname").innerHTML = '<span class="inline-flex flex-wrap items-center gap-2">' + window.portalAvatarHTML(p.commercialName || p.firstName + " " + p.lastName, p.avatarUrl, "w-10 h-10 text-xs") + escapeHTML(p.commercialName || `${p.firstName} ${p.lastName}`) + window.portalCreditXpBadgeHTML(p) + '</span>';
   openModal("participant-dashboard-modal");
   switchParticipantTab(tab);
 };
@@ -6828,7 +6978,7 @@ window.switchParticipantTab = function(tab) {
     body.innerHTML = `
           <div class="space-y-4">
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200"><span class="text-[10px] uppercase text-charcoal-800/60">N\xEDvel & XP</span><p class="font-display font-extrabold text-lg text-terracotta-600 mt-1">${escapeHTML(lvl.name)} \u2022 ${p.xp} XP</p></div>
+              <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200"><span class="text-[10px] uppercase text-charcoal-800/60">N\xEDvel & XP</span><p class="font-display font-extrabold text-lg text-terracotta-600 mt-1">${escapeHTML(lvl.name)} \u2022 ${window.portalFormatXP(p.xp)} XP</p></div>
               <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200"><span class="text-[10px] uppercase text-charcoal-800/60">Plano</span><p class="font-display font-extrabold text-lg mt-1">${escapeHTML(p.plan || "Gratuito")}</p></div>
               <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200"><span class="text-[10px] uppercase text-charcoal-800/60">Cr\xE9ditos</span><p class="font-display font-extrabold text-lg text-ochre-600 mt-1">${Number(p.credits || 0)}</p></div>
               <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200"><span class="text-[10px] uppercase text-charcoal-800/60">Seguidores</span><p class="font-display font-extrabold text-lg mt-1">${(p.followers || []).length}</p></div>
@@ -6838,6 +6988,7 @@ window.switchParticipantTab = function(tab) {
               <div class="w-full h-2.5 bg-sand-200 rounded-full overflow-hidden"><div class="h-full bg-terracotta-500" style="width:${lvl.progress}%"></div></div>
               <p class="text-[11px] text-charcoal-800/75">C\xF3digo de indica\xE7\xE3o: <strong>${escapeHTML(p.referralCode)}</strong></p>
             </div>
+            ${window.portalXpScaleHTML(p)}
             ${xpStatementHTML(p)}
           </div>
         `;
@@ -6860,7 +7011,7 @@ window.switchParticipantTab = function(tab) {
                   <button type="button" onclick="editMyAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-sand-300 font-bold">Editar</button>
                   <button type="button" onclick="togglePauseMyAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-sand-300 font-bold">${ad.paused ? "Reativar" : "Pausar"}</button>
                   <button type="button" onclick="renewMyAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-terracotta-500 text-white font-bold">Renovar</button>
-                  <button type="button" onclick="boostMyAdWithCredits('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-ochre-500/20 text-ochre-600 font-bold">Impulsionar (5 cr\xE9d.)</button>
+                  <button type="button" onclick="boostMyAdWithCredits('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-ochre-500/20 text-ochre-600 font-bold">Impulsionar (${window.portalPublicationCost("boost")} cr\xE9d.)</button>
                   <select onchange="concludeMyAd('${ad.id}', this.value)" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">
                     <option value="">Concluir como...</option>
                     <option value="Vendido">Vendido</option>
@@ -6886,6 +7037,10 @@ window.switchParticipantTab = function(tab) {
         `;
   } else if (tab === "perfil") {
     body.innerHTML = `
+          <div class="space-y-3 max-w-2xl mb-3">
+            <div class="flex flex-wrap items-center gap-2"><strong class="font-display text-base">${escapeHTML(p.commercialName || `${p.firstName} ${p.lastName}`)}</strong>${window.portalCreditXpBadgeHTML(p)}</div>
+            ${window.portalXpScaleHTML(p)}
+          </div>
           <form onsubmit="saveParticipantProfileEdits(event)" class="space-y-3 max-w-2xl">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div><label class="font-bold block mb-1">Nome Comercial</label><input type="text" id="edit-prof-comm" value="${escapeHTML(p.commercialName || "")}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
@@ -6923,7 +7078,8 @@ window.switchParticipantTab = function(tab) {
                 </div>
               `).join("")}
             </div>
-            <p class="text-[11px] text-charcoal-800/75">Impulsionar um an\xFAncio custa <strong>5 cr\xE9ditos</strong>: o an\xFAncio ganha destaque e aparece na frente da lista da cidade/categoria enquanto estiver ativo e aprovado. Hoje o impulsionamento n\xE3o tem prazo pr\xF3prio \u2014 ele vale enquanto o an\xFAncio estiver ativo (at\xE9 vencer, pausar ou concluir).</p>
+            <p class="text-[11px] text-charcoal-800/75">Conta nova ganha <strong>${Number(state.settings.welcomeCredits || 0)} créditos de boas-vindas</strong>, uma única vez. Postar anúncio, evento, gastronomia, mobilidade, socorro ou story custa <strong>${window.portalPublicationCost("anuncio")} crédito</strong> por publicação. Acabando os créditos, compre um pacote abaixo para continuar postando. A confirmação automática do pagamento ainda está sendo preparada: nenhum crédito é liberado sem confirmação real.</p>
+            <p class="text-[11px] text-charcoal-800/75">Impulsionar um an\xFAncio custa <strong>${window.portalPublicationCost("boost")} cr\xE9ditos</strong>: o an\xFAncio ganha destaque e aparece na frente da lista da cidade/categoria enquanto estiver ativo e aprovado. Hoje o impulsionamento n\xE3o tem prazo pr\xF3prio \u2014 ele vale enquanto o an\xFAncio estiver ativo (at\xE9 vencer, pausar ou concluir).</p>
             ${creditStatementHTML(p)}
             ${myPaymentsHTML(p)}
           </div>
@@ -7063,19 +7219,17 @@ window.deleteMyAd = function(id) {
 };
 window.boostMyAdWithCredits = function(id) {
   const p = state.currentParticipant;
-  if (!p || Number(p.credits || 0) < 5) {
-    showToast("Saldo insuficiente (necess\xE1rio 5 cr\xE9ditos).", "error");
-    return;
-  }
   const ad = state.ads.find((a) => a.id === id);
-  if (!ad) return;
-  p.credits -= 5;
+  if (!p || !ad) return;
+  if (ad.boosted) { showToast("Este anúncio já está impulsionado."); return; }
+  const boostId = "bst-" + Date.now();
+  const charge = window.portalChargePublicationCredits("boost", `Impulsionamento: ${ad.title}`, boostId);
+  if (!charge.ok) { window.portalOpenBuyCredits(); return; }
   ad.boosted = true;
   ad.boostedAt = Date.now();
   syncAdToSupabase(ad);
-  const boostRec = { id: "bst-" + Date.now(), adId: ad.id, title: ad.title, city: ad.city, creditsSpent: 5, status: "ativo", participantId: p.id, createdAt: Date.now() };
+  const boostRec = { id: boostId, adId: ad.id, title: ad.title, city: ad.city, creditsSpent: charge.cost, status: "ativo", participantId: p.id, createdAt: Date.now() };
   state.boosts.unshift(boostRec);
-  addCreditLedgerEntry(p, "gasto", -5, `Impulsionamento: ${ad.title}`, "ledger-" + boostRec.id);
   saveState();
   switchParticipantTab("anuncios");
   renderCategoriesAndAds();
@@ -7119,13 +7273,14 @@ window.openPublicProfileModal = function(pid) {
           <button type="button" onclick="closeModal('public-profile-modal')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 text-white"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="p-6 space-y-3 text-xs">
-          <div class="flex items-center gap-3 -mt-12">${window.portalAvatarHTML(p.commercialName || `${p.firstName} ${p.lastName}`, p.avatarUrl, "w-20 h-20 text-xl ring-4 ring-white bg-white")}<h3 class="font-display font-extrabold text-lg mt-10">${escapeHTML(p.commercialName || `${p.firstName} ${p.lastName}`)}</h3></div>
+          <div class="flex flex-wrap items-center gap-3 -mt-12">${window.portalAvatarHTML(p.commercialName || `${p.firstName} ${p.lastName}`, p.avatarUrl, "w-20 h-20 text-xl ring-4 ring-white bg-white")}<h3 class="font-display font-extrabold text-lg mt-10">${escapeHTML(p.commercialName || `${p.firstName} ${p.lastName}`)}</h3><span class="mt-10">${window.portalCreditXpBadgeHTML(p)}</span></div>
           <p class="text-charcoal-800/75">${escapeHTML(p.city)} \u2022 ${escapeHTML(p.category || "")}</p>
           <p>${escapeHTML(p.bio || "")}</p>
           <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-full font-bold ${lvl.color}">${escapeHTML(lvl.name)} (${p.xp} XP)</span>
+            <span class="px-3 py-1 rounded-full font-bold ${lvl.color}">${escapeHTML(lvl.name)} (${window.portalFormatXP(p.xp)} XP)</span>
             <span class="px-3 py-1 rounded-full bg-sand-100 font-bold"><i class="fa-solid fa-lock mr-1 text-terracotta-500"></i>Contato Protegido</span>
           </div>
+          ${window.portalXpScaleHTML(p)}
           <div class="pt-2"><strong>An\xFAncios ativos:</strong> ${userAds.length}</div>
         </div>
       `;
@@ -7218,6 +7373,12 @@ window.openPublishModal = function(type = "anuncio") {
 window.handleUniversalPublish = async function(e) {
   var _a, _b, _c, _d, _e, _f, _g;
   e.preventDefault();
+  if (e.target.dataset.portalPosting) return;
+  e.target.dataset.portalPosting = "1";
+  try { await window.__portalUniversalPublishInner(e); } finally { delete e.target.dataset.portalPosting; }
+};
+window.__portalUniversalPublishInner = async function(e) {
+  var _a, _b, _c, _d, _e, _f, _g;
   const type = document.getElementById("pub-type").value;
   const mainCity = state.currentParticipant && !state.currentParticipant.isCEO ? state.currentParticipant.city : null;
   const city = mainCity || document.getElementById("pub-city").value || state.selectedCity;
@@ -7229,7 +7390,7 @@ window.handleUniversalPublish = async function(e) {
   const authorId = ((_a = state.currentParticipant) == null ? void 0 : _a.id) || "admin";
   const authorName = state.currentParticipant ? state.currentParticipant.commercialName || `${state.currentParticipant.firstName} ${state.currentParticipant.lastName}` : "Administra\xE7\xE3o PORTAL BR-367";
   const protectedPhone = ((_b = state.currentParticipant) == null ? void 0 : _b.whatsapp) || SUPPORT_WHATSAPP;
-  const initialStatus = state.isAdmin ? "aprovado" : "pendente";
+  const initialStatus = "aprovado";
   let driverData = null;
   if (type === "mobilidade" || type === "socorro") {
     const vehicleType = document.getElementById("pub-vehicle-type").value;
@@ -7278,6 +7439,17 @@ window.handleUniversalPublish = async function(e) {
       photos
     };
   }
+  const editIdCheck = type === "anuncio" ? document.getElementById("pub-edit-id").value : "";
+  const editingExisting = editIdCheck ? state.ads.find((a) => a.id === editIdCheck) : null;
+  if (type === "evento" && photos.length && !document.getElementById("pub-photo-authorized").checked) {
+    showToast("Confirme que a foto do evento \xE9 sua ou autorizada.", "error");
+    return;
+  }
+  let charge = { ok: true, exempt: true, cost: 0 };
+  if (!editingExisting) {
+    charge = window.portalChargePublicationCredits(type, "Publicação: " + title, type + "-" + Date.now() + "-" + authorId);
+    if (!charge.ok) { window.portalOpenBuyCredits(); return; }
+  }
   if (type === "anuncio") {
     const chosenCat = document.getElementById("pub-category").value;
     const specificFields = collectPubSpecificFields();
@@ -7301,6 +7473,7 @@ window.handleUniversalPublish = async function(e) {
       });
       if (photos.length) existing.photos = photos;
       if (!existing.expiresAt) existing.expiresAt = adExpiresAt(existing);
+      if (state.currentParticipant) awardLegitimateXP(state.currentParticipant, state.settings.xpRules.legitimateUpdate, "Atualização legítima");
       syncAdToSupabase(existing);
       saveState();
       closeModal("publish-modal");
@@ -7405,11 +7578,13 @@ window.handleUniversalPublish = async function(e) {
     });
     syncPortalItem("socorro", state.emergencyProviders[0]);
   }
+  if (!editingExisting && state.currentParticipant) awardLegitimateXP(state.currentParticipant, state.settings.xpRules.approvedAd, "Publicação aprovada");
   saveState();
+  if (state.currentParticipant && window.syncParticipantRecord) syncParticipantRecord(state.currentParticipant);
   closeModal("publish-modal");
   e.target.reset();
   renderAllPortalSections();
-  showToast(initialStatus === "aprovado" ? "Publicado!" : "Enviado para aprova\xE7\xE3o!");
+  showToast(charge.cost ? `Publicado! ${charge.cost} crédito usado. Saldo: ${Number(state.currentParticipant ? state.currentParticipant.credits || 0 : 0)}.` : "Publicado!");
 };
 function initRankingsAndBestOfMonthUI() {
   const catSel = document.getElementById("rk-filter-category");
@@ -7457,7 +7632,7 @@ function renderPublicRankings() {
               <span class="block text-[11px] text-charcoal-800/75">${escapeHTML(p.city)} \u2022 ${escapeHTML(p.lvl.name)}</span>
             </div>
           </div>
-          <span class="font-display font-extrabold text-terracotta-600 text-sm">${p.pts} XP</span>
+          <span class="font-display font-extrabold text-terracotta-600 text-sm">${window.portalFormatXP(p.pts)} XP</span>
         </div>
       `).join("");
 }
@@ -7875,7 +8050,7 @@ function renderAdminCentralModule() {
             <div class="p-3.5 rounded-2xl bg-white border border-sand-300 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <strong>${escapeHTML(p.firstName)} ${escapeHTML(p.lastName)}</strong> \u2022 <span class="text-terracotta-600 font-bold">${escapeHTML(p.city)}</span>
-                <span class="block text-[11px] text-charcoal-800/75">${escapeHTML(((_a = PARTICIPANT_ROLES_CONFIG[p.role]) == null ? void 0 : _a.label) || p.role)} \u2022 XP: ${p.xp} \u2022 WhatsApp: ${escapeHTML(p.whatsapp)}</span>
+                <span class="block text-[11px] text-charcoal-800/75">${escapeHTML(((_a = PARTICIPANT_ROLES_CONFIG[p.role]) == null ? void 0 : _a.label) || p.role)} \u2022 XP: ${window.portalFormatXP(p.xp)} \u2022 WhatsApp: ${escapeHTML(p.whatsapp)}</span>
               </div>
               <div class="flex gap-1.5">
                 <button type="button" onclick="adminToggleParticipantSuspend('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 font-bold">${p.status === "suspenso" ? "Reativar" : "Suspender"}</button>
@@ -8023,7 +8198,17 @@ function renderAdminCentralModule() {
           `).join("") || `<p class="text-charcoal-800/70">Nenhum pagamento registrado.</p>`}</div>
         `;
   } else if (mod === "carteira_recarga") {
+    const ccfg = window.portalCreditConfig();
     ws.innerHTML = `
+          <form onsubmit="adminSaveCreditConfig(event)" class="bg-white border border-sand-300 rounded-2xl p-4 space-y-3 max-w-2xl mb-4">
+            <h3 class="font-display font-bold text-sm">Créditos de boas-vindas e custo de postar</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div><label class="font-bold block mb-1">Boas-vindas (conta nova)</label><input type="number" min="0" step="1" id="adm-welcome-credits" value="${Number(ccfg.welcomeCredits || 0)}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+              ${[["anuncio","Anúncio"],["evento","Evento"],["gastronomia","Gastronomia"],["mobilidade","Mobilidade"],["socorro","Socorro"],["story","Story"],["quick","Venda rápida"],["boost","Impulsionar"]].map(([k,label]) => `<div><label class="font-bold block mb-1">${label}</label><input type="number" min="0" step="1" id="adm-cost-${k}" value="${Number(ccfg.publicationCreditCosts[k] || 0)}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>`).join("")}
+            </div>
+            <p class="text-[11px] text-charcoal-800/70">Boas-vindas entram uma única vez na conta nova. Mudar aqui vale para as próximas contas e publicações.</p>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-terracotta-500 text-white font-bold">Salvar créditos</button>
+          </form>
           <div class="bg-white border border-sand-300 rounded-2xl p-4 space-y-3 max-w-xl">
             <h3 class="font-display font-bold text-sm">Recarga de Celular \u2014 Trava de Seguran\xE7a</h3>
             <label class="flex items-center gap-2 font-bold">
@@ -8040,6 +8225,7 @@ function renderAdminCentralModule() {
             <input type="text" id="adm-bm-ref" value="${escapeHTML(state.bestOfMonth.referenceMonth)}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" />
             <button type="button" onclick="adminSaveBestOfMonthRef()" class="px-4 py-2 rounded-xl bg-terracotta-500 text-white font-bold">Atualizar M\xEAs de Refer\xEAncia</button>
           </div>
+          <div class="mt-4">${window.portalXpScaleHTML(null)}</div>
         `;
   } else if (mod === "premio") {
     ws.innerHTML = `
@@ -8244,6 +8430,17 @@ window.adminConfirmPayment = async function(id) {
   renderAdminCentralModule();
   showToast("Pagamento confirmado!");
 };
+window.adminSaveCreditConfig = function(e) {
+  e.preventDefault();
+  const cfg = window.portalCreditConfig();
+  cfg.welcomeCredits = Math.max(0, Math.floor(Number(document.getElementById("adm-welcome-credits").value || 0)));
+  ["anuncio","evento","gastronomia","mobilidade","socorro","story","quick","boost"].forEach(function(k) {
+    cfg.publicationCreditCosts[k] = Math.max(0, Math.floor(Number(document.getElementById("adm-cost-" + k).value || 0)));
+  });
+  saveState();
+  renderPricingAndCommercialSection();
+  showToast("Créditos atualizados!");
+};
 window.adminSaveRechargeConfig = function() {
   const want = Boolean(document.getElementById("adm-recharge-enabled").checked);
   if (want && !state.settings.rechargeConfig.providerIntegrated) {
@@ -8421,9 +8618,9 @@ function renderXpHowItWorks() {
   const box = document.getElementById("xp-how-it-works");
   if (!box) return;
   const r = state.settings.xpRules || {};
-  const active = [["Completar o perfil", r.completeProfile], ["Indica\xE7\xE3o ativa de novo participante", r.activeReferral], ["Publicar um Story", 15]];
-  const planned = [["Confirmar o WhatsApp", r.confirmWhatsApp], ["An\xFAncio aprovado", r.approvedAd], ["Atualiza\xE7\xE3o leg\xEDtima", r.legitimateUpdate], ["Avalia\xE7\xE3o v\xE1lida", r.validReview], ["Participar de campanha", r.campaignJoin]];
-  const levels = [...state.settings.xpLevels || []].sort((a, b) => a.minXP - b.minXP);
+  const active = [["Completar o perfil", r.completeProfile], ["Publicar anúncio, story ou evento aprovado", r.approvedAd], ["Publicar um Story", 15], ["Atualização legítima de anúncio", r.legitimateUpdate], ["Indica\xE7\xE3o ativa de novo participante", r.activeReferral]];
+  const planned = [["Confirmar o WhatsApp", r.confirmWhatsApp], ["Avalia\xE7\xE3o v\xE1lida", r.validReview], ["Participar de campanha", r.campaignJoin]];
+  const levels = window.portalXpScale();
   box.innerHTML = `
         <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-3 text-xs">
           <h4 class="font-display font-bold text-sm text-charcoal-900">Como funciona o XP</h4>
@@ -8431,7 +8628,7 @@ function renderXpHowItWorks() {
             <div>
               <p class="font-bold mb-1">A\xE7\xF5es que j\xE1 pontuam hoje</p>
               <ul class="space-y-1">${active.map(([label, pts]) => `<li class="flex justify-between gap-2"><span>${escapeHTML(label)}</span><strong class="text-terracotta-600">+${Number(pts || 0)} XP</strong></li>`).join("")}</ul>
-              <p class="text-[11px] text-charcoal-800/70 mt-2">Limite por dia contra repeti\xE7\xE3o: Story at\xE9 3 por dia, indica\xE7\xE3o at\xE9 5 por dia. Curtir, ver e compartilhar n\xE3o d\xE3o XP. Conta CEO/Equipe n\xE3o ganha XP e fica fora do ranking.</p>
+              <p class="text-[11px] text-charcoal-800/70 mt-2">Vale para usuário comum, vendedor, profissional e empresa. Limite por dia contra repeti\xE7\xE3o: Story at\xE9 3 por dia, publicação e indica\xE7\xE3o at\xE9 5 por dia. Curtir, ver e compartilhar n\xE3o d\xE3o XP. Conta CEO/Equipe n\xE3o ganha XP e fica fora do ranking.</p>
             </div>
             <div>
               <p class="font-bold mb-1">Previsto no c\xF3digo, ainda n\xE3o ativado</p>
@@ -8440,8 +8637,9 @@ function renderXpHowItWorks() {
             </div>
           </div>
           <div>
-            <p class="font-bold mb-1.5">Os 8 n\xEDveis</p>
-            <div class="flex flex-wrap gap-1.5">${levels.map((l) => `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${escapeHTML(l.color || "bg-sand-100 text-charcoal-800")}">${escapeHTML(l.name)} \u2022 ${Number(l.minXP).toLocaleString("pt-BR")} XP</span>`).join("")}</div>
+            <p class="font-bold mb-1.5">Os 8 n\xEDveis: XP dividido tudinho entre as pedras, at\xE9 1.000.000</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">${levels.map((l, i) => { const fim = levels[i + 1] ? window.portalFormatXP(levels[i + 1].minXP - 1) : null; const faixa = fim ? window.portalFormatXP(l.minXP) + " a " + fim + " XP" : window.portalFormatXP(l.minXP) + " XP ou mais"; return `<div class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 ${escapeHTML(l.color || "bg-sand-100 text-charcoal-800")} ${l.name === "Rubi" ? "ring-2 ring-rose-400 shadow-sm" : ""}"><strong>${l.name === "Rubi" ? "\u25C6 " : ""}${escapeHTML(l.name)}</strong><span class="font-bold whitespace-nowrap">${faixa}</span></div>`; }).join("")}</div>
+            <p class="text-[11px] text-charcoal-800/70 mt-2">Ao passar de n\xEDvel, aparece um aviso na sua tela: \u201CVoc\xEA passou de n\xEDvel! Voc\xEA est\xE1 no n\xEDvel Esmeralda\u201D, uma vez por n\xEDvel alcan\xE7ado.</p>
           </div>
         </div>`;
 }
@@ -8449,11 +8647,11 @@ function xpStatementHTML(p) {
   const hist = [...p.xpHistory || []].sort((a, b) => Number(b.timestamp) - Number(a.timestamp)).slice(0, 30);
   return `
         <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-2">
-          <h4 class="font-display font-bold text-sm">Extrato de XP (${Number(p.xp || 0)} XP no total)</h4>
+          <h4 class="font-display font-bold text-sm">Extrato de XP (${window.portalFormatXP(p.xp)} XP no total)</h4>
           ${hist.length ? hist.map((h) => `
             <div class="flex justify-between gap-2 text-[11px] border-b border-sand-200/70 pb-1.5">
               <span>${escapeHTML(h.reason)}<span class="block text-charcoal-800/60">${new Date(Number(h.timestamp)).toLocaleString("pt-BR")}</span></span>
-              <strong class="text-terracotta-600">+${Number(h.points || 0)} XP</strong>
+              <strong class="text-terracotta-600">+${window.portalFormatXP(h.points)} XP</strong>
             </div>`).join("") : `<p class="text-[11px] text-charcoal-800/70">Nenhum XP registrado ainda. Complete o perfil, indique amigos ou publique um Story para come\xE7ar.</p>`}
         </div>`;
 }
@@ -8513,7 +8711,7 @@ function ensureCreditLedger(p) {
 }
 function creditStatementHTML(p) {
   ensureCreditLedger(p);
-  const labels = { compra: "Compra", bonus: "B\xF4nus", gasto: "Gasto", estorno: "Estorno", ajuste: "Ajuste" };
+  const labels = { compra: "Compra", bonus: "B\xF4nus", gasto: "Gasto", estorno: "Estorno", ajuste: "Ajuste", "boas-vindas": "Boas-vindas" };
   const entries = state.creditLedger.filter((e) => e.participantId === p.id).sort((a, b) => Number(b.createdAt) - Number(a.createdAt)).slice(0, 50);
   return `
         <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-2">
