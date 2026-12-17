@@ -8407,8 +8407,23 @@
       window.addEventListener("online", function () { banner(false); if (window.showToast) showToast("Conexão de volta!"); });
       if (!navigator.onLine) banner(true);
       if ("serviceWorker" in navigator) {
+        /* APP-SEM-TRAVAR-17-12: aplicativo instalado sempre busca
+           versao nova; quando ela assume, recarrega uma vez so. */
+        var hadController = !!navigator.serviceWorker.controller;
+        var reloading = false;
+        navigator.serviceWorker.addEventListener("controllerchange", function () {
+          if (!hadController || reloading) return;
+          reloading = true;
+          window.location.reload();
+        });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js").catch(function () {});
+          navigator.serviceWorker.register("/sw.js").then(function (reg) {
+            reg.update().catch(function () {});
+            setInterval(function () { reg.update().catch(function () {}); }, 3600000);
+            document.addEventListener("visibilitychange", function () {
+              if (!document.hidden) reg.update().catch(function () {});
+            });
+          }).catch(function () {});
         });
       }
     })();
