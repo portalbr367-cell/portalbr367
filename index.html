@@ -1811,6 +1811,42 @@
       .portal-top-strip > div > div:last-child > button i { display: none; }
     }
   </style>
+
+  <style>
+    /* ATALHOS-SEM-CORTE-17-12: fileira de atalhos rola de proposito,
+       sem selo AGORA cortado nem meio botao preso na borda. */
+    header.portal-main-header nav {
+      scroll-snap-type: x proximity;
+      scroll-padding-left: .25rem;
+      -webkit-overflow-scrolling: touch;
+    }
+    header.portal-main-header nav > a {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+    }
+    /* respiro no fim: ultimo atalho chega inteiro, com folga */
+    header.portal-main-header nav::after {
+      content: "";
+      flex: 0 0 .5rem;
+    }
+    @media (max-width: 640px) {
+      header.portal-main-header nav { gap: .35rem; padding-bottom: .2rem; }
+      header.portal-main-header nav > a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: .45rem .55rem;
+        font-size: 11px;
+        line-height: 1.15;
+      }
+      header.portal-main-header nav a.portal-horario-destaque::after {
+        margin-left: .35rem;
+        padding: .05rem .4rem;
+        font-size: 9px;
+        flex: 0 0 auto;
+      }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
