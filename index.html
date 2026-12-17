@@ -2101,6 +2101,22 @@
       } catch (e) {}
     })();
   </script>
+  <style>
+    /* SEM-SOMBRA-BUSCA-17-12: dona circulou atalhos + titulo da busca
+       e mandou tirar a sombra. Sem sombra do cabecalho caindo sobre
+       a busca, sem sombra nos chips de atalho nem na barrinha fixa.
+       Busca continua sem fundo/cartao atras. */
+    header.portal-main-header { box-shadow: none !important; }
+    header.portal-main-header nav a { box-shadow: none !important; }
+    #portal-mini-bar { box-shadow: none !important; }
+    #hero-portal,
+    #hero-portal .clay-card,
+    #hero-portal .portal-search-pill,
+    #portal-search-title {
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
