@@ -24,6 +24,31 @@
           : m < 1020 ? "dia" : m < 1110 ? "entardecer" : "noite";
         root.setAttribute("data-portal-initial-sky", part);
         window.__portalInitialSky = part;
+        /* CIDADE-SEM-PISCAR-17-12: cidade escolhida antes de pintar.
+           URL (?cidade=) manda; senao a ultima escolhida salva; senao Turmalina.
+           Um observador troca os rotulos assim que nascem no HTML, pra nao
+           piscar "Turmalina-MG" escrito no codigo quando ela escolheu outra. */
+        var cidadeUrl = null;
+        try { cidadeUrl = new URLSearchParams(location.search).get("cidade"); } catch (e) {}
+        var cidadeSalva = null;
+        try { cidadeSalva = localStorage.getItem("PORTAL_BR367_SELECTED_CITY"); } catch (e) {}
+        var cidadeInicial = cidadeUrl || cidadeSalva || "Turmalina-MG";
+        window.__portalInitialCity = cidadeInicial;
+        if (cidadeInicial !== "Turmalina-MG" && window.MutationObserver) {
+          var aplicarCidadeInicial = function () {
+            document.querySelectorAll(".city-name-label").forEach(function (el) {
+              if (el.textContent !== cidadeInicial) el.textContent = cidadeInicial;
+            });
+            var titulo = document.getElementById("portal-search-title");
+            if (titulo) titulo.textContent = "O que você procura em " + cidadeInicial + "?";
+          };
+          var obsCidade = new MutationObserver(aplicarCidadeInicial);
+          obsCidade.observe(document.documentElement, { childList: true, subtree: true });
+          document.addEventListener("DOMContentLoaded", function () {
+            aplicarCidadeInicial();
+            setTimeout(function () { obsCidade.disconnect(); }, 500);
+          });
+        }
       } catch (e) {}
     })();
   </script>
@@ -4064,6 +4089,7 @@
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          selectedCity: state.selectedCity, /* CIDADE-SEM-PISCAR-17-12 */
           participants: state.participants,
           ads: state.ads,
           events: state.events,
@@ -4107,6 +4133,11 @@
         if (state.legalInfo.brandName === "SENA CONECTA") state.legalInfo.brandName = "PORTAL BR-367";
         (state.settings.xpLevels || []).forEach((l) => { if (l && l.name === "Lenda SENA") l.name = "Lenda do Vale"; });
         ["Artesanato de barro do Vale", "Receitas"].forEach((c) => { if (!state.settings.categories.includes(c)) state.settings.categories.splice(12, 0, c); });
+        /* CIDADE-SEM-PISCAR-17-12: volta na cidade que ela escolheu */
+        if (!ALL_55_CITY_NAMES.includes(state.selectedCity)) {
+          const salva = localStorage.getItem("PORTAL_BR367_SELECTED_CITY");
+          state.selectedCity = ALL_55_CITY_NAMES.includes(salva) ? salva : "Turmalina-MG";
+        }
         const uid = localStorage.getItem("PORTAL_BR367_USER_ID");
         if (uid) state.currentParticipant = state.participants.find((p) => p.id === uid) || null;
         if (localStorage.getItem("PORTAL_BR367_ADMIN_SESSION") === ADMIN_AUTHORIZED_EMAIL) {
@@ -4301,7 +4332,10 @@
     };
 
     window.changeSelectedCity = function (cityName) {
+      /* CIDADE-SEM-PISCAR-17-12: so cidade das 55, salva na hora */
+      if (!ALL_55_CITY_NAMES.includes(cityName)) cityName = "Turmalina-MG";
       state.selectedCity = cityName;
+      try { localStorage.setItem("PORTAL_BR367_SELECTED_CITY", cityName); } catch (e) {}
       const globalCitySel = document.getElementById("global-city-selector"); /* CIDADE-SELETOR-16-12 */
       if (globalCitySel && globalCitySel.value !== cityName) globalCitySel.value = cityName;
       if (window.portalUpdateCitySEO) portalUpdateCitySEO(cityName);
@@ -4671,6 +4705,9 @@
     window.loadPortalWeather = function(cityName){
       const el=document.getElementById("portal-weather"); if(!el) return;
       const city=(cityName||state.selectedCity||"Turmalina-MG");
+      /* CIDADE-SEM-PISCAR-17-12: so a busca mais recente escreve na tela */
+      const seq = (window.__portalWeatherSeq = (window.__portalWeatherSeq || 0) + 1);
+      const aindaVale = () => seq === window.__portalWeatherSeq && city === state.selectedCity;
       el.textContent="🌡️ Clima em "+city+"…";
       window.__portalWeatherKind=null; if(window.updatePortalSky) updatePortalSky();
       const nome=city.replace(/-MG$/,"").trim();
@@ -4689,6 +4726,7 @@
           return fetch("https://api.open-meteo.com/v1/forecast?latitude="+p.latitude+"&longitude="+p.longitude+"&current=temperature_2m,weather_code,is_day"); })
         .then(r=>r.json())
         .then(d=>{
+          if (!aindaVale()) return; /* CIDADE-SEM-PISCAR-17-12 */
           const c=d.current.weather_code, dia=d.current.is_day===1;
           const icon=c>=95?"⛈️":c>=51?"🌧️":c>=45?"🌫️":c>=3?"☁️":dia?"🌤️":"🌙";
           const txt=icon+" "+Math.round(d.current.temperature_2m)+"°C em "+city;
@@ -4698,12 +4736,13 @@
           try{ localStorage.setItem(cacheKey,JSON.stringify({t:Date.now(),txt,code:c})); }catch(e){}
         })
         .catch(()=>{
+          if (!aindaVale()) return; /* CIDADE-SEM-PISCAR-17-12 */
           if(el.textContent.indexOf("°C")<0) el.textContent="🌡️ Clima de "+city+" indisponível agora";
           window.__portalWeatherKind=null;
           if(window.updatePortalSky) updatePortalSky();
         });
     };
-    updatePortalClock(); setInterval(updatePortalClock,60000); loadPortalWeather(state.selectedCity);
+    updatePortalClock(); setInterval(updatePortalClock,60000); loadPortalWeather(window.__portalInitialCity || state.selectedCity); /* CIDADE-SEM-PISCAR-17-12 */
     const PORTAL_RECEITAS_DIA = [
       { titulo: "Bolo de fubá da roça", foto: "bolo-fuba.jpg", credito: "Foto ilustrativa gerada por IA", fonte: "", /* BOLO-IA-16-12 */ texto: "Bata 3 ovos, 1 xícara de açúcar, 1/2 xícara de óleo e 1 xícara de leite. Misture 2 xícaras de fubá, 1 xícara de farinha e 1 colher de fermento. Asse em forma untada a 180°C por uns 35 minutos, até dourar." },
       { titulo: "Mandioca cozida com manteiga", foto: "receita-mandioca.jpg", credito: "Foto ilustrativa gerada por IA", fonte: "", /* RECEITAS-IA-16-12 */ texto: "Descasque e corte a mandioca, cozinhe em água com sal até ficar macia. Escorra, passe manteiga por cima e sirva quentinha. Simples e com gosto de casa." },
