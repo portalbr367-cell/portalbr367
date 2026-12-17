@@ -3623,15 +3623,15 @@
 
         <div id="pub-place-fields" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div>
-            <label class="font-bold text-charcoal-800 block mb-1">Endereço / Local</label>
+            <label id="pub-address-label" class="font-bold text-charcoal-800 block mb-1">Endereço / Local</label>
             <input type="text" id="pub-address" placeholder="Rua, Bairro ou Praça" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
           </div>
           <div>
-            <label class="font-bold text-charcoal-800 block mb-1">Abre às / Data</label>
+            <label id="pub-open-time-label" class="font-bold text-charcoal-800 block mb-1">Abre às / Data</label>
             <input type="text" id="pub-open-time" placeholder="Ex: 18:00 ou 20/01/2027" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
           </div>
           <div>
-            <label class="font-bold text-charcoal-800 block mb-1">Fecha às / Status</label>
+            <label id="pub-close-time-label" class="font-bold text-charcoal-800 block mb-1">Fecha às / Status</label>
             <input type="text" id="pub-close-time" placeholder="Ex: 23:30 ou Anunciado" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
           </div>
         </div>
@@ -3642,7 +3642,7 @@
             <input type="file" id="pub-photos" accept="image/*" multiple class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" /><p class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900">🚫 Proibido foto de rosto/selfie na postagem. Aqui só foto do produto, do serviço ou do negócio. Foto da pessoa é só no perfil.</p>
           </div>
           <div id="pub-photo-credit-wrapper" class="hidden sm:col-span-2">
-            <label for="pub-photo-credit" class="font-bold text-charcoal-800 block mb-1">Crédito da foto do evento (quem tirou / fonte)</label>
+            <label for="pub-photo-credit" class="font-bold text-charcoal-800 block mb-1">Crédito da foto do evento (quem tirou / fonte) *</label>
             <input type="text" id="pub-photo-credit" placeholder="Ex: Foto de Maria Silva, autorizada pela organização" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
             <label class="flex items-start gap-2 mt-2 font-semibold text-charcoal-800 cursor-pointer">
               <input type="checkbox" id="pub-photo-authorized" class="mt-0.5" />
@@ -5891,6 +5891,56 @@ window.reportCurrentStory = function() {
   saveState();
   showToast("Den\xFAncia de Story enviada para modera\xE7\xE3o.");
 };
+/* DESTAQUE-VAZIO-17-12: momento do evento pela data/hora reais.
+   Antes: Em breve. No dia/hora: Acontecendo agora. Passou: encerrado
+   (sai do aviso e do destaque sozinho). */
+window.portalEventMoment = function (ev, nowInput) {
+  ev = ev || {};
+  var now = nowInput ? new Date(nowInput).getTime() : Date.now();
+  var phase = String(ev.eventPhase || "").toLowerCase();
+  var rawDate = [ev.eventDate, ev.startDate, ev.date, ev.data, ev.openTime,
+    ev.specificInfo].join(" ");
+  var y = 0, mo = 0, d = 0, m = rawDate.match(/(\d{4})-(\d{2})-(\d{2})/);
+  if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+  else { m = rawDate.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    if (m) { d = +m[1]; mo = +m[2]; y = +m[3]; } }
+  function timeOf(v) {
+    var t = String(v || "").match(/(\d{1,2})[:h](\d{2})?/);
+    if (!t) return null;
+    var hh = +t[1], mm = +(t[2] || 0);
+    return (hh <= 23 && mm <= 59) ? { hh: hh, mm: mm,
+      label: String(hh).padStart(2, "0") + ":" + String(mm).padStart(2, "0") } : null;
+  }
+  var startT = timeOf(ev.startTime || ev.horarioInicio || ev.openTime);
+  var endT = timeOf(ev.endTime || ev.horarioFim || ev.closeTime || ev.eventEnd);
+  if (!y) {
+    if (phase.indexOf("encerrado") >= 0 || phase.indexOf("cancelado") >= 0)
+      return { key: "encerrado", label: "Encerrado", rank: 2, hasDate: false };
+    if (phase.indexOf("acontecendo") >= 0)
+      return { key: "acontecendo", label: "🔴 Acontecendo agora", rank: 0, hasDate: false };
+    return { key: "em-breve", label: "Em breve", rank: 1, hasDate: false,
+      hasStart: !!startT, hasEnd: !!endT };
+  }
+  var starts = new Date(y, mo - 1, d, startT ? startT.hh : 0,
+    startT ? startT.mm : 0, 0).getTime();
+  var ends = endT ? new Date(y, mo - 1, d, endT.hh, endT.mm, 0).getTime()
+    : new Date(y, mo - 1, d, 23, 59, 59).getTime();
+  if (endT && ends <= starts) ends += 864e5; /* vira a noite */
+  var dateLabel = String(d).padStart(2, "0") + "/" +
+    String(mo).padStart(2, "0") + "/" + y;
+  var base = { hasDate: true, hasStart: !!startT, hasEnd: !!endT,
+    dateLabel: dateLabel, startLabel: startT ? startT.label : "",
+    endLabel: endT ? endT.label : "", startsAt: starts, endsAt: ends,
+    isoDate: y + "-" + String(mo).padStart(2, "0") + "-" + String(d).padStart(2, "0") };
+  if (phase.indexOf("cancelado") >= 0 || now > ends)
+    return Object.assign(base, { key: "encerrado", label: "Encerrado", rank: 2 });
+  if (now >= starts)
+    return Object.assign(base, { key: "acontecendo",
+      label: "🔴 Acontecendo agora", rank: 0 });
+  return Object.assign(base, { key: "em-breve",
+    label: "Em breve • " + dateLabel + (startT ? " às " + startT.label : ""),
+    rank: 1 });
+};
 function renderEventsSection() {
   var _a;
   const grid = document.getElementById("events-grid");
@@ -5921,19 +5971,28 @@ function renderEventsSection() {
   if (!grid) return;
   if (window.portalMigrateEventAds) window.portalMigrateEventAds(false);
   let list = state.events.filter((e) => e.status === "aprovado" && window.portalItemInSelectedCity(e));
-  if (statusFilter !== "ALL") list = list.filter((e) => (e.eventPhase || "Anunciado") === statusFilter);
+  list.sort((a, b) => { const ma = window.portalEventMoment(a), mb = window.portalEventMoment(b);
+    return ma.rank - mb.rank || (ma.startsAt || 0) - (mb.startsAt || 0); });
+  if (statusFilter !== "ALL") list = list.filter((e) => {
+    const k = window.portalEventMoment(e).key;
+    return statusFilter === "Acontecendo Agora" ? k === "acontecendo"
+      : statusFilter === "Encerrado" ? k === "encerrado"
+      : statusFilter === "Próximo" ? k === "em-breve"
+      : k !== "encerrado";
+  });
   if (!list.length) {
     grid.innerHTML = `<div class="col-span-full bg-white border border-sand-300 rounded-3xl p-6 text-center text-xs text-charcoal-800/75">Nenhum evento cadastrado nesta situa\xE7\xE3o em <strong>${escapeHTML(state.selectedCity)}</strong>.</div>`;
     return;
   }
   grid.innerHTML = list.map((ev) => {
     var _a2, _b, _c;
+    const moment = window.portalEventMoment(ev);
     return `
         <div class="bg-white border border-sand-300 rounded-3xl overflow-hidden shadow-sm">
           ${((_a2 = ev.photos) == null ? void 0 : _a2[0]) ? `<img loading="lazy" decoding="async" src="${escapeHTML(ev.photos[0])}" alt="Foto: ${escapeHTML(ev.title)}" class="w-full h-44 object-cover" />${ev.photoCredit ? `<p class="portal-photo-credit">${escapeHTML(ev.photoCredit)}</p>` : ""}` : `<div class="portal-event-photo-placeholder"><span class="portal-event-photo-icon" aria-hidden="true">\u{1F4F7}</span><span>Foto de ${escapeHTML(ev.title)}: aguardando foto autorizada</span></div>`}
           <div class="p-5 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-terracotta-500 text-white text-[10px] font-bold uppercase">${escapeHTML(ev.eventPhase || "Anunciado")}</span>
+              <span class="px-2.5 py-0.5 rounded-full ${moment.key === "acontecendo" ? "bg-red-600" : "bg-terracotta-500"} text-white text-[10px] font-bold uppercase">${escapeHTML(moment.label)}</span>
               <span class="text-[11px] font-bold text-charcoal-800/70">${escapeHTML(ev.openTime || "")}</span>
             </div>
             <h3 class="font-display font-extrabold text-base text-charcoal-900">${escapeHTML(ev.title)}</h3>
@@ -7793,7 +7852,14 @@ window.openPublishModal = function(type = "anuncio") {
   document.getElementById("publish-modal-title").textContent = type === "mobilidade" ? "Cadastrar motorista" : type === "socorro" ? "Cadastrar socorro" : "Publicar no PORTAL BR-367";
   document.getElementById("pub-submit-btn").textContent = type === "mobilidade" ? "Cadastrar motorista" : type === "socorro" ? "Cadastrar socorro" : "Enviar Publica\xE7\xE3o";
   document.getElementById("pub-description-label").textContent = isDriver ? "Descri\xE7\xE3o dos servi\xE7os *" : "Descri\xE7\xE3o Completa *";
-  document.getElementById("pub-photos-label").textContent = isDriver ? "Foto do ve\xEDculo (opcional, at\xE9 4 imagens)" : type === "evento" ? "Foto do evento (autorizada, at\xE9 4 imagens)" : "Fotos da Galeria (at\xE9 4 imagens)";
+  document.getElementById("pub-photos-label").textContent = isDriver ? "Foto do ve\xEDculo (opcional, at\xE9 4 imagens)" : type === "evento" ? "Foto do evento * (obrigat\xF3ria \u2014 \xE9 a foto que chama, autorizada, at\xE9 4 imagens)" : "Fotos da Galeria (at\xE9 4 imagens)";
+  /* DESTAQUE-VAZIO-17-12: evento com todas as informacoes */
+  var _isEv = type === "evento";
+  document.getElementById("pub-address-label").textContent = _isEv ? "Endereço / Local do evento *" : "Endereço / Local";
+  document.getElementById("pub-open-time-label").textContent = _isEv ? "Data e horário de início *" : "Abre às / Data";
+  document.getElementById("pub-close-time-label").textContent = _isEv ? "Horário de término *" : "Fecha às / Status";
+  document.getElementById("pub-open-time").placeholder = _isEv ? "Ex: 20/01/2027 às 20:00" : "Ex: 18:00 ou 20/01/2027";
+  document.getElementById("pub-close-time").placeholder = _isEv ? "Ex: 23:30" : "Ex: 23:30 ou Anunciado";
   document.getElementById("pub-photo-credit-wrapper").classList.toggle("hidden", type !== "evento");
   if (isDriver) {
     document.getElementById("pub-driver-fields-title").textContent = type === "mobilidade" ? "Dados do motorista" : "Dados do socorro";
@@ -7899,9 +7965,39 @@ window.__portalUniversalPublishInner = async function(e) {
   }
   const editIdCheck = type === "anuncio" ? document.getElementById("pub-edit-id").value : "";
   const editingExisting = editIdCheck ? state.ads.find((a) => a.id === editIdCheck) : null;
-  if (type === "evento" && photos.length && !document.getElementById("pub-photo-authorized").checked) {
-    showToast("Confirme que a foto do evento \xE9 sua ou autorizada.", "error");
-    return;
+  var portalEventMomentInfo = null;
+  if (type === "evento") {
+    /* DESTAQUE-VAZIO-17-12: foto obrigatoria + todas as informacoes,
+       conferido ANTES de cobrar credito. */
+    if (!photos.length) {
+      showToast("Coloque a foto do evento: ela \xE9 obrigat\xF3ria, \xE9 a foto que chama.", "error");
+      return;
+    }
+    if (!document.getElementById("pub-photo-authorized").checked) {
+      showToast("Confirme que a foto do evento \xE9 sua ou autorizada.", "error");
+      return;
+    }
+    if (!document.getElementById("pub-photo-credit").value.trim()) {
+      showToast("Informe o cr\xE9dito da foto do evento (quem tirou / fonte).", "error");
+      return;
+    }
+    if (!document.getElementById("pub-address").value.trim()) {
+      showToast("Informe o endere\xE7o / local do evento.", "error");
+      return;
+    }
+    portalEventMomentInfo = window.portalEventMoment({
+      openTime: document.getElementById("pub-open-time").value.trim(),
+      closeTime: document.getElementById("pub-close-time").value.trim(),
+      eventPhase: "Anunciado"
+    });
+    if (!portalEventMomentInfo.hasDate || !portalEventMomentInfo.hasStart || !portalEventMomentInfo.hasEnd) {
+      showToast("Informe a data, o hor\xE1rio de in\xEDcio e o de t\xE9rmino. Ex: 20/01/2027 \xE0s 20:00, t\xE9rmino 23:30.", "error");
+      return;
+    }
+    if (portalEventMomentInfo.key === "encerrado") {
+      showToast("Essa data/hor\xE1rio j\xE1 passou. Confira a data do evento.", "error");
+      return;
+    }
   }
   if (type === "anuncio" && window.portalIsOwnSectionCategory(document.getElementById("pub-category").value)) {
     if (window.portalIsRecipeCategory(document.getElementById("pub-category").value)) {
@@ -7995,8 +8091,12 @@ window.__portalUniversalPublishInner = async function(e) {
       title,
       description,
       address: document.getElementById("pub-address").value.trim(),
-      openTime: document.getElementById("pub-open-time").value.trim(),
-      eventPhase: document.getElementById("pub-close-time").value.trim() || "Anunciado",
+      eventDate: portalEventMomentInfo ? portalEventMomentInfo.isoDate : "",
+      startTime: portalEventMomentInfo ? portalEventMomentInfo.startLabel : "",
+      endTime: portalEventMomentInfo ? portalEventMomentInfo.endLabel : "",
+      openTime: portalEventMomentInfo ? portalEventMomentInfo.dateLabel + " às " + portalEventMomentInfo.startLabel : document.getElementById("pub-open-time").value.trim(),
+      closeTime: portalEventMomentInfo ? portalEventMomentInfo.endLabel : document.getElementById("pub-close-time").value.trim(),
+      eventPhase: portalEventMomentInfo && portalEventMomentInfo.key === "acontecendo" ? "Acontecendo Agora" : "Próximo",
       photos,
       photoCredit: document.getElementById("pub-photo-credit").value.trim(),
       photoAuthorized: Boolean(photos.length && document.getElementById("pub-photo-authorized").checked),
@@ -10002,12 +10102,21 @@ window.addEventListener("DOMContentLoaded", () => {
       font-weight: 900; font-size: .9rem; text-decoration: none; cursor: pointer; }
     .portal-entry-btn.is-soft { background: #F3E3CB; color: #7A341F !important; }
     html.portal-dark .portal-entry-btn.is-soft { background: #45301F; color: #FFD9A8 !important; }
+    /* DESTAQUE-VAZIO-17-12: espaco livre convidando a anunciar */
+    #portal-entry-highlight-card.is-empty { width: 100%; max-width: 760px;
+      border-style: dashed; text-align: center; }
+    .portal-entry-empty-icon { font-size: 2rem; line-height: 1; }
+    .portal-entry-empty .portal-entry-actions { justify-content: center; }
+    .portal-entry-badge { display: inline-block; margin-top: .45rem; padding: .28rem .65rem;
+      border-radius: 999px; background: #F3E3CB; color: #7A341F;
+      font-size: .72rem; font-weight: 900; text-transform: uppercase; }
+    .portal-entry-badge.is-live { background: #C62828; color: #fff; }
   </style>
   <script>
     /* AVISO-ENTRADA-17-12 */
     (function () {
       var closedThisEntry = {};   /* X: fecha so nesta entrada */
-      var current = null, lastFocus = null, adminImage = "";
+      var current = null, lastFocus = null, adminImage = "", shownId = "";
 
       function cfg() {
         var c = null;
@@ -10047,8 +10156,8 @@ window.addEventListener("DOMContentLoaded", () => {
         if (cityOk && (c.title || c.text || c.imageUrl || c.pinnedEventId)) {
           var pinned = c.pinnedEventId ? (state.events || []).find(function (e) {
             return e.id === c.pinnedEventId && e.status === "aprovado"; }) : null;
-          var pinnedDate = pinned ? eventDate(pinned) : 0;
-          var pinnedEnded = pinnedDate && pinnedDate < new Date().setHours(0,0,0,0);
+          var pinnedMoment = pinned ? window.portalEventMoment(pinned) : null;
+          var pinnedEnded = pinnedMoment && pinnedMoment.key === "encerrado";
           if (!pinnedEnded && (pinned || c.title || c.text || c.imageUrl)) {
             return {
               id: "aviso-" + (c.updatedAt || "fixo") + "-" + (c.pinnedEventId || c.title || "admin"),
@@ -10057,21 +10166,19 @@ window.addEventListener("DOMContentLoaded", () => {
               image: c.imageUrl || (pinned && pinned.photos && pinned.photos[0]) || "",
               meta: [pinned && pinned.openTime, pinned && pinned.address, city]
                 .filter(Boolean).join(" • "),
-              ticket: ticketUrl(c) || ticketUrl(pinned), event: pinned || null, city: city
+              ticket: ticketUrl(c) || ticketUrl(pinned), event: pinned || null, city: city,
+              badge: pinnedMoment ? pinnedMoment.label : "" 
             };
           }
         }
         var today = new Date(); today.setHours(0, 0, 0, 0);
         var list = (state.events || []).filter(function (e) {
           if (!e || e.status !== "aprovado" || !window.portalItemInSelectedCity(e)) return false;
-          var phase = String(e.eventPhase || "").toLowerCase();
-          if (phase.indexOf("encerrado") >= 0 || phase.indexOf("cancelado") >= 0) return false;
-          var d = eventDate(e);
-          return !d || d >= today.getTime();
+          return window.portalEventMoment(e).key !== "encerrado";
         }).sort(function (a, b) {
-          var da = eventDate(a), db = eventDate(b);
-          if (da && db) return da - db;
-          if (da) return -1; if (db) return 1;
+          var ma = window.portalEventMoment(a), mb = window.portalEventMoment(b);
+          if (ma.rank !== mb.rank) return ma.rank - mb.rank;
+          if (ma.startsAt && mb.startsAt) return ma.startsAt - mb.startsAt;
           return Number(b.createdAt || 0) - Number(a.createdAt || 0);
         });
         var ev = list[0];
@@ -10080,6 +10187,7 @@ window.addEventListener("DOMContentLoaded", () => {
           text: ev.description || "", image: (ev.photos && ev.photos[0]) || ev.imageUrl || "",
           meta: [ev.openTime, ev.address, city].filter(Boolean).join(" • "),
           ticket: ticketUrl(ev), event: ev, city: city,
+          badge: window.portalEventMoment(ev).label,
           price: Number(ev.price) > 0 ? ev.price : 0 };
       }
       function cardHTML(n, fixed) {
@@ -10089,6 +10197,9 @@ window.addEventListener("DOMContentLoaded", () => {
           '<p class="portal-entry-kicker">🎉 O que vai ter em ' + escapeHTML(n.city) + '</p>' +
           '<h2 class="portal-entry-title" ' + (fixed ? "" : 'id="portal-entry-title"') + '>' +
             escapeHTML(n.title) + '</h2>' +
+          (n.badge ? '<span class="portal-entry-badge' +
+            (n.badge.indexOf("Acontecendo") >= 0 ? " is-live" : "") + '">' +
+            escapeHTML(n.badge) + '</span>' : "") +
           (n.meta ? '<p class="portal-entry-meta">' + escapeHTML(n.meta) + '</p>' : "") +
           (n.price ? '<p class="portal-entry-meta">R$ ' +
             Number(n.price).toLocaleString("pt-BR", { minimumFractionDigits: 2 }) + '</p>' : "") +
@@ -10102,6 +10213,22 @@ window.addEventListener("DOMContentLoaded", () => {
           (fixed ? "" :
             '<p class="portal-entry-bell">Quer ser avisada das novidades? Ative o sininho 🔔 no topo do Portal.</p>') +
           '</div>';
+      }
+      /* DESTAQUE-VAZIO-17-12: sem evento real, nao inventa festa;
+         o espaco convida a pessoa a colocar o evento dela. */
+      function emptyHTML() {
+        var city = state.selectedCity || "";
+        return '<div class="portal-entry-body portal-entry-empty">' +
+          '<div class="portal-entry-empty-icon" aria-hidden="true">🎉</div>' +
+          '<p class="portal-entry-kicker">Espaço livre em ' + escapeHTML(city) + '</p>' +
+          '<h3 class="portal-entry-title">Adicione aqui o seu evento</h3>' +
+          '<p class="portal-entry-text">Seu evento como um dos principais da cidade, ' +
+          'aparecendo na entrada do Portal pra todo mundo que entrar.</p>' +
+          '<div class="portal-entry-actions">' +
+          '<button type="button" class="portal-entry-btn" ' +
+          'onclick="openPublishModal(\'evento\')">Anunciar meu evento' +
+          '<span class="portal-pago-selo">Pago</span></button>' +
+          '</div></div>';
       }
       function ensureDom() {
         if (!document.getElementById("portal-entry-notice")) {
@@ -10138,14 +10265,31 @@ window.addEventListener("DOMContentLoaded", () => {
           current = notice();
           var sec = document.getElementById("portal-entry-highlight");
           var card = document.getElementById("portal-entry-highlight-card");
-          if (current) { card.innerHTML = cardHTML(current, true); sec.classList.remove("hidden"); }
-          else { card.innerHTML = ""; sec.classList.add("hidden"); }
-          if (!tryOpen || !current) return;
+          if (current) {
+            card.classList.remove("is-empty");
+            card.innerHTML = cardHTML(current, true); sec.classList.remove("hidden");
+          } else if (cfg().enabled !== false) {
+            card.classList.add("is-empty");
+            card.innerHTML = emptyHTML(); sec.classList.remove("hidden");
+          } else {
+            card.classList.remove("is-empty");
+            card.innerHTML = ""; sec.classList.add("hidden");
+          }
+          var _box = document.getElementById("portal-entry-notice");
+          if (!current) { if (_box) _box.classList.remove("is-open"); return; }
+          if (!tryOpen) {
+            if (_box && _box.classList.contains("is-open") && shownId !== current.id) {
+              shownId = current.id;
+              document.getElementById("portal-entry-content").innerHTML = cardHTML(current, false);
+            }
+            return;
+          }
           if (closedThisEntry[current.id]) return;
           if (modalOpen()) { setTimeout(function () {
             window.portalEntryNoticeRefresh(true); }, 1200); return; }
           document.getElementById("portal-entry-content").innerHTML = cardHTML(current, false);
           var box = document.getElementById("portal-entry-notice");
+          shownId = current.id;
           if (!box.classList.contains("is-open")) {
             lastFocus = document.activeElement;
             box.classList.add("is-open");
@@ -10184,7 +10328,7 @@ window.addEventListener("DOMContentLoaded", () => {
         div.className = "bg-white border border-sand-300 rounded-2xl p-4 space-y-3 max-w-2xl mt-4";
         div.innerHTML =
           '<h3 class="font-display font-bold text-sm">🎉 Aviso de entrada — destaque da cidade</h3>' +
-          '<p class="text-[11px] text-charcoal-800/70">Aviso pago fixado aparece em toda entrada, até a data final acabar ou você desligar. Aparece ao abrir o Portal e fica fixo na seção Destaque do momento. Sem aviso fixado, entra sozinho o próximo evento aprovado da cidade. Sem evento real, não aparece nada.</p>' +
+          '<p class="text-[11px] text-charcoal-800/70">Aviso pago fixado aparece em toda entrada, até a data final acabar ou você desligar. Aparece ao abrir o Portal e fica fixo na seção Destaque do momento. Sem aviso fixado, entra sozinho o próximo evento aprovado da cidade. Sem evento real, o espaço mostra o convite “Adicione aqui o seu evento”.</p>' +
           '<label class="flex items-center gap-2 font-bold"><input type="checkbox" id="adm-entry-enabled" ' +
             (c.enabled === false ? "" : "checked") + '><span>Aviso de entrada ligado</span></label>' +
           '<div><label class="font-bold block mb-1">Cidade do aviso fixado</label>' +
@@ -10274,6 +10418,19 @@ window.addEventListener("DOMContentLoaded", () => {
       };
       function start() {
         window.portalEntryNoticeRefresh(true);
+        setInterval(function () {
+          var box = document.getElementById("portal-entry-notice");
+          var wasOpen = box && box.classList.contains("is-open");
+          window.portalEntryNoticeRefresh(false);
+          if (wasOpen && box) {
+            if (!current) box.classList.remove("is-open");
+            else if (shownId !== current.id) {
+              shownId = current.id;
+              document.getElementById("portal-entry-content").innerHTML = cardHTML(current, false);
+            }
+          }
+          if (typeof renderEventsSection === "function") renderEventsSection();
+        }, 60000);
         /* eventos/config chegam da sincronizacao depois da abertura */
         [900, 2200, 5000].forEach(function (ms) {
           setTimeout(function () { window.portalEntryNoticeRefresh(true); }, ms); });
