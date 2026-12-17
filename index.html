@@ -3,6 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    /* SEM-PISCAR-DIA-NOITE-16-12: tema e ceu decididos antes de pintar.
+       Sem isso a pagina nascia de dia/clara e depois virava noite. */
+    (function () {
+      try {
+        var root = document.documentElement;
+        var saved = null;
+        try { saved = localStorage.getItem("PORTAL_BR367_THEME"); } catch (e) {}
+        var dark = saved === "dark" ||
+          (saved !== "light" && window.matchMedia &&
+           window.matchMedia("(prefers-color-scheme: dark)").matches);
+        root.setAttribute("data-theme", dark ? "dark" : "light");
+        if (dark) root.classList.add("portal-dark");
+        root.style.colorScheme = dark ? "dark" : "light";
+        root.style.backgroundColor = dark ? "#17100B" : "#F5EFE6";
+        var d = new Date();
+        var m = d.getHours() * 60 + d.getMinutes();
+        var part = m < 300 ? "madrugada" : m < 480 ? "amanhecer"
+          : m < 1020 ? "dia" : m < 1110 ? "entardecer" : "noite";
+        root.setAttribute("data-portal-initial-sky", part);
+        window.__portalInitialSky = part;
+      } catch (e) {}
+    })();
+  </script>
   <title>PORTAL BR-367 — Tudo o que movimenta o Vale!</title><meta name="description" content="Portal BR-367 — Tudo o que movimenta o Vale! Classificados, empregos, eventos e empresas das 55 cidades do Vale do Jequitinhonha."><meta property="og:title" content="Portal BR-367"><meta property="og:description" content="Tudo o que movimenta o Vale!">
   <link rel="canonical" href="https://portalbr367.vercel.app/" />
   <meta name="robots" content="index,follow" />
@@ -1696,6 +1720,33 @@
       /* GRATIS-PAGO-CLARO-16-12: selo Pago nos botoes de postar */
     .portal-pago-selo { display:inline-block; margin-left:.35rem; padding:.08rem .45rem; border-radius:999px; background:#F2C14E; color:#3A2410; font-size:10px; font-weight:800; line-height:1.5; vertical-align:middle; white-space:nowrap; }
   </style>
+
+  <style>
+    /* SEM-PISCAR-DIA-NOITE-16-12: enquanto o header ainda esta no padrao
+       data-sky="dia" do HTML, o fundo ja e o do horario real. */
+    html[data-portal-initial-sky="noite"] header.portal-main-header[data-sky="dia"],
+    html[data-portal-initial-sky="madrugada"] header.portal-main-header[data-sky="dia"] {
+      background: linear-gradient(180deg,#10162E 0%,#1A2142 42%,#2B1B2E 78%,#3D2417 100%) !important;
+    }
+    html[data-portal-initial-sky="entardecer"] header.portal-main-header[data-sky="dia"] {
+      background: linear-gradient(180deg,#FFEEC9 0%,#FBD9A0 55%,#F3C98E 100%) !important;
+    }
+    html[data-portal-initial-sky="amanhecer"] header.portal-main-header[data-sky="dia"] {
+      background: linear-gradient(180deg,#FFF1D4 0%,#FBE0B2 55%,#F5CF9C 100%) !important;
+    }
+    html[data-portal-initial-sky="noite"] header.portal-main-header[data-sky="dia"] .fx-sun,
+    html[data-portal-initial-sky="madrugada"] header.portal-main-header[data-sky="dia"] .fx-sun { opacity: 0 !important; }
+    html[data-portal-initial-sky="noite"] header.portal-main-header[data-sky="dia"] .fx-moon,
+    html[data-portal-initial-sky="madrugada"] header.portal-main-header[data-sky="dia"] .fx-moon { opacity: 1 !important; }
+    html[data-portal-initial-sky="noite"] header.portal-main-header[data-sky="dia"] .fx-stars,
+    html[data-portal-initial-sky="madrugada"] header.portal-main-header[data-sky="dia"] .fx-stars { opacity: .95 !important; }
+    html[data-portal-initial-sky="noite"] header.portal-main-header[data-sky="dia"] .portal-header-text,
+    html[data-portal-initial-sky="noite"] header.portal-main-header[data-sky="dia"] .portal-header-text *,
+    html[data-portal-initial-sky="madrugada"] header.portal-main-header[data-sky="dia"] .portal-header-text,
+    html[data-portal-initial-sky="madrugada"] header.portal-main-header[data-sky="dia"] .portal-header-text * {
+      color: #FFF3D6 !important;
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
@@ -1729,6 +1780,24 @@
 
   <!-- ==================== CABEÇALHO PRINCIPAL ==================== -->
   <header class="portal-main-header sticky top-0 z-40 bg-sand-100/95 backdrop-blur-md border-b border-sand-300 shadow-sm" data-sky="dia" data-weather="limpo">
+    <script>
+      /* SEM-PISCAR-DIA-NOITE-16-12: ceu certo ja na abertura do topo,
+         antes de qualquer conteudo dele ser desenhado. */
+      (function () {
+        try {
+          var part = window.__portalInitialSky;
+          if (!part) {
+            var d = new Date();
+            var m = d.getHours() * 60 + d.getMinutes();
+            part = m < 300 ? "madrugada" : m < 480 ? "amanhecer"
+              : m < 1020 ? "dia" : m < 1110 ? "entardecer" : "noite";
+          }
+          var header = document.currentScript.parentElement;
+          header.setAttribute("data-sky", part);
+          header.setAttribute("data-daypart", part);
+        } catch (e) {}
+      })();
+    </script>
     <!-- TOPO-ANIMADO-SEM-LISTA-16-12: cena central (visivel no celular) e animada -->
     <div class="portal-sky-scene" aria-hidden="true">
       <svg viewBox="0 0 1440 380" preserveAspectRatio="xMidYMax slice" focusable="false">
@@ -1818,6 +1887,38 @@
       <span class="fx-moon"></span>
       <span class="fx-rain"></span>
     </div>
+    <script>
+      /* SEM-PISCAR-DIA-NOITE-16-12: lua ja nasce na fase real (mesma conta
+         do fim da pagina), paradinha e sem raios. */
+      (function () {
+        try {
+          var moon = document.querySelector(".portal-sky-fx .fx-moon");
+          var header = document.querySelector("header.portal-main-header");
+          if (!moon || !header) return;
+          var SYNODIC = 29.530588853;
+          var days = (Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000;
+          var age = ((days % SYNODIC) + SYNODIC) % SYNODIC;
+          var p = age / SYNODIC;
+          var illum = (1 - Math.cos(2 * Math.PI * p)) / 2;
+          var name = illum < 0.03 ? "nova" : p < 0.22 ? "crescente"
+            : p < 0.28 ? "quarto-crescente" : p < 0.47 ? "crescente-gibosa"
+            : p < 0.53 ? "cheia" : p < 0.72 ? "minguante-gibosa"
+            : p < 0.78 ? "quarto-minguante" : "minguante";
+          header.setAttribute("data-moon-phase", name);
+          var size = moon.clientWidth || 76;
+          var off = Math.round(size * (0.10 + 0.95 * illum));
+          var x = p < 0.5 ? off : -off;
+          moon.style.background = "transparent";
+          moon.style.boxShadow = "inset " + x + "px " +
+            Math.round(size * 0.16) + "px 0 0 #F6C453";
+          moon.style.border = illum < 0.03
+            ? "1.5px solid rgba(246,196,83,.45)" : "1.5px solid transparent";
+          moon.style.filter = "drop-shadow(0 0 " +
+            Math.round(6 + 14 * illum) + "px rgba(246,196,83," +
+            (0.35 + 0.5 * illum).toFixed(2) + "))";
+        } catch (e) {}
+      })();
+    </script>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <!-- Marca -->
@@ -1832,6 +1933,26 @@
             <!-- TOPO-VIVO-CIDADE-16-12: vitrine da cidade selecionada -->
             <p id="portal-city-hero-name"><span class="city-name-label">Turmalina-MG</span></p>
             <p id="portal-clock" class="text-sm sm:text-2xl font-extrabold text-terracotta-700 leading-tight"></p>
+            <script>
+              /* SEM-PISCAR-DIA-NOITE-16-12: saudacao ja nasce no horario
+                 certo; o nome de quem esta logado entra logo depois. */
+              (function () {
+                try {
+                  var el = document.getElementById("portal-clock");
+                  if (!el) return;
+                  var now = new Date();
+                  var m = now.getHours() * 60 + now.getMinutes();
+                  var greet = (m >= 1110 || m < 300) ? "Boa noite"
+                    : (m >= 1020 || now.getHours() >= 12) ? "Boa tarde"
+                    : "Bom dia";
+                  el.textContent = greet + "! " +
+                    now.toLocaleDateString("pt-BR", { weekday: "long",
+                      day: "2-digit", month: "long" }) + " \u2022 " +
+                    now.toLocaleTimeString("pt-BR", { hour: "2-digit",
+                      minute: "2-digit" });
+                } catch (e) {}
+              })();
+            </script>
             <p class="mt-1.5"><span id="portal-weather" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sand-200 border border-terracotta-500/30 text-[11px] sm:text-xs font-bold text-charcoal-800"></span></p>
             <!-- TOPO-SEGUIDORES-STORIES-16-12: total do Portal + cidade selecionada, bem no topo -->
             <p class="portal-followers-top" aria-live="polite">
@@ -1870,6 +1991,23 @@
         <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-white border border-emerald-600/40 text-emerald-700 whitespace-nowrap transition"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#22ff66;animation:portalBlink .7s infinite alternate"></span><style>@keyframes portalBlink{from{opacity:1;transform:scale(1)}to{opacity:.25;transform:scale(1.5)}}</style> Aberto agora</a>
         <!-- ALMOCAR-LANCHE-TROCA-16-12: um botao so, trocando pelo horario (dia: almocar / noite: lanche e pizza) -->
         <a href="#onde-comer" id="nav-almocar-lanche" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">🍽️ Onde almoçar</a>
+          <script>
+            /* SEM-PISCAR-DIA-NOITE-16-12: botao ja nasce almocar de dia
+               (5h-17h59) ou lanche/pizza a noite, sem trocar depois. */
+            (function () {
+              try {
+                var el = document.getElementById("nav-almocar-lanche");
+                if (!el) return;
+                var d = new Date();
+                var m = d.getHours() * 60 + d.getMinutes();
+                var isDay = m >= 300 && m < 1080;
+                el.textContent = isDay ? "\uD83C\uDF7D\uFE0F Onde almo\u00E7ar"
+                  : "\uD83C\uDF55 Pedir um lanche/pizza";
+                el.setAttribute("aria-label",
+                  isDay ? "Onde almo\u00E7ar agora" : "Pedir um lanche ou pizza agora");
+              } catch (e) {}
+            })();
+          </script>
         <a href="#agenda-eventos" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">🎉 O que tá tendo na cidade</a>
         <a href="#artesanato-vale" class="px-3 py-1.5 rounded-xl bg-terracotta-500 text-white whitespace-nowrap transition">🏺 Artesanato do Vale</a>
         <a href="#conheca-turmalina" id="nav-conheca-turmalina" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">📍 Conheça Turmalina</a>
