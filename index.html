@@ -9968,5 +9968,320 @@ window.addEventListener("DOMContentLoaded", () => {
       };
     })();
   </script>
+
+  <style>
+    /* AVISO-ENTRADA-17-12: destaque do momento da cidade ao abrir.
+       X fecha so nesta entrada; na proxima entrada aparece de novo.
+       O mesmo destaque fica fixo na secao abaixo na pagina. */
+    #portal-entry-notice { position: fixed; inset: 0; z-index: 55; display: none;
+      align-items: center; justify-content: center; padding: .75rem;
+      background: rgba(38,26,18,.72); }
+    #portal-entry-notice.is-open { display: flex; }
+    .portal-entry-card { position: relative; width: min(430px, 100%);
+      max-height: calc(100dvh - 1.5rem); overflow-y: auto; border-radius: 1.25rem;
+      background: #FFF8EE; color: #3D2E24; border: 2px solid #E0A458;
+      box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+    html.portal-dark .portal-entry-card { background: #2A1D14; color: #FFF7EA; }
+    .portal-entry-img { width: 100%; max-height: 46dvh; object-fit: cover; display: block; }
+    .portal-entry-body { padding: 1rem 1.1rem 1.1rem; }
+    .portal-entry-kicker { font-size: .68rem; font-weight: 800; letter-spacing: .08em;
+      text-transform: uppercase; color: #C2593F; }
+    html.portal-dark .portal-entry-kicker { color: #FFB25E; }
+    .portal-entry-title { font-size: 1.35rem; line-height: 1.15; font-weight: 900; margin: .3rem 0; }
+    .portal-entry-meta { font-size: .82rem; font-weight: 700; opacity: .85; }
+    .portal-entry-text { font-size: .9rem; line-height: 1.45; margin-top: .5rem; white-space: pre-line; }
+    .portal-entry-close { position: absolute; top: .55rem; right: .55rem; z-index: 2;
+      width: 48px; height: 48px; border-radius: 999px; border: 2px solid #FFF8EE;
+      background: #9E422B; color: #fff; font-size: 1.45rem; font-weight: 900;
+      line-height: 1; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+    .portal-entry-close:focus-visible, .portal-entry-btn:focus-visible { outline: 3px solid #FFB25E; outline-offset: 2px; }
+    .portal-entry-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+    .portal-entry-btn { display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: .65rem 1rem; border-radius: .85rem; border: 0;
+      background: linear-gradient(90deg,#C2593F,#E4572E); color: #fff !important;
+      font-weight: 900; font-size: .9rem; text-decoration: none; cursor: pointer; }
+    .portal-entry-btn.is-soft { background: #F3E3CB; color: #7A341F !important; }
+    html.portal-dark .portal-entry-btn.is-soft { background: #45301F; color: #FFD9A8 !important; }
+  </style>
+  <script>
+    /* AVISO-ENTRADA-17-12 */
+    (function () {
+      var closedThisEntry = {};   /* X: fecha so nesta entrada */
+      var current = null, lastFocus = null, adminImage = "";
+
+      function cfg() {
+        var c = null;
+        try {
+          var all = window.__portalLastAdsAll || [];
+          all.filter(function (a) { return a && a._type === "portal_entry_notice"; })
+            .sort(function (a, b) { return Number(a.updatedAt || 0) - Number(b.updatedAt || 0); })
+            .forEach(function (a) { c = a; });
+        } catch (e) {}
+        if (!c) { try { c = (state.settings && state.settings.entryNotice) || null; } catch (e) {} }
+        return c || { enabled: true };
+      }
+      function eventDate(ev) {
+        var raw = [ev.eventDate, ev.startDate, ev.date, ev.data, ev.openTime,
+          ev.specificInfo, ev.description].join(" ");
+        var m = raw.match(/(\d{4})-(\d{2})-(\d{2})/);
+        if (m) return new Date(+m[1], +m[2] - 1, +m[3]).getTime();
+        m = raw.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+        if (m) return new Date(+m[3], +m[2] - 1, +m[1]).getTime();
+        return 0;
+      }
+      function ticketUrl(x) {
+        var u = String((x && (x.ticketUrl || x.ticketsUrl || x.ingressosUrl ||
+          x.linkIngressos || x.buyUrl)) || "").trim();
+        return /^https?:\/\//i.test(u) ? u : "";
+      }
+      function notice() {
+        var c = cfg();
+        if (c.enabled === false) return null;
+        /* Aviso pago fixado: aparece em TODA entrada ate a data
+           acabar ou a administracao desligar. X fecha so na hora. */
+        var ends = Number(c.endsAt || 0);
+        if (ends && Date.now() > ends) c = { enabled: true };
+        var city = state.selectedCity;
+        var cityOk = !c.city || c.city === "ALL" ||
+          normalizeCity(c.city) === normalizeCity(city);
+        if (cityOk && (c.title || c.text || c.imageUrl || c.pinnedEventId)) {
+          var pinned = c.pinnedEventId ? (state.events || []).find(function (e) {
+            return e.id === c.pinnedEventId && e.status === "aprovado"; }) : null;
+          var pinnedDate = pinned ? eventDate(pinned) : 0;
+          var pinnedEnded = pinnedDate && pinnedDate < new Date().setHours(0,0,0,0);
+          if (!pinnedEnded && (pinned || c.title || c.text || c.imageUrl)) {
+            return {
+              id: "aviso-" + (c.updatedAt || "fixo") + "-" + (c.pinnedEventId || c.title || "admin"),
+              title: c.title || (pinned && pinned.title) || "Destaque da cidade",
+              text: c.text || (pinned && pinned.description) || "",
+              image: c.imageUrl || (pinned && pinned.photos && pinned.photos[0]) || "",
+              meta: [pinned && pinned.openTime, pinned && pinned.address, city]
+                .filter(Boolean).join(" • "),
+              ticket: ticketUrl(c) || ticketUrl(pinned), event: pinned || null, city: city
+            };
+          }
+        }
+        var today = new Date(); today.setHours(0, 0, 0, 0);
+        var list = (state.events || []).filter(function (e) {
+          if (!e || e.status !== "aprovado" || !window.portalItemInSelectedCity(e)) return false;
+          var phase = String(e.eventPhase || "").toLowerCase();
+          if (phase.indexOf("encerrado") >= 0 || phase.indexOf("cancelado") >= 0) return false;
+          var d = eventDate(e);
+          return !d || d >= today.getTime();
+        }).sort(function (a, b) {
+          var da = eventDate(a), db = eventDate(b);
+          if (da && db) return da - db;
+          if (da) return -1; if (db) return 1;
+          return Number(b.createdAt || 0) - Number(a.createdAt || 0);
+        });
+        var ev = list[0];
+        if (!ev) return null; /* sem destaque real: nao inventa festa */
+        return { id: "evento-" + ev.id, title: ev.title || "Destaque da cidade",
+          text: ev.description || "", image: (ev.photos && ev.photos[0]) || ev.imageUrl || "",
+          meta: [ev.openTime, ev.address, city].filter(Boolean).join(" • "),
+          ticket: ticketUrl(ev), event: ev, city: city,
+          price: Number(ev.price) > 0 ? ev.price : 0 };
+      }
+      function cardHTML(n, fixed) {
+        return (n.image ? '<img class="portal-entry-img" src="' + escapeHTML(n.image) +
+            '" alt="Panfleto: ' + escapeHTML(n.title) + '">' : "") +
+          '<div class="portal-entry-body">' +
+          '<p class="portal-entry-kicker">🎉 O que vai ter em ' + escapeHTML(n.city) + '</p>' +
+          '<h2 class="portal-entry-title" ' + (fixed ? "" : 'id="portal-entry-title"') + '>' +
+            escapeHTML(n.title) + '</h2>' +
+          (n.meta ? '<p class="portal-entry-meta">' + escapeHTML(n.meta) + '</p>' : "") +
+          (n.price ? '<p class="portal-entry-meta">R$ ' +
+            Number(n.price).toLocaleString("pt-BR", { minimumFractionDigits: 2 }) + '</p>' : "") +
+          (n.text ? '<p class="portal-entry-text">' + escapeHTML(n.text) + '</p>' : "") +
+          '<div class="portal-entry-actions">' +
+          (n.ticket ? '<a class="portal-entry-btn" href="' + escapeHTML(n.ticket) +
+            '" target="_blank" rel="noopener">🎟️ Comprar ingressos</a>' : "") +
+          '<button type="button" class="portal-entry-btn is-soft" ' +
+            'onclick="portalEntryNoticeGoEvents()">Ver na Agenda de Eventos</button>' +
+          '</div>' +
+          (fixed ? "" :
+            '<p class="portal-entry-bell">Quer ser avisada das novidades? Ative o sininho 🔔 no topo do Portal.</p>') +
+          '</div>';
+      }
+      function ensureDom() {
+        if (!document.getElementById("portal-entry-notice")) {
+          var d = document.createElement("div");
+          d.id = "portal-entry-notice";
+          d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true");
+          d.setAttribute("aria-labelledby", "portal-entry-title");
+          d.innerHTML = '<div class="portal-entry-card">' +
+            '<button type="button" class="portal-entry-close" aria-label="Fechar aviso" ' +
+            'onclick="portalEntryNoticeClose()">×</button><div id="portal-entry-content"></div></div>';
+          document.body.appendChild(d);
+        }
+        if (!document.getElementById("portal-entry-highlight")) {
+          var sec = document.createElement("section");
+          sec.id = "portal-entry-highlight";
+          sec.className = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 hidden";
+          sec.setAttribute("aria-label", "Destaque do momento na cidade");
+          sec.innerHTML = '<h2 class="font-display text-2xl sm:text-3xl font-extrabold ' +
+            'text-charcoal-900 mb-4">🎉 Destaque do momento</h2>' +
+            '<div class="portal-entry-card" id="portal-entry-highlight-card"></div>';
+          var agenda = document.getElementById("agenda-eventos");
+          if (agenda && agenda.parentNode) agenda.parentNode.insertBefore(sec, agenda);
+          else document.body.appendChild(sec);
+        }
+      }
+      function modalOpen() {
+        return Array.prototype.some.call(document.querySelectorAll(".fixed.inset-0"),
+          function (el) { return el.id !== "portal-entry-notice" &&
+            !el.classList.contains("hidden"); });
+      }
+      window.portalEntryNoticeRefresh = function (tryOpen) {
+        try {
+          ensureDom();
+          current = notice();
+          var sec = document.getElementById("portal-entry-highlight");
+          var card = document.getElementById("portal-entry-highlight-card");
+          if (current) { card.innerHTML = cardHTML(current, true); sec.classList.remove("hidden"); }
+          else { card.innerHTML = ""; sec.classList.add("hidden"); }
+          if (!tryOpen || !current) return;
+          if (closedThisEntry[current.id]) return;
+          if (modalOpen()) { setTimeout(function () {
+            window.portalEntryNoticeRefresh(true); }, 1200); return; }
+          document.getElementById("portal-entry-content").innerHTML = cardHTML(current, false);
+          var box = document.getElementById("portal-entry-notice");
+          if (!box.classList.contains("is-open")) {
+            lastFocus = document.activeElement;
+            box.classList.add("is-open");
+            var x = box.querySelector(".portal-entry-close");
+            if (x) x.focus();
+          }
+        } catch (e) { console.warn(e); }
+      };
+      window.portalEntryNoticeClose = function () {
+        if (current) closedThisEntry[current.id] = true; /* volta na proxima entrada */
+        var box = document.getElementById("portal-entry-notice");
+        if (box) box.classList.remove("is-open");
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      };
+      window.portalEntryNoticeGoEvents = function () {
+        window.portalEntryNoticeClose();
+        var el = document.getElementById("agenda-eventos");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+      document.addEventListener("keydown", function (e) {
+        var box = document.getElementById("portal-entry-notice");
+        if (e.key === "Escape" && box && box.classList.contains("is-open"))
+          window.portalEntryNoticeClose();
+      });
+
+      /* Admin: escolher/fixar aviso, panfleto, ingressos e desligar.
+         Fica em Configuracoes Globais e sincroniza pra todo mundo. */
+      function adminForm() {
+        if (state.activeAdminModule !== "configuracoes") return;
+        var ws = document.getElementById("admin-central-workspace");
+        if (!ws || document.getElementById("admin-entry-notice-form")) return;
+        var c = cfg();
+        var events = (state.events || []).filter(function (e) { return e.status === "aprovado"; });
+        var div = document.createElement("div");
+        div.id = "admin-entry-notice-form";
+        div.className = "bg-white border border-sand-300 rounded-2xl p-4 space-y-3 max-w-2xl mt-4";
+        div.innerHTML =
+          '<h3 class="font-display font-bold text-sm">🎉 Aviso de entrada — destaque da cidade</h3>' +
+          '<p class="text-[11px] text-charcoal-800/70">Aviso pago fixado aparece em toda entrada, até a data final acabar ou você desligar. Aparece ao abrir o Portal e fica fixo na seção Destaque do momento. Sem aviso fixado, entra sozinho o próximo evento aprovado da cidade. Sem evento real, não aparece nada.</p>' +
+          '<label class="flex items-center gap-2 font-bold"><input type="checkbox" id="adm-entry-enabled" ' +
+            (c.enabled === false ? "" : "checked") + '><span>Aviso de entrada ligado</span></label>' +
+          '<div><label class="font-bold block mb-1">Cidade do aviso fixado</label>' +
+          '<select id="adm-entry-city" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">' +
+          '<option value="ALL">Todas as cidades</option>' +
+          ALL_55_CITY_NAMES.map(function (n) {
+            return '<option value="' + escapeHTML(n) + '"' +
+              (c.city === n ? " selected" : "") + '>' + escapeHTML(n) + '</option>'; }).join("") +
+          '</select></div>' +
+          '<div><label class="font-bold block mb-1">Evento fixado (opcional)</label>' +
+          '<select id="adm-entry-event" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">' +
+          '<option value="">Automático: próximo evento aprovado da cidade</option>' +
+          events.map(function (e) {
+            return '<option value="' + escapeHTML(e.id) + '"' +
+              (c.pinnedEventId === e.id ? " selected" : "") + '>' +
+              escapeHTML(e.title) + ' — ' + escapeHTML(e.city || "") + '</option>'; }).join("") +
+          '</select></div>' +
+          '<div><label class="font-bold block mb-1">Título (opcional, troca o do evento)</label>' +
+          '<input type="text" id="adm-entry-title" value="' + escapeHTML(c.title || "") +
+          '" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl"></div>' +
+          '<div><label class="font-bold block mb-1">Texto (opcional)</label>' +
+          '<textarea id="adm-entry-text" rows="3" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">' +
+          escapeHTML(c.text || "") + '</textarea></div>' +
+          '<div><label class="font-bold block mb-1">Panfleto/foto (opcional)</label>' +
+          '<input type="file" accept="image/*" id="adm-entry-image" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">' +
+          (c.imageUrl ? '<img src="' + escapeHTML(c.imageUrl) + '" alt="Panfleto atual" class="mt-2 w-32 rounded-xl border border-sand-300">' : "") +
+          '</div>' +
+          '<div><label class="font-bold block mb-1">Mostrar até (data final do aviso pago)</label>' +
+          '<input type="date" id="adm-entry-ends" value="' +
+          (c.endsAt ? new Date(Number(c.endsAt)).toISOString().slice(0,10) : "") +
+          '" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl"></div>' +
+          '<div><label class="font-bold block mb-1">Link para comprar ingressos (opcional)</label>' +
+          '<input type="url" id="adm-entry-ticket" value="' + escapeHTML(c.ticketUrl || "") +
+          '" placeholder="https://..." class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl"></div>' +
+          '<div class="flex flex-wrap gap-2">' +
+          '<button type="button" onclick="adminSaveEntryNotice()" class="px-4 py-2 rounded-xl bg-terracotta-500 text-white font-bold">Salvar aviso</button>' +
+          '<button type="button" onclick="adminDisableEntryNotice()" class="px-4 py-2 rounded-xl bg-charcoal-900 text-white font-bold">Desligar aviso</button>' +
+          '</div>';
+        ws.appendChild(div);
+        adminImage = c.imageUrl || "";
+        var input = document.getElementById("adm-entry-image");
+        if (input) input.addEventListener("change", function () {
+          if (!input.files || !input.files.length) return;
+          readFilesAsCompressedDataURLs(input.files, 1).then(function (r) {
+            if (r && r[0] && r[0].url) adminImage = r[0].url;
+          });
+        });
+      }
+      function saveCfg(c) {
+        c.updatedAt = Date.now();
+        try { state.settings.entryNotice = c; saveState(); } catch (e) {}
+        try { supabaseAds("POST", { id: "entry-notice-config",
+          data: Object.assign({ _type: "portal_entry_notice", id: "entry-notice-config" }, c) }); }
+        catch (e) {}
+        if (window.logAdminAction) logAdminAction("Aviso de entrada",
+          c.enabled === false ? "Desligado" : "Salvo: " + (c.title || c.pinnedEventId || "automático"));
+        window.portalEntryNoticeRefresh(false);
+      }
+      window.adminSaveEntryNotice = function () {
+        if (!state.isAdmin) return;
+        saveCfg({
+          enabled: document.getElementById("adm-entry-enabled").checked,
+          city: document.getElementById("adm-entry-city").value,
+          pinnedEventId: document.getElementById("adm-entry-event").value,
+          title: document.getElementById("adm-entry-title").value.trim(),
+          text: document.getElementById("adm-entry-text").value.trim(),
+          imageUrl: adminImage || "",
+          ticketUrl: document.getElementById("adm-entry-ticket").value.trim(),
+          endsAt: (function () { var v = document.getElementById("adm-entry-ends").value;
+            return v ? new Date(v + "T23:59:59").getTime() : 0; })()
+        });
+        showToast("Aviso de entrada salvo!");
+      };
+      window.adminDisableEntryNotice = function () {
+        if (!state.isAdmin) return;
+        var c = cfg(); c.enabled = false; saveCfg(c);
+        renderAdminCentralModule();
+        showToast("Aviso de entrada desligado.");
+      };
+
+      var prevRender = renderAdminCentralModule;
+      renderAdminCentralModule = function () { prevRender(); adminForm(); };
+      var prevCity = window.changeSelectedCity;
+      window.changeSelectedCity = function (city) {
+        prevCity(city);
+        setTimeout(function () { window.portalEntryNoticeRefresh(true); }, 350);
+      };
+      function start() {
+        window.portalEntryNoticeRefresh(true);
+        /* eventos/config chegam da sincronizacao depois da abertura */
+        [900, 2200, 5000].forEach(function (ms) {
+          setTimeout(function () { window.portalEntryNoticeRefresh(true); }, ms); });
+      }
+      if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", start);
+      else start();
+    })();
+  </script>
 </body>
 </html>
