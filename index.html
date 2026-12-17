@@ -1747,6 +1747,36 @@
       color: #FFF3D6 !important;
     }
   </style>
+
+  <style>
+    /* SEM-LADO-CORTADO-16-12: nada mais largo que a tela do celular.
+       A faixa superior quebra de linha em vez de empurrar a pagina. */
+    html, body { max-width: 100%; overflow-x: hidden; overflow-x: clip; }
+    body > * { max-width: 100%; }
+    header.portal-main-header, main, footer { width: 100%; max-width: 100%; }
+    img, svg, video, iframe { max-width: 100%; }
+    input, select, textarea { max-width: 100%; }
+    .portal-top-strip { max-width: 100%; }
+    .portal-top-strip > div { max-width: 100%; min-width: 0; }
+    .portal-top-strip > div > div { min-width: 0; max-width: 100%; }
+    .portal-top-strip > div > div:last-child {
+      flex-wrap: wrap; justify-content: flex-end; row-gap: .35rem;
+    }
+    .portal-top-strip button { min-width: 0; max-width: 100%; }
+    #header-admin-status-label {
+      overflow-wrap: anywhere; word-break: break-word; text-align: right;
+    }
+    header.portal-main-header nav,
+    .portal-tab-row, #stories-carousel {
+      max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    }
+    header.portal-main-header .max-w-7xl,
+    main .max-w-7xl, footer .max-w-7xl { max-width: min(80rem, 100%); }
+    @media (max-width: 640px) {
+      .portal-top-strip { padding-left: .75rem; padding-right: .75rem; }
+      .portal-top-strip > div > div:last-child { margin-left: 0; }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
