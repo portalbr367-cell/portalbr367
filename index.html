@@ -3498,32 +3498,12 @@
             </div>
           </div>
 
-          <div>
-            <label class="font-bold text-charcoal-800 block mb-1">Bairro ou comunidade (opcional)</label>
-            <select id="reg-neighborhood" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold">
-              <option value="">Escolha seu bairro ou comunidade (opcional)</option>
-              <option value="Alphavile">Alphavile</option>
-              <option value="Centro">Centro</option>
-              <option value="Campo">Campo</option>
-              <option value="Vila Nova">Vila Nova</option>
-              <option value="Caxambu">Caxambu</option>
-              <option value="Saudade">Saudade</option>
-              <option value="Rosário">Rosário</option>
-              <option value="São João Batista">São João Batista</option>
-              <option value="COHAB I">COHAB I</option>
-              <option value="COHAB II – Ademar Gonçalves de Macedo">COHAB II – Ademar Gonçalves de Macedo</option>
-              <option value="GranVille">GranVille</option>
-              <option value="Prosperidade">Prosperidade</option>
-              <option value="Progresso (Distrito Industrial)">Progresso (Distrito Industrial)</option>
-              <option value="Renascer">Renascer</option>
-              <option value="Manga da Roda">Manga da Roda</option>
-              <option value="Cruzeiro Azul">Cruzeiro Azul</option>
-              <option value="Nova Turmalina">Nova Turmalina</option>
-              <option value="Paraíso">Paraíso</option>
-              <option value="Villa Conceição">Villa Conceição</option>
-              <option value="Pau D'Óleo">Pau D'Óleo</option>
-              <option value="Não moro em Turmalina">Não moro em Turmalina</option>
-            </select>
+          <div id="reg-neighborhood-wrap">
+            <label id="reg-neighborhood-label" class="font-bold text-charcoal-800 block mb-1">Bairro, comunidade ou distrito (opcional)</label>
+            <select id="reg-neighborhood" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select>
+            <input type="text" id="reg-neighborhood-other" maxlength="80" list="reg-neighborhood-suggestions" placeholder="Escreva seu bairro, comunidade rural, distrito ou povoado" class="hidden w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+            <datalist id="reg-neighborhood-suggestions"></datalist>
+            <p id="reg-neighborhood-help" class="text-[11px] text-charcoal-800/70 mt-1"></p>
           </div>
 
           <div class="space-y-2.5 rounded-2xl bg-sand-50 border border-sand-200 p-3">
@@ -6467,6 +6447,7 @@ window.handleQuickSellingPublish = function() {
     id: quickId,
     authorId,
     authorName,
+    authorNeighborhood: state.currentParticipant ? (window.portalCleanNeighborhood ? window.portalCleanNeighborhood(state.currentParticipant.neighborhood) : state.currentParticipant.neighborhood || "") : "",
     authorAvatarUrl: state.currentParticipant ? state.currentParticipant.avatarUrl || "" : "",
     protectedPhone,
     city: state.selectedCity,
@@ -6776,7 +6757,7 @@ function renderAdsSection() {
                   <button type="button" onclick="event.stopPropagation(); openPublicProfileModal('${ad.authorId}')" class="font-bold text-charcoal-900 hover:text-terracotta-600">
                     <span class="inline-flex items-center gap-1.5">${window.portalAuthorAvatarHTML(ad, "w-7 h-7 text-[10px]")}${escapeHTML(ad.authorName)}</span>
                   </button>
-                  <span class="text-charcoal-800/60">${escapeHTML(window.portalReachLabel(ad))}</span>
+                  <span class="text-charcoal-800/60">${escapeHTML(window.portalReachLabel(ad))}${window.portalAdNeighborhood && window.portalAdNeighborhood(ad) ? " • " + escapeHTML(window.portalAdNeighborhood(ad)) : ""}</span>
                 </div>
               </div>
             </div>
@@ -7416,7 +7397,7 @@ window.handleParticipantRegister = async function(e) {
   const city = document.getElementById("reg-city").value;
   const role = document.getElementById("reg-role").value;
   const password = document.getElementById("reg-password").value;
-  const neighborhood = document.getElementById("reg-neighborhood").value;
+  const neighborhood = window.portalRegistrationNeighborhood ? window.portalRegistrationNeighborhood() : document.getElementById("reg-neighborhood").value.trim();
   const referralCode = document.getElementById("reg-referral-code").value.trim();
   const username = window.portalNormalizeUsername(document.getElementById("reg-username").value);
   const cpfRaw = document.getElementById("reg-cpf").value.trim();
@@ -7736,7 +7717,7 @@ window.switchParticipantTab = function(tab) {
               ${p.username ? `<input type="text" value="@${escapeHTML(p.username)}" disabled class="w-full px-3 py-2 bg-sand-100 border border-sand-300 rounded-xl font-bold" /><p class="text-[11px] text-charcoal-800/70 mt-1">Vinculado permanentemente à sua conta.</p>` : `<input type="text" id="cfg-username" placeholder="@seunome" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /><p class="text-[11px] text-charcoal-800/70 mt-1">Escolha seu @ exclusivo.</p>`}
             </div>
             <div><label class="font-bold block mb-1">CPF (opcional, nunca público)</label><input type="text" id="cfg-cpf" inputmode="numeric" placeholder="${p.cpfHash ? "Já informado — deixe vazio pra manter" : "Só se quiser informar"}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
-            <div><label class="font-bold block mb-1">Bairro ou comunidade (opcional)</label><input type="text" id="cfg-neighborhood" value="${escapeHTML(p.neighborhood || "")}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div id="cfg-neighborhood-wrap"><label id="cfg-neighborhood-label" class="font-bold block mb-1">Bairro, comunidade ou distrito (opcional)</label><select id="cfg-neighborhood" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select><input type="text" id="cfg-neighborhood-other" maxlength="80" list="cfg-neighborhood-suggestions" value="${escapeHTML(p.neighborhood || "")}" placeholder="Escreva seu bairro, comunidade rural, distrito ou povoado" class="hidden w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /><datalist id="cfg-neighborhood-suggestions"></datalist><p id="cfg-neighborhood-help" class="text-[11px] text-charcoal-800/70 mt-1"></p></div>
             <div><label class="font-bold block mb-1">Endereço da empresa</label><input type="text" id="cfg-company-address" value="${escapeHTML(p.companyAddress || "")}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             <div><label class="font-bold block mb-1">Cidades onde atende (empresa, várias)</label>
               <select id="cfg-service-cities" multiple size="4" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">${state.settings.cities.map((c) => `<option value="${escapeHTML(c)}" ${(p.serviceCities || []).includes(c) ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}</select>
@@ -7821,7 +7802,8 @@ window.saveParticipantAccountConfig = async function(e) {
   }
   p.firstName = document.getElementById("cfg-first-name").value.trim() || p.firstName;
   p.lastName = document.getElementById("cfg-last-name").value.trim() || p.lastName;
-  p.neighborhood = document.getElementById("cfg-neighborhood").value.trim();
+  p.neighborhood = window.portalConfigNeighborhood ? window.portalConfigNeighborhood() : document.getElementById("cfg-neighborhood").value.trim();
+  (state.ads || []).forEach((a) => { if (a.authorId === p.id) { a.authorNeighborhood = p.neighborhood; if (window.syncAdToSupabase) syncAdToSupabase(a); } });
   p.companyAddress = document.getElementById("cfg-company-address").value.trim();
   p.serviceCities = window.portalSelectedCities("cfg-service-cities");
   p.reachAuthorized = Boolean(document.getElementById("cfg-reach-authorized").checked);
@@ -7943,7 +7925,7 @@ window.openPublicProfileModal = function(pid) {
         </div>
         <div class="p-6 space-y-3 text-xs">
           <div class="flex flex-wrap items-center gap-3 -mt-12">${window.portalAvatarHTML(p.commercialName || `${p.firstName} ${p.lastName}`, p.avatarUrl, "w-20 h-20 text-xl ring-4 ring-white bg-white")}<h3 class="font-display font-extrabold text-lg mt-10">${escapeHTML(p.commercialName || `${p.firstName} ${p.lastName}`)}</h3><span class="mt-10">${window.portalCreditXpBadgeHTML(p)}</span></div>
-          <p class="text-charcoal-800/75">${escapeHTML(p.city)} \u2022 ${escapeHTML(p.category || "")}</p>
+          <p class="text-charcoal-800/75">${escapeHTML(p.originCity || p.city)}${p.neighborhood && p.neighborhood !== "Não moro em Turmalina" ? " • " + escapeHTML(p.neighborhood) : ""} \u2022 ${escapeHTML(p.category || "")}</p>
           <p>${escapeHTML(p.bio || "")}</p>
           <div class="flex flex-wrap gap-2">
             <span class="px-3 py-1 rounded-full font-bold ${lvl.color}">${escapeHTML(lvl.name)} (${window.portalFormatXP(p.xp)} XP)</span>
@@ -8224,6 +8206,7 @@ window.__portalUniversalPublishInner = async function(e) {
       id: "ad-" + Date.now(),
       authorId,
       authorName,
+      authorNeighborhood: state.currentParticipant ? (window.portalCleanNeighborhood ? window.portalCleanNeighborhood(state.currentParticipant.neighborhood) : state.currentParticipant.neighborhood || "") : "",
       authorAvatarUrl: state.currentParticipant ? state.currentParticipant.avatarUrl || "" : "",
       protectedPhone,
       city,
@@ -11036,6 +11019,184 @@ window.addEventListener("DOMContentLoaded", () => {
         enhanceAll(); placeSuggestions(); togglePlaces();
         new MutationObserver(function () { enhanceAll(); placeSuggestions(); })
           .observe(document.body, { childList: true, subtree: true });
+      }
+      if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", start);
+      else start();
+    })();
+  </script>
+
+  <script>
+    /* BAIRRO-CADASTRO-18-12: bairro/comunidade no cadastro pra todas as
+       cidades. Turmalina usa a lista que ja existe no Portal. Outra
+       cidade: a pessoa escreve o bairro, comunidade rural, distrito ou
+       povoado dela. Sugestao so com conteudo confirmado da cidade --
+       nada inventado. Campo opcional: nao trava cadastro antigo. */
+    (function () {
+      var TURMALINA = [
+        ["Bairros de Turmalina", ["Alphavile", "Centro", "Campo", "Vila Nova",
+          "Caxambu", "Saudade", "Rosário", "São João Batista", "COHAB I",
+          "COHAB II – Ademar Gonçalves de Macedo", "GranVille", "Prosperidade",
+          "Progresso (Distrito Industrial)", "Renascer", "Manga da Roda",
+          "Cruzeiro Azul", "Nova Turmalina", "Paraíso", "Villa Conceição",
+          "Pau D'Óleo"]],
+        ["Distritos e povoados", ["Campo Buriti", "Caçaratiba", "Novo Peixe Cru"]],
+        ["Comunidades rurais e quilombolas", ["Grilo", "São João",
+          "Morro Redondo", "Boa Vista", "Alto Boa Vista", "Imburanal",
+          "São Miguel", "Leão", "Vargem Grande", "Alto Lourenço", "Lourenço",
+          "Ponte do Funil", "Olaria", "Gentio", "Córrego dos Gomes",
+          "Campo Alegre", "José Silva", "Córrego do Rocha", "Porto Servano",
+          "Porto dos Alves", "Batieiro", "Poções", "Córrego da Misericórdia",
+          "Córrego do Cuba", "Córrego de Santa Rita", "Faceira",
+          "Córrego das Almas", "Curralinho", "Córrego Maria Pinto"]]
+      ];
+      function clean(v) {
+        v = String(v || "").replace(/\s+/g, " ").trim().slice(0, 80);
+        return v === "Não moro em Turmalina" ? "" : v;
+      }
+      window.portalCleanNeighborhood = clean;
+      function confirmedList(city) {
+        if (city === "Turmalina-MG") {
+          return TURMALINA.reduce(function (a, g) { return a.concat(g[1]); }, []);
+        }
+        try {
+          var page = (typeof CITY_PAGES_DATA !== "undefined" && CITY_PAGES_DATA[city]) || null;
+          var blocks = (page && page.blocks) || {};
+          var out = [];
+          ["bairros", "distritos", "comunidadesRurais", "comunidadesQuilombolas"]
+            .forEach(function (k) {
+              (Array.isArray(blocks[k]) ? blocks[k] : []).forEach(function (item) {
+                var name = typeof item === "string" ? item : (item && item.titulo) || "";
+                name = clean(name);
+                if (name && out.indexOf(name) < 0) out.push(name);
+              });
+            });
+          return out;
+        } catch (e) { return []; }
+      }
+      function els(prefix) {
+        return {
+          wrap: document.getElementById(prefix + "-neighborhood-wrap"),
+          city: document.getElementById(prefix + "-city"),
+          sel: document.getElementById(prefix + "-neighborhood"),
+          other: document.getElementById(prefix + "-neighborhood-other"),
+          help: document.getElementById(prefix + "-neighborhood-help"),
+          list: document.getElementById(prefix + "-neighborhood-suggestions")
+        };
+      }
+      function fillSuggestions(e, names) {
+        if (!e.list) return;
+        e.list.innerHTML = "";
+        names.forEach(function (n) {
+          var o = document.createElement("option");
+          o.value = n;
+          e.list.appendChild(o);
+        });
+      }
+      function setup(prefix, keepValue) {
+        var e = els(prefix);
+        if (!e.wrap || !e.sel || !e.other) return;
+        var city = e.city ? e.city.value : "";
+        var current = keepValue !== undefined ? clean(keepValue)
+          : clean(e.other.value || (e.sel.value !== "__outro__" ? e.sel.value : ""));
+        e.wrap.dataset.ready = "1";
+        e.wrap.dataset.city = city;
+        var confirmed = confirmedList(city);
+        fillSuggestions(e, confirmed);
+        if (city === "Turmalina-MG") {
+          e.sel.innerHTML = "";
+          var first = document.createElement("option");
+          first.value = "";
+          first.textContent = "Escolha seu bairro, distrito ou comunidade (opcional)";
+          e.sel.appendChild(first);
+          TURMALINA.forEach(function (g) {
+            var og = document.createElement("optgroup");
+            og.label = g[0];
+            g[1].forEach(function (n) {
+              var o = document.createElement("option");
+              o.value = n; o.textContent = n;
+              og.appendChild(o);
+            });
+            e.sel.appendChild(og);
+          });
+          var outro = document.createElement("option");
+          outro.value = "__outro__";
+          outro.textContent = "Outro (escrever o meu)";
+          e.sel.appendChild(outro);
+          e.sel.classList.remove("hidden");
+          if (current && confirmed.indexOf(current) >= 0) {
+            e.sel.value = current;
+            e.other.value = "";
+            e.other.classList.add("hidden");
+          } else if (current) {
+            e.sel.value = "__outro__";
+            e.other.value = current;
+            e.other.classList.remove("hidden");
+          } else {
+            e.sel.value = "";
+            e.other.value = "";
+            e.other.classList.add("hidden");
+          }
+          if (e.help) e.help.textContent = "Escolha na lista de Turmalina. Se o seu não estiver aí, escolha Outro e escreva.";
+        } else {
+          e.sel.innerHTML = "";
+          e.sel.classList.add("hidden");
+          e.other.classList.remove("hidden");
+          e.other.value = current;
+          e.other.placeholder = "Ex.: Centro, comunidade rural, distrito ou povoado";
+          if (e.help) e.help.textContent = city
+            ? "Escreva seu bairro, comunidade rural, distrito ou povoado em " + city + ". Ainda não temos lista confirmada dessa cidade, por isso é você quem escreve."
+            : "Escolha primeiro a cidade onde você mora.";
+        }
+      }
+      function value(prefix) {
+        var e = els(prefix);
+        if (!e.sel || !e.other) return "";
+        if (!e.sel.classList.contains("hidden") && e.sel.value && e.sel.value !== "__outro__")
+          return clean(e.sel.value);
+        return clean(e.other.value);
+      }
+      window.portalRegistrationNeighborhood = function () { return value("reg"); };
+      window.portalConfigNeighborhood = function () { return value("cfg"); };
+      window.portalAdNeighborhood = function (ad) {
+        var v = clean(ad && ad.authorNeighborhood);
+        if (v) return v;
+        try {
+          var p = (state.participants || []).find(function (u) {
+            return ad && u.id === ad.authorId;
+          });
+          return clean(p && p.neighborhood);
+        } catch (err) { return ""; }
+      };
+      document.addEventListener("change", function (ev) {
+        var id = ev.target && ev.target.id;
+        if (id === "reg-city") setup("reg", "");
+        else if (id === "cfg-city") setup("cfg", "");
+        else if (id === "reg-neighborhood" || id === "cfg-neighborhood") {
+          var e = els(id === "reg-neighborhood" ? "reg" : "cfg");
+          if (e.other) {
+            var show = e.sel.value === "__outro__";
+            e.other.classList.toggle("hidden", !show);
+            if (show) e.other.focus();
+          }
+        }
+      });
+      function start() {
+        setup("reg");
+        var cfg = document.getElementById("cfg-neighborhood-wrap");
+        if (cfg && !cfg.dataset.ready) setup("cfg");
+        var regCity = document.getElementById("reg-city");
+        if (regCity && !regCity.dataset.bairroObs) {
+          regCity.dataset.bairroObs = "1";
+          new MutationObserver(function () {
+            var wrap = document.getElementById("reg-neighborhood-wrap");
+            if (!wrap || wrap.dataset.city !== regCity.value) setup("reg");
+          }).observe(regCity, { childList: true });
+        }
+        new MutationObserver(function () {
+          var c = document.getElementById("cfg-neighborhood-wrap");
+          if (c && !c.dataset.ready) setup("cfg");
+        }).observe(document.body, { childList: true, subtree: true });
       }
       if (document.readyState === "loading")
         document.addEventListener("DOMContentLoaded", start);
