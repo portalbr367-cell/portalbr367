@@ -6406,6 +6406,25 @@ window.toggleExpandCategories = function() {
   }
   renderCategoriesAndAds();
 };
+window.portalSyncCategoryForm = function(cat) {
+  /* CATEGORIA-FORMULARIO-18-12: rotulo, exemplo, sugestoes e
+     campos do formulario sempre na categoria escolhida. */
+  const escolhida = cat || state.selectedCategory;
+  const rotulo = escolhida === "ALL" ? "Todas as Categorias" : escolhida;
+  const el = document.getElementById("active-category-filter-title");
+  if (el && el.textContent !== rotulo) el.textContent = rotulo;
+  const qLabel = document.getElementById("quick-selling-category-label");
+  if (qLabel && qLabel.textContent !== rotulo) qLabel.textContent = rotulo;
+  const pubCat = document.getElementById("pub-category");
+  if (pubCat) {
+    const destino = escolhida !== "ALL" ? escolhida : (state.settings.categories.find((c) => !window.portalIsOwnSectionCategory(c)) || pubCat.value);
+    if (destino && pubCat.value !== destino) {
+      pubCat.value = destino;
+      if (typeof window.renderPubSpecificFields === "function") window.renderPubSpecificFields();
+    }
+  }
+  renderQuickSellingSuggestions();
+};
 window.selectCategoryFilter = function(cat) {
   if (window.portalIsOwnSectionCategory(cat)) {
     state.selectedCategory = "ALL";
@@ -6424,13 +6443,7 @@ window.selectCategoryFilter = function(cat) {
     const grp = portalCategoryGroupsWithAll().find((g) => g.categories.includes(cat));
     if (grp) activeCategoryTab = grp.id;
   }
-  const el = document.getElementById("active-category-filter-title");
-  if (el) el.textContent = cat === "ALL" ? "Todas as Categorias" : cat;
-  const qLabel = document.getElementById("quick-selling-category-label");
-  if (qLabel) qLabel.textContent = cat === "ALL" ? "Todas as Categorias" : cat;
-  const pubCat = document.getElementById("pub-category");
-  if (pubCat && cat !== "ALL") pubCat.value = cat;
-  renderQuickSellingSuggestions();
+  window.portalSyncCategoryForm(cat);
   renderCategoriesAndAds();
 };
 function getCategorySellingSuggestions(cat) {
@@ -6635,11 +6648,7 @@ window.resetCategoryFilters = function() {
   document.getElementById("filter-ad-condition").value = "ALL";
   document.getElementById("filter-ad-max-price").value = "";
   document.getElementById("filter-ad-specific").value = "";
-  const el = document.getElementById("active-category-filter-title");
-  if (el) el.textContent = "Todas as Categorias";
-  const qLabel = document.getElementById("quick-selling-category-label");
-  if (qLabel) qLabel.textContent = "Todas as Categorias";
-  renderQuickSellingSuggestions();
+  window.portalSyncCategoryForm("ALL");
   renderCategoriesAndAds();
 };
 const PORTAL_CATEGORY_GROUPS = [
@@ -6673,9 +6682,27 @@ window.selectCategoryTab = function(tabId) {
     selectCategoryFilter("ALL");
     return;
   }
+  /* CATEGORIA-FORMULARIO-18-12: abriu aba de outro grupo, o
+     formulario vai junto pra categoria da aba na hora. Fechar
+     (categoryPanelOpen false) nao muda nada; reabrir mantem a
+     subcategoria escolhida se ela for desta aba. */
+  if (categoryPanelOpen && tabId !== "todas") {
+    const grupo = portalCategoryGroupsWithAll().find((g) => g.id === tabId);
+    if (grupo && grupo.categories.length && !grupo.categories.includes(state.selectedCategory)) {
+      const padrao = { produtos: "Produtos novos e usados", imoveis: "Imóveis", veiculos: "Veículos", empregos: "Empregos e vagas", servicos: "Serviços", mais: "Classificados gerais" }[tabId];
+      const destino = grupo.categories.includes(padrao) ? padrao : grupo.categories[0];
+      if (destino) { selectCategoryFilter(destino); return; }
+    }
+  }
   renderCategoriesAndAds();
 };
 function renderCategoriesAndAds() {
+  /* CATEGORIA-FORMULARIO-18-12: rotulo nunca preso na anterior. */
+  const _rotuloCat = state.selectedCategory === "ALL" ? "Todas as Categorias" : state.selectedCategory;
+  const _qLabel = document.getElementById("quick-selling-category-label");
+  if (_qLabel && _qLabel.textContent !== _rotuloCat) _qLabel.textContent = _rotuloCat;
+  const _fTitle = document.getElementById("active-category-filter-title");
+  if (_fTitle && _fTitle.textContent !== _rotuloCat) _fTitle.textContent = _rotuloCat;
   renderQuickSellingSuggestions();
   const pillsBox = document.getElementById("categories-pills-container");
   if (pillsBox) {
