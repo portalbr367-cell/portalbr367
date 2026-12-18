@@ -3487,7 +3487,7 @@
           <div id="pricing-avulsos-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
         </div>
 
-        <!-- Pacotes Anuais R$ 500 e R$ 700 + 4 Níveis Comerciais -->
+        <!-- Pacote Anual R$ 700 + 4 Níveis Comerciais (R$ 500 pausado) -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div id="pricing-annual-packs-box" class="space-y-4"></div>
           <div id="pricing-commercial-tiers-box" class="space-y-4"></div>
@@ -4723,7 +4723,7 @@ const state = {
       "90": { label: "90 dias", price: 270, note: "Avulso 90 dias" },
       "180": { label: "180 dias", price: 450, note: "Avulso 180 dias" }
     },
-    annualPack500: { price: 500, unusedDailyRule: "perde_no_dia" },
+    annualPack500: { price: 500, unusedDailyRule: "perde_no_dia", enabled: false }, /* SEM-PLANO500-18-12 */
     annualPack700: { price: 700, eligibilityRule: "todas_categorias" },
     commercialPlans: {
       Gratuito: { priceLabel: "R$ 0,00", benefits: "Perfil b\xE1sico e intera\xE7\xE3o gratuita para compradores. Aparecer no guia de empresas \xE9 pago." },
@@ -4821,6 +4821,7 @@ function loadState() {
         if (!Array.isArray(state.settings[k]) || !state.settings[k].length) state.settings[k] = padrao[k];
       });
       if (!state.settings.cityOverrides || typeof state.settings.cityOverrides !== "object") state.settings.cityOverrides = padrao.cityOverrides || {};
+      state.settings.annualPack500 = { ...padrao.annualPack500, ...(state.settings.annualPack500 || {}), enabled: false }; /* SEM-PLANO500-18-12 */
     }
     if (parsed.legalInfo && typeof parsed.legalInfo === "object" && !Array.isArray(parsed.legalInfo)) {
       state.legalInfo = { ...state.legalInfo, ...parsed.legalInfo };
@@ -8883,12 +8884,12 @@ function renderPricingAndCommercialSection() {
     const p500 = state.settings.annualPack500;
     const p700 = state.settings.annualPack700;
     annualBox.innerHTML = `
-          <h3 class="font-display text-lg font-extrabold text-charcoal-900">2. Pacotes Anuais</h3>
-          <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 space-y-1 text-xs">
+          <h3 class="font-display text-lg font-extrabold text-charcoal-900">2. Pacote Anual</h3>
+          ${p500.enabled ? `<div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 space-y-1 text-xs">
             <strong>Pacote Anual R$ ${p500.price}/ano</strong>
             <p class="text-charcoal-800/80">1 an\xFAncio novo por dia \u2022 Cada an\xFAncio ativo por 30 dias \u2022 At\xE9 365 publica\xE7\xF5es/ano \u2022 ${p500.unusedDailyRule === "acumula" ? "Se n\xE3o publicar num dia, acumula para o dia seguinte." : "Se n\xE3o publicar num dia, a regra ainda est\xE1 em defini\xE7\xE3o e ser\xE1 confirmada antes do lan\xE7amento."}</p>
             <button type="button" onclick="openWhatsAppWithSubject('Quero o Pacote Anual de R$ 500.')" class="w-full py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-[11px] font-bold">Contratar</button>
-          </div>
+          </div>` : ""}
           <div class="p-4 rounded-2xl bg-sand-50 border border-ochre-500/50 space-y-1 text-xs">
             <strong>Pacote Anual R$ ${p700.price}/ano</strong>
             <p class="text-charcoal-800/80">Publica\xE7\xF5es leg\xEDtimas ilimitadas \u2022 Sem limite di\xE1rio \u2022 Cada an\xFAncio ativo por 30 dias \u2022 Anti-spam \u2022 Elegibilidade: <strong>${p700.eligibilityRule === "todas_categorias" ? "Todas as categorias" : "Regras especiais empresas/imobili\xE1rias/ve\xEDculos"}</strong>.</p>
@@ -9322,7 +9323,7 @@ function renderAdminCentralModule() {
           <form onsubmit="adminSavePricingConfig(event)" class="bg-white border border-sand-300 rounded-2xl p-4 space-y-3 max-w-2xl">
             <h3 class="font-display font-bold text-sm">Configurar Pacotes Anuais</h3>
             <div class="grid grid-cols-2 gap-3">
-              <div><label class="font-bold block mb-1">Pacote Anual 1 (R$)</label><input type="number" id="adm-pack-500" value="${state.settings.annualPack500.price}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+              <div><label class="font-bold block mb-1">Pacote Anual 1 (R$) — pausado, fora da vitrine</label><input type="number" id="adm-pack-500" value="${state.settings.annualPack500.price}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
               <div><label class="font-bold block mb-1">Pacote Anual 2 (R$)</label><input type="number" id="adm-pack-700" value="${state.settings.annualPack700.price}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             </div>
             <button type="submit" class="px-4 py-2 rounded-xl bg-terracotta-500 text-white font-bold">Salvar Tabela</button>
@@ -9809,9 +9810,10 @@ function renderPricingCompareBox() {
     ["Plano comercial", "Perfil da empresa no guia da cidade com os benef\xEDcios de cada n\xEDvel (Gratuito, B\xE1sico, Profissional e Premium). Valores dos planos pagos: consulte no WhatsApp."],
     ["Cr\xE9ditos da carteira", "Para impulsionar an\xFAncio j\xE1 publicado: 5 cr\xE9ditos colocam o an\xFAncio em destaque, na frente da lista da cidade/categoria, enquanto ele estiver ativo e aprovado. Sem saque ou transfer\xEAncia entre usu\xE1rios."]
   ];
+  if (!(state.settings.annualPack500 && state.settings.annualPack500.enabled)) cards.splice(1, 1); /* SEM-PLANO500-18-12 */
   box.innerHTML = `
         <h3 class="font-display text-lg font-extrabold text-charcoal-900">Qual serve pra qu\xEA?</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           ${cards.map(([title, text]) => `<div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 space-y-1"><strong class="font-display text-sm">${escapeHTML(title)}</strong><p class="text-[11px] text-charcoal-800/80">${escapeHTML(text)}</p></div>`).join("")}
         </div>
         <p class="text-[11px] text-charcoal-800/70">O impulsionamento hoje n\xE3o tem prazo pr\xF3prio: vale enquanto o an\xFAncio estiver ativo.</p>`;
