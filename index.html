@@ -6401,7 +6401,8 @@ window.toggleExpandCategories = function() {
   state.categoriesExpanded = !state.categoriesExpanded;
   const btn = document.getElementById("toggle-expand-categories-btn");
   if (btn) {
-    btn.innerHTML = state.categoriesExpanded ? `<i class="fa-solid fa-compress mr-1.5 text-terracotta-500"></i>Recolher Categorias` : `<i class="fa-solid fa-layer-group mr-1.5 text-terracotta-500"></i>Expandir Todas as ${state.settings.categories.length} Categorias`;
+    btn.innerHTML = state.categoriesExpanded ? `<i class="fa-solid fa-compress mr-1.5 text-terracotta-500"></i>Recolher categorias` : `<i class="fa-solid fa-layer-group mr-1.5 text-terracotta-500"></i>Ver todas as categorias`;
+    btn.setAttribute("aria-expanded", state.categoriesExpanded ? "true" : "false");
   }
   renderCategoriesAndAds();
 };
@@ -6418,6 +6419,7 @@ window.selectCategoryFilter = function(cat) {
     return;
   }
   state.selectedCategory = cat;
+  categoryPanelOpen = true; /* ABRE-FECHA-18-12 */
   if (cat !== "ALL") {
     const grp = portalCategoryGroupsWithAll().find((g) => g.categories.includes(cat));
     if (grp) activeCategoryTab = grp.id;
@@ -6625,6 +6627,7 @@ window.handleQuickSellingPublish = function() {
 window.resetCategoryFilters = function() {
   state.selectedCategory = "ALL";
   activeCategoryTab = "produtos";
+  categoryPanelOpen = true; /* ABRE-FECHA-18-12 */
   state.categoriesExpanded = false;
   document.getElementById("filter-ad-search").value = "";
   document.getElementById("quick-selling-input").value = "";
@@ -6648,6 +6651,7 @@ const PORTAL_CATEGORY_GROUPS = [
   { id: "mais", label: "\u2728 Mais", categories: ["Agro e animais", "Classificados gerais", "Esporte e lazer", "Ofertas e promo\xE7\xF5es", "Oportunidades"] }
 ];
 let activeCategoryTab = "produtos";
+let categoryPanelOpen = true; /* ABRE-FECHA-18-12: clica abre, clica de novo fecha */
 function portalCategoryGroupsWithAll() {
   const known = new Set(PORTAL_CATEGORY_GROUPS.flatMap((g) => g.categories));
   const extras = state.settings.categories.filter((c) => !known.has(c) && !window.portalIsOwnSectionCategory(c));
@@ -6657,11 +6661,15 @@ function portalCategoryGroupsWithAll() {
   });
 }
 window.selectCategoryTab = function(tabId) {
+  /* ABRE-FECHA-18-12: tocou na aba que ja esta aberta, fecha o
+     painel; tocou de novo, abre. Fechar nao apaga o filtro. */
+  const mesmaAba = activeCategoryTab === tabId && !state.categoriesExpanded;
   activeCategoryTab = tabId;
   state.categoriesExpanded = false;
+  categoryPanelOpen = mesmaAba ? !categoryPanelOpen : true;
   const btn = document.getElementById("toggle-expand-categories-btn");
   if (btn) btn.innerHTML = `<i class="fa-solid fa-layer-group mr-1.5 text-terracotta-500"></i>Ver todas as categorias`;
-  if (tabId === "todas" && state.selectedCategory !== "ALL") {
+  if (tabId === "todas" && state.selectedCategory !== "ALL" && categoryPanelOpen) {
     selectCategoryFilter("ALL");
     return;
   }
@@ -6677,9 +6685,12 @@ function renderCategoriesAndAds() {
       const count = cityAds.filter((a) => a.category === cat).length;
       return `<button type="button" onclick="selectCategoryFilter(decodeURIComponent('${encodeURIComponent(cat)}'))" class="portal-subcat ${state.selectedCategory === cat ? "is-active" : ""}">${escapeHTML(cat)}${count ? ` <span class="opacity-75">(${count})</span>` : ""}</button>`;
     };
-    const tabsHtml = `<div class="portal-tab-row" role="tablist"><button type="button" role="tab" onclick="selectCategoryTab('todas')" class="portal-tab ${activeCategoryTab === "todas" && !state.categoriesExpanded ? "is-active" : ""}">Todas${cityAds.length ? ` (${cityAds.length})` : ""}</button>` + groups.map((g) => `<button type="button" role="tab" onclick="selectCategoryTab('${g.id}')" class="portal-tab ${activeCategoryTab === g.id && !state.categoriesExpanded ? "is-active" : ""}">${escapeHTML(g.label)}</button>`).join("") + `</div>`;
+    const abaAberta = (id) => activeCategoryTab === id && !state.categoriesExpanded && categoryPanelOpen;
+    const tabsHtml = `<div class="portal-tab-row" role="tablist"><button type="button" role="tab" aria-expanded="${abaAberta("todas")}" onclick="selectCategoryTab('todas')" class="portal-tab ${abaAberta("todas") ? "is-active" : ""}">Todas${cityAds.length ? ` (${cityAds.length})` : ""}</button>` + groups.map((g) => `<button type="button" role="tab" aria-expanded="${abaAberta(g.id)}" onclick="selectCategoryTab('${g.id}')" class="portal-tab ${abaAberta(g.id) ? "is-active" : ""}">${escapeHTML(g.id === "mais" && abaAberta("mais") ? "\u2728 Menos" : g.label)}</button>`).join("") + `</div>`;
     let panelsHtml;
-    if (state.categoriesExpanded) {
+    if (!state.categoriesExpanded && !categoryPanelOpen) {
+      panelsHtml = ""; /* ABRE-FECHA-18-12: fechado de verdade */
+    } else if (state.categoriesExpanded) {
       panelsHtml = groups.map((g) => `<div class="portal-tab-panel"><h3>${escapeHTML(g.label)}</h3><div class="portal-subcat-row">${g.categories.map(subcatBtn).join("")}</div></div>`).join("");
     } else if (activeCategoryTab === "todas") {
       const allCats = state.settings.categories.filter((c) => !window.portalIsOwnSectionCategory(c)).slice().sort((a, b) => a.localeCompare(b, "pt-BR"));
@@ -8716,15 +8727,25 @@ function renderPublicTickets() {
   box.innerHTML = mine.map((t) => ticketCardHTML(t, false)).join("");
 }
 window.switchInstitutionalTab = function(tab) {
+  /* ABRE-FECHA-18-12: tocou na aba aberta, fecha; de novo, abre. */
+  const mesma = state.activeInstitutionalTab === tab && window.__portalInstOpen !== false;
+  window.__portalInstOpen = mesma ? false : true;
   state.activeInstitutionalTab = tab;
   document.querySelectorAll(".inst-tab-btn").forEach((b) => {
-    b.className = `inst-tab-btn px-3 py-2 rounded-xl ${b.dataset.itab === tab ? "bg-terracotta-500 text-white" : "bg-sand-100 text-charcoal-800"}`;
+    const ativa = b.dataset.itab === tab && window.__portalInstOpen;
+    b.className = `inst-tab-btn px-3 py-2 rounded-xl ${ativa ? "bg-terracotta-500 text-white" : "bg-sand-100 text-charcoal-800"}`;
+    b.setAttribute("aria-expanded", ativa ? "true" : "false");
   });
   renderInstitutionalSection();
 };
 function renderInstitutionalSection() {
   const body = document.getElementById("institutional-tab-body");
   if (!body) return;
+  if (window.__portalInstOpen === false) { /* ABRE-FECHA-18-12 */
+    body.classList.add("hidden");
+    return;
+  }
+  body.classList.remove("hidden");
   const t = state.activeInstitutionalTab;
   const li = state.legalInfo || {};
   const H = (x) => `<h3 class="font-display font-extrabold text-base text-charcoal-900 pt-2">${x}</h3>`;
