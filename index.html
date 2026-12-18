@@ -2323,13 +2323,13 @@
       box-shadow: 0 0 0 10px rgba(246,196,83,.16), 0 0 34px 14px rgba(232,163,61,.28) !important; }
     html body header.portal-main-header[data-weather="parcialmente-nublado"] .fx-sun::before,
     html body header.portal-main-header[data-weather="parcialmente-nublado"] .fx-sun::after { opacity: .3 !important; }
+    /* TEMPO-CERTO-18-12: nublado fechado nao tem sol nem brilho */
     html body header.portal-main-header[data-weather="nublado"] .fx-sun {
-      opacity: .07 !important; filter: saturate(.5) brightness(.95) !important;
-      box-shadow: 0 0 26px 10px rgba(246,196,83,.18) !important; }
+      opacity: 0 !important; box-shadow: none !important; }
     html body header.portal-main-header[data-weather="nublado"] .fx-sun::before,
     html body header.portal-main-header[data-weather="nublado"] .fx-sun::after { opacity: 0 !important; }
     html body header.portal-main-header[data-weather="parcialmente-nublado"] .sky-sun { opacity: .45 !important; }
-    html body header.portal-main-header[data-weather="nublado"] .sky-sun { opacity: .06 !important; }
+    html body header.portal-main-header[data-weather="nublado"] .sky-sun { opacity: 0 !important; }
 
     /* noite nublada: lua e estrelas quase somem atras da nuvem */
     html body header.portal-main-header[data-weather="parcialmente-nublado"] .fx-moon { opacity: .55 !important; }

@@ -1,10 +1,10 @@
-/* Portal BR-367 - service worker v3 (OFFLINE-17-12).
+/* Portal BR-367 - service worker v4 (TEMPO-CERTO-18-12).
    App instalado abre sem internet com a ultima versao guardada.
    Navegacao: rede com prazo curto; passou dele, abre a copia salva
    (nunca tela congelada) e atualiza atras. Conteudo ja carregado
    fica no aparelho pela pagina. Login, dados e pagamento: sempre
    rede, nunca cache. */
-const CACHE = "portal-br367-v3";
+const CACHE = "portal-br367-v4";
 const CORE = ["/", "/og-image.jpg", "/apple-touch-icon.png", "/bolo-fuba.jpg",
   "/receita-mandioca.jpg", "/receita-angu.jpg", "/receita-feijao-tropeiro.jpg",
   "/receita-canjiquinha.jpg", "/receita-biscoito.jpg", "/receita-frango-quiabo.jpg"];
