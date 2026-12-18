@@ -2431,9 +2431,9 @@
     html body .portal-nivel[data-nivel="Ouro"]{background:linear-gradient(135deg,#B8860B,#F2C94C)!important;color:#3D2E24!important}
     html body .portal-nivel[data-nivel="Platina"]{background:linear-gradient(135deg,#8FA6B8,#E8F0F2)!important;color:#24333D!important}
     html body .portal-nivel[data-nivel="Esmeralda"]{background:linear-gradient(135deg,#046A38,#12A35C)!important;color:#FFFFFF!important}
-    html body .portal-nivel[data-nivel="Rubi"]{background:linear-gradient(135deg,#8F0018,#E0113A)!important;color:#FFFFFF!important;border:2px solid #FF5C7A!important;box-shadow:0 2px 10px rgba(224,17,58,.45)!important}
+    html body .portal-nivel[data-nivel="Rubi"]{background:linear-gradient(135deg,#8F0018,#E0113A)!important;color:#FFFFFF!important}
     html body .portal-nivel[data-nivel="Diamante"]{background:linear-gradient(135deg,#BFE3F5,#FFFFFF)!important;color:#1D3A5F!important;border-color:#7FB8D8!important}
-    html body .portal-nivel[data-nivel="Lenda do Vale"]{background:linear-gradient(135deg,#7A2E1D,#C2593F 55%,#D98A2B)!important;color:#FFF7EA!important}
+    html body .portal-nivel[data-nivel="Lenda do Vale"]{background:linear-gradient(135deg,#7A2E1D,#C2593F 55%,#D98A2B)!important;color:#FFF7EA!important;border:2px solid #E8B34B!important;box-shadow:0 2px 12px rgba(217,138,43,.55)!important}
     html body .portal-nivel strong,html body .portal-nivel span{color:inherit!important;opacity:1!important}
     /* Abas institucionais: botao inteiro, letra sem corte, toque grande */
     #inst-tabs-bar{display:flex;flex-wrap:wrap;gap:6px;overflow:visible}
@@ -4624,9 +4624,9 @@ const XP_LEVELS_DEFAULT = [
   { name: "Ouro", minXP: 50000, color: "text-yellow-800 bg-yellow-100" },
   { name: "Platina", minXP: 150000, color: "text-cyan-800 bg-cyan-100" },
   { name: "Esmeralda", minXP: 300000, color: "text-emerald-800 bg-emerald-100" },
-  { name: "Rubi", minXP: 500000, color: "text-white bg-rose-700 ring-2 ring-rose-300" },
+  { name: "Rubi", minXP: 500000, color: "text-white bg-rose-700" },
   { name: "Diamante", minXP: 750000, color: "text-indigo-800 bg-indigo-100" },
-  { name: "Lenda do Vale", minXP: 1000000, color: "text-white bg-gradient-to-r from-terracotta-600 to-ochre-600" }
+  { name: "Lenda do Vale", minXP: 1000000, color: "text-white bg-gradient-to-r from-terracotta-600 to-ochre-600 ring-2 ring-ochre-500" }
 ];
 const BEST_OF_MONTH_CATEGORIES = [
   { key: "empresa_destaque", title: "Empresa destaque", eligibleRoles: ["loja_empresa", "loja_veiculos", "corretor_imobiliaria"], criteria: ["Perfil completo e ativo", "An\xFAncios leg\xEDtimos sem den\xFAncias procedentes", "Engajamento e avalia\xE7\xF5es reais"] },
@@ -5031,21 +5031,21 @@ window.portalCreditXpBadgeHTML = function(p) {
   var lvl = computeLevelFromXP(Number(p.xp || 0));
   return '<span class="portal-creditos-xp inline-flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">'
     + '<span class="px-2 py-0.5 rounded-full bg-ochre-500/25 text-ochre-600">' + Math.max(0, Number(p.credits || 0)) + ' créditos</span>'
-    + '<span data-nivel="' + escapeHTML(lvl.name) + '" class="portal-nivel px-2 py-0.5 rounded-full ' + escapeHTML(lvl.color || "bg-sand-100 text-charcoal-800") + '">' + escapeHTML(lvl.name) + ' • ' + window.portalFormatXP(p.xp) + ' XP</span></span>';
+    + '<span data-nivel="' + escapeHTML(lvl.name) + '" class="portal-nivel px-2 py-0.5 rounded-full ' + escapeHTML(lvl.color || "bg-sand-100 text-charcoal-800") + '">' + (lvl.name === "Lenda do Vale" ? '◆ ' : '') + escapeHTML(lvl.name) + ' • ' + window.portalFormatXP(p.xp) + ' XP</span></span>';
 };
 window.portalXpScaleHTML = function(p) {
   var levels = window.portalXpScale();
   var atual = p && !window.portalIsCeo(p) ? computeLevelFromXP(Number(p.xp || 0)).name : "";
   return '<div class="portal-xp-escala bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-2">'
     + '<h4 class="font-display font-bold text-sm">Escala de XP até 1.000.000</h4>'
-    + '<p class="text-[11px] text-charcoal-800/75">O XP é dividido entre os níveis de pedra: Bronze, Prata, Ouro, Platina, Esmeralda, <strong>Rubi</strong>, Diamante e Lenda do Vale.</p>'
+    + '<p class="text-[11px] text-charcoal-800/75">O XP é dividido entre os níveis de pedra: Bronze, Prata, Ouro, Platina, Esmeralda, Rubi, Diamante e <strong>Lenda do Vale</strong>.</p>'
     + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">'
     + levels.map(function(l, i) {
         var fim = levels[i + 1] ? window.portalFormatXP(levels[i + 1].minXP - 1) : null;
         var faixa = fim ? window.portalFormatXP(l.minXP) + ' a ' + fim + ' XP' : window.portalFormatXP(l.minXP) + ' XP ou mais';
-        var destaque = l.name === "Rubi" ? ' ring-2 ring-rose-400 shadow-sm' : '';
+        var destaque = l.name === "Lenda do Vale" ? ' ring-2 ring-ochre-500 shadow-sm' : '';
         var voce = atual === l.name ? ' <span class="font-extrabold">(você está aqui)</span>' : '';
-        return '<div data-nivel="' + escapeHTML(l.name) + '" class="portal-nivel flex items-center justify-between gap-2 rounded-xl px-3 py-2 ' + escapeHTML(l.color || "bg-sand-100 text-charcoal-800") + destaque + '"><strong>' + (l.name === "Rubi" ? '◆ ' : '') + escapeHTML(l.name) + voce + '</strong><span class="font-bold whitespace-nowrap">' + faixa + '</span></div>';
+        return '<div data-nivel="' + escapeHTML(l.name) + '" class="portal-nivel flex items-center justify-between gap-2 rounded-xl px-3 py-2 ' + escapeHTML(l.color || "bg-sand-100 text-charcoal-800") + destaque + '"><strong>' + (l.name === "Lenda do Vale" ? '◆ ' : '') + escapeHTML(l.name) + voce + '</strong><span class="font-bold whitespace-nowrap">' + faixa + '</span></div>';
       }).join("")
     + '</div></div>';
 };
@@ -9782,7 +9782,7 @@ function renderXpHowItWorks() {
           </div>
           <div>
             <p class="font-bold mb-1.5">Os 8 n\xEDveis: XP dividido tudinho entre as pedras, at\xE9 1.000.000</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">${levels.map((l, i) => { const fim = levels[i + 1] ? window.portalFormatXP(levels[i + 1].minXP - 1) : null; const faixa = fim ? window.portalFormatXP(l.minXP) + " a " + fim + " XP" : window.portalFormatXP(l.minXP) + " XP ou mais"; return `<div data-nivel="${escapeHTML(l.name)}" class="portal-nivel flex items-center justify-between gap-2 rounded-xl px-3 py-2 ${escapeHTML(l.color || "bg-sand-100 text-charcoal-800")} ${l.name === "Rubi" ? "ring-2 ring-rose-400 shadow-sm" : ""}"><strong>${l.name === "Rubi" ? "\u25C6 " : ""}${escapeHTML(l.name)}</strong><span class="font-bold whitespace-nowrap">${faixa}</span></div>`; }).join("")}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">${levels.map((l, i) => { const fim = levels[i + 1] ? window.portalFormatXP(levels[i + 1].minXP - 1) : null; const faixa = fim ? window.portalFormatXP(l.minXP) + " a " + fim + " XP" : window.portalFormatXP(l.minXP) + " XP ou mais"; return `<div data-nivel="${escapeHTML(l.name)}" class="portal-nivel flex items-center justify-between gap-2 rounded-xl px-3 py-2 ${escapeHTML(l.color || "bg-sand-100 text-charcoal-800")} ${l.name === "Lenda do Vale" ? "ring-2 ring-ochre-500 shadow-sm" : ""}"><strong>${l.name === "Lenda do Vale" ? "\u25C6 " : ""}${escapeHTML(l.name)}</strong><span class="font-bold whitespace-nowrap">${faixa}</span></div>`; }).join("")}</div>
             <p class="text-[11px] text-charcoal-800/70 mt-2">Ao passar de n\xEDvel, aparece um aviso na sua tela: \u201CVoc\xEA passou de n\xEDvel! Voc\xEA est\xE1 no n\xEDvel Esmeralda\u201D, uma vez por n\xEDvel alcan\xE7ado.</p>
           </div>
         </div>`;
