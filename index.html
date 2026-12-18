@@ -34,6 +34,26 @@
         try { cidadeSalva = localStorage.getItem("PORTAL_BR367_SELECTED_CITY"); } catch (e) {}
         var cidadeInicial = cidadeUrl || cidadeSalva || "Turmalina-MG";
         window.__portalInitialCity = cidadeInicial;
+        /* SOL-SEM-PISCAR-18-12: ultimo clima real salvo da cidade
+           inicial ja decide o ceu antes de pintar. Sem dado salvo,
+           sem-dados neutro: nunca sol inventado que depois some. */
+        window.__portalInitialWeather = null;
+        try {
+          var climaSalvo = JSON.parse(localStorage.getItem(
+            "PORTAL_WEATHER_" +
+            cidadeInicial.replace(/-MG$/, "").trim()) || "null");
+          if (climaSalvo && climaSalvo.code != null) {
+            var codClima = Number(climaSalvo.code);
+            window.__portalInitialWeather = codClima >= 95 ? "tempestade"
+              : codClima >= 51 ? "chuva"
+              : (codClima === 3 || codClima === 45 || codClima === 48)
+                ? "nublado"
+              : codClima === 2 ? "parcialmente-nublado"
+              : codClima === 1 ? "sol-nuvens" : "limpo";
+          }
+        } catch (e) {}
+        root.setAttribute("data-portal-initial-weather",
+          window.__portalInitialWeather || "sem-dados");
         if (cidadeInicial !== "Turmalina-MG" && window.MutationObserver) {
           /* RESTO-APARECE-17-12: NUNCA reescrever texto sem conferir.
              textContent igual tambem e mutacao e o observador se
@@ -2400,10 +2420,17 @@
 
     /* sem dados: ceu so pelo horario, sem inventar sol forte/chuva;
        chuva esconde lua/estrelas; lua nao aparece de dia */
-    html body header.portal-main-header[data-weather="sem-dados"] .fx-sun {
-      opacity: .4 !important; }
+    /* SOL-SEM-PISCAR-18-12: sem dado nenhum, nada de sol inventado:
+       ceu neutro com nuvem suave e foto dessaturada ate o clima
+       real chegar. */
+    html body header.portal-main-header[data-weather="sem-dados"] .fx-sun,
+    html body header.portal-main-header[data-weather="sem-dados"] .sky-sun {
+      opacity: 0 !important; }
     html body header.portal-main-header[data-weather="sem-dados"] .fx-cloud {
-      opacity: .35 !important; }
+      opacity: .55 !important; background: #E3D5C0; }
+    html body header.portal-main-header[data-sky="dia"][data-weather="sem-dados"] .portal-vale-photo,
+    html body header.portal-main-header[data-sky="amanhecer"][data-weather="sem-dados"] .portal-vale-photo {
+      filter: brightness(.84) saturate(.5); }
     html body header.portal-main-header[data-weather="sem-dados"] .fx-rain,
     html body header.portal-main-header[data-weather="chuva"] .fx-moon,
     html body header.portal-main-header[data-weather="tempestade"] .fx-moon,
@@ -2521,7 +2548,7 @@
   </div>
 
   <!-- ==================== CABEÇALHO PRINCIPAL ==================== -->
-  <header class="portal-main-header sticky top-0 z-40 bg-sand-100/95 backdrop-blur-md border-b border-sand-300 shadow-sm" data-sky="dia" data-weather="limpo">
+  <header class="portal-main-header sticky top-0 z-40 bg-sand-100/95 backdrop-blur-md border-b border-sand-300 shadow-sm" data-sky="dia" data-weather="sem-dados">
     <script>
       /* SEM-PISCAR-DIA-NOITE-16-12: ceu certo ja na abertura do topo,
          antes de qualquer conteudo dele ser desenhado. */
@@ -2537,6 +2564,10 @@
           var header = document.currentScript.parentElement;
           header.setAttribute("data-sky", part);
           header.setAttribute("data-daypart", part);
+          /* SOL-SEM-PISCAR-18-12: clima salvo (ou neutro) desde o
+             primeiro desenho, sem sol piscando ao atualizar. */
+          header.setAttribute("data-weather",
+            window.__portalInitialWeather || "sem-dados");
         } catch (e) {}
       })();
     </script>
@@ -5559,7 +5590,7 @@ try {
   });
 } catch (e) {
 }
-window.__portalWeatherKind = null;
+window.__portalWeatherKind = window.__portalInitialWeather || null; /* SOL-SEM-PISCAR-18-12 */
 function portalDayPart(now) {
   const d = now || /* @__PURE__ */ new Date();
   const m = d.getHours() * 60 + d.getMinutes();
@@ -5626,22 +5657,24 @@ window.loadPortalWeather = function(cityName) {
   const city = cityName || state.selectedCity || "Turmalina-MG";
   const seq = window.__portalWeatherSeq = (window.__portalWeatherSeq || 0) + 1;
   const aindaVale = () => seq === window.__portalWeatherSeq && (city === state.selectedCity || city === window.__portalInitialCity);
-  el.textContent = "\u{1F321}\uFE0F Clima em " + city + "\u2026";
-  window.__portalWeatherKind = null;
-  if (window.updatePortalSky) updatePortalSky();
   const nome = city.replace(/-MG$/, "").trim();
   const cacheKey = "PORTAL_WEATHER_" + nome;
-  try {
-    const c = JSON.parse(localStorage.getItem(cacheKey) || "null");
-    if (c && c.txt && c.code != null) {
-      /* CEU-DINAMICO-17-12: ultimo clima real conhecido segura o ceu
-         enquanto busca de novo; sem rede, nao inventa nem apaga. */
-      el.textContent = c.txt;
-      window.__portalWeatherKind = portalWeatherKind(c.code);
-      if (window.updatePortalSky) updatePortalSky();
-      if (Date.now() - c.t < 18e5) return;
-    }
-  } catch (e) {
+  let climaCache = null;
+  try { climaCache = JSON.parse(localStorage.getItem(cacheKey) || "null"); } catch (e) {}
+  if (climaCache && climaCache.txt && climaCache.code != null) {
+    /* CEU-DINAMICO-17-12 + SOL-SEM-PISCAR-18-12: ultimo clima real
+       conhecido segura o ceu enquanto busca de novo; recarregar a
+       mesma cidade nao apaga o ceu nem pisca sol. */
+    el.textContent = climaCache.txt;
+    window.__portalWeatherKind = portalWeatherKind(climaCache.code);
+    if (window.updatePortalSky) updatePortalSky();
+    if (Date.now() - climaCache.t < 18e5) return;
+  } else {
+    /* Cidade sem clima salvo: neutro sem sol, nunca o clima da outra
+       cidade nem sol inventado ate o dado real chegar. */
+    el.textContent = "\u{1F321}\uFE0F Clima em " + city + "\u2026";
+    window.__portalWeatherKind = null;
+    if (window.updatePortalSky) updatePortalSky();
   }
   fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(nome) + "&count=1&language=pt&countryCode=BR").then((r) => r.json()).then((g) => {
     const p = g.results && g.results[0];
