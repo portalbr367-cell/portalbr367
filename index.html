@@ -34,6 +34,32 @@
         try { cidadeSalva = localStorage.getItem("PORTAL_BR367_SELECTED_CITY"); } catch (e) {}
         var cidadeInicial = cidadeUrl || cidadeSalva || "Turmalina-MG";
         window.__portalInitialCity = cidadeInicial;
+        /* MG-NA-FRENTE-18-12: pedido da Adellia "Coloca MG na frente
+           da cidade". So o titulo grande do topo: "MG · TURMALINA".
+           O resto do site continua "Turmalina-MG". */
+        window.__portalHeroCityLabel = function (cidade) {
+          return "MG \u00B7 " + String(cidade || "Turmalina-MG").replace(/-MG$/, "");
+        };
+        /* Cidade de nome comprido encolhe a letra pra caber numa
+           linha so no celular, sem o MG cair sozinho pra baixo. */
+        window.__portalFitHeroCity = function () {
+          var p = document.getElementById("portal-city-hero-name");
+          if (!p) return;
+          var n = p.textContent.trim().length;
+          p.style.fontSize = n <= 14 ? ""
+            : "clamp(.85rem, " + (98 / n).toFixed(2) + "vw, "
+              + (60 / n).toFixed(2) + "rem)";
+        };
+        window.__portalApplyHeroCity = function (cidade) {
+          var rotulo = window.__portalHeroCityLabel(cidade);
+          document.querySelectorAll(".city-hero-label").forEach(function (el) {
+            if (el.textContent !== rotulo) el.textContent = rotulo;
+          });
+          window.__portalFitHeroCity();
+        };
+        document.addEventListener("DOMContentLoaded", function () {
+          window.__portalApplyHeroCity(cidadeInicial);
+        });
         /* SOL-SEM-PISCAR-18-12: ultimo clima real salvo da cidade
            inicial ja decide o ceu antes de pintar. Sem dado salvo,
            sem-dados neutro: nunca sol inventado que depois some. */
@@ -68,6 +94,9 @@
               document.querySelectorAll(".city-name-label").forEach(function (el) {
                 if (el.textContent !== cidadeInicial) el.textContent = cidadeInicial;
               });
+              if (window.__portalApplyHeroCity) {
+                window.__portalApplyHeroCity(cidadeInicial);
+              }
               var titulo = document.getElementById("portal-search-title");
               var textoTitulo = "O que você procura em " + cidadeInicial + "?";
               if (titulo && titulo.textContent !== textoTitulo) {
@@ -1253,6 +1282,19 @@
       header.portal-main-header .portal-header-text { padding: .6rem .75rem .7rem; border-radius: 18px; }
       header.portal-main-header .portal-header-text #portal-clock { font-size: clamp(1rem, 4.8vw, 1.25rem); }
       header.portal-main-header .portal-header-text #portal-city-hero-name { font-size: clamp(1.7rem, 9vw, 4.1rem); }
+    }
+    /* MG-NA-FRENTE-18-12: "MG · TURMALINA" numa linha so.
+       Antes o max-width:12ch quebrava "TURMALINA-" / "MG" no
+       celular. Cores/halo dos ceus claros, escuros, chuva e modo
+       escuro continuam os mesmos de cima (legibilidade intacta). */
+    header.portal-main-header .portal-header-text #portal-city-hero-name {
+      white-space: nowrap; max-width: 100%;
+      overflow-wrap: normal; word-break: normal;
+    }
+    @media (max-width: 640px) {
+      header.portal-main-header .portal-header-text #portal-city-hero-name {
+        font-size: clamp(1.3rem, 6.9vw, 2.3rem);
+      }
     }
     /* ===== CEU-SOL-NUVENS-16-12: igual a previsao do tempo =====
        Sol/parcialmente nublado: sol visivel em movimento E nuvens
@@ -2631,7 +2673,7 @@
             </div>
             <p class="text-[11px] sm:text-xs font-medium text-charcoal-800/80">Tudo o que movimenta o Vale!</p>
             <!-- TOPO-VIVO-CIDADE-16-12: vitrine da cidade selecionada -->
-            <p id="portal-city-hero-name"><span class="city-name-label">Turmalina-MG</span></p>
+            <p id="portal-city-hero-name"><span class="city-hero-label">MG · Turmalina</span></p>
             <p id="portal-clock" class="text-sm sm:text-2xl font-extrabold text-terracotta-700 leading-tight"></p>
             <script>
               /* SEM-PISCAR-DIA-NOITE-16-12: saudacao ja nasce no horario
@@ -2792,6 +2834,7 @@
           window.__portalInitialCity = c;
           try { localStorage.setItem("PORTAL_BR367_SELECTED_CITY", c); } catch (e) {}
           document.querySelectorAll(".city-name-label").forEach(function (el) { el.textContent = c; });
+          if (window.__portalApplyHeroCity) window.__portalApplyHeroCity(c);
           var titulo = document.getElementById("portal-search-title");
           if (titulo) titulo.textContent = "O que você procura em " + c + "?";
           var clima = document.getElementById("portal-weather");
@@ -3068,7 +3111,7 @@
       </div>
     </section>
 
-    <!-- ==================== AGENDA DE EVENTOS + 9 EVENTOS TRADICIONAIS DE TURMALINA-MG ==================== -->
+    <!-- ==================== AGENDA DE EVENTOS + 4 EVENTOS TRADICIONAIS DE TURMALINA-MG ==================== -->
     <section id="agenda-eventos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
         <div>
@@ -3096,13 +3139,13 @@
 
       <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
-      <!-- 9 Eventos Tradicionais de Turmalina-MG -->
+      <!-- 4 Eventos Tradicionais de Turmalina-MG -->
       <div id="turmalina-traditional-events-box" class="mt-8 bg-sand-100 border border-sand-300 rounded-3xl p-5 sm:p-7">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
             <span class="px-2.5 py-0.5 rounded-full bg-ochre-500/20 text-ochre-600 text-[10px] font-bold uppercase">Calendário Cultural Histórico</span>
             <h3 class="font-display text-lg sm:text-xl font-extrabold text-charcoal-900 mt-1">
-              9 Eventos Tradicionais de Turmalina-MG
+              4 Eventos Tradicionais de Turmalina-MG
             </h3>
             <p class="text-xs text-charcoal-800/75">
               Sujeitos à confirmação oficial anual dos organizadores e poder público.
@@ -4478,16 +4521,16 @@ const NATIVE_23_CATEGORIES = [
   "Oportunidades",
   "Classificados gerais"
 ];
+/* EVENTOS-4-18-12: pedido da Adellia "deixa festa so
+   trabalhador, do divino, Festur e trilhao". Trabalhador (Maio)
+   e Festur (Julho) ja estavam na lista, meses mantidos. Divino e
+   Trilhao nao estavam nos 9: entram so com nome + pendente,
+   sem mes/data inventados. */
 const TURMALINA_TRADITIONAL_EVENTS = [
-  { title: "Festa de S\xE3o Sebasti\xE3o", period: "Janeiro", statusLabel: "Pendente confirma\xE7\xE3o oficial", foto: "", fotoCredito: "", fotoFonte: "" },
-  { title: "Carnaval de Turmalina", period: "Fevereiro / Mar\xE7o", statusLabel: "Pendente confirma\xE7\xE3o oficial", foto: "", fotoCredito: "", fotoFonte: "" },
-  { title: "Semana Santa & Tradi\xE7\xF5es", period: "Mar\xE7o / Abril", statusLabel: "Pendente confirma\xE7\xE3o oficial", foto: "", fotoCredito: "", fotoFonte: "" },
   { title: "Festa do Trabalhador", period: "Maio", statusLabel: "Pendente confirma\xE7\xE3o oficial", foto: "", fotoCredito: "", fotoFonte: "" },
-  { title: "Festa de Santo Ant\xF4nio", period: "Junho", statusLabel: "Pendente confirma\xE7\xE3o oficial", foto: "", fotoCredito: "", fotoFonte: "" },
+  { title: "Festa do Divino", period: "", statusLabel: "Pendente confirma\xE7\xE3o oficial", foto: "", fotoCredito: "", fotoFonte: "" },
   { title: "Festur", period: "Julho", statusLabel: "Pendente confirma\xE7\xE3o oficial", foto: "", fotoCredito: "", fotoFonte: "" },
-  { title: "Festa de Nossa Senhora do Ros\xE1rio", period: "Agosto / Outubro", statusLabel: "Pendente confirma\xE7\xE3o oficial", foto: "", fotoCredito: "", fotoFonte: "" },
-  { title: "Encontro Cultural & Artesanato", period: "Setembro / Novembro", statusLabel: "Pendente confirma\xE7\xE3o oficial", foto: "", fotoCredito: "", fotoFonte: "" },
-  { title: "Natal & R\xE9veillon", period: "Dezembro", statusLabel: "Pendente confirma\xE7\xE3o oficial", foto: "", fotoCredito: "", fotoFonte: "" }
+  { title: "Trilh\xE3o", period: "", statusLabel: "Pendente confirma\xE7\xE3o oficial", foto: "", fotoCredito: "", fotoFonte: "" }
 ];
 const PARTICIPANT_ROLES_CONFIG = {
   usuario_comum: { label: "Usu\xE1rio comum / comprador", canPublishStory: true },
@@ -5191,6 +5234,7 @@ window.changeSelectedCity = function(cityName) {
   } catch (e) {
   }
   document.querySelectorAll(".city-name-label").forEach((el) => el.textContent = cityName);
+  if (window.__portalApplyHeroCity) window.__portalApplyHeroCity(cityName);
   const searchTitle = document.getElementById("portal-search-title");
   if (searchTitle) searchTitle.textContent = `O que voc\xEA procura em ${cityName}?`;
   document.querySelectorAll(".city-dropdown-target").forEach((sel) => {
@@ -6245,7 +6289,7 @@ function renderEventsSection() {
             ${foto ? `<img loading="lazy" decoding="async" src="${escapeHTML(foto)}" alt="Foto: ${escapeHTML(ev.title)}" class="w-full h-36 object-cover" />${credito ? `<p class="portal-photo-credit">${escapeHTML(credito)}${fonte ? ` \xB7 <a href="${escapeHTML(fonte)}" target="_blank" rel="noopener">fonte</a>` : ""}</p>` : ""}` : `<div class="portal-event-photo-placeholder"><span class="portal-event-photo-icon" aria-hidden="true">\u{1F4F7}</span><span>Foto de ${escapeHTML(ev.title)}: aguardando foto autorizada</span></div>`}
             <div class="p-4 space-y-1.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="px-2 py-0.5 rounded-md bg-terracotta-500/15 text-terracotta-700 text-[10px] font-bold uppercase">${escapeHTML(ev.period)}</span>
+                ${ev.period ? `<span class="px-2 py-0.5 rounded-md bg-terracotta-500/15 text-terracotta-700 text-[10px] font-bold uppercase">${escapeHTML(ev.period)}</span>` : ""}
                 <span class="text-[10px] font-bold text-ochre-600">${escapeHTML(ev.statusLabel)}</span>
               </div>
               <h4 class="font-display font-bold text-sm text-charcoal-900">${escapeHTML(ev.title)}</h4>
@@ -10125,8 +10169,8 @@ window.addEventListener("DOMContentLoaded", () => {
       };
       var bar, label, header, ticking = false;
       function cityName() {
-        var el = document.querySelector("#portal-city-hero-name .city-name-label");
-        return el ? el.textContent.trim() : "Turmalina-MG";
+        var el = document.querySelector("#portal-city-hero-name .city-hero-label");
+        return el ? el.textContent.trim().replace(/^MG \u00B7 /, "") + "-MG" : "Turmalina-MG";
       }
       function currentSection() {
         var ids = Object.keys(LABELS), found = "hero-portal";
