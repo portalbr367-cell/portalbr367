@@ -71,6 +71,7 @@
   </script>
   <title>PORTAL BR-367 — Tudo o que movimenta o Vale!</title><meta name="description" content="Portal BR-367 — Tudo o que movimenta o Vale! Classificados, empregos, eventos e empresas das 55 cidades do Vale do Jequitinhonha."><meta property="og:title" content="Portal BR-367"><meta property="og:description" content="Tudo o que movimenta o Vale!">
   <link rel="canonical" href="https://portalbr367.vercel.app/" />
+  <link rel="preload" as="image" href="/fundo-vale.jpg?v=20261218" fetchpriority="high" />
   <meta name="robots" content="index,follow" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://link.infinitepay.io; manifest-src 'self' data:; worker-src 'self'" />
@@ -2295,6 +2296,174 @@
       html body header.portal-main-header .portal-sky-fx::after { transition: none !important; }
     }
   </style>
+
+  <style id="portal-fundo-vale-18-12">
+    /* FUNDO-VALE-18-12: foto do Vale no lugar da cena desenhada.
+       A foto e a paisagem; o ceu dinamico (sol/nuvens/chuva/lua/
+       estrelas) continua por cima e a luz da foto acompanha o
+       horario e o clima real da cidade selecionada. */
+    html body header.portal-main-header {
+      background: #F5EFE6 !important;
+      border-bottom: 3px solid #C2593F !important;
+    }
+    html.portal-dark body header.portal-main-header {
+      background: #17100B !important;
+    }
+    html body header.portal-main-header .portal-vale-photo {
+      position: absolute; inset: 0; z-index: 0;
+      width: 100%; height: 100%; max-width: none;
+      object-fit: cover; object-position: center center;
+      pointer-events: none; user-select: none;
+      filter: brightness(1.01) saturate(1.03);
+      transition: filter 1.2s ease;
+    }
+    /* cena desenhada antiga fora de vez, sem fallback silencioso */
+    html body header.portal-main-header .portal-sky-scene {
+      display: none !important;
+    }
+    /* veu de leitura sem painel/caixa: so gradiente sobre a foto */
+    html body header.portal-main-header .portal-sky-shade {
+      z-index: 1 !important; box-shadow: none !important;
+      background:
+        linear-gradient(90deg, rgba(245,239,230,.66) 0%, rgba(245,239,230,.34) 46%, rgba(245,239,230,0) 78%),
+        linear-gradient(180deg, rgba(245,239,230,.30) 0%, rgba(245,239,230,0) 42%),
+        linear-gradient(0deg, rgba(61,46,36,.30) 0%, rgba(61,46,36,0) 40%) !important;
+    }
+    html body header.portal-main-header .portal-header-text {
+      background: transparent !important; box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    /* luz da foto pelo horario */
+    html body header.portal-main-header[data-sky="amanhecer"] .portal-vale-photo {
+      filter: sepia(.16) saturate(1.08) brightness(.98) hue-rotate(-6deg); }
+    html body header.portal-main-header[data-sky="entardecer"] .portal-vale-photo {
+      filter: sepia(.32) saturate(1.18) brightness(.78) hue-rotate(-10deg); }
+    html body header.portal-main-header[data-sky="noite"] .portal-vale-photo,
+    html body header.portal-main-header[data-sky="madrugada"] .portal-vale-photo {
+      filter: brightness(.36) saturate(.62) hue-rotate(10deg) contrast(1.06); }
+
+    /* luz da foto pelo clima real: nublado/chuva fecham o ceu */
+    html body header.portal-main-header[data-weather="parcialmente-nublado"] .portal-vale-photo {
+      filter: brightness(.88) saturate(.80); }
+    html body header.portal-main-header[data-weather="nublado"] .portal-vale-photo {
+      filter: brightness(.70) saturate(.55) contrast(.97); }
+    html body header.portal-main-header[data-weather="chuva"] .portal-vale-photo {
+      filter: brightness(.56) saturate(.50); }
+    html body header.portal-main-header[data-weather="tempestade"] .portal-vale-photo {
+      filter: brightness(.46) saturate(.45); }
+    /* combinacoes: entardecer e noite com clima fechado */
+    html body header.portal-main-header[data-sky="entardecer"][data-weather="parcialmente-nublado"] .portal-vale-photo {
+      filter: sepia(.24) saturate(.92) brightness(.72); }
+    html body header.portal-main-header[data-sky="entardecer"][data-weather="nublado"] .portal-vale-photo {
+      filter: sepia(.20) saturate(.66) brightness(.62); }
+    html body header.portal-main-header[data-sky="entardecer"][data-weather="chuva"] .portal-vale-photo,
+    html body header.portal-main-header[data-sky="entardecer"][data-weather="tempestade"] .portal-vale-photo {
+      filter: sepia(.14) saturate(.52) brightness(.52); }
+    html body header.portal-main-header[data-sky="noite"][data-weather="parcialmente-nublado"] .portal-vale-photo,
+    html body header.portal-main-header[data-sky="madrugada"][data-weather="parcialmente-nublado"] .portal-vale-photo {
+      filter: brightness(.32) saturate(.55) hue-rotate(10deg); }
+    html body header.portal-main-header[data-sky="noite"][data-weather="nublado"] .portal-vale-photo,
+    html body header.portal-main-header[data-sky="madrugada"][data-weather="nublado"] .portal-vale-photo {
+      filter: brightness(.27) saturate(.46) hue-rotate(10deg); }
+    html body header.portal-main-header[data-sky="noite"][data-weather="chuva"] .portal-vale-photo,
+    html body header.portal-main-header[data-sky="madrugada"][data-weather="chuva"] .portal-vale-photo,
+    html body header.portal-main-header[data-sky="noite"][data-weather="tempestade"] .portal-vale-photo,
+    html body header.portal-main-header[data-sky="madrugada"][data-weather="tempestade"] .portal-vale-photo {
+      filter: brightness(.23) saturate(.42) hue-rotate(10deg); }
+
+    /* sem dados: ceu so pelo horario, sem inventar sol forte/chuva;
+       chuva esconde lua/estrelas; lua nao aparece de dia */
+    html body header.portal-main-header[data-weather="sem-dados"] .fx-sun {
+      opacity: .4 !important; }
+    html body header.portal-main-header[data-weather="sem-dados"] .fx-cloud {
+      opacity: .35 !important; }
+    html body header.portal-main-header[data-weather="sem-dados"] .fx-rain,
+    html body header.portal-main-header[data-weather="chuva"] .fx-moon,
+    html body header.portal-main-header[data-weather="tempestade"] .fx-moon,
+    html body header.portal-main-header[data-weather="chuva"] .fx-stars,
+    html body header.portal-main-header[data-weather="tempestade"] .fx-stars,
+    html body header.portal-main-header[data-sky="amanhecer"] .fx-moon,
+    html body header.portal-main-header[data-sky="dia"] .fx-moon,
+    html body header.portal-main-header[data-sky="entardecer"] .fx-moon {
+      opacity: 0 !important; }
+    html body header.portal-main-header[data-sky][data-weather="chuva"] .fx-stars,
+    html body header.portal-main-header[data-sky][data-weather="tempestade"] .fx-stars {
+      opacity: 0 !important; animation: none !important; }
+    html body header.portal-main-header[data-sky="noite"][data-weather="limpo"] .fx-cloud,
+    html body header.portal-main-header[data-sky="madrugada"][data-weather="limpo"] .fx-cloud {
+      opacity: .18 !important; }
+
+    /* veu escuro nos ceus escuros e na chuva: letra clara legivel */
+    html body header.portal-main-header[data-sky="entardecer"] .portal-sky-shade,
+    html body header.portal-main-header[data-sky="noite"] .portal-sky-shade,
+    html body header.portal-main-header[data-sky="madrugada"] .portal-sky-shade,
+    html body header.portal-main-header[data-weather="chuva"] .portal-sky-shade,
+    html body header.portal-main-header[data-weather="tempestade"] .portal-sky-shade {
+      background:
+        linear-gradient(90deg, rgba(23,16,11,.66) 0%, rgba(23,16,11,.34) 50%, rgba(23,16,11,.06) 82%),
+        linear-gradient(0deg, rgba(23,16,11,.42) 0%, rgba(23,16,11,0) 46%) !important;
+    }
+
+    /* modo escuro do usuario: foto mais escura em qualquer horario */
+    html.portal-dark body header.portal-main-header .portal-vale-photo {
+      filter: brightness(.66) saturate(.82); }
+    html.portal-dark body header.portal-main-header[data-sky="amanhecer"] .portal-vale-photo {
+      filter: sepia(.14) saturate(.9) brightness(.64); }
+    html.portal-dark body header.portal-main-header[data-sky="entardecer"] .portal-vale-photo {
+      filter: sepia(.28) saturate(1.0) brightness(.56); }
+    html.portal-dark body header.portal-main-header[data-weather="parcialmente-nublado"] .portal-vale-photo {
+      filter: brightness(.58) saturate(.66); }
+    html.portal-dark body header.portal-main-header[data-weather="nublado"] .portal-vale-photo {
+      filter: brightness(.50) saturate(.50); }
+    html.portal-dark body header.portal-main-header[data-weather="chuva"] .portal-vale-photo,
+    html.portal-dark body header.portal-main-header[data-weather="tempestade"] .portal-vale-photo {
+      filter: brightness(.42) saturate(.44); }
+    html.portal-dark body header.portal-main-header[data-sky="noite"] .portal-vale-photo,
+    html.portal-dark body header.portal-main-header[data-sky="madrugada"] .portal-vale-photo {
+      filter: brightness(.30) saturate(.55) hue-rotate(10deg); }
+    html.portal-dark body header.portal-main-header[data-sky="noite"][data-weather="nublado"] .portal-vale-photo,
+    html.portal-dark body header.portal-main-header[data-sky="madrugada"][data-weather="nublado"] .portal-vale-photo,
+    html.portal-dark body header.portal-main-header[data-sky="noite"][data-weather="chuva"] .portal-vale-photo,
+    html.portal-dark body header.portal-main-header[data-sky="madrugada"][data-weather="chuva"] .portal-vale-photo,
+    html.portal-dark body header.portal-main-header[data-sky="noite"][data-weather="tempestade"] .portal-vale-photo,
+    html.portal-dark body header.portal-main-header[data-sky="madrugada"][data-weather="tempestade"] .portal-vale-photo {
+      filter: brightness(.24) saturate(.42) hue-rotate(10deg); }
+    html.portal-dark body header.portal-main-header .portal-sky-shade {
+      background:
+        linear-gradient(90deg, rgba(23,16,11,.70) 0%, rgba(23,16,11,.38) 52%, rgba(23,16,11,.10) 84%),
+        linear-gradient(0deg, rgba(23,16,11,.46) 0%, rgba(23,16,11,0) 48%) !important;
+    }
+
+    /* celular: texto ocupa a largura, veu de cima pra baixo;
+       enquadramento central preserva ceu e horizonte */
+    @media (max-width: 640px) {
+      html body header.portal-main-header .portal-vale-photo {
+        object-position: center center;
+      }
+      html body header.portal-main-header .portal-sky-shade {
+        background:
+          linear-gradient(180deg, rgba(245,239,230,.72) 0%, rgba(245,239,230,.34) 52%, rgba(245,239,230,.06) 78%),
+          linear-gradient(0deg, rgba(61,46,36,.34) 0%, rgba(61,46,36,0) 42%) !important;
+      }
+      html body header.portal-main-header[data-sky="entardecer"] .portal-sky-shade,
+      html body header.portal-main-header[data-sky="noite"] .portal-sky-shade,
+      html body header.portal-main-header[data-sky="madrugada"] .portal-sky-shade,
+      html body header.portal-main-header[data-weather="chuva"] .portal-sky-shade,
+      html body header.portal-main-header[data-weather="tempestade"] .portal-sky-shade,
+      html.portal-dark body header.portal-main-header .portal-sky-shade {
+        background:
+          linear-gradient(180deg, rgba(23,16,11,.72) 0%, rgba(23,16,11,.40) 54%, rgba(23,16,11,.12) 80%),
+          linear-gradient(0deg, rgba(23,16,11,.44) 0%, rgba(23,16,11,0) 44%) !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html body header.portal-main-header .portal-vale-photo {
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
@@ -2346,84 +2515,11 @@
         } catch (e) {}
       })();
     </script>
-    <!-- TOPO-ANIMADO-SEM-LISTA-16-12: cena central (visivel no celular) e animada -->
-    <div class="portal-sky-scene" aria-hidden="true">
-      <svg viewBox="0 0 1440 380" preserveAspectRatio="xMidYMax slice" focusable="false">
-        <g class="sky-stars" fill="#FFF3D6">
-          <circle cx="520" cy="40" r="2.6"/><circle cx="610" cy="86" r="2"/><circle cx="700" cy="34" r="2.4"/>
-          <circle cx="790" cy="72" r="1.8"/><circle cx="870" cy="30" r="2.5"/><circle cx="950" cy="80" r="1.9"/>
-          <circle cx="560" cy="126" r="1.7"/><circle cx="660" cy="118" r="1.6"/><circle cx="920" cy="124" r="1.7"/>
-          <circle cx="240" cy="52" r="2.2"/><circle cx="1180" cy="46" r="2.2"/><circle cx="1330" cy="90" r="1.8"/>
-        </g>
-        <g class="sky-sun">
-          <circle cx="900" cy="92" r="82" fill="#D98A2B" opacity=".30"/>
-          <g class="sky-sun-rays" stroke="#E8A33D" stroke-width="5" stroke-linecap="round" opacity=".75">
-            <line x1="900" y1="18" x2="900" y2="34"/><line x1="900" y1="150" x2="900" y2="166"/>
-            <line x1="826" y1="92" x2="842" y2="92"/><line x1="958" y1="92" x2="974" y2="92"/>
-            <line x1="848" y1="40" x2="859" y2="51"/><line x1="941" y1="133" x2="952" y2="144"/>
-            <line x1="952" y1="40" x2="941" y2="51"/><line x1="859" y1="133" x2="848" y2="144"/>
-          </g>
-          <circle cx="900" cy="92" r="48" fill="#E8A33D"/>
-          <circle cx="900" cy="92" r="35" fill="#F6C453"/>
-        </g>
-        <g class="sky-moon">
-          <circle cx="918" cy="76" r="62" fill="#F5EFE6" opacity=".16"/>
-          <path d="M950 36a44 44 0 1 0 28 70 36 36 0 0 1-28-70Z" fill="#F8EBCB"/>
-        </g>
-        <g class="sky-clouds" fill="#EDE3D3">
-          <g opacity=".94"><ellipse cx="590" cy="62" rx="150" ry="34"/><ellipse cx="680" cy="44" rx="105" ry="30"/><ellipse cx="505" cy="48" rx="88" ry="26"/></g>
-          <g opacity=".88"><ellipse cx="880" cy="54" rx="165" ry="33"/><ellipse cx="975" cy="38" rx="108" ry="28"/><ellipse cx="790" cy="42" rx="92" ry="24"/></g>
-          <g opacity=".8"><ellipse cx="300" cy="70" rx="150" ry="30"/><ellipse cx="1180" cy="64" rx="165" ry="32"/></g>
-        </g>
-        <g class="sky-rain" stroke="#F5EFE6" stroke-width="3.5" stroke-linecap="round">
-          <line x1="470" y1="78" x2="456" y2="112"/>
-          <line x1="515" y1="92" x2="501" y2="126"/>
-          <line x1="560" y1="106" x2="546" y2="140"/>
-          <line x1="605" y1="78" x2="591" y2="112"/>
-          <line x1="650" y1="92" x2="636" y2="126"/>
-          <line x1="695" y1="106" x2="681" y2="140"/>
-          <line x1="740" y1="78" x2="726" y2="112"/>
-          <line x1="785" y1="92" x2="771" y2="126"/>
-          <line x1="830" y1="106" x2="816" y2="140"/>
-          <line x1="875" y1="78" x2="861" y2="112"/>
-          <line x1="920" y1="92" x2="906" y2="126"/>
-          <line x1="965" y1="106" x2="951" y2="140"/>
-          <line x1="492" y1="150" x2="478" y2="184"/>
-          <line x1="537" y1="162" x2="523" y2="196"/>
-          <line x1="582" y1="174" x2="568" y2="208"/>
-          <line x1="627" y1="150" x2="613" y2="184"/>
-          <line x1="672" y1="162" x2="658" y2="196"/>
-          <line x1="717" y1="174" x2="703" y2="208"/>
-          <line x1="762" y1="150" x2="748" y2="184"/>
-          <line x1="807" y1="162" x2="793" y2="196"/>
-          <line x1="852" y1="174" x2="838" y2="208"/>
-          <line x1="897" y1="150" x2="883" y2="184"/>
-          <line x1="942" y1="162" x2="928" y2="196"/>
-          <line x1="987" y1="174" x2="973" y2="208"/>
-        </g>
-        <path d="M0 272 Q240 198 500 248 T980 238 T1440 258 L1440 380 L0 380 Z" fill="#7D3220" opacity=".42"/>
-        <path d="M0 318 Q280 252 580 300 T1120 292 T1440 308 L1440 380 L0 380 Z" fill="#3D2417" opacity=".58"/>
-        <g class="sky-village" fill="#2B1B12">
-          <rect x="560" y="286" width="62" height="52"/><polygon points="552,286 591,256 630,286"/>
-          <rect x="634" y="298" width="50" height="40"/><polygon points="628,298 659,274 690,298"/>
-          <rect x="700" y="292" width="56" height="46"/><polygon points="693,292 728,264 763,292"/>
-          <rect x="796" y="226" width="40" height="112"/><polygon points="789,226 816,190 843,226"/>
-          <rect x="812" y="168" width="9" height="28"/><rect x="803" y="177" width="27" height="8"/>
-          <rect x="772" y="296" width="48" height="42"/><polygon points="766,296 796,272 826,296"/>
-          <rect x="850" y="290" width="64" height="48"/><polygon points="842,290 882,260 922,290"/>
-          <rect x="926" y="302" width="48" height="36"/><polygon points="920,302 950,280 980,302"/>
-          <rect x="180" y="304" width="54" height="38"/><polygon points="173,304 207,280 241,304"/>
-          <rect x="1160" y="298" width="58" height="42"/><polygon points="1153,298 1189,272 1225,298"/>
-        </g>
-        <g class="sky-windows" fill="#FFB25E">
-          <rect x="582" y="304" width="11" height="13"/><rect x="652" y="312" width="10" height="12"/>
-          <rect x="720" y="308" width="11" height="13"/><rect x="810" y="258" width="12" height="20"/>
-          <rect x="789" y="310" width="10" height="12"/><rect x="875" y="306" width="11" height="13"/>
-          <rect x="943" y="314" width="10" height="11"/><rect x="200" y="318" width="10" height="11"/>
-          <rect x="1182" y="312" width="10" height="12"/>
-        </g>
-      </svg>
-    </div>
+    <!-- FUNDO-VALE-18-12: fotografia do Vale do Jequitinhonha
+         como cenario do topo. Arquivo novo (fundo-vale.jpg) pra
+         furar cache; sem alternativa silenciosa pra cena antiga. -->
+    <img class="portal-vale-photo" src="/fundo-vale.jpg?v=20261218" alt=""
+         aria-hidden="true" fetchpriority="high" decoding="async" />
     <div class="portal-sky-shade" aria-hidden="true"></div>
     <!-- CEU-VISIVEL-16-12: sol/nuvens/lua/chuva visiveis no topo -->
     <div class="portal-sky-fx" aria-hidden="true">
