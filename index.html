@@ -7675,7 +7675,8 @@ function updateParticipantTopbarUI() {
     if (state.currentParticipant) {
       var pessoaConta = state.currentParticipant;
       var nomePessoa = ((pessoaConta.firstName || "") + " " + (pessoaConta.lastName || "")).trim() || pessoaConta.commercialName || "Conta";
-      label.innerHTML = '<span class="inline-flex items-center gap-1.5 whitespace-nowrap">' + window.portalAvatarHTML(nomePessoa, pessoaConta.avatarUrl, "w-6 h-6 text-[9px]") + "Minha Conta (" + escapeHTML(pessoaConta.firstName || nomePessoa) + ")" + (window.portalIsCeo && window.portalIsCeo(pessoaConta) ? ' <span class="px-1.5 py-0.5 rounded-full bg-ochre-500 text-white text-[9px] font-extrabold">CEO</span>' : "") + "</span>";
+      var fotoConta = pessoaConta.avatarUrl ? '<img loading="lazy" decoding="async" src="' + escapeHTML(pessoaConta.avatarUrl) + '" alt="" class="w-6 h-6 rounded-full object-cover shrink-0 border border-sand-300" onerror="this.remove()" />' : "";
+      label.innerHTML = '<span class="inline-flex items-center gap-1.5 whitespace-nowrap">' + fotoConta + "Minha Conta (" + escapeHTML(pessoaConta.firstName || nomePessoa) + ")" + (window.portalIsCeo && window.portalIsCeo(pessoaConta) ? ' <span class="px-1.5 py-0.5 rounded-full bg-ochre-500 text-white text-[9px] font-extrabold">CEO</span>' : "") + "</span>";
       if (iconeConta) iconeConta.style.display = "none";
     } else {
       label.textContent = "Entrar / Cadastrar";
