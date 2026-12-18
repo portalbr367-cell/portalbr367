@@ -70,11 +70,12 @@
         try { cidadeSalva = localStorage.getItem("PORTAL_BR367_SELECTED_CITY"); } catch (e) {}
         var cidadeInicial = cidadeUrl || cidadeSalva || "Turmalina-MG";
         window.__portalInitialCity = cidadeInicial;
-        /* MG-NA-FRENTE-18-12: pedido da Adellia "Coloca MG na frente
-           da cidade". So o titulo grande do topo: "MG · TURMALINA".
+        /* CIDADE-ANTES-18-12: pedido da Adellia "Cidade depois
+           municipio ta errado la". Titulo grande do topo com a
+           cidade primeiro: "TURMALINA · MG".
            O resto do site continua "Turmalina-MG". */
         window.__portalHeroCityLabel = function (cidade) {
-          return "MG \u00B7 " + String(cidade || "Turmalina-MG").replace(/-MG$/, "");
+          return String(cidade || "Turmalina-MG").replace(/-MG$/, "") + " \u00B7 MG";
         };
         /* Cidade de nome comprido encolhe a letra pra caber numa
            linha so no celular, sem o MG cair sozinho pra baixo. */
@@ -1341,7 +1342,7 @@
       header.portal-main-header .portal-header-text #portal-clock { font-size: clamp(1rem, 4.8vw, 1.25rem); }
       header.portal-main-header .portal-header-text #portal-city-hero-name { font-size: clamp(1.7rem, 9vw, 4.1rem); }
     }
-    /* MG-NA-FRENTE-18-12: "MG · TURMALINA" numa linha so.
+    /* CIDADE-ANTES-18-12: "TURMALINA · MG" numa linha so.
        Antes o max-width:12ch quebrava "TURMALINA-" / "MG" no
        celular. Cores/halo dos ceus claros, escuros, chuva e modo
        escuro continuam os mesmos de cima (legibilidade intacta). */
@@ -2735,7 +2736,7 @@
             </div>
             <p class="text-[11px] sm:text-xs font-medium text-charcoal-800/80">Tudo o que movimenta o Vale!</p>
             <!-- TOPO-VIVO-CIDADE-16-12: vitrine da cidade selecionada -->
-            <p id="portal-city-hero-name"><span class="city-hero-label">MG · Turmalina</span></p>
+            <p id="portal-city-hero-name"><span class="city-hero-label">Turmalina · MG</span></p>
             <p id="portal-clock" class="text-sm sm:text-2xl font-extrabold text-terracotta-700 leading-tight"></p>
             <script>
               /* SEM-PISCAR-DIA-NOITE-16-12: saudacao ja nasce no horario
@@ -10347,7 +10348,7 @@ window.addEventListener("DOMContentLoaded", () => {
       var bar, label, header, ticking = false;
       function cityName() {
         var el = document.querySelector("#portal-city-hero-name .city-hero-label");
-        return el ? el.textContent.trim().replace(/^MG \u00B7 /, "") + "-MG" : "Turmalina-MG";
+        return el ? el.textContent.trim().replace(/^MG \u00B7 /, "").replace(/ \u00B7 MG$/, "") + "-MG" : "Turmalina-MG";
       }
       function currentSection() {
         var ids = Object.keys(LABELS), found = "hero-portal";
