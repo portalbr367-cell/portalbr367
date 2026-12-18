@@ -18,10 +18,46 @@
         if (dark) root.classList.add("portal-dark");
         root.style.colorScheme = dark ? "dark" : "light";
         root.style.backgroundColor = dark ? "#17100B" : "#F5EFE6";
-        var d = new Date();
-        var m = d.getHours() * 60 + d.getMinutes();
-        var part = m < 300 ? "madrugada" : m < 480 ? "amanhecer"
-          : m < 1020 ? "dia" : m < 1110 ? "entardecer" : "noite";
+        /* TEMPO-CERTO-18-12: o Portal vive no horario de Minas
+           (America/Sao_Paulo), nao no horario do aparelho. */
+        window.__portalSaoPauloParts = function (now) {
+          var d = now || new Date();
+          try {
+            var partes = new Intl.DateTimeFormat("en-CA", {
+              timeZone: "America/Sao_Paulo", year: "numeric",
+              month: "2-digit", day: "2-digit", hour: "2-digit",
+              minute: "2-digit", hourCycle: "h23"
+            }).formatToParts(d);
+            var o = {};
+            partes.forEach(function (p) { o[p.type] = p.value; });
+            var hora = Number(o.hour) % 24;
+            var minuto = Number(o.minute);
+            return { hour: hora, minute: minuto,
+              minutes: hora * 60 + minuto,
+              date: o.year + "-" + o.month + "-" + o.day };
+          } catch (e) {
+            var pad = function (v) { return (v < 10 ? "0" : "") + v; };
+            return { hour: d.getHours(), minute: d.getMinutes(),
+              minutes: d.getHours() * 60 + d.getMinutes(),
+              date: d.getFullYear() + "-" + pad(d.getMonth() + 1) +
+                "-" + pad(d.getDate()) };
+          }
+        };
+        window.__portalSkyPartForMinutes = function (m, sun) {
+          if (sun && sun.sunriseMin != null && sun.sunsetMin != null) {
+            if (m < sun.sunriseMin - 30) return "madrugada";
+            if (m < sun.sunriseMin + 60) return "amanhecer";
+            if (m < sun.sunsetMin - 60) return "dia";
+            if (m < sun.sunsetMin + 15) return "entardecer";
+            return "noite";
+          }
+          return m < 300 ? "madrugada" : m < 390 ? "amanhecer"
+            : m < 1020 ? "dia" : m < 1110 ? "entardecer" : "noite";
+        };
+        var agoraSP = window.__portalSaoPauloParts(new Date());
+        window.__portalInitialMinutes = agoraSP.minutes;
+        window.__portalInitialDate = agoraSP.date;
+        var part = window.__portalSkyPartForMinutes(agoraSP.minutes, null);
         root.setAttribute("data-portal-initial-sky", part);
         window.__portalInitialSky = part;
         /* CIDADE-SEM-PISCAR-17-12: cidade escolhida antes de pintar.
@@ -60,22 +96,44 @@
         document.addEventListener("DOMContentLoaded", function () {
           window.__portalApplyHeroCity(cidadeInicial);
         });
-        /* SOL-SEM-PISCAR-18-12: ultimo clima real salvo da cidade
-           inicial ja decide o ceu antes de pintar. Sem dado salvo,
-           sem-dados neutro: nunca sol inventado que depois some. */
+        /* SOL-SEM-PISCAR-18-12 + TEMPO-CERTO-18-12: ultimo clima
+           real salvo decide o ceu antes de pintar, mas so se for
+           fresco (ate 45 min) e do cache novo V2 (o antigo podia
+           ter vindo de cidade homonima de outro estado). Sem dado
+           fresco, sem-dados neutro: nunca clima de ontem fingindo
+           ser o de agora. Nascer/por do sol salvos do dia acertam
+           o ceu (amanhecer/entardecer) antes de pintar. */
         window.__portalInitialWeather = null;
         try {
           var climaSalvo = JSON.parse(localStorage.getItem(
-            "PORTAL_WEATHER_" +
+            "PORTAL_WEATHER_V2_" +
             cidadeInicial.replace(/-MG$/, "").trim()) || "null");
-          if (climaSalvo && climaSalvo.code != null) {
+          if (climaSalvo && climaSalvo.t &&
+              Date.now() - climaSalvo.t < 45 * 60 * 1000 &&
+              (climaSalvo.kind || climaSalvo.code != null)) {
             var codClima = Number(climaSalvo.code);
-            window.__portalInitialWeather = codClima >= 95 ? "tempestade"
+            window.__portalInitialWeather = climaSalvo.kind ||
+              (codClima >= 95 ? "tempestade"
               : codClima >= 51 ? "chuva"
               : (codClima === 3 || codClima === 45 || codClima === 48)
                 ? "nublado"
               : codClima === 2 ? "parcialmente-nublado"
-              : codClima === 1 ? "sol-nuvens" : "limpo";
+              : codClima === 1 ? "sol-nuvens" : "limpo");
+          }
+          if (climaSalvo && climaSalvo.sunDate ===
+                window.__portalInitialDate &&
+              climaSalvo.sunriseMin != null &&
+              climaSalvo.sunsetMin != null) {
+            window.__portalSunTimes = {
+              date: climaSalvo.sunDate,
+              sunriseMin: Number(climaSalvo.sunriseMin),
+              sunsetMin: Number(climaSalvo.sunsetMin),
+              city: cidadeInicial
+            };
+            var partSol = window.__portalSkyPartForMinutes(
+              window.__portalInitialMinutes, window.__portalSunTimes);
+            window.__portalInitialSky = partSol;
+            root.setAttribute("data-portal-initial-sky", partSol);
           }
         } catch (e) {}
         root.setAttribute("data-portal-initial-weather",
@@ -2598,10 +2656,14 @@
         try {
           var part = window.__portalInitialSky;
           if (!part) {
-            var d = new Date();
-            var m = d.getHours() * 60 + d.getMinutes();
-            part = m < 300 ? "madrugada" : m < 480 ? "amanhecer"
-              : m < 1020 ? "dia" : m < 1110 ? "entardecer" : "noite";
+            /* TEMPO-CERTO-18-12: reserva tambem no horario de Minas */
+            var agoraTopo = window.__portalSaoPauloParts
+              ? window.__portalSaoPauloParts(new Date())
+              : { minutes: new Date().getHours() * 60 +
+                  new Date().getMinutes() };
+            part = window.__portalSkyPartForMinutes
+              ? window.__portalSkyPartForMinutes(agoraTopo.minutes, null)
+              : "dia";
           }
           var header = document.currentScript.parentElement;
           header.setAttribute("data-sky", part);
@@ -2682,16 +2744,21 @@
                 try {
                   var el = document.getElementById("portal-clock");
                   if (!el) return;
+                  /* TEMPO-CERTO-18-12: saudacao e relogio de Minas */
                   var now = new Date();
-                  var m = now.getHours() * 60 + now.getMinutes();
+                  var agoraRelogio = window.__portalSaoPauloParts
+                    ? window.__portalSaoPauloParts(now)
+                    : { minutes: now.getHours() * 60 + now.getMinutes() };
+                  var m = agoraRelogio.minutes;
                   var greet = (m >= 1110 || m < 300) ? "Boa noite"
-                    : (m >= 1020 || now.getHours() >= 12) ? "Boa tarde"
-                    : "Bom dia";
+                    : m >= 720 ? "Boa tarde" : "Bom dia";
                   el.textContent = greet + "! " +
                     now.toLocaleDateString("pt-BR", { weekday: "long",
-                      day: "2-digit", month: "long" }) + " \u2022 " +
+                      day: "2-digit", month: "long",
+                      timeZone: "America/Sao_Paulo" }) + " \u2022 " +
                     now.toLocaleTimeString("pt-BR", { hour: "2-digit",
-                      minute: "2-digit" });
+                      minute: "2-digit",
+                      timeZone: "America/Sao_Paulo" });
                 } catch (e) {}
               })();
             </script>
@@ -2742,8 +2809,12 @@
               try {
                 var el = document.getElementById("nav-almocar-lanche");
                 if (!el) return;
-                var d = new Date();
-                var m = d.getHours() * 60 + d.getMinutes();
+                /* TEMPO-CERTO-18-12: almocar/lanche pelo horario de Minas */
+                var agoraComida = window.__portalSaoPauloParts
+                  ? window.__portalSaoPauloParts(new Date())
+                  : { minutes: new Date().getHours() * 60 +
+                      new Date().getMinutes() };
+                var m = agoraComida.minutes;
                 var isDay = m >= 300 && m < 1080;
                 el.textContent = isDay ? "\uD83C\uDF7D\uFE0F Onde almo\u00E7ar"
                   : "\uD83C\uDF55 Pedir um lanche/pizza";
@@ -2799,11 +2870,17 @@
           }
           var relogio = document.getElementById("portal-clock");
           if (relogio && !relogio.textContent.trim()) {
-            var agora = new Date(), h = agora.getHours();
-            var saud = h >= 18 || h < 5 ? "Boa noite" : h >= 12 ? "Boa tarde" : "Bom dia";
+            /* TEMPO-CERTO-18-12: reserva do relogio no horario de Minas */
+            var agora = new Date();
+            var agoraReserva = window.__portalSaoPauloParts
+              ? window.__portalSaoPauloParts(agora)
+              : { minutes: agora.getHours() * 60 + agora.getMinutes() };
+            var saud = agoraReserva.minutes >= 1110 ||
+                agoraReserva.minutes < 300 ? "Boa noite"
+              : agoraReserva.minutes >= 720 ? "Boa tarde" : "Bom dia";
             relogio.textContent = saud + "! " +
-              agora.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "long" }) +
-              " • " + agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+              agora.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "long", timeZone: "America/Sao_Paulo" }) +
+              " • " + agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
           }
         } catch (e) {}
       }
@@ -5566,8 +5643,12 @@ window.portalRecordAppInstall = function(source) {
 window.updateFoodTimeHighlight = function() {
   const el = document.getElementById("nav-almocar-lanche");
   if (!el) return;
-  const h = (/* @__PURE__ */ new Date()).getHours();
-  const isDay = window.portalFoodIsDay ? portalFoodIsDay() : h >= 5 && h < 18;
+  /* TEMPO-CERTO-18-12: almocar/lanche pelo horario de Minas */
+  const minutosComida = window.__portalSaoPauloParts
+    ? window.__portalSaoPauloParts(new Date()).minutes
+    : new Date().getHours() * 60 + new Date().getMinutes();
+  const isDay = window.portalFoodIsDay ? portalFoodIsDay()
+    : minutosComida >= 300 && minutosComida < 1080;
   const label = isDay ? "\u{1F37D}\uFE0F Onde almo\xE7ar" : "\u{1F355} Pedir um lanche/pizza";
   if (el.textContent !== label) el.textContent = label;
   el.setAttribute("aria-label", isDay ? "Onde almo\xE7ar agora" : "Pedir um lanche ou pizza agora");
@@ -5635,39 +5716,73 @@ try {
 } catch (e) {
 }
 window.__portalWeatherKind = window.__portalInitialWeather || null; /* SOL-SEM-PISCAR-18-12 */
-function portalDayPart(now) {
+function portalSaoPauloParts(now) {
+  /* TEMPO-CERTO-18-12: tudo no horario de Minas (America/Sao_Paulo),
+     mesmo se o aparelho estiver em outro fuso. */
+  if (window.__portalSaoPauloParts) return window.__portalSaoPauloParts(now);
   const d = now || /* @__PURE__ */ new Date();
-  const m = d.getHours() * 60 + d.getMinutes();
-  return m < 300 ? "madrugada" : m < 480 ? "amanhecer" : m < 1020 ? "dia" : m < 1110 ? "entardecer" : "noite";
+  return { hour: d.getHours(), minute: d.getMinutes(), minutes: d.getHours() * 60 + d.getMinutes(), date: "" };
+}
+function portalDayPart(now) {
+  const p = portalSaoPauloParts(now || /* @__PURE__ */ new Date());
+  let sun = window.__portalSunTimes || null;
+  try {
+    if (sun && sun.city && state.selectedCity && sun.city !== state.selectedCity) sun = null;
+  } catch (e) {}
+  if (window.__portalSkyPartForMinutes) {
+    return window.__portalSkyPartForMinutes(p.minutes, sun && sun.date === p.date ? sun : null);
+  }
+  const m = p.minutes;
+  return m < 300 ? "madrugada" : m < 390 ? "amanhecer" : m < 1020 ? "dia" : m < 1110 ? "entardecer" : "noite";
 }
 function portalGreetingFor(now) {
-  const d = now || /* @__PURE__ */ new Date();
-  const part = portalDayPart(d);
-  if (part === "noite" || part === "madrugada") return "Boa noite";
-  if (part === "entardecer" || d.getHours() >= 12) return "Boa tarde";
+  const m = portalSaoPauloParts(now || /* @__PURE__ */ new Date()).minutes;
+  if (m < 300 || m >= 1110) return "Boa noite";
+  if (m >= 720) return "Boa tarde";
   return "Bom dia";
 }
 function portalFoodIsDay(now) {
-  const d = now || /* @__PURE__ */ new Date();
-  const m = d.getHours() * 60 + d.getMinutes();
+  const m = portalSaoPauloParts(now || /* @__PURE__ */ new Date()).minutes;
   return m >= 300 && m < 1080;
 }
 function portalSkyPeriod(hour) {
-  return hour == null ? portalDayPart() : portalDayPart(new Date(2e3, 0, 1, hour, 0));
+  if (hour == null) return portalDayPart();
+  const m = hour * 60;
+  return window.__portalSkyPartForMinutes ? window.__portalSkyPartForMinutes(m, null)
+    : m < 300 ? "madrugada" : m < 390 ? "amanhecer" : m < 1020 ? "dia" : m < 1110 ? "entardecer" : "noite";
 }
-function portalWeatherKind(code) {
-  if (code == null || isNaN(code)) return null;
-  if (code >= 95) return "tempestade";
-  if (code >= 51) return "chuva";
-  if (code === 3 || code === 45 || code === 48) return "nublado";
-  if (code === 2) return "parcialmente-nublado"; /* CEU-NUBLADO-18-12 */
-  if (code === 1) return "sol-nuvens";
-  return "limpo";
+function portalWeatherKind(code, cloudCover) {
+  /* TEMPO-CERTO-18-12: codigo do tempo + cobertura de nuvens de
+     verdade, pra nao mostrar sol com ceu fechado nem nublado com
+     ceu aberto. */
+  if (code == null || isNaN(Number(code))) return null;
+  const c = Number(code);
+  const nuvem = cloudCover == null || isNaN(Number(cloudCover)) ? null : Number(cloudCover);
+  if (c >= 95) return "tempestade";
+  if (c >= 51) return "chuva";
+  if (c === 45 || c === 48) return "nublado";
+  if (c === 3) return nuvem != null && nuvem < 45 ? "parcialmente-nublado" : "nublado";
+  if (c === 2) return nuvem != null && nuvem >= 85 ? "nublado" : "parcialmente-nublado";
+  if (c === 1) return nuvem != null && nuvem >= 85 ? "nublado" : nuvem != null && nuvem >= 55 ? "parcialmente-nublado" : "sol-nuvens";
+  return nuvem != null && nuvem >= 85 ? "nublado" : nuvem != null && nuvem >= 55 ? "parcialmente-nublado" : nuvem != null && nuvem >= 25 ? "sol-nuvens" : "limpo";
 }
 window.updatePortalSky = function() {
   const header = document.querySelector("header.portal-main-header");
   if (!header) return;
-  const part = portalDayPart();
+  let part = portalDayPart();
+  /* Se o clima real diz que ja escureceu (ou ja clareou), o ceu
+     acompanha o clima, nao so o relogio. */
+  let cidadeAtual = null;
+  try { cidadeAtual = state.selectedCity; } catch (e) {}
+  if (window.__portalWeatherCity === cidadeAtual && window.__portalWeatherIsDay != null) {
+    const m = portalSaoPauloParts(new Date()).minutes;
+    if (window.__portalWeatherIsDay === 0 && (part === "amanhecer" || part === "dia" || part === "entardecer")) {
+      part = m < 720 ? "madrugada" : "noite";
+    }
+    if (window.__portalWeatherIsDay === 1 && (part === "madrugada" || part === "noite")) {
+      part = m < 720 ? "amanhecer" : "entardecer";
+    }
+  }
   header.setAttribute("data-sky", part);
   header.setAttribute("data-daypart", part);
   header.setAttribute("data-weather", window.__portalWeatherKind || "sem-dados"); /* CEU-DINAMICO-17-12 */
@@ -5685,12 +5800,11 @@ function portalGreetingFirstName() {
 }
 function updatePortalClock() {
   const el = document.getElementById("portal-clock");
-  const h = (/* @__PURE__ */ new Date()).getHours();
   const greet = portalGreetingFor();
   const first = portalGreetingFirstName();
   const name = first ? ", " + first : "";
   const now = /* @__PURE__ */ new Date();
-  if (el) el.textContent = greet + name + "! " + now.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "long" }) + " \u2022 " + now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  if (el) el.textContent = greet + name + "! " + now.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "long", timeZone: "America/Sao_Paulo" }) + " • " + now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
   if (window.updateFoodTimeHighlight) updateFoodTimeHighlight();
   if (window.updatePortalSky) updatePortalSky();
 }
@@ -5699,59 +5813,121 @@ window.loadPortalWeather = function(cityName) {
   const el = document.getElementById("portal-weather");
   if (!el) return;
   const city = cityName || state.selectedCity || "Turmalina-MG";
+  /* TEMPO-CERTO-18-12: sem busca duplicada da mesma cidade, mas
+     toda abertura/volta pra tela busca o clima de agora. O salvo
+     so segura a tela enquanto busca, nunca trava por 30 min. */
+  if (window.__portalWeatherLoadingCity === city && Date.now() - (window.__portalWeatherLoadingAt || 0) < 20000) return;
+  window.__portalWeatherLoadingCity = city;
+  window.__portalWeatherLoadingAt = Date.now();
   const seq = window.__portalWeatherSeq = (window.__portalWeatherSeq || 0) + 1;
-  const aindaVale = () => seq === window.__portalWeatherSeq && (city === state.selectedCity || city === window.__portalInitialCity);
+  const aindaVale = () => seq === window.__portalWeatherSeq && city === state.selectedCity;
+  const terminar = () => {
+    if (window.__portalWeatherLoadingCity === city) window.__portalWeatherLoadingCity = null;
+  };
   const nome = city.replace(/-MG$/, "").trim();
-  const cacheKey = "PORTAL_WEATHER_" + nome;
+  const cacheKey = "PORTAL_WEATHER_V2_" + nome;
   let climaCache = null;
   try { climaCache = JSON.parse(localStorage.getItem(cacheKey) || "null"); } catch (e) {}
-  if (climaCache && climaCache.txt && climaCache.code != null) {
-    /* CEU-DINAMICO-17-12 + SOL-SEM-PISCAR-18-12: ultimo clima real
-       conhecido segura o ceu enquanto busca de novo; recarregar a
-       mesma cidade nao apaga o ceu nem pisca sol. */
+  const cacheFresco = !!(climaCache && climaCache.t && Date.now() - climaCache.t < 45 * 60 * 1000 && climaCache.txt && (climaCache.kind || climaCache.code != null));
+  if (window.__portalSunTimes && window.__portalSunTimes.city !== city) window.__portalSunTimes = null;
+  if (climaCache && climaCache.sunDate && climaCache.sunriseMin != null && climaCache.sunsetMin != null) {
+    window.__portalSunTimes = { date: climaCache.sunDate, sunriseMin: Number(climaCache.sunriseMin), sunsetMin: Number(climaCache.sunsetMin), city };
+  }
+  if (cacheFresco) {
     el.textContent = climaCache.txt;
-    window.__portalWeatherKind = portalWeatherKind(climaCache.code);
+    window.__portalWeatherKind = climaCache.kind || portalWeatherKind(climaCache.code, climaCache.cloudCover);
+    window.__portalWeatherCity = city;
+    window.__portalWeatherIsDay = climaCache.isDay == null ? null : Number(climaCache.isDay);
     if (window.updatePortalSky) updatePortalSky();
-    if (Date.now() - climaCache.t < 18e5) return;
   } else {
-    /* Cidade sem clima salvo: neutro sem sol, nunca o clima da outra
-       cidade nem sol inventado ate o dado real chegar. */
-    el.textContent = "\u{1F321}\uFE0F Clima em " + city + "\u2026";
+    /* Sem clima fresco: neutro, nunca o clima de outra cidade nem
+       clima velho fingindo ser o de agora. */
+    el.textContent = "🌡️ Clima em " + city + "…";
     window.__portalWeatherKind = null;
+    window.__portalWeatherCity = city;
+    window.__portalWeatherIsDay = null;
     if (window.updatePortalSky) updatePortalSky();
   }
-  fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(nome) + "&count=1&language=pt&countryCode=BR").then((r) => r.json()).then((g) => {
-    const p = g.results && g.results[0];
-    if (!p) throw 0;
-    return fetch("https://api.open-meteo.com/v1/forecast?latitude=" + p.latitude + "&longitude=" + p.longitude + "&current=temperature_2m,weather_code,is_day");
-  }).then((r) => r.json()).then((d) => {
+  const buscarPrevisao = (p) => fetch("https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(p.latitude) + "&longitude=" + encodeURIComponent(p.longitude) + "&current=temperature_2m,weather_code,is_day,cloud_cover,precipitation,rain,showers&daily=sunrise,sunset&timezone=America%2FSao_Paulo&forecast_days=1").then((r) => {
+    if (!r.ok) throw 0;
+    return r.json();
+  }).then((d) => ({ p, d }));
+  let pedido;
+  if (climaCache && climaCache.admin1 === "Minas Gerais" && climaCache.latitude != null && climaCache.longitude != null) {
+    pedido = buscarPrevisao({ latitude: climaCache.latitude, longitude: climaCache.longitude, admin1: "Minas Gerais" });
+  } else {
+    /* Cidade certa: so Minas Gerais, nome exato primeiro. Antes o
+       1o resultado do Brasil trazia Aricanduva-SP e Agua Boa-MT. */
+    pedido = fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(nome) + "&count=20&language=pt&countryCode=BR").then((r) => {
+      if (!r.ok) throw 0;
+      return r.json();
+    }).then((g) => {
+      const normalizar = (v) => String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+      const resultados = (g.results || []).filter((p) => p.admin1 === "Minas Gerais");
+      const p = resultados.find((p) => normalizar(p.name) === normalizar(nome)) || resultados[0];
+      if (!p) throw 0;
+      return buscarPrevisao(p);
+    });
+  }
+  pedido.then(({ p, d }) => {
+    terminar();
     if (!aindaVale()) return;
-    const c = d.current.weather_code, dia = d.current.is_day === 1;
-    const icon = c >= 95 ? "\u26C8\uFE0F" : c >= 51 ? "\u{1F327}\uFE0F" : c >= 45 ? "\u{1F32B}\uFE0F" : c >= 3 ? "\u2601\uFE0F" : dia ? "\u{1F324}\uFE0F" : "\u{1F319}";
-    const txt = icon + " " + Math.round(d.current.temperature_2m) + "\xB0C em " + city;
+    if (!d || !d.current || d.current.temperature_2m == null || d.current.weather_code == null) throw 0;
+    const c = Number(d.current.weather_code);
+    const dia = d.current.is_day === 1;
+    const nuvem = d.current.cloud_cover == null ? null : Number(d.current.cloud_cover);
+    const kind = portalWeatherKind(c, nuvem);
+    const rotulo = kind === "tempestade" ? "⛈️ Tempestade"
+      : kind === "chuva" ? "🌧️ Chuva"
+      : c === 45 || c === 48 ? "🌫️ Neblina"
+      : kind === "nublado" ? "☁️ Nublado"
+      : kind === "parcialmente-nublado" ? (dia ? "🌥️ Parcialmente nublado" : "☁️ Parcialmente nublado")
+      : kind === "sol-nuvens" ? (dia ? "🌤️ Sol com nuvens" : "🌙 Céu com nuvens")
+      : dia ? "☀️ Céu limpo" : "🌙 Céu limpo";
+    const txt = rotulo + " · " + Math.round(Number(d.current.temperature_2m)) + "°C em " + city;
     el.textContent = txt;
-    window.__portalWeatherKind = portalWeatherKind(c);
-    if (window.updatePortalSky) updatePortalSky();
+    window.__portalWeatherKind = kind;
+    window.__portalWeatherCity = city;
+    window.__portalWeatherIsDay = dia ? 1 : 0;
+    let sunDate = null, sunriseMin = null, sunsetMin = null;
     try {
-      localStorage.setItem(cacheKey, JSON.stringify({ t: Date.now(), txt, code: c }));
-    } catch (e) {
-    }
+      const nascer = d.daily && d.daily.sunrise && d.daily.sunrise[0];
+      const por = d.daily && d.daily.sunset && d.daily.sunset[0];
+      if (nascer && por) {
+        const hm = (v) => {
+          const partes = String(v).slice(11, 16).split(":").map(Number);
+          return partes[0] * 60 + partes[1];
+        };
+        sunDate = String(nascer).slice(0, 10);
+        sunriseMin = hm(nascer);
+        sunsetMin = hm(por);
+        window.__portalSunTimes = { date: sunDate, sunriseMin, sunsetMin, city };
+      }
+    } catch (e) {}
+    if (window.updatePortalClock) updatePortalClock();
+    else if (window.updatePortalSky) updatePortalSky();
+    try {
+      localStorage.setItem(cacheKey, JSON.stringify({ t: Date.now(), txt, code: c, kind, cloudCover: nuvem, isDay: dia ? 1 : 0, latitude: p.latitude, longitude: p.longitude, admin1: p.admin1 || "Minas Gerais", sunDate, sunriseMin, sunsetMin }));
+    } catch (e) {}
   }).catch(() => {
+    terminar();
     if (!aindaVale()) return;
-    if (el.textContent.indexOf("\xB0C") < 0) {
-      el.textContent = "\u{1F321}\uFE0F Clima de " + city + " indispon\xEDvel agora";
+    if (!cacheFresco) {
+      el.textContent = "🌡️ Clima de " + city + " indisponível agora";
       window.__portalWeatherKind = null;
+      window.__portalWeatherIsDay = null;
     }
     if (window.updatePortalSky) updatePortalSky();
   });
 };
 updatePortalClock();
-setInterval(updatePortalClock, 6e4);
+setInterval(updatePortalClock, 15e3);
 loadPortalWeather(window.__portalInitialCity || state.selectedCity);
-/* CEU-DINAMICO-17-12: clima real se atualiza sozinho, sem recarregar. */
+/* CEU-DINAMICO-17-12 + TEMPO-CERTO-18-12: clima real se atualiza
+   sozinho a cada 10 min e ao voltar pra tela, sem recarregar. */
 setInterval(function() {
   if (!document.hidden && window.loadPortalWeather) loadPortalWeather(state.selectedCity);
-}, 9e5);
+}, 6e5);
 document.addEventListener("visibilitychange", function() {
   if (!document.hidden && window.loadPortalWeather) loadPortalWeather(state.selectedCity);
 });
@@ -7198,13 +7374,17 @@ window.reportAdContent = function(adId) {
 };
 function isPlaceOpenNow(openStr, closeStr) {
   if (!openStr || !closeStr || !openStr.includes(":") || !closeStr.includes(":")) return true;
-  const now = /* @__PURE__ */ new Date();
-  const curMins = now.getHours() * 60 + now.getMinutes();
+  /* TEMPO-CERTO-18-12: aberto agora pelo horario de Minas,
+     inclusive lugar que abre a noite e fecha de madrugada. */
+  const curMins = window.__portalSaoPauloParts
+    ? window.__portalSaoPauloParts(new Date()).minutes
+    : new Date().getHours() * 60 + new Date().getMinutes();
   const [oh, om] = openStr.split(":").map(Number);
   const [ch, cm] = closeStr.split(":").map(Number);
   const openMins = oh * 60 + om;
-  let closeMins = ch * 60 + cm;
-  if (closeMins < openMins) closeMins += 24 * 60;
+  const closeMins = ch * 60 + cm;
+  if (openMins === closeMins) return true;
+  if (closeMins < openMins) return curMins >= openMins || curMins <= closeMins;
   return curMins >= openMins && curMins <= closeMins;
 }
 function renderFoodSection() {
