@@ -6480,7 +6480,7 @@ function renderEventsSection() {
       const fonte = up.source || ev.fotoFonte || "";
       return `
           <div class="bg-white border border-sand-300 rounded-2xl overflow-hidden">
-            ${foto ? `<img loading="lazy" decoding="async" src="${escapeHTML(foto)}" alt="Foto: ${escapeHTML(ev.title)}" class="w-full h-36 object-cover" />${credito ? `<p class="portal-photo-credit">${escapeHTML(credito)}${fonte ? ` \xB7 <a href="${escapeHTML(fonte)}" target="_blank" rel="noopener">fonte</a>` : ""}</p>` : ""}` : `<div class="portal-event-photo-placeholder"><span class="portal-event-photo-icon" aria-hidden="true">\u{1F4F7}</span><span>Foto de ${escapeHTML(ev.title)}: aguardando foto autorizada</span></div>`}
+            ${foto ? `<img loading="lazy" decoding="async" src="${escapeHTML(foto)}" alt="Foto: ${escapeHTML(ev.title)}" title="Toque para abrir a foto" class="w-full h-36 object-cover portal-abrir-foto" />${credito ? `<p class="portal-photo-credit">${escapeHTML(credito)}${fonte ? ` \xB7 <a href="${escapeHTML(fonte)}" target="_blank" rel="noopener">fonte</a>` : ""}</p>` : ""}` : `<div class="portal-event-photo-placeholder"><span class="portal-event-photo-icon" aria-hidden="true">\u{1F4F7}</span><span>Foto de ${escapeHTML(ev.title)}: aguardando foto autorizada</span></div>`}
             <div class="p-4 space-y-1.5">
               <div class="flex items-center justify-between gap-2">
                 ${ev.period ? `<span class="px-2 py-0.5 rounded-md bg-terracotta-500/15 text-terracotta-700 text-[10px] font-bold uppercase">${escapeHTML(ev.period)}</span>` : ""}
@@ -6516,7 +6516,7 @@ function renderEventsSection() {
     const moment = window.portalEventMoment(ev);
     return `
         <div class="bg-white border border-sand-300 rounded-3xl overflow-hidden shadow-sm">
-          ${((_a2 = ev.photos) == null ? void 0 : _a2[0]) ? `<img loading="lazy" decoding="async" src="${escapeHTML(ev.photos[0])}" alt="Foto: ${escapeHTML(ev.title)}" class="w-full h-44 object-cover" />${ev.photoCredit ? `<p class="portal-photo-credit">${escapeHTML(ev.photoCredit)}</p>` : ""}` : `<div class="portal-event-photo-placeholder"><span class="portal-event-photo-icon" aria-hidden="true">\u{1F4F7}</span><span>Foto de ${escapeHTML(ev.title)}: aguardando foto autorizada</span></div>`}
+          ${((_a2 = ev.photos) == null ? void 0 : _a2[0]) ? `<img loading="lazy" decoding="async" src="${escapeHTML(ev.photos[0])}" alt="Foto: ${escapeHTML(ev.title)}" title="Toque para abrir a foto" class="w-full h-44 object-cover portal-abrir-foto" />${ev.photoCredit ? `<p class="portal-photo-credit">${escapeHTML(ev.photoCredit)}</p>` : ""}` : `<div class="portal-event-photo-placeholder"><span class="portal-event-photo-icon" aria-hidden="true">\u{1F4F7}</span><span>Foto de ${escapeHTML(ev.title)}: aguardando foto autorizada</span></div>`}
           <div class="p-5 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 py-0.5 rounded-full ${moment.key === "acontecendo" ? "bg-red-600" : "bg-terracotta-500"} text-white text-[10px] font-bold uppercase">${escapeHTML(moment.label)}</span>
@@ -11641,5 +11641,32 @@ window.addEventListener("DOMContentLoaded", () => {
       else start();
     })();
   </script>
+
+<style>
+.portal-abrir-foto{cursor:zoom-in}
+#portal-foto-grande{position:fixed;inset:0;z-index:9999;background:rgba(20,12,8,.94);display:none;align-items:center;justify-content:center;padding:16px}
+#portal-foto-grande.aberta{display:flex}
+#portal-foto-grande img{max-width:100%;max-height:92vh;object-fit:contain;border-radius:12px}
+#portal-foto-grande button{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:999px;background:#C2593F;color:#fff;font-size:22px;font-weight:800;cursor:pointer}
+</style>
+<div id="portal-foto-grande" role="dialog" aria-label="Foto aberta"><button type="button" aria-label="Fechar foto">×</button><img alt="Foto aberta em tela cheia" /></div>
+<script>
+(function(){
+  var caixa=document.getElementById("portal-foto-grande");
+  if(!caixa)return;
+  var img=caixa.querySelector("img");
+  function fechar(){caixa.classList.remove("aberta");img.removeAttribute("src");}
+  caixa.addEventListener("click",function(e){if(e.target!==img)fechar();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")fechar();});
+  document.addEventListener("click",function(e){
+    var alvo=e.target;
+    if(alvo&&alvo.classList&&alvo.classList.contains("portal-abrir-foto")){
+      img.src=alvo.currentSrc||alvo.src;
+      img.alt=alvo.alt||"Foto aberta em tela cheia";
+      caixa.classList.add("aberta");
+    }
+  });
+})();
+</script>
 </body>
 </html>
