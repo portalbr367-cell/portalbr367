@@ -3730,7 +3730,7 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
+            <div id="reg-username-wrap"> <!-- EMPRESA-SEM-ARROBA-19-12 -->
               <label class="font-bold text-charcoal-800 block mb-1">Nome de usuário (@) *</label>
               <input type="text" id="reg-username" required autocomplete="username" placeholder="@maria.silva" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
               <p class="text-[11px] text-charcoal-800/70 mt-1">Exclusivo, fica vinculado à sua conta e serve pra entrar. Precisa ter um ponto, underline ou traço no meio, sem espaço e sem começar ou terminar com pontuação. Ex.: @maria.silva</p>
@@ -3801,6 +3801,11 @@
 
           <div class="space-y-2.5 rounded-2xl bg-sand-50 border border-sand-200 p-3">
             <p class="font-bold text-charcoal-800">Se for empresa ou profissional</p>
+            <div id="reg-company-name-wrap" class="hidden"> <!-- EMPRESA-SEM-ARROBA-19-12 -->
+              <label class="font-bold text-charcoal-800 block mb-1">Nome da empresa *</label>
+              <input type="text" id="reg-company-name" maxlength="80" placeholder="Ex.: Padaria do Zé" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+              <p class="text-[11px] text-charcoal-800/70 mt-1">Empresa não precisa de nome de usuário (@): o nome da empresa é o nome que aparece no Portal, e você entra pelo WhatsApp.</p>
+            </div>
             <div><label class="font-bold text-charcoal-800 block mb-1">Endereço da empresa</label>
             <input type="text" id="reg-company-address" placeholder="Rua, número, bairro" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
             <div><label id="reg-service-cities-label" class="font-bold text-charcoal-800 block mb-1">Cidades onde atende</label>
@@ -7758,6 +7763,7 @@ window.portalDuplicateAccount=async function(username,phoneDigits,cpfHash,exclud
 window.portalRememberSession=function(id,remember){try{if(remember){localStorage.setItem("PORTAL_BR367_USER_ID",id);sessionStorage.removeItem("PORTAL_BR367_USER_ID");}else{sessionStorage.setItem("PORTAL_BR367_USER_ID",id);localStorage.removeItem("PORTAL_BR367_USER_ID");}}catch(e){}};
 window.portalEnsureUsername=async function(p){
   if(!p||p.isCEO||p.role==="ceo_equipe"||window.portalNormalizeUsername(p.username))return true; /* USUARIO-PONTUACAO-19-12: @ antigo continua valendo */
+  if(window.portalIsCompanyAccount&&window.portalIsCompanyAccount(p))return true; /* EMPRESA-SEM-ARROBA-19-12: empresa nao precisa de @ */
   for(let i=0;i<3;i++){
     const typed=prompt("Escolha seu nome de usuário (@) do Portal BR-367. Ele é exclusivo e fica vinculado à sua conta:","@"+window.portalNormalizeUsername((p.firstName||"")+"." +(p.lastName||"")));
     if(typed===null){showToast("Escolha seu @ em Minha Conta para concluir.","error");return false;}
@@ -7883,7 +7889,10 @@ window.handleParticipantRegister = async function(e) {
   const genderRaw = (document.getElementById("reg-gender") || {}).value || ""; /* GENERO-CADASTRO-19-12 */
   const gender = ["feminino", "masculino", "nao_dizer"].includes(genderRaw) ? genderRaw : "";
   const referralCode = document.getElementById("reg-referral-code").value.trim();
-  const username = window.portalNormalizeUsername(document.getElementById("reg-username").value);
+  const isCompanyRoleEarly = ["loja_empresa", "profissional_autonomo", "prestador_servicos", "corretor_imobiliaria", "loja_veiculos", "parceiro"].includes(role); /* EMPRESA-SEM-ARROBA-19-12 */
+  const username = isCompanyRoleEarly ? "" : window.portalNormalizeUsername(document.getElementById("reg-username").value);
+  const companyNameEl = document.getElementById("reg-company-name");
+  const companyName = isCompanyRoleEarly && companyNameEl ? companyNameEl.value.trim().replace(/\s+/g, " ") : "";
   const cpfRaw = document.getElementById("reg-cpf").value.trim();
   const isCompanyRole = ["loja_empresa", "profissional_autonomo", "prestador_servicos", "corretor_imobiliaria", "loja_veiculos", "parceiro"].includes(role); /* UMA-CIDADE-19-12 */
   const companyAddress = isCompanyRole ? document.getElementById("reg-company-address").value.trim() : "";
@@ -7898,7 +7907,14 @@ window.handleParticipantRegister = async function(e) {
     showToast("Crie uma senha com pelo menos 8 caracteres, com letra e n\xFAmero.", "error");
     return;
   }
-  if (!window.portalValidUsername(username)) { showToast(window.portalUsernameError(username), "error"); return; } /* ARROBA-PONTUACAO-19-12 */
+  if (isCompanyRoleEarly && companyName.length < 2) { /* EMPRESA-SEM-ARROBA-19-12 */
+    showToast("Coloque o nome da empresa. Pra empresa ele é obrigatório.", "error");
+    var cnWrap = document.getElementById("reg-company-name-wrap");
+    if (cnWrap) cnWrap.classList.remove("hidden");
+    if (companyNameEl) companyNameEl.focus();
+    return;
+  }
+  if (!isCompanyRoleEarly && !window.portalValidUsername(username)) { showToast(window.portalUsernameError(username), "error"); return; } /* ARROBA-PONTUACAO-19-12 */
   if (role === "parceiro") { /* NUMERO-PARCERIA-19-12 */
     var parceriaEl = document.getElementById("reg-partnership-number");
     var parceria = await window.portalCheckPartnershipNumber(parceriaEl ? parceriaEl.value : "");
@@ -7945,7 +7961,7 @@ window.handleParticipantRegister = async function(e) {
     reachAuthorized: false,
     firstName,
     lastName,
-    commercialName: "",
+    commercialName: companyName, /* EMPRESA-SEM-ARROBA-19-12 */
     bio: "",
     category: NATIVE_23_CATEGORIES[0],
     whatsapp,
@@ -8235,9 +8251,9 @@ window.switchParticipantTab = function(tab) {
               <div><label class="font-bold block mb-1">Nome</label><input type="text" id="cfg-first-name" value="${escapeHTML(p.firstName || "")}" required class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
               <div><label class="font-bold block mb-1">Sobrenome</label><input type="text" id="cfg-last-name" value="${escapeHTML(p.lastName || "")}" required class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             </div>
-            <div><label class="font-bold block mb-1">Nome de usuário (@)</label>
+            ${(!p.username && window.portalIsCompanyAccount && window.portalIsCompanyAccount(p)) ? "" : `<div><label class="font-bold block mb-1">Nome de usuário (@)</label>
               ${p.username ? `<input type="text" value="@${escapeHTML(p.username)}" disabled class="w-full px-3 py-2 bg-sand-100 border border-sand-300 rounded-xl font-bold" /><p class="text-[11px] text-charcoal-800/70 mt-1">Vinculado permanentemente à sua conta.</p>` : `<input type="text" id="cfg-username" placeholder="@seunome" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /><p class="text-[11px] text-charcoal-800/70 mt-1">Escolha seu @ exclusivo.</p>`}
-            </div>
+            </div>`} <!-- EMPRESA-SEM-ARROBA-19-12 -->
             <div><label class="font-bold block mb-1">CPF (opcional, nunca público)</label><input type="text" id="cfg-cpf" inputmode="numeric" placeholder="${p.cpfHash ? "Já informado — deixe vazio pra manter" : "Só se quiser informar"}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             <div id="cfg-neighborhood-wrap"><label id="cfg-neighborhood-label" class="font-bold block mb-1">Bairro, comunidade ou distrito (opcional)</label><select id="cfg-neighborhood" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select><input type="text" id="cfg-neighborhood-other" maxlength="80" list="cfg-neighborhood-suggestions" value="${escapeHTML(p.neighborhood || "")}" placeholder="Escreva seu bairro, comunidade rural, distrito ou povoado" class="hidden w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /><datalist id="cfg-neighborhood-suggestions"></datalist><p id="cfg-neighborhood-help" class="text-[11px] text-charcoal-800/70 mt-1"></p></div>
             <div><label class="font-bold block mb-1">Gênero</label><select id="cfg-gender" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl font-semibold"><option value="feminino" ${p.gender === "feminino" ? "selected" : ""}>Feminino</option><option value="masculino" ${p.gender === "masculino" ? "selected" : ""}>Masculino</option><option value="nao_dizer" ${p.gender !== "feminino" && p.gender !== "masculino" ? "selected" : ""}>Prefiro não dizer</option></select><p class="text-[11px] text-charcoal-800/70 mt-1">Não aparece publicamente.</p></div> <!-- GENERO-CADASTRO-19-12 -->
@@ -11458,7 +11474,7 @@ window.addEventListener("DOMContentLoaded", () => {
     select.city-dropdown-target, #pub-city, #pub-category { max-width:100%; font-size:16px; text-overflow:ellipsis; }
     .portal-city-picker { border:1px solid #e3d5c3; border-radius:14px; background:#fff; padding:8px; }
     .portal-city-picker .pcp-summary { font-size:11px; font-weight:800; color:#7c3f21; padding:2px 4px 6px; }
-    .portal-city-picker .pcp-list { max-height:168px; overflow-y:auto; -webkit-overflow-scrolling:touch; display:grid; grid-template-columns:1fr 1fr; gap:2px 8px; }
+    .portal-city-picker .pcp-list { max-height:168px; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; touch-action:pan-y; display:grid; grid-template-columns:1fr 1fr; gap:2px 8px; } /* MANTER-LUGAR-19-12 */
     @media (max-width:480px){ .portal-city-picker .pcp-list{ grid-template-columns:1fr; } }
     .portal-city-picker label { display:flex; align-items:center; gap:8px; min-height:36px; padding:4px 6px; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer; }
     .portal-city-picker label:has(input:checked) { background:#f7e8dc; color:#7c3f21; }
@@ -11573,8 +11589,12 @@ window.addEventListener("DOMContentLoaded", () => {
 
       function start() {
         enhanceAll(); placeSuggestions(); togglePlaces();
-        new MutationObserver(function () { enhanceAll(); placeSuggestions(); })
-          .observe(document.body, { childList: true, subtree: true });
+        var pendSel = false; /* MANTER-LUGAR-19-12: observador com respiro, sem travar a lista */
+        new MutationObserver(function () {
+          if (pendSel) return;
+          pendSel = true;
+          setTimeout(function () { pendSel = false; enhanceAll(); placeSuggestions(); }, 80);
+        }).observe(document.body, { childList: true, subtree: true });
       }
       if (document.readyState === "loading")
         document.addEventListener("DOMContentLoaded", start);
@@ -11843,12 +11863,14 @@ window.addEventListener("DOMContentLoaded", () => {
         var shown = 0;
         box.querySelectorAll(".pcp-list label").forEach(function (label) {
           var hit = !q || norm(label.textContent).indexOf(q) !== -1;
-          label.style.display = hit ? "" : "none";
+          var wantDisplay = hit ? "" : "none"; /* MANTER-LUGAR-19-12 */
+          if (label.style.display !== wantDisplay) label.style.display = wantDisplay;
           if (hit) shown++;
         });
         var none = box.querySelector(".pcp-none");
         if (none) {
-          none.style.display = shown ? "none" : "block";
+          var wantNone = shown ? "none" : "block"; /* MANTER-LUGAR-19-12 */
+          if (none.style.display !== wantNone) none.style.display = wantNone;
           if (!shown) none.textContent = "Nenhuma cidade com esse nome. Apague e tente de novo.";
         }
       }
@@ -11918,8 +11940,12 @@ window.addEventListener("DOMContentLoaded", () => {
       }
       function start() {
         enhanceAll();
-        new MutationObserver(function () { enhanceAll(); })
-          .observe(document.body, { childList: true, subtree: true });
+        var pendBusca = false; /* MANTER-LUGAR-19-12: observador com respiro, sem travar a lista */
+        new MutationObserver(function () {
+          if (pendBusca) return;
+          pendBusca = true;
+          setTimeout(function () { pendBusca = false; enhanceAll(); }, 80);
+        }).observe(document.body, { childList: true, subtree: true });
       }
       if (document.readyState === "loading")
         document.addEventListener("DOMContentLoaded", start);
@@ -11955,7 +11981,7 @@ window.addEventListener("DOMContentLoaded", () => {
           box.querySelectorAll(".pcp-list input[type=checkbox]").forEach(function (cb) {
             var wantChecked = onlyCity ? cb.value === onlyCity : cb.checked;
             if (cb.checked !== wantChecked) cb.checked = wantChecked;
-            var wantDisabled = !!onlyCity;
+            var wantDisabled = false; /* TROCAR-CIDADE-19-12: tocar na outra cidade troca a marcada */
             if (cb.disabled !== wantDisabled) cb.disabled = wantDisabled;
             var label = cb.closest ? cb.closest("label") : null;
             if (label) {
@@ -12050,6 +12076,173 @@ window.addEventListener("DOMContentLoaded", () => {
   </script>
 
   <script>
+    /* TROCAR-CIDADE-19-12:script pessoa comum troca de cidade
+       tocando direto na outra cidade na lista/busca; a marcada
+       troca sozinha e a cidade de origem acompanha. Empresa
+       continua marcando 2 ou mais. */
+    (function () {
+      var COMPANY_ROLES_TC = ["loja_empresa", "profissional_autonomo",
+        "prestador_servicos", "corretor_imobiliaria", "loja_veiculos",
+        "parceiro"];
+      function singleContext(sel) {
+        if (!sel) return false;
+        if (sel.id === "reg-service-cities") {
+          var role = document.getElementById("reg-role");
+          return !(role && COMPANY_ROLES_TC.indexOf(role.value) !== -1);
+        }
+        if (sel.id === "cfg-service-cities" || sel.id === "pub-service-cities") {
+          var p = null;
+          try { p = (typeof state !== "undefined" && state.currentParticipant) || null; } catch (e) {}
+          if (!p) return false;
+          return !(window.portalIsCompanyAccount && window.portalIsCompanyAccount(p));
+        }
+        return false;
+      }
+      document.addEventListener("change", function (e) {
+        var cb = e.target;
+        if (!cb || cb.type !== "checkbox" || !cb.closest) return;
+        var box = cb.closest(".portal-city-picker");
+        if (!box) return;
+        var sel = box.previousElementSibling;
+        if (!sel || sel.tagName !== "SELECT" || !sel.multiple) return;
+        if (!singleContext(sel)) return;
+        if (!cb.checked) {
+          /* pessoa comum fica sempre com uma cidade marcada */
+          cb.checked = true;
+          Array.from(sel.options).forEach(function (o) { o.selected = o.value === cb.value; });
+          return;
+        }
+        box.querySelectorAll(".pcp-list input[type=checkbox]").forEach(function (other) {
+          if (other !== cb) other.checked = false;
+        });
+        Array.from(sel.options).forEach(function (o) { o.selected = o.value === cb.value; });
+        var originId = sel.id === "reg-service-cities" ? "reg-city"
+          : sel.id === "cfg-service-cities" ? "cfg-city" : "";
+        var origin = originId ? document.getElementById(originId) : null;
+        if (origin && origin.value !== cb.value) {
+          origin.value = cb.value;
+          origin.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        var summary = box.querySelector(".pcp-summary");
+        if (summary) summary.textContent = "1 cidade marcada: " + cb.value;
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    })();
+  </script>
+
+  <script>
+    /* MANTER-LUGAR-19-12:script atualizar a pagina nao volta pra
+       pagina inicial: cadastro aberto continua aberto, com o que
+       ja preencheu (nunca senha, CPF nem numero de parceria), e a
+       rolagem volta pra onde estava. Vale por 2 horas. */
+    (function () {
+      var KEY = "PORTAL_BR367_MANTER_LUGAR_V1";
+      var FIELDS = ["reg-first-name", "reg-last-name", "reg-username",
+        "reg-whatsapp", "reg-city", "reg-role", "reg-neighborhood",
+        "reg-neighborhood-other", "reg-gender", "reg-company-name",
+        "reg-company-address", "reg-referral-code",
+        "login-whatsapp", "recover-whatsapp"];
+      var CHECKS = ["reg-terms-accept", "reg-whatsapp-optin", "login-remember"];
+      var restoring = true;
+      function modal() { return document.getElementById("participant-auth-modal"); }
+      function mode() {
+        var forms = [["register", "participant-register-form"],
+          ["login", "participant-login-form"],
+          ["recover", "participant-recover-form"]];
+        for (var i = 0; i < forms.length; i++) {
+          var f = document.getElementById(forms[i][1]);
+          if (f && !f.classList.contains("hidden")) return forms[i][0];
+        }
+        return "register";
+      }
+      function save() {
+        if (restoring) return;
+        try {
+          var m = modal();
+          var fields = {};
+          FIELDS.forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) fields[id] = String(el.value || "");
+          });
+          var checks = {};
+          CHECKS.forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) checks[id] = !!el.checked;
+          });
+          var sel = document.getElementById("reg-service-cities");
+          var cities = sel ? Array.from(sel.selectedOptions || []).map(function (o) { return o.value; }) : [];
+          localStorage.setItem(KEY, JSON.stringify({
+            at: Date.now(),
+            authOpen: !!(m && !m.classList.contains("hidden")),
+            authMode: mode(),
+            fields: fields, checks: checks, cities: cities,
+            scrollY: window.scrollY || 0,
+            modalScroll: m ? m.scrollTop || 0 : 0
+          }));
+        } catch (e) {}
+      }
+      var saveTimer = null;
+      function saveSoon() {
+        if (saveTimer) return;
+        saveTimer = setTimeout(function () { saveTimer = null; save(); }, 250);
+      }
+      function restore() {
+        var data = null;
+        try { data = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+        if (!data || !data.at || Date.now() - data.at > 2 * 60 * 60 * 1000) {
+          restoring = false;
+          return;
+        }
+        var fields = data.fields || {};
+        FIELDS.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && fields[id] != null && fields[id] !== "") el.value = fields[id];
+        });
+        var checks = data.checks || {};
+        CHECKS.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && typeof checks[id] === "boolean") el.checked = checks[id];
+        });
+        var role = document.getElementById("reg-role");
+        if (role) role.dispatchEvent(new Event("change", { bubbles: true }));
+        var city = document.getElementById("reg-city");
+        if (city) city.dispatchEvent(new Event("change", { bubbles: true }));
+        ["reg-neighborhood", "reg-neighborhood-other"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && fields[id]) el.value = fields[id];
+        });
+        if (Array.isArray(data.cities) && data.cities.length &&
+            window.portalSetSelectedCities) {
+          window.portalSetSelectedCities("reg-service-cities", data.cities);
+        }
+        if (data.authOpen) {
+          if (typeof openModal === "function") openModal("participant-auth-modal");
+          if (window.switchAuthMode) window.switchAuthMode(data.authMode || "register");
+          var m = modal();
+          if (m && data.modalScroll) m.scrollTop = data.modalScroll;
+        } else if (data.scrollY) {
+          window.scrollTo(0, data.scrollY);
+        }
+        restoring = false;
+        save();
+      }
+      try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+      document.addEventListener("input", saveSoon, true);
+      document.addEventListener("change", saveSoon, true);
+      document.addEventListener("click", function () { setTimeout(save, 60); }, true);
+      window.addEventListener("scroll", saveSoon, { passive: true });
+      window.addEventListener("beforeunload", function () { restoring = false; save(); });
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) { restoring = false; save(); }
+      });
+      if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", function () { setTimeout(restore, 350); });
+      else setTimeout(restore, 350);
+      setTimeout(function () { if (restoring) restore(); }, 1500);
+    })();
+  </script>
+
+  <script>
     /* NUMERO-PARCERIA-19-12: parceiro so entra com o numero de
        parceria que a administracao fornece. So a conferencia (hash
        com sal, igual senha) fica guardada e sincronizada; o numero
@@ -12108,6 +12301,29 @@ window.addEventListener("DOMContentLoaded", () => {
       document.addEventListener("change", function (e) {
         if (e.target && e.target.id === "reg-role") toggleField();
       });
+      /* EMPRESA-SEM-ARROBA-19-12:toggle empresa ve nome da empresa
+         (obrigatorio) e nao ve @; pessoa comum ve @ obrigatorio. */
+      var COMPANY_ROLES_ESA = ["loja_empresa", "profissional_autonomo", "prestador_servicos", "corretor_imobiliaria", "loja_veiculos", "parceiro"];
+      function toggleCompanyFields() {
+        var role = document.getElementById("reg-role");
+        var userWrap = document.getElementById("reg-username-wrap");
+        var userInput = document.getElementById("reg-username");
+        var nameWrap = document.getElementById("reg-company-name-wrap");
+        var nameInput = document.getElementById("reg-company-name");
+        if (!role) return;
+        var company = COMPANY_ROLES_ESA.indexOf(role.value) !== -1;
+        if (userWrap) userWrap.classList.toggle("hidden", company);
+        if (userInput) { userInput.required = !company; userInput.disabled = company; }
+        if (nameWrap) nameWrap.classList.toggle("hidden", !company);
+        if (nameInput) { nameInput.required = company; nameInput.disabled = !company; }
+      }
+      window.portalToggleCompanyFields = toggleCompanyFields;
+      document.addEventListener("change", function (e) {
+        if (e.target && e.target.id === "reg-role") toggleCompanyFields();
+      });
+      if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", toggleCompanyFields);
+      else toggleCompanyFields();
       /* Admin: gerar/trocar o numero, em Configuracoes Globais. */
       function adminForm() {
         if (typeof state === "undefined" || state.activeAdminModule !== "configuracoes") return;
