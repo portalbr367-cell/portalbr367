@@ -17901,6 +17901,33 @@ window.addEventListener("DOMContentLoaded", () => {
   };
 
   /* ---------- Mapa do Vale + roteiro do turista ---------- */
+  var mapaValeAberto = false; /* MAPA-CIDADE-ABRIR-19-12 */
+  var mapaValeBusca = "";
+  window.portalMapaValeToggle = function () {
+    mapaValeAberto = !mapaValeAberto;
+    var lista = $("sonho-mapa-lista"), btn = $("sonho-mapa-btn");
+    if (lista) lista.classList.toggle("hidden", !mapaValeAberto);
+    if (btn) {
+      btn.setAttribute("aria-expanded", mapaValeAberto ? "true" : "false");
+      btn.innerHTML = mapaValeAberto ? "✕ Fechar lista de cidades" : "🔎 Procurar cidade";
+    }
+    if (mapaValeAberto) {
+      var campo = $("sonho-mapa-busca");
+      if (campo) { try { campo.focus({ preventScroll: true }); } catch (e) { campo.focus(); } }
+    }
+  };
+  window.portalMapaValeBusca = function (q) {
+    mapaValeBusca = String(q || "");
+    var t = normalizeSearchText(mapaValeBusca);
+    var achou = 0;
+    document.querySelectorAll("#sonho-mapa-cidades [data-mapa-cidade]").forEach(function (el) {
+      var mostra = !t || el.getAttribute("data-mapa-cidade").includes(t);
+      el.style.display = mostra ? "" : "none";
+      if (mostra) achou++;
+    });
+    var vazio = $("sonho-mapa-vazio");
+    if (vazio) vazio.classList.toggle("hidden", achou > 0);
+  };
   function rotaLink(nome, cidade) {
     return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(nome + ", " + cidade + ", MG");
   }
@@ -17942,16 +17969,26 @@ window.addEventListener("DOMContentLoaded", () => {
         "Ainda não tem festa nem lugar cadastrado aqui. Morador pode mandar foto e texto do lugar na parte da cidade.");
     if (mapa) {
       var cidades = ((state.settings && state.settings.cities) || []).slice().sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
-      mapa.innerHTML = '<span class="w-full text-[11px] font-bold text-charcoal-800/70">Mapa do Vale: toque numa cidade pra ver o que tem cadastrado nela.</span>'
+      var buscaMapa = normalizeSearchText(mapaValeBusca);
+      mapa.innerHTML = '<span class="w-full text-[11px] font-bold text-charcoal-800/70">Mapa do Vale: abra pra procurar a cidade e ver o que tem cadastrado nela.</span>'
+        + '<button type="button" id="sonho-mapa-btn" aria-expanded="' + (mapaValeAberto ? "true" : "false") + '" onclick="portalMapaValeToggle()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-extrabold shadow-sm">'
+        + (mapaValeAberto ? "✕ Fechar lista de cidades" : "🔎 Procurar cidade") + "</button>"
+        + '<div id="sonho-mapa-lista" class="w-full space-y-2' + (mapaValeAberto ? "" : " hidden") + '">'
+        + '<input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="sonho-mapa-busca" value="' + esc(mapaValeBusca) + '" placeholder="Escreva o nome da cidade..." oninput="portalMapaValeBusca(this.value)" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl text-xs font-semibold" />'
+        + '<div id="sonho-mapa-cidades" class="flex flex-wrap gap-1.5">'
         + cidades.map(function (c) {
             var n = (state.events || []).filter(function (e) { return e.status === "aprovado" && normalizeCity(e.city || e.originCity) === normalizeCity(c); }).length
               + (state.foodPlaces || []).filter(function (f) { return f.status === "aprovado" && normalizeCity(f.city) === normalizeCity(c); }).length
               + (window.portalCompanyProfiles || []).filter(function (x) { return normalizeCity(x.city || x.originCity) === normalizeCity(c); }).length;
             var atual = normalizeCity(c) === normalizeCity(cidade);
-            return '<button type="button" onclick="portalSonhoIrCidade(\'' + esc(c) + '\')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold '
+            var bateBusca = !buscaMapa || normalizeSearchText(c).includes(buscaMapa);
+            return '<button type="button" data-mapa-cidade="' + esc(normalizeSearchText(c)) + '" style="' + (bateBusca ? "" : "display:none") + '" onclick="portalSonhoIrCidade(\'' + esc(c) + '\')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold '
               + (atual ? "bg-terracotta-500 text-white" : "bg-white border border-sand-300 text-charcoal-800") + '">'
               + esc(c.replace(/-MG$/, "")) + (n ? " (" + n + ")" : "") + "</button>";
-          }).join("");
+          }).join("")
+        + "</div>"
+        + '<p id="sonho-mapa-vazio" class="text-[11px] font-bold text-charcoal-800/70' + (cidades.some(function (c) { return !buscaMapa || normalizeSearchText(c).includes(buscaMapa); }) ? " hidden" : "") + '">Nenhuma cidade com esse nome no Vale. Confira a escrita.</p>'
+        + "</div>";
     }
   }
   window.portalSonhoIrCidade = function (cidade) {
