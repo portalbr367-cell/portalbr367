@@ -3276,7 +3276,7 @@
             <option value="ATUAL">Cidade: a selecionada</option>
           </select>
           <select autocomplete="off" id="event-category-filter" onchange="renderEventsSection()" class="portal-event-filter px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs font-bold text-charcoal-900" aria-label="Categoria do evento">
-            <option value="ALL">Categoria: todas</option><option value="Festas e shows">Festas e shows</option><option value="Eventos religiosos">Eventos religiosos</option><option value="Eventos culturais">Eventos culturais</option><option value="Esportes e campeonatos">Esportes e campeonatos</option><option value="Cavalgadas e encontros rurais">Cavalgadas e encontros rurais</option><option value="Feiras e exposições">Feiras e exposições</option><option value="Festivais">Festivais</option><option value="Eventos gastronômicos">Eventos gastronômicos</option><option value="Cursos e palestras">Cursos e palestras</option><option value="Eventos escolares">Eventos escolares</option><option value="Eventos beneficentes">Eventos beneficentes</option><option value="Eventos públicos">Eventos públicos</option><option value="Eventos particulares">Eventos particulares</option><option value="Outros">Outros</option>
+            <option value="ALL">Categoria: todas</option><option value="Festa popular">Festa popular</option><option value="Festa religiosa">Festa religiosa</option><option value="Show / Apresentação musical">Show / Apresentação musical</option><option value="Festival">Festival</option><option value="Rodeio">Rodeio</option><option value="Cavalgada">Cavalgada</option><option value="Campeonato / Torneio esportivo">Campeonato / Torneio esportivo</option><option value="Evento cultural">Evento cultural</option><option value="Evento beneficente">Evento beneficente</option><option value="Feira / Exposição">Feira / Exposição</option><option value="Encontro / Confraternização">Encontro / Confraternização</option><option value="Evento infantil">Evento infantil</option><option value="Curso / Palestra / Workshop">Curso / Palestra / Workshop</option><option value="Outros">Outros</option>
           </select>
           <select autocomplete="off" id="event-date-filter" onchange="renderEventsSection()" class="portal-event-filter px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs font-bold text-charcoal-900" aria-label="Data do evento">
             <option value="ALL">Data: todas</option>
@@ -4163,7 +4163,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="font-bold text-charcoal-800 block mb-1">Cidade *</label>
+            <label id="pub-city-label" class="font-bold text-charcoal-800 block mb-1">Cidade *</label>
             <select autocomplete="off" id="pub-city" required class="city-dropdown-target w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select>
           </div>
           <div id="pub-category-wrapper">
@@ -4258,7 +4258,7 @@
         <div id="pub-media-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label id="pub-photos-label" class="font-bold text-charcoal-800 block mb-1">Fotos da Galeria (até 4 imagens)</label>
-            <input autocomplete="off" type="file" id="pub-photos" accept="image/*" multiple class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" /><p class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900">🚫 Proibido foto de rosto/selfie na postagem. Aqui só foto do produto, do serviço ou do negócio. Foto da pessoa é só no perfil.</p>
+            <input autocomplete="off" type="file" id="pub-photos" accept="image/*" multiple onchange="if(window.portalEventPhotoPreview)portalEventPhotoPreview(this)" class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" /><div id="pub-photos-preview" class="hidden flex flex-wrap gap-2 mt-2"></div><p class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900">🚫 Proibido foto de rosto/selfie na postagem. Aqui só foto do produto, do serviço ou do negócio. Foto da pessoa é só no perfil.</p>
           </div>
           <div id="pub-photo-credit-wrapper" class="hidden sm:col-span-2">
             <label for="pub-photo-credit" class="font-bold text-charcoal-800 block mb-1">Crédito da foto do evento (quem tirou / fonte) *</label>
@@ -4283,7 +4283,7 @@
             <div>
               <label for="ev-category" class="font-bold text-charcoal-800 block mb-1">Categoria do evento *</label>
               <select autocomplete="off" id="ev-category" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
-                <option value="">Escolha a categoria</option><option value="Festas e shows">Festas e shows</option><option value="Eventos religiosos">Eventos religiosos</option><option value="Eventos culturais">Eventos culturais</option><option value="Esportes e campeonatos">Esportes e campeonatos</option><option value="Cavalgadas e encontros rurais">Cavalgadas e encontros rurais</option><option value="Feiras e exposições">Feiras e exposições</option><option value="Festivais">Festivais</option><option value="Eventos gastronômicos">Eventos gastronômicos</option><option value="Cursos e palestras">Cursos e palestras</option><option value="Eventos escolares">Eventos escolares</option><option value="Eventos beneficentes">Eventos beneficentes</option><option value="Eventos públicos">Eventos públicos</option><option value="Eventos particulares">Eventos particulares</option><option value="Outros">Outros</option>
+                <option value="">Escolha a categoria</option><option value="Festa popular">Festa popular</option><option value="Festa religiosa">Festa religiosa</option><option value="Show / Apresentação musical">Show / Apresentação musical</option><option value="Festival">Festival</option><option value="Rodeio">Rodeio</option><option value="Cavalgada">Cavalgada</option><option value="Campeonato / Torneio esportivo">Campeonato / Torneio esportivo</option><option value="Evento cultural">Evento cultural</option><option value="Evento beneficente">Evento beneficente</option><option value="Feira / Exposição">Feira / Exposição</option><option value="Encontro / Confraternização">Encontro / Confraternização</option><option value="Evento infantil">Evento infantil</option><option value="Curso / Palestra / Workshop">Curso / Palestra / Workshop</option><option value="Outros">Outros</option>
               </select>
             </div>
             <div>
@@ -4291,6 +4291,8 @@
               <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="ev-neighborhood" placeholder="Ex: Centro, Pau D'Óleo..." class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
             </div>
           </div>
+          <div><label for="ev-program" class="font-bold text-charcoal-800 block mb-1">Programação do evento</label>
+            <textarea data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" id="ev-program" rows="3" placeholder="Horários, atrações e atividades. Ex: 19h abertura, 20h show, 22h encerramento" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl"></textarea></div>
           <p class="portal-ev-head">2. Data e horário</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div><label for="ev-start-date" class="font-bold text-charcoal-800 block mb-1">Data de início *</label>
@@ -4309,8 +4311,12 @@
           </div>
           <p class="portal-ev-head">3. Entrada e participação</p>
           <div><span class="font-bold text-charcoal-800 block mb-1">Entrada *</span>
-            <label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="ev-entry" value="gratuita" checked onchange="portalEventFormSync()" /> Entrada gratuita</label>
-            <label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="radio" name="ev-entry" value="paga" onchange="portalEventFormSync()" /> Entrada paga</label></div>
+            <label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="ev-entry" value="gratuita" checked onchange="portalEventFormSync()" /> Gratuita</label>
+            <label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="ev-entry" value="paga" onchange="portalEventFormSync()" /> Paga</label>
+            <label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="ev-entry" value="gratuita-ate" onchange="portalEventFormSync()" /> Gratuita até determinado horário</label>
+            <label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="radio" name="ev-entry" value="consultar" onchange="portalEventFormSync()" /> Consultar informações</label></div>
+          <div id="ev-free-until-wrap" class="hidden"><label for="ev-free-until" class="font-bold text-charcoal-800 block mb-1">Gratuita até que horas? *</label>
+            <input autocomplete="off" type="time" id="ev-free-until" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div id="ev-ticket-price-wrap" class="hidden"><label for="ev-ticket-price" class="font-bold text-charcoal-800 block mb-1">Valor do ingresso (R$) *</label>
               <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" step="0.01" min="0" id="ev-ticket-price" placeholder="0,00" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
@@ -4329,22 +4335,28 @@
           <p class="portal-ev-head">4. Responsável pelo evento</p>
           <p class="text-[11px] text-charcoal-800/75">O WhatsApp para contato é o campo acima. Ele só aparece no evento se você autorizar aqui embaixo.</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div><label for="ev-organizer" class="font-bold text-charcoal-800 block mb-1">Nome do organizador *</label>
+            <div><label for="ev-organizer" class="font-bold text-charcoal-800 block mb-1">Organização / Responsável *</label>
               <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="ev-organizer" placeholder="Quem organiza o evento" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
             <div><label for="ev-org" class="font-bold text-charcoal-800 block mb-1">Empresa ou instituição (opcional)</label>
               <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="ev-org" placeholder="Ex: Prefeitura, associação, loja..." class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
             <div><label for="ev-instagram" class="font-bold text-charcoal-800 block mb-1">Instagram (opcional)</label>
               <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="ev-instagram" placeholder="@doevento" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
+            <div><label for="ev-facebook" class="font-bold text-charcoal-800 block mb-1">Facebook (opcional)</label>
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="ev-facebook" placeholder="facebook.com/doevento ou @doevento" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
+            <div><label for="ev-website" class="font-bold text-charcoal-800 block mb-1">Site oficial (opcional)</label>
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="url" id="ev-website" placeholder="https://..." class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
+            <div><label for="ev-maps-link" class="font-bold text-charcoal-800 block mb-1">Localização: link do Google Maps (opcional)</label>
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="url" id="ev-maps-link" placeholder="Cole o link do Google Maps" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
           </div>
           <label class="flex items-start gap-2.5 cursor-pointer">
             <input autocomplete="off" type="checkbox" id="ev-show-contact" class="mt-0.5 rounded text-terracotta-500" />
             <span class="text-[11px] text-charcoal-800 leading-snug">Autorizo mostrar meu WhatsApp e Instagram no evento, para o público chamar direto. Sem marcar, o contato não aparece.</span>
           </label>
           <p class="portal-ev-head">5. Divulgação</p>
-          <div><span class="font-bold text-charcoal-800 block mb-1">Divulgar em outras cidades do Portal BR-367? *</span>
+          <div><span class="font-bold text-charcoal-800 block mb-1">Autoriza o Portal BR-367 a divulgar este evento nas cidades da região? *</span>
             <label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="ev-share-cities" value="sim" /> Sim</label>
-            <label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="radio" name="ev-share-cities" value="nao" checked /> Não, só na minha cidade</label>
-            <p class="text-[11px] text-charcoal-800/70 mt-1">Pessoa comum divulga só na sua cidade. Empresa/comércio marca as cidades onde atende, no quadro Origem e alcance acima.</p></div>
+            <label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="radio" name="ev-share-cities" value="nao" checked /> Não</label>
+            <p class="text-[11px] text-charcoal-800/70 mt-1">Marcando Sim, o evento aparece também nas outras cidades do Vale. Marcando Não, aparece só na cidade do evento.</p></div>
           <div><span class="font-bold text-charcoal-800 block mb-1">Autoriza compartilhar nas redes sociais do Portal? *</span>
             <label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="ev-share-social" value="sim" /> Sim</label>
             <label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="radio" name="ev-share-social" value="nao" checked /> Não</label></div>
@@ -4354,11 +4366,7 @@
           <p class="portal-ev-head">6. Autorização</p>
           <label class="flex items-start gap-2.5 cursor-pointer">
             <input autocomplete="off" type="checkbox" id="ev-confirm-truth" class="mt-0.5 rounded text-terracotta-500" />
-            <span class="text-[11px] text-charcoal-800 leading-snug">Confirmo que as informações enviadas são verdadeiras. *</span>
-          </label>
-          <label class="flex items-start gap-2.5 cursor-pointer">
-            <input autocomplete="off" type="checkbox" id="ev-confirm-auth" class="mt-0.5 rounded text-terracotta-500" />
-            <span class="text-[11px] text-charcoal-800 leading-snug">Autorizo a divulgação das informações e imagens enviadas. *</span>
+            <span class="text-[11px] text-charcoal-800 leading-snug">Declaro que as informações fornecidas são verdadeiras e autorizo sua divulgação no Portal BR-367. *</span>
           </label>
           <p class="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800">Seu evento fica em análise: a administração do Portal confere antes de ele aparecer na Agenda. Se o evento não for aceito, o crédito que você gastou volta pra você (estorno).</p>
         </div>
@@ -6875,12 +6883,13 @@ function renderEventsSection() {
             <p class="text-[11px] font-bold text-charcoal-800/75">📍 ${escapeHTML([ev.address, ev.neighborhood, ev.city].filter(Boolean).join(" • "))}</p>
             ${moment.endDateLabel && moment.endDateLabel !== moment.dateLabel ? `<p class="text-[11px] font-bold text-charcoal-800/75">🗓️ ${escapeHTML(moment.dateLabel)} a ${escapeHTML(moment.endDateLabel)}${moment.startLabel ? " • começa às " + escapeHTML(moment.startLabel) : ""}${moment.endLabel ? " • termina às " + escapeHTML(moment.endLabel) : ""}</p>` : ""}
             ${ev.specificInfo ? `<p class="text-[11px] text-charcoal-800/75">${escapeHTML(ev.specificInfo)}</p>` : ""}
-            ${ev.entryType === "gratuita" ? `<p class="text-[11px] font-extrabold text-emerald-700">Entrada gratuita</p>` : Number(ev.ticketPrice || ev.price) > 0 ? `<p class="text-[11px] font-extrabold text-terracotta-600">Ingresso: R$ ${Number(ev.ticketPrice || ev.price).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</p>` : ""}
+            ${ev.entryType === "gratuita" ? `<p class="text-[11px] font-extrabold text-emerald-700">Entrada gratuita</p>` : ev.entryType === "consultar" ? `<p class="text-[11px] font-extrabold text-charcoal-800">Entrada: consultar informações</p>` : ev.entryType === "gratuita-ate" ? `<p class="text-[11px] font-extrabold text-emerald-700">Entrada gratuita até ${escapeHTML(ev.freeUntilTime || "")}${Number(ev.ticketPrice || ev.price) > 0 ? ` • depois R$ ${Number(ev.ticketPrice || ev.price).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}` : ""}</p>` : Number(ev.ticketPrice || ev.price) > 0 ? `<p class="text-[11px] font-extrabold text-terracotta-600">Ingresso: R$ ${Number(ev.ticketPrice || ev.price).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</p>` : ""}
             ${ev.ageRating ? `<p class="text-[11px] text-charcoal-800/75">Classificação: ${escapeHTML(ev.ageRating)}</p>` : ""}
             <div class="flex flex-wrap gap-1.5 pt-1">
               <button type="button" onclick="openEventDetail('${ev.id}')" class="portal-event-btn px-3 py-2 rounded-lg bg-terracotta-500 text-white text-[11px] font-bold">Ver evento</button>
               <button type="button" onclick="shareEventWhatsApp('${ev.id}')" class="portal-event-btn px-3 py-2 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Compartilhar no WhatsApp</button>
               ${ev.ticketLink ? `<a href="${escapeHTML(ev.ticketLink)}" target="_blank" rel="noopener" class="portal-event-btn px-3 py-2 rounded-lg bg-charcoal-900 text-white text-[11px] font-bold">${ev.needsRegistration ? "Fazer inscrição" : "Comprar ingresso"}</a>` : ""}
+              ${ev.mapsLink ? `<a href="${escapeHTML(ev.mapsLink)}" target="_blank" rel="noopener" class="portal-event-btn px-3 py-2 rounded-lg bg-sand-100 border border-sand-300 text-[11px] font-bold">📍 Abrir no mapa</a>` : ""}
             </div>
             ${ev.authorName ? `<p class="text-[11px] text-charcoal-800/60">${escapeHTML(ev.authorName)} • ${escapeHTML(window.portalReachLabel(ev))}</p>` : ""}
             ${state.isAdmin || ((_b = state.currentParticipant) == null ? void 0 : _b.isCEO) || state.currentParticipant && ev.authorId === state.currentParticipant.id ? `<label class="inline-flex px-3 py-1.5 rounded-lg bg-sand-100 border border-sand-300 text-[11px] font-bold cursor-pointer">\u{1F4F7} ${((_c = ev.photos) == null ? void 0 : _c[0]) ? "Trocar" : "Enviar"} foto do evento<input autocomplete="off" type="file" accept="image/*" class="hidden" onchange="updateEventPhoto('${ev.id}', this)" /></label> <button type="button" onclick="deleteMyEvent('${ev.id}')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-[11px] font-bold">\u{1F5D1}\uFE0F Apagar evento</button>` : ""}
@@ -9140,19 +9149,27 @@ window.openPublishModal = function(type = "anuncio") {
   document.getElementById("pub-event-fields").classList.toggle("hidden", type !== "evento");
   document.getElementById("pub-open-time-wrap").classList.toggle("hidden", _isEv);
   document.getElementById("pub-close-time-wrap").classList.toggle("hidden", _isEv);
-  document.getElementById("pub-title-label").textContent = _isEv ? "Nome do evento *" : "O que você está vendendo / anunciando? (Título) *";
-  document.getElementById("pub-whatsapp-label").textContent = _isEv ? "WhatsApp para contato *" : "Seu WhatsApp para pedidos *";
+  document.getElementById("pub-title-label").textContent = _isEv ? "Nome do evento (nome oficial) *" : "O que você está vendendo / anunciando? (Título) *";
+  document.getElementById("pub-whatsapp-label").textContent = _isEv ? "Contato para informações (WhatsApp/telefone) *" : "Seu WhatsApp para pedidos *";
   if (_isEv) {
     document.getElementById("publish-modal-title").textContent = "Cadastrar Evento";
     document.getElementById("pub-submit-btn").textContent = "Enviar evento";
-    document.getElementById("pub-description-label").textContent = "Descrição do evento *";
-    document.getElementById("pub-photos-label").textContent = "Foto ou cartaz do evento * (obrigatória — é a foto que chama, autorizada, até 4 imagens)";
-    document.getElementById("pub-address-label").textContent = "Local / endereço do evento *";
+    document.getElementById("pub-description-label").textContent = "Descrição do evento (como será e quais serão as atrações) *";
+    document.getElementById("pub-description").placeholder = "Conte como será o evento e quais serão as atrações";
+    document.getElementById("pub-title").placeholder = "Nome oficial do evento";
+    var _cityLabel = document.getElementById("pub-city-label");
+    if (_cityLabel) _cityLabel.textContent = "Cidade onde acontecerá *";
+    document.getElementById("pub-photos-label").textContent = "Imagens do evento: cartaz, banner ou fotos de divulgação * (até 4 imagens)";
+    document.getElementById("pub-address-label").textContent = "Local do evento (espaço, endereço ou comunidade) *";
     var _org = document.getElementById("ev-organizer");
     if (_org && !_org.value && state.currentParticipant)
       _org.value = state.currentParticipant.commercialName ||
         ((state.currentParticipant.firstName || "") + " " + (state.currentParticipant.lastName || "")).trim();
     if (window.portalEventFormSync) window.portalEventFormSync();
+  }
+  if (!_isEv) {
+    var _cityLabel2 = document.getElementById("pub-city-label");
+    if (_cityLabel2) _cityLabel2.textContent = "Cidade *";
   }
   if (isDriver) {
     document.getElementById("pub-driver-fields-title").textContent = type === "mobilidade" ? "Dados do motorista" : "Dados do socorro";
@@ -9292,19 +9309,25 @@ window.__portalUniversalPublishInner = async function(e) {
       endDate: _evRadio("ev-multi") === "sim" ? _evVal("ev-end-date") : _evVal("ev-start-date"),
       endTime: _evVal("ev-end-time"),
       entryType: _evRadio("ev-entry") || "gratuita",
-      ticketPrice: Number(_evVal("ev-ticket-price") || 0),
+      freeUntilTime: _evRadio("ev-entry") === "gratuita-ate" ? _evVal("ev-free-until") : "",
+      ticketPrice: (_evRadio("ev-entry") === "paga" || _evRadio("ev-entry") === "gratuita-ate") ? Number(_evVal("ev-ticket-price") || 0) : 0,
+      program: _evVal("ev-program"),
       ageRating: _evVal("ev-age") || "Livre",
       needsRegistration: _evRadio("ev-registration") === "sim",
       ticketLink: _evVal("ev-ticket-link"),
       organizerName: _evVal("ev-organizer"),
       organizerOrg: _evVal("ev-org"),
       organizerInstagram: _evVal("ev-instagram"),
+      organizerFacebook: _evVal("ev-facebook"),
+      organizerWebsite: _evVal("ev-website"),
+      mapsLink: _evVal("ev-maps-link"),
       showContact: Boolean(document.getElementById("ev-show-contact") && document.getElementById("ev-show-contact").checked),
       shareOtherCities: _evRadio("ev-share-cities") === "sim",
+      authorizeRegion: _evRadio("ev-share-cities") === "sim",
       shareSocial: _evRadio("ev-share-social") === "sim",
       wantStories: _evRadio("ev-stories") === "sim",
       truthConfirmed: Boolean(document.getElementById("ev-confirm-truth") && document.getElementById("ev-confirm-truth").checked),
-      publishAuthorized: Boolean(document.getElementById("ev-confirm-auth") && document.getElementById("ev-confirm-auth").checked)
+      publishAuthorized: Boolean(document.getElementById("ev-confirm-truth") && document.getElementById("ev-confirm-truth").checked)
     };
     if (!portalEventData.eventCategory) { showToast("Escolha a categoria do evento.", "error"); return; }
     if (!portalEventData.neighborhood) { showToast("Informe o bairro ou comunidade do evento.", "error"); return; }
@@ -9318,15 +9341,20 @@ window.__portalUniversalPublishInner = async function(e) {
     if (portalEventData.entryType === "paga" && !(portalEventData.ticketPrice > 0)) {
       showToast("Informe o valor do ingresso, ou marque entrada gratuita.", "error"); return;
     }
+    if (portalEventData.entryType === "gratuita-ate" && !portalEventData.freeUntilTime) {
+      showToast("Informe até que horas a entrada é gratuita.", "error"); return;
+    }
+    if (portalEventData.mapsLink && !/^https:\/\/(www\.)?(google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps)/i.test(portalEventData.mapsLink)) {
+      showToast("Confira o link do Google Maps: abra o local no Maps, toque em Compartilhar e cole o link aqui.", "error"); return;
+    }
+    if (portalEventData.organizerWebsite && !/^https?:\/\//i.test(portalEventData.organizerWebsite)) {
+      showToast("Confira o site oficial: ele começa com https://", "error"); return;
+    }
     if (portalEventData.ticketLink && !/^https?:\/\//i.test(portalEventData.ticketLink)) {
       showToast("Confira o link do ingresso ou da inscrição: ele começa com https://", "error"); return;
     }
     if (!portalEventData.organizerName) { showToast("Informe o nome do organizador do evento.", "error"); return; }
-    if (portalEventData.shareOtherCities && !isCompany) {
-      showToast("Pessoa comum divulga só na sua cidade. Empresa/comércio marca as cidades onde atende.", "error"); return;
-    }
-    if (!portalEventData.truthConfirmed) { showToast("Confirme que as informações do evento são verdadeiras.", "error"); return; }
-    if (!portalEventData.publishAuthorized) { showToast("Autorize a divulgação das informações e imagens do evento.", "error"); return; }
+    if (!portalEventData.truthConfirmed) { showToast("Marque a confirmação no fim do formulário pra enviar o evento.", "error"); return; }
     portalEventMomentInfo = window.portalEventMoment({
       eventDate: portalEventData.startDate,
       endDate: portalEventData.endDate,
@@ -9456,7 +9484,9 @@ window.__portalUniversalPublishInner = async function(e) {
       protectedPhone,
       organizerWhatsapp: protectedPhone,
       city,
-      originCity, serviceCities, reachAuthorized,
+      originCity,
+      serviceCities: portalEventData && portalEventData.authorizeRegion ? (state.settings.cities || []).slice() : serviceCities,
+      reachAuthorized: portalEventData && portalEventData.authorizeRegion ? true : reachAuthorized,
       title,
       description,
       address: document.getElementById("pub-address").value.trim(),
@@ -9468,7 +9498,7 @@ window.__portalUniversalPublishInner = async function(e) {
       openTime: portalEventMomentInfo ? portalEventMomentInfo.dateLabel + " às " + portalEventMomentInfo.startLabel : "",
       closeTime: portalEventMomentInfo ? portalEventMomentInfo.endLabel : "",
       eventPhase: portalEventMomentInfo && portalEventMomentInfo.key === "acontecendo" ? "Acontecendo Agora" : "Próximo",
-      price: portalEventData && portalEventData.entryType === "paga" ? portalEventData.ticketPrice : 0,
+      price: portalEventData ? portalEventData.ticketPrice : 0,
       photoCredit: document.getElementById("pub-photo-credit").value.trim() || (editingEvent ? editingEvent.photoCredit || "" : ""),
       photoAuthorized: Boolean(document.getElementById("pub-photo-authorized").checked || (editingEvent && editingEvent.photoAuthorized)),
       updatedAt: Date.now()
@@ -13649,11 +13679,36 @@ window.addEventListener("DOMContentLoaded", () => {
   }
   window.portalEventFormSync = function () {
     var multi = (document.querySelector('input[name="ev-multi"]:checked') || {}).value === "sim";
-    var paga = (document.querySelector('input[name="ev-entry"]:checked') || {}).value === "paga";
+    var entrada = (document.querySelector('input[name="ev-entry"]:checked') || {}).value || "gratuita";
     var w1 = document.getElementById("ev-end-date-wrap");
     var w2 = document.getElementById("ev-ticket-price-wrap");
+    var w3 = document.getElementById("ev-free-until-wrap");
     if (w1) w1.classList.toggle("hidden", !multi);
-    if (w2) w2.classList.toggle("hidden", !paga);
+    if (w2) w2.classList.toggle("hidden", entrada !== "paga" && entrada !== "gratuita-ate");
+    if (w3) w3.classList.toggle("hidden", entrada !== "gratuita-ate");
+    if (entrada === "gratuita" || entrada === "consultar") {
+      var preco = document.getElementById("ev-ticket-price");
+      if (preco) preco.value = "";
+    }
+  };
+  /* CADASTRO-EVENTO-COMPLETO-19-12: previa das imagens escolhidas */
+  window.portalEventPhotoPreview = function (input) {
+    var box = document.getElementById("pub-photos-preview");
+    if (!box) return;
+    box.innerHTML = "";
+    var files = Array.from((input && input.files) || []).slice(0, 4);
+    box.classList.toggle("hidden", !files.length);
+    files.forEach(function (f) {
+      var img = document.createElement("img");
+      img.alt = "Prévia da imagem do evento";
+      img.className = "w-16 h-16 rounded-xl object-cover border border-sand-300";
+      try {
+        var reader = new FileReader();
+        reader.onload = function () { img.src = reader.result; };
+        reader.readAsDataURL(f);
+      } catch (e) {}
+      box.appendChild(img);
+    });
   };
   window.shareEventWhatsApp = function (id) {
     var ev = evById(id); if (!ev) return;
@@ -13675,6 +13730,14 @@ window.addEventListener("DOMContentLoaded", () => {
       if (dig.length === 11) dig = "55" + dig;
       contato += '<a href="https://wa.me/' + dig + '" target="_blank" rel="noopener" class="portal-event-btn px-3 py-2 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Falar com o organizador no WhatsApp</a>';
     }
+    if (ev.organizerFacebook) {
+      var fb = String(ev.organizerFacebook).trim();
+      var fbUrl = /^https?:\/\//i.test(fb) ? fb : "https://facebook.com/" + fb.replace(/^@/, "").replace(/^facebook\.com\//i, "");
+      contato += ' <a href="' + escapeHTML(fbUrl) + '" target="_blank" rel="noopener" class="portal-event-btn px-3 py-2 rounded-lg bg-sand-100 border border-sand-300 text-[11px] font-bold">Facebook</a>';
+    }
+    if (ev.organizerWebsite) {
+      contato += ' <a href="' + escapeHTML(ev.organizerWebsite) + '" target="_blank" rel="noopener" class="portal-event-btn px-3 py-2 rounded-lg bg-sand-100 border border-sand-300 text-[11px] font-bold">Site oficial</a>';
+    }
     if (ev.showContact && ev.organizerInstagram) {
       var ig = String(ev.organizerInstagram).replace(/^@/, "");
       contato += ' <a href="https://instagram.com/' + encodeURIComponent(ig) + '" target="_blank" rel="noopener" class="portal-event-btn px-3 py-2 rounded-lg bg-sand-100 border border-sand-300 text-[11px] font-bold">Instagram @' + escapeHTML(ig) + "</a>";
@@ -13692,8 +13755,12 @@ window.addEventListener("DOMContentLoaded", () => {
         (m.endLabel ? " • termina às " + escapeHTML(m.endLabel) : "") + "</p>" +
       '<p class="font-bold">📍 ' + escapeHTML([ev.address, ev.neighborhood, ev.city].filter(Boolean).join(" • ")) + "</p>" +
       (ev.entryType === "gratuita" ? '<p class="font-extrabold text-emerald-700">Entrada gratuita</p>'
+        : ev.entryType === "consultar" ? '<p class="font-extrabold">Entrada: consultar informações</p>'
+        : ev.entryType === "gratuita-ate" ? '<p class="font-extrabold text-emerald-700">Entrada gratuita até ' + escapeHTML(ev.freeUntilTime || "") +
+          (Number(ev.ticketPrice || ev.price) > 0 ? " • depois R$ " + Number(ev.ticketPrice || ev.price).toLocaleString("pt-BR", { minimumFractionDigits: 2 }) : "") + "</p>"
         : Number(ev.ticketPrice || ev.price) > 0 ? '<p class="font-extrabold text-terracotta-600">Ingresso: R$ ' +
           Number(ev.ticketPrice || ev.price).toLocaleString("pt-BR", { minimumFractionDigits: 2 }) + "</p>" : "") +
+      (ev.program ? '<p class="font-extrabold pt-1">Programação</p><p class="whitespace-pre-line text-charcoal-800/85">' + escapeHTML(ev.program) + "</p>" : "") +
       (ev.ageRating ? "<p>Classificação: " + escapeHTML(ev.ageRating) + "</p>" : "") +
       (ev.needsRegistration ? "<p>Precisa de inscrição.</p>" : "") +
       (ev.organizerName ? "<p>Organizador: <strong>" + escapeHTML(ev.organizerName) + "</strong>" +
@@ -13702,7 +13769,19 @@ window.addEventListener("DOMContentLoaded", () => {
       '<button type="button" onclick="shareEventWhatsApp(\'' + ev.id + '\')" class="portal-event-btn px-3 py-2 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Compartilhar no WhatsApp</button>' +
       (ev.ticketLink ? ' <a href="' + escapeHTML(ev.ticketLink) + '" target="_blank" rel="noopener" class="portal-event-btn px-3 py-2 rounded-lg bg-charcoal-900 text-white text-[11px] font-bold">' +
         (ev.needsRegistration ? "Fazer inscrição" : "Comprar ingresso") + "</a>" : "") +
-      (contato ? " " + contato : "") + "</div>";
+      (ev.mapsLink ? ' <a href="' + escapeHTML(ev.mapsLink) + '" target="_blank" rel="noopener" class="portal-event-btn px-3 py-2 rounded-lg bg-sand-100 border border-sand-300 text-[11px] font-bold">📍 Abrir no mapa</a>' : "") +
+      (contato ? " " + contato : "") + "</div>" +
+      (state.isAdmin ? '<div class="rounded-2xl border border-sand-300 bg-sand-50 p-3 space-y-1">' +
+        '<p class="font-extrabold">Conferência da administração</p>' +
+        "<p>Divulgar nas cidades da região: <strong>" + (ev.authorizeRegion || ev.shareOtherCities ? "Sim" : "Não") + "</strong></p>" +
+        "<p>Confirmação marcada: <strong>" + (ev.truthConfirmed ? "Sim" : "Não") + "</strong></p>" +
+        "<p>Contato: <strong>" + escapeHTML(ev.organizerWhatsapp || ev.protectedPhone || "") + "</strong>" +
+        (ev.showContact ? " (aparece no evento)" : " (não aparece pro público)") + "</p>" +
+        (ev.organizerInstagram ? "<p>Instagram: " + escapeHTML(ev.organizerInstagram) + "</p>" : "") +
+        (ev.organizerFacebook ? "<p>Facebook: " + escapeHTML(ev.organizerFacebook) + "</p>" : "") +
+        (ev.organizerWebsite ? "<p>Site: " + escapeHTML(ev.organizerWebsite) + "</p>" : "") +
+        (ev.mapsLink ? "<p>Mapa: " + escapeHTML(ev.mapsLink) + "</p>" : "") +
+        "</div>" : "");
     openModal("event-detail-modal");
   };
   window.adminEditEvent = function (id) {
@@ -13728,13 +13807,18 @@ window.addEventListener("DOMContentLoaded", () => {
     set("ev-start-date", ev.startDate || ev.eventDate); set("ev-start-time", ev.startTime);
     radio("ev-multi", ev.multiDay ? "sim" : "nao");
     set("ev-end-date", ev.endDate); set("ev-end-time", ev.endTime);
-    radio("ev-entry", ev.entryType === "paga" ? "paga" : "gratuita");
+    radio("ev-entry", ev.entryType || "gratuita");
+    set("ev-free-until", ev.freeUntilTime);
+    set("ev-program", ev.program);
     set("ev-ticket-price", ev.ticketPrice || ev.price || "");
     set("ev-age", ev.ageRating || "Livre");
     radio("ev-registration", ev.needsRegistration ? "sim" : "nao");
     set("ev-ticket-link", ev.ticketLink);
     set("ev-organizer", ev.organizerName); set("ev-org", ev.organizerOrg);
     set("ev-instagram", ev.organizerInstagram);
+    set("ev-facebook", ev.organizerFacebook);
+    set("ev-website", ev.organizerWebsite);
+    set("ev-maps-link", ev.mapsLink);
     var sc = document.getElementById("ev-show-contact");
     if (sc) sc.checked = !!ev.showContact;
     radio("ev-share-cities", ev.shareOtherCities ? "sim" : "nao");
