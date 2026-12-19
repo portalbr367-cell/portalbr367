@@ -4756,6 +4756,8 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <button type="button" data-quick="pizza" aria-pressed="false" onclick="portalQuickSearch('pizza')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🍕 Pizza</button>
           <!-- BUSCA-RAPIDA-PIZZA-LANCHE-19-12 -->
           <button type="button" data-quick="lanche" aria-pressed="false" onclick="portalQuickSearch('lanche')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🍔 Lanche</button>
+          <!-- BUSCA-LISTA-COMPRAS-19-12: lista de compras depois do lanche -->
+          <button type="button" data-quick="lista-compras" aria-pressed="false" onclick="portalAbrirListas()" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🛒 Lista de compras</button>
           <button type="button" data-quick="farmacia" aria-pressed="false" onclick="portalQuickSearch('farmacia')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">💊 Farmácia</button>
           <button type="button" data-quick="posto" aria-pressed="false" onclick="portalQuickSearch('posto')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">⛽ Posto aberto</button>
           <!-- BUSCA-RAPIDA-URGENTE-19-12 -->
@@ -4809,6 +4811,23 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">📌 Quadro de Avisos — <span class="city-name-label text-terracotta-600">Turmalina-MG</span></h2>
             <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Aviso útil da cidade, com origem certa: <strong>Oficial</strong>, <strong>Portal</strong> ou <strong>Comunidade</strong>. Só a Adellia publica direto; aviso de morador só aparece depois que ela aprovar, e nunca como oficial.</p>
           </div>
+        <!-- CADASTRAR-AVISO-19-12: foto, categorias e aprovacao visiveis -->
+        <div class="rounded-2xl p-4 space-y-3" style="background:#F5F4EF;border:1px solid #D9A13A">
+          <p class="text-sm font-extrabold" style="color:#203A55">Quer mandar um aviso? É assim:</p>
+          <ol class="text-xs font-bold space-y-1" style="color:#203A55">
+            <li>1. Escolha a categoria do aviso aqui embaixo.</li>
+            <li>2. Escreva o aviso e envie foto ou documento, se tiver.</li>
+            <li>3. O aviso vai pra análise da Adellia e só aparece no quadro depois que ela aprovar.</li>
+          </ol>
+          <p class="text-[11px] font-extrabold" style="color:#315B47">Categorias do aviso — toque numa pra começar:</p>
+          <div class="flex flex-wrap gap-1.5"><button type="button" onclick="portalOpenAvisoCategoria('agua')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">💧 Falta de água</button><button type="button" onclick="portalOpenAvisoCategoria('luz')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">💡 Falta de luz</button><button type="button" onclick="portalOpenAvisoCategoria('estrada')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🛣️ Estrada e interdição</button><button type="button" onclick="portalOpenAvisoCategoria('tempo')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🌧️ Tempo e chuva</button><button type="button" onclick="portalOpenAvisoCategoria('farmacia')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">💊 Farmácia de plantão</button><button type="button" onclick="portalOpenAvisoCategoria('coleta')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🗑️ Coleta de lixo</button><button type="button" onclick="portalOpenAvisoCategoria('transporte')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🚌 Transporte entre cidades</button><button type="button" onclick="portalOpenAvisoCategoria('curso')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🎓 Curso gratuito</button><button type="button" onclick="portalOpenAvisoCategoria('igreja')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">⛪ Horário de igreja</button><button type="button" onclick="portalOpenAvisoCategoria('servico')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🏛️ Serviço público</button><button type="button" onclick="portalOpenAvisoCategoria('achados')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🔎 Achados e perdidos</button><button type="button" onclick="portalOpenAvisoCategoria('doacao')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🤲 Doação</button><button type="button" onclick="portalOpenAvisoCategoria('outro')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">📌 Outro aviso útil</button></div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="portalOpenAvisoFoto()" class="px-4 py-2.5 rounded-xl text-white text-xs font-extrabold" style="background:#315B47">📷 Enviar foto do aviso</button>
+            <button type="button" onclick="portalOpenDiaForm('aviso')" class="px-4 py-2.5 rounded-xl text-white text-xs font-extrabold" style="background:#A94F36">Cadastrar aviso</button>
+          </div>
+          <p class="text-[11px] font-bold" style="color:#A94F36">Aprovação da administração: aviso de morador nunca aparece antes da aprovação e nunca como oficial. Só a Adellia publica direto e aprova.</p>
+          <div id="quadro-admin-pendentes"></div>
+        </div>
         <!-- COPASA-CEMIG-19-12: faltou agua/luz, liga direto -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" aria-label="Faltou água ou luz? Ligue">
           <a href="tel:115" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-white text-sm font-bold shadow transition" style="background:#203A55">
@@ -5758,11 +5777,13 @@ html.portal-dark body header.portal-main-header #portal-weather {
 
     <!-- ORDEM-ACIMA-COMPRAR-19-12: acima de Comprar e vender,
          um debaixo do outro, pedido da Adellia. -->
+    <!-- BOTOES-COR-19-12: tres do mesmo tamanho, margem igual,
+         cores oficiais (pedido Adellia, print Novo Cruzeiro). -->
     <section id="atalhos-acima-comprar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8" aria-label="Aluguel de casas, Serviços e Empresas e Vagas de emprego">
-      <div class="flex flex-col gap-2.5">
-        <a href="#alugar-imovel" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-sm font-extrabold shadow transition">🏠 Aluguel de casas</a>
-        <a href="#guia-turismo" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-extrabold shadow transition">🛠️ Serviços e Empresas</a>
-        <button type="button" onclick="portalAbrirTelaPropria('emprego')" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-white border-2 border-charcoal-900 text-charcoal-900 text-sm font-extrabold shadow transition">💼 Vagas de emprego</button>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <a href="#alugar-imovel" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:14px 16px;margin:0;border-radius:16px;color:#F5F4EF;font-size:14px;font-weight:800;text-align:center;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.18);background:#203A55">🏠 Aluguel de casas</a>
+        <a href="#guia-turismo" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:14px 16px;margin:0;border-radius:16px;color:#F5F4EF;font-size:14px;font-weight:800;text-align:center;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.18);background:#A94F36">🛠️ Serviços e Empresas</a>
+        <button type="button" onclick="portalAbrirTelaPropria('emprego')" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:14px 16px;margin:0;border-radius:16px;color:#F5F4EF;font-size:14px;font-weight:800;text-align:center;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.18);background:#315B47;border:0;cursor:pointer;font-family:inherit">💼 Vagas de emprego</button>
       </div>
     </section>
 
@@ -6292,10 +6313,34 @@ html.portal-dark body header.portal-main-header #portal-weather {
               <input autocomplete="off" type="date" id="dd-aviso-validade" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
               <p class="text-[11px] text-charcoal-800/70 mt-1">No máximo 30 dias. Quando vencer, o aviso sai sozinho do quadro.</p></div>
           </div>
-          <details id="dd-aviso-cidades-wrap" class="rounded-2xl p-3" style="background:#F5F4EF;border:1px solid #D9A13A">
-            <summary class="text-[11px] font-extrabold cursor-pointer" style="color:#203A55">Aparecer em outras cidades também (só administração)</summary>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="font-bold text-charcoal-800 block mb-1">Link oficial (se tiver)</label>
+              <input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="url" id="dd-aviso-link" placeholder="https://site-oficial..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+              <p class="text-[11px] text-charcoal-800/70 mt-1">Só link de órgão, prefeitura ou empresa responsável. Sem link suspeito.</p></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">📎 Documento do aviso (se tiver)</label>
+              <input autocomplete="off" type="file" id="dd-aviso-documento" accept=".pdf,image/*" onchange="portalAvisoDocumentoPreview(this)" class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" />
+              <p id="dd-aviso-documento-nome" class="text-[11px] font-bold mt-1" style="color:#315B47"></p></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Autoriza mostrar seu contato no aviso? *</label>
+              <select autocomplete="off" id="dd-aviso-contato-autoriza" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl">
+                <option value="nao">Não, não mostrar meu contato</option>
+                <option value="sim">Sim, pode mostrar meu WhatsApp</option>
+              </select>
+              <p class="text-[11px] text-charcoal-800/70 mt-1">Se marcar Sim, preencha seu WhatsApp aqui embaixo. Se marcar Não, ninguém vê seu número.</p></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Divulgar onde? *</label>
+              <select autocomplete="off" id="dd-aviso-divulgar" onchange="portalAvisoDivulgarSync()" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl">
+                <option value="minha">Só na minha cidade</option>
+                <option value="outras">Na minha e em outras cidades que eu escolher</option>
+                <option value="todas">Em todas as 55 cidades</option>
+              </select></div>
+          </div>
+          <details id="dd-aviso-cidades-wrap" class="rounded-2xl p-3 hidden" style="background:#F5F4EF;border:1px solid #D9A13A">
+            <summary class="text-[11px] font-extrabold cursor-pointer" style="color:#203A55">Escolher as outras cidades</summary>
             <div id="dd-aviso-cidades" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 mt-2 max-h-44 overflow-y-auto"></div>
           </details>
+          <label class="flex items-start gap-2.5 p-3 rounded-2xl cursor-pointer" style="background:#F5F4EF;border:1px solid #315B47">
+            <input autocomplete="off" type="checkbox" id="dd-aviso-confirma" class="mt-0.5" />
+            <span class="text-[11px] font-bold leading-snug" style="color:#203A55">Confirmo que as informações são verdadeiras e entendo que o aviso vai passar por análise da administração antes de aparecer no quadro. *</span>
+          </label>
           <div class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900">
             🚫 Não entra no quadro: notícia policial, acidente, morte, violência ou briga, crime ou acusação sem prova, boato ou notícia falsa, exposição de vítima, criança ou adolescente, foto chocante, dado pessoal de outra pessoa, ataque, xingamento ou discriminação, conteúdo sexual, vaquinha ou pedido de dinheiro sem comprovação, e propaganda de venda (venda é nos classificados).
           </div>
@@ -6328,7 +6373,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <div><label class="font-bold text-charcoal-800 block mb-1">Seu WhatsApp para contato *</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="tel" id="dd-whatsapp" placeholder="(38) 99999-9999" inputmode="tel" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
         </div>
         <div id="dd-photo-wrap">
-          <label class="font-bold text-charcoal-800 block mb-1">Foto (se quiser)</label>
+          <label class="font-bold text-charcoal-800 block mb-1" id="dd-photo-label">Foto (se quiser)</label>
           <input autocomplete="off" type="file" id="dd-photo" accept="image/*" onchange="portalDiaPhotoPreview(this)" class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" />
           <p class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900 mt-2">🚫 Proibido foto de rosto na postagem. Aqui só foto do produto ou da coisa achada/perdida. Foto da pessoa é só no perfil.</p>
           <div id="dd-photo-preview" class="hidden mt-2"></div>
@@ -18536,8 +18581,79 @@ window.addEventListener("DOMContentLoaded", () => {
     var btn = $("quadro-publicar-btn");
     if (!btn) return;
     btn.classList.remove("hidden");
-    btn.textContent = ehAdminOuCeo() ? "Publicar aviso" : "Enviar aviso pra aprovação";
+    btn.textContent = ehAdminOuCeo() ? "Publicar aviso" : "ENVIAR AVISO PARA ANÁLISE";
+    var boxPend = $("quadro-admin-pendentes");
+    if (boxPend) {
+      if (!ehAdminOuCeo()) { boxPend.innerHTML = ""; }
+      else {
+        var pendentes = (state.ads || []).filter(function (a) {
+          return kindOf(a) === "aviso" && a.status === "pendente" && !a.concludedStatus;
+        });
+        boxPend.innerHTML = '<div class="rounded-2xl bg-white border border-sand-300 p-3 space-y-2">'
+          + '<p class="text-xs font-extrabold" style="color:#203A55">✅ Aprovação da administração — avisos esperando análise (' + pendentes.length + ')</p>'
+          + (pendentes.length ? pendentes.map(function (a) {
+              var dd = a.diaADia || {};
+              var cat = QUADRO_CATS[dd.categoria] || QUADRO_CATS.outro;
+              return '<div class="flex flex-wrap items-center justify-between gap-2 border border-sand-200 rounded-xl p-2.5">'
+                + '<span class="text-[11px]"><strong>' + esc(a.title) + '</strong> • ' + cat[0] + " " + esc(cat[1])
+                + " • " + esc(a.city || "") + (a.photos && a.photos[0] ? " • 📷 com foto" : "")
+                + (dd.documentoNome ? " • 📎 " + esc(dd.documentoNome) : "") + "</span>"
+                + '<span class="flex gap-1.5">'
+                + '<button type="button" onclick="portalQuadroAprovar(\'' + a.id + '\')" class="px-3 py-1.5 rounded-lg text-white text-[11px] font-extrabold" style="background:#315B47">Aprovar</button>'
+                + '<button type="button" onclick="portalQuadroRecusar(\'' + a.id + '\')" class="px-3 py-1.5 rounded-lg text-white text-[11px] font-extrabold" style="background:#A94F36">Recusar</button>'
+                + "</span></div>";
+            }).join("")
+            : '<p class="text-[11px] text-charcoal-800/70">Nenhum aviso esperando análise agora.</p>')
+          + "</div>";
+      }
+    }
   }
+  /* CADASTRAR-AVISO-19-12 */
+  window.portalOpenAvisoCategoria = function (categoria) {
+    window.portalOpenDiaForm("aviso");
+    var sel = $("dd-aviso-categoria");
+    if (sel && categoria) sel.value = categoria;
+  };
+  window.portalOpenAvisoFoto = function () {
+    window.portalOpenDiaForm("aviso");
+    setTimeout(function () {
+      var foto = $("dd-photo");
+      if (foto) { foto.scrollIntoView({ behavior: "smooth", block: "center" }); foto.focus(); }
+    }, 350);
+  };
+  window.portalAvisoDivulgarSync = function () {
+    var wrap = $("dd-aviso-cidades-wrap");
+    if (wrap) wrap.classList.toggle("hidden", val("dd-aviso-divulgar") !== "outras");
+  };
+  var previewDocumento = null;
+  window.portalAvisoDocumentoPreview = function (input) {
+    previewDocumento = null;
+    var nome = $("dd-aviso-documento-nome");
+    var file = input && input.files && input.files[0];
+    if (!file) { if (nome) nome.textContent = ""; return; }
+    if (file.size > 2 * 1024 * 1024) {
+      showToast("Documento muito grande. Envie um arquivo de até 2 MB.", "error");
+      input.value = ""; if (nome) nome.textContent = ""; return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      previewDocumento = { nome: file.name, url: String(reader.result || "") };
+      if (nome) nome.textContent = "Documento pronto pra enviar: " + file.name;
+    };
+    reader.readAsDataURL(file);
+  };
+  window.portalQuadroRecusar = function (id) {
+    if (!ehAdminOuCeo()) { showToast("Só a Adellia recusa aviso do quadro.", "error"); return; }
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad || kindOf(ad) !== "aviso") return;
+    if (!confirm("Recusar o aviso \"" + ad.title + "\"? Ele não aparece no quadro.")) return;
+    ad.status = "rejeitado"; ad.quadroAprovadoPorAdmin = false;
+    ad.updatedAt = Date.now();
+    if (window.portalAdHistory) portalAdHistory(ad, "Recusado pela Adellia");
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    saveState(); window.portalRenderDiaADia();
+    showToast("Aviso recusado e fora do quadro.");
+  };
   window.portalQuadroAprovar = function (id) {
     if (!ehAdminOuCeo()) { showToast("Só a Adellia aprova aviso do quadro.", "error"); return; }
     var ad = (state.ads || []).find(function (a) { return a.id === id; });
@@ -18711,7 +18827,7 @@ window.addEventListener("DOMContentLoaded", () => {
     carona:   ["Oferecer carona", "Título da carona *", "Conte o ponto de saída, se passa por alguma cidade e o que mais ajudar. *"],
     farmacia: ["Plantão da farmácia", "Nome da farmácia *", "Endereço e qualquer aviso do plantão. *"],
     onibus:   ["Linha de ônibus", "Nome da empresa *", "Ponto de saída, paradas e qualquer aviso da linha. *"],
-    aviso:    ["Publicar aviso", "Título do aviso *", "Escreva o aviso com palavras simples. *"],
+    aviso:    ["Cadastrar Aviso", "Título do aviso *", "Escreva o aviso com palavras simples. *"],
     doacao:   ["Doar um item", "O que você quer doar? *", "Conte como está o item e onde a pessoa retira. *"],
     bicho:    ["ACHEI, PERDI MEU BICHO!", "Nome do animal (se souber)", "Cor e características, e informações importantes que ajudem a reconhecer. *"],
     curso:    ["Curso ou aula grátis", "Nome do curso ou da aula *", "Conte o que vai aprender e pra quem é. *"],
@@ -18781,7 +18897,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (subtituloDia) subtituloDia.textContent = kind === "oferta" ? "Grátis. Vale 24 horas da publicação ou até acabar o estoque." : "Grátis.";
     $("dd-title-label").textContent = t[1];
     $("dd-desc-label").textContent = t[2];
-    $("dd-submit-btn").textContent = ad ? "Salvar alterações" : (kind === "aviso" ? (ehAdminOuCeo() ? "Publicar aviso no quadro" : "Enviar aviso pra aprovação") : kind === "indicacao" && !ehAdminOuCeo() ? "Enviar indicação pra aprovação" : "Publicar grátis");
+    $("dd-submit-btn").textContent = ad ? "Salvar alterações" : (kind === "aviso" ? (ehAdminOuCeo() ? "Publicar aviso no quadro" : "ENVIAR AVISO PARA ANÁLISE") : kind === "indicacao" && !ehAdminOuCeo() ? "Enviar indicação pra aprovação" : "Publicar grátis");
     if (kind === "aviso") {
       var subQ = $("dia-modal-subtitle");
       if (subQ) subQ.textContent = ehAdminOuCeo()
@@ -18830,8 +18946,17 @@ window.addEventListener("DOMContentLoaded", () => {
     setVal("dd-aviso-inicio", d.inicio || "");
     setVal("dd-aviso-prazo", d.prazo || "7d");
     window.portalQuadroPrazoSync();
-    var wrapCidades = $("dd-aviso-cidades-wrap");
-    if (wrapCidades) wrapCidades.classList.toggle("hidden", !ehAdminOuCeo());
+    setVal("dd-aviso-link", d.linkOficial || "");
+    setVal("dd-aviso-contato-autoriza", d.contatoAutorizado ? "sim" : "nao");
+    setVal("dd-aviso-divulgar", d.divulgar || ((d.cidades && d.cidades.length) ? "outras" : "minha"));
+    var confAviso = $("dd-aviso-confirma"); if (confAviso) confAviso.checked = Boolean(ad);
+    previewDocumento = d.documentoUrl ? { nome: d.documentoNome || "documento", url: d.documentoUrl } : null;
+    var docInput = $("dd-aviso-documento"); if (docInput) docInput.value = "";
+    var docNome = $("dd-aviso-documento-nome");
+    if (docNome) docNome.textContent = previewDocumento ? "Documento já enviado: " + previewDocumento.nome : "";
+    var rotuloFoto = $("dd-photo-label");
+    if (rotuloFoto) rotuloFoto.textContent = kind === "aviso" ? "📷 Enviar foto do aviso (se quiser)" : "Foto (se quiser)";
+    window.portalAvisoDivulgarSync();
     var boxCidades = $("dd-aviso-cidades");
     if (boxCidades) {
       var extras = (ad && ad.serviceCities) || d.cidades || [];
@@ -19006,12 +19131,41 @@ window.addEventListener("DOMContentLoaded", () => {
       if (!d.fonte) { showToast("Informe quem enviou ou a fonte do aviso.", "error"); $("dd-aviso-fonte").focus(); return; }
       d.cidadeAviso = val("dd-aviso-cidade") || state.selectedCity;
       city = d.cidadeAviso;
-      d.cidades = ehAdminOuCeo()
-        ? Array.prototype.map.call(
+      d.linkOficial = val("dd-aviso-link");
+      if (d.linkOficial && !/^https:\/\//i.test(d.linkOficial)) {
+        showToast("O link oficial precisa começar com https:// — confira ou deixe vazio.", "error");
+        $("dd-aviso-link").focus(); return;
+      }
+      d.documentoNome = previewDocumento ? previewDocumento.nome : "";
+      d.documentoUrl = previewDocumento ? previewDocumento.url : "";
+      d.contatoAutorizado = val("dd-aviso-contato-autoriza") === "sim";
+      if (d.contatoAutorizado && !window.portalValidWhatsApp(whatsapp)) {
+        showToast("Você autorizou mostrar o contato: informe seu WhatsApp com DDD, ou marque Não.", "error");
+        $("dd-whatsapp").focus(); return;
+      }
+      if (!d.contatoAutorizado) whatsapp = "";
+      d.divulgar = val("dd-aviso-divulgar") || "minha";
+      if (["minha", "outras", "todas"].indexOf(d.divulgar) < 0) d.divulgar = "minha";
+      if (d.divulgar === "todas") {
+        d.cidades = ((state.settings && state.settings.cities) || [])
+          .filter(function (c) { return c !== city; });
+      } else if (d.divulgar === "outras") {
+        d.cidades = Array.prototype.map.call(
             document.querySelectorAll(".dd-aviso-cidade-extra:checked"),
-            function (c) { return c.value; }).filter(function (c) { return c !== city; })
-        : [];
+            function (c) { return c.value; }).filter(function (c) { return c !== city; });
+        if (!d.cidades.length) {
+          showToast("Escolha as outras cidades ou mude pra Só na minha cidade.", "error");
+          return;
+        }
+      } else {
+        d.cidades = [];
+      }
       serviceCities = d.cidades.slice();
+      if (!($("dd-aviso-confirma") && $("dd-aviso-confirma").checked)) {
+        showToast("Marque a confirmação de que as informações são verdadeiras e vão pra análise.", "error");
+        $("dd-aviso-confirma").focus(); return;
+      }
+      d.confirmouVerdade = true;
       d.inicio = val("dd-aviso-inicio");
       if (!d.inicio || isNaN(Date.parse(d.inicio))) {
         showToast("Informe quando o aviso começa.", "error"); $("dd-aviso-inicio").focus(); return;
@@ -19160,7 +19314,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (p && window.syncParticipantRecord) syncParticipantRecord(p);
     closeModal("dia-modal"); window.portalRenderDiaADia();
     showToast(status === "pendente"
-      ? (kind === "aviso" ? "Aviso enviado pra aprovação da Adellia! Ele só aparece no quadro depois que ela aprovar."
+      ? (kind === "aviso" ? "Seu aviso foi enviado para análise. Você poderá acompanhar a situação pela sua conta."
                           : "Indicação enviada! Ela aparece depois que a administração aprovar.")
       : kind === "aviso" ? "Aviso publicado no quadro!"
       : "Publicado grátis em " + city + "!");
@@ -19243,7 +19397,10 @@ window.addEventListener("DOMContentLoaded", () => {
       if (d.fonte) out.push("Fonte: " + d.fonte);
       if (d.inicio) out.push("Começa: " + new Date(Date.parse(d.inicio)).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }));
       out.push("Vale até " + fmtData(d.validade));
-      if (d.cidades && d.cidades.length) out.push("Também em: " + d.cidades.join(", "));
+      if (d.divulgar === "todas") out.push("Divulgado em todas as 55 cidades");
+      else if (d.cidades && d.cidades.length) out.push("Também em: " + d.cidades.join(", "));
+      if (d.linkOficial) out.push("Com link oficial");
+      if (d.documentoNome) out.push("Com documento: " + d.documentoNome);
     } else if (kind === "bicho") {
       out.push(d.tipo === "perdi" ? "🔴 PERDIDO" : d.tipo === "achei" ? "🟢 ENCONTRADO" : "Adoção, sem venda");
       var espNome = { cachorro: "Cachorro", gato: "Gato", passaro: "Pássaro", outro: "Outro animal" }[d.especie];
@@ -19377,7 +19534,12 @@ window.addEventListener("DOMContentLoaded", () => {
               return esc(h.action) + " (" + new Date(h.at).toLocaleDateString("pt-BR") +
                 (h.by ? ", " + esc(h.by) : "") + ")";
             }).join(" • ") + "</p></details>" : "")
-      + (ad.protectedPhone && !ad.concludedStatus && kind !== "aviso" && kind !== "indicacao" && !(kind === "bicho" && d.whatsappAutorizado === false)
+      + (kind === "aviso" && (d.linkOficial || d.documentoUrl)
+          ? '<div class="flex flex-wrap gap-2">'
+            + (d.linkOficial ? '<a href="' + esc(d.linkOficial) + '" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl text-white text-[11px] font-extrabold" style="background:#203A55">🔗 Link oficial</a>' : "")
+            + (d.documentoUrl ? '<a href="' + esc(d.documentoUrl) + '" download="' + esc(d.documentoNome || "documento") + '" class="px-3.5 py-2 rounded-xl text-[11px] font-extrabold" style="background:#D9A13A;color:#203A55">📎 Ver documento</a>' : "")
+            + "</div>" : "")
+      + (ad.protectedPhone && !ad.concludedStatus && kind !== "indicacao" && !(kind === "aviso" && !d.contatoAutorizado) && !(kind === "bicho" && d.whatsappAutorizado === false)
           ? '<button type="button" onclick="portalDiaContact(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"><i class="fa-brands fa-whatsapp"></i> ' + (kind === "bicho" ? "Falar no WhatsApp sobre o bicho" : "Chamar no WhatsApp") + "</button>"
           : kind === "bicho" && d.whatsappAutorizado === false && !ad.concludedStatus
             ? '<p class="text-[11px] font-bold text-charcoal-800/70">WhatsApp não autorizado por quem publicou.</p>' : "")
@@ -22188,6 +22350,37 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     limpeza: ["🧹 Limpeza da casa", ["Sabão em pó","Detergente","Água sanitária","Desinfetante","Esponja","Pano de chão","Pano de limpeza","Vassoura","Rodo","Balde","Saco de lixo","Luvas de limpeza","Álcool","Lustra-móveis ou cera","Papel higiênico","Sabonete","Toalha de papel"]]
   };
   var listaAbertaId = "";
+  var semListaAberta = false;
+  /* LISTAS-DESMARCAR-19-12: modelo repetido nao duplica. Duplicadas
+     antigas do mesmo modelo juntam numa so, sem perder item marcado. */
+  function tituloDeModelo(titulo) {
+    return Object.keys(MODELOS_LISTA).some(function (chave) {
+      return MODELOS_LISTA[chave][0] === titulo;
+    });
+  }
+  function limparListasDuplicadas(listas) {
+    var vistas = {}, resultado = [], mudou = false;
+    (listas || []).forEach(function (lista) {
+      if (!lista || !Array.isArray(lista.items)) { mudou = true; return; }
+      var guardada = tituloDeModelo(lista.title) ? vistas[lista.title] : null;
+      if (!guardada) {
+        resultado.push(lista);
+        if (tituloDeModelo(lista.title)) vistas[lista.title] = lista;
+        return;
+      }
+      mudou = true;
+      lista.items.forEach(function (item) {
+        var nome = String(item.name || "").trim().toLowerCase();
+        var igual = guardada.items.find(function (i) {
+          return String(i.name || "").trim().toLowerCase() === nome;
+        });
+        if (igual) { if (item.done) igual.done = true; }
+        else guardada.items.push(item);
+      });
+      if (listaAbertaId === lista.id) listaAbertaId = guardada.id;
+    });
+    return { listas: resultado, mudou: mudou };
+  }
   function minhasListas() {
     var p = state.currentParticipant;
     if (!p) return [];
@@ -22197,6 +22390,11 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
         var salvo = JSON.parse(localStorage.getItem("PORTAL_BR367_LISTAS_" + p.id) || "[]");
         if (Array.isArray(salvo)) p.shoppingLists = salvo;
       } catch (e) {}
+    }
+    var limpas = limparListasDuplicadas(p.shoppingLists);
+    if (limpas.mudou) {
+      p.shoppingLists = limpas.listas;
+      try { salvarListas(); } catch (e) {}
     }
     return p.shoppingLists;
   }
@@ -22211,11 +22409,17 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
   window.portalUseListTemplate = function (chave) {
     var modelo = MODELOS_LISTA[chave];
     if (!modelo || !state.currentParticipant) return;
+    var jaTem = minhasListas().find(function (l) { return l.title === modelo[0]; });
+    if (jaTem) {
+      listaAbertaId = jaTem.id; semListaAberta = false; renderListas();
+      showToast("Essa lista já tá nas suas listas. Abri ela pra você, sem duplicar.");
+      return;
+    }
     var lista = { id: "lista-" + Date.now(), title: modelo[0],
       items: modelo[1].map(function (nome) { return { name: nome, done: false }; }),
       createdAt: Date.now() };
     minhasListas().unshift(lista);
-    listaAbertaId = lista.id;
+    listaAbertaId = lista.id; semListaAberta = false;
     salvarListas(); renderListas();
     showToast("Lista pronta criada: " + modelo[0] + ". É só marcar o que já comprou.");
   };
@@ -22223,13 +22427,29 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     if (!state.currentParticipant) return;
     var nome = prompt("Nome da sua lista:", "Sua lista aqui");
     if (nome === null) return;
-    var lista = { id: "lista-" + Date.now(), title: (nome || "").trim() || "Sua lista aqui",
+    var titulo = (nome || "").trim() || "Sua lista aqui";
+    var jaTem = minhasListas().find(function (l) {
+      return String(l.title || "").trim().toLowerCase() === titulo.toLowerCase();
+    });
+    if (jaTem) {
+      listaAbertaId = jaTem.id; semListaAberta = false; renderListas();
+      showToast("Você já tem uma lista com esse nome. Abri ela pra você, sem duplicar.");
+      return;
+    }
+    var lista = { id: "lista-" + Date.now(), title: titulo,
       items: [], createdAt: Date.now() };
     minhasListas().unshift(lista);
-    listaAbertaId = lista.id;
+    listaAbertaId = lista.id; semListaAberta = false;
     salvarListas(); renderListas();
   };
-  window.portalOpenList = function (id) { listaAbertaId = id; renderListas(); };
+  window.portalOpenList = function (id) {
+    if (listaAbertaId === id && !semListaAberta) {
+      listaAbertaId = ""; semListaAberta = true;
+    } else {
+      listaAbertaId = id; semListaAberta = false;
+    }
+    renderListas();
+  };
   window.portalToggleListItem = function (id, i) {
     var lista = acharLista(id);
     if (!lista || !lista.items[i]) return;
@@ -22254,9 +22474,13 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
   window.portalUncheckList = function (id) {
     var lista = acharLista(id);
     if (!lista) return;
+    if (!lista.items.some(function (item) { return item.done; })) {
+      showToast("Nada marcado nessa lista.");
+      return;
+    }
     lista.items.forEach(function (item) { item.done = false; });
     salvarListas(); renderListas();
-    showToast("Lista desmarcada pra usar de novo.");
+    showToast("Desmarcou o que você escolheu. Lista pronta pra usar de novo.");
   };
   window.portalDeleteList = function (id) {
     var lista = acharLista(id);
@@ -22318,19 +22542,23 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     var p = state.currentParticipant;
     if (!body || !p) return;
     var listas = minhasListas();
-    var aberta = acharLista(listaAbertaId) || listas[0] || null;
+    var aberta = semListaAberta ? null : (acharLista(listaAbertaId) || listas[0] || null);
     if (aberta) listaAbertaId = aberta.id;
     var modelos = Object.keys(MODELOS_LISTA).map(function (chave) {
+      var jaSalva = listas.some(function (l) { return l.title === MODELOS_LISTA[chave][0]; });
       return '<button type="button" onclick="portalUseListTemplate(\'' + chave + '\')" class="px-3.5 py-2.5 rounded-xl bg-white border border-sand-300 font-bold text-left">'
         + esc2(MODELOS_LISTA[chave][0]) + '<span class="block text-[10px] font-semibold text-charcoal-800/65">'
-        + MODELOS_LISTA[chave][1].length + " itens prontos</span></button>";
+        + (jaSalva ? "Já tá nas suas listas — tocar abre ela" : MODELOS_LISTA[chave][1].length + " itens prontos")
+        + "</span></button>";
     }).join("");
     var minhas = listas.length ? listas.map(function (lista) {
       var feitos = lista.items.filter(function (item) { return item.done; }).length;
       return '<button type="button" onclick="portalOpenList(\'' + esc2(lista.id) + '\')" class="px-3.5 py-2.5 rounded-xl font-bold text-left '
         + (aberta && lista.id === aberta.id ? "bg-terracotta-500 text-white" : "bg-sand-50 border border-sand-300") + '">'
         + esc2(lista.title) + '<span class="block text-[10px] font-semibold opacity-75">'
-        + feitos + " de " + lista.items.length + " comprados</span></button>";
+        + feitos + " de " + lista.items.length + " comprados"
+        + (aberta && lista.id === aberta.id ? " · tocar de novo desmarca" : "")
+        + "</span></button>";
     }).join("") : '<p class="text-charcoal-800/70">Você ainda não tem lista. Toque num modelo pronto ou em <strong>Sua lista aqui</strong>.</p>';
     var detalhe = "";
     if (aberta) {
@@ -22339,6 +22567,8 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
         + '<div class="flex flex-wrap items-center justify-between gap-2"><h4 class="font-display font-extrabold text-base">'
         + esc2(aberta.title) + '</h4><span class="font-bold text-charcoal-800/70">'
         + feitos2 + " de " + aberta.items.length + " comprados</span></div>"
+        + '<p class="text-[11px] text-charcoal-800/70">Toque no quadradinho pra marcar ou desmarcar o item.</p>'
+        + '<button type="button" onclick="portalUncheckList(\'' + esc2(aberta.id) + '\')" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand-300 font-bold">↩️ Desmarcar o que escolheu</button>'
         + '<div class="space-y-1.5">' + (aberta.items.length ? aberta.items.map(function (item, i) {
             return '<div class="flex items-center gap-2 bg-white border border-sand-200 rounded-xl px-3 py-2">'
               + '<label class="flex items-center gap-2.5 flex-1 cursor-pointer font-semibold">'
@@ -22357,7 +22587,6 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
         + '<button type="button" onclick="portalSendListWhatsApp(\'' + esc2(aberta.id) + '\')" class="px-4 py-2.5 rounded-xl bg-emerald-700 text-white font-bold">Mandar no WhatsApp</button></div>'
         + '<p class="text-[11px] text-charcoal-800/70">Manda só o que ainda falta comprar. Sem número, abre o WhatsApp pra você escolher o contato.</p>'
         + '<div class="flex flex-wrap gap-2">'
-        + '<button type="button" onclick="portalUncheckList(\'' + esc2(aberta.id) + '\')" class="px-3.5 py-2 rounded-xl bg-white border border-sand-300 font-bold">Desmarcar tudo pra usar de novo</button>'
         + '<button type="button" onclick="portalDeleteList(\'' + esc2(aberta.id) + '\')" class="px-3.5 py-2 rounded-xl bg-white border border-red-300 text-red-700 font-bold">Apagar lista</button></div></div>';
     }
     body.innerHTML = '<div class="space-y-4">'
