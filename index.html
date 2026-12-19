@@ -3251,6 +3251,8 @@
           <span class="text-[11px] font-extrabold text-charcoal-800 whitespace-nowrap">Busca rápida:</span>
           <button type="button" data-quick="pizza" aria-pressed="false" onclick="portalQuickSearch('pizza')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🍕 Pizza</button>
           <button type="button" data-quick="farmacia" aria-pressed="false" onclick="portalQuickSearch('farmacia')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">💊 Farmácia</button>
+          <button type="button" data-quick="posto" aria-pressed="false" onclick="portalQuickSearch('posto')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">⛽ Posto aberto</button>
+          <button type="button" data-quick="livre" aria-pressed="false" onclick="portalQuickSearch('livre')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🟢 Livre agora</button>
           <button type="button" data-quick="taxi" aria-pressed="false" onclick="portalQuickSearch('taxi')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🚕 Táxi</button>
           <button type="button" data-quick="emprego" aria-pressed="false" onclick="portalQuickSearch('emprego')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">💼 Emprego</button>
           <button type="button" data-quick="entrega" aria-pressed="false" onclick="portalQuickSearch('entrega')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🛵 Entrega</button>
@@ -3264,6 +3266,8 @@
         <div class="grid grid-cols-2 gap-2.5">
           <a href="#guia-turismo" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-extrabold shadow transition">🛠️ Serviços e Empresas</a>
           <a href="#alugar-imovel" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-sm font-extrabold shadow transition">🏠 Alugar Imóvel</a>
+          <button type="button" onclick="portalAbrirTelaPropria('classificados')" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-white border-2 border-terracotta-500 text-charcoal-900 text-sm font-extrabold shadow transition">🛍️ Classificados</button>
+          <button type="button" onclick="portalAbrirTelaPropria('emprego')" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-white border-2 border-charcoal-900 text-charcoal-900 text-sm font-extrabold shadow transition">💼 Emprego</button>
         </div>
       </div>
     </section>
@@ -3509,7 +3513,7 @@
           <div>
             <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Avisos da cidade</span>
             <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">📌 Quadro de Avisos — <span class="city-name-label text-terracotta-600">Turmalina-MG</span></h2>
-            <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Aviso da cidade num lugar só. Publicar é grátis e o aviso passa pela análise da administração antes de aparecer.</p>
+            <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Aviso da cidade num lugar só. Publicar é grátis e o aviso passa pela análise da administração antes de aparecer. Rio hoje: morador manda foto do dia, vale só hoje, confira a segurança antes de entrar — aviso de morador, não oficial. Fila do caixa: quem tá lá avisa, vale por poucas horas. Aviso de missa ou velório só com autorização da família e análise — sem autorização, não publica. <!-- SURPRESA-19-12 --></p>
           </div>
           <button type="button" onclick="portalOpenDiaForm('aviso')" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow shrink-0">Publicar aviso<span class="portal-pago-selo">Grátis</span></button>
         </div>
@@ -3865,7 +3869,12 @@
           <input type="text" id="company-filter-search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="renderDirectorySection()" placeholder="Buscar empresa, serviço ou profissional..." class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
           <select autocomplete="off" id="company-filter-category" onchange="renderDirectorySection()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold" aria-label="Categoria de serviço ou empresa"><option value="ALL">Categoria: todas</option></select>
           <button type="button" onclick="portalOpenCompanyForm()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold transition shadow">Cadastrar minha empresa ou serviço</button>
-          <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold cursor-pointer sm:col-span-3"><input autocomplete="off" type="checkbox" id="company-free-today-only" onchange="renderDirectorySection()" class="rounded text-emerald-600" /><span>🟢 Livre hoje — diarista, pedreiro, eletricista e quem marcou que está livre hoje</span></label> <!-- IDEIAS-19-12 -->
+          <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold cursor-pointer"><input autocomplete="off" type="checkbox" id="company-free-today-only" onchange="renderDirectorySection()" class="rounded text-emerald-600" /><span>🟢 Livre hoje — quem marcou que está livre hoje</span></label> <!-- IDEIAS-19-12 -->
+          <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold cursor-pointer"><input autocomplete="off" type="checkbox" id="company-open-now-only" onchange="renderDirectorySection()" class="rounded text-emerald-600" /><span>🟢 Aberto agora — pelo horário cadastrado</span></label> <!-- SURPRESA-19-12 -->
+          <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold cursor-pointer"><input autocomplete="off" type="checkbox" id="company-roca-today-only" onchange="renderDirectorySection()" class="rounded text-emerald-600" /><span>🚜 Entrega hoje na roça</span></label> <!-- SURPRESA-19-12 -->
+          <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-bold cursor-pointer"><input autocomplete="off" type="checkbox" id="company-marmita-only" onchange="renderDirectorySection()" class="rounded text-amber-600" /><span>🍱 Marmita no almoço</span></label> <!-- SURPRESA-19-12 -->
+          <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-bold cursor-pointer"><input autocomplete="off" type="checkbox" id="company-fiado-only" onchange="renderDirectorySection()" class="rounded text-amber-600" /><span>📒 Vende fiado anotado</span></label> <!-- SURPRESA-19-12 -->
+          <input type="text" id="company-filter-bairro" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="renderDirectorySection()" placeholder="Bairro ou comunidade perto de você..." class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl" aria-label="Filtrar por bairro ou comunidade" /> <!-- SURPRESA-19-12 -->
         </div>
         <div id="directory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
@@ -4457,6 +4466,8 @@
       <div class="bg-sand-100 px-4 py-2.5 border-b border-sand-200 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-bold shrink-0">
         <button type="button" onclick="switchParticipantTab('resumo')" class="part-tab-btn px-3 py-1.5 rounded-xl bg-terracotta-500 text-white" data-ptab="resumo">XP, Níveis & Selos</button>
         <button type="button" onclick="switchParticipantTab('anuncios')" class="part-tab-btn px-3 py-1.5 rounded-xl bg-white text-charcoal-800" data-ptab="anuncios">Minhas Publicações</button>
+        <button type="button" onclick="switchParticipantTab('listas')" class="part-tab-btn px-3 py-1.5 rounded-xl bg-white text-charcoal-800" data-ptab="listas">🛒 Minhas Listas</button>
+        <button type="button" onclick="switchParticipantTab('meudia')" class="part-tab-btn px-3 py-1.5 rounded-xl bg-white text-charcoal-800" data-ptab="meudia">⭐ Meu Dia</button>
         <button type="button" onclick="switchParticipantTab('perfil')" class="part-tab-btn px-3 py-1.5 rounded-xl bg-white text-charcoal-800" data-ptab="perfil">Perfil & Capa</button>
         <button type="button" onclick="switchParticipantTab('carteira')" class="part-tab-btn px-3 py-1.5 rounded-xl bg-white text-charcoal-800" data-ptab="carteira">Carteira & Créditos</button>
         <button type="button" onclick="switchParticipantTab('recarga')" class="part-tab-btn px-3 py-1.5 rounded-xl bg-white text-charcoal-800" data-ptab="recarga">Recarga de Celular</button>
@@ -4715,6 +4726,13 @@
             <div><label class="font-bold text-charcoal-800 block mb-1">Horário de funcionamento</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="comp-hours" placeholder="Ex: seg a sex, 8h às 18h"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             <div class="sm:col-span-2 space-y-2">
               <label class="flex items-start gap-2 font-bold text-charcoal-800"><input type="checkbox" id="comp-delivers-roca" class="mt-1 w-4 h-4" /> Entregamos na roça e nas comunidades</label>
+              <label class="flex items-start gap-2 font-bold text-charcoal-800"><input type="checkbox" id="comp-fiado" class="mt-1 w-4 h-4" /> Vendemos fiado anotado pra cliente conhecido (sem expor quem deve)</label>
+              <label class="flex items-start gap-2 font-bold text-charcoal-800"><input type="checkbox" id="comp-marmita-almoco" class="mt-1 w-4 h-4" /> Entregamos marmita no almoço</label>
+              <input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="comp-marmita-bairros" placeholder="Bairros da marmita no almoço. Ex: Centro, Vila Nova" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div><label class="font-bold text-charcoal-800 block mb-1">Dia de festa ou feriado</label><input autocomplete="off" type="date" id="comp-hours-festa-dia" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+                <div><label class="font-bold text-charcoal-800 block mb-1">Horário nesse dia</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="comp-hours-festa" placeholder="Ex: 8h às 12h, ou fechado" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+              </div>
               <input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="comp-roca-where" placeholder="Quais comunidades? Ex: Caçaratiba, Poço Dantas" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
             </div>
         </div>
@@ -8542,6 +8560,7 @@ function renderAdsSection() {
                   <button type="button" onclick="sharePortalAd('${ad.id}')" class="font-bold text-charcoal-800 hover:text-terracotta-600">
                     <i class="fa-solid fa-share-nodes mr-1"></i>Compartilhar
                   </button>
+                  <button type="button" onclick="portalToggleFavorite('${/emprego|vaga/i.test(ad.category || "") ? "vaga" : /oferta/i.test(ad.category || "") ? "oferta" : "anuncio"}','${ad.id}','${String(ad.title || "").replace(/['"]/g, "")}')" class="font-bold text-amber-800 hover:text-amber-600">${window.portalIsFavorite && portalIsFavorite(/emprego|vaga/i.test(ad.category || "") ? "vaga" : /oferta/i.test(ad.category || "") ? "oferta" : "anuncio", ad.id) ? "⭐ Guardado" : "☆ Guardar"}</button>
                 <button type="button" onclick="reportAdContent('${ad.id}')" class="text-[11px] text-red-700 hover:underline font-semibold">
                   <i class="fa-solid fa-flag mr-1"></i>Denunciar publicação
                 </button>
@@ -10974,7 +10993,7 @@ function renderAdminCentralModule() {
                 <p class="text-[11px] text-charcoal-800/75">${escapeHTML(c.description || "")}</p>
               </div>
               <div class="flex gap-1.5">
-                <button type="button" onclick="portalOpenCompanyProfile('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-sand-100 border border-sand-300 font-bold">Ver perfil</button><button type="button" onclick="portalAdminToggleSelo('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 font-bold">${c.seloConfianca || (c.companyProfile && c.companyProfile.seloConfianca) ? "Tirar selo" : "Dar selo de confiança"}</button>
+                <button type="button" onclick="portalOpenCompanyProfile('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-sand-100 border border-sand-300 font-bold">Ver perfil</button><button type="button" onclick="portalAdminToggleSelo('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 font-bold">${c.seloConfianca || (c.companyProfile && c.companyProfile.seloConfianca) ? "Tirar selo" : "Dar selo de confiança"}</button><button type="button" onclick="portalAdminToggleRespondeRapido('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 font-bold">${c.companyProfile && c.companyProfile.respondeRapido ? "Tirar responde rápido" : "Marcar responde rápido"}</button>
                 <button type="button" onclick="portalAdminEditCompany('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-sand-100 border border-sand-300 font-bold">Editar</button>
                 <button type="button" onclick="adminSetCompanyStatus('${c.id}', 'aprovado')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Aprovar</button>
                 <button type="button" onclick="adminSetCompanyStatus('${c.id}', 'pausado')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 font-bold">Pausar</button>
@@ -15922,7 +15941,7 @@ window.addEventListener("DOMContentLoaded", () => {
    (ver/editar/aprovar/pausar/recusar/excluir), nenhuma empresa
    ficticia. Credito so pra evento; guia segue o plano pago. */
 (function () {
-  var CATS = ["Construção e reformas", "Pedreiros e serventes", "Eletricistas", "Encanadores", "Pintores", "Mecânicos", "Funilaria e pintura", "Beleza e estética", "Cabeleireiros e barbeiros", "Manicure e pedicure", "Saúde e bem-estar", "Educação e aulas particulares", "Tecnologia e informática", "Contabilidade", "Advocacia", "Transporte e entregas", "Limpeza e conservação", "Jardinagem", "Fotografia e filmagem", "Festas e eventos", "Alimentação", "Lojas e comércio", "Agropecuária", "Serviços rurais", "Babá e cuidador de idoso", "Entregas e motoboy", "Mudança e frete pequeno", "Conserto de celular", "Conserto de geladeira e fogão", "Conserto de bicicleta", "Bolo, salgado e marmita por encomenda", "Costureira e conserto de roupa", "Som e iluminação pra festa", "Aluguel de mesa, cadeira e pula-pula", "Professor particular e reforço escolar", "Manicure, sobrancelha e maquiagem em casa", "Capina, limpeza de lote e poda de árvore", "Vidraceiro", "Quem compra sucata, ferro velho e garrafa", "Aluguel de vestido de festa e fantasia", "Tatuador e piercing (só maior de idade)", "Academia, dança e luta (aula grátis pra conhecer)", "Cerca, curral e serviço na roça", "Veterinário e banho e tosa", "Papelaria, xerox e impressão", "Muda de planta e horta", "Serenata e carro de som pra homenagem", "Diarista e limpeza", "Ajudante de obra", "Arte pra loja (banner, cardápio e rede social)", "Acompanhante de consulta", "Busca de remédio pra idoso", "Aluguel de tenda e freezer pra festa", "Unha, cabelo e sobrancelha a domicílio", "Conserto de eletrodoméstico e ar-condicionado", "Aula de música, violão e teclado", "Convite, lembrancinha e decoração de festa", "Entrega de encomenda pra outra cidade", "Cuida de casa quando a pessoa viaja", "Aluguel de carro e moto por dia", "Horta, cerca elétrica e poço", "Conserto de máquina de costura e motor", "Aula de capoeira, dança e forró", "Bolo de casamento e bem-casado", "Transporte de animal e mudança pra roça", "Lava carro, moto e sofá a domicílio", "Perfume, maquiagem e cosmético por catálogo", "Aluguel de gerador e betoneira", "Toldo, grade e portão", "Conserto de som, TV e videogame", "Aula de inglês, informática e celular pra idoso", "Cesta de café da manhã e presente", "Entrega de gás e água mineral", "Pintura de casa, muro e portão", "Outros serviços"]; /* EVENTOS-LISTA-SERVICOS-VISIVEL-19-12: categorias da lista dela */
+  var CATS = ["Construção e reformas", "Pedreiros e serventes", "Eletricistas", "Encanadores", "Pintores", "Mecânicos", "Funilaria e pintura", "Beleza e estética", "Cabeleireiros e barbeiros", "Manicure e pedicure", "Saúde e bem-estar", "Educação e aulas particulares", "Tecnologia e informática", "Contabilidade", "Advocacia", "Transporte e entregas", "Limpeza e conservação", "Jardinagem", "Fotografia e filmagem", "Festas e eventos", "Alimentação", "Lojas e comércio", "Agropecuária", "Serviços rurais", "Babá e cuidador de idoso", "Entregas e motoboy", "Mudança e frete pequeno", "Conserto de celular", "Conserto de geladeira e fogão", "Conserto de bicicleta", "Bolo, salgado e marmita por encomenda", "Costureira e conserto de roupa", "Som e iluminação pra festa", "Aluguel de mesa, cadeira e pula-pula", "Professor particular e reforço escolar", "Manicure, sobrancelha e maquiagem em casa", "Capina, limpeza de lote e poda de árvore", "Vidraceiro", "Quem compra sucata, ferro velho e garrafa", "Aluguel de vestido de festa e fantasia", "Tatuador e piercing (só maior de idade)", "Academia, dança e luta (aula grátis pra conhecer)", "Cerca, curral e serviço na roça", "Veterinário e banho e tosa", "Papelaria, xerox e impressão", "Muda de planta e horta", "Serenata e carro de som pra homenagem", "Diarista e limpeza", "Ajudante de obra", "Arte pra loja (banner, cardápio e rede social)", "Acompanhante de consulta", "Busca de remédio pra idoso", "Aluguel de tenda e freezer pra festa", "Unha, cabelo e sobrancelha a domicílio", "Conserto de eletrodoméstico e ar-condicionado", "Aula de música, violão e teclado", "Convite, lembrancinha e decoração de festa", "Entrega de encomenda pra outra cidade", "Cuida de casa quando a pessoa viaja", "Aluguel de carro e moto por dia", "Horta, cerca elétrica e poço", "Conserto de máquina de costura e motor", "Aula de capoeira, dança e forró", "Bolo de casamento e bem-casado", "Transporte de animal e mudança pra roça", "Lava carro, moto e sofá a domicílio", "Perfume, maquiagem e cosmético por catálogo", "Aluguel de gerador e betoneira", "Toldo, grade e portão", "Conserto de som, TV e videogame", "Aula de inglês, informática e celular pra idoso", "Cesta de café da manhã e presente", "Entrega de gás e água mineral", "Pintura de casa, muro e portão", "Posto de gasolina", "Aula de reforço antes da prova", "Conserto de telhado e calha", "Marmita fitness e caseira por bairro", "Aluguel de salão de festa", "Mudança com ajudante", "Dança e academia — primeira aula grátis", "Planta, muda e vaso", "Sombra e água fresca — lugar pra descansar", "Conta história da cidade em áudio", "Ensina celular pra idoso em casa", "Artesanato direto de quem faz", "Almoço pra obra com entrega", "Empresta ferramenta do bairro", "Outros serviços"]; /* EVENTOS-LISTA-SERVICOS-VISIVEL-19-12: categorias da lista dela */
   window.PORTAL_COMPANY_CATEGORIES = CATS;
   function esc(v) { return escapeHTML(v == null ? "" : v); }
   function me() { return state.currentParticipant; }
@@ -15974,6 +15993,12 @@ window.addEventListener("DOMContentLoaded", () => {
         if (state.activeDirectoryTab === "guia" && localTerm && !hay.includes(localTerm)) return false;
         if (state.activeDirectoryTab === "guia" && cat !== "ALL" && u.category !== cat) return false;
         if (window.portalFreeTodayOnly && window.portalFreeTodayOnly() && !(window.portalIsFreeToday && window.portalIsFreeToday(u))) return false; /* IDEIAS-19-12 */
+        if (window.portalOpenNowOnly && window.portalOpenNowOnly() && window.portalCompanyOpenNow(u) !== true) return false; /* SURPRESA-19-12 */
+        var bairroTerm = normalizeSearchText((document.getElementById("company-filter-bairro") || {}).value || "");
+        if (bairroTerm && !normalizeSearchText([u.neighborhood, cp.rocaWhere, u.companyAddress].join(" ")).includes(bairroTerm)) return false; /* SURPRESA-19-12 */
+        if (window.portalRocaTodayOnly && window.portalRocaTodayOnly() && !(window.portalEntregaRocaHoje && window.portalEntregaRocaHoje(u))) return false; /* SURPRESA-19-12 */
+        if ((document.getElementById("company-marmita-only") || {}).checked && !cp.marmitaAlmoco) return false; /* SURPRESA-19-12 */
+        if ((document.getElementById("company-fiado-only") || {}).checked && !cp.vendeFiado) return false; /* SURPRESA-19-12 */
         return true;
       }).forEach(function (u) { items.push(u); });
     }
@@ -15995,11 +16020,12 @@ window.addEventListener("DOMContentLoaded", () => {
         '<h4 class="font-display font-bold text-sm text-charcoal-900">' + esc(i.title) + "</h4>" + (window.portalSeloHTML ? window.portalSeloHTML(i) : "") + "</div>" +
         (i.category ? '<p class="text-[11px] font-bold text-terracotta-700">' + esc(i.category) + (cp.type ? " • " + esc(cp.type) : "") + (i.neighborhood ? " • " + esc(i.neighborhood) : "") + " • " + esc(window.portalReachLabel(i)) + "</p>" : "") +
         '<p class="text-xs text-charcoal-800/80">' + esc(i.description || "") + "</p>" +
-        (cp.hours ? '<p class="text-[11px] text-charcoal-800/70">🕐 ' + esc(cp.hours) + "</p>" : "") +
+        (cp.hours ? '<p class="text-[11px] text-charcoal-800/70">🕐 ' + esc(cp.hours) + (window.portalCompanyOpenNow && window.portalCompanyOpenNow(i) === true ? ' <span class="font-extrabold text-emerald-700">• Aberto agora</span>' : window.portalCompanyOpenNow && window.portalCompanyOpenNow(i) === false ? ' <span class="font-extrabold text-red-700">• Fechado agora</span>' : "") + "</p>" : "") +
         (window.portalFreeTodayBadge ? window.portalFreeTodayBadge(i) : "") +
         (isCompany ? '<p class="text-[11px] font-bold text-charcoal-800/70">❤️ ' + likesOf(i).length + " curtida(s) • 👁️ " + viewsOf(i) + " visualização(ões)</p>" : "") +
         '<div class="flex flex-wrap gap-2 pt-1">' +
         (isCompany ? '<button type="button" onclick="portalOpenCompanyProfile(\'' + esc(i.id) + '\')" class="px-3 py-1.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">Ver perfil</button>' : "") +
+        (isCompany ? '<button type="button" onclick="portalToggleFavorite(\'loja\',\'' + esc(i.id) + '\',\'' + esc(String(i.title || "").replace(/'/g, "")) + '\')" class="px-3 py-1.5 rounded-xl bg-white border border-amber-400 text-amber-900 text-xs font-bold">' + (window.portalIsFavorite && portalIsFavorite("loja", i.id) ? "⭐ Guardada" : "☆ Guardar") + "</button>" : "") +
         (i.whatsapp ? '<a href="' + waLink(i.whatsapp, "Olá! Vim pelo Portal BR-367. Vi " + i.title + " no guia de " + state.selectedCity + ".") + '" target="_blank" rel="noopener" class="inline-block px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-bold">Chamar no WhatsApp</a>' : "") +
         "</div></div>";
     }).join("");
@@ -16142,11 +16168,20 @@ window.addEventListener("DOMContentLoaded", () => {
         scope: scope,
         hours: document.getElementById("comp-hours").value.trim(),
         deliversRoca: !!(document.getElementById("comp-delivers-roca") || {}).checked,
+        vendeFiado: !!(document.getElementById("comp-fiado") || {}).checked,
+        marmitaAlmoco: !!(document.getElementById("comp-marmita-almoco") || {}).checked,
+        marmitaBairros: ((document.getElementById("comp-marmita-bairros") || {}).value || "").trim(),
+        hoursFestaDia: ((document.getElementById("comp-hours-festa-dia") || {}).value || "").trim(),
+        hoursFesta: ((document.getElementById("comp-hours-festa") || {}).value || "").trim(),
         rocaWhere: ((document.getElementById("comp-roca-where") || {}).value || "").trim(),
         services: parseServices(document.getElementById("comp-services").value),
         whatsapp: whatsapp,
         instagram: document.getElementById("comp-instagram").value.trim().replace(/^@+/, ""),
         address: p.companyAddress,
+        freeTodayDate: old.freeTodayDate || "",
+        deliversRocaTodayDate: old.deliversRocaTodayDate || "",
+        seloConfianca: old.seloConfianca || false,
+        respondeRapido: old.respondeRapido || false,
         gallery: gallery.length ? gallery : (old.gallery || []),
         likes: old.likes || [],
         views: Number(old.views || 0),
@@ -17123,9 +17158,9 @@ window.addEventListener("DOMContentLoaded", () => {
       fields: [["tipo", "O que é? *", "select", [["limpeza", "Limpeza"], ["plantio", "Plantio"], ["outro", "Outro mutirão"]]],
                ["lugar", "Lugar *", "text"], ["dia", "Dia *", "date"], ["hora", "Hora *", "time"]] },
     rua:       { cat: "Rua: buraco e lâmpada", badge: "🕳️ Aviso de rua", done: "Resolvido", doneBtn: "Marcar resolvido", zapOpt: true, semFoto: true, pendente: true,
-      titulo: "Avisar buraco ou lâmpada queimada", tLabel: "Título do aviso *", dLabel: "Conte o problema com palavras simples *",
+      titulo: "Avisar buraco, lâmpada queimada ou entulho", tLabel: "Título do aviso *", dLabel: "Conte o problema com palavras simples *",
       nota: "O aviso cai pra administração encaminhar. O Portal não promete conserto da prefeitura.",
-      fields: [["tipo", "O que é? *", "select", [["buraco", "Buraco na rua"], ["lampada", "Lâmpada queimada"], ["outro", "Outro problema da rua"]]],
+      fields: [["tipo", "O que é? *", "select", [["buraco", "Buraco na rua"], ["lampada", "Lâmpada queimada"], ["entulho", "Entulho na rua ou no lote"], ["outro", "Outro problema da rua"]]],
                ["onde", "Onde é? (rua e bairro) *", "text"]] },
     documento: { cat: "Documento achado ou perdido", badge: "🪪 Documento", done: "Resolvido", doneBtn: "Marcar resolvido", semFoto: true,
       titulo: "Documento achado ou perdido", tLabel: "Qual documento é? *", dLabel: "Conte só o tipo e onde foi. Não coloque número de documento. *",
@@ -17135,8 +17170,8 @@ window.addEventListener("DOMContentLoaded", () => {
                ["onde", "Onde foi? (bairro ou lugar) *", "text"], ["quando", "Quando foi? *", "date"]] },
     feiraRoca: { cat: "Feira online da roça", badge: "🥬 Colheita de hoje", done: "Acabou", doneBtn: "Marcar que acabou",
       titulo: "Postar colheita de hoje", tLabel: "O que você colheu hoje? *", dLabel: "Conte quantidade, tamanho e onde retira *",
-      nota: "Produtor posta o que colheu hoje. Quando vencer, sai sozinho.",
-      fields: [["preco", "Preço (R$, se tiver)", "number"], ["validade", "Vale até quando? *", "date"]] },
+      nota: "Produtor ou feirante posta o preço de hoje. Amanhã sai sozinho: preço novo, publicação nova.",
+      fields: [["preco", "Preço de hoje (R$, se tiver)", "number"]] },
     cestaRoca: { cat: "Cesta da roça por semana", badge: "🧺 Cesta da roça", done: "Encerrada", doneBtn: "Encerrar",
       titulo: "Oferecer cesta da roça", tLabel: "Nome da cesta *", dLabel: "Conte o que vem na cesta *",
       nota: "Encomenda de cesta da roça por semana, combinando direto com quem produz.",
@@ -17446,6 +17481,7 @@ window.addEventListener("DOMContentLoaded", () => {
       d.oficial = !!(state.isAdmin || empresaOuAdmin());
       expiresAt = Date.now() + d.horas * 3600e3;
     }
+    if (kind === "feiraRoca") { d.validade = hojeSP(); d.precoDia = hojeSP(); expiresAt = fimDoDia(hojeSP()); } /* SURPRESA-19-12: preco da feira so de hoje */
     if (d.validade) {
       if (d.validade < hojeSP()) { showToast("A validade já passou. Escolha um dia de hoje em diante.", "error"); return; }
       expiresAt = fimDoDia(d.validade);
@@ -17637,14 +17673,14 @@ window.addEventListener("DOMContentLoaded", () => {
       out.push(d.tipo === "limpeza" ? "Limpeza" : d.tipo === "plantio" ? "Plantio" : "Mutirão");
       out.push("Lugar: " + d.lugar); out.push(fmtData(d.dia) + " às " + d.hora);
     } else if (kind === "rua") {
-      out.push(d.tipo === "buraco" ? "Buraco na rua" : d.tipo === "lampada" ? "Lâmpada queimada" : "Problema da rua");
+      out.push(d.tipo === "buraco" ? "Buraco na rua" : d.tipo === "lampada" ? "Lâmpada queimada" : d.tipo === "entulho" ? "Entulho pra tirar" : "Problema da rua");
       out.push("Onde: " + d.onde);
       out.push(ad.status === "aprovado" ? "Encaminhado pela administração, sem promessa de conserto" : "Esperando a administração encaminhar");
     } else if (kind === "documento") {
       out.push(d.tipo === "perdi" ? "Perdi" : "Achei"); out.push(d.docTipo);
       out.push("Onde: " + d.onde); out.push("Quando: " + fmtData(d.quando));
       out.push("Sem número de documento aqui");
-    } else if (kind === "feiraRoca") out.push(d.validade === hojeSP() ? "Colheita de hoje" : "Vale até " + fmtData(d.validade));
+    } else if (kind === "feiraRoca") { out.push("Preço de hoje: " + fmtData(d.precoDia || d.validade)); out.push("Amanhã sai sozinho"); }
     else if (kind === "cestaRoca") out.push("Entrega: " + d.diasEntrega);
     else if (kind === "chegouHoje") out.push("Reserve no WhatsApp", "Vale até " + fmtData(d.validade));
     else if (kind === "brecho") { if (d.tamanho) out.push("Tamanho: " + d.tamanho); }
@@ -18421,6 +18457,20 @@ window.addEventListener("DOMContentLoaded", () => {
     linhas.push(festa ? "🎉 Festa: " + festa.title + " em " + fmtData(String(festa.startDate || festa.eventDate || festa.date).slice(0, 10))
                        : "🎉 Festa: nenhuma festa cadastrada agora.");
     linhas.push(aviso ? "📌 Aviso: " + aviso.title : "📌 Aviso: nenhum aviso novo no quadro.");
+    var empresas = (window.portalCompanyProfiles || []).filter(function (u) {
+      return window.portalItemInSelectedCity && portalItemInSelectedCity(u);
+    });
+    var posto = empresas.find(function (u) {
+      return u.category === "Posto de gasolina" && window.portalCompanyOpenNow && portalCompanyOpenNow(u) === true;
+    });
+    linhas.push(posto ? "⛽ Posto aberto agora: " + posto.title : "⛽ Posto aberto: nenhum posto cadastrado aberto agora.");
+    var livres = empresas.filter(function (u) { return window.portalIsFreeToday && portalIsFreeToday(u); });
+    linhas.push(livres.length ? "🟢 Livre hoje perto de você: " + livres.slice(0, 3).map(function (u) { return u.title; }).join(", ")
+                              : "🟢 Livre hoje: ninguém marcou que está livre hoje ainda.");
+    var feira = ads.find(function (a) {
+      return a.sonhoAlto && a.sonhoAlto.kind === "feiraRoca" && (a.sonhoAlto.precoDia || a.sonhoAlto.validade) === hoje;
+    });
+    linhas.push(feira ? "🥬 Preço da feira de hoje: " + feira.title : "🥬 Feira de hoje: nenhum preço postado hoje ainda.");
     return linhas;
   }
   function fotoDoDia() {
@@ -19298,6 +19348,1151 @@ window.addEventListener("DOMContentLoaded", () => {
 (function(){function portalComoChegarLugares(){document.querySelectorAll("#conheca-turmalina [data-place]").forEach(function(card){if(card.tagName==="BUTTON"||card.querySelector(".portal-como-chegar"))return;var nome=card.getAttribute("data-place");if(!nome)return;var a=document.createElement("a");a.className="portal-como-chegar inline-block mt-1 px-3 py-1.5 rounded-xl bg-charcoal-900 text-white text-[11px] font-extrabold";a.target="_blank";a.rel="noopener";a.href="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(nome+", Turmalina MG");a.textContent="🧭 Como chegar";var alvo=card.querySelector("div:last-child")||card;alvo.appendChild(a);});}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",portalComoChegarLugares);else portalComoChegarLugares();
 setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500);})();
+</script>
+
+<!-- SURPRESA-19-12: posto aberto, livre agora por bairro, cidade que se ajuda junta -->
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  /* Horario livre do cadastro ("seg a sex, 8h as 18h", "24 horas",
+     "6h as 22h"): aberto/fechado pelo horario de Minas. Sem horario
+     que de pra ler, nao inventa: devolve null. */
+  window.portalCompanyOpenNow = function (rec) {
+    var cp = (rec && rec.companyProfile) || {};
+    var texto = String(cp.hours || rec.hours || "").toLowerCase();
+    /* Dia de festa/feriado informado pela empresa manda no horario */
+    if (cp.hoursFestaDia && cp.hoursFestaDia === hojeSP2() && cp.hoursFesta) {
+      texto = String(cp.hoursFesta).toLowerCase();
+      if (/fechado|nao abre|não abre/.test(texto)) return false;
+    }
+    if (!texto) return null;
+    if (/24\s*h|24 horas|dia e noite/.test(texto)) return true;
+    var horas = [];
+    var re = /(\d{1,2})(?:[:h](\d{2})?)?/g, m;
+    while ((m = re.exec(texto)) && horas.length < 2) {
+      var h = Number(m[1]), min = Number(m[2] || 0);
+      if (h >= 0 && h <= 24 && min < 60) horas.push((h % 24) + ":" + String(min).padStart(2, "0"));
+    }
+    if (horas.length < 2) return null;
+    if (typeof isPlaceOpenNow === "function") return isPlaceOpenNow(horas[0], horas[1]);
+    return null;
+  };
+  window.portalOpenNowOnly = function () {
+    var c = $("company-open-now-only"); return Boolean(c && c.checked);
+  };
+  /* Busca rapida nova, sem quebrar as que ja existem */
+  var prevQuick = window.portalQuickSearch;
+  window.portalQuickSearch = function (kind) {
+    if (kind !== "posto" && kind !== "livre" && kind !== "emprego") return prevQuick && prevQuick(kind);
+    if (kind === "emprego") { window.portalAbrirTelaPropria("emprego"); return; }
+    document.querySelectorAll("[data-quick]").forEach(function (b) {
+      var on = b.getAttribute("data-quick") === kind;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.classList.toggle("bg-terracotta-500", on);
+      b.classList.toggle("text-white", on);
+      b.classList.toggle("bg-white", !on);
+    });
+    var busca = $("company-filter-search"); if (busca) busca.value = "";
+    var hero = $("hero-search-input"); if (hero) hero.value = "";
+    var cat = $("company-filter-category");
+    var aberto = $("company-open-now-only");
+    var livre = $("company-free-today-only");
+    if (kind === "posto") {
+      if (cat) cat.value = "Posto de gasolina";
+      if (aberto) aberto.checked = true;
+      if (livre) livre.checked = false;
+    } else {
+      if (cat) cat.value = "ALL";
+      if (livre) livre.checked = true;
+      if (aberto) aberto.checked = false;
+    }
+    if (typeof renderDirectorySection === "function") renderDirectorySection();
+    var guia = $("guia-turismo");
+    if (guia) guia.scrollIntoView({ behavior: "smooth" });
+  };
+  /* Entrega hoje na roca: loja marca hoje, morador acha. Amanha sai. */
+  function hojeSP2() {
+    try { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  window.portalEntregaRocaHoje = function (rec) {
+    return !!rec && (rec.companyProfile || {}).deliversRocaTodayDate === hojeSP2();
+  };
+  window.portalRocaTodayOnly = function () {
+    var c = $("company-roca-today-only"); return Boolean(c && c.checked);
+  };
+  window.portalToggleEntregaRocaHoje = function () {
+    var p = state.currentParticipant;
+    if (!p) { showToast("Entre na sua conta de empresa para marcar.", "error"); return; }
+    if (!p.companyProfile) p.companyProfile = {};
+    var hoje = hojeSP2();
+    p.companyProfile.deliversRoca = true;
+    p.companyProfile.deliversRocaTodayDate =
+      p.companyProfile.deliversRocaTodayDate === hoje ? "" : hoje;
+    p.updatedAt = Date.now(); saveState();
+    if (window.syncParticipantRecord) syncParticipantRecord(p);
+    if (window.syncCompanyProfile) syncCompanyProfile(p);
+    var rec = (window.portalCompanyProfilesAll || []).find(function (c) { return c.participantId === p.id; });
+    if (rec) {
+      if (!rec.companyProfile) rec.companyProfile = {};
+      rec.companyProfile.deliversRoca = true;
+      rec.companyProfile.deliversRocaTodayDate = p.companyProfile.deliversRocaTodayDate;
+      rec.updatedAt = Date.now();
+      if (typeof supabaseAds === "function")
+        supabaseAds("POST", { id: rec.id, data: Object.assign({ _type: "company_profile" }, rec) });
+    }
+    if (typeof renderDirectorySection === "function") renderDirectorySection();
+    showToast(p.companyProfile.deliversRocaTodayDate
+      ? "Marcado: você entrega hoje na roça. Amanhã sai sozinho."
+      : "Tirado o entrega hoje na roça.");
+  };
+  var prevBadge = window.portalFreeTodayBadge;
+  if (prevBadge) window.portalFreeTodayBadge = function (rec) {
+    var html = prevBadge(rec) || "";
+    var mine = state.currentParticipant && rec && rec.participantId === state.currentParticipant.id;
+    var hojeEntrega = window.portalEntregaRocaHoje(rec);
+    var extra = hojeEntrega
+      ? '<p class="text-[11px] font-extrabold text-emerald-700">🚜 Entrega hoje na roça'
+        + ((rec.companyProfile || {}).rocaWhere ? ": " + String(rec.companyProfile.rocaWhere).replace(/</g, "&lt;") : "") + "</p>" : "";
+    if (mine) extra += '<button type="button" onclick="portalToggleEntregaRocaHoje()" class="px-3 py-1.5 rounded-xl '
+      + (hojeEntrega ? "bg-emerald-600 text-white" : "bg-white border-2 border-emerald-600 text-emerald-700")
+      + ' text-xs font-extrabold">' + (hojeEntrega ? "Entrego hoje na roça ✓ (toque pra tirar)" : "Entrego hoje na roça") + "</button>";
+    if (!extra) return html;
+    return html + '<div class="flex flex-wrap items-center gap-2">' + extra + "</div>";
+  };
+  /* Responde rapido: destaque de confianca sem preco. Criterio simples
+     e honesto: a administracao confere que a empresa responde no
+     WhatsApp no mesmo dia e marca; se parar de responder, tira. */
+  window.portalAdminToggleRespondeRapido = function (id) {
+    if (!state.isAdmin) { showToast("Só a administração marca responde rápido.", "error"); return; }
+    var rec = (window.portalCompanyProfilesAll || []).find(function (c) {
+      return c.id === id || c.participantId === String(id).replace(/^company-/, "");
+    });
+    if (!rec) return;
+    if (!rec.companyProfile) rec.companyProfile = {};
+    var novo = !rec.companyProfile.respondeRapido;
+    if (novo && !confirm("Marcar " + (rec.title || "esta empresa") + " como responde rápido? Só marque se você conferiu que ela responde no WhatsApp no mesmo dia. Sem preço: é destaque de confiança."))
+      return;
+    rec.companyProfile.respondeRapido = novo;
+    rec.updatedAt = Date.now();
+    var p = (state.participants || []).find(function (u) { return u.id === rec.participantId; });
+    if (p) {
+      if (!p.companyProfile) p.companyProfile = {};
+      p.companyProfile.respondeRapido = novo; p.updatedAt = Date.now();
+      if (window.syncParticipantRecord) syncParticipantRecord(p);
+    }
+    if (typeof supabaseAds === "function")
+      supabaseAds("POST", { id: rec.id, data: Object.assign({ _type: "company_profile" }, rec) });
+    saveState();
+    if (typeof renderDirectorySection === "function") renderDirectorySection();
+    if (typeof renderAdminCentralModule === "function") renderAdminCentralModule();
+    showToast(novo ? "Marcado: responde rápido." : "Tirado o responde rápido.");
+  };
+  var prevSelo = window.portalSeloHTML;
+  window.portalSeloHTML = function (rec) {
+    var html = prevSelo ? prevSelo(rec) : "";
+    if (rec && (rec.companyProfile || {}).respondeRapido)
+      html += ' <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold" title="A administração conferiu: responde no WhatsApp no mesmo dia">⚡ Responde rápido</span>';
+    var cp2 = (rec && rec.companyProfile) || {};
+    if (cp2.vendeFiado)
+      html += ' <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">📒 Fiado anotado pra cliente conhecido</span>';
+    if (cp2.marmitaAlmoco)
+      html += ' <span class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-900 text-[10px] font-extrabold">🍱 Marmita no almoço'
+        + (cp2.marmitaBairros ? ": " + String(cp2.marmitaBairros).replace(/</g, "&lt;") : "") + "</span>";
+    if (cp2.hoursFestaDia && cp2.hoursFesta && cp2.hoursFestaDia >= hojeSP2())
+      html += ' <span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 text-[10px] font-extrabold">🎉 Festa/feriado '
+        + cp2.hoursFestaDia.split("-").reverse().join("/") + ": "
+        + String(cp2.hoursFesta).replace(/</g, "&lt;") + "</span>";
+    return html;
+  };
+  /* Festa chegando: contagem, foto e quem vai (so com cadastro) */
+  function esc2(v) { return typeof escapeHTML === "function" ? escapeHTML(v == null ? "" : v) : String(v == null ? "" : v); }
+  function proximaFesta() {
+    var hoje = hojeSP2();
+    return (state.events || []).filter(function (e) {
+      var data = String(e.startDate || e.eventDate || e.date || "").slice(0, 10);
+      return e.status === "aprovado" && !e.paused && !e.cancelled && data >= hoje
+        && window.portalItemInSelectedCity && portalItemInSelectedCity(e);
+    }).sort(function (a, b) {
+      return String(a.startDate || a.eventDate || a.date).localeCompare(String(b.startDate || b.eventDate || b.date));
+    })[0] || null;
+  }
+  window.portalEuVouFesta = function (id) {
+    var p = state.currentParticipant;
+    if (!p) {
+      showToast("Só quem tem cadastro marca que vai. Crie sua conta grátis ou entre.", "error");
+      if (window.openParticipantGate) openParticipantGate();
+      return;
+    }
+    var ev = (state.events || []).find(function (e) { return e.id === id; });
+    if (!ev) return;
+    if (!Array.isArray(ev.quemVai)) ev.quemVai = [];
+    var i = ev.quemVai.indexOf(p.id);
+    if (i >= 0) ev.quemVai.splice(i, 1); else ev.quemVai.push(p.id);
+    ev.updatedAt = Date.now(); saveState();
+    if (window.syncPortalItem) syncPortalItem("evento", ev);
+    renderFestaChegando();
+    showToast(i >= 0 ? "Tirado o seu nome de quem vai." : "Marcado: você vai! 🎉");
+  };
+  function renderFestaChegando() {
+    var acorda = $("cidade-acorda");
+    if (!acorda) return;
+    var box = $("festa-chegando");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "festa-chegando";
+      var cont = $("cidade-acorda-contagem");
+      if (cont && cont.parentNode) cont.parentNode.insertBefore(box, cont.nextSibling);
+      else acorda.appendChild(box);
+    }
+    var ev = proximaFesta();
+    if (!ev) {
+      box.innerHTML = '<p class="text-[11px] text-charcoal-800/70">🎉 Festa chegando: nenhuma festa com data cadastrada agora nesta cidade.</p>';
+      return;
+    }
+    var data = String(ev.startDate || ev.eventDate || ev.date || "").slice(0, 10);
+    var dias = Math.round((Date.parse(data + "T12:00:00-03:00") - Date.parse(hojeSP2() + "T12:00:00-03:00")) / 864e5);
+    var foto = (ev.photos && ev.photos[0]) || ev.photoUrl || ev.imageUrl || "";
+    var quemVai = Array.isArray(ev.quemVai) ? ev.quemVai : [];
+    var eu = state.currentParticipant;
+    var vou = eu && quemVai.indexOf(eu.id) >= 0;
+    box.innerHTML = '<div class="space-y-2"><h3 class="font-display font-extrabold text-sm text-charcoal-900">🎉 Festa chegando — '
+      + esc2(ev.title) + "</h3>"
+      + (foto ? '<img loading="lazy" decoding="async" src="' + esc2(foto) + '" alt="Foto: ' + esc2(ev.title)
+        + '" class="w-full h-44 object-cover rounded-3xl border border-sand-300" />'
+        : '<p class="text-[11px] text-charcoal-800/70">Foto da festa: aguardando foto autorizada.</p>')
+      + '<p class="text-xs font-bold text-charcoal-800">'
+      + (dias === 0 ? "É hoje!" : dias === 1 ? "Falta 1 dia" : "Faltam " + dias + " dias")
+      + " • " + data.split("-").reverse().join("/")
+      + " • " + quemVai.length + " pessoa(s) já marcaram que vão</p>"
+      + '<button type="button" onclick="portalEuVouFesta(\'' + esc2(ev.id) + '\')" class="px-4 py-2.5 rounded-xl '
+      + (vou ? "bg-charcoal-900 text-white" : "bg-terracotta-500 text-white")
+      + ' text-xs font-bold">' + (vou ? "✓ Você vai — toque pra tirar" : "Eu vou") + "</button></div>";
+  }
+  window.portalRenderFestaChegando = renderFestaChegando;
+  /* Cidade que se ajuda junta em Cidade e avisos: banco de horas e
+     mutirao ja estao la; doacao vai pra la tambem, sem duplicar.
+     Onibus e carona juntos em "Sair da cidade"; entulho e mutirao
+     juntos em "Cidade limpa". */
+  function blocoDe(gridId) {
+    var grid = $(gridId);
+    if (!grid) return null;
+    return grid.closest ? grid.closest("div.space-y-3") : grid.parentNode;
+  }
+  function caixaJunta(id, titulo, texto, grids) {
+    var cidade = $("grupo-cidade-itens");
+    if (!cidade) return;
+    var box = $(id);
+    if (!box) {
+      box = document.createElement("div");
+      box.id = id;
+      box.className = "space-y-2 my-6";
+      box.innerHTML = '<h3 class="font-display text-xl font-extrabold text-charcoal-900">' + titulo + "</h3>"
+        + '<p class="text-xs text-charcoal-800/75">' + texto + "</p>";
+      cidade.appendChild(box);
+    }
+    grids.forEach(function (gridId) {
+      var bloco = blocoDe(gridId);
+      if (bloco && bloco.parentNode !== box) box.appendChild(bloco);
+    });
+  }
+  function juntarAjuda() {
+    var cidade = $("grupo-cidade-itens");
+    if (!cidade) return;
+    ["dia-grid-doacao", "sonho-grid-doacaoBebe"].forEach(function (id) {
+      var bloco = blocoDe(id);
+      if (bloco && bloco.parentNode !== cidade) cidade.appendChild(bloco);
+    });
+    caixaJunta("sair-da-cidade", "🚌 Sair da cidade — ônibus e carona",
+      "Ônibus entre cidades, carona e ida pra consulta, tudo num lugar só pra sair da cidade. Combine direto com a pessoa e confirme horário e segurança antes.",
+      ["dia-grid-onibus", "dia-grid-carona", "sonho-grid-transporteConsulta"]);
+    caixaJunta("cidade-limpa", "🧹 Cidade limpa — entulho e mutirão",
+      "Viu entulho, buraco ou lâmpada queimada? Avisa aqui. Quer juntar a vizinhança pra limpar? Chama mutirão no mesmo lugar.",
+      ["sonho-grid-rua", "sonho-grid-mutirao"]);
+    /* Cidade acorda uma vez so, antes dos grupos */
+    var acorda = $("cidade-acorda"), grupo = $("grupo-comprar");
+    if (acorda && grupo && acorda.nextElementSibling !== grupo && grupo.parentNode)
+      grupo.parentNode.insertBefore(acorda, grupo);
+    renderFestaChegando();
+  }
+  /* ---------- Tela propria: Classificados e Emprego ---------- */
+  var telaPropriaEstado = null;
+  function telaPropria() {
+    var tela = $("portal-tela-propria");
+    if (!tela) {
+      tela = document.createElement("div");
+      tela.id = "portal-tela-propria";
+      tela.className = "fixed inset-0 z-[60] hidden bg-sand-50 overflow-y-auto";
+      tela.innerHTML = '<div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-3">'
+        + '<div class="flex flex-wrap items-center gap-3">'
+        + '<button type="button" onclick="portalFecharTelaPropria()" class="px-4 py-2.5 rounded-xl bg-charcoal-900 text-white text-xs font-extrabold">← Voltar</button>'
+        + '<h2 id="portal-tela-propria-titulo" class="font-display text-xl sm:text-2xl font-extrabold text-charcoal-900"></h2></div>'
+        + '<p id="portal-tela-propria-nota" class="text-xs text-charcoal-800/75"></p>'
+        + '<div id="portal-tela-propria-corpo"></div></div>';
+      document.body.appendChild(tela);
+    }
+    return tela;
+  }
+  window.portalFecharTelaPropria = function () {
+    var tela = $("portal-tela-propria");
+    if (telaPropriaEstado && telaPropriaEstado.no && telaPropriaEstado.marca
+        && telaPropriaEstado.marca.parentNode) {
+      telaPropriaEstado.marca.parentNode.insertBefore(
+        telaPropriaEstado.no, telaPropriaEstado.marca);
+      telaPropriaEstado.marca.remove();
+    }
+    telaPropriaEstado = null;
+    if (tela) tela.classList.add("hidden");
+    document.body.style.overflow = "";
+  };
+  var TELAS_PROPRIAS = {
+    classificados: ["categorias-classificados", "🛍️ Classificados",
+      "Anúncio de produto é grátis por 30 dias e renova grátis. Foto só do produto, sem foto de rosto."],
+    emprego: ["categorias-classificados", "💼 Emprego",
+      "Vaga é grátis, inclusive jovem aprendiz e primeiro emprego. Currículo vai só direto no WhatsApp da empresa, ninguém mais vê."],
+    servicos: ["guia-turismo", "🛠️ Serviços e Empresas",
+      "Empresa e prestador da cidade, com horário e quem tá aberto agora."],
+    eventos: ["agenda-eventos", "🎉 Eventos e Agenda do Vale",
+      "Festa e evento aprovado, do mais perto pro mais longe."],
+    ofertas: ["ofertas-achei-carona", "🏷️ Ofertas e achados",
+      "Oferta do dia, achei/perdi, carona e farmácia de plantão no lugar dela, sem destaque na entrada."],
+    avisos: ["quadro-avisos", "📌 Quadro de Avisos",
+      "Aviso da cidade, depois de aprovado."],
+    aluguel: ["alugar-imovel", "🏠 Alugar Imóvel",
+      "Casa e imóvel pra alugar, grátis por 30 dias."],
+    conheca: ["", "📍 Conheça sua cidade",
+      "Lugares, igreja e história da cidade escolhida."]
+  };
+  window.portalAbrirTelaPropria = function (tipo) {
+    var cfg = TELAS_PROPRIAS[tipo] || TELAS_PROPRIAS.classificados;
+    var secaoId = cfg[0];
+    if (tipo === "conheca")
+      secaoId = ($("conheca-cidade") && !$("conheca-cidade").classList.contains("hidden"))
+        ? "conheca-cidade" : "conheca-turmalina";
+    var secao = $(secaoId);
+    if (!secao) return;
+    window.portalFecharTelaPropria();
+    var tela = telaPropria();
+    var marca = document.createComment("portal-tela-propria-volta");
+    secao.parentNode.insertBefore(marca, secao);
+    telaPropriaEstado = { no: secao, marca: marca, tipo: tipo };
+    $("portal-tela-propria-corpo").appendChild(secao);
+    $("portal-tela-propria-titulo").textContent = cfg[1] + " — " + state.selectedCity;
+    $("portal-tela-propria-nota").textContent = cfg[2];
+    if (tipo === "emprego" && window.selectCategoryFilter)
+      selectCategoryFilter("Empregos e vagas");
+    else if (tipo === "classificados" && window.selectCategoryFilter)
+      selectCategoryFilter("ALL");
+    if (typeof renderAdsSection === "function") renderAdsSection();
+    tela.classList.remove("hidden");
+    tela.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+  };
+  /* Links dos lugares grandes abrem a tela propria com voltar */
+  var LINKS_TELA_PROPRIA = {
+    "#categorias-classificados": "classificados",
+    "#grupo-emprego": "emprego",
+    "#guia-turismo": "servicos",
+    "#grupo-servicos": "servicos",
+    "#agenda-eventos": "eventos",
+    "#grupo-festas": "eventos",
+    "#ofertas-achei-carona": "ofertas",
+    "#quadro-avisos": "avisos",
+    "#alugar-imovel": "aluguel",
+    "#conheca-cidade": "conheca",
+    "#conheca-turmalina": "conheca",
+    "#grupo-conheca": "conheca"
+  };
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (LINKS_TELA_PROPRIA[href]) {
+      ev.preventDefault();
+      window.portalAbrirTelaPropria(LINKS_TELA_PROPRIA[href]);
+    }
+  });
+  /* ---------- Minhas Listas: privada, so com cadastro ---------- */
+  var MODELOS_LISTA = {
+    mes: ["🛒 Lista de compra do mês", ["Arroz","Feijão","Macarrão","Farinha de mandioca","Farinha de trigo","Açúcar","Café","Óleo","Sal","Leite","Ovos","Frango","Carne moída","Linguiça","Queijo","Manteiga ou margarina","Pão","Biscoito","Molho de tomate","Tempero e alho","Cebola","Batata","Tomate","Banana","Maçã ou laranja","Sabão em pó","Detergente","Água sanitária","Papel higiênico","Sabonete","Shampoo","Creme dental","Desodorante","Gás de cozinha"]],
+    casaNova: ["🏠 Casa nova", ["Fogão","Geladeira","Cama e colchão","Travesseiro","Cobertor","Lençol","Toalha de banho","Mesa e cadeiras","Sofá ou banco","Panelas","Frigideira","Pratos","Copos","Talheres","Faca de cozinha","Tábua de corte","Pano de prato","Vassoura e rodo","Balde","Lixeira","Cortina","Lâmpada","Extensão elétrica","Chuveiro","Espelho","Guarda-roupa ou cômoda","Produtos de limpeza","Papel higiênico"]],
+    aniversario: ["🎂 Festa de aniversário", ["Bolo","Vela de aniversário","Salgadinhos","Docinhos","Refrigerante","Suco","Água","Copos descartáveis","Pratos descartáveis","Guardanapo","Balões","Enfeite da mesa","Toalha de mesa","Saco de lembrancinha","Pipoca","Cachorro-quente ou lanche","Gelo","Fósforo ou isqueiro","Saco de lixo"]],
+    bebe: ["👶 Bebê", ["Fralda descartável","Lenço umedecido","Pomada pra assadura","Leite do bebê","Mamadeira","Chupeta","Roupinhas","Manta ou cobertorzinho","Toalha de banho do bebê","Sabonete de bebê","Shampoo de bebê","Algodão","Termômetro","Remédio pra febre (com receita)","Carrinho ou bebê conforto","Berço ou cama","Bolsa do bebê"]],
+    escola: ["🎒 Material de escola", ["Mochila","Caderno","Lápis","Caneta","Borracha","Apontador","Régua","Tesoura sem ponta","Cola","Lápis de cor","Giz de cera","Estojo","Garrafa de água","Lancheira","Uniforme","Tênis","Livro ou apostila","Papel sulfite"]],
+    churrasco: ["🍖 Churrasco", ["Carne pra churrasco","Linguiça","Frango ou asinha","Carvão","Sal grosso","Farofa","Vinagrete (tomate, cebola e cheiro-verde)","Pão de alho","Queijo coalho","Refrigerante","Suco ou água","Gelo","Copos descartáveis","Pratos e talheres descartáveis","Guardanapo","Fósforo ou isqueiro","Saco de lixo"]],
+    viagem: ["🧳 Viagem", ["Documento com foto","Cartão e dinheiro","Celular e carregador","Roupas","Roupa de dormir","Toalha","Escova e creme dental","Sabonete e shampoo","Desodorante","Protetor solar","Remédio que você usa","Óculos de sol","Boné ou chapéu","Garrafa de água","Lanche pra estrada","Saco pra roupa suja","Mala ou mochila"]],
+    limpeza: ["🧹 Limpeza da casa", ["Sabão em pó","Detergente","Água sanitária","Desinfetante","Esponja","Pano de chão","Pano de limpeza","Vassoura","Rodo","Balde","Saco de lixo","Luvas de limpeza","Álcool","Lustra-móveis ou cera","Papel higiênico","Sabonete","Toalha de papel"]]
+  };
+  var listaAbertaId = "";
+  function minhasListas() {
+    var p = state.currentParticipant;
+    if (!p) return [];
+    if (!Array.isArray(p.shoppingLists)) {
+      p.shoppingLists = [];
+      try {
+        var salvo = JSON.parse(localStorage.getItem("PORTAL_BR367_LISTAS_" + p.id) || "[]");
+        if (Array.isArray(salvo)) p.shoppingLists = salvo;
+      } catch (e) {}
+    }
+    return p.shoppingLists;
+  }
+  function salvarListas() {
+    var p = state.currentParticipant;
+    if (!p) return;
+    p.updatedAt = Date.now(); saveState();
+    try { localStorage.setItem("PORTAL_BR367_LISTAS_" + p.id, JSON.stringify(p.shoppingLists || [])); } catch (e) {}
+    if (window.syncParticipantRecord) syncParticipantRecord(p);
+  }
+  function acharLista(id) { return minhasListas().find(function (l) { return l.id === id; }); }
+  window.portalUseListTemplate = function (chave) {
+    var modelo = MODELOS_LISTA[chave];
+    if (!modelo || !state.currentParticipant) return;
+    var lista = { id: "lista-" + Date.now(), title: modelo[0],
+      items: modelo[1].map(function (nome) { return { name: nome, done: false }; }),
+      createdAt: Date.now() };
+    minhasListas().unshift(lista);
+    listaAbertaId = lista.id;
+    salvarListas(); renderListas();
+    showToast("Lista pronta criada: " + modelo[0] + ". É só marcar o que já comprou.");
+  };
+  window.portalCreateOwnList = function () {
+    if (!state.currentParticipant) return;
+    var nome = prompt("Nome da sua lista:", "Sua lista aqui");
+    if (nome === null) return;
+    var lista = { id: "lista-" + Date.now(), title: (nome || "").trim() || "Sua lista aqui",
+      items: [], createdAt: Date.now() };
+    minhasListas().unshift(lista);
+    listaAbertaId = lista.id;
+    salvarListas(); renderListas();
+  };
+  window.portalOpenList = function (id) { listaAbertaId = id; renderListas(); };
+  window.portalToggleListItem = function (id, i) {
+    var lista = acharLista(id);
+    if (!lista || !lista.items[i]) return;
+    lista.items[i].done = !lista.items[i].done;
+    salvarListas(); renderListas();
+  };
+  window.portalAddListItem = function (id) {
+    var input = $("lista-novo-item");
+    var nome = input ? input.value.trim() : "";
+    var lista = acharLista(id);
+    if (!lista || !nome) { showToast("Escreva o item pra adicionar.", "error"); return; }
+    lista.items.push({ name: nome, done: false });
+    salvarListas(); renderListas();
+    var novo = $("lista-novo-item"); if (novo) novo.focus();
+  };
+  window.portalRemoveListItem = function (id, i) {
+    var lista = acharLista(id);
+    if (!lista) return;
+    lista.items.splice(i, 1);
+    salvarListas(); renderListas();
+  };
+  window.portalUncheckList = function (id) {
+    var lista = acharLista(id);
+    if (!lista) return;
+    lista.items.forEach(function (item) { item.done = false; });
+    salvarListas(); renderListas();
+    showToast("Lista desmarcada pra usar de novo.");
+  };
+  window.portalDeleteList = function (id) {
+    var lista = acharLista(id);
+    if (!lista || !confirm("Apagar a lista \"" + lista.title + "\"?")) return;
+    state.currentParticipant.shoppingLists = minhasListas().filter(function (l) { return l.id !== id; });
+    if (listaAbertaId === id) listaAbertaId = "";
+    salvarListas(); renderListas();
+  };
+  window.portalSendListWhatsApp = function (id) {
+    var lista = acharLista(id);
+    if (!lista) return;
+    var faltam = lista.items.filter(function (item) { return !item.done; });
+    var itens = faltam.length ? faltam : lista.items;
+    if (!itens.length) { showToast("A lista está vazia. Adicione um item primeiro.", "error"); return; }
+    var texto = "Olá! Vim pelo Portal BR-367. Minha lista: " + lista.title + "\n"
+      + itens.map(function (item) { return "- " + item.name; }).join("\n")
+      + "\nPode separar pra mim, por favor?";
+    var numero = String(($("lista-mercado-whatsapp") || {}).value || "").replace(/\D/g, "");
+    if (numero && numero.length < 10) { showToast("Confira o WhatsApp do mercado com DDD, ou deixe vazio pra escolher o contato.", "error"); return; }
+    var url = numero
+      ? "https://wa.me/" + (numero.startsWith("55") ? numero : "55" + numero) + "?text=" + encodeURIComponent(texto)
+      : "https://wa.me/?text=" + encodeURIComponent(texto);
+    window.open(url, "_blank", "noopener");
+  };
+  function telaListas() {
+    var tela = $("minhas-listas-tela");
+    if (!tela) {
+      tela = document.createElement("div");
+      tela.id = "minhas-listas-tela";
+      tela.className = "fixed inset-0 z-[60] hidden bg-sand-50 overflow-y-auto";
+      tela.innerHTML = '<div class="max-w-3xl mx-auto px-4 sm:px-6 py-5 space-y-4">'
+        + '<div class="flex items-center gap-3">'
+        + '<button type="button" onclick="portalFecharListas()" class="px-4 py-2.5 rounded-xl bg-charcoal-900 text-white text-xs font-extrabold">← Voltar</button>'
+        + '<h2 class="font-display text-xl sm:text-2xl font-extrabold text-charcoal-900">🛒 Minhas Listas</h2></div>'
+        + '<div id="minhas-listas-corpo" class="text-xs"></div></div>';
+      document.body.appendChild(tela);
+    }
+    return tela;
+  }
+  window.portalFecharListas = function () {
+    var tela = $("minhas-listas-tela");
+    if (tela) tela.classList.add("hidden");
+    document.body.style.overflow = "";
+  };
+  window.portalAbrirListas = function () {
+    if (!state.currentParticipant) {
+      showToast("Só quem tem cadastro usa Minhas Listas. Crie sua conta grátis ou entre.", "error");
+      if (window.openParticipantGate) openParticipantGate();
+      return;
+    }
+    var tela = telaListas();
+    tela.classList.remove("hidden");
+    tela.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+    renderListas();
+  };
+  function renderListas() {
+    var body = $("minhas-listas-corpo");
+    var p = state.currentParticipant;
+    if (!body || !p) return;
+    var listas = minhasListas();
+    var aberta = acharLista(listaAbertaId) || listas[0] || null;
+    if (aberta) listaAbertaId = aberta.id;
+    var modelos = Object.keys(MODELOS_LISTA).map(function (chave) {
+      return '<button type="button" onclick="portalUseListTemplate(\'' + chave + '\')" class="px-3.5 py-2.5 rounded-xl bg-white border border-sand-300 font-bold text-left">'
+        + esc2(MODELOS_LISTA[chave][0]) + '<span class="block text-[10px] font-semibold text-charcoal-800/65">'
+        + MODELOS_LISTA[chave][1].length + " itens prontos</span></button>";
+    }).join("");
+    var minhas = listas.length ? listas.map(function (lista) {
+      var feitos = lista.items.filter(function (item) { return item.done; }).length;
+      return '<button type="button" onclick="portalOpenList(\'' + esc2(lista.id) + '\')" class="px-3.5 py-2.5 rounded-xl font-bold text-left '
+        + (aberta && lista.id === aberta.id ? "bg-terracotta-500 text-white" : "bg-sand-50 border border-sand-300") + '">'
+        + esc2(lista.title) + '<span class="block text-[10px] font-semibold opacity-75">'
+        + feitos + " de " + lista.items.length + " comprados</span></button>";
+    }).join("") : '<p class="text-charcoal-800/70">Você ainda não tem lista. Toque num modelo pronto ou em <strong>Sua lista aqui</strong>.</p>';
+    var detalhe = "";
+    if (aberta) {
+      var feitos2 = aberta.items.filter(function (item) { return item.done; }).length;
+      detalhe = '<div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 space-y-3">'
+        + '<div class="flex flex-wrap items-center justify-between gap-2"><h4 class="font-display font-extrabold text-base">'
+        + esc2(aberta.title) + '</h4><span class="font-bold text-charcoal-800/70">'
+        + feitos2 + " de " + aberta.items.length + " comprados</span></div>"
+        + '<div class="space-y-1.5">' + (aberta.items.length ? aberta.items.map(function (item, i) {
+            return '<div class="flex items-center gap-2 bg-white border border-sand-200 rounded-xl px-3 py-2">'
+              + '<label class="flex items-center gap-2.5 flex-1 cursor-pointer font-semibold">'
+              + '<input type="checkbox" ' + (item.done ? "checked" : "")
+              + ' onchange="portalToggleListItem(\'' + esc2(aberta.id) + '\',' + i + ')" class="w-5 h-5 shrink-0" />'
+              + '<span class="' + (item.done ? "line-through text-charcoal-800/50" : "") + '">' + esc2(item.name) + "</span></label>"
+              + '<button type="button" onclick="portalRemoveListItem(\'' + esc2(aberta.id) + '\',' + i
+              + ')" class="text-red-700 font-extrabold px-1" aria-label="Tirar item">✕</button></div>';
+          }).join("") : '<p class="text-charcoal-800/70">Lista vazia. Adicione o primeiro item aqui embaixo.</p>') + "</div>"
+        + '<div class="flex gap-2"><input autocomplete="off" type="text" id="lista-novo-item" placeholder="Adicionar item..." '
+        + 'onkeydown="if(event.key===\'Enter\')portalAddListItem(\'' + esc2(aberta.id) + '\')" '
+        + 'class="flex-1 px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />'
+        + '<button type="button" onclick="portalAddListItem(\'' + esc2(aberta.id) + '\')" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white font-bold">Adicionar</button></div>'
+        + '<div class="flex gap-2"><input autocomplete="off" type="tel" inputmode="tel" id="lista-mercado-whatsapp" placeholder="WhatsApp do mercado (com DDD)" '
+        + 'class="flex-1 px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />'
+        + '<button type="button" onclick="portalSendListWhatsApp(\'' + esc2(aberta.id) + '\')" class="px-4 py-2.5 rounded-xl bg-emerald-700 text-white font-bold">Mandar no WhatsApp</button></div>'
+        + '<p class="text-[11px] text-charcoal-800/70">Manda só o que ainda falta comprar. Sem número, abre o WhatsApp pra você escolher o contato.</p>'
+        + '<div class="flex flex-wrap gap-2">'
+        + '<button type="button" onclick="portalUncheckList(\'' + esc2(aberta.id) + '\')" class="px-3.5 py-2 rounded-xl bg-white border border-sand-300 font-bold">Desmarcar tudo pra usar de novo</button>'
+        + '<button type="button" onclick="portalDeleteList(\'' + esc2(aberta.id) + '\')" class="px-3.5 py-2 rounded-xl bg-white border border-red-300 text-red-700 font-bold">Apagar lista</button></div></div>';
+    }
+    body.innerHTML = '<div class="space-y-4">'
+      + '<div><h4 class="font-display font-extrabold text-base">🛒 Minhas Listas</h4>'
+      + '<p class="text-[11px] text-charcoal-800/70">Lista pronta pra usar e marcar o que já comprou. Fica salva na sua conta e neste aparelho, funciona sem internet depois de abrir. <strong>Só você vê: ninguém mais vê sua lista.</strong></p></div>'
+      + '<div class="space-y-2"><h5 class="font-display font-bold text-sm">Listas prontas, com tudo incluso</h5>'
+      + '<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">' + modelos
+      + '<button type="button" onclick="portalCreateOwnList()" class="px-3.5 py-2.5 rounded-xl bg-charcoal-900 text-white font-bold text-left">✏️ Sua lista aqui'
+      + '<span class="block text-[10px] font-semibold opacity-75">Criar a sua do zero</span></button></div></div>'
+      + '<div class="space-y-2"><h5 class="font-display font-bold text-sm">Suas listas</h5>'
+      + '<div class="flex flex-wrap gap-2">' + minhas + "</div></div>"
+      + detalhe + "</div>";
+  }
+  window.portalRenderListas = renderListas;
+  var prevTabListas = window.switchParticipantTab;
+  if (prevTabListas) window.switchParticipantTab = function (tab) {
+    if (tab === "listas") {
+      document.querySelectorAll(".part-tab-btn").forEach(function (b) {
+        b.className = "part-tab-btn px-3 py-1.5 rounded-xl "
+          + (b.dataset.ptab === "listas" ? "bg-terracotta-500 text-white" : "bg-white text-charcoal-800");
+      });
+      if (!state.currentParticipant) {
+        showToast("Só quem tem cadastro usa Minhas Listas. Crie sua conta grátis ou entre.", "error");
+        if (window.openParticipantGate) openParticipantGate();
+        return;
+      }
+      window.portalAbrirListas();
+      return;
+    }
+    return prevTabListas(tab);
+  };
+  /* ---------- Meu Dia: privado, so com cadastro ---------- */
+  function dadosMeuDia(campo) {
+    var p = state.currentParticipant;
+    if (!p) return [];
+    if (!Array.isArray(p[campo])) {
+      p[campo] = [];
+      try {
+        var salvo = JSON.parse(localStorage.getItem("PORTAL_BR367_" + campo + "_" + p.id) || "[]");
+        if (Array.isArray(salvo)) p[campo] = salvo;
+      } catch (e) {}
+    }
+    return p[campo];
+  }
+  function salvarMeuDia(campo) {
+    var p = state.currentParticipant;
+    if (!p) return;
+    p.updatedAt = Date.now(); saveState();
+    try { localStorage.setItem("PORTAL_BR367_" + campo + "_" + p.id, JSON.stringify(p[campo] || [])); } catch (e) {}
+    if (window.syncParticipantRecord) syncParticipantRecord(p);
+  }
+  window.portalIsFavorite = function (kind, id) {
+    return dadosMeuDia("favorites").some(function (f) { return f.kind === kind && String(f.id) === String(id); });
+  };
+  window.portalToggleFavorite = function (kind, id, title) {
+    var p = state.currentParticipant;
+    if (!p) {
+      showToast("Só quem tem cadastro guarda favorito. Crie sua conta grátis ou entre.", "error");
+      if (window.openParticipantGate) openParticipantGate();
+      return;
+    }
+    var favs = dadosMeuDia("favorites");
+    var i = favs.findIndex(function (f) { return f.kind === kind && String(f.id) === String(id); });
+    if (i >= 0) { favs.splice(i, 1); showToast("Tirado dos favoritos."); }
+    else {
+      favs.unshift({ kind: kind, id: id, title: title || "Guardado", city: state.selectedCity, at: Date.now() });
+      showToast("Guardado nos seus favoritos ⭐ Só você vê.");
+    }
+    salvarMeuDia("favorites");
+    if (typeof renderDirectorySection === "function") renderDirectorySection();
+    if (typeof renderAdsSection === "function") renderAdsSection();
+    renderMeuDia();
+  };
+  window.portalAddBill = function () {
+    var nome = ($("meudia-conta-nome") || {}).value || "";
+    var dia = ($("meudia-conta-dia") || {}).value || "";
+    var valor = ($("meudia-conta-valor") || {}).value || "";
+    if (!nome.trim() || !dia) { showToast("Escreva a conta e o dia que vence.", "error"); return; }
+    dadosMeuDia("billReminders").push({ id: "conta-" + Date.now(), name: nome.trim(), due: dia, value: valor, paid: false });
+    salvarMeuDia("billReminders"); renderMeuDia();
+    showToast("Lembrete guardado. Só você vê.");
+  };
+  window.portalToggleBillPaid = function (id) {
+    var conta = dadosMeuDia("billReminders").find(function (c) { return c.id === id; });
+    if (!conta) return;
+    conta.paid = !conta.paid;
+    salvarMeuDia("billReminders"); renderMeuDia();
+  };
+  window.portalDeleteBill = function (id) {
+    state.currentParticipant.billReminders = dadosMeuDia("billReminders").filter(function (c) { return c.id !== id; });
+    salvarMeuDia("billReminders"); renderMeuDia();
+  };
+  window.portalAddTrip = function () {
+    var tipo = ($("meudia-viagem-tipo") || {}).value || "Ônibus";
+    var de = ($("meudia-viagem-de") || {}).value || "";
+    var para = ($("meudia-viagem-para") || {}).value || "";
+    var quando = ($("meudia-viagem-quando") || {}).value || "";
+    if (!de.trim() || !para.trim() || !quando.trim()) {
+      showToast("Escreva de onde sai, pra onde vai e o dia/hora.", "error"); return;
+    }
+    dadosMeuDia("savedTrips").unshift({ id: "viagem-" + Date.now(), kind: tipo,
+      from: de.trim(), to: para.trim(), when: quando.trim() });
+    salvarMeuDia("savedTrips"); renderMeuDia();
+    showToast(tipo + " salvo no seu perfil. Só você vê.");
+  };
+  window.portalDeleteTrip = function (id) {
+    state.currentParticipant.savedTrips = dadosMeuDia("savedTrips").filter(function (v) { return v.id !== id; });
+    salvarMeuDia("savedTrips"); renderMeuDia();
+  };
+  function ehEmpresaMeuDia() {
+    var p = state.currentParticipant;
+    return !!(p && (p.commercialName || (window.portalIsCompanyAccount && portalIsCompanyAccount(p))));
+  }
+  window.portalAddStoreNote = function () {
+    if (!ehEmpresaMeuDia()) { showToast("Caderno da loja é só pra empresa cadastrada.", "error"); return; }
+    var tipo = ($("meudia-loja-tipo") || {}).value || "Fiado";
+    var cliente = ($("meudia-loja-cliente") || {}).value || "";
+    var detalhe = ($("meudia-loja-detalhe") || {}).value || "";
+    var valor = ($("meudia-loja-valor") || {}).value || "";
+    var dia = ($("meudia-loja-dia") || {}).value || "";
+    if (!cliente.trim() || !detalhe.trim()) {
+      showToast("Escreva o cliente e o que anotar.", "error"); return;
+    }
+    dadosMeuDia("storeNotes").unshift({ id: "nota-" + Date.now(), kind: tipo,
+      client: cliente.trim(), detail: detalhe.trim(), value: valor, due: dia, done: false, ready: false, at: Date.now() });
+    salvarMeuDia("storeNotes"); renderMeuDia();
+    showToast("Anotado no caderno da loja. Ninguém mais vê.");
+  };
+  window.portalToggleStoreNote = function (id) {
+    var nota = dadosMeuDia("storeNotes").find(function (n) { return n.id === id; });
+    if (!nota) return;
+    nota.done = !nota.done;
+    salvarMeuDia("storeNotes"); renderMeuDia();
+  };
+  window.portalDeleteStoreNote = function (id) {
+    state.currentParticipant.storeNotes = dadosMeuDia("storeNotes").filter(function (n) { return n.id !== id; });
+    salvarMeuDia("storeNotes"); renderMeuDia();
+  };
+  window.portalOpenFavorite = function (kind, id) {
+    window.portalFecharMeuDia();
+    if (kind === "loja" && window.portalOpenCompanyProfile) { portalOpenCompanyProfile(id); return; }
+    window.portalAbrirTelaPropria(kind === "vaga" ? "emprego" : "classificados");
+    setTimeout(function () {
+      var card = $("ad-card-" + id);
+      if (card) card.scrollIntoView({ behavior: "smooth" });
+    }, 350);
+  };
+  window.portalCalcTroco = function () {
+    var preco = parseFloat(String(($("meudia-calc-preco") || {}).value || "").replace(",", "."));
+    var desconto = parseFloat(String(($("meudia-calc-desconto") || {}).value || "0").replace(",", "."));
+    var pago = parseFloat(String(($("meudia-calc-pago") || {}).value || "").replace(",", "."));
+    var saida = $("meudia-calc-resultado");
+    if (!saida) return;
+    if (isNaN(preco) || preco < 0) { saida.textContent = "Escreva o preço pra calcular."; return; }
+    var final = preco * (1 - (isNaN(desconto) ? 0 : desconto) / 100);
+    var texto = "Preço final: R$ " + final.toFixed(2).replace(".", ",");
+    if (!isNaN(pago) && pago > 0)
+      texto += pago >= final
+        ? " • Troco: R$ " + (pago - final).toFixed(2).replace(".", ",")
+        : " • Falta: R$ " + (final - pago).toFixed(2).replace(".", ",");
+    saida.textContent = texto;
+  };
+  window.portalAddAppointment = function () {
+    var nome = ($("meudia-comp-nome") || {}).value || "";
+    var dia = ($("meudia-comp-dia") || {}).value || "";
+    var hora = ($("meudia-comp-hora") || {}).value || "";
+    var onde = ($("meudia-comp-onde") || {}).value || "";
+    if (!nome.trim() || !dia) { showToast("Escreva o compromisso e o dia.", "error"); return; }
+    dadosMeuDia("appointments").push({ id: "comp-" + Date.now(), name: nome.trim(),
+      due: dia, time: hora, where: onde.trim(), done: false });
+    salvarMeuDia("appointments"); renderMeuDia();
+    showToast("Compromisso guardado. Só você vê.");
+  };
+  window.portalToggleAppointment = function (id) {
+    var c = dadosMeuDia("appointments").find(function (x) { return x.id === id; });
+    if (!c) return;
+    c.done = !c.done;
+    salvarMeuDia("appointments"); renderMeuDia();
+  };
+  window.portalDeleteAppointment = function (id) {
+    state.currentParticipant.appointments = dadosMeuDia("appointments").filter(function (x) { return x.id !== id; });
+    salvarMeuDia("appointments"); renderMeuDia();
+  };
+  window.portalAddRecipe = function () {
+    var nome = ($("meudia-receita-nome") || {}).value || "";
+    var texto = ($("meudia-receita-texto") || {}).value || "";
+    if (!nome.trim()) { showToast("Escreva o nome da receita.", "error"); return; }
+    dadosMeuDia("favoriteRecipes").unshift({ id: "receita-" + Date.now(),
+      name: nome.trim(), text: texto.trim() });
+    salvarMeuDia("favoriteRecipes"); renderMeuDia();
+    showToast("Receita guardada ⭐ Só você vê.");
+  };
+  window.portalDeleteRecipe = function (id) {
+    state.currentParticipant.favoriteRecipes = dadosMeuDia("favoriteRecipes").filter(function (r) { return r.id !== id; });
+    salvarMeuDia("favoriteRecipes"); renderMeuDia();
+  };
+  window.portalSaveRecipeOfDay = function () {
+    if (!state.currentParticipant) {
+      showToast("Só quem tem cadastro guarda receita. Crie sua conta grátis ou entre.", "error");
+      if (window.openParticipantGate) openParticipantGate();
+      return;
+    }
+    var titulo = ($("receita-dia-titulo") || {}).textContent || "Receita do dia";
+    var texto = ($("receita-dia-texto") || {}).textContent || "";
+    if (dadosMeuDia("favoriteRecipes").some(function (r) { return r.name === titulo.trim(); })) {
+      showToast("Essa receita já tá guardada."); return;
+    }
+    dadosMeuDia("favoriteRecipes").unshift({ id: "receita-" + Date.now(),
+      name: titulo.trim(), text: texto.trim() });
+    salvarMeuDia("favoriteRecipes");
+    showToast("Receita guardada no Meu Dia ⭐");
+  };
+  window.portalAddPurchase = function () {
+    var nome = ($("meudia-compra-nome") || {}).value || "";
+    var valor = ($("meudia-compra-valor") || {}).value || "";
+    if (!nome.trim()) { showToast("Escreva o que você comprou.", "error"); return; }
+    dadosMeuDia("purchaseHistory").unshift({ id: "compra-" + Date.now(),
+      name: nome.trim(), value: valor, at: Date.now() });
+    salvarMeuDia("purchaseHistory"); renderMeuDia();
+  };
+  window.portalDeletePurchase = function (id) {
+    state.currentParticipant.purchaseHistory = dadosMeuDia("purchaseHistory").filter(function (c) { return c.id !== id; });
+    salvarMeuDia("purchaseHistory"); renderMeuDia();
+  };
+  /* Pedido pelo Portal entra sozinho no historico privado */
+  var prevOrderAd = window.portalOrderAd;
+  if (prevOrderAd) window.portalOrderAd = function (adId, tipo) {
+    var r = prevOrderAd(adId, tipo);
+    var p = state.currentParticipant;
+    var ad = (state.ads || []).find(function (a) { return a.id === adId; });
+    if (p && ad && tipo === "pedido") {
+      dadosMeuDia("purchaseHistory").unshift({ id: "compra-" + Date.now(),
+        name: ad.title, value: ad.price ? String(ad.price) : "", at: Date.now() });
+      salvarMeuDia("purchaseHistory");
+    }
+    return r;
+  };
+  window.portalStoreNoteReady = function (id) {
+    var nota = dadosMeuDia("storeNotes").find(function (n) { return n.id === id; });
+    if (!nota) return;
+    nota.ready = true;
+    salvarMeuDia("storeNotes");
+    var p = state.currentParticipant;
+    var enviados = 0;
+    if (window.portalQueueNotification)
+      enviados = portalQueueNotification({ profileId: "company-" + p.id, type: "sino",
+        city: state.selectedCity, title: "Sua encomenda tá pronta!",
+        detail: (p.commercialName || "A loja") + " avisou que sua encomenda ficou pronta." });
+    renderMeuDia();
+    showToast(enviados
+      ? "Encomenda pronta: aviso mandado pra quem segue sua loja e marcou o sininho."
+      : "Encomenda marcada pronta. Aviso só vai pra quem segue sua loja e marcou o sininho — ninguém marcado ainda.");
+  };
+  function telaMeuDia() {
+    var tela = $("meu-dia-tela");
+    if (!tela) {
+      tela = document.createElement("div");
+      tela.id = "meu-dia-tela";
+      tela.className = "fixed inset-0 z-[60] hidden bg-sand-50 overflow-y-auto";
+      tela.innerHTML = '<div class="max-w-3xl mx-auto px-4 sm:px-6 py-5 space-y-4">'
+        + '<div class="flex items-center gap-3">'
+        + '<button type="button" onclick="portalFecharMeuDia()" class="px-4 py-2.5 rounded-xl bg-charcoal-900 text-white text-xs font-extrabold">← Voltar</button>'
+        + '<h2 class="font-display text-xl sm:text-2xl font-extrabold text-charcoal-900">⭐ Meu Dia</h2></div>'
+        + '<p class="text-xs text-charcoal-800/75">Tudo aqui é <strong>privado: só você vê</strong>. Fica salvo na sua conta e neste aparelho.</p>'
+        + '<div id="meu-dia-corpo" class="text-xs space-y-4"></div></div>';
+      document.body.appendChild(tela);
+    }
+    return tela;
+  }
+  window.portalFecharMeuDia = function () {
+    var tela = $("meu-dia-tela");
+    if (tela) tela.classList.add("hidden");
+    document.body.style.overflow = "";
+  };
+  window.portalAbrirMeuDia = function () {
+    if (!state.currentParticipant) {
+      showToast("Só quem tem cadastro usa o Meu Dia. Crie sua conta grátis ou entre.", "error");
+      if (window.openParticipantGate) openParticipantGate();
+      return;
+    }
+    var tela = telaMeuDia();
+    tela.classList.remove("hidden");
+    tela.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+    renderMeuDia();
+  };
+  function renderMeuDia() {
+    var body = $("meu-dia-corpo");
+    var p = state.currentParticipant;
+    if (!body || !p) return;
+    var hoje = hojeSP2();
+    var contas = dadosMeuDia("billReminders").slice().sort(function (a, b) {
+      return String(a.due).localeCompare(String(b.due));
+    });
+    var favs = dadosMeuDia("favorites");
+    var viagens = dadosMeuDia("savedTrips");
+    var notas = dadosMeuDia("storeNotes");
+    var rotuloFav = { loja: "🏪 Loja", oferta: "🏷️ Oferta", vaga: "💼 Vaga", anuncio: "🛍️ Anúncio" };
+    body.innerHTML =
+      '<div class="p-4 rounded-2xl bg-white border border-sand-300 space-y-3">'
+      + '<h3 class="font-display font-extrabold text-base">🛒 Lista de compra</h3>'
+      + '<p class="text-charcoal-800/75">Lista pronta pra marcar e mandar pro mercado no WhatsApp.</p>'
+      + '<button type="button" onclick="portalFecharMeuDia();portalAbrirListas()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white font-bold">Abrir Minhas Listas</button></div>'
+      + '<div class="p-4 rounded-2xl bg-white border border-sand-300 space-y-3">'
+      + '<h3 class="font-display font-extrabold text-base">🧾 Conta vencendo</h3>'
+      + '<p class="text-charcoal-800/75">Lembrete privado, só pra você. Ninguém mais vê suas contas.</p>'
+      + (contas.length ? contas.map(function (c) {
+          var dias = Math.round((Date.parse(c.due + "T12:00:00-03:00") - Date.parse(hoje + "T12:00:00-03:00")) / 864e5);
+          var aviso = c.paid ? "Paga ✓" : dias < 0 ? "Venceu há " + Math.abs(dias) + " dia(s)"
+            : dias === 0 ? "Vence hoje!" : dias === 1 ? "Vence amanhã" : "Vence em " + dias + " dias";
+          return '<div class="flex flex-wrap items-center gap-2 bg-sand-50 border border-sand-200 rounded-xl px-3 py-2">'
+            + '<span class="flex-1 font-semibold ' + (c.paid ? "line-through text-charcoal-800/50" : "") + '">'
+            + esc2(c.name) + (c.value ? " • R$ " + esc2(c.value) : "") + " • "
+            + String(c.due).split("-").reverse().join("/") + '</span>'
+            + '<span class="font-extrabold ' + (!c.paid && dias <= 1 ? "text-red-700" : "text-charcoal-800/70") + '">' + aviso + "</span>"
+            + '<button type="button" onclick="portalToggleBillPaid(\'' + esc2(c.id) + '\')" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-bold">'
+            + (c.paid ? "Desmarcar" : "Marcar paga") + "</button>"
+            + '<button type="button" onclick="portalDeleteBill(\'' + esc2(c.id) + '\')" class="text-red-700 font-extrabold px-1" aria-label="Apagar lembrete">✕</button></div>';
+        }).join("") : '<p class="text-charcoal-800/70">Nenhuma conta anotada ainda.</p>')
+      + '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">'
+      + '<input autocomplete="off" type="text" id="meudia-conta-nome" placeholder="Conta. Ex: luz, aluguel" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />'
+      + '<input autocomplete="off" type="date" id="meudia-conta-dia" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />'
+      + '<input autocomplete="off" type="text" inputmode="decimal" id="meudia-conta-valor" placeholder="Valor (se souber)" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>'
+      + '<button type="button" onclick="portalAddBill()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white font-bold">Guardar lembrete</button></div>'
+      + '<div class="p-4 rounded-2xl bg-white border border-sand-300 space-y-3">'
+      + '<h3 class="font-display font-extrabold text-base">⭐ Favoritos guardados</h3>'
+      + (favs.length ? favs.map(function (f) {
+          return '<div class="flex flex-wrap items-center gap-2 bg-sand-50 border border-sand-200 rounded-xl px-3 py-2">'
+            + '<span class="flex-1 font-semibold">' + esc2(rotuloFav[f.kind] || "⭐") + " • " + esc2(f.title)
+            + (f.city ? " • " + esc2(f.city) : "") + "</span>"
+            + '<button type="button" onclick="portalOpenFavorite(\'' + esc2(f.kind) + '\',\'' + esc2(f.id) + '\')" class="px-3 py-1.5 rounded-lg bg-charcoal-900 text-white font-bold">Abrir</button>'
+            + '<button type="button" onclick="portalToggleFavorite(\'' + esc2(f.kind) + '\',\'' + esc2(f.id) + '\',\'\')" class="text-red-700 font-extrabold px-1" aria-label="Tirar favorito">✕</button></div>';
+        }).join("") : '<p class="text-charcoal-800/70">Nada guardado ainda. Toque em ☆ Guardar numa loja, oferta ou vaga.</p>')
+      + "</div>"
+      + '<div class="p-4 rounded-2xl bg-white border border-sand-300 space-y-3">'
+      + '<h3 class="font-display font-extrabold text-base">🚌 Ônibus e carona salvos</h3>'
+      + (viagens.length ? viagens.map(function (v) {
+          return '<div class="flex flex-wrap items-center gap-2 bg-sand-50 border border-sand-200 rounded-xl px-3 py-2">'
+            + '<span class="flex-1 font-semibold">' + (v.kind === "Carona" ? "🚗" : "🚌") + " " + esc2(v.kind)
+            + ": " + esc2(v.from) + " → " + esc2(v.to) + " • " + esc2(v.when) + "</span>"
+            + '<button type="button" onclick="portalDeleteTrip(\'' + esc2(v.id) + '\')" class="text-red-700 font-extrabold px-1" aria-label="Apagar salvo">✕</button></div>';
+        }).join("") : '<p class="text-charcoal-800/70">Nenhum horário salvo ainda.</p>')
+      + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">'
+      + '<select id="meudia-viagem-tipo" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"><option>Ônibus</option><option>Carona</option></select>'
+      + '<input autocomplete="off" type="text" id="meudia-viagem-quando" placeholder="Dia e hora. Ex: segunda, 6h" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />'
+      + '<input autocomplete="off" type="text" id="meudia-viagem-de" placeholder="Sai de onde?" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />'
+      + '<input autocomplete="off" type="text" id="meudia-viagem-para" placeholder="Vai pra onde?" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>'
+      + '<button type="button" onclick="portalAddTrip()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white font-bold">Salvar no meu perfil</button></div>'
+      + '<div class="p-4 rounded-2xl bg-white border border-sand-300 space-y-3">'
+      + '<h3 class="font-display font-extrabold text-base">🧮 Calculadora de troco e desconto</h3>'
+      + '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">'
+      + '<input autocomplete="off" type="text" inputmode="decimal" id="meudia-calc-preco" placeholder="Preço. Ex: 50" oninput="portalCalcTroco()" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />'
+      + '<input autocomplete="off" type="text" inputmode="decimal" id="meudia-calc-desconto" placeholder="Desconto %. Ex: 10" oninput="portalCalcTroco()" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />'
+      + '<input autocomplete="off" type="text" inputmode="decimal" id="meudia-calc-pago" placeholder="Cliente pagou. Ex: 100" oninput="portalCalcTroco()" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>'
+      + '<p id="meudia-calc-resultado" class="font-display font-extrabold text-base text-terracotta-700">Escreva o preço pra calcular.</p></div>'
+      + '<div class="p-4 rounded-2xl bg-white border border-sand-300 space-y-3">'
+      + '<h3 class="font-display font-extrabold text-base">📅 Consulta e compromisso</h3>'
+      + '<p class="text-charcoal-800/75">Privado, só pra você lembrar.</p>'
+      + (dadosMeuDia("appointments").length ? dadosMeuDia("appointments").slice().sort(function (a, b) {
+          return String(a.due).localeCompare(String(b.due));
+        }).map(function (c) {
+          return '<div class="flex flex-wrap items-center gap-2 bg-sand-50 border border-sand-200 rounded-xl px-3 py-2">'
+            + '<span class="flex-1 font-semibold ' + (c.done ? "line-through text-charcoal-800/50" : "") + '">'
+            + esc2(c.name) + " • " + String(c.due).split("-").reverse().join("/")
+            + (c.time ? " às " + esc2(c.time) : "") + (c.where ? " • " + esc2(c.where) : "") + "</span>"
+            + '<button type="button" onclick="portalToggleAppointment(\'' + esc2(c.id) + '\')" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-bold">'
+            + (c.done ? "Desmarcar" : "Já fui") + "</button>"
+            + '<button type="button" onclick="portalDeleteAppointment(\'' + esc2(c.id) + '\')" class="text-red-700 font-extrabold px-1" aria-label="Apagar compromisso">✕</button></div>';
+        }).join("") : '<p class="text-charcoal-800/70">Nenhum compromisso anotado ainda.</p>')
+      + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">'
+      + '<input autocomplete="off" type="text" id="meudia-comp-nome" placeholder="Consulta ou compromisso" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />'
+      + '<input autocomplete="off" type="text" id="meudia-comp-onde" placeholder="Onde é?" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />'
+      + '<input autocomplete="off" type="date" id="meudia-comp-dia" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />'
+      + '<input autocomplete="off" type="time" id="meudia-comp-hora" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>'
+      + '<button type="button" onclick="portalAddAppointment()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white font-bold">Guardar compromisso</button></div>'
+      + '<div class="p-4 rounded-2xl bg-white border border-sand-300 space-y-3">'
+      + '<h3 class="font-display font-extrabold text-base">🍲 Receitas guardadas</h3>'
+      + (dadosMeuDia("favoriteRecipes").length ? dadosMeuDia("favoriteRecipes").map(function (r) {
+          return '<div class="bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 space-y-1">'
+            + '<div class="flex items-center gap-2"><span class="flex-1 font-bold">⭐ ' + esc2(r.name) + "</span>"
+            + '<button type="button" onclick="portalDeleteRecipe(\'' + esc2(r.id) + '\')" class="text-red-700 font-extrabold px-1" aria-label="Apagar receita">✕</button></div>'
+            + (r.text ? '<p class="text-charcoal-800/80">' + esc2(r.text) + "</p>" : "") + "</div>";
+        }).join("") : '<p class="text-charcoal-800/70">Nenhuma receita guardada ainda. Na Receita do dia, toque em Guardar receita.</p>')
+      + '<input autocomplete="off" type="text" id="meudia-receita-nome" placeholder="Nome da receita" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />'
+      + '<textarea autocomplete="off" id="meudia-receita-texto" rows="2" placeholder="Ingredientes e modo de fazer" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></textarea>'
+      + '<button type="button" onclick="portalAddRecipe()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white font-bold">Guardar receita</button></div>'
+      + '<div class="p-4 rounded-2xl bg-white border border-sand-300 space-y-3">'
+      + '<h3 class="font-display font-extrabold text-base">🧾 O que comprei pelo Portal</h3>'
+      + '<p class="text-charcoal-800/75">Histórico privado. Pedido feito pelo Portal entra aqui sozinho.</p>'
+      + (dadosMeuDia("purchaseHistory").length ? dadosMeuDia("purchaseHistory").map(function (c) {
+          return '<div class="flex flex-wrap items-center gap-2 bg-sand-50 border border-sand-200 rounded-xl px-3 py-2">'
+            + '<span class="flex-1 font-semibold">' + esc2(c.name)
+            + (c.value ? " • R$ " + esc2(c.value) : "")
+            + " • " + new Date(Number(c.at)).toLocaleDateString("pt-BR") + "</span>"
+            + '<button type="button" onclick="portalDeletePurchase(\'' + esc2(c.id) + '\')" class="text-red-700 font-extrabold px-1" aria-label="Apagar do histórico">✕</button></div>';
+        }).join("") : '<p class="text-charcoal-800/70">Nada no histórico ainda.</p>')
+      + '<div class="flex gap-2"><input autocomplete="off" type="text" id="meudia-compra-nome" placeholder="O que comprou?" class="flex-1 px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />'
+      + '<input autocomplete="off" type="text" inputmode="decimal" id="meudia-compra-valor" placeholder="Valor" class="w-28 px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />'
+      + '<button type="button" onclick="portalAddPurchase()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white font-bold">Anotar</button></div></div>'
+      + '<div class="p-4 rounded-2xl bg-white border border-sand-300 space-y-3">'
+      + '<h3 class="font-display font-extrabold text-base">📒 Caderno da loja — fiado e encomenda</h3>'
+      + (ehEmpresaMeuDia()
+        ? '<p class="text-charcoal-800/75">Privado da sua empresa: <strong>ninguém vê quem deve</strong>, nem o cliente de outro.</p>'
+          + (notas.length ? notas.map(function (n) {
+              return '<div class="flex flex-wrap items-center gap-2 bg-sand-50 border border-sand-200 rounded-xl px-3 py-2">'
+                + '<span class="flex-1 font-semibold ' + (n.done ? "line-through text-charcoal-800/50" : "") + '">'
+                + (n.kind === "Encomenda" ? "📦 Encomenda" : "📒 Fiado") + " • " + esc2(n.client)
+                + " • " + esc2(n.detail) + (n.value ? " • R$ " + esc2(n.value) : "")
+                + (n.due ? " • Pra " + String(n.due).split("-").reverse().join("/") : "")
+                + (n.ready ? " • ✅ Pronta" : "") + "</span>"
+                + (n.kind === "Encomenda" && !n.done
+                  ? '<button type="button" onclick="portalStoreNoteReady(\'' + esc2(n.id) + '\')" class="px-3 py-1.5 rounded-lg bg-purple-700 text-white font-bold">Avisar que tá pronta</button>' : "")
+                + '<button type="button" onclick="portalToggleStoreNote(\'' + esc2(n.id) + '\')" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-bold">'
+                + (n.done ? "Desmarcar" : n.kind === "Encomenda" ? "Entregue" : "Pago") + "</button>"
+                + '<button type="button" onclick="portalDeleteStoreNote(\'' + esc2(n.id) + '\')" class="text-red-700 font-extrabold px-1" aria-label="Apagar anotação">✕</button></div>';
+            }).join("") : '<p class="text-charcoal-800/70">Nada anotado ainda no caderno.</p>')
+          + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">'
+          + '<select id="meudia-loja-tipo" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"><option>Fiado</option><option>Encomenda</option></select>'
+          + '<input autocomplete="off" type="text" id="meudia-loja-cliente" placeholder="Nome do cliente" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />'
+          + '<input autocomplete="off" type="text" id="meudia-loja-detalhe" placeholder="O que anotar? Ex: compra do mês" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />'
+          + '<input autocomplete="off" type="text" inputmode="decimal" id="meudia-loja-valor" placeholder="Valor (se tiver)" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />'
+          + '<input autocomplete="off" type="date" id="meudia-loja-dia" aria-label="Data da encomenda" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>'
+          + '<button type="button" onclick="portalAddStoreNote()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white font-bold">Anotar no caderno</button>'
+        : '<p class="text-charcoal-800/75">Este caderno é só pra empresa cadastrada anotar fiado e encomenda sem expor ninguém.</p>'
+          + '<button type="button" onclick="portalFecharMeuDia();portalOpenCompanyForm()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white font-bold">Cadastrar minha empresa</button>')
+      + "</div>";
+  }
+  window.portalRenderMeuDia = renderMeuDia;
+  var prevTabMeuDia = window.switchParticipantTab;
+  if (prevTabMeuDia) window.switchParticipantTab = function (tab) {
+    if (tab === "meudia") {
+      document.querySelectorAll(".part-tab-btn").forEach(function (b) {
+        b.className = "part-tab-btn px-3 py-1.5 rounded-xl "
+          + (b.dataset.ptab === "meudia" ? "bg-terracotta-500 text-white" : "bg-white text-charcoal-800");
+      });
+      window.portalAbrirMeuDia();
+      return;
+    }
+    return prevTabMeuDia(tab);
+  };
+  /* Formulario da empresa: marcacoes voltam preenchidas ao editar */
+  var prevOpenCompany = window.portalOpenCompanyForm;
+  if (prevOpenCompany) window.portalOpenCompanyForm = function (targetId) {
+    var r = prevOpenCompany(targetId);
+    var p = targetId ? (state.participants || []).find(function (u) { return u.id === targetId; })
+                     : state.currentParticipant;
+    var cp = (p && p.companyProfile) || {};
+    var marca = function (id, valor) { var el = $(id); if (el) el.checked = !!valor; };
+    var texto = function (id, valor) { var el = $(id); if (el) el.value = valor || ""; };
+    marca("comp-delivers-roca", cp.deliversRoca);
+    texto("comp-roca-where", cp.rocaWhere);
+    marca("comp-fiado", cp.vendeFiado);
+    marca("comp-marmita-almoco", cp.marmitaAlmoco);
+    texto("comp-marmita-bairros", cp.marmitaBairros);
+    texto("comp-hours-festa-dia", cp.hoursFestaDia);
+    texto("comp-hours-festa", cp.hoursFesta);
+    return r;
+  };
+  /* ---------- Notificacao: so minha cidade / vizinhas / escolher ---------- */
+  function escopoNotificacao(p) {
+    return (p && p.notificationScope && p.notificationScope.mode)
+      ? p.notificationScope : { mode: "vizinhas", cities: [] };
+  }
+  window.portalEscopoNotificacao = escopoNotificacao;
+  var prevRecipients = window.portalNotificationRecipients;
+  if (prevRecipients) window.portalNotificationRecipients = function (opts) {
+    opts = opts || {};
+    var lista = prevRecipients(opts);
+    if (opts.profileId) return lista;
+    var cidade = opts.city || state.selectedCity;
+    return lista.filter(function (p) {
+      var escopo = escopoNotificacao(p);
+      if (escopo.mode === "so-minha")
+        return normalizeCity(p.city || "") === normalizeCity(cidade);
+      if (escopo.mode === "escolher")
+        return (escopo.cities || []).some(function (c) {
+          return normalizeCity(c) === normalizeCity(cidade);
+        });
+      return true; /* vizinhas: as que ela segue e marcou o sininho */
+    });
+  };
+  window.portalSalvarEscopoNotificacao = function (mode) {
+    var p = state.currentParticipant;
+    if (!p) return;
+    var cidades = [];
+    if (mode === "escolher") {
+      document.querySelectorAll(".portal-escopo-cidade:checked").forEach(function (el) {
+        cidades.push(el.value);
+      });
+      if (!cidades.length) { showToast("Marque pelo menos uma cidade.", "error"); return; }
+    }
+    p.notificationScope = { mode: mode, cities: cidades };
+    /* Escolher cidade ja segue e marca o sininho dela */
+    if (mode === "escolher" && window.portalToggleFollowBell) {
+      p.notificationFollows = Array.isArray(p.notificationFollows) ? p.notificationFollows : [];
+      cidades.forEach(function (c) {
+        var f = p.notificationFollows.find(function (x) {
+          return x.kind === "cidade" && normalizeCity(x.id) === normalizeCity(c);
+        });
+        if (f) f.bell = true;
+        else p.notificationFollows.push({ kind: "cidade", id: c, name: c, bell: true, since: Date.now() });
+      });
+    }
+    p.updatedAt = Date.now();
+    saveState();
+    if (window.syncParticipantRecord) syncParticipantRecord(p);
+    var caixa = $("portal-escopo-notificacao");
+    if (caixa) caixa.remove();
+    showToast(mode === "so-minha"
+      ? "Pronto: notificação só da sua cidade."
+      : mode === "escolher"
+        ? "Pronto: notificação só das cidades que você escolheu."
+        : "Pronto: notificação da sua cidade e das vizinhas que você segue com o sininho.");
+  };
+  window.portalPerguntarEscopoNotificacao = function () {
+    var p = state.currentParticipant;
+    if (!p) return;
+    var antiga = $("portal-escopo-notificacao");
+    if (antiga) antiga.remove();
+    var cidades = (state.settings && state.settings.cities) || [];
+    var caixa = document.createElement("div");
+    caixa.id = "portal-escopo-notificacao";
+    caixa.setAttribute("role", "dialog");
+    caixa.className = "fixed inset-0 z-[70] bg-black/50 flex items-end sm:items-center justify-center p-3";
+    caixa.innerHTML = '<div class="bg-white rounded-3xl border border-sand-300 shadow-xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 space-y-3 text-xs">'
+      + '<h3 class="font-display font-extrabold text-base text-charcoal-900">🔔 Quer receber notificação só da sua cidade ou das outras cidades vizinhas também?</h3>'
+      + '<p class="text-charcoal-800/75">Vale pra tudo, inclusive aviso de chuva forte e rio cheio. Só recebe quem tem cadastro, segue e marcou o sininho.</p>'
+      + '<button type="button" onclick="portalSalvarEscopoNotificacao(\'so-minha\')" class="w-full px-4 py-3 rounded-xl bg-terracotta-500 text-white font-extrabold text-left">Só minha cidade</button>'
+      + '<button type="button" onclick="portalSalvarEscopoNotificacao(\'vizinhas\')" class="w-full px-4 py-3 rounded-xl bg-emerald-700 text-white font-extrabold text-left">Minha cidade e vizinhas que eu sigo</button>'
+      + '<p class="font-extrabold text-charcoal-900">Ou escolher cidades:</p>'
+      + '<div class="grid grid-cols-2 gap-1.5 max-h-52 overflow-y-auto">'
+      + cidades.map(function (c) {
+          return '<label class="flex items-center gap-1.5 bg-sand-50 border border-sand-200 rounded-lg px-2 py-1.5 font-semibold">'
+            + '<input type="checkbox" class="portal-escopo-cidade" value="' + esc2(c) + '" />' + esc2(c) + "</label>";
+        }).join("")
+      + "</div>"
+      + '<button type="button" onclick="portalSalvarEscopoNotificacao(\'escolher\')" class="w-full px-4 py-3 rounded-xl bg-purple-700 text-white font-extrabold">Usar as cidades que marquei</button>'
+      + '<button type="button" onclick="document.getElementById(\'portal-escopo-notificacao\').remove()" class="w-full px-4 py-2.5 rounded-xl border border-sand-300 font-bold">Agora não</button>'
+      + "</div>";
+    document.body.appendChild(caixa);
+  };
+  /* Ao ativar o sininho de cidade, perguntar o alcance */
+  var prevToggleBell = window.portalToggleFollowBell;
+  if (prevToggleBell) window.portalToggleFollowBell = function (tipo, id, nome) {
+    var p = state.currentParticipant;
+    var antes = p && (p.notificationFollows || []).some(function (f) {
+      return f.kind === tipo && f.bell
+        && (tipo === "cidade" ? normalizeCity(f.id) === normalizeCity(id) : String(f.id) === String(id));
+    });
+    var r = prevToggleBell(tipo, id, nome);
+    var depois = p && (p.notificationFollows || []).some(function (f) {
+      return f.kind === tipo && f.bell
+        && (tipo === "cidade" ? normalizeCity(f.id) === normalizeCity(id) : String(f.id) === String(id));
+    });
+    if (tipo === "cidade" && !antes && depois && !(p.notificationScope && p.notificationScope.mode))
+      setTimeout(window.portalPerguntarEscopoNotificacao, 400);
+    return r;
+  };
+  /* Chuva forte / rio cheio: aviso de tempo e estrada aprovado
+     avisa so quem segue aquela cidade, marcou sininho e escolheu
+     aquela cidade no alcance. */
+  window.portalAvisarChuvaRio = function (ad) {
+    if (!ad) return 0;
+    var texto = String((ad.title || "") + " " + (ad.description || "")).toLowerCase();
+    if (!/(chuva|rio|enchente|alagamento|temporal)/.test(texto)) return 0;
+    if (!window.portalQueueNotification) return 0;
+    return portalQueueNotification({ city: ad.city, type: "sino",
+      title: "🌧️ " + (ad.title || "Aviso de chuva ou rio"),
+      detail: ad.description || "" });
+  };
+  var prevBocaApprove = window.portalBocaApprove;
+  if (prevBocaApprove) window.portalBocaApprove = function (id, status) {
+    var r = prevBocaApprove(id, status);
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (ad && status === "aprovado" && ad.status === "aprovado"
+        && window.portalDiaKindOf && portalDiaKindOf(ad) === "estrada")
+      window.portalAvisarChuvaRio(ad);
+    return r;
+  };
+  /* Guardar a Receita do dia */
+  function botaoGuardarReceita() {
+    var voto = $("receita-dia-voto");
+    if (!voto || $("portal-guardar-receita")) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.id = "portal-guardar-receita";
+    b.className = "px-3 py-1.5 rounded-lg border border-sand-300 bg-white text-xs font-bold";
+    b.textContent = "⭐ Guardar receita";
+    b.onclick = window.portalSaveRecipeOfDay;
+    voto.parentNode.insertBefore(b, voto.nextSibling);
+  }
+  setTimeout(botaoGuardarReceita, 1500);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", juntarAjuda);
+  else juntarAjuda();
+  setTimeout(juntarAjuda, 1200);
+  /* Resumo do dia atualiza quando os dados chegam */
+  setTimeout(function () { try { if (window.renderAdsSection) renderAdsSection(); } catch (e) {} }, 2000);
+  setInterval(juntarAjuda, 60000);
+})();
 </script>
 </body>
 </html>
