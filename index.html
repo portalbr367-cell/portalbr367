@@ -4035,14 +4035,14 @@
       <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">🛠️ Serviços e Empresas</span>
+            <!-- TITULO-SEM-REPETIR-19-12 -->
             <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">
               🛠️ Serviços e Empresas — <span class="city-name-label text-terracotta-600">Turmalina-MG</span>
             </h2>
             <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Empresa, comércio, prestador de serviços, autônomo, MEI e profissional liberal da cidade e do Vale. Toque em <strong>Cadastrar minha empresa ou serviço</strong> para entrar.</p>
           </div>
           <div class="flex flex-wrap gap-1.5 text-xs font-bold" id="directory-tabs-bar">
-            <button type="button" onclick="switchDirectoryTab('guia')" data-dir-tab="guia" class="dir-tab-btn px-3.5 py-2 rounded-xl bg-terracotta-500 text-white">🛠️ Serviços e Empresas</button>
+            <button type="button" onclick="switchDirectoryTab('guia')" data-dir-tab="guia" class="dir-tab-btn px-3.5 py-2 rounded-xl bg-terracotta-500 text-white">Guia da cidade</button>
             <button type="button" onclick="switchDirectoryTab('artistas')" data-dir-tab="artistas" class="dir-tab-btn px-3.5 py-2 rounded-xl bg-sand-100 text-charcoal-800">Shows, Artistas & DJs</button>
             <button type="button" onclick="switchDirectoryTab('esportes')" data-dir-tab="esportes" class="dir-tab-btn px-3.5 py-2 rounded-xl bg-sand-100 text-charcoal-800">Esportes</button>
             <button type="button" onclick="switchDirectoryTab('excursoes')" data-dir-tab="excursoes" class="dir-tab-btn px-3.5 py-2 rounded-xl bg-sand-100 text-charcoal-800">Viagens & Excursões</button>
@@ -21608,5 +21608,19 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
   setTimeout(montarEntrada, 1800);
 })();
 </script>
+<style>
+/* RECEITA-BOTOES-CABEM-19-12: botoes lado a lado cabendo no celular */
+.portal-receita-voto{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;width:100%;max-width:100%;box-sizing:border-box}
+.portal-receita-voto-pergunta{grid-column:1/-1}
+.portal-receita-voto-btn{width:100%;min-width:0;box-sizing:border-box;padding:8px 4px!important;font-size:clamp(12px,3.7vw,14px)!important;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.portal-receita-voto-btn small{margin-left:3px;min-width:0}
+#portal-guardar-receita{display:block;margin-top:10px;min-height:44px;max-width:100%;box-sizing:border-box;white-space:normal}
+.portal-order-buttons{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;width:100%;max-width:100%;box-sizing:border-box}
+.portal-order-buttons>button{min-width:0;width:100%;box-sizing:border-box;padding:10px 4px!important;font-size:clamp(11px,3.4vw,13px)!important;line-height:1.2;white-space:normal;overflow-wrap:break-word}
+.portal-order-buttons>button.col-span-2{grid-column:1/-1}
+.portal-reaction-slot,.portal-reaction-slot .portal-reaction-bar{max-width:100%;box-sizing:border-box}
+.portal-reaction-slot .portal-reaction-bar{width:100%}
+.portal-reaction-slot .portal-reaction-btn{min-width:0;overflow:hidden;padding:7px 1px!important;font-size:clamp(13px,4vw,16px)!important}
+</style>
 </body>
 </html>
