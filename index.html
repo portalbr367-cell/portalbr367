@@ -4876,7 +4876,7 @@
         </div>
         <div id="dd-fields-oferta" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label class="font-bold text-charcoal-800 block mb-1">Preço da oferta (R$, se tiver)</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="number" id="dd-oferta-preco" step="0.01" min="0" inputmode="decimal" placeholder="Sem preço, deixe vazio" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
-          <div><label class="font-bold text-charcoal-800 block mb-1">Validade da oferta *</label><input autocomplete="off" type="date" id="dd-oferta-dia" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+          <div><label class="font-bold text-charcoal-800 block mb-1">Oferta vale só hoje</label><input autocomplete="off" type="date" id="dd-oferta-dia" disabled class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
         </div>
         <div id="dd-fields-achei2" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label class="font-bold text-charcoal-800 block mb-1">Onde foi? (bairro ou lugar) *</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="dd-achei-onde" placeholder="Ex: perto da praça, no Centro" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
@@ -7595,7 +7595,7 @@ async function portalFetchParticipantById(id) {
   return null;
 }
 function getActiveCityStories() {
-  const expMs = Number(state.settings.storyExpirationHours || 24) * 3600 * 1e3;
+  const expMs = 24 /* PRAZOS-19-12 story 24h */ * 3600 * 1e3;
   const now = Date.now();
   return state.stories.filter(
     (s) => s.status === "aprovado" && !(window.portalContaDesativada && window.portalContaDesativada(s.authorId)) && normalizeCity(s.city) === normalizeCity(state.selectedCity) && now - Number(s.createdAt) < expMs
@@ -7914,6 +7914,11 @@ function renderEventsSection() {
   let list = state.events.filter((e) => e.status === "aprovado" && !e.paused && !(window.portalContaDesativada && window.portalContaDesativada(e.authorId)) && (_evCitySel === "ATUAL" ? window.portalItemInSelectedCity(e) : (normalizeCity(e.city) === normalizeCity(_evCitySel) || normalizeCity(e.originCity || "") === normalizeCity(_evCitySel) || !!(e.reachAuthorized && Array.isArray(e.serviceCities) && e.serviceCities.some((c) => normalizeCity(c) === normalizeCity(_evCitySel)))))); /* FILTRO-CIDADE-EVENTO-19-12 */
   list.sort((a, b) => { const ma = window.portalEventMoment(a), mb = window.portalEventMoment(b);
     return ma.rank - mb.rank || (ma.startsAt || 0) - (mb.startsAt || 0); });
+  /* PRAZOS-19-12: evento fica ate acabar; encerrado sai da lista comum */
+  if (statusFilter === "ALL") list = list.filter((e) => {
+    const k = window.portalEventMoment(e).key;
+    return k !== "encerrado" && k !== "cancelado";
+  });
   if (statusFilter !== "ALL") list = list.filter((e) => {
     const k = window.portalEventMoment(e).key;
     return statusFilter === "Acontecendo Agora" ? k === "acontecendo"
@@ -8779,12 +8784,35 @@ function composeSpecificInfo(specificFields, extra) {
   return parts.join(" \u2022 ");
 }
 function adExpiresAt(ad) {
-  if (ad && Number(ad.expiresAt) > 0) return Number(ad.expiresAt);
+  /* PRAZOS-19-12: coisa do dia acaba no fim do dia da publicacao. */
   const created = Number(ad && ad.createdAt) || 0;
-  if (!created) return 0;
-  const days = Number(ad.duration) > 0 ? Number(ad.duration) : 30;
-  return created + days * 864e5;
+  let exp = ad && Number(ad.expiresAt) > 0 ? Number(ad.expiresAt)
+    : created ? created + (Number(ad.duration) > 0 ? Number(ad.duration) : 30) * 864e5 : 0;
+  if (!ad || !created) return exp;
+  const kind = (ad.diaADia && ad.diaADia.kind) || (ad.sonhoAlto && ad.sonhoAlto.kind)
+    || (ad.bocaAberta && ad.bocaAberta.kind) || "";
+  const texto = String((ad.title || "") + " " + (ad.description || "")).toLowerCase();
+  const doDia = ["oferta", "feiraRoca", "chegouHoje", "achadosFeira"].includes(kind)
+    || /oferta do dia|colheita de hoje|chegou hoje na loja|achados da feira/i.test(ad.category || "")
+    || (kind === "aviso" && /rio hoje|fila do caixa|fila caixa/.test(texto));
+  if (doDia) {
+    let dia = "";
+    try { dia = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(created)); }
+    catch (e) { dia = new Date(created).toISOString().slice(0, 10); }
+    const fim = Date.parse(dia + "T23:59:59-03:00");
+    if (fim > 0) exp = exp > 0 ? Math.min(exp, fim) : fim;
+  }
+  return exp;
 }
+window.portalAdEhDoDia = function (ad) {
+  if (!ad) return false;
+  const kind = (ad.diaADia && ad.diaADia.kind) || (ad.sonhoAlto && ad.sonhoAlto.kind)
+    || (ad.bocaAberta && ad.bocaAberta.kind) || "";
+  const texto = String((ad.title || "") + " " + (ad.description || "")).toLowerCase();
+  return ["oferta", "feiraRoca", "chegouHoje", "achadosFeira"].includes(kind)
+    || /oferta do dia|colheita de hoje|chegou hoje na loja|achados da feira/i.test(ad.category || "")
+    || (kind === "aviso" && /rio hoje|fila do caixa|fila caixa/.test(texto));
+};
 function isAdExpired(ad) {
   const exp = adExpiresAt(ad);
   return exp > 0 && Date.now() > exp;
@@ -8938,11 +8966,11 @@ function renderAdsSection() {
             </div>
 
             <div class="p-4 pt-0 space-y-3" onclick="event.stopPropagation()">
-              ${isJobAd ? `<button type="button" onclick="initiateProtectedAdvertiserContact('${ad.id}')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"><i class="fa-brands fa-whatsapp"></i> ${ad.category === "Procuro emprego" ? "Chamar no WhatsApp" : "Enviar currículo no WhatsApp"}</button>` : `<div class="grid grid-cols-2 gap-2 portal-order-buttons">
-                <button type="button" onclick="portalOrderAd('${ad.id}','pedido')" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition ${ad.concludedStatus ? "col-span-2" : ""}">
+              ${ad.concludedStatus ? `<p class="w-full py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-extrabold text-center">${isJobAd ? (ad.category === "Procuro emprego" ? "Já conseguiu — sem contato" : "Vaga preenchida — sem contato") : "Vendido — não está mais disponível"}</p>` /* PRAZOS-19-12 vendido sem contato */ : isJobAd ? `<button type="button" onclick="initiateProtectedAdvertiserContact('${ad.id}')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"><i class="fa-brands fa-whatsapp"></i> ${ad.category === "Procuro emprego" ? "Chamar no WhatsApp" : "Enviar currículo no WhatsApp"}</button>` : `<div class="grid grid-cols-2 gap-2 portal-order-buttons">
+                <button type="button" onclick="portalOrderAd('${ad.id}','pedido')" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">
                   <i class="fa-brands fa-whatsapp"></i><span>Fazer pedido</span>
                 </button>
-                ${ad.concludedStatus ? "" : `<button type="button" onclick="portalOrderAd('${ad.id}','disponivel')" class="rounded-xl bg-white border-2 border-emerald-600 text-emerald-700 text-xs font-extrabold transition"><span>Esse item está disponível?</span></button>`}
+                <button type="button" onclick="portalOrderAd('${ad.id}','disponivel')" class="rounded-xl bg-white border-2 border-emerald-600 text-emerald-700 text-xs font-extrabold transition"><span>Esse item está disponível?</span></button>
               </div>`}
 
               <div class="text-xs pt-1 border-t border-sand-100 space-y-2">
@@ -9061,6 +9089,7 @@ window.initiateProtectedAdvertiserContact = function(adId) {
   }
   const ad = state.ads.find((a) => a.id === adId) || state.mobilityDrivers.find((d) => d.id === adId) || state.emergencyProviders.find((m) => m.id === adId);
   if (!ad) return;
+  if (ad.concludedStatus) { showToast("Isso já foi encerrado e não está mais disponível.", "error"); return; } /* PRAZOS-19-12 */
   const owner = state.participants.find((p) => p.id === ad.authorId);
   const rawPhone = ((owner == null ? void 0 : owner.whatsapp) || ad.protectedPhone || "").replace(/\D/g, "");
   if (!rawPhone) {
@@ -10010,7 +10039,7 @@ window.switchParticipantTab = function(tab) {
                   <div class="flex-1 min-w-[160px]">
                     <strong>${escapeHTML(st.caption || "Story sem texto")}</strong>
                     <span class="block text-[11px] text-charcoal-800/70">${escapeHTML(st.city || "")} • ${st.createdAt ? new Date(Number(st.createdAt)).toLocaleString("pt-BR") : ""} • ${Number(st.views || 0)} visualizações • ${(st.likes || []).length} curtida(s)</span>
-                    <span class="block text-[11px] font-bold ${st.status === "aprovado" && Date.now() - Number(st.createdAt || 0) < Number(state.settings.storyExpirationHours || 24) * 3600000 ? "text-emerald-700" : "text-charcoal-800/60"}">${st.status === "aprovado" && Date.now() - Number(st.createdAt || 0) < Number(state.settings.storyExpirationHours || 24) * 3600000 ? "No ar agora" : "Saiu do ar (story dura 24 horas)"}</span>
+                    <span class="block text-[11px] font-bold ${st.status === "aprovado" && Date.now() - Number(st.createdAt || 0) < 24 /* PRAZOS-19-12 story 24h */ * 3600000 ? "text-emerald-700" : "text-charcoal-800/60"}">${st.status === "aprovado" && Date.now() - Number(st.createdAt || 0) < 24 /* PRAZOS-19-12 story 24h */ * 3600000 ? "No ar agora" : "Saiu do ar (story dura 24 horas)"}</span>
                   </div>
                 </div>`).join("") || `<p class="text-charcoal-800/70">Nenhum story ainda. Story que você publicar aparece aqui.</p>`}
             </div>
@@ -11560,7 +11589,7 @@ function renderAdminCentralModule() {
     ws.innerHTML = `
           <div class="bg-white border border-sand-300 rounded-2xl p-4 space-y-3 max-w-xl">
             <h3 class="font-display font-bold text-sm">Configura\xE7\xF5es Globais</h3>
-            <div><label class="font-bold block mb-1">Expira\xE7\xE3o dos Stories (horas)</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" id="adm-story-exp" value="${state.settings.storyExpirationHours}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold block mb-1">Stories duram 24 horas (fixo)</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" id="adm-story-exp" value="24" disabled class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             <button type="button" onclick="adminSaveGlobalSettings()" class="px-4 py-2 rounded-xl bg-charcoal-900 text-white font-bold">Salvar Configura\xE7\xF5es</button>
           </div>
         `;
@@ -11831,7 +11860,7 @@ window.adminSaveLegalInfo = function(e) {
   showToast("Dados legais salvos!");
 };
 window.adminSaveGlobalSettings = function() {
-  state.settings.storyExpirationHours = Number(document.getElementById("adm-story-exp").value || 24);
+  state.settings.storyExpirationHours = 24; /* PRAZOS-19-12 story 24h fixo */
   saveState();
   renderStoriesBar();
   showToast("Configura\xE7\xF5es globais salvas!");
@@ -12809,6 +12838,7 @@ window.addEventListener("DOMContentLoaded", () => {
         var ad = null;
         try { ad = (state.ads || []).find(function (a) { return a.id === adId; }) || (state.mobilityDrivers || []).find(function (a) { return a.id === adId; }) || (state.emergencyProviders || []).find(function (a) { return a.id === adId; }); } catch (e) {}
         if (!ad) return;
+        if (ad.concludedStatus) { showToast("Isso já foi vendido ou encerrado e não está mais disponível.", "error"); return; } /* PRAZOS-19-12 */
         var owner = null;
         try { owner = (state.participants || []).find(function (p) { return p.id === ad.authorId; }); } catch (e) {}
         var phone = (owner && owner.whatsapp) || ad.protectedPhone || "";
@@ -15682,6 +15712,10 @@ window.addEventListener("DOMContentLoaded", () => {
         if (ad.status === "rejeitado") {
           showToast("Anúncio recusado não renova. Edite e envie de novo ou fale na Central de Ajuda.", "error"); return;
         }
+        /* PRAZOS-19-12: coisa do dia nao renova por 30 dias */
+        if (window.portalAdEhDoDia && window.portalAdEhDoDia(ad)) {
+          showToast("Isso é coisa do dia e acaba hoje. Amanhã publique de novo, grátis.", "error"); return;
+        }
         if (!confirm('Renovar "' + ad.title + '" por mais 30 dias? É grátis.')) return;
         var base = Math.max(Date.now(), Number(ad.expiresAt) || 0);
         ad.expiresAt = base + 30 * 864e5;
@@ -15730,7 +15764,7 @@ window.addEventListener("DOMContentLoaded", () => {
           var p = (state.participants || []).find(function (u) { return u.id === pid; });
           var box = document.getElementById("public-profile-content");
           if (!p || !box || document.getElementById("portal-profile-stories")) return r;
-          var expMs = Number(state.settings.storyExpirationHours || 24) * 3600 * 1e3;
+          var expMs = 24 /* PRAZOS-19-12 story 24h */ * 3600 * 1e3;
           var stories = (state.stories || []).filter(function (st) {
             return st.status === "aprovado" && Date.now() - Number(st.createdAt || 0) < expMs
               && (st.authorId === p.id || (p.username && st.authorUsername === p.username));
@@ -16045,7 +16079,7 @@ window.addEventListener("DOMContentLoaded", () => {
           var p = (state.participants || []).find(function (u) { return u.id === pid; });
           var sec = document.getElementById("portal-profile-stories");
           if (!p || !sec) return r;
-          var expMs = Number(state.settings.storyExpirationHours || 24) * 3600 * 1e3;
+          var expMs = 24 /* PRAZOS-19-12 story 24h */ * 3600 * 1e3;
           var stories = (state.stories || []).filter(function (st) {
             return st.status === "aprovado" && Date.now() - Number(st.createdAt || 0) < expMs
               && (st.authorId === p.id || (p.username && st.authorUsername === p.username));
@@ -16359,6 +16393,7 @@ window.addEventListener("DOMContentLoaded", () => {
         }
         var ad = (state.ads || []).find(function (a) { return a.id === id; });
         if (!ad) return;
+        if (ad.concludedStatus === "Alugado") { showToast("Imóvel alugado: não está mais disponível.", "error"); return; } /* PRAZOS-19-12 */
         var owner = (state.participants || []).find(function (x) { return x.id === ad.authorId; });
         var phone = String((owner && owner.whatsapp) || ad.protectedPhone || "").replace(/\D/g, "");
         if (!phone) { showToast("Contato indisponível no momento.", "error"); return; }
@@ -16454,13 +16489,15 @@ window.addEventListener("DOMContentLoaded", () => {
             + (typeof adExpiryLabel === "function" && adExpiryLabel(ad) ? '<span class="px-2 py-0.5 rounded bg-sand-100">⏳ ' + esc(adExpiryLabel(ad)) + "</span>" : "")
             + "</div>"
             + '<p class="text-[11px] text-charcoal-800/75">📍 ' + esc(ad.city || "") + (r.neighborhood ? " • " + esc(r.neighborhood) : "") + (r.state ? " • " + esc(r.state) : "") + "</p>"
-            + (r.availableDate ? '<p class="text-[11px] text-charcoal-800/75">Disponível a partir de ' + esc(fmtDate(r.availableDate)) + "</p>" : "")
+            + (r.availableDate && ad.concludedStatus !== "Alugado" ? '<p class="text-[11px] text-charcoal-800/75">Disponível a partir de ' + esc(fmtDate(r.availableDate)) + "</p>" : "") /* PRAZOS-19-12 */
             + '<p class="text-[11px] text-charcoal-800/75">Responsável: <strong>' + esc(r.ownerName || ad.authorName || "") + "</strong>"
-            + (r.showContact && ad.protectedPhone ? " • WhatsApp: " + esc(ad.protectedPhone) : "") + "</p>"
+            + (r.showContact && ad.protectedPhone && ad.concludedStatus !== "Alugado" ? " • WhatsApp: " + esc(ad.protectedPhone) : "") + "</p>" /* PRAZOS-19-12 alugado sem numero */
             + (publicado ? '<p class="text-[11px] text-charcoal-800/60">Publicado em ' + esc(publicado) + "</p>" : "")
             + "</div></div>"
             + '<div class="p-4 pt-0 space-y-3">'
-            + '<button type="button" onclick="portalRentalContact(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"><i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp</button>'
+            + (ad.concludedStatus === "Alugado"
+                ? '<p class="w-full py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-extrabold text-center">ALUGADO — não está mais disponível</p>' /* PRAZOS-19-12 */
+                : '<button type="button" onclick="portalRentalContact(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"><i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp</button>')
             + '<div class="flex items-center justify-between gap-2 flex-wrap text-xs pt-1 border-t border-sand-100">'
             + '<button type="button" onclick="sharePortalAd(\'' + ad.id + '\')" class="font-bold text-charcoal-800 hover:text-terracotta-600"><i class="fa-solid fa-share-nodes mr-1"></i>Compartilhar</button>'
             + '<button type="button" onclick="reportAdContent(\'' + ad.id + '\')" class="text-[11px] text-red-700 hover:underline font-semibold"><i class="fa-solid fa-flag mr-1"></i>Denunciar publicação</button>'
@@ -17304,9 +17341,7 @@ window.addEventListener("DOMContentLoaded", () => {
     var expiresAt = Date.now() + 30 * 864e5;
     if (kind === "oferta") {
       d.preco = val("dd-oferta-preco") === "" ? null : Number(val("dd-oferta-preco"));
-      d.validade = val("dd-oferta-dia");
-      if (!d.validade) { showToast("Informe a validade da oferta.", "error"); return; }
-      if (d.validade < hojeSP()) { showToast("A validade já passou. Escolha um dia de hoje em diante.", "error"); return; }
+      d.validade = hojeSP(); /* PRAZOS-19-12: oferta do dia acaba hoje */
       price = d.preco || 0; priceMode = d.preco ? "Preço fixo" : "A combinar";
       expiresAt = fimDoDia(d.validade);
     } else if (kind === "achei") {
@@ -17345,6 +17380,8 @@ window.addEventListener("DOMContentLoaded", () => {
       if (!d.validade) { showToast("Informe até quando o aviso vale.", "error"); return; }
       if (d.validade < hojeSP()) { showToast("A validade já passou. Escolha um dia de hoje em diante.", "error"); return; }
       if (fimDoDia(d.validade) > Date.now() + 31 * 864e5) { showToast("O aviso vale no máximo 30 dias.", "error"); return; }
+      /* PRAZOS-19-12: rio hoje e fila do caixa sao do dia */
+      if (/rio hoje|fila do caixa|fila caixa/i.test(title + " " + description)) d.validade = hojeSP();
       expiresAt = fimDoDia(d.validade);
     } else if (kind === "bicho") {
       d.tipo = val("dd-bicho-tipo") || "perdi";
@@ -17593,7 +17630,7 @@ window.addEventListener("DOMContentLoaded", () => {
       + "</div></div></article>";
   }
   var VAZIO = {
-    oferta: "Nenhuma oferta valendo em <strong>{cidade}</strong> agora. Supermercado, mercado e loja podem publicar a oferta da semana aqui, grátis.",
+    oferta: "Nenhuma oferta valendo em <strong>{cidade}</strong> agora. Supermercado, mercado e loja podem publicar a oferta de hoje aqui, grátis. Amanhã sai sozinha. <!-- PRAZOS-19-12 -->",
     achei: "Ninguém publicou achei ou perdi em <strong>{cidade}</strong> ainda.",
     carona: "Nenhuma carona saindo ou chegando em <strong>{cidade}</strong> agora.",
     farmacia: "Nenhuma farmácia informou plantão agora em <strong>{cidade}</strong>. Se precisar, ligue pra farmácia antes de sair de casa.",
@@ -17767,7 +17804,7 @@ window.addEventListener("DOMContentLoaded", () => {
       fields: [["preco", "Preço da cesta (R$, se tiver)", "number"], ["diasEntrega", "Dias de entrega *", "text"]] },
     chegouHoje:{ cat: "Chegou hoje na loja", badge: "🆕 Chegou hoje", done: "Acabou", doneBtn: "Marcar que acabou", empresaAdmin: true,
       titulo: "Postar chegou hoje", tLabel: "O que chegou na loja? *", dLabel: "Conte o produto e como reservar *",
-      nota: "Loja posta o que chegou e o cliente reserva no WhatsApp.",
+      nota: "Loja posta o que chegou hoje e o cliente reserva no WhatsApp. Vale só hoje; amanhã sai sozinho.", /* PRAZOS-19-12 */
       fields: [["preco", "Preço (R$, se tiver)", "number"], ["validade", "Vale até quando? *", "date"]] },
     brecho:    { cat: "Brechó da cidade", badge: "👕 Brechó", done: "Vendido", doneBtn: "Marcar vendido",
       titulo: "Vender no brechó", tLabel: "Qual peça é? *", dLabel: "Conte tamanho, estado da peça e onde retira *",
@@ -18071,6 +18108,7 @@ window.addEventListener("DOMContentLoaded", () => {
       expiresAt = Date.now() + d.horas * 3600e3;
     }
     if (kind === "feiraRoca") { d.validade = hojeSP(); d.precoDia = hojeSP(); expiresAt = fimDoDia(hojeSP()); } /* SURPRESA-19-12: preco da feira so de hoje */
+    if (kind === "chegouHoje") { d.validade = hojeSP(); expiresAt = fimDoDia(hojeSP()); } /* PRAZOS-19-12: chegou hoje acaba hoje */
     if (d.validade) {
       if (d.validade < hojeSP()) { showToast("A validade já passou. Escolha um dia de hoje em diante.", "error"); return; }
       expiresAt = fimDoDia(d.validade);
