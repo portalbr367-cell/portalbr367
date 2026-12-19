@@ -3120,6 +3120,33 @@
       border-radius: 16px !important; line-height: 1 !important;
     }
   </style>
+
+  <style id="portal-insta-whatsapp-19-12">
+    /* INSTA-WHATSAPP-19-12: Instagram flutuante acima do WhatsApp,
+       mesmo tamanho dele (56px), alinhado a direita. O menu de
+       assuntos abre acima dos dois. */
+    .portal-acoes-flutuantes{
+      display:flex;flex-direction:column;align-items:flex-end;
+      bottom:calc(20px + env(safe-area-inset-bottom,0px)) !important;
+    }
+    .portal-instagram-flutuante{
+      display:inline-flex;align-items:center;justify-content:center;
+      width:56px;height:56px;min-width:56px;border-radius:999px;
+      margin:0 0 10px auto;flex:none;
+      background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+      box-shadow:0 10px 24px rgba(60,30,10,.35);
+      transition:transform .15s ease;
+    }
+    .portal-instagram-flutuante:hover{transform:scale(1.05)}
+    .portal-instagram-flutuante:active{transform:scale(.95)}
+    .portal-instagram-flutuante:focus-visible{
+      outline:3px solid #FFCF99;outline-offset:2px;
+    }
+    @media (prefers-reduced-motion:reduce){
+      .portal-instagram-flutuante{transition:none}
+      .portal-instagram-flutuante:hover{transform:none}
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
@@ -4486,7 +4513,7 @@
   </footer>
 
   <!-- ==================== BOTÃO FLUTUANTE WHATSAPP (6 ASSUNTOS PRONTOS) ==================== -->
-  <div class="fixed bottom-5 right-5 z-50">
+  <div class="fixed bottom-5 right-5 z-50 portal-acoes-flutuantes"><!-- INSTA-WHATSAPP-19-12 -->
     <div id="whatsapp-quick-menu" class="hidden mb-3 w-72 bg-white rounded-3xl shadow-2xl border border-sand-300 overflow-hidden">
       <div class="bg-emerald-700 text-white p-4">
         <div class="flex items-center justify-between">
@@ -4516,6 +4543,7 @@
         </button>
       </div>
     </div>
+    <a href="https://www.instagram.com/portalbr367/" target="_blank" rel="noopener" id="portal-instagram-flutuante" class="portal-instagram-flutuante" aria-label="Instagram do Portal BR-367: @portalbr367" title="Instagram @portalbr367"><!-- INSTA-WHATSAPP-19-12 --><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="0.6" fill="#fff" stroke="none"/></svg></a>
     <button type="button" onclick="toggleWhatsAppMenu()" class="ml-auto w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl flex items-center justify-center text-2xl transition hover:scale-105" aria-label="Atendimento WhatsApp">
       <i class="fa-brands fa-whatsapp"></i>
     </button>
@@ -9265,7 +9293,7 @@ function computeLevelFromXP(xp) {
 function awardLegitimateXP(participant, points, reason, meta) {
   if (!participant || points <= 0 || participant.isCEO || participant.emLuto || participant.role === "ceo_equipe" || participant.naoQuerXp) return 0; /* SEM-XP-19-12 */
   if (!Array.isArray(participant.xpHistory)) participant.xpHistory = [];
-  const caps = { "Novo Story": 3, "Perfil completo": 1 };
+  const caps = { "Novo Story": 3, "Perfil completo": 1, "Compartilhou no status do WhatsApp": 1 }; /* STATUS-500XP-19-12 */
   const cap = caps[reason] || (String(reason).startsWith("Indica\xE7\xE3o") ? 10 : 5); /* INDICACAO-150XP-17-12 */
   const today = /* @__PURE__ */ new Date();
   today.setHours(0, 0, 0, 0);
@@ -9513,6 +9541,67 @@ window.portalReferralBoxHTML = function(p) {
       <button type="button" onclick="portalCopyReferralLink()" class="px-3.5 py-2 rounded-xl bg-white border border-sand-300 text-xs font-extrabold text-charcoal-800">Copiar link</button>
     </div>
   </div>`;
+};
+
+/* STATUS-500XP-19-12: 500 XP por compartilhar no status do WhatsApp,
+   1 vez por dia. Sem comprovacao inventada: a pessoa confirma. */
+window.portalStatusXpHoje = function(p) {
+  var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  return (p && p.xpHistory || []).some(function(h) {
+    return Number(h.timestamp) >= hoje.getTime() &&
+      h.reason === "Compartilhou no status do WhatsApp";
+  });
+};
+window.portalStatusXpBoxHTML = function(p) {
+  if (!p || p.isCEO || p.role === "ceo_equipe" || p.naoQuerXp || p.emLuto) return "";
+  var feito = window.portalStatusXpHoje(p);
+  return '<div class="bg-emerald-50 border border-emerald-300 rounded-2xl p-4 space-y-2">'
+    + '<p class="font-display font-extrabold text-sm text-charcoal-900">📲 Compartilhe no status e ganhe 500 XP</p>'
+    + '<p class="text-[11px] text-charcoal-800/80">Compartilhe um <strong>anúncio</strong>, um <strong>evento</strong> ou o <strong>Portal</strong> no <strong>status do WhatsApp</strong> e ganhe <strong>500 XP</strong>, <strong>uma vez por dia</strong>. O Portal não consegue comprovar o status: depois de postar, confirme no botão abaixo.</p>'
+    + '<div class="flex flex-wrap gap-2">'
+    + '<button type="button" onclick="portalShareForStatus()" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Compartilhar o Portal</button>'
+    + '<button type="button" onclick="portalConfirmStatusShare()" ' + (feito ? 'disabled ' : '')
+    + 'class="px-3.5 py-2 rounded-xl ' + (feito ? 'bg-sand-200 text-charcoal-800/60' : 'bg-white border border-emerald-600 text-emerald-700') + ' text-xs font-extrabold">'
+    + (feito ? '✅ 500 XP de hoje já ganhos' : 'Compartilhei no status') + '</button>'
+    + '</div></div>';
+};
+window.portalShareForStatus = async function() {
+  var p = state.currentParticipant;
+  if (!p) { openParticipantGate(); return; }
+  var cidade = state.selectedCity || p.city || "Turmalina-MG";
+  var url = location.origin + location.pathname + "?cidade=" + encodeURIComponent(cidade);
+  var text = "Conheça o Portal BR-367, o portal do Vale do Jequitinhonha! " + url;
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: "Portal BR-367", text: text, url: url });
+      showToast("Escolha o WhatsApp e poste no seu status. Depois confirme aqui pra ganhar 500 XP.");
+      return;
+    }
+    throw new Error("sem share");
+  } catch (e) {
+    if (e && e.name === "AbortError") return;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast("Texto copiado! Cole no seu status do WhatsApp e depois confirme aqui.");
+    } catch (_) { copyTextToClipboard(text, "Texto do Portal"); }
+  }
+};
+window.portalConfirmStatusShare = function() {
+  var p = state.currentParticipant;
+  if (!p) { openParticipantGate(); return; }
+  if (p.isCEO || p.role === "ceo_equipe") { showToast("Conta CEO/Equipe não ganha XP.", "error"); return; }
+  if (p.naoQuerXp) { showToast("Você marcou que não quer ganhar XP.", "error"); return; }
+  if (window.portalStatusXpHoje(p)) { showToast("Você já ganhou os 500 XP do status hoje. Amanhã tem de novo!"); return; }
+  if (!confirm("Você compartilhou um anúncio, um evento ou o Portal no seu status do WhatsApp?")) return;
+  var ganhos = awardLegitimateXP(p, 500, "Compartilhou no status do WhatsApp");
+  if (!ganhos) { showToast("Você já ganhou os 500 XP do status hoje. Amanhã tem de novo!"); return; }
+  var reg = (state.participants || []).find(function(u) { return u.id === p.id; });
+  if (reg && reg !== p) { reg.xp = p.xp; reg.xpHistory = p.xpHistory; }
+  saveState();
+  if (window.syncParticipantRecord) syncParticipantRecord(p);
+  if (typeof renderPublicRankings === "function") renderPublicRankings();
+  if (typeof openParticipantDashboard === "function") openParticipantDashboard("resumo");
+  showToast("Parabéns! +500 XP por compartilhar no status. 🎉");
 };
 window.portalApplyReferralFromUrl = function() {
   let ref = "";
@@ -9855,6 +9944,7 @@ window.switchParticipantTab = function(tab) {
               <div class="flex justify-between font-bold"><span>Progresso: ${lvl.nextLevel ? lvl.nextLevel.name : "M\xE1ximo"}</span><span>${lvl.progress}%</span></div>
               <div class="w-full h-2.5 bg-sand-200 rounded-full overflow-hidden"><div class="h-full bg-terracotta-500" style="width:${lvl.progress}%"></div></div>
               ${window.portalReferralBoxHTML ? window.portalReferralBoxHTML(p) : ""}
+              ${window.portalStatusXpBoxHTML ? window.portalStatusXpBoxHTML(p) : ""} <!-- STATUS-500XP-19-12 -->
             </div>`;
   const myAds = state.ads.filter((a) => a.authorId === p.id);
   const cityLock = getCityLockStatus(p);
@@ -11867,7 +11957,7 @@ function renderXpHowItWorks() {
   const box = document.getElementById("xp-how-it-works");
   if (!box) return;
   const r = state.settings.xpRules || {};
-  const active = [["Completar o perfil", r.completeProfile], ["Publicar anúncio ou evento aprovado", r.approvedAd], ["Publicar um Story", 15], ["Atualização legítima de anúncio", r.legitimateUpdate], ["Indica\xE7\xE3o: pessoa se cadastrou pelo seu link", 150]];
+  const active = [["Completar o perfil", r.completeProfile], ["Publicar anúncio ou evento aprovado", r.approvedAd], ["Publicar um Story", 15], ["Atualização legítima de anúncio", r.legitimateUpdate], ["Indica\xE7\xE3o: pessoa se cadastrou pelo seu link", 150], ["Compartilhar no status do WhatsApp (1 vez por dia)", 500]]; /* STATUS-500XP-19-12 */
   const planned = [["Confirmar o WhatsApp", r.confirmWhatsApp], ["Avalia\xE7\xE3o v\xE1lida", r.validReview], ["Participar de campanha", r.campaignJoin]];
   const levels = window.portalXpScale();
   box.innerHTML = `
@@ -11877,7 +11967,7 @@ function renderXpHowItWorks() {
             <div>
               <p class="font-bold mb-1">A\xE7\xF5es que j\xE1 pontuam hoje</p>
               <ul class="space-y-1">${active.map(([label, pts]) => `<li class="flex justify-between gap-2"><span>${escapeHTML(label)}</span><strong class="text-terracotta-600">+${Number(pts || 0)} XP</strong></li>`).join("")}</ul>
-              <p class="text-[11px] text-charcoal-800/70 mt-2">Vale para usuário comum, vendedor, profissional e empresa. Limite por dia contra repeti\xE7\xE3o: Story at\xE9 3 por dia, publicação at\xE9 5 por dia e indica\xE7\xE3o premiada at\xE9 10 cadastros por dia. Curtir, ver e só compartilhar n\xE3o d\xE3o XP: a indica\xE7\xE3o só pontua quando a pessoa entra pelo seu link e se cadastra. Conta CEO/Equipe n\xE3o ganha XP e fica fora do ranking.</p>
+              <p class="text-[11px] text-charcoal-800/70 mt-2">Vale para usuário comum, vendedor, profissional e empresa. Limite por dia contra repeti\xE7\xE3o: Story at\xE9 3 por dia, publicação at\xE9 5 por dia e indica\xE7\xE3o premiada at\xE9 10 cadastros por dia. Curtir, ver e compartilhar comum n\xE3o d\xE3o XP: a indica\xE7\xE3o só pontua quando a pessoa entra pelo seu link e se cadastra. Exce\xE7\xE3o: compartilhar um an\xFAncio, um evento ou o Portal no status do WhatsApp vale 500 XP, uma vez por dia por pessoa; o Portal n\xE3o consegue comprovar o status, ent\xE3o a pessoa confirma no bot\xE3o \u201CCompartilhei no status\u201D em Minha Conta. Conta CEO/Equipe e quem marcou \u201CN\xE3o quero ganhar XP\u201D n\xE3o ganham e ficam fora do ranking. /* STATUS-500XP-19-12 */</p>
             </div>
             <div>
               <p class="font-bold mb-1">Ainda falta a dona decidir</p>
@@ -21840,12 +21930,12 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
 
 <!-- VOLTAR-TOPO-19-12: botao flutuante voltar ao topo -->
 <style>
-#portal-voltar-topo{position:fixed;right:20px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:#9C4221;color:#FFF7EA;font-size:12px;font-weight:800;line-height:1;box-shadow:0 10px 24px rgba(60,30,10,.35);cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+#portal-voltar-topo{position:fixed;right:20px;bottom:calc(152px + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:#9C4221;color:#FFF7EA;font-size:12px;font-weight:800;line-height:1;box-shadow:0 10px 24px rgba(60,30,10,.35);cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
 #portal-voltar-topo.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
 #portal-voltar-topo:hover{background:#B34A24}
 #portal-voltar-topo:focus-visible{outline:3px solid #FFCF99;outline-offset:2px}
 html.portal-dark #portal-voltar-topo{background:#C2593F;color:#FFF7EA;border-color:rgba(255,207,153,.6)}
-@media (max-width:640px){#portal-voltar-topo{right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));padding:10px 12px}}
+@media (max-width:640px){#portal-voltar-topo{right:20px;bottom:calc(152px + env(safe-area-inset-bottom,0px));padding:10px 12px}}
 @media (prefers-reduced-motion:reduce){#portal-voltar-topo{transition:none;transform:none}}
 </style>
 <button type="button" id="portal-voltar-topo" aria-label="Voltar ao topo da página" title="Voltar ao topo">↑ Voltar ao topo</button>
