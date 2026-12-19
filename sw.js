@@ -1,35 +1,51 @@
-/* Portal BR-367 - service worker v8
-   ATUALIZACAO-AUTOMATICA-19-12: quem entra ja esta na versao
-   nova. Navegacao busca a pagina nova sem cache; se a rede
-   demorar e abrir a copia salva, quando a nova chegar e for
-   diferente, avisa a pagina pra recarregar uma vez so.
-   Sem internet abre a ultima copia salva. Login, dados e
-   pagamento: sempre rede, nunca cache. Cadastro e cidade
-   ficam no aparelho (aqui so cache de pagina e apagado). */
-const CACHE = "portal-br367-v8";
-const CORE = ["/", "/og-image.jpg", "/apple-touch-icon.png", "/bolo-fuba.jpg",
+/* Portal BR-367 - service worker v9 (19/12, atualiza certo)
+   Quem abre ja cai na versao nova: instala e ativa na hora,
+   apaga todos os caches velhos e avisa a pagina pra recarregar
+   UMA vez. Navegacao busca a pagina nova direto da rede com
+   fura-cache; a copia salva so entra se a rede demorar ou
+   falhar (offline abre a ultima copia). Login, dados e
+   pagamento: sempre rede, nunca cache. Conta e cidade ficam
+   no aparelho (localStorage nao e tocado aqui). */
+const CACHE = "portal-br367-v9";
+const CORE = ["/", "/logo-portal.webp", "/logo-portal.jpg",
+  "/og-image.jpg", "/apple-touch-icon.png", "/bolo-fuba.jpg",
   "/receita-mandioca.jpg", "/receita-angu.jpg", "/receita-feijao-tropeiro.jpg",
   "/receita-canjiquinha.jpg", "/receita-biscoito.jpg", "/receita-frango-quiabo.jpg"];
-const NAV_TIMEOUT_MS = 4000;
+const NAV_TIMEOUT_MS = 6000;
 
 self.addEventListener("install", (event) => {
+  /* ativa na hora, sem esperar aba fechar nem precache terminar */
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE)
-      .then((c) => Promise.all(CORE.map((u) => c.add(new Request(u, { cache: "reload" })).catch(() => {}))))
+      .then((c) => Promise.all(CORE.map((u) =>
+        c.add(new Request(u, { cache: "reload" })).catch(() => {}))))
       .catch(() => {})
-      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener("message", (event) => {
-  if (event.data && event.data.type === "PORTAL_SKIP_WAITING") self.skipWaiting();
+  if (!event.data) return;
+  if (event.data.type === "PORTAL_SKIP_WAITING") self.skipWaiting();
+  if (event.data.type === "PORTAL_LIMPAR_CACHE") {
+    event.waitUntil(
+      caches.keys()
+        .then((keys) => Promise.all(keys.filter((k) => k !== CACHE)
+          .map((k) => caches.delete(k))))
+        .then(() => avisarNovaVersao())
+        .catch(() => {})
+    );
+  }
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE)
+        .map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
+      .then(() => avisarNovaVersao())
+      .catch(() => {})
   );
 });
 
@@ -37,11 +53,11 @@ function fallbackPage() {
   const html = "<!doctype html><html lang='pt-BR'><meta charset='utf-8'>" +
     "<meta name='viewport' content='width=device-width,initial-scale=1'>" +
     "<title>Portal BR-367</title>" +
-    "<body style='font-family:sans-serif;background:#fff7ed;color:#431407;padding:32px 20px;text-align:center'>" +
-    "<h1 style='color:#c2410c'>Portal BR-367</h1>" +
+    "<body style='font-family:sans-serif;background:#F5F4EF;color:#203A55;padding:32px 20px;text-align:center'>" +
+    "<h1 style='color:#A94F36'>Portal BR-367</h1>" +
     "<p>Você está offline e ainda não há uma cópia do Portal salva neste aparelho. " +
     "Abra uma vez com internet e depois ele funciona sem internet.</p>" +
-    "<p><a href='/' style='display:inline-block;background:#c2410c;color:#fff;padding:14px 22px;border-radius:14px;text-decoration:none;font-weight:bold'>Tentar abrir de novo</a></p>" +
+    "<p><a href='/' style='display:inline-block;background:#A94F36;color:#fff;padding:14px 22px;border-radius:14px;text-decoration:none;font-weight:bold'>Tentar abrir de novo</a></p>" +
     "</body></html>";
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } });
 }
@@ -51,13 +67,14 @@ function neverCache(url) {
     url.hostname.includes("open-meteo") ||
     url.hostname.includes("infinitepay") ||
     url.hostname === "wa.me" ||
+    url.pathname === "/sw.js" ||
     url.pathname.startsWith("/rest/") ||
     /auth|token|password|senha|checkout|payment|pagamento/i.test(url.pathname + url.search);
 }
 
 async function avisarNovaVersao() {
   const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-  clients.forEach((c) => c.postMessage({ type: "PORTAL_NOVA_VERSAO" }));
+  clients.forEach((c) => c.postMessage({ type: "PORTAL_NOVA_VERSAO", versao: 9 }));
 }
 
 self.addEventListener("fetch", (event) => {
@@ -68,7 +85,10 @@ self.addEventListener("fetch", (event) => {
 
   if (req.mode === "navigate") {
     let serviuCache = false;
-    const network = fetch(req.url, { cache: "no-store", credentials: "same-origin" })
+    /* fura-cache: query nova a cada abertura, a pagina vem da
+       origem e nao de copia velha de CDN/navegador */
+    const fresco = url.origin + "/?portal-v9=" + Date.now();
+    const network = fetch(fresco, { cache: "no-store", credentials: "same-origin" })
       .then(async (res) => {
         if (res && res.ok) {
           const cache = await caches.open(CACHE);
@@ -120,7 +140,7 @@ self.addEventListener("fetch", (event) => {
   if (!cacheableDest) return;
   event.respondWith(
     caches.match(req).then((hit) => {
-      const network = fetch(req).then((res) => {
+      const network = fetch(req, { cache: "no-cache" }).then((res) => {
         if (res && (res.ok || res.type === "opaque")) {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});

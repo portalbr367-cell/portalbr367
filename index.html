@@ -4451,6 +4451,32 @@ html.portal-dark body header.portal-main-header #portal-weather {
               <!-- SEGUIR-UMA-VEZ-17-12: sino pra ativar aviso no WhatsApp -->
               <button type="button" id="whatsapp-alert-btn" class="portal-bell-top-btn" aria-pressed="false" aria-label="Ativar aviso no WhatsApp" title="Ativar aviso no WhatsApp" onclick="toggleWhatsAppAlert()">🔔</button>
             </p>
+              <!-- ATUALIZA-CERTO-19-12-CEDO -->
+              <script>
+              (function () {
+                try {
+                  var c = JSON.parse(localStorage.getItem(
+                    "PORTAL_BR367_FOLLOWERS_CACHE_V1") || "null");
+                  var t = document.getElementById("portal-followers-total");
+                  var n = document.getElementById("city-followers-count");
+                  var l = document.getElementById("portal-followers-label");
+                  var cidade = localStorage.getItem(
+                    "PORTAL_BR367_SELECTED_CITY") || "Turmalina-MG";
+                  if (c && typeof c.total === "number" && c.total > 0) {
+                    if (t) t.textContent = c.total.toLocaleString("pt-BR");
+                    if (l) l.textContent = c.total === 1 ? "seguidor" : "seguidores";
+                    var daCidade = c.byCity && c.byCity[cidade];
+                    if (n && typeof daCidade === "number")
+                      n.textContent = daCidade.toLocaleString("pt-BR");
+                    else if (n) n.textContent = "\u2026";
+                  } else {
+                    if (t) t.textContent = "\u2026";
+                    if (n) n.textContent = "\u2026";
+                  }
+                } catch (e) {}
+              })();
+              </script>
+              <!-- /ATUALIZA-CERTO-19-12-CEDO -->
           </div>
         </div>
 
@@ -13751,7 +13777,7 @@ window.addEventListener("DOMContentLoaded", () => {
       window.portalRecarregarNovaVersao = function () {
         try {
           var ultimo = Number(sessionStorage.getItem("PORTAL_BR367_AUTO_RELOAD_AT") || 0);
-          if (ultimo && Date.now() - ultimo < 60000) return false;
+          if (ultimo && Date.now() - ultimo < 15000) return false;
           sessionStorage.setItem("PORTAL_BR367_AUTO_RELOAD_AT", String(Date.now()));
         } catch (e) {}
         try { window.location.reload(); } catch (e) {}
@@ -13767,7 +13793,7 @@ window.addEventListener("DOMContentLoaded", () => {
             window.portalRecarregarNovaVersao();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js?v=8", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=9", { updateViaCache: "none" })
             .then(function (reg) {
               function buscarNova() { reg.update().catch(function () {}); }
               if (reg.waiting && navigator.serviceWorker.controller)
@@ -13781,7 +13807,7 @@ window.addEventListener("DOMContentLoaded", () => {
                 });
               });
               buscarNova();
-              setInterval(buscarNova, 3600000);
+              setInterval(buscarNova, 900000);
               document.addEventListener("visibilitychange", function () {
                 if (!document.hidden) buscarNova();
               });
@@ -27413,6 +27439,163 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
       }
     }
   </style>
+
+
+  <style id="portal-atualiza-certo-19-12">
+    /* ATUALIZA-CERTO-19-12: seguidores mesma linha, sol real sem
+       desenho, marcador transparente. Reforco final do topo. */
+    html body header.portal-main-header.portal-main-header .portal-followers-top {
+      display: flex !important; flex-wrap: wrap !important;
+      align-items: center !important; max-width: 100% !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-followers-top .portal-followers-pill {
+      display: inline-flex !important; align-items: center !important;
+      flex: 0 1 auto !important; min-width: 0 !important;
+      white-space: nowrap !important; word-break: keep-all !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-followers-top .portal-followers-pill:nth-of-type(1) { order: 1 !important; }
+    html body header.portal-main-header.portal-main-header .portal-followers-top .portal-followers-pill:nth-of-type(2) { order: 2 !important; }
+    html body header.portal-main-header.portal-main-header .portal-followers-top .portal-follow-top-btn { order: 3 !important; }
+    html body header.portal-main-header.portal-main-header .portal-followers-top .portal-bell-top-btn { order: 4 !important; flex: 0 0 auto !important; }
+    /* sol de verdade: sem raio desenhado, sem bolha, sem halo */
+    html body header.portal-main-header.portal-main-header .portal-sky-fx .fx-sun {
+      box-shadow: none !important; border: 0 !important;
+      -webkit-mask-image: radial-gradient(circle, #000 52%, rgba(0,0,0,.55) 66%, transparent 74%) !important;
+      mask-image: radial-gradient(circle, #000 52%, rgba(0,0,0,.55) 66%, transparent 74%) !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-sky-fx .fx-sun::before,
+    html body header.portal-main-header.portal-main-header .portal-sky-fx .fx-sun::after {
+      content: none !important; display: none !important;
+      background: none !important; box-shadow: none !important;
+    }
+    /* marcador do lado da cidade transparente */
+    html body header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name::before {
+      opacity: .45 !important;
+    }
+    @media (max-width: 480px) {
+      html body header.portal-main-header.portal-main-header .portal-followers-top .portal-followers-pill {
+        font-size: clamp(9px, 2.8vw, 11.5px) !important;
+        line-height: 1.3 !important;
+      }
+    }
+  </style>
+  <script id="portal-atualiza-certo-19-12-js">
+  /* ATUALIZA-CERTO-19-12: versao nova de verdade.
+     Registra o sw v9, procura atualizacao ao abrir/voltar/online,
+     recarrega UMA vez (guarda de 15s, sem loop) e nunca no meio
+     de uma digitacao. Conta e cidade nao sao tocadas. Seguidores
+     nao zeram: guardado aparece de cara, sem guardado fica "..."
+     ate o servidor confirmar o numero real. */
+  (function () {
+    if (window.__portalAtualizaCerto) return;
+    window.__portalAtualizaCerto = true;
+    try { document.documentElement.setAttribute("data-portal-versao", "9"); } catch (e) {}
+
+    /* seguidores sem zerar */
+    var confirmado = false;
+    function cacheSeguidores() {
+      try {
+        var c = JSON.parse(localStorage.getItem(
+          "PORTAL_BR367_FOLLOWERS_CACHE_V1") || "null");
+        if (c && typeof c.total === "number") return c;
+      } catch (e) {}
+      return null;
+    }
+    function mostrarGuardado() {
+      var c = cacheSeguidores();
+      var t = document.getElementById("portal-followers-total");
+      var n = document.getElementById("city-followers-count");
+      var l = document.getElementById("portal-followers-label");
+      if (c && c.total > 0) {
+        window.portalFollowersTotal = c.total;
+        window.portalFollowersByCity = c.byCity || {};
+        if (t) t.textContent = c.total.toLocaleString("pt-BR");
+        if (l) l.textContent = c.total === 1 ? "seguidor" : "seguidores";
+        var cidade = (window.state && window.state.selectedCity) ||
+          localStorage.getItem("PORTAL_BR367_SELECTED_CITY") || "";
+        var daCidade = c.byCity && c.byCity[cidade];
+        if (n) n.textContent = typeof daCidade === "number" ?
+          daCidade.toLocaleString("pt-BR") : "\u2026";
+      } else if (!confirmado) {
+        if (t && t.textContent === "0") t.textContent = "\u2026";
+        if (n && n.textContent === "0") n.textContent = "\u2026";
+      }
+    }
+    try {
+      if (typeof window.applyPortalFollowers === "function" &&
+          !window.__portalSeguidoresV9) {
+        window.__portalSeguidoresV9 = true;
+        var aplicarAntes = window.applyPortalFollowers;
+        window.applyPortalFollowers = function (rows) {
+          var tem = Array.isArray(rows) && rows.some(function (d) {
+            return d && d._type === "portal_follow";
+          });
+          if (tem) confirmado = true;
+          var r = aplicarAntes(rows);
+          if (!tem) mostrarGuardado();
+          return r;
+        };
+      }
+      if (typeof window.updatePortalTopFollowers === "function" &&
+          !window.__portalSeguidoresV9b) {
+        window.__portalSeguidoresV9b = true;
+        var atualizarAntes = window.updatePortalTopFollowers;
+        window.updatePortalTopFollowers = function () {
+          var r = atualizarAntes();
+          if (!confirmado && !(window.portalFollowersTotal > 0)) {
+            mostrarGuardado();
+          }
+          return r;
+        };
+      }
+      mostrarGuardado();
+    } catch (e) {}
+
+    /* recarregar sem atropelar digitacao (login/formulario) */
+    try {
+      var recarregarAntes = window.portalRecarregarNovaVersao;
+      if (typeof recarregarAntes === "function") {
+        var tentativas = 0;
+        window.portalRecarregarNovaVersao = function () {
+          var el = document.activeElement;
+          var digitando = el && (el.tagName === "INPUT" ||
+            el.tagName === "TEXTAREA" || el.tagName === "SELECT" ||
+            el.isContentEditable);
+          if (digitando && tentativas < 30) {
+            tentativas++;
+            setTimeout(function () {
+              window.portalRecarregarNovaVersao();
+            }, 4000);
+            return false;
+          }
+          return recarregarAntes();
+        };
+      }
+    } catch (e) {}
+
+    /* procura a versao nova ao abrir, voltar pra aba e online */
+    try {
+      if ("serviceWorker" in navigator) {
+        var procurar = function () {
+          navigator.serviceWorker.getRegistration()
+            .then(function (reg) {
+              if (!reg) return;
+              if (reg.waiting && navigator.serviceWorker.controller) {
+                reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
+              }
+              return reg.update();
+            }).catch(function () {});
+        };
+        if (document.readyState === "complete") procurar();
+        else window.addEventListener("load", procurar);
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) procurar();
+        });
+        window.addEventListener("online", procurar);
+      }
+    } catch (e) {}
+  })();
+  </script>
 
 </body>
 </html>
