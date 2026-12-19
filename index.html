@@ -4137,6 +4137,23 @@ html.portal-dark body header.portal-main-header #portal-weather {
       </div>
     </section>
 
+    <section id="receita-versiculo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+      <div class="clay-card border border-sand-300 rounded-3xl p-4 sm:p-6 shadow-sm">
+        <img id="receita-dia-foto" class="portal-recipe-photo" alt="Foto da receita do dia" loading="lazy" />
+        <p id="receita-dia-credito" class="text-[10px] text-charcoal-800/60 -mt-1 mb-2"></p>
+        <h2 id="receita-dia-cabecalho" class="font-display font-extrabold text-lg sm:text-xl text-charcoal-900">🍲 Receita do dia</h2><p id="receita-dia-origem" class="text-[11px] font-bold text-terracotta-700 mt-1"></p><!-- RECEITA-CIDADE-19-12 -->
+        <h3 id="receita-dia-titulo" class="font-bold text-terracotta-700 mt-2 text-sm sm:text-base"></h3>
+        <p id="receita-dia-texto" class="text-xs sm:text-sm text-charcoal-800/85 mt-1.5"></p>
+        <!-- RECEITA-ADORO-19-12: Eu adoro / Eu nao gosto -->
+        <div id="receita-dia-voto" class="portal-receita-voto" role="group" aria-label="Você gosta dessa receita?">
+          <span class="portal-receita-voto-pergunta">Você gosta dessa receita?</span>
+          <button type="button" id="receita-voto-adoro" class="portal-receita-voto-btn" aria-pressed="false" onmousedown="event.preventDefault()" onclick="portalVotarReceita('adoro',event)">😍 Eu adoro <small id="receita-voto-adoro-n">0</small></button>
+          <button type="button" id="receita-voto-nao-gosto" class="portal-receita-voto-btn" aria-pressed="false" onmousedown="event.preventDefault()" onclick="portalVotarReceita('nao-gosto',event)">👎 Eu não gosto <small id="receita-voto-nao-gosto-n">0</small></button>
+        </div>
+        <div id="receitas-comunidade" class="hidden"></div>
+      </div>
+    </section>
+
     <!-- ==================== STORIES FUNCIONAIS EM TELA CHEIA ==================== -->
     <section id="stories-bar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-3">
       <div class="bg-white rounded-3xl border border-sand-300 p-4 sm:p-5 shadow-sm">
@@ -4221,22 +4238,6 @@ html.portal-dark body header.portal-main-header #portal-weather {
       </div>
     </section>
 
-    <section id="receita-versiculo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
-      <div class="clay-card border border-sand-300 rounded-3xl p-4 sm:p-6 shadow-sm">
-        <img id="receita-dia-foto" class="portal-recipe-photo" alt="Foto da receita do dia" loading="lazy" />
-        <p id="receita-dia-credito" class="text-[10px] text-charcoal-800/60 -mt-1 mb-2"></p>
-        <h2 id="receita-dia-cabecalho" class="font-display font-extrabold text-lg sm:text-xl text-charcoal-900">🍲 Receita do dia</h2><p id="receita-dia-origem" class="text-[11px] font-bold text-terracotta-700 mt-1"></p><!-- RECEITA-CIDADE-19-12 -->
-        <h3 id="receita-dia-titulo" class="font-bold text-terracotta-700 mt-2 text-sm sm:text-base"></h3>
-        <p id="receita-dia-texto" class="text-xs sm:text-sm text-charcoal-800/85 mt-1.5"></p>
-        <!-- RECEITA-ADORO-19-12: Eu adoro / Eu nao gosto -->
-        <div id="receita-dia-voto" class="portal-receita-voto" role="group" aria-label="Você gosta dessa receita?">
-          <span class="portal-receita-voto-pergunta">Você gosta dessa receita?</span>
-          <button type="button" id="receita-voto-adoro" class="portal-receita-voto-btn" aria-pressed="false" onmousedown="event.preventDefault()" onclick="portalVotarReceita('adoro',event)">😍 Eu adoro <small id="receita-voto-adoro-n">0</small></button>
-          <button type="button" id="receita-voto-nao-gosto" class="portal-receita-voto-btn" aria-pressed="false" onmousedown="event.preventDefault()" onclick="portalVotarReceita('nao-gosto',event)">👎 Eu não gosto <small id="receita-voto-nao-gosto-n">0</small></button>
-        </div>
-        <div id="receitas-comunidade" class="hidden"></div>
-      </div>
-    </section>
 
     <!-- INDICACAO-FILME-SERIE-19-12: fim de semana em casa,
          indicacao de morador com aprovacao, sem link pirata. -->
@@ -5040,20 +5041,12 @@ html.portal-dark body header.portal-main-header #portal-weather {
     </section>
 
     <!-- ==================== PÁGINAS INSTITUCIONAIS, LGPD & CONTRATOS ==================== -->
-    <!-- CEM-IDEIAS-19-12: contagem do lancamento + conheca a dona -->
-    <section id="conheca-a-dona" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-4">
+    <!-- SEM-BIOGRAFIA-19-12: so a contagem do lancamento -->
+    <section id="contagem-lancamento" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm">
         <div class="flex flex-wrap items-center gap-2">
           <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-700 text-white text-xs font-extrabold">BR-367</span>
           <span id="portal-contagem-lancamento" class="text-sm font-extrabold text-charcoal-900">Lançamento do Portal: 05/01/2027</span>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-4 sm:items-start">
-          <div id="portal-dona-foto" class="shrink-0 w-20 h-20 rounded-full bg-terracotta-500 text-white flex items-center justify-center font-display font-extrabold text-2xl" aria-hidden="true">A</div>
-          <div>
-            <h2 class="font-display text-2xl font-extrabold text-charcoal-900">Conheça a dona do Portal</h2>
-            <p class="text-sm sm:text-base text-charcoal-800 mt-2">Sou Adellia Sena, dona do Portal BR-367. Criei o Portal pra juntar as 55 cidades do Vale do Jequitinhonha num lugar só: comércio, serviço, festa, vaga e aviso da sua cidade. Pra ajudar dona de casa, senhor, comerciante e quem trabalha na roça a achar tudo da cidade sem sair de casa.</p>
-            <p class="text-xs text-charcoal-800/70 mt-2">Story de apresentação dela fica fixo aqui quando ela mandar a foto — sem foto inventada.</p>
-          </div>
         </div>
       </div>
     </section>
@@ -6828,7 +6821,7 @@ window.portalRenderCommunityRecipes = function() {
     + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">'
     + list.map(function(ad) {
         var foto = ad.photos && ad.photos[0] ? '<img loading="lazy" decoding="async" src="' + escapeHTML(ad.photos[0]) + '" alt="' + escapeHTML(ad.title || "Receita") + '" class="w-full h-36 object-cover rounded-2xl" />' : "";
-        var apagar = state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId)
+        var apagar = window.portalPodeApagarAd(ad)
           ? '<button type="button" onclick="deleteMyAd(\'' + escapeHTML(ad.id) + '\')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-[11px] font-bold">Apagar receita</button>' : "";
         return '<article class="bg-white border border-sand-300 rounded-3xl overflow-hidden p-4 space-y-2">' + foto
           + '<h4 class="font-display font-bold text-sm text-charcoal-900">' + escapeHTML(ad.title || "Receita") + '</h4>'
@@ -6954,6 +6947,31 @@ window.portalPublicationCost = function(type) {
   return Math.max(0, Math.floor(Number(cfg.publicationCreditCosts[type] || 0)));
 };
 window.portalIsCeo = function(p) { return Boolean(p && (p.isCEO || p.role === "ceo_equipe")); };
+/* APAGAR-VISIVEL-19-12: quem pode apagar/editar a publicacao:
+   admin, CEO/Equipe, dona pelo id, ou mesma pessoa com conta
+   refeita (mesmo @ ou mesmo telefone/WhatsApp do anuncio ou
+   do cadastro da autora). Outra pessoa nao ve o botao. */
+window.portalPodeApagarAd = function(ad) {
+  try {
+    if (!ad) return false;
+    if (state.isAdmin) return true;
+    var eu = state.currentParticipant;
+    if (!eu) return false;
+    if (eu.isCEO || eu.role === "ceo_equipe") return true;
+    if (eu.id && ad.authorId && eu.id === ad.authorId) return true;
+    var normU = function(v) { return String(v || "").trim().toLowerCase().replace(/^@/, ""); };
+    var normP = function(v) { var d = String(v || "").replace(/\D/g, ""); if ((d.length === 12 || d.length === 13) && d.indexOf("55") === 0) d = d.slice(2); return d; };
+    var dono = (state.participants || []).find(function(x) { return x.id === ad.authorId; });
+    var meuUser = normU(eu.username);
+    if (meuUser && [ad.authorUsername, dono && dono.username].map(normU).indexOf(meuUser) >= 0) return true;
+    var meuFone = normP(eu.whatsapp || eu.phone);
+    if (meuFone.length >= 10) {
+      var fones = [ad.protectedPhone, ad.whatsapp, ad.phone, dono && dono.whatsapp, dono && dono.phone].map(normP);
+      if (fones.indexOf(meuFone) >= 0) return true;
+    }
+    return false;
+  } catch (e) { return false; }
+};
 window.portalNaoQuerXp = function(p) { return Boolean(p && p.naoQuerXp); }; /* SEM-XP-19-12 */
 window.portalToggleNaoQuerXp = function(el) { /* SEM-XP-19-12 */
   var p = state.currentParticipant;
@@ -9478,7 +9496,7 @@ window.editMyAd = function(id) {
     showToast(eraReceita ? "Essa receita agora fica na parte da Receita do dia, separada dos classificados." : "Esse item agora fica na Agenda de Eventos, separado dos classificados.");
     return;
   }
-  if (!state.isAdmin && ((_a = state.currentParticipant) == null ? void 0 : _a.id) !== ad.authorId) return;
+  if (!window.portalPodeApagarAd(ad)) return;
   closeModal("participant-dashboard-modal");
   openPublishModal("anuncio");
   document.getElementById("pub-edit-id").value = ad.id;
@@ -9506,7 +9524,7 @@ window.renewMyAd = function(id) {
   var _a;
   const ad = state.ads.find((a) => a.id === id);
   if (!ad) return;
-  if (!state.isAdmin && ((_a = state.currentParticipant) == null ? void 0 : _a.id) !== ad.authorId) return;
+  if (!window.portalPodeApagarAd(ad)) return;
   if (ad.concludedStatus) {
     showToast("An\xFAncio conclu\xEDdo n\xE3o renova. Crie um an\xFAncio novo.", "error");
     return;
@@ -9603,7 +9621,7 @@ function renderAdsSection() {
                 </button>
                 <button type="button" onclick="portalOrderAd('${ad.id}','disponivel')" class="rounded-xl bg-white border-2 border-emerald-600 text-emerald-700 text-xs font-extrabold transition"><span>Esse item está disponível?</span></button>
               </div>`}
-              ${state.isAdmin || ((_b2 = state.currentParticipant) == null ? void 0 : _b2.id) === ad.authorId ? `<button type="button" onclick="deleteMyAd('${ad.id}')" class="portal-apagar-btn portal-apagar-cartao">🗑️ Apagar publicação</button>` : ""}
+              ${window.portalPodeApagarAd(ad) ? `<button type="button" onclick="deleteMyAd('${ad.id}')" class="portal-apagar-btn portal-apagar-cartao">🗑️ Apagar publicação</button>` : ""}
 
               <div class="text-xs pt-1 border-t border-sand-100 space-y-2">
                 <span class="portal-reaction-slot block" data-kind="ad" data-id="${ad.id}">${window.portalReactionBarHTML ? window.portalReactionBarHTML(ad, "ad") : ""}</span>
@@ -9615,7 +9633,7 @@ function renderAdsSection() {
                 <button type="button" onclick="reportAdContent('${ad.id}')" class="text-[11px] text-red-700 hover:underline font-semibold">
                   <i class="fa-solid fa-flag mr-1"></i>Denunciar publicação
                 </button>
-                ${state.isAdmin || ((_b2 = state.currentParticipant) == null ? void 0 : _b2.id) === ad.authorId ? `${ad.concludedStatus ? "" : `<button type="button" onclick="editMyAd('${ad.id}')" class="text-[11px] text-charcoal-900 font-bold hover:underline"><i class="fa-solid fa-pen mr-1"></i>Editar an\xFAncio</button>`}${ad.concludedStatus ? "" : `<button type="button" onclick="concludeMyAd('${ad.id}', 'Vendido')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>${isJobAd ? (ad.category === "Procuro emprego" ? "Marcar que já conseguiu" : "Marcar vaga preenchida") : "Marcar vendido"}</button>`}` : ""}
+                ${window.portalPodeApagarAd(ad) ? `${ad.concludedStatus ? "" : `<button type="button" onclick="editMyAd('${ad.id}')" class="text-[11px] text-charcoal-900 font-bold hover:underline"><i class="fa-solid fa-pen mr-1"></i>Editar an\xFAncio</button>`}${ad.concludedStatus ? "" : `<button type="button" onclick="concludeMyAd('${ad.id}', 'Vendido')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>${isJobAd ? (ad.category === "Procuro emprego" ? "Marcar que já conseguiu" : "Marcar vaga preenchida") : "Marcar vendido"}</button>`}` : ""}
                 </div>
               </div>
 
@@ -9693,7 +9711,7 @@ window.portalOpenSharedAdFromUrl = function() {
 };
 window.deleteMyAd = function(adId) {
   const _adG = state.ads.find((a) => a.id === adId);
-  if (!_adG || !(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === _adG.authorId))) { showToast("S\xF3 o dono do an\xFAncio ou a administra\xE7\xE3o pode fazer isso.", "error"); return; }
+  if (!_adG || !window.portalPodeApagarAd(_adG)) { showToast("S\xF3 o dono do an\xFAncio ou a administra\xE7\xE3o pode fazer isso.", "error"); return; }
   if (!confirm("Apagar esta publica\xE7\xE3o?")) return;
   deleteAdFromSupabase(adId);
   state.ads = state.ads.filter((a) => a.id !== adId);
@@ -10910,7 +10928,7 @@ window.saveParticipantAccountConfig = async function(e) {
 window.togglePauseMyAd = function(id) {
   const ad = state.ads.find((a) => a.id === id);
   if (!ad) return;
-  if (!(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId))) { showToast("S\xF3 o dono do an\xFAncio ou a administra\xE7\xE3o pode fazer isso.", "error"); return; }
+  if (!window.portalPodeApagarAd(ad)) { showToast("S\xF3 o dono do an\xFAncio ou a administra\xE7\xE3o pode fazer isso.", "error"); return; }
   ad.paused = !ad.paused;
   saveState();
   syncAdToSupabase(ad);
@@ -10921,7 +10939,7 @@ window.concludeMyAd = function(id, val) {
   if (!val) return;
   const ad = state.ads.find((a) => a.id === id);
   if (!ad) return;
-  if (!(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId))) { showToast("S\xF3 o dono do an\xFAncio ou a administra\xE7\xE3o pode fazer isso.", "error"); return; }
+  if (!window.portalPodeApagarAd(ad)) { showToast("S\xF3 o dono do an\xFAncio ou a administra\xE7\xE3o pode fazer isso.", "error"); return; }
   ad.concludedStatus = val;
   if (window.portalAdHistory) window.portalAdHistory(ad, "Conclu\xEDdo como " + val);
   saveState();
@@ -10950,7 +10968,7 @@ window.sendVoluntaryContribution = function(amount) {
 };
 window.deleteMyAd = function(id) {
   const _adG = state.ads.find((a) => a.id === id);
-  if (!_adG || !(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === _adG.authorId))) { showToast("S\xF3 o dono do an\xFAncio ou a administra\xE7\xE3o pode fazer isso.", "error"); return; }
+  if (!_adG || !window.portalPodeApagarAd(_adG)) { showToast("S\xF3 o dono do an\xFAncio ou a administra\xE7\xE3o pode fazer isso.", "error"); return; }
   if (!confirm("Apagar esta publica\xE7\xE3o?")) return;
   deleteAdFromSupabase(id);
   state.ads = state.ads.filter((a) => a.id !== id);
@@ -16361,7 +16379,7 @@ window.addEventListener("DOMContentLoaded", () => {
       window.renewMyAd = function (id) {
         var ad = (state.ads || []).find(function (a) { return a.id === id; });
         if (!ad) return;
-        if (!(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId))) {
+        if (!window.portalPodeApagarAd(ad)) {
           showToast("Só o dono do anúncio ou a administração pode fazer isso.", "error"); return;
         }
         if (ad.concludedStatus) {
@@ -16532,7 +16550,7 @@ window.addEventListener("DOMContentLoaded", () => {
         if (!val) return;
         var ad = (state.ads || []).find(function (a) { return a.id === id; });
         if (!ad) return;
-        if (!(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId))) {
+        if (!window.portalPodeApagarAd(ad)) {
           showToast("Só o dono do anúncio ou a administração pode fazer isso.", "error"); return;
         }
         if (val === "Vendido" && !confirm('Marcar "' + ad.title + '" como vendido? Ele continua aparecendo com VENDIDO em cima até completar os 30 dias. Se quiser, você apaga antes.')) return;
@@ -16568,7 +16586,7 @@ window.addEventListener("DOMContentLoaded", () => {
          pro vendido antes dos 30 dias */
       window.deleteMyAd = function (id) {
         var ad = (state.ads || []).find(function (a) { return a.id === id; });
-        if (!ad || !(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId))) {
+        if (!ad || !window.portalPodeApagarAd(ad)) {
           showToast("Só o dono do anúncio ou a administração pode fazer isso.", "error"); return;
         }
         if (!confirm('Apagar seu anúncio "' + ad.title + '"? Não tem volta.')) return;
@@ -17118,7 +17136,7 @@ window.addEventListener("DOMContentLoaded", () => {
         }
         grid.innerHTML = list.map(function (ad) {
           var r = ad.rental || {};
-          var mine = state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId);
+          var mine = window.portalPodeApagarAd(ad);
           var fotos = ad.photos || [];
           var caucao = r.depositMode === "Sim"
             ? (r.depositValue > 0 ? "Caução: " + money(r.depositValue) : "Exige caução (valor a combinar)")
@@ -17173,7 +17191,7 @@ window.addEventListener("DOMContentLoaded", () => {
       if (prevConclude) window.concludeMyAd = function (id, val) {
         var ad = (state.ads || []).find(function (a) { return a.id === id; });
         if (val === "Alugado" && isRental(ad)) {
-          if (!(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId))) {
+          if (!window.portalPodeApagarAd(ad)) {
             showToast("Só o dono do anúncio ou a administração pode fazer isso.", "error"); return;
           }
           if (!confirm('Marcar "' + ad.title + '" como alugado? Ele continua aparecendo com ALUGADO em cima até completar os 30 dias. Se quiser, você apaga antes.')) return;
@@ -18231,7 +18249,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (kindOf(ad) === "aviso" && !ehAdminOuCeo()) {
       showToast("Aviso do quadro só a Adellia encerra.", "error"); return;
     }
-    if (!(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId))) {
+    if (!window.portalPodeApagarAd(ad)) {
       showToast("Só quem publicou ou a administração pode fazer isso.", "error"); return;
     }
     var cfg = KINDS[kindOf(ad)];
@@ -18310,7 +18328,7 @@ window.addEventListener("DOMContentLoaded", () => {
     var d = ad.diaADia || {};
     if (ad.paused) return false;
     if (typeof isAdExpired === "function" && isAdExpired(ad)) return false;
-    var mine = state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId);
+    var mine = window.portalPodeApagarAd(ad);
     if (kind === "aviso") {
       if (!avisoLiberado(ad)) return ehAdminOuCeo();
       if (ad.status !== "aprovado" && !ehAdminOuCeo()) return false;
@@ -18333,7 +18351,7 @@ window.addEventListener("DOMContentLoaded", () => {
   function card(ad) {
     var kind = kindOf(ad), cfg = KINDS[kind], d = ad.diaADia || {};
     var mine = kind === "aviso" ? ehAdminOuCeo()
-      : state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId);
+      : window.portalPodeApagarAd(ad);
     var foto = ad.photos && ad.photos[0];
     var preco = precoTexto(ad);
     var publicado = ad.createdAt ? new Date(Number(ad.createdAt)).toLocaleDateString("pt-BR") : "";
@@ -18966,7 +18984,7 @@ window.addEventListener("DOMContentLoaded", () => {
   window.portalSonhoConclude = function (id) {
     var ad = (state.ads || []).find(function (a) { return a.id === id; });
     if (!ad) return;
-    if (!(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId))) {
+    if (!window.portalPodeApagarAd(ad)) {
       showToast("Só quem publicou ou a administração pode fazer isso.", "error"); return;
     }
     var cfg = KINDS[kindOf(ad)];
@@ -19089,8 +19107,7 @@ window.addEventListener("DOMContentLoaded", () => {
     var d = ad.sonhoAlto || {};
     if (ad.paused) return false;
     if (typeof isAdExpired === "function" && isAdExpired(ad)) return false;
-    var mine = state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId)
-      || ehAjudanteDaCidade(ad.city);
+    var mine = window.portalPodeApagarAd(ad) || ehAjudanteDaCidade(ad.city);
     if (ad.status !== "aprovado" && !(mine && ad.status === "pendente")) return false;
     if (ad.concludedStatus && !mine) return false;
     if (!(window.portalItemInSelectedCity && portalItemInSelectedCity(ad))) return false;
@@ -19100,7 +19117,7 @@ window.addEventListener("DOMContentLoaded", () => {
   }
   function card(ad) {
     var kind = kindOf(ad), cfg = KINDS[kind], d = ad.sonhoAlto || {};
-    var mine = state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId);
+    var mine = window.portalPodeApagarAd(ad);
     var foto = ad.photos && ad.photos[0];
     var preco = d.preco ? money(d.preco) : (kind === "doacaoBebe" || kind === "transporteConsulta" ? "Grátis" : "");
     var publicado = ad.createdAt ? new Date(Number(ad.createdAt)).toLocaleDateString("pt-BR") : "";
@@ -19773,7 +19790,7 @@ window.addEventListener("DOMContentLoaded", () => {
     moverSecao("artesanato-vale", "comprar");
     /* Comer e sair */
     moverSecao("onde-comer", "comer");
-    moverSecao("receita-versiculo", "comer");
+    /* RECEITA-ENTRADA-19-12: receita fica na entrada, nao vai pro grupo Comer */
     moverBloco("sonho-grid-receitaVovo", "comer");
     /* Servicos e empresas */
     moverSecao("guia-turismo", "servicos");
@@ -20491,7 +20508,7 @@ window.addEventListener("DOMContentLoaded", () => {
     var d = ad.bocaAberta || {}, kind = kindOf(ad);
     if (ad.paused) return false;
     if (typeof isAdExpired === "function" && isAdExpired(ad) && kind !== "aniversarioCidade" && kind !== "memoriaCidade") return false;
-    var mine = state.isAdmin || (me() && me().id === ad.authorId) || guardiaoDaCidade(ad.city);
+    var mine = window.portalPodeApagarAd(ad) || guardiaoDaCidade(ad.city);
     if (ad.status !== "aprovado" && !(mine && ad.status === "pendente")) return false;
     if (ad.concludedStatus && !mine) return false;
     if (!(window.portalItemInSelectedCity && portalItemInSelectedCity(ad))) return false;
@@ -20501,7 +20518,7 @@ window.addEventListener("DOMContentLoaded", () => {
   }
   function card(ad) {
     var kind = kindOf(ad), cfg = KINDS[kind], d = ad.bocaAberta || {};
-    var mine = state.isAdmin || (me() && me().id === ad.authorId);
+    var mine = window.portalPodeApagarAd(ad);
     var podeFotoDia = (state.isAdmin || guardiaoDaCidade(ad.city))
       && ad.status === "aprovado" && ad.photos && ad.photos[0]
       && ["fotoAntigaHoje", "memoriaCidade"].indexOf(kind) >= 0;
