@@ -3796,9 +3796,9 @@
             <p class="font-bold text-charcoal-800">Se for empresa ou profissional</p>
             <div><label class="font-bold text-charcoal-800 block mb-1">Endereço da empresa</label>
             <input type="text" id="reg-company-address" placeholder="Rua, número, bairro" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
-            <div><label class="font-bold text-charcoal-800 block mb-1">Cidades onde atende (pode marcar várias)</label>
+            <div><label id="reg-service-cities-label" class="font-bold text-charcoal-800 block mb-1">Cidades onde atende</label>
             <select id="reg-service-cities" multiple size="4" class="city-dropdown-target w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold"></select>
-            <p class="text-[11px] text-charcoal-800/70 mt-1">Sua conta pessoal pode gerenciar sua empresa. O alcance só vale com sua autorização ao publicar.</p></div>
+            <p id="reg-service-cities-help" class="text-[11px] text-charcoal-800/70 mt-1">Pessoa comum marca só uma cidade, a sua. Empresa/comércio pode marcar 2 ou mais cidades onde atende.</p></div>
           </div>
 
           <div>
@@ -3988,7 +3988,7 @@
           <p id="pub-reach-origin" class="text-[11px] text-charcoal-800/75"></p>
           <label class="flex items-start gap-2 cursor-pointer"><input type="radio" name="pub-reach" value="autorizado" class="mt-0.5" /><span>Autorizo aparecer nas cidades selecionadas onde atendo, sem anúncio duplicado.</span></label>
           <label class="flex items-start gap-2 cursor-pointer"><input type="radio" name="pub-reach" value="origem" checked class="mt-0.5" /><span>Mostrar só na minha cidade de origem.</span></label>
-          <label class="font-bold text-charcoal-800 block">Cidades onde atende (empresa, pode marcar várias)</label>
+          <label id="pub-service-cities-label" class="font-bold text-charcoal-800 block">Cidades onde atende (empresa/comércio: pode marcar 2 ou mais)</label>
           <select id="pub-service-cities" multiple size="4" class="city-dropdown-target w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold"></select>
           <p class="text-[11px] text-charcoal-800/70">Pessoa comum publica só na cidade selecionada. Você quer publicar em outra cidade? Entre na cidade desejada para anunciar.</p>
         </div>
@@ -7855,8 +7855,9 @@ window.handleParticipantRegister = async function(e) {
   const referralCode = document.getElementById("reg-referral-code").value.trim();
   const username = window.portalNormalizeUsername(document.getElementById("reg-username").value);
   const cpfRaw = document.getElementById("reg-cpf").value.trim();
-  const companyAddress = document.getElementById("reg-company-address").value.trim();
-  const serviceCities = window.portalSelectedCities("reg-service-cities");
+  const isCompanyRole = ["loja_empresa", "profissional_autonomo", "prestador_servicos", "corretor_imobiliaria", "loja_veiculos", "parceiro"].includes(role); /* UMA-CIDADE-19-12 */
+  const companyAddress = isCompanyRole ? document.getElementById("reg-company-address").value.trim() : "";
+  const serviceCities = isCompanyRole ? window.portalSelectedCities("reg-service-cities") : [city];
   const whatsappOptIn = Boolean(document.getElementById("reg-whatsapp-optin").checked);
   if (!window.portalValidPersonName(firstName) || !window.portalValidPersonName(lastName)) { showToast("No nome e no sobrenome use só letras, sem pontuação nem símbolo. Ex.: Maria Silva. Ponto, underline e traço são só no @.", "error"); return; } /* USUARIO-PONTUACAO-19-12 */
   if (!window.portalValidWhatsApp(whatsapp)) {
@@ -8200,8 +8201,9 @@ window.switchParticipantTab = function(tab) {
             <div id="cfg-neighborhood-wrap"><label id="cfg-neighborhood-label" class="font-bold block mb-1">Bairro, comunidade ou distrito (opcional)</label><select id="cfg-neighborhood" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select><input type="text" id="cfg-neighborhood-other" maxlength="80" list="cfg-neighborhood-suggestions" value="${escapeHTML(p.neighborhood || "")}" placeholder="Escreva seu bairro, comunidade rural, distrito ou povoado" class="hidden w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /><datalist id="cfg-neighborhood-suggestions"></datalist><p id="cfg-neighborhood-help" class="text-[11px] text-charcoal-800/70 mt-1"></p></div>
             <div><label class="font-bold block mb-1">Gênero</label><select id="cfg-gender" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl font-semibold"><option value="feminino" ${p.gender === "feminino" ? "selected" : ""}>Feminino</option><option value="masculino" ${p.gender === "masculino" ? "selected" : ""}>Masculino</option><option value="nao_dizer" ${p.gender !== "feminino" && p.gender !== "masculino" ? "selected" : ""}>Prefiro não dizer</option></select><p class="text-[11px] text-charcoal-800/70 mt-1">Não aparece publicamente.</p></div> <!-- GENERO-CADASTRO-19-12 -->
             <div><label class="font-bold block mb-1">Endereço da empresa</label><input type="text" id="cfg-company-address" value="${escapeHTML(p.companyAddress || "")}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
-            <div><label class="font-bold block mb-1">Cidades onde atende (empresa, várias)</label>
+            <div><label id="cfg-service-cities-label" class="font-bold block mb-1">Cidades onde atende</label>
               <select id="cfg-service-cities" multiple size="4" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">${state.settings.cities.map((c) => `<option value="${escapeHTML(c)}" ${(p.serviceCities || []).includes(c) ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}</select>
+              <p id="cfg-service-cities-help" class="text-[11px] text-charcoal-800/70 mt-1">Pessoa comum marca só uma cidade, a sua. Empresa/comércio pode marcar 2 ou mais cidades onde atende.</p>
             </div>
             <label class="flex items-start gap-2.5 cursor-pointer"><input type="checkbox" id="cfg-reach-authorized" ${p.reachAuthorized ? "checked" : ""} class="mt-0.5" /><span>Autorizo minha empresa aparecer nas cidades selecionadas onde atendo, sem anúncio duplicado. Desmarcado: só na cidade de origem.</span></label>
             <div><label class="font-bold block mb-1">WhatsApp</label><input type="tel" id="cfg-whatsapp" value="${escapeHTML(p.whatsapp)}" required class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
@@ -8291,8 +8293,13 @@ window.saveParticipantAccountConfig = async function(e) {
   p.gender = ["feminino", "masculino", "nao_dizer"].includes(cfgGender) ? cfgGender : (p.gender || "");
   (state.ads || []).forEach((a) => { if (a.authorId === p.id) { a.authorNeighborhood = p.neighborhood; if (window.syncAdToSupabase) syncAdToSupabase(a); } });
   p.companyAddress = document.getElementById("cfg-company-address").value.trim();
-  p.serviceCities = window.portalSelectedCities("cfg-service-cities");
-  p.reachAuthorized = Boolean(document.getElementById("cfg-reach-authorized").checked);
+  if (window.portalIsCompanyAccount && window.portalIsCompanyAccount(p)) { /* UMA-CIDADE-19-12 */
+    p.serviceCities = window.portalSelectedCities("cfg-service-cities");
+    p.reachAuthorized = Boolean(document.getElementById("cfg-reach-authorized").checked);
+  } else {
+    p.serviceCities = [city || p.city];
+    p.reachAuthorized = false;
+  }
   p.whatsapp = wpp;
   p.phoneDigits = newDigits;
   p.whatsappOptIn = Boolean(document.getElementById("cfg-optin").checked);
@@ -11862,6 +11869,128 @@ window.addEventListener("DOMContentLoaded", () => {
         enhanceAll();
         new MutationObserver(function () { enhanceAll(); })
           .observe(document.body, { childList: true, subtree: true });
+      }
+      if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", start);
+      else start();
+    })();
+  </script>
+
+  <script>
+    /* UMA-CIDADE-19-12: pessoa comum marca so uma cidade, a dela.
+       Empresa/comercio pode marcar 2 ou mais cidades onde atende.
+       A trava da tela acompanha o tipo de conta; na hora de salvar,
+       o cadastro e a edicao conferem de novo. Conta antiga nao trava. */
+    (function () {
+      var COMPANY_ROLES = ["loja_empresa", "profissional_autonomo",
+        "prestador_servicos", "corretor_imobiliaria", "loja_veiculos",
+        "parceiro"];
+      window.portalRoleIsCompany = function (role) {
+        return COMPANY_ROLES.indexOf(role) !== -1;
+      };
+      function setText(el, text) {
+        if (el && el.textContent !== text) el.textContent = text;
+      }
+      /* onlyCity: cidade unica travada. null: liberado (empresa). */
+      function applyPicker(sel, onlyCity) {
+        if (!sel) return;
+        var changed = false;
+        Array.from(sel.options).forEach(function (opt) {
+          var want = onlyCity ? opt.value === onlyCity : opt.selected;
+          if (onlyCity && opt.selected !== want) { opt.selected = want; changed = true; }
+        });
+        var box = sel._portalCityBox;
+        if (box) {
+          box.querySelectorAll(".pcp-list input[type=checkbox]").forEach(function (cb) {
+            var wantChecked = onlyCity ? cb.value === onlyCity : cb.checked;
+            if (cb.checked !== wantChecked) cb.checked = wantChecked;
+            var wantDisabled = !!onlyCity;
+            if (cb.disabled !== wantDisabled) cb.disabled = wantDisabled;
+            var label = cb.closest ? cb.closest("label") : null;
+            if (label) {
+              var op = onlyCity && cb.value !== onlyCity ? "0.45" : "";
+              if (label.style.opacity !== op) label.style.opacity = op;
+            }
+          });
+          var marked = Array.from(sel.selectedOptions || []).map(function (o) { return o.value; });
+          var summary = box.querySelector(".pcp-summary");
+          setText(summary, marked.length
+            ? marked.length + (marked.length === 1 ? " cidade marcada: " : " cidades marcadas: ") + marked.join(", ")
+            : "Nenhuma cidade marcada. Toque nas caixinhas para marcar.");
+        }
+        if (changed) sel.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      function applyRegister() {
+        var roleEl = document.getElementById("reg-role");
+        var cityEl = document.getElementById("reg-city");
+        var sel = document.getElementById("reg-service-cities");
+        if (!roleEl || !sel) return;
+        var company = window.portalRoleIsCompany(roleEl.value);
+        var label = document.getElementById("reg-service-cities-label");
+        var help = document.getElementById("reg-service-cities-help");
+        if (company) {
+          setText(label, "Cidades onde atende (empresa/comércio: pode marcar 2 ou mais)");
+          setText(help, "Marque as cidades onde sua empresa/comércio atende. O alcance só vale com sua autorização ao publicar.");
+          applyPicker(sel, null);
+        } else {
+          setText(label, "Sua cidade (pessoa comum marca só uma)");
+          setText(help, "Pessoa comum marca só uma cidade, a sua. Empresa/comércio pode marcar 2 ou mais cidades onde atende.");
+          applyPicker(sel, cityEl && cityEl.value ? cityEl.value : null);
+        }
+      }
+      function currentIsCompany() {
+        try {
+          var p = (typeof state !== "undefined" && state.currentParticipant) || null;
+          return !!(p && window.portalIsCompanyAccount && window.portalIsCompanyAccount(p));
+        } catch (e) { return false; }
+      }
+      function applyConfig() {
+        var sel = document.getElementById("cfg-service-cities");
+        if (!sel) return;
+        var cityEl = document.getElementById("cfg-city");
+        var p = null;
+        try { p = (typeof state !== "undefined" && state.currentParticipant) || null; } catch (e) {}
+        var label = document.getElementById("cfg-service-cities-label");
+        var help = document.getElementById("cfg-service-cities-help");
+        if (currentIsCompany()) {
+          setText(label, "Cidades onde atende (empresa/comércio: pode marcar 2 ou mais)");
+          setText(help, "Marque as cidades onde sua empresa/comércio atende.");
+          applyPicker(sel, null);
+        } else {
+          setText(label, "Sua cidade (pessoa comum marca só uma)");
+          setText(help, "Pessoa comum marca só uma cidade, a sua. Empresa/comércio pode marcar 2 ou mais cidades onde atende.");
+          applyPicker(sel, (cityEl && cityEl.value) || (p && p.city) || null);
+        }
+      }
+      function applyPublish() {
+        var sel = document.getElementById("pub-service-cities");
+        if (!sel) return;
+        var p = null;
+        try { p = (typeof state !== "undefined" && state.currentParticipant) || null; } catch (e) {}
+        if (!p) return;
+        var label = document.getElementById("pub-service-cities-label");
+        if (currentIsCompany()) {
+          setText(label, "Cidades onde atende (empresa/comércio: pode marcar 2 ou mais)");
+          applyPicker(sel, null);
+        } else {
+          setText(label, "Sua cidade (pessoa comum marca só uma)");
+          applyPicker(sel, p.city || null);
+        }
+      }
+      function applyAll() { applyRegister(); applyConfig(); applyPublish(); }
+      window.portalApplyOneCityRule = applyAll;
+      document.addEventListener("change", function (ev) {
+        var id = ev.target && ev.target.id;
+        if (id === "reg-role" || id === "reg-city" || id === "cfg-city") applyAll();
+      });
+      function start() {
+        applyAll();
+        var pending = false;
+        new MutationObserver(function () {
+          if (pending) return;
+          pending = true;
+          setTimeout(function () { pending = false; applyAll(); }, 60);
+        }).observe(document.body, { childList: true, subtree: true });
       }
       if (document.readyState === "loading")
         document.addEventListener("DOMContentLoaded", start);
