@@ -3076,8 +3076,8 @@
         <!-- RECEITA-ADORO-19-12: Eu adoro / Eu nao gosto -->
         <div id="receita-dia-voto" class="portal-receita-voto" role="group" aria-label="Você gosta dessa receita?">
           <span class="portal-receita-voto-pergunta">Você gosta dessa receita?</span>
-          <button type="button" id="receita-voto-adoro" class="portal-receita-voto-btn" aria-pressed="false" onclick="portalVotarReceita('adoro')">😍 Eu adoro <small id="receita-voto-adoro-n">0</small></button>
-          <button type="button" id="receita-voto-nao-gosto" class="portal-receita-voto-btn" aria-pressed="false" onclick="portalVotarReceita('nao-gosto')">👎 Eu não gosto <small id="receita-voto-nao-gosto-n">0</small></button>
+          <button type="button" id="receita-voto-adoro" class="portal-receita-voto-btn" aria-pressed="false" onmousedown="event.preventDefault()" onclick="portalVotarReceita('adoro',event)">😍 Eu adoro <small id="receita-voto-adoro-n">0</small></button>
+          <button type="button" id="receita-voto-nao-gosto" class="portal-receita-voto-btn" aria-pressed="false" onmousedown="event.preventDefault()" onclick="portalVotarReceita('nao-gosto',event)">👎 Eu não gosto <small id="receita-voto-nao-gosto-n">0</small></button>
         </div>
         <div id="receitas-comunidade" class="hidden"></div>
       </div>
@@ -12732,8 +12732,10 @@ window.addEventListener("DOMContentLoaded", () => {
     /* RECEITA-ADORO-19-12 */
     .portal-receita-voto{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}
     .portal-receita-voto-pergunta{font-size:13px;font-weight:800;color:#3D2E24}
-    .portal-receita-voto-btn{min-height:44px;border:2px solid #C2593F;background:#FFF9F0;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:800;color:#3D2E24;cursor:pointer}
-    .portal-receita-voto-btn small{font-size:12px;margin-left:4px;opacity:.85}
+    .portal-receita-voto-btn{min-height:44px;min-width:152px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:2px solid #C2593F;background:#FFF9F0;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:800;color:#3D2E24;cursor:pointer}
+    .portal-receita-voto-btn small{font-size:12px;margin-left:4px;opacity:.85;display:inline-block;min-width:1.2em;text-align:center}
+    /* RECEITA-SEM-PULAR-19-12: aviso fixo, nao empurra a tela */
+    #portal-toast{position:fixed!important;pointer-events:none}
     .portal-receita-voto-btn.mine{background:#9E422B;border-color:#9E422B;color:#fff}
     html.portal-dark .portal-receita-voto-pergunta{color:#FFF7EA}
     html.portal-dark .portal-receita-voto-btn{background:#2A1D14;border-color:#E0A458;color:#FFF7EA}
@@ -12784,7 +12786,14 @@ window.addEventListener("DOMContentLoaded", () => {
           }
         });
       }
-      window.portalVotarReceita = function (voto) {
+      window.portalVotarReceita = function (voto, ev) {
+        /* RECEITA-SEM-PULAR-19-12: marca sem a pagina pular */
+        if (ev && ev.preventDefault) ev.preventDefault();
+        var y = window.scrollY || window.pageYOffset || 0;
+        var segurar = function () {
+          if (Math.abs((window.scrollY || window.pageYOffset || 0) - y) > 1)
+            window.scrollTo(0, y);
+        };
         var s = slug(); if (!s) return;
         var todos = load(), votos = todos[s] || {}, me = uid();
         if (votos[me] === voto) delete votos[me]; else votos[me] = voto;
@@ -12802,6 +12811,9 @@ window.addEventListener("DOMContentLoaded", () => {
               : votos[me] === "nao-gosto" ? "Você marcou: Eu não gosto 👎"
               : "Voto retirado.");
         } catch (e) {}
+        segurar();
+        if (window.requestAnimationFrame) requestAnimationFrame(segurar);
+        setTimeout(segurar, 60);
       };
       window.applyPortalRecipeVotes = function (all) {
         var todos = load(), mudou = false;
