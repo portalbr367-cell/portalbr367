@@ -3910,6 +3910,9 @@
           <button type="button" onclick="openPublicProfileModal(state.currentParticipant && state.currentParticipant.id)" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold">
             Perfil Público
           </button>
+          <button type="button" id="btn-desativar-conta" onclick="deactivateMyAccount()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold">
+            Desativar conta
+          </button>
           <button type="button" onclick="deleteMyAccount()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold">
             Excluir conta
           </button>
@@ -3924,7 +3927,7 @@
 
       <div class="bg-sand-100 px-4 py-2.5 border-b border-sand-200 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-bold shrink-0">
         <button type="button" onclick="switchParticipantTab('resumo')" class="part-tab-btn px-3 py-1.5 rounded-xl bg-terracotta-500 text-white" data-ptab="resumo">XP, Níveis & Selos</button>
-        <button type="button" onclick="switchParticipantTab('anuncios')" class="part-tab-btn px-3 py-1.5 rounded-xl bg-white text-charcoal-800" data-ptab="anuncios">Meus Anúncios & Histórico</button>
+        <button type="button" onclick="switchParticipantTab('anuncios')" class="part-tab-btn px-3 py-1.5 rounded-xl bg-white text-charcoal-800" data-ptab="anuncios">Minhas Publicações</button>
         <button type="button" onclick="switchParticipantTab('perfil')" class="part-tab-btn px-3 py-1.5 rounded-xl bg-white text-charcoal-800" data-ptab="perfil">Perfil & Capa</button>
         <button type="button" onclick="switchParticipantTab('carteira')" class="part-tab-btn px-3 py-1.5 rounded-xl bg-white text-charcoal-800" data-ptab="carteira">Carteira & Créditos</button>
         <button type="button" onclick="switchParticipantTab('recarga')" class="part-tab-btn px-3 py-1.5 rounded-xl bg-white text-charcoal-800" data-ptab="recarga">Recarga de Celular</button>
@@ -4215,6 +4218,7 @@
             <input type="checkbox" id="ev-confirm-auth" class="mt-0.5 rounded text-terracotta-500" />
             <span class="text-[11px] text-charcoal-800 leading-snug">Autorizo a divulgação das informações e imagens enviadas. *</span>
           </label>
+          <p class="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800">Seu evento fica em análise: a administração do Portal confere antes de ele aparecer na Agenda. Se o evento não for aceito, o crédito que você gastou volta pra você (estorno).</p>
         </div>
 
         <!-- Campos de motorista / socorro (pedidos 16/12 tarde) -->
@@ -5690,7 +5694,7 @@ window.syncMonumentPhoto = function(r) {
 window.portalCompanyProfiles = [];
 window.syncCompanyProfile = function(p) {
   if (!p || p.isCEO || p.role === "ceo_equipe" || !p.commercialName || window.portalDeletedIds.has("company-" + p.id)) return;
-  supabaseAds("POST", { id: "company-" + p.id, data: { _type: "company_profile", id: "company-" + p.id, participantId: p.id, title: p.commercialName, category: p.category || "", description: p.bio || "", avatarUrl: p.avatarUrl || "", coverUrl: p.coverUrl || "", city: p.city || "", originCity: window.portalOriginCity ? window.portalOriginCity(p) : p.city || "", serviceCities: p.serviceCities || [], reachAuthorized: !!p.reachAuthorized, companyAddress: p.companyAddress || "", username: p.username || "", neighborhood: p.neighborhood || "", whatsapp: p.publicWhatsapp ? p.phoneDigits || "" : "", status: p.plan && p.plan !== "Gratuito" || state.isAdmin ? "aprovado" : "pendente", updatedAt: Date.now() } });
+  supabaseAds("POST", { id: "company-" + p.id, data: { _type: "company_profile", id: "company-" + p.id, participantId: p.id, title: p.commercialName, category: p.category || "", description: p.bio || "", avatarUrl: p.avatarUrl || "", coverUrl: p.coverUrl || "", city: p.city || "", originCity: window.portalOriginCity ? window.portalOriginCity(p) : p.city || "", serviceCities: p.serviceCities || [], reachAuthorized: !!p.reachAuthorized, companyAddress: p.companyAddress || "", username: p.username || "", neighborhood: p.neighborhood || "", whatsapp: p.publicWhatsapp ? p.phoneDigits || "" : "", status: p.deactivated ? "desativado" : (p.plan && p.plan !== "Gratuito" || state.isAdmin ? "aprovado" : "pendente"), updatedAt: Date.now() } });
 };
 const PORTAL_SYNC_KINDS = { evento: "portal_event", gastronomia: "portal_food", mobilidade: "portal_mobility", socorro: "portal_emergency", chamado: "portal_ticket", denuncia: "portal_report", trilha: "portal_admin_audit", notificacao: "portal_notification", pagamento: "portal_payment", credito: "portal_credit_ledger", cidade: "portal_city_override" };
 window.syncPortalItem = function(kind, item) {
@@ -5877,6 +5881,7 @@ async function loadSupabaseAds() {
   window.__portalLastAdsAll = all;
   if (window.applyPortalReactions) window.applyPortalReactions(all);
   if (window.applyPortalRecipeVotes) window.applyPortalRecipeVotes(all); /* RECEITA-ADORO-19-12 */
+  if (window.applyPortalDeactivated) window.applyPortalDeactivated(all); /* DESATIVAR-CONTA-19-12 */
   if (window.applyPortalStoryContacts) window.applyPortalStoryContacts(all);
   window.traditionalEventPhotos = {};
   all.filter((a) => a._type === "traditional_event_photo" && a.title && a.url).forEach((a) => {
@@ -6372,7 +6377,7 @@ function getActiveCityStories() {
   const expMs = Number(state.settings.storyExpirationHours || 24) * 3600 * 1e3;
   const now = Date.now();
   return state.stories.filter(
-    (s) => s.status === "aprovado" && normalizeCity(s.city) === normalizeCity(state.selectedCity) && now - Number(s.createdAt) < expMs
+    (s) => s.status === "aprovado" && !(window.portalContaDesativada && window.portalContaDesativada(s.authorId)) && normalizeCity(s.city) === normalizeCity(state.selectedCity) && now - Number(s.createdAt) < expMs
   );
 }
 function renderStoriesBar() {
@@ -6685,7 +6690,7 @@ function renderEventsSection() {
   }
   if (!grid) return;
   if (window.portalMigrateEventAds) window.portalMigrateEventAds(false);
-  let list = state.events.filter((e) => e.status === "aprovado" && window.portalItemInSelectedCity(e));
+  let list = state.events.filter((e) => e.status === "aprovado" && !e.paused && !(window.portalContaDesativada && window.portalContaDesativada(e.authorId)) && window.portalItemInSelectedCity(e));
   list.sort((a, b) => { const ma = window.portalEventMoment(a), mb = window.portalEventMoment(b);
     return ma.rank - mb.rank || (ma.startsAt || 0) - (mb.startsAt || 0); });
   if (statusFilter !== "ALL") list = list.filter((e) => {
@@ -7627,7 +7632,7 @@ function renderFoodSection() {
   const grid = document.getElementById("food-places-grid");
   if (!grid) return;
   const onlyOpen = Boolean((_a = document.getElementById("food-open-now-only")) == null ? void 0 : _a.checked);
-  let list = state.foodPlaces.filter((f) => f.status === "aprovado" && normalizeCity(f.city) === normalizeCity(state.selectedCity));
+  let list = state.foodPlaces.filter((f) => f.status === "aprovado" && !f.paused && normalizeCity(f.city) === normalizeCity(state.selectedCity));
   if (onlyOpen) list = list.filter((f) => isPlaceOpenNow(f.openTime, f.closeTime));
   if (!list.length) {
     grid.innerHTML = `<div class="col-span-full bg-sand-50 border border-sand-200 rounded-2xl p-6 text-center text-xs text-charcoal-800/75">Nenhum local cadastrado nesta condi\xE7\xE3o em <strong>${escapeHTML(state.selectedCity)}</strong>.</div>`;
@@ -7679,7 +7684,7 @@ function renderMobilityAndEmergency() {
   const mobBox = document.getElementById("mobility-list");
   const emgBox = document.getElementById("emergency-mechanics-list");
   if (mobBox) {
-    const drivers = state.mobilityDrivers.filter((d) => d.status === "aprovado" && normalizeCity(d.city) === normalizeCity(state.selectedCity));
+    const drivers = state.mobilityDrivers.filter((d) => d.status === "aprovado" && !d.paused && normalizeCity(d.city) === normalizeCity(state.selectedCity));
     mobBox.innerHTML = drivers.length ? drivers.map((d) => `
           <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 flex items-center justify-between gap-3">
             <div>
@@ -7695,7 +7700,7 @@ function renderMobilityAndEmergency() {
         `).join("") : `<div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 text-xs text-charcoal-800/75">Nenhum motorista cadastrado em <strong>${escapeHTML(state.selectedCity)}</strong> ainda.</div>`;
   }
   if (emgBox) {
-    const mechanics = state.emergencyProviders.filter((m) => m.status === "aprovado" && normalizeCity(m.city) === normalizeCity(state.selectedCity));
+    const mechanics = state.emergencyProviders.filter((m) => m.status === "aprovado" && !m.paused && normalizeCity(m.city) === normalizeCity(state.selectedCity));
     emgBox.innerHTML = mechanics.length ? mechanics.map((m) => `
           <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 flex items-center justify-between gap-3">
             <div>
@@ -7729,7 +7734,7 @@ function renderDirectorySection() {
     (window.portalCompanyProfiles || []).filter((u) => window.portalItemInSelectedCity(u) && (!term || normalizeSearchText([u.title, u.description, u.category].join(" ")).includes(term))).forEach((u) => items.push(u));
   }
   if (term) {
-    (state.participants || []).filter((u) => !u.isCEO && u.role !== "ceo_equipe" && u.plan && u.plan !== "Gratuito" && u.commercialName && window.portalItemInSelectedCity(u) && normalizeSearchText(u.commercialName).includes(term) && !(window.portalCompanyProfiles || []).some((c) => c.participantId === u.id)).forEach((u) => items.push({ title: u.commercialName, description: "Empresa cadastrada no Portal BR-367 em " + (u.city || state.selectedCity) + "." }));
+    (state.participants || []).filter((u) => !u.isCEO && u.role !== "ceo_equipe" && !u.deactivated && u.plan && u.plan !== "Gratuito" && u.commercialName && window.portalItemInSelectedCity(u) && normalizeSearchText(u.commercialName).includes(term) && !(window.portalCompanyProfiles || []).some((c) => c.participantId === u.id)).forEach((u) => items.push({ title: u.commercialName, description: "Empresa cadastrada no Portal BR-367 em " + (u.city || state.selectedCity) + "." }));
   }
   if (!items.length) {
     grid.innerHTML = `<div class="col-span-full bg-sand-50 border border-sand-200 rounded-2xl p-6 text-center text-xs text-charcoal-800/75">Nenhum registro aprovado nesta aba para <strong>${escapeHTML(state.selectedCity)}</strong>.</div>`;
@@ -8237,6 +8242,13 @@ window.handleParticipantLogin = async function(e) {
     showToast("Conta suspensa pela administra\xE7\xE3o.", "error");
     return;
   }
+  if (found.deactivated || found.status === "desativado") { /* DESATIVAR-CONTA-19-12 */
+    if (!confirm("Sua conta está desativada: seu perfil e suas publicações estão escondidos. Quer reativar sua conta agora e voltar tudo?")) {
+      showToast("Sua conta continua desativada. Pra voltar, entre de novo e toque em reativar.");
+      return;
+    }
+    if (window.portalReativarConta) window.portalReativarConta(found);
+  }
   state.currentParticipant = found;
   window.portalRememberSession(found.id, remember);
   await window.portalEnsureUsername(found);
@@ -8347,6 +8359,10 @@ window.switchParticipantTab = function(tab) {
     const historyAds = myAds.filter((a) => Boolean(a.concludedStatus));
     body.innerHTML = `
           <div class="space-y-4">
+            <div>
+              <h4 class="font-display font-extrabold text-base">Minhas Publicações</h4>
+              <p class="text-[11px] text-charcoal-800/70">Tudo que você publicou, junto aqui: ${myAds.length} anúncio(s) • ${(state.stories || []).filter((st) => st.authorId === p.id || (p.username && st.authorUsername === p.username)).length} story(s) • ${(state.events || []).filter((ev) => ev.authorId === p.id).length} evento(s).</p>
+            </div>
             <div class="flex justify-between items-center">
               <h4 class="font-display font-bold text-sm">Meus An\xFAncios Ativos (${activeAds.length})</h4>
               <button type="button" onclick="closeModal('participant-dashboard-modal'); openPublishModal('anuncio')" class="px-3.5 py-2 rounded-xl bg-terracotta-500 text-white font-bold">+ Novo An\xFAncio</button>
@@ -8375,12 +8391,28 @@ window.switchParticipantTab = function(tab) {
             `).join("") || `<p class="text-charcoal-800/70">Nenhum an\xFAncio ativo.</p>`}
 
             <div class="border-t border-sand-200 pt-3">
-              <h4 class="font-display font-bold text-sm mb-2">Minhas outras publicações</h4>
+              <h4 class="font-display font-bold text-sm mb-2">Meus Stories (${(state.stories || []).filter((st) => st.authorId === p.id || (p.username && st.authorUsername === p.username)).length})</h4>
+              ${(state.stories || []).filter((st) => st.authorId === p.id || (p.username && st.authorUsername === p.username))
+                .slice().sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0)).map((st) => `
+                <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 flex flex-wrap items-center gap-3 mb-1.5">
+                  ${st.mediaUrl && !String(st.mediaType || "").startsWith("video")
+                    ? `<img loading="lazy" decoding="async" src="${escapeHTML(st.mediaUrl)}" alt="Foto do seu story" title="Toque para abrir a foto" class="w-14 h-14 rounded-xl object-cover portal-abrir-foto" />`
+                    : `<span class="w-14 h-14 rounded-xl bg-sand-200 flex items-center justify-center text-xl">🎬</span>`}
+                  <div class="flex-1 min-w-[160px]">
+                    <strong>${escapeHTML(st.caption || "Story sem texto")}</strong>
+                    <span class="block text-[11px] text-charcoal-800/70">${escapeHTML(st.city || "")} • ${st.createdAt ? new Date(Number(st.createdAt)).toLocaleString("pt-BR") : ""} • ${Number(st.views || 0)} visualizações • ${(st.likes || []).length} curtida(s)</span>
+                    <span class="block text-[11px] font-bold ${st.status === "aprovado" && Date.now() - Number(st.createdAt || 0) < Number(state.settings.storyExpirationHours || 24) * 3600000 ? "text-emerald-700" : "text-charcoal-800/60"}">${st.status === "aprovado" && Date.now() - Number(st.createdAt || 0) < Number(state.settings.storyExpirationHours || 24) * 3600000 ? "No ar agora" : "Saiu do ar (story dura 24 horas)"}</span>
+                  </div>
+                </div>`).join("") || `<p class="text-charcoal-800/70">Nenhum story ainda. Story que você publicar aparece aqui.</p>`}
+            </div>
+
+            <div class="border-t border-sand-200 pt-3">
+              <h4 class="font-display font-bold text-sm mb-2">Meus eventos e outras publicações</h4>
               ${[["🎉 Evento", state.events], ["🍲 Gastronomia", state.foodPlaces], ["🚗 Mobilidade", state.mobilityDrivers], ["🆘 Socorro", state.emergencyProviders]]
                 .flatMap(([rotulo, itens]) => (itens || []).filter((i) => i.authorId === p.id).map((i) => `
                 <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 flex flex-wrap items-center justify-between gap-2 mb-1.5">
                   <div>
-                    <strong>${escapeHTML(i.title || rotulo)}</strong> <span class="text-[10px] uppercase text-terracotta-600 font-bold">[${escapeHTML(i.status || "")}]</span>
+                    <strong>${escapeHTML(i.title || rotulo)}</strong> <span class="text-[10px] uppercase text-terracotta-600 font-bold">[${i.status === "pendente" ? "Em análise — esperando a administração aprovar" : i.status === "rejeitado" ? (i.creditRefundedAt ? "Não aceito — crédito devolvido (estorno)" : "Não aceito") : escapeHTML(i.status || "")}]</span>
                     <span class="block text-[11px] text-charcoal-800/70">${rotulo} • ${escapeHTML(i.city || "")}${i.openTime ? " • " + escapeHTML(i.openTime) : ""}</span>
                   </div>
                   ${rotulo.includes("Evento") ? `<div class="flex flex-wrap gap-1.5">
@@ -9108,12 +9140,20 @@ window.__portalUniversalPublishInner = async function(e) {
     if (photos.length) _evData.photos = photos;
     if (editingEvent) {
       Object.assign(editingEvent, _evData);
+      /* EVENTO-ESPERA-APROVACAO-19-12: dono editou, volta pra analise */
+      if (!state.isAdmin && !(state.currentParticipant && state.currentParticipant.isCEO))
+        editingEvent.status = "pendente";
       syncPortalItem("evento", editingEvent);
     } else {
       state.events.unshift(Object.assign({
         id: "ev-" + Date.now(),
         photos,
-        status: initialStatus,
+        /* EVENTO-ESPERA-APROVACAO-19-12: evento espera a Adellia
+           aprovar, mesmo pagando credito. Admin/CEO direto. */
+        status: (state.isAdmin || (state.currentParticipant && state.currentParticipant.isCEO)) ? "aprovado" : "pendente",
+        everApproved: Boolean(state.isAdmin || (state.currentParticipant && state.currentParticipant.isCEO)),
+        creditCost: Number(charge.cost || 0),
+        creditRefundedAt: null,
         createdAt: Date.now()
       }, _evData));
       syncPortalItem("evento", state.events[0]);
@@ -9168,13 +9208,15 @@ window.__portalUniversalPublishInner = async function(e) {
     });
     syncPortalItem("socorro", state.emergencyProviders[0]);
   }
-  if (!editingExisting && !editingEvent && state.currentParticipant) awardLegitimateXP(state.currentParticipant, state.settings.xpRules.approvedAd, "Publicação aprovada");
+  if (!editingExisting && !editingEvent && type !== "evento" && state.currentParticipant) awardLegitimateXP(state.currentParticipant, state.settings.xpRules.approvedAd, "Publicação aprovada");
   saveState();
   if (state.currentParticipant && window.syncParticipantRecord) syncParticipantRecord(state.currentParticipant);
   closeModal("publish-modal");
   e.target.reset();
   renderAllPortalSections();
-  showToast(editingEvent ? "Evento atualizado!" : charge.cost ? `Publicado! ${charge.cost} crédito usado. Saldo: ${Number(state.currentParticipant ? state.currentParticipant.credits || 0 : 0)}.` : "Publicado!");
+  showToast(type === "evento" && !editingEvent && !(state.isAdmin || (state.currentParticipant && state.currentParticipant.isCEO))
+    ? "Evento enviado e está em análise! A administração do Portal vai conferir. Se não for aceito, o crédito volta pra você (estorno)."
+    : editingEvent ? "Evento atualizado e em análise de novo!" : charge.cost ? `Publicado! ${charge.cost} crédito usado. Saldo: ${Number(state.currentParticipant ? state.currentParticipant.credits || 0 : 0)}.` : "Publicado!");
 };
 function initRankingsAndBestOfMonthUI() {
   const catSel = document.getElementById("rk-filter-category");
@@ -9199,7 +9241,7 @@ function renderPublicRankings() {
   const cat = ((_c = document.getElementById("rk-filter-category")) == null ? void 0 : _c.value) || "ALL";
   const period = ((_d = document.getElementById("rk-filter-period")) == null ? void 0 : _d.value) || "geral";
   const role = ((_e = document.getElementById("rk-filter-role")) == null ? void 0 : _e.value) || "ALL";
-  let list = state.participants.filter((p) => !p.isCEO && p.role !== "ceo_equipe" && !/adellia/i.test((p.firstName || "") + " " + (p.lastName || "") + " " + (p.commercialName || "")) && !p.suspendedFromRanking && p.status !== "suspenso");
+  let list = state.participants.filter((p) => !p.isCEO && p.role !== "ceo_equipe" && !/adellia/i.test((p.firstName || "") + " " + (p.lastName || "") + " " + (p.commercialName || "")) && !p.suspendedFromRanking && p.status !== "suspenso" && !p.deactivated && p.status !== "desativado");
   if (scope === "city") list = list.filter((p) => normalizeCity(p.city) === normalizeCity(city));
   if (cat !== "ALL") list = list.filter((p) => p.category === cat);
   if (role !== "ALL") list = list.filter((p) => p.role === role);
@@ -9470,7 +9512,7 @@ function renderInstitutionalSection() {
       "Viu algo errado ou golpe? Use o bot\xE3o <strong>Denunciar</strong> ou abra um chamado na Central de Ajuda."
     ]) + H("Contato oficial") + P("Fale com o Portal pelo bot\xE3o de WhatsApp oficial do site ou pela Central de Ajuda. Em emerg\xEAncia, ligue direto para os n\xFAmeros oficiais: 190 (Pol\xEDcia Militar), 192 (SAMU), 193 (Bombeiros) e 199 (Defesa Civil). O Portal n\xE3o \xE9 central de emerg\xEAncia.");
   } else if (t === "faq") {
-    body.innerHTML = H("Perguntas Frequentes") + P("<strong>Compradores pagam?</strong> N\xE3o. Ver an\xFAncios, curtir, compartilhar e seguir s\xE3o gr\xE1tis.") + P("<strong>H\xE1 comiss\xE3o obrigat\xF3ria na venda?</strong> N\xE3o. Contribui\xE7\xF5es volunt\xE1rias s\xE3o opcionais.") + P("<strong>O que \xE9 pago?</strong> Publicar: an\xFAncio, story, evento e demais publica\xE7\xF5es seguem os planos e valores mostrados na \xE1rea de Planos do site.") + P("<strong>Posso anunciar em várias cidades?</strong> Pessoa comum publica só na cidade selecionada: você quer publicar em outra cidade? Entre na cidade desejada para anunciar. Empresa cadastra as cidades onde atende e, autorizando, aparece nelas sem anúncio duplicado.") + P("<strong>Como denuncio um an\xFAncio?</strong> Pelo bot\xE3o Denunciar no conte\xFAdo ou pela Central de Ajuda, assunto Den\xFAncia ou modera\xE7\xE3o.") + P("<strong>Como excluo minha conta e meus dados?</strong> Em Minha Conta, bot\xE3o Excluir conta. O pedido cai pra administra\xE7\xE3o do Portal aprovar e a conta s\xF3 \xE9 exclu\xEDda depois da aprova\xE7\xE3o. Tamb\xE9m pode pedir pela Central de Ajuda, assunto Privacidade e LGPD.");
+    body.innerHTML = H("Perguntas Frequentes") + P("<strong>Compradores pagam?</strong> N\xE3o. Ver an\xFAncios, curtir, compartilhar e seguir s\xE3o gr\xE1tis.") + P("<strong>H\xE1 comiss\xE3o obrigat\xF3ria na venda?</strong> N\xE3o. Contribui\xE7\xF5es volunt\xE1rias s\xE3o opcionais.") + P("<strong>O que \xE9 pago?</strong> Publicar: an\xFAncio, story, evento e demais publica\xE7\xF5es seguem os planos e valores mostrados na \xE1rea de Planos do site.") + P("<strong>Posso anunciar em várias cidades?</strong> Pessoa comum publica só na cidade selecionada: você quer publicar em outra cidade? Entre na cidade desejada para anunciar. Empresa cadastra as cidades onde atende e, autorizando, aparece nelas sem anúncio duplicado.") + P("<strong>Como denuncio um an\xFAncio?</strong> Pelo bot\xE3o Denunciar no conte\xFAdo ou pela Central de Ajuda, assunto Den\xFAncia ou modera\xE7\xE3o.") + P("<strong>Como excluo minha conta e meus dados?</strong> Em Minha Conta, bot\xE3o Excluir conta. O pedido cai pra administra\xE7\xE3o do Portal aprovar e a conta s\xF3 \xE9 exclu\xEDda depois da aprova\xE7\xE3o. Tamb\xE9m pode pedir pela Central de Ajuda, assunto Privacidade e LGPD. <strong>Posso desativar minha conta?</strong> Pode: em Minha Conta, botão Desativar conta. Seu perfil some do Portal e suas publicações pausam. Pra voltar, entre de novo com e-mail, usuário ou WhatsApp e senha e reative — volta tudo. <strong>E o evento?</strong> Evento cadastrado fica em análise até a administração aprovar. Se não for aceito, o crédito gasto volta pra você (estorno).");
   } else if (t === "termos") {
     body.innerHTML = H(`Termos de Uso (${escapeHTML(li.termsVersion || "vers\xE3o atual")})`) + P("Ao criar conta ou publicar no Portal BR-367, voc\xEA aceita estes Termos. Se n\xE3o concordar, n\xE3o use a \xE1rea de publica\xE7\xE3o.") + H("1. O que \xE9 o Portal") + P("O Portal BR-367 \xE9 uma vitrine regional das 55 cidades do Vale do Jequitinhonha. Quem anuncia \xE9 respons\xE1vel pelo que publica, pelo pre\xE7o, pela entrega e pelo atendimento. O Portal n\xE3o \xE9 parte da negocia\xE7\xE3o entre comprador e vendedor.") + H("2. Conta") + UL([
       "Use dados verdadeiros e mantenha sua senha em segredo. A conta \xE9 pessoal.",
@@ -9987,11 +10029,43 @@ window.adminDeleteStory = function(id) {
   renderAdminCentralModule();
 };
 const PORTAL_KIND_KEYS = { evento: "events", gastronomia: "foodPlaces", mobilidade: "mobilityDrivers", socorro: "emergencyProviders" };
-window.adminSetPortalItemStatus = function(kind, id, status) {
+window.adminSetPortalItemStatus = async function(kind, id, status) {
   const key = PORTAL_KIND_KEYS[kind];
   const item = key && (state[key] || []).find((x) => x.id === id);
   if (!item) return;
+  const eraStatus = item.status;
   item.status = status;
+  /* EVENTO-ESPERA-APROVACAO-19-12: aprovou, XP do dono;
+     recusou evento que nunca foi aprovado, credito volta. */
+  if (kind === "evento" && status === "aprovado") {
+    item.everApproved = true;
+    if (eraStatus === "pendente" && !item.xpAwardedOnApproval && item.authorId && item.authorId !== "admin") {
+      item.xpAwardedOnApproval = true;
+      const dono = await portalFetchParticipantById(item.authorId);
+      if (dono && !dono.isCEO) {
+        awardLegitimateXP(dono, state.settings.xpRules.approvedAd, "Evento aprovado");
+        if (window.syncParticipantRecord) syncParticipantRecord(dono);
+      }
+    }
+    if (item.authorId) pushNotification("Evento aprovado", "Seu evento foi aprovado!", `\u201C${item.title}\u201D já aparece na Agenda do Vale.`, item.authorId, { dashboardTab: "anuncios" });
+  }
+  if (kind === "evento" && status === "rejeitado" && !item.everApproved &&
+      Number(item.creditCost || 0) > 0 && !item.creditRefundedAt && item.authorId) {
+    const dono = await portalFetchParticipantById(item.authorId);
+    if (dono) {
+      dono.credits = Number(dono.credits || 0) + Number(item.creditCost);
+      item.creditRefundedAt = Date.now();
+      if (typeof addCreditLedgerEntry === "function")
+        addCreditLedgerEntry(dono, "estorno", Number(item.creditCost),
+          "Estorno: evento não aceito (" + (item.title || "evento") + ")",
+          "ledger-refund-event-" + item.id);
+      if (window.syncParticipantRecord) syncParticipantRecord(dono);
+      pushNotification("Evento não aceito", "Seu evento não foi aceito e o crédito voltou",
+        `\u201C${item.title}\u201D não foi aceito na análise. O crédito que você gastou voltou pra sua conta (estorno). Veja em Minha Conta, Carteira & Créditos.`,
+        item.authorId, { dashboardTab: "carteira" });
+      showToast("Evento recusado e crédito devolvido pra pessoa (estorno).");
+    }
+  }
   if (window.syncPortalItem) syncPortalItem(kind, item);
   saveState();
   renderEventsSection();
@@ -13311,6 +13385,170 @@ window.addEventListener("DOMContentLoaded", () => {
       "</div>";
     openModal("register-success-modal");
   };
+})();
+</script>
+
+<script>
+/* DESATIVAR-CONTA-19-12: desativar some com perfil e pausa as
+   publicacoes; entrar de novo oferece reativar e volta tudo.
+   Excluir continua caindo pra aprovacao da Adellia. CEO fora.
+   Marcador sincronizado (portal_account_state na tabela ads)
+   pra conta desativada sumir tambem nos outros aparelhos. */
+(function () {
+  window.portalDeactivatedIds = window.portalDeactivatedIds || {};
+  window.portalContaDesativada = function (authorId) {
+    if (!authorId) return false;
+    if (window.portalDeactivatedIds[authorId]) return true;
+    try {
+      var p = (state.participants || []).find(function (u) { return u.id === authorId; });
+      return Boolean(p && (p.deactivated || p.status === "desativado"));
+    } catch (e) { return false; }
+  };
+  window.applyPortalDeactivated = function (all) {
+    var latest = {};
+    (all || []).filter(function (a) { return a && a._type === "portal_account_state" && a.participantId; })
+      .forEach(function (a) {
+        var cur = latest[a.participantId];
+        if (!cur || Number(a.updatedAt || 0) >= Number(cur.updatedAt || 0)) latest[a.participantId] = a;
+      });
+    Object.keys(latest).forEach(function (pid) {
+      if (latest[pid].deactivated) window.portalDeactivatedIds[pid] = true;
+      else delete window.portalDeactivatedIds[pid];
+      var p = (state.participants || []).find(function (u) { return u.id === pid; });
+      if (p && latest[pid].deactivated && !p.deactivated) {
+        p.deactivated = true; p.status = "desativado";
+      }
+    });
+    try {
+      var eu = state.currentParticipant;
+      if (eu && window.portalDeactivatedIds[eu.id] && !eu.deactivated) {
+        eu.deactivated = true; eu.status = "desativado";
+        state.currentParticipant = null;
+        localStorage.removeItem("PORTAL_BR367_USER_ID");
+        sessionStorage.removeItem("PORTAL_BR367_USER_ID");
+        if (typeof updateParticipantTopbarUI === "function") updateParticipantTopbarUI();
+        showToast("Sua conta está desativada. Pra voltar, entre de novo e reative.");
+      }
+    } catch (e) {}
+    if (typeof renderStoriesBar === "function") renderStoriesBar();
+  };
+  function marcador(p, desativada) {
+    if (desativada) window.portalDeactivatedIds[p.id] = true;
+    else delete window.portalDeactivatedIds[p.id];
+    try {
+      supabaseAds("POST", { id: "account-state-" + p.id,
+        data: { _type: "portal_account_state", id: "account-state-" + p.id,
+          participantId: p.id, deactivated: Boolean(desativada), updatedAt: Date.now() } });
+    } catch (e) {}
+  }
+  function pausarPublicacoes(p, pausar) {
+    var listas = [["anuncio", state.ads], ["evento", state.events],
+      ["gastronomia", state.foodPlaces], ["mobilidade", state.mobilityDrivers],
+      ["socorro", state.emergencyProviders]];
+    listas.forEach(function (par) {
+      (par[1] || []).filter(function (i) { return i.authorId === p.id; }).forEach(function (i) {
+        if (pausar && !i.paused) {
+          i.paused = true; i.pausedByDeactivation = true;
+        } else if (!pausar && i.pausedByDeactivation) {
+          i.paused = false; delete i.pausedByDeactivation;
+        } else return;
+        try {
+          if (par[0] === "anuncio") { if (window.syncAdToSupabase) syncAdToSupabase(i); }
+          else if (window.syncPortalItem) syncPortalItem(par[0], i);
+        } catch (e) {}
+      });
+    });
+  }
+  function renderTudo() {
+    try { if (typeof renderAllPortalSections === "function") renderAllPortalSections(); } catch (e) {}
+    try { if (typeof renderStoriesBar === "function") renderStoriesBar(); } catch (e) {}
+    try { if (typeof renderPublicRankings === "function") renderPublicRankings(); } catch (e) {}
+  }
+  window.deactivateMyAccount = function () {
+    var p = state.currentParticipant;
+    if (!p) { showToast("Entre na sua conta para desativar.", "error"); return; }
+    if (p.isCEO || p.role === "ceo_equipe") {
+      showToast("A conta CEO/Equipe não é desativada por aqui.", "error");
+      return;
+    }
+    if (!confirm("Desativar sua conta? Seu perfil some do Portal e suas publicações (anúncios, eventos e stories) pausam. Você não perde nada: pra voltar, é só entrar de novo e reativar.")) return;
+    p.deactivated = true;
+    p.deactivatedAt = Date.now();
+    p.status = "desativado";
+    pausarPublicacoes(p, true);
+    marcador(p, true);
+    if (window.syncParticipantRecord) syncParticipantRecord(p);
+    if (window.syncCompanyProfile) syncCompanyProfile(p);
+    try {
+      window.portalCompanyProfiles = (window.portalCompanyProfiles || [])
+        .filter(function (c) { return c.participantId !== p.id; });
+    } catch (e) {}
+    try { saveState(); } catch (e) {}
+    state.currentParticipant = null;
+    try {
+      localStorage.removeItem("PORTAL_BR367_USER_ID");
+      sessionStorage.removeItem("PORTAL_BR367_USER_ID");
+    } catch (e) {}
+    if (typeof closeModal === "function") closeModal("participant-dashboard-modal");
+    if (typeof updateParticipantTopbarUI === "function") updateParticipantTopbarUI();
+    renderTudo();
+    showToast("Conta desativada. Seu perfil e suas publicações sumiram do Portal. Pra voltar, entre de novo e reative.");
+  };
+  window.portalReativarConta = function (p) {
+    if (!p) return false;
+    p.deactivated = false;
+    p.deactivatedAt = null;
+    p.reactivatedAt = Date.now();
+    if (p.status === "desativado") p.status = "ativo";
+    pausarPublicacoes(p, false);
+    marcador(p, false);
+    if (window.syncParticipantRecord) syncParticipantRecord(p);
+    if (window.syncCompanyProfile) syncCompanyProfile(p);
+    try { saveState(); } catch (e) {}
+    renderTudo();
+    showToast("Conta reativada! Seu perfil e suas publicações voltaram.");
+    return true;
+  };
+  /* Botao some pra CEO/Equipe; perfil publico de desativada nao abre */
+  if (typeof window.openParticipantDashboard === "function") {
+    var prevDash = window.openParticipantDashboard;
+    window.openParticipantDashboard = function (tab) {
+      var r = prevDash(tab);
+      try {
+        var btn = document.getElementById("btn-desativar-conta");
+        var p = state.currentParticipant;
+        if (btn) btn.style.display = (p && (p.isCEO || p.role === "ceo_equipe")) ? "none" : "";
+      } catch (e) {}
+      return r;
+    };
+  }
+  if (typeof window.openPublicProfileModal === "function") {
+    var prevProfile = window.openPublicProfileModal;
+    window.openPublicProfileModal = function (pid) {
+      var eu = state.currentParticipant;
+      if (pid && window.portalContaDesativada(pid) && !state.isAdmin &&
+          !(eu && eu.id === pid)) {
+        showToast("Essa conta está desativada.");
+        return;
+      }
+      return prevProfile(pid);
+    };
+  }
+  /* Sessao lembrada de conta desativada nao fica logada */
+  function conferirSessao() {
+    try {
+      var p = state.currentParticipant;
+      if (p && (p.deactivated || p.status === "desativado") && !p.isCEO) {
+        state.currentParticipant = null;
+        localStorage.removeItem("PORTAL_BR367_USER_ID");
+        sessionStorage.removeItem("PORTAL_BR367_USER_ID");
+        if (typeof updateParticipantTopbarUI === "function") updateParticipantTopbarUI();
+        renderTudo();
+      }
+    } catch (e) {}
+  }
+  conferirSessao();
+  setTimeout(conferirSessao, 1500);
 })();
 </script>
 </body>
