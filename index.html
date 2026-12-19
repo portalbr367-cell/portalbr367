@@ -4374,12 +4374,12 @@
             <h2 class="font-display text-2xl font-extrabold text-charcoal-900">Institucional, FAQ, Termos & LGPD</h2>
           </div>
           <div class="flex flex-wrap gap-1.5 text-xs font-bold" id="inst-tabs-bar">
-            <button type="button" onclick="switchInstitutionalTab('sobre')" data-itab="sobre" class="inst-tab-btn px-3 py-2 rounded-xl bg-terracotta-500 text-white">Sobre & Como Funciona</button>
-            <button type="button" onclick="switchInstitutionalTab('faq')" data-itab="faq" class="inst-tab-btn px-3 py-2 rounded-xl bg-sand-100 text-charcoal-800">Perguntas Frequentes</button>
-            <button type="button" onclick="switchInstitutionalTab('termos')" data-itab="termos" class="inst-tab-btn px-3 py-2 rounded-xl bg-sand-100 text-charcoal-800">Termos & Regras de Publicação</button>
-            <button type="button" onclick="switchInstitutionalTab('privacidade')" data-itab="privacidade" class="inst-tab-btn px-3 py-2 rounded-xl bg-sand-100 text-charcoal-800">Privacidade, Cookies & LGPD</button>
-            <button type="button" onclick="switchInstitutionalTab('contrato')" data-itab="contrato" class="inst-tab-btn px-3 py-2 rounded-xl bg-sand-100 text-charcoal-800">Contratos & Dados Legais</button>
-            <button type="button" onclick="switchInstitutionalTab('tutoriais')" data-itab="tutoriais" class="inst-tab-btn px-3 py-2 rounded-xl bg-sand-100 text-charcoal-800">Tutoriais Rápidos</button>
+            <button type="button" onclick="switchInstitutionalTab('sobre')" data-itab="sobre" class="inst-tab-btn px-3 py-2 rounded-xl bg-terracotta-500 text-white">Sobre</button>
+            <button type="button" onclick="switchInstitutionalTab('faq')" data-itab="faq" class="inst-tab-btn px-3 py-2 rounded-xl bg-sand-100 text-charcoal-800">Perguntas</button>
+            <button type="button" onclick="switchInstitutionalTab('termos')" data-itab="termos" class="inst-tab-btn px-3 py-2 rounded-xl bg-sand-100 text-charcoal-800">Termos</button>
+            <button type="button" onclick="switchInstitutionalTab('privacidade')" data-itab="privacidade" class="inst-tab-btn px-3 py-2 rounded-xl bg-sand-100 text-charcoal-800">Privacidade</button>
+            <button type="button" onclick="switchInstitutionalTab('contrato')" data-itab="contrato" class="inst-tab-btn px-3 py-2 rounded-xl bg-sand-100 text-charcoal-800">Contratos</button>
+            <button type="button" onclick="switchInstitutionalTab('tutoriais')" data-itab="tutoriais" class="inst-tab-btn px-3 py-2 rounded-xl bg-sand-100 text-charcoal-800">Tutoriais</button>
           </div>
         </div>
         <div id="institutional-tab-body" class="bg-sand-50 border border-sand-200 rounded-2xl p-5 text-sm leading-relaxed space-y-3"></div>
@@ -5197,7 +5197,7 @@
             <input autocomplete="off" type="checkbox" id="ev-confirm-truth" class="mt-0.5 rounded text-terracotta-500" />
             <span class="text-[11px] text-charcoal-800 leading-snug">Declaro que as informações fornecidas são verdadeiras e autorizo sua divulgação no Portal BR-367. *</span>
           </label>
-          <p class="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800">Seu evento fica em análise: a administração do Portal confere antes de ele aparecer na Agenda. Se o evento não for aceito, o crédito que você gastou volta pra você (estorno).</p>
+          <p class="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800">Seu evento fica em análise: a administração do Portal confere antes de ele aparecer na Agenda. Se o evento não for aceito, o valor pago volta pra você (estorno).</p>
         </div>
 
         <!-- Campos de motorista / socorro (pedidos 16/12 tarde) -->
@@ -9760,7 +9760,7 @@ window.switchParticipantTab = function(tab) {
                 .flatMap(([rotulo, itens]) => (itens || []).filter((i) => i.authorId === p.id).map((i) => `
                 <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 flex flex-wrap items-center justify-between gap-2 mb-1.5">
                   <div>
-                    <strong>${escapeHTML(i.title || rotulo)}</strong> <span class="text-[10px] uppercase text-terracotta-600 font-bold">[${i.cancelled ? "Cancelado" : i.status === "pendente" ? "Em análise — esperando a administração aprovar" : i.status === "rejeitado" ? (i.creditRefundedAt ? "Não aceito — crédito devolvido (estorno)" : "Não aceito") : escapeHTML(i.status || "")}]</span>
+                    <strong>${escapeHTML(i.title || rotulo)}</strong> <span class="text-[10px] uppercase text-terracotta-600 font-bold">[${i.cancelled ? "Cancelado" : i.status === "pendente" ? "Em análise — esperando a administração aprovar" : i.status === "rejeitado" ? (i.creditRefundedAt ? "Não aceito — valor devolvido (estorno)" : "Não aceito") : escapeHTML(i.status || "")}]</span>
                     <span class="block text-[11px] text-charcoal-800/70">${rotulo} • ${escapeHTML(i.city || "")}${i.openTime ? " • " + escapeHTML(i.openTime) : ""}</span>
                   </div>
                   ${rotulo.includes("Evento") ? `<div class="flex flex-wrap gap-1.5">
@@ -9826,7 +9826,7 @@ window.switchParticipantTab = function(tab) {
                 </div>
               `).join("")}
             </div>
-            <p class="text-[11px] text-charcoal-800/75">Conta nova ganha <strong>${Number(state.settings.welcomeCredits || 0)} créditos de boas-vindas</strong>, uma única vez. <strong>Evento é R$ 89,90 por evento; táxi R$ 59,90/mês; socorro R$ 45,90/mês. Sem crédito.</strong> Anúncio de produto, vaga de emprego, story e gastronomia são grátis; anúncio vale 30 dias e a renovação é grátis.</p>
+            <p class="text-[11px] text-charcoal-800/75"><strong>Sem crédito por enquanto.</strong> Anúncio de produto, vaga de emprego e story são grátis; anúncio vale 30 dias e a renovação é grátis. <strong>Evento é R$ 89,90 por evento; táxi R$ 59,90/mês; socorro R$ 45,90/mês.</strong></p>
             <p class="text-[11px] text-charcoal-800/75">Impulsionar um an\xFAncio \xE9 <strong>gr\xE1tis</strong>: o an\xFAncio ganha destaque e aparece na frente da lista da cidade/categoria enquanto estiver ativo e aprovado, at\xE9 vencer, pausar ou concluir. Destaque pago \xE9 o do evento, na entrada do Portal.</p>
             ${creditStatementHTML(p)}
             ${myPaymentsHTML(p)}
@@ -10852,7 +10852,7 @@ function renderInstitutionalSection() {
   if (t === "sobre") {
     body.innerHTML = H("Sobre o Portal BR-367") + P("O <strong>Portal BR-367</strong> conecta as 55 cidades do Vale do Jequitinhonha: classificados, empregos, empresas, eventos, gastronomia, transporte e socorro, tudo organizado por cidade. Sem an\xFAncios fict\xEDcios: o que aparece aqui foi publicado por pessoas e empresas de verdade, ou \xE9 conte\xFAdo p\xFAblico do Portal.") + H("Como funciona") + UL([
       "Ver, curtir, compartilhar e seguir \xE9 <strong>gr\xE1tis</strong>.",
-      "An\xFAncio de produto, vaga de emprego, story, gastronomia, mobilidade e socorro s\xE3o <strong>gr\xE1tis</strong>; an\xFAncio vale 30 dias e a renova\xE7\xE3o \xE9 gr\xE1tis. <strong>Cr\xE9dito \xE9 s\xF3 pra evento</strong>: evento cadastrado fica em an\xE1lise at\xE9 a administra\xE7\xE3o aprovar e, se n\xE3o for aceito, o cr\xE9dito volta (estorno). A administra\xE7\xE3o interv\xE9m em publica\xE7\xE3o errada, den\xFAncia ou direito autoral.",
+      "Anúncio de produto, vaga de emprego e story são <strong>grátis</strong>; anúncio vale 30 dias e a renovação é grátis. <strong>Sem crédito por enquanto.</strong> Evento é <strong>R$ 89,90 por evento</strong> e fica em análise até a administração aprovar; se não for aceito, o valor pago volta (estorno). Táxi/Uber/moto-táxi é <strong>R$ 59,90 por mês</strong> e socorro de veículo é <strong>R$ 45,90 por mês</strong>. A administração intervém em publicação errada, denúncia ou direito autoral.",
       "Pessoa comum publica na cidade selecionada. Empresa pode, com autorização, aparecer nas cidades onde atende, sem anúncio duplicado.",
       "A conta da CEO/Equipe n\xE3o ganha XP e n\xE3o entra no ranking nem no guia de empresas."
     ]) + H("An\xFAncios s\xE3o de terceiros \u2014 negocie com seguran\xE7a") + P("Os an\xFAncios, produtos, servi\xE7os e pre\xE7os s\xE3o de responsabilidade de quem anuncia. O Portal n\xE3o vende os produtos anunciados, n\xE3o recebe o pagamento da negocia\xE7\xE3o entre comprador e vendedor e n\xE3o garante entrega. Para negociar com seguran\xE7a:") + UL([
@@ -10863,13 +10863,13 @@ function renderInstitutionalSection() {
       "Viu algo errado ou golpe? Use o bot\xE3o <strong>Denunciar</strong> ou abra um chamado na Central de Ajuda."
     ]) + H("Contato oficial") + P("Fale com o Portal pelo bot\xE3o de WhatsApp oficial do site ou pela Central de Ajuda. Em emerg\xEAncia, ligue direto para os n\xFAmeros oficiais: 190 (Pol\xEDcia Militar), 192 (SAMU), 193 (Bombeiros) e 199 (Defesa Civil). O Portal n\xE3o \xE9 central de emerg\xEAncia.");
   } else if (t === "faq") {
-    body.innerHTML = H("Perguntas Frequentes") + P("<strong>Compradores pagam?</strong> N\xE3o. Ver an\xFAncios, curtir, compartilhar e seguir s\xE3o gr\xE1tis.") + P("<strong>H\xE1 comiss\xE3o obrigat\xF3ria na venda?</strong> N\xE3o. Contribui\xE7\xF5es volunt\xE1rias s\xE3o opcionais.") + P("<strong>O que \xE9 pago?</strong> Cr\xE9dito \xE9 s\xF3 pra evento. An\xFAncio de produto, vaga de emprego, story, gastronomia, mobilidade e socorro s\xE3o gr\xE1tis; an\xFAncio vale 30 dias e a renova\xE7\xE3o \xE9 gr\xE1tis.") + P("<strong>Posso anunciar em várias cidades?</strong> Pessoa comum publica só na cidade selecionada: você quer publicar em outra cidade? Entre na cidade desejada para anunciar. Empresa cadastra as cidades onde atende e, autorizando, aparece nelas sem anúncio duplicado.") + P("<strong>Como denuncio um an\xFAncio?</strong> Pelo bot\xE3o Denunciar no conte\xFAdo ou pela Central de Ajuda, assunto Den\xFAncia ou modera\xE7\xE3o.") + P("<strong>Como excluo minha conta e meus dados?</strong> Em Minha Conta, bot\xE3o Excluir conta. O pedido cai pra administra\xE7\xE3o do Portal aprovar e a conta s\xF3 \xE9 exclu\xEDda depois da aprova\xE7\xE3o. Tamb\xE9m pode pedir pela Central de Ajuda, assunto Privacidade e LGPD. <strong>Posso desativar minha conta?</strong> Pode: em Minha Conta, botão Desativar conta. Seu perfil some do Portal e suas publicações pausam. Pra voltar, entre de novo com e-mail, usuário ou WhatsApp e senha e reative — volta tudo. <strong>E o evento?</strong> Evento cadastrado fica em análise até a administração aprovar. Se não for aceito, o valor pago volta pra você (estorno).");
+    body.innerHTML = H("Perguntas Frequentes") + P("<strong>Compradores pagam?</strong> N\xE3o. Ver an\xFAncios, curtir, compartilhar e seguir s\xE3o gr\xE1tis.") + P("<strong>H\xE1 comiss\xE3o obrigat\xF3ria na venda?</strong> N\xE3o. Contribui\xE7\xF5es volunt\xE1rias s\xE3o opcionais.") + P("<strong>O que é pago?</strong> Anúncio de produto, vaga de emprego e story são <strong>grátis</strong>; anúncio vale 30 dias e a renovação é grátis. <strong>Sem crédito por enquanto.</strong> Evento é <strong>R$ 89,90 por evento</strong> e fica em análise até a administração aprovar; se não for aceito, o valor pago volta (estorno). Táxi/Uber/moto-táxi é <strong>R$ 59,90 por mês</strong> e socorro de veículo é <strong>R$ 45,90 por mês</strong>.") + P("<strong>Posso anunciar em várias cidades?</strong> Pessoa comum publica só na cidade selecionada: você quer publicar em outra cidade? Entre na cidade desejada para anunciar. Empresa cadastra as cidades onde atende e, autorizando, aparece nelas sem anúncio duplicado.") + P("<strong>Como denuncio um an\xFAncio?</strong> Pelo bot\xE3o Denunciar no conte\xFAdo ou pela Central de Ajuda, assunto Den\xFAncia ou modera\xE7\xE3o.") + P("<strong>Como excluo minha conta e meus dados?</strong> Em Minha Conta, bot\xE3o Excluir conta. O pedido cai pra administra\xE7\xE3o do Portal aprovar e a conta s\xF3 \xE9 exclu\xEDda depois da aprova\xE7\xE3o. Tamb\xE9m pode pedir pela Central de Ajuda, assunto Privacidade e LGPD. <strong>Posso desativar minha conta?</strong> Pode: em Minha Conta, botão Desativar conta. Seu perfil some do Portal e suas publicações pausam. Pra voltar, entre de novo com e-mail, usuário ou WhatsApp e senha e reative — volta tudo. <strong>E o evento?</strong> Evento cadastrado fica em análise até a administração aprovar. Se não for aceito, o valor pago volta pra você (estorno).");
   } else if (t === "termos") {
     body.innerHTML = H(`Termos de Uso (${escapeHTML(li.termsVersion || "vers\xE3o atual")})`) + P("Ao criar conta ou publicar no Portal BR-367, voc\xEA aceita estes Termos. Se n\xE3o concordar, n\xE3o use a \xE1rea de publica\xE7\xE3o.") + H("1. O que \xE9 o Portal") + P("O Portal BR-367 \xE9 uma vitrine regional das 55 cidades do Vale do Jequitinhonha. Quem anuncia \xE9 respons\xE1vel pelo que publica, pelo pre\xE7o, pela entrega e pelo atendimento. O Portal n\xE3o \xE9 parte da negocia\xE7\xE3o entre comprador e vendedor.") + H("2. Conta") + UL([
       "Use dados verdadeiros e mantenha sua senha em segredo. A conta \xE9 pessoal.",
       "Pessoa comum publica na cidade selecionada; empresa autorizada aparece nas cidades onde atende. Contas falsas, duplicadas para burlar regras ou usadas para golpe podem ser suspensas ou exclu\xEDdas.",
       "Menores de idade s\xF3 devem usar com conhecimento e autoriza\xE7\xE3o do respons\xE1vel."
-    ]) + H("3. O que \xE9 gr\xE1tis e o que \xE9 pago") + P("Ver, curtir, compartilhar e seguir \xE9 gr\xE1tis. An\xFAncio de produto, vaga de emprego, story, gastronomia, mobilidade e socorro s\xE3o gr\xE1tis; an\xFAncio vale 30 dias e a renova\xE7\xE3o \xE9 gr\xE1tis. Cr\xE9dito \xE9 s\xF3 pra evento: evento cadastrado fica em an\xE1lise at\xE9 a administra\xE7\xE3o aprovar e, se n\xE3o for aceito, o cr\xE9dito volta (estorno). Aparecer no guia de empresas \xE9 pago \xE0 parte. A administra\xE7\xE3o pode intervir em publica\xE7\xE3o errada, den\xFAncia ou direito autoral.") + H("Regras de Publica\xE7\xE3o") + UL([
+    ]) + H("3. O que \xE9 gr\xE1tis e o que \xE9 pago") + P("Ver, curtir, compartilhar e seguir é grátis. Anúncio de produto, vaga de emprego e story são <strong>grátis</strong>; anúncio vale 30 dias e a renovação é grátis. <strong>Sem crédito por enquanto.</strong> Evento é <strong>R$ 89,90 por evento</strong> e fica em análise até a administração aprovar; se não for aceito, o valor pago volta (estorno). Táxi/Uber/moto-táxi é <strong>R$ 59,90 por mês</strong> e socorro de veículo é <strong>R$ 45,90 por mês</strong>. Aparecer no guia de empresas é pago à parte. A administração pode intervir em publicação errada, denúncia ou direito autoral.") + H("Regras de Publica\xE7\xE3o") + UL([
       "Proibido: conte\xFAdo il\xEDcito, golpe, spam, duplica\xE7\xE3o abusiva, produto proibido por lei, e exposi\xE7\xE3o p\xFAblica indevida de telefone ou dados de terceiros.",
       "Use foto e texto seus ou com autoriza\xE7\xE3o. N\xE3o copie foto, marca ou texto de outra pessoa sem permiss\xE3o.",
       "Nas postagens (an\xFAncio, story, evento, gastronomia e demais) \xE9 proibido foto de rosto/selfie: s\xF3 foto do produto, do servi\xE7o ou do neg\xF3cio. Foto da pessoa \xE9 s\xF3 na foto de perfil. Postagem com foto de rosto pode ser recusada ou removida na modera\xE7\xE3o.",
@@ -10885,7 +10885,7 @@ function renderInstitutionalSection() {
       "N\xE3o CPF não pedimos. A data de nascimento pedimos no cadastro, mas a data inteira não fica guardada. Guardamos só o dia e o mês, e seu aniversário só aparece no Portal se você marcar a caixinha pedindo isso, sem idade. Menor de 18 anos não aparece."
     ]) + H("Para que usamos (finalidade e base legal)") + UL([
       "Criar e manter sua conta e mostrar suas publica\xE7\xF5es na sua cidade \u2014 execu\xE7\xE3o do servi\xE7o que voc\xEA contratou ou pediu.",
-      "Liberar evento pago e cuidar de cr\xE9ditos \u2014 execu\xE7\xE3o de contrato e obriga\xE7\xE3o legal/fiscal quando houver.",
+      "Liberar evento pago e cuidar dos pagamentos \u2014 execu\xE7\xE3o de contrato e obriga\xE7\xE3o legal/fiscal quando houver.",
       "Seguran\xE7a, modera\xE7\xE3o, den\xFAncia e preven\xE7\xE3o de golpe \u2014 interesse leg\xEDtimo e cumprimento de obriga\xE7\xE3o legal.",
       "Mensagens promocionais no WhatsApp \u2014 s\xF3 com o seu consentimento, que voc\xEA pode retirar na sua conta."
     ]) + H("Com quem compartilhamos") + P("Usamos servi\xE7os de terceiros s\xF3 para o Portal funcionar: hospedagem do site (Vercel), banco de dados das publica\xE7\xF5es e contas (Supabase) e meio de pagamento (InfinitePay). Seu WhatsApp s\xF3 aparece publicamente se voc\xEA marcar essa op\xE7\xE3o no perfil, ou quando voc\xEA mesmo inicia contato. N\xE3o vendemos dados pessoais.") + H("Cookies e armazenamento no aparelho") + P("O Portal n\xE3o usa cookie pr\xF3prio de rastreamento. Para funcionar, ele guarda no seu navegador a sua sess\xE3o, a cidade escolhida e prefer\xEAncias (armazenamento local). Apagar os dados do navegador encerra a sess\xE3o neste aparelho. Servi\xE7os externos carregados pela p\xE1gina, como fontes e \xEDcones, podem registrar acesso conforme as pol\xEDticas deles.") + H("Por quanto tempo guardamos (reten\xE7\xE3o e descarte)") + P("Guardamos os dados enquanto a conta estiver ativa e pelo tempo necess\xE1rio para cumprir obriga\xE7\xE3o legal, resolver disputa ou prevenir fraude. Story sai da vitrine ap\xF3s 24 horas e an\xFAncio vale 30 dias, com renova\xE7\xE3o gr\xE1tis \u2014 isso \xE9 vitrine; o registro pode ficar guardado pelo per\xEDodo necess\xE1rio \xE0s finalidades acima. Prazos fechados de reten\xE7\xE3o por tipo de dado ainda est\xE3o em defini\xE7\xE3o pela controladora. Quando o dado n\xE3o for mais necess\xE1rio, ele \xE9 exclu\xEDdo ou anonimizado.") + H("Seus direitos") + P("Pela LGPD, voc\xEA pode pedir: confirma\xE7\xE3o e acesso aos seus dados, corre\xE7\xE3o, exclus\xE3o, anonimiza\xE7\xE3o ou bloqueio de dado desnecess\xE1rio, portabilidade quando aplic\xE1vel, informa\xE7\xE3o sobre compartilhamentos e retirada do consentimento. Para exercer, abra um chamado na Central de Ajuda, assunto Privacidade e LGPD, ou exclua a conta em Minha Conta. Podemos pedir uma confirma\xE7\xE3o simples de identidade para n\xE3o entregar dado \xE0 pessoa errada.") + H("Seguran\xE7a e incidente") + P("Usamos conex\xE3o segura (HTTPS), senha embaralhada e acesso administrativo restrito. Nenhum sistema \xE9 100% seguro: se houver incidente com dados pessoais, a controladora vai identificar, conter, registrar e avaliar o caso, e comunicar as pessoas afetadas e a autoridade quando a lei exigir. Nunca passe senha ou c\xF3digo de confirma\xE7\xE3o para ningu\xE9m \u2014 o Portal n\xE3o pede isso.");
@@ -11445,10 +11445,10 @@ window.adminSetPortalItemStatus = async function(kind, id, status) {
           "Estorno: evento não aceito (" + (item.title || "evento") + ")",
           "ledger-refund-event-" + item.id);
       if (window.syncParticipantRecord) syncParticipantRecord(dono);
-      pushNotification("Evento não aceito", "Seu evento não foi aceito e o crédito voltou",
+      pushNotification("Evento não aceito", "Seu evento não foi aceito e o valor pago volta (estorno)",
         `\u201C${item.title}\u201D não foi aceito na análise. O valor pago será estornado. Veja em Minha Conta, Pagamentos.`,
         item.authorId, { dashboardTab: "carteira" });
-      showToast("Evento recusado e crédito devolvido pra pessoa (estorno).");
+      showToast("Evento recusado e valor devolvido pra pessoa (estorno).");
     }
   }
   if (window.syncPortalItem) syncPortalItem(kind, item);
@@ -21658,6 +21658,48 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
 .portal-reaction-slot,.portal-reaction-slot .portal-reaction-bar{max-width:100%;box-sizing:border-box}
 .portal-reaction-slot .portal-reaction-bar{width:100%}
 .portal-reaction-slot .portal-reaction-btn{min-width:0;overflow:hidden;padding:7px 1px!important;font-size:clamp(13px,4vw,16px)!important}
+</style>
+
+<!-- VOLTAR-TOPO-19-12: botao flutuante voltar ao topo -->
+<style>
+#portal-voltar-topo{position:fixed;right:20px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:#9C4221;color:#FFF7EA;font-size:12px;font-weight:800;line-height:1;box-shadow:0 10px 24px rgba(60,30,10,.35);cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+#portal-voltar-topo.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+#portal-voltar-topo:hover{background:#B34A24}
+#portal-voltar-topo:focus-visible{outline:3px solid #FFCF99;outline-offset:2px}
+html.portal-dark #portal-voltar-topo{background:#C2593F;color:#FFF7EA;border-color:rgba(255,207,153,.6)}
+@media (max-width:640px){#portal-voltar-topo{right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));padding:10px 12px}}
+@media (prefers-reduced-motion:reduce){#portal-voltar-topo{transition:none;transform:none}}
+</style>
+<button type="button" id="portal-voltar-topo" aria-label="Voltar ao topo da página" title="Voltar ao topo">↑ Voltar ao topo</button>
+<script>
+(function () {
+  var btn = document.getElementById("portal-voltar-topo");
+  if (!btn || btn.dataset.ligado) return;
+  btn.dataset.ligado = "1";
+  function atualizar() {
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    btn.classList.toggle("is-visible", y > 600);
+  }
+  window.addEventListener("scroll", atualizar, { passive: true });
+  window.addEventListener("resize", atualizar);
+  btn.addEventListener("click", function () {
+    var suave = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    try { window.scrollTo({ top: 0, behavior: suave ? "smooth" : "auto" }); }
+    catch (e) { window.scrollTo(0, 0); }
+  });
+  atualizar();
+})();
+</script>
+
+<!-- INSTITUCIONAL-PEQUENO-19-12: botoes menores e organizados -->
+<style>
+#institucional-lgpd{padding-top:16px;padding-bottom:32px}
+#institucional-lgpd>div{padding:16px!important;gap:14px}
+#institucional-lgpd h2{font-size:19px!important;line-height:1.2}
+#inst-tabs-bar{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
+#institucional-lgpd .inst-tab-btn{padding:7px 6px!important;font-size:11px!important;line-height:1.15;border-radius:999px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#institutional-tab-body{padding:14px!important;font-size:13px!important}
+@media (min-width:768px){#inst-tabs-bar{display:flex!important;width:auto;flex-wrap:wrap;justify-content:flex-end}}
 </style>
 </body>
 </html>
