@@ -6027,7 +6027,7 @@ function loadState() {
     if (state.legalInfo.brandName === "SENA CONECTA") state.legalInfo.brandName = "PORTAL BR-367";
     if (window.portalNormalizeXpScale) window.portalNormalizeXpScale();
     if (window.portalCreditConfig) window.portalCreditConfig();
-    ["Artesanato de barro do Vale", "Queijo curado", "Ração a granel", "Brechó infantil", "Gelo pra festa", "Carregador e capinha de celular", "Produto da roça", "Lenha, carvão e ração", "Tempero, pimenta e conserva caseira", "Terra, lote e casa na roça (confira o documento)", "Pinga artesanal e licor (só maior de idade)", "Rede e tapete", "Gado, cavalo e galinha", "Doce, rapadura e requeijão", "Bicicleta, celular e eletro usado"].forEach((c) => {
+    ["Brechó da cidade", "Veículo à venda", "Artesanato de barro do Vale", "Queijo curado", "Ração a granel", "Brechó infantil", "Gelo pra festa", "Carregador e capinha de celular", "Produto da roça", "Lenha, carvão e ração", "Tempero, pimenta e conserva caseira", "Terra, lote e casa na roça (confira o documento)", "Pinga artesanal e licor (só maior de idade)", "Rede e tapete", "Gado, cavalo e galinha", "Doce, rapadura e requeijão", "Bicicleta, celular e eletro usado"].forEach((c) => {
       if (!state.settings.categories.includes(c)) state.settings.categories.splice(12, 0, c);
     });
     if (window.portalMigrateEventAds) window.portalMigrateEventAds(false); /* EVENTOS-SEPARADO-17-12 */
@@ -7978,6 +7978,91 @@ let quickSellingPhotoFileName = "";
 function normalizeSearchText(v) {
   return String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
+
+/* BUSCA-SINONIMOS-19-12: sinonimos do Vale. "diarista" acha quem
+   cadastrou como faxina, faxineira, domestica ou na categoria
+   Diarista e limpeza / Limpeza e conservacao. Vale pra busca do
+   topo, classificados, guia de empresas e comida. */
+window.portalSearchGroups = [
+  { label: "Diarista e limpeza", section: "guia-turismo",
+    query: ["diarista", "faxina", "faxineira", "faxineiro", "domestica", "empregada domestica", "ajudante do lar", "limpeza de casa", "passadeira"],
+    match: ["diarista", "faxina", "faxineira", "faxineiro", "domestica", "ajudante do lar", "limpeza de casa", "limpeza e conservacao", "passadeira", "passar roupa"] },
+  { label: "Pedreiros e serventes", section: "guia-turismo",
+    query: ["pedreiro", "servente", "reforma", "construcao", "alvenaria"],
+    match: ["pedreiro", "servente", "construcao e reformas", "alvenaria", "reboco", "reforma"] },
+  { label: "Encanadores", section: "guia-turismo",
+    query: ["encanador", "bombeiro hidraulico", "bombeiro", "vazamento", "desentupimento"],
+    match: ["encanador", "encanadores", "bombeiro hidraulico", "vazamento", "desentupimento"] },
+  { label: "Eletricistas", section: "guia-turismo",
+    query: ["eletricista", "instalacao eletrica"],
+    match: ["eletricista", "eletricistas", "instalacao eletrica"] },
+  { label: "Moto-táxi", section: "mobilidade-socorro", publish: "mobilidade",
+    query: ["mototaxi", "moto taxi", "moto-taxi"],
+    match: ["mototaxi", "moto taxi", "transporte e entregas"] },
+  { label: "Guincho e socorro", section: "mobilidade-socorro", publish: "socorro",
+    query: ["guincho", "reboque"],
+    match: ["guincho", "reboque", "socorro 24 horas"] },
+  { label: "Borracheiro e borracharia", section: "mobilidade-socorro", publish: "socorro",
+    query: ["borracheiro", "borracharia", "pneu"],
+    match: ["borracheiro", "borracharia", "pneu"] },
+  { label: "Marmita", section: "guia-turismo",
+    query: ["marmita", "almoco por encomenda"],
+    match: ["marmita", "almoco pra obra", "almoco de domingo", "bolo, salgado e marmita"] },
+  { label: "Bolo por encomenda", section: "guia-turismo",
+    query: ["bolo", "boleira", "confeitaria"],
+    match: ["bolo", "boleira", "confeitaria"] },
+  { label: "Manicure e pedicure", section: "guia-turismo",
+    query: ["unha", "manicure", "pedicure"],
+    match: ["unha", "manicure", "pedicure"] },
+  { label: "Cabeleireiros e barbeiros", section: "guia-turismo",
+    query: ["cabelo", "cabeleireira", "cabeleireiro", "barbeiro", "salao de beleza"],
+    match: ["cabelo", "cabeleireira", "cabeleireiro", "cabeleireiros e barbeiros", "barbeiro", "salao de beleza", "unha, cabelo e sobrancelha"] },
+  { label: "Babá e cuidador", section: "guia-turismo",
+    query: ["baba", "cuidador", "cuidadora", "acompanhante de idoso"],
+    match: ["baba", "cuidador", "cuidadora", "acompanhante de consulta", "acompanhante de idoso"] }
+];
+window.portalSearchInfo = function (query) {
+  var q = normalizeSearchText(query || "").trim().replace(/\s+/g, " ");
+  if (!q) return null;
+  var compact = q.replace(/[\s-]/g, "");
+  for (var i = 0; i < window.portalSearchGroups.length; i++) {
+    var g = window.portalSearchGroups[i];
+    for (var j = 0; j < g.query.length; j++) {
+      var w = normalizeSearchText(g.query[j]);
+      /* palavra inteira, frase, ou parte da palavra (diar, faxin) */
+      if (q === w || q.indexOf(w) >= 0 || compact === w.replace(/[\s-]/g, "") ||
+          (q.length >= 3 && w.indexOf(q) === 0)) return g;
+    }
+  }
+  return null;
+};
+window.portalSearchMatch = function (haystack, query) {
+  var q = normalizeSearchText(query || "").trim().replace(/\s+/g, " ");
+  if (!q) return true;
+  var hay = normalizeSearchText(haystack || "");
+  if (hay.indexOf(q) >= 0) return true;
+  if (hay.replace(/[\s-]/g, "").indexOf(q.replace(/[\s-]/g, "")) >= 0) return true;
+  var g = window.portalSearchInfo(q);
+  if (g) {
+    for (var i = 0; i < g.match.length; i++) {
+      if (hay.indexOf(normalizeSearchText(g.match[i])) >= 0) return true;
+    }
+  }
+  /* varias palavras: cada uma precisa aparecer (parte vale) */
+  var tokens = q.split(" ").filter(function (t) { return t.length >= 2; });
+  return tokens.length > 1 && tokens.every(function (t) { return hay.indexOf(t) >= 0; });
+};
+window.portalSearchEmptyHTML = function (query, city) {
+  var g = window.portalSearchInfo(query);
+  var esc = function (v) { return String(v || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  if (!g) return "";
+  var botao = g.publish
+    ? '<button type="button" onclick="openPublishModal(\'' + g.publish + '\')" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-extrabold">Cadastrar ' + esc(g.label) + "</button>"
+    : '<button type="button" onclick="portalOpenCompanyForm()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-extrabold">Cadastrar minha empresa ou serviço</button>';
+  return '<div class="col-span-full bg-sand-50 border border-sand-200 rounded-2xl p-6 text-center text-xs text-charcoal-800/80 space-y-3">' +
+    "<p>Ainda não tem <strong>" + esc(g.label) + "</strong> cadastrado em <strong>" + esc(city) + "</strong>.</p>" +
+    "<p>Você faz esse serviço? Cadastre grátis e apareça pra quem procurar.</p>" + botao + "</div>";
+};
 function currentSearchTerm() {
   var _a, _b;
   return normalizeSearchText(((_a = document.getElementById("hero-search-input")) == null ? void 0 : _a.value) || ((_b = document.getElementById("filter-ad-search")) == null ? void 0 : _b.value) || "").trim();
@@ -7987,8 +8072,8 @@ window.goSearch = function() {
   renderAdsSection();
   renderDirectorySection();
   const term = currentSearchTerm();
-  const companyHit = term && ((state.directoryItems || []).some((i) => i.status === "aprovado" && window.portalItemInSelectedCity(i) && normalizeSearchText([i.title, i.description, i.category].join(" ")).includes(term)) || (state.participants || []).some((u) => !u.isCEO && u.commercialName && window.portalItemInSelectedCity(u) && normalizeSearchText(u.commercialName).includes(term)));
-  const adHit = term && (state.ads || []).some((a) => a.status === "aprovado" && !window.portalIsOwnSectionCategory(a.category) && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a) && normalizeSearchText([a.title, a.description, a.category, a.authorName].join(" ")).includes(term));
+  const companyHit = term && ((state.directoryItems || []).some((i) => i.status === "aprovado" && window.portalItemInSelectedCity(i) && window.portalSearchMatch([i.title, i.description, i.category].join(" "), term)) || (state.participants || []).some((u) => !u.isCEO && u.commercialName && window.portalItemInSelectedCity(u) && window.portalSearchMatch([u.commercialName, u.category, u.bio].join(" "), term)));
+  const adHit = term && (state.ads || []).some((a) => a.status === "aprovado" && !window.portalIsOwnSectionCategory(a.category) && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a) && window.portalSearchMatch([a.title, a.description, a.category, a.authorName].join(" "), term));
   const ct = [document.getElementById("conheca-turmalina"), document.getElementById("conheca-cidade")].find((el) => el && !el.classList.contains("hidden"));
   if (term && term.length >= 3 && !companyHit && !adHit && ct && !ct.classList.contains("hidden") && normalizeSearchText(ct.textContent).includes(term)) {
     ct.querySelectorAll("details").forEach((d) => {
@@ -7997,11 +8082,13 @@ window.goSearch = function() {
     ct.scrollIntoView({ behavior: "smooth" });
     return;
   }
-  (_a = document.getElementById(companyHit ? "guia-turismo" : "categorias-classificados")) == null ? void 0 : _a.scrollIntoView({ behavior: "smooth" });
+  var _g = window.portalSearchInfo(term); (_a = document.getElementById(_g ? _g.section : companyHit ? "guia-turismo" : "categorias-classificados")) == null ? void 0 : _a.scrollIntoView({ behavior: "smooth" });
 };
 window.syncHeroSearch = function(val) {
   const inp = document.getElementById("filter-ad-search");
   if (inp) inp.value = val;
+  const comp = document.getElementById("company-filter-search");
+  if (comp) comp.value = val;
   renderAdsSection();
   renderDirectorySection();
 };
@@ -8439,10 +8526,10 @@ window.resetCategoryFilters = function() {
 const PORTAL_CATEGORY_GROUPS = [
   { id: "produtos", label: "\u{1F6CD}\uFE0F Produtos", categories: ["Artesanato de barro do Vale", "Beb\xEAs e crian\xE7as", "Beleza e cosm\xE9ticos", "Bolsas e acess\xF3rios", "Cal\xE7ados", "Casa e decora\xE7\xE3o", "Celulares", "Computadores", "Eletrodom\xE9sticos", "Eletr\xF4nicos", "M\xF3veis", "Produtos novos e usados", "Roupas"] },
   { id: "imoveis", label: "\u{1F3E0} Im\xF3veis", categories: ["Aluguel e loca\xE7\xE3o", "Casas", "Ch\xE1caras e s\xEDtios", "Im\xF3veis", "Terrenos"] },
-  { id: "veiculos", label: "\u{1F697} Ve\xEDculos", categories: ["Motos", "Pe\xE7as e acess\xF3rios", "Ve\xEDculos"] },
+  { id: "veiculos", label: "\u{1F697} Ve\xEDculos", categories: ["Motos", "Pe\xE7as e acess\xF3rios", "Ve\xEDculos", "Veículo à venda"] },
   { id: "empregos", label: "\u{1F4BC} Empregos", categories: ["Empregos e vagas", "Procuro emprego"] },
   { id: "servicos", label: "\u{1F6E0}\uFE0F Servi\xE7os e empresas", categories: ["Alimenta\xE7\xE3o e delivery", "Educa\xE7\xE3o e cursos", "Empresas e com\xE9rcios", "Profissionais", "Restaurantes e lanchonetes", "Sa\xFAde e bem-estar", "Servi\xE7os", "Turismo e hospedagem"] },
-  { id: "mais", label: "\u2728 Mais", categories: ["Agro e animais", "Queijo curado", "Ração a granel", "Brechó infantil", "Gelo pra festa", "Carregador e capinha de celular", "Produto da roça", "Lenha, carvão e ração", "Tempero, pimenta e conserva caseira", "Terra, lote e casa na roça (confira o documento)", "Pinga artesanal e licor (só maior de idade)", "Rede e tapete", "Gado, cavalo e galinha", "Doce, rapadura e requeijão", "Bicicleta, celular e eletro usado", "Classificados gerais", "Esporte e lazer", "Ofertas e promo\xE7\xF5es", "Oportunidades"] }
+  { id: "mais", label: "\u2728 Mais", categories: ["Agro e animais", "Queijo curado", "Ração a granel", "Brechó da cidade", "Brechó infantil", "Gelo pra festa", "Carregador e capinha de celular", "Produto da roça", "Lenha, carvão e ração", "Tempero, pimenta e conserva caseira", "Terra, lote e casa na roça (confira o documento)", "Pinga artesanal e licor (só maior de idade)", "Rede e tapete", "Gado, cavalo e galinha", "Doce, rapadura e requeijão", "Bicicleta, celular e eletro usado", "Classificados gerais", "Esporte e lazer", "Ofertas e promo\xE7\xF5es", "Oportunidades"] }
 ];
 let activeCategoryTab = "produtos";
 let categoryPanelOpen = true; /* ABRE-FECHA-18-12: clica abre, clica de novo fecha */
@@ -8562,7 +8649,12 @@ window.renderPubSpecificFields = function(values) {
   if (values && !values["Sal\xE1rio (opcional)"] && values["Sal\xE1rio/benef\xEDcios"])
     values = Object.assign({}, values, { "Sal\xE1rio (opcional)": values["Sal\xE1rio/benef\xEDcios"] });
   if (window.portalSyncJobForm) window.portalSyncJobForm();
-  box.innerHTML = fields.map(
+  const _avisoVenda = /veículo|veiculos|motos/i.test(cat)
+    ? `<p class="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-bold text-amber-900">🏍️ Placa escondida: nunca coloque a placa no título, na descrição nem na foto. Confira o documento antes de fechar.</p>`
+    : /brechó|roupas/i.test(cat)
+    ? `<p class="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-bold text-amber-900">👕 Foto só da peça, sem foto de rosto. Conte tamanho e estado da peça.</p>`
+    : "";
+  box.innerHTML = _avisoVenda + fields.map(
     (label) => `<div><label class="font-bold text-charcoal-800 block mb-1">${escapeHTML(label)}</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" data-specific-label="${escapeHTML(label)}" value="${escapeHTML(values && values[label] || "")}" placeholder="${escapeHTML(label)}" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>`
   ).join("");
 };
@@ -8692,12 +8784,12 @@ function renderAdsSection() {
   if (maxPrice > 0) list = list.filter((a) => Number(a.price || 0) <= maxPrice);
   if (search) {
     const term = normalizeSearchText(search);
-    list = list.filter((a) => normalizeSearchText([a.title, a.description, a.category, a.authorName, a.city, a.specificInfo, Object.values(a.specificFields || {}).join(" ")].join(" ")).includes(term));
+    list = list.filter((a) => window.portalSearchMatch([a.title, a.description, a.category, a.authorName, a.city, a.specificInfo, Object.values(a.specificFields || {}).join(" ")].join(" "), term));
   }
   if (specific) list = list.filter((a) => normalizeSearchText([a.title, a.description, a.category, a.authorName, a.city, a.specificInfo, Object.values(a.specificFields || {}).join(" ")].join(" ")).includes(normalizeSearchText(specific)));
   list.sort((a, b) => (a.concludedStatus ? 1 : 0) - (b.concludedStatus ? 1 : 0) || (b.boosted ? 1 : 0) - (a.boosted ? 1 : 0) || Number(b.createdAt) - Number(a.createdAt));
   if (!list.length) {
-    grid.innerHTML = `<div class="col-span-full bg-sand-50 border border-sand-200 rounded-3xl p-8 text-center text-xs text-charcoal-800/75">Nenhum an\xFAncio ativo neste filtro em <strong>${escapeHTML(state.selectedCity)}</strong>.</div>`;
+    grid.innerHTML = window.portalSearchEmptyHTML(search, state.selectedCity) || `<div class="col-span-full bg-sand-50 border border-sand-200 rounded-3xl p-8 text-center text-xs text-charcoal-800/75">Nenhum an\xFAncio ativo neste filtro em <strong>${escapeHTML(state.selectedCity)}</strong>.</div>`;
     return;
   }
   grid.innerHTML = list.map((ad) => {
@@ -8957,7 +9049,7 @@ function renderFoodSection() {
   const onlyOpen = Boolean((_a = document.getElementById("food-open-now-only")) == null ? void 0 : _a.checked);
   let list = state.foodPlaces.filter((f) => f.status === "aprovado" && !f.paused && normalizeCity(f.city) === normalizeCity(state.selectedCity));
   const _foodTerm = currentSearchTerm(); /* IDEIAS-19-12 */
-  if (_foodTerm) list = list.filter((f) => normalizeSearchText([f.title, f.description, f.category, f.address].join(" ")).includes(_foodTerm));
+  if (_foodTerm) list = list.filter((f) => window.portalSearchMatch([f.title, f.description, f.category, f.address].join(" "), _foodTerm));
   if (onlyOpen) list = list.filter((f) => isPlaceOpenNow(f.openTime, f.closeTime));
   if (!list.length) {
     grid.innerHTML = `<div class="col-span-full bg-sand-50 border border-sand-200 rounded-2xl p-6 text-center text-xs text-charcoal-800/75">Nenhum local cadastrado nesta condi\xE7\xE3o em <strong>${escapeHTML(state.selectedCity)}</strong>.</div>`;
@@ -9053,10 +9145,10 @@ function renderDirectorySection() {
   if (!grid) return;
   const term = currentSearchTerm();
   let items = state.directoryItems.filter(
-    (i) => i.status === "aprovado" && window.portalItemInSelectedCity(i) && (term ? normalizeSearchText([i.title, i.description, i.category].join(" ")).includes(term) : i.dirType === state.activeDirectoryTab)
+    (i) => i.status === "aprovado" && window.portalItemInSelectedCity(i) && (term ? window.portalSearchMatch([i.title, i.description, i.category].join(" "), term) : i.dirType === state.activeDirectoryTab)
   );
   if (state.activeDirectoryTab === "guia" || term) {
-    (window.portalCompanyProfiles || []).filter((u) => window.portalItemInSelectedCity(u) && (!term || normalizeSearchText([u.title, u.description, u.category].join(" ")).includes(term))).forEach((u) => items.push(u));
+    (window.portalCompanyProfiles || []).filter((u) => window.portalItemInSelectedCity(u) && (!term || window.portalSearchMatch([u.title, u.description, u.category].join(" "), term))).forEach((u) => items.push(u));
   }
   if (term) {
     (state.participants || []).filter((u) => !u.isCEO && u.role !== "ceo_equipe" && !u.deactivated && u.plan && u.plan !== "Gratuito" && u.commercialName && window.portalItemInSelectedCity(u) && normalizeSearchText(u.commercialName).includes(term) && !(window.portalCompanyProfiles || []).some((c) => c.participantId === u.id)).forEach((u) => items.push({ title: u.commercialName, description: "Empresa cadastrada no Portal BR-367 em " + (u.city || state.selectedCity) + "." }));
@@ -10422,6 +10514,10 @@ window.__portalUniversalPublishInner = async function(e) {
     }
     return;
   }
+  if (type === "anuncio" && /veículo|veiculos|motos/i.test(document.getElementById("pub-category").value) && /[A-Za-z]{3}[-\s]?\d[A-Za-z0-9]\d{2}/.test(title + " " + description)) {
+    showToast("Placa escondida: tire a placa do texto antes de publicar.", "error");
+    return;
+  }
   if (type === "anuncio" && !editingExisting) {
     const _dup = state.ads.find((a) => a.authorId === authorId && !a.concludedStatus && !isAdExpired(a) && normalizeSearchText(a.title) === normalizeSearchText(title));
     if (_dup) { showToast("Voc\xEA j\xE1 tem um an\xFAncio ativo com esse t\xEDtulo. Edite o que j\xE1 existe em Minhas Publica\xE7\xF5es.", "error"); return; }
@@ -11210,7 +11306,7 @@ function renderAdminCentralModule() {
           <form autocomplete="off" onsubmit="adminSavePricingConfig(event)" class="bg-white border border-sand-300 rounded-2xl p-4 space-y-3 max-w-2xl">
             <h3 class="font-display font-bold text-sm">Valores antigos — fora da vitrine (não aparece no site)</h3>
             <div class="grid grid-cols-2 gap-3">
-              <div><label class="font-bold block mb-1">Pacote Anual 1 (R$) — pausado, fora da vitrine</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" id="adm-pack-500" value="${state.settings.annualPack500.price}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+              <div><label class="font-bold block mb-1">Valor antigo pausado</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" id="adm-pack-500" value="${state.settings.annualPack500.price}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
               <div><label class="font-bold block mb-1">Pacote antigo 2 (R$) — fora da vitrine</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" id="adm-pack-700" value="${state.settings.annualPack700.price}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             </div>
             <button type="submit" class="px-4 py-2 rounded-xl bg-terracotta-500 text-white font-bold">Salvar Tabela</button>
@@ -11475,7 +11571,7 @@ window.adminSavePricingConfig = function(e) {
   state.settings.annualPack700.price = Number(document.getElementById("adm-pack-700").value || 700);
   saveState();
   renderPricingAndCommercialSection();
-  showToast("Pacotes anuais atualizados!");
+  showToast("Valores atuais conferidos.");
 };
 window.adminConfirmPayment = async function(id) {
   const pay = state.payments.find((p) => p.id === id);
@@ -16106,21 +16202,21 @@ window.addEventListener("DOMContentLoaded", () => {
   window.renderDirectorySection = function () {
     var grid = document.getElementById("directory-grid");
     if (!grid) return;
-    var term = currentSearchTerm();
     var localTerm = normalizeSearchText((document.getElementById("company-filter-search") || {}).value || "");
+    var term = currentSearchTerm() || localTerm;
     var cat = (document.getElementById("company-filter-category") || {}).value || "ALL";
     var toolbar = document.getElementById("company-toolbar");
     if (toolbar) toolbar.style.display = state.activeDirectoryTab === "guia" ? "" : "none";
     var items = state.directoryItems.filter(function (i) {
-      return i.status === "aprovado" && window.portalItemInSelectedCity(i) && (term ? normalizeSearchText([i.title, i.description, i.category].join(" ")).includes(term) : i.dirType === state.activeDirectoryTab);
+      return i.status === "aprovado" && window.portalItemInSelectedCity(i) && (term ? window.portalSearchMatch([i.title, i.description, i.category].join(" "), term) : i.dirType === state.activeDirectoryTab);
     });
     if (state.activeDirectoryTab === "guia" || term) {
       (window.portalCompanyProfiles || []).filter(function (u) {
         if (!window.portalItemInSelectedCity(u)) return false;
         var cp = cpOf(u);
         var hay = normalizeSearchText([u.title, u.description, u.category, cp.type, (cp.services || []).map(function (x) { return x.name; }).join(" ")].join(" "));
-        if (term && !hay.includes(term)) return false;
-        if (state.activeDirectoryTab === "guia" && localTerm && !hay.includes(localTerm)) return false;
+        if (term && !window.portalSearchMatch(hay, term)) return false;
+        if (state.activeDirectoryTab === "guia" && localTerm && !window.portalSearchMatch(hay, localTerm)) return false;
         if (state.activeDirectoryTab === "guia" && cat !== "ALL" && u.category !== cat) return false;
         if (window.portalFreeTodayOnly && window.portalFreeTodayOnly() && !(window.portalIsFreeToday && window.portalIsFreeToday(u))) return false; /* IDEIAS-19-12 */
         if (window.portalOpenNowOnly && window.portalOpenNowOnly() && window.portalCompanyOpenNow(u) !== true) return false; /* SURPRESA-19-12 */
@@ -16134,11 +16230,11 @@ window.addEventListener("DOMContentLoaded", () => {
     }
     if (term) {
       (state.participants || []).filter(function (u) {
-        return !u.isCEO && u.role !== "ceo_equipe" && !u.deactivated && u.plan && u.plan !== "Gratuito" && u.commercialName && window.portalItemInSelectedCity(u) && normalizeSearchText(u.commercialName).includes(term) && !profilesAll().some(function (c) { return c.participantId === u.id; });
+        return !u.isCEO && u.role !== "ceo_equipe" && !u.deactivated && u.plan && u.plan !== "Gratuito" && u.commercialName && window.portalItemInSelectedCity(u) && window.portalSearchMatch([u.commercialName, u.category, u.bio].join(" "), term) && !profilesAll().some(function (c) { return c.participantId === u.id; });
       }).forEach(function (u) { items.push({ id: "company-" + u.id, participantId: u.id, title: u.commercialName, description: u.bio || "", category: u.category || "", avatarUrl: u.avatarUrl || "", coverUrl: u.coverUrl || "", city: u.city, originCity: window.portalOriginCity(u), neighborhood: u.neighborhood || "", companyProfile: u.companyProfile || {}, whatsapp: u.publicWhatsapp ? u.phoneDigits || "" : "" }); });
     }
     if (!items.length) {
-      grid.innerHTML = '<div class="col-span-full bg-sand-50 border border-sand-200 rounded-2xl p-6 text-center text-xs text-charcoal-800/75">Nenhuma empresa ou serviço cadastrado ainda em <strong>' + esc(state.selectedCity) + '</strong>. Seja o primeiro: toque em <strong>Cadastrar minha empresa ou serviço</strong>.</div>';
+      grid.innerHTML = window.portalSearchEmptyHTML(term, state.selectedCity) || '<div class="col-span-full bg-sand-50 border border-sand-200 rounded-2xl p-6 text-center text-xs text-charcoal-800/75">Nenhuma empresa ou serviço cadastrado ainda em <strong>' + esc(state.selectedCity) + '</strong>. Seja o primeiro: toque em <strong>Cadastrar minha empresa ou serviço</strong>.</div>';
       return;
     }
     grid.innerHTML = items.map(function (i) {
@@ -17355,7 +17451,7 @@ window.addEventListener("DOMContentLoaded", () => {
       nota: "A loja informa a data e a promoção. Quando vencer, sai sozinho.",
       fields: [["dataLoja", "Data do aniversário da loja *", "text"], ["validade", "Promoção vale até quando? *", "date"]] }
   };
-  var CATS = Object.keys(KINDS).map(function (k) { return KINDS[k].cat; });
+  var CATS = Object.keys(KINDS).filter(function (k) { return k !== "brecho" && k !== "veiculo"; }).map(function (k) { return KINDS[k].cat; }); /* VENDA-SEM-DUPLICAR-19-12 */
   var prevDiaCat = window.portalIsDiaADiaCategory;
   window.portalIsDiaADiaCategory = function (cat) {
     return CATS.indexOf(cat) >= 0 || (prevDiaCat ? prevDiaCat(cat) : false);
@@ -17390,7 +17486,7 @@ window.addEventListener("DOMContentLoaded", () => {
   /* ---------- Secao ---------- */
   var GRUPOS = [
     ["🏘️ Pra cidade funcionar", ["aguaLuz", "lixo", "mutirao", "rua", "documento"]],
-    ["🌱 Roça, loja e brechó", ["feiraRoca", "cestaRoca", "chegouHoje", "brecho", "veiculo"]],
+    ["🌱 Roça e loja", ["feiraRoca", "cestaRoca", "chegouHoje"]] /* VENDA-SEM-DUPLICAR-19-12 */,
     ["❤️ Pra cuidar da família", ["remedio", "doacaoBebe", "transporteConsulta"]],
     ["🎭 Cultura da cidade", ["concursoFoto", "receitaVovo"]],
     ["🏪 Pra empresa crescer", ["empresaMes", "cupom", "aniversarioLoja"]]
@@ -18512,7 +18608,7 @@ window.addEventListener("DOMContentLoaded", () => {
     /* Comprar e vender */
     moverSecao("categorias-classificados", "comprar");
     ["dia-grid-oferta", "dia-grid-doacao", "dia-grid-bicho"].forEach(function (id) { moverBloco(id, "comprar"); });
-    ["feiraRoca", "cestaRoca", "chegouHoje", "brecho", "veiculo", "cupom", "aniversarioLoja", "empresaMes", "doacaoBebe"]
+    ["feiraRoca", "cestaRoca", "chegouHoje", "cupom", "aniversarioLoja", "empresaMes", "doacaoBebe"] /* VENDA-SEM-DUPLICAR-19-12: chegou hoje/cupom sao de loja, ficam aqui sem duplicar venda */
       .forEach(function (k) { moverBloco("sonho-grid-" + k, "comprar"); });
     moverSecao("alugar-imovel", "comprar");
     moverSecao("artesanato-vale", "comprar");
@@ -21700,6 +21796,20 @@ html.portal-dark #portal-voltar-topo{background:#C2593F;color:#FFF7EA;border-col
 #institucional-lgpd .inst-tab-btn{padding:7px 6px!important;font-size:11px!important;line-height:1.15;border-radius:999px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #institutional-tab-body{padding:14px!important;font-size:13px!important}
 @media (min-width:768px){#inst-tabs-bar{display:flex!important;width:auto;flex-wrap:wrap;justify-content:flex-end}}
+</style>
+
+<!-- SECAO-VAZIA-19-12: secao sem nada fica baixinha -->
+<style>
+/* caixa de "nada aqui" curtinha, uma linha */
+.grid > div.col-span-full{padding:10px 14px !important;border-radius:16px !important}
+/* bloco do Sonho Alto/Dia a Dia vazio: titulo + botao + uma linha */
+div.space-y-3:has(> div.grid > div:only-child){padding-top:10px !important;gap:6px}
+div.space-y-3:has(> div.grid > div:only-child) > p{display:none}
+div.space-y-3:has(> div.grid > div:only-child) h3{font-size:15px}
+div.space-y-3:has(> div.grid > div:only-child) .portal-pago-selo{display:none}
+/* cartao grande so com bloco vazio dentro encolhe junto */
+div.bg-white.rounded-3xl:has(> div.space-y-3 > div.grid > div:only-child){padding:12px 16px !important}
+section.py-6:has(> div > div.grid > div.col-span-full:only-child){padding-top:10px;padding-bottom:10px}
 </style>
 </body>
 </html>
