@@ -2817,7 +2817,7 @@
 
       <!-- Navegação Rápida -->
       <nav class="mt-2 pt-2 border-t border-sand-200 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-bold">
-        <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-white border border-emerald-600/40 text-emerald-700 whitespace-nowrap transition"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#22ff66;animation:portalBlink .7s infinite alternate"></span><style>@keyframes portalBlink{from{opacity:1;transform:scale(1)}to{opacity:.25;transform:scale(1.5)}}</style> Aberto agora</a>
+        <a href="#onde-comer" onclick="return portalQuickOpenNow(event)" class="px-3 py-1.5 rounded-xl bg-white border border-emerald-600/40 text-emerald-700 whitespace-nowrap transition"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#22ff66;animation:portalBlink .7s infinite alternate"></span><style>@keyframes portalBlink{from{opacity:1;transform:scale(1)}to{opacity:.25;transform:scale(1.5)}}</style> Aberto agora</a>
         <!-- ALMOCAR-LANCHE-TROCA-16-12: um botao so, trocando pelo horario (dia: almocar / noite: lanche e pizza) -->
         <a href="#onde-comer" id="nav-almocar-lanche" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">🍽️ Onde almoçar</a>
           <script>
@@ -2849,7 +2849,8 @@
         <a href="#categorias-classificados" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Categorias & Classificados</a>
         <a href="#guia-turismo" class="px-3 py-1.5 rounded-xl bg-terracotta-500 text-white whitespace-nowrap transition">🛠️ Serviços e Empresas</a> <!-- EVENTOS-LISTA-SERVICOS-VISIVEL-19-12 -->
         <a href="#alugar-imovel" class="px-3 py-1.5 rounded-xl bg-terracotta-500 text-white whitespace-nowrap transition">🏠 Alugar Imóvel</a>
-        <a href="#alugar-imovel" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">🏠 Alugar Imóvel</a> <!-- ALUGAR-IMOVEL-19-12 -->
+        <a href="#quadro-avisos" class="px-3 py-1.5 rounded-xl bg-terracotta-500 text-white whitespace-nowrap transition">📌 Quadro de Avisos</a>
+        <a href="#ofertas-achei-carona" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">🏷️ Ofertas, achei/perdi e carona</a> <!-- IDEIAS-19-12 -->
         <a href="#agenda-eventos" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Agenda & Eventos</a>
         <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Onde Comer & Sair</a>
         <a href="#mobilidade-socorro" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Uber/Táxi & Socorro</a>
@@ -2996,6 +2997,20 @@
             <input type="text" id="hero-search-input" name="portal-busca-geral" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="syncHeroSearch(this.value)" onkeydown="if(event.key==='Enter')goSearch()" placeholder="Buscar produto, empresa, bairro, festa ou serviço na cidade..." class="w-full text-xs sm:text-sm font-medium bg-transparent focus:outline-none" />
           </div>
           <button type="button" onclick="goSearch()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-extrabold">Pesquisar</button>
+        </div>
+        <!-- IDEIAS-19-12: busca rapida, um toque filtra na cidade escolhida -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" role="group" aria-label="Busca rápida">
+          <span class="text-[11px] font-extrabold text-charcoal-800 whitespace-nowrap">Busca rápida:</span>
+          <button type="button" data-quick="pizza" aria-pressed="false" onclick="portalQuickSearch('pizza')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🍕 Pizza</button>
+          <button type="button" data-quick="farmacia" aria-pressed="false" onclick="portalQuickSearch('farmacia')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">💊 Farmácia</button>
+          <button type="button" data-quick="taxi" aria-pressed="false" onclick="portalQuickSearch('taxi')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🚕 Táxi</button>
+          <button type="button" data-quick="emprego" aria-pressed="false" onclick="portalQuickSearch('emprego')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">💼 Emprego</button>
+          <button type="button" data-quick="entrega" aria-pressed="false" onclick="portalQuickSearch('entrega')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🛵 Entrega</button>
+          <button type="button" data-quick="conserto" aria-pressed="false" onclick="portalQuickSearch('conserto')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🔧 Conserto</button>
+          <button type="button" data-quick="salao" aria-pressed="false" onclick="portalQuickSearch('salao')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">💇 Salão livre hoje</button>
+          <button type="button" data-quick="bolo" aria-pressed="false" onclick="portalQuickSearch('bolo')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🎂 Bolo e marmita</button>
+          <button type="button" data-quick="frete" aria-pressed="false" onclick="portalQuickSearch('frete')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🚚 Mudança e frete</button>
+          <button type="button" data-quick="aluguel" aria-pressed="false" onclick="portalQuickSearch('aluguel')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🏠 Aluguel</button>
         </div>
         <!-- EVENTOS-LISTA-SERVICOS-VISIVEL-19-12: atalhos grandes -->
         <div class="grid grid-cols-2 gap-2.5">
@@ -3236,6 +3251,179 @@
     </section>
 
 
+
+
+    <!-- IDEIAS-19-12 item 9: Quadro de Avisos da cidade. Aviso cai
+         pra analise no admin antes de aparecer. -->
+    <section id="quadro-avisos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="bg-white rounded-3xl border-2 border-terracotta-500/40 p-5 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Avisos da cidade</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">📌 Quadro de Avisos — <span class="city-name-label text-terracotta-600">Turmalina-MG</span></h2>
+            <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Aviso da cidade num lugar só. Publicar é grátis e o aviso passa pela análise da administração antes de aparecer.</p>
+          </div>
+          <button type="button" onclick="portalOpenDiaForm('aviso')" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow shrink-0">Publicar aviso<span class="portal-pago-selo">Grátis</span></button>
+        </div>
+        <input type="text" id="dia-search-aviso" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar aviso..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+        <div id="dia-grid-aviso" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- IDEIAS-19-12: ofertas do dia, achei/perdi e carona entre
+         cidades no sistema de anuncios que ja existe (gratis, 30
+         dias, renovacao gratis), cada um no seu lugar. -->
+    <section id="ofertas-achei-carona" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-8">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Do dia a dia da cidade</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">Ofertas, achei/perdi e carona — <span class="city-name-label text-terracotta-600">Turmalina-MG</span></h2>
+          <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Publicar aqui é grátis, vale 30 dias e a renovação é grátis.</p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg font-extrabold text-charcoal-900">🏷️ Ofertas do dia</h3>
+            <button type="button" onclick="portalOpenDiaForm('oferta')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Supermercado ou loja: publicar oferta<span class="portal-pago-selo">Grátis</span></button>
+          </div>
+          <p class="text-xs text-charcoal-800/75">Oferta de supermercado, mercado e loja, com preço e validade. Quando vencer, sai sozinha daqui.</p>
+          <input type="text" id="dia-search-oferta" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar oferta, produto ou mercado..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+          <div id="dia-grid-oferta" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+        <div class="space-y-3 border-t border-sand-200 pt-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg font-extrabold text-charcoal-900">🔎 Achei ou perdi</h3>
+            <button type="button" onclick="portalOpenDiaForm('achei')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Publicar achei ou perdi<span class="portal-pago-selo">Grátis</span></button>
+          </div>
+          <p class="text-xs text-charcoal-800/75">Achou ou perdeu documento, chave, celular ou animal? Publique aqui. Não entregue nada sem conferir que é mesmo da pessoa.</p>
+          <div class="flex flex-wrap gap-2">
+            <input type="text" id="dia-search-achei" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar o que achou ou perdeu..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+            <select autocomplete="off" id="dia-filter-achei" onchange="portalRenderDiaADia()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs font-semibold" aria-label="Achei ou perdi">
+              <option value="ALL">Achei e perdi</option><option value="achei">Só achei</option><option value="perdi">Só perdi</option>
+            </select>
+          </div>
+          <div id="dia-grid-achei" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+        <div class="space-y-3 border-t border-sand-200 pt-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg font-extrabold text-charcoal-900">🚗 Carona entre cidades</h3>
+            <button type="button" onclick="portalOpenDiaForm('carona')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Oferecer carona<span class="portal-pago-selo">Grátis</span></button>
+          </div>
+          <p class="text-xs text-charcoal-800/75">A carona é combinada direto com a pessoa pelo WhatsApp. Confira quem é, o carro e o valor antes de ir. O Portal só mostra o aviso.</p>
+          <div class="flex flex-wrap gap-2">
+            <input type="text" id="dia-search-carona" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar cidade de saída ou de chegada..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+            <select autocomplete="off" id="dia-filter-carona-destino" onchange="portalRenderDiaADia()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs font-semibold" aria-label="Cidade para onde vai a carona"><option value="ALL">Vai para: todas as cidades</option></select>
+          </div>
+          <div id="dia-grid-carona" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+        <div class="space-y-3 border-t border-sand-200 pt-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg font-extrabold text-charcoal-900">💊 Farmácia de plantão</h3>
+            <button type="button" onclick="portalOpenDiaForm('farmacia')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Informar plantão da farmácia<span class="portal-pago-selo">Grátis</span></button>
+          </div>
+          <p class="text-xs text-charcoal-800/75">Só aparece aqui a farmácia que informou o plantão e está de plantão agora. Quem informa é a própria farmácia ou a administração.</p>
+          <div id="dia-grid-farmacia" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+        <div class="space-y-3 border-t border-sand-200 pt-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg font-extrabold text-charcoal-900">🚌 Ônibus entre cidades</h3>
+            <button type="button" onclick="portalOpenDiaForm('onibus')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Cadastrar linha de ônibus<span class="portal-pago-selo">Grátis</span></button>
+          </div>
+          <p class="text-xs text-charcoal-800/75">Horário informado pela empresa. Confirme o horário com a empresa antes de ir para o ponto.</p>
+          <div class="flex flex-wrap gap-2">
+            <input type="text" id="dia-search-onibus" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar cidade de saída ou de chegada..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+            <select autocomplete="off" id="dia-filter-onibus-destino" onchange="portalRenderDiaADia()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs font-semibold" aria-label="Cidade para onde vai o ônibus"><option value="ALL">Vai para: todas as cidades</option></select>
+          </div>
+          <div id="dia-grid-onibus" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+
+        <div class="space-y-3 border-t border-sand-200 pt-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg font-extrabold text-charcoal-900">🤲 Doação</h3>
+            <button type="button" onclick="portalOpenDiaForm('doacao')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Quero doar um item<span class="portal-pago-selo">Grátis</span></button>
+          </div>
+          <p class="text-xs text-charcoal-800/75">Roupa, móvel, comida e outras coisas pra quem precisa. Aqui é só doação de item, sem pedir dinheiro.</p>
+          <input type="text" id="dia-search-doacao" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar doação..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+          <div id="dia-grid-doacao" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+
+        <div class="space-y-3 border-t border-sand-200 pt-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg font-extrabold text-charcoal-900">🐶 Bichos</h3>
+            <button type="button" onclick="portalOpenDiaForm('bicho')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Publicar bicho<span class="portal-pago-selo">Grátis</span></button>
+          </div>
+          <p class="text-xs text-charcoal-800/75">Perdi meu bicho, achei um bicho ou adoção de cachorro e gato. Adoção é sem venda de animal.</p>
+          <div class="flex flex-wrap gap-2">
+            <input type="text" id="dia-search-bicho" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar bicho..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+            <select autocomplete="off" id="dia-filter-bicho" onchange="portalRenderDiaADia()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs font-semibold" aria-label="Tipo de aviso de bicho">
+              <option value="ALL">Todos</option><option value="perdi">Perdi meu bicho</option><option value="achei">Achei um bicho</option><option value="adocao">Adoção</option>
+            </select>
+          </div>
+          <div id="dia-grid-bicho" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+
+        <div class="space-y-3 border-t border-sand-200 pt-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg font-extrabold text-charcoal-900">🎓 Cursos e aulas grátis</h3>
+            <button type="button" onclick="portalOpenDiaForm('curso')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Publicar curso grátis<span class="portal-pago-selo">Grátis</span></button>
+          </div>
+          <p class="text-xs text-charcoal-800/75">Aula e curso grátis na cidade ou pela internet. Se for pago, não entra aqui.</p>
+          <input type="text" id="dia-search-curso" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar curso ou aula..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+          <div id="dia-grid-curso" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+
+        <div class="space-y-3 border-t border-sand-200 pt-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg font-extrabold text-charcoal-900">⛪ Igreja e culto</h3>
+            <button type="button" onclick="portalOpenDiaForm('igreja')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Cadastrar igreja<span class="portal-pago-selo">Grátis</span></button>
+          </div>
+          <p class="text-xs text-charcoal-800/75">Horário de missa e culto informado pela própria igreja. Todas as religiões são bem-vindas aqui.</p>
+          <input type="text" id="dia-search-igreja" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar igreja..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+          <div id="dia-grid-igreja" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+
+        <div class="space-y-3 border-t border-sand-200 pt-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg font-extrabold text-charcoal-900">⚽ Esporte</h3>
+            <button type="button" onclick="portalOpenDiaForm('esporte')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Publicar jogo ou quadra<span class="portal-pago-selo">Grátis</span></button>
+          </div>
+          <p class="text-xs text-charcoal-800/75">Jogo do bairro, campeonato e quadra livre na cidade. Depois da data, sai sozinho daqui.</p>
+          <div class="flex flex-wrap gap-2">
+            <input type="text" id="dia-search-esporte" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar time, jogo ou quadra..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+            <select autocomplete="off" id="dia-filter-esporte" onchange="portalRenderDiaADia()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs font-semibold" aria-label="Tipo de esporte">
+              <option value="ALL">Todos</option><option value="jogo">Jogo do bairro</option><option value="campeonato">Campeonato</option><option value="quadra">Quadra livre</option>
+            </select>
+          </div>
+          <div id="dia-grid-esporte" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+
+        <div class="space-y-3 border-t border-sand-200 pt-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg font-extrabold text-charcoal-900">🌧️ Tempo e estrada</h3>
+            <button type="button" onclick="portalOpenDiaForm('estrada')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Avisar chuva, rio ou estrada<span class="portal-pago-selo">Grátis</span></button>
+          </div>
+          <p class="text-xs text-charcoal-800/75">Aviso de morador, não é aviso oficial. Vale por poucas horas e sai sozinho. Em emergência, ligue 190, 192, 193 ou 199.</p>
+          <div id="dia-grid-estrada" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+        <div class="space-y-3 border-t border-sand-200 pt-6">
+          <h3 class="font-display text-lg font-extrabold text-charcoal-900">🎂 Aniversariantes do dia</h3>
+          <p class="text-xs text-charcoal-800/75">Só aparece quem marcou que quer ser lembrado aqui no Portal. Mostra só o dia e o mês, sem idade.</p>
+          <div id="dia-grid-aniversario" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ALUGAR-IMOVEL-19-12: lugar proprio, separado do anuncio comum -->
     <section id="alugar-imovel" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-5">
@@ -3284,7 +3472,7 @@
             <option value="ATUAL">Cidade: a selecionada</option>
           </select>
           <select autocomplete="off" id="event-category-filter" onchange="renderEventsSection()" class="portal-event-filter px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs font-bold text-charcoal-900" aria-label="Categoria do evento">
-            <option value="ALL">Categoria: todas</option><option value="Festa popular">Festa popular</option><option value="Festa religiosa">Festa religiosa</option><option value="Show / Apresentação musical">Show / Apresentação musical</option><option value="Festival">Festival</option><option value="Rodeio">Rodeio</option><option value="Cavalgada">Cavalgada</option><option value="Campeonato / Torneio esportivo">Campeonato / Torneio esportivo</option><option value="Evento cultural">Evento cultural</option><option value="Evento beneficente">Evento beneficente</option><option value="Feira / Exposição">Feira / Exposição</option><option value="Encontro / Confraternização">Encontro / Confraternização</option><option value="Evento infantil">Evento infantil</option><option value="Curso / Palestra / Workshop">Curso / Palestra / Workshop</option><option value="Outros">Outros</option>
+            <option value="ALL">Categoria: todas</option><option value="Festa popular">Festa popular</option><option value="Festa junina">Festa junina</option><option value="Festa da comunidade">Festa da comunidade</option><option value="Festa religiosa">Festa religiosa</option><option value="Show / Apresentação musical">Show / Apresentação musical</option><option value="Festival">Festival</option><option value="Rodeio">Rodeio</option><option value="Cavalgada">Cavalgada</option><option value="Campeonato / Torneio esportivo">Campeonato / Torneio esportivo</option><option value="Evento cultural">Evento cultural</option><option value="Evento beneficente">Evento beneficente</option><option value="Feira / Exposição">Feira / Exposição</option><option value="Encontro / Confraternização">Encontro / Confraternização</option><option value="Evento infantil">Evento infantil</option><option value="Curso / Palestra / Workshop">Curso / Palestra / Workshop</option><option value="Outros">Outros</option>
           </select>
           <select autocomplete="off" id="event-date-filter" onchange="renderEventsSection()" class="portal-event-filter px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs font-bold text-charcoal-900" aria-label="Data do evento">
             <option value="ALL">Data: todas</option>
@@ -3429,6 +3617,7 @@
           <input type="text" id="company-filter-search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="renderDirectorySection()" placeholder="Buscar empresa, serviço ou profissional..." class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
           <select autocomplete="off" id="company-filter-category" onchange="renderDirectorySection()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold" aria-label="Categoria de serviço ou empresa"><option value="ALL">Categoria: todas</option></select>
           <button type="button" onclick="portalOpenCompanyForm()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold transition shadow">Cadastrar minha empresa ou serviço</button>
+          <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold cursor-pointer sm:col-span-3"><input autocomplete="off" type="checkbox" id="company-free-today-only" onchange="renderDirectorySection()" class="rounded text-emerald-600" /><span>🟢 Livre hoje — diarista, pedreiro, eletricista e quem marcou que está livre hoje</span></label> <!-- IDEIAS-19-12 -->
         </div>
         <div id="directory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
@@ -3904,6 +4093,17 @@
             <p class="text-[11px] text-charcoal-800/70 mt-1">Pra gente saber qual é o maior público do Portal. Não aparece publicamente.</p>
           </div>
 
+
+          <div id="reg-birthday-wrap"> <!-- ANIVERSARIO-19-12 -->
+            <label class="font-bold text-charcoal-800 block mb-1">Data de nascimento</label>
+            <input autocomplete="off" type="date" id="reg-birthdate" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold" />
+            <p class="text-[11px] text-charcoal-800/70 mt-1">A data inteira não fica guardada nem aparece pra ninguém. Guardamos só o dia e o mês.</p>
+            <label class="flex items-start gap-2.5 mt-2 p-2.5 rounded-2xl bg-sand-50 border border-sand-200 cursor-pointer">
+              <input autocomplete="off" type="checkbox" id="reg-birthday-optin" class="mt-0.5 rounded text-terracotta-500" />
+              <span class="text-[11px] text-charcoal-800 leading-snug">Quero que meu aniversário apareça aqui no Portal, só com dia e mês, sem idade.</span>
+            </label>
+          </div>
+
           <div class="space-y-2.5 rounded-2xl bg-sand-50 border border-sand-200 p-3">
             <p class="font-bold text-charcoal-800">Se for empresa ou profissional</p>
             <div id="reg-company-name-wrap" class="hidden"> <!-- EMPRESA-SEM-ARROBA-19-12 -->
@@ -4081,6 +4281,117 @@
 
   <!-- ==================== MODAL: PUBLICAÇÃO UNIVERSAL ==================== -->
 
+
+  <!-- IDEIAS-19-12: formulario de oferta do dia, achei/perdi e carona -->
+  <div id="dia-modal" class="fixed inset-0 z-50 hidden bg-charcoal-900/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-2xl rounded-3xl border border-sand-300 shadow-2xl overflow-hidden my-auto">
+      <div class="bg-terracotta-600 text-white p-5 flex items-center justify-between">
+        <div>
+          <h3 id="dia-modal-title" class="font-display font-extrabold text-lg">Publicar</h3>
+          <p class="text-[11px] text-sand-100">Grátis, vale 30 dias e a renovação é grátis.</p>
+        </div>
+        <button type="button" onclick="closeModal('dia-modal')" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form autocomplete="off" id="dia-form" onsubmit="portalSubmitDia(event)" class="p-5 sm:p-6 space-y-3 text-xs max-h-[82vh] overflow-y-auto">
+        <input autocomplete="off" type="hidden" id="dd-edit-id" value="" />
+        <input autocomplete="off" type="hidden" id="dd-kind" value="oferta" />
+        <div id="dd-fields-achei" class="hidden">
+          <label class="font-bold text-charcoal-800 block mb-1">Você achou ou perdeu? *</label>
+          <select autocomplete="off" id="dd-achei-tipo" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="achei">Eu achei</option><option value="perdi">Eu perdi</option></select>
+        </div>
+        <div>
+          <label class="font-bold text-charcoal-800 block mb-1" id="dd-title-label">Título *</label>
+          <input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="dd-title" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+        </div>
+        <div>
+          <label class="font-bold text-charcoal-800 block mb-1" id="dd-desc-label">Conte mais *</label>
+          <textarea data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" id="dd-description" rows="3" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></textarea>
+        </div>
+        <div id="dd-fields-oferta" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="font-bold text-charcoal-800 block mb-1">Preço da oferta (R$, se tiver)</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="number" id="dd-oferta-preco" step="0.01" min="0" inputmode="decimal" placeholder="Sem preço, deixe vazio" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+          <div><label class="font-bold text-charcoal-800 block mb-1">Validade da oferta *</label><input autocomplete="off" type="date" id="dd-oferta-dia" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+        </div>
+        <div id="dd-fields-achei2" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="font-bold text-charcoal-800 block mb-1">Onde foi? (bairro ou lugar) *</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="dd-achei-onde" placeholder="Ex: perto da praça, no Centro" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+          <div><label class="font-bold text-charcoal-800 block mb-1">Quando foi? *</label><input autocomplete="off" type="date" id="dd-achei-quando" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+        </div>
+        <div id="dd-fields-carona" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="font-bold text-charcoal-800 block mb-1">Sai de onde? *</label><select autocomplete="off" id="dd-carona-de" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Vai para onde? *</label><select autocomplete="off" id="dd-carona-para" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Dia da viagem *</label><input autocomplete="off" type="date" id="dd-carona-dia" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Hora que sai *</label><input autocomplete="off" type="time" id="dd-carona-hora" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Lugares livres *</label><input autocomplete="off" type="number" id="dd-carona-lugares" min="1" max="20" inputmode="numeric" placeholder="Ex: 2" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Valor *</label><select autocomplete="off" id="dd-carona-valor-modo" onchange="portalDiaCaronaValorSync()" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="gratis">Grátis</option><option value="combinar">A combinar</option><option value="valor">Tem valor</option></select></div>
+          </div>
+          <div id="dd-carona-valor-wrap" class="hidden"><label class="font-bold text-charcoal-800 block mb-1">Valor por pessoa (R$) *</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="number" id="dd-carona-valor" step="0.01" min="0" inputmode="decimal" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+          <p class="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800">A carona é combinada direto com a pessoa. Confira quem é, o carro e o valor antes de ir.</p>
+        </div>
+        <div id="dd-fields-estrada" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="font-bold text-charcoal-800 block mb-1">O que está acontecendo? *</label><select autocomplete="off" id="dd-estrada-tipo" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="chuva">Chuva forte</option><option value="rio">Rio cheio</option><option value="estrada">Estrada ruim ou interditada</option><option value="outro">Outro aviso do tempo</option></select></div>
+          <div><label class="font-bold text-charcoal-800 block mb-1">Onde é? (lugar, trecho ou comunidade) *</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="dd-estrada-onde" placeholder="Ex: ponte do rio, estrada pra Caçaratiba" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+          <div><label class="font-bold text-charcoal-800 block mb-1">Vale por quantas horas? *</label><select autocomplete="off" id="dd-estrada-horas" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="3">3 horas</option><option value="6">6 horas</option><option value="12">12 horas</option><option value="24">24 horas</option></select></div>
+        </div>
+        <div id="dd-fields-esporte" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="font-bold text-charcoal-800 block mb-1">O que é? *</label><select autocomplete="off" id="dd-esporte-tipo" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="jogo">Jogo do bairro</option><option value="campeonato">Campeonato</option><option value="quadra">Quadra livre</option></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Lugar *</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="dd-esporte-lugar" placeholder="Ex: quadra do bairro, campo da praça" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Dia *</label><input autocomplete="off" type="date" id="dd-esporte-dia" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Hora *</label><input autocomplete="off" type="time" id="dd-esporte-hora" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+          </div>
+          <div><label class="font-bold text-charcoal-800 block mb-1">Times (se for jogo ou campeonato)</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="dd-esporte-times" placeholder="Ex: Vila Nova x Centro" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+        </div>
+        <div id="dd-fields-igreja" class="hidden">
+          <label class="font-bold text-charcoal-800 block mb-1">Dias e horários de missa ou culto *</label>
+          <textarea data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" id="dd-igreja-horarios" rows="3" placeholder="Ex: domingo, missa às 8h e às 19h; quarta, culto às 19h30" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></textarea>
+        </div>
+        <div id="dd-fields-curso" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="font-bold text-charcoal-800 block mb-1">Quem dá o curso? *</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="dd-curso-quem" placeholder="Nome da pessoa, escola ou projeto" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Onde é? *</label><select autocomplete="off" id="dd-curso-onde" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="cidade">Na cidade (bairro abaixo)</option><option value="online">Pela internet</option></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Dia *</label><input autocomplete="off" type="date" id="dd-curso-dia" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Hora *</label><input autocomplete="off" type="time" id="dd-curso-hora" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Vagas (se tiver limite)</label><input autocomplete="off" type="number" id="dd-curso-vagas" min="1" inputmode="numeric" placeholder="Sem limite, deixe vazio" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+          </div>
+          <label class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 cursor-pointer"><input autocomplete="off" type="checkbox" id="dd-curso-gratis" class="mt-0.5" /><span class="text-[11px] font-bold text-charcoal-800 leading-snug">Confirmo que é grátis de verdade, sem cobrar nada de quem participa. *</span></label>
+        </div>
+        <div id="dd-fields-bicho" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="font-bold text-charcoal-800 block mb-1">O que é? *</label><select autocomplete="off" id="dd-bicho-tipo" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="perdi">Perdi meu bicho</option><option value="achei">Achei um bicho</option><option value="adocao">Adoção (sem venda)</option></select></div>
+          <div><label class="font-bold text-charcoal-800 block mb-1">Quando foi? (se perdeu ou achou)</label><input autocomplete="off" type="date" id="dd-bicho-quando" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+        </div>
+        <div id="dd-fields-aviso" class="hidden">
+          <label class="font-bold text-charcoal-800 block mb-1">Vale até quando? *</label>
+          <input autocomplete="off" type="date" id="dd-aviso-validade" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+          <p class="text-[11px] text-charcoal-800/70 mt-1">No máximo 30 dias. Quando vencer, o aviso sai sozinho. Antes de aparecer, ele passa pela análise da administração.</p>
+        </div>
+        <div id="dd-fields-farmacia" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="font-bold text-charcoal-800 block mb-1">Plantão começa *</label><input autocomplete="off" type="datetime-local" id="dd-farmacia-inicio" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+          <div><label class="font-bold text-charcoal-800 block mb-1">Plantão termina *</label><input autocomplete="off" type="datetime-local" id="dd-farmacia-fim" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+        </div>
+        <div id="dd-fields-onibus" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="font-bold text-charcoal-800 block mb-1">Sai de onde? *</label><select autocomplete="off" id="dd-onibus-de" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Vai para onde? *</label><select autocomplete="off" id="dd-onibus-para" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Dias que tem ônibus *</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="dd-onibus-dias" placeholder="Ex: segunda a sábado" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Horários que sai *</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="dd-onibus-horarios" placeholder="Ex: 6h, 12h30 e 17h" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+          </div>
+          <p class="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800">Confira o horário antes de publicar. Quem lê vai confirmar com a empresa.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="font-bold text-charcoal-800 block mb-1">Bairro ou comunidade</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="dd-bairro" placeholder="Ex: Centro" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+          <div><label class="font-bold text-charcoal-800 block mb-1">Seu WhatsApp para contato *</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="tel" id="dd-whatsapp" placeholder="(38) 99999-9999" inputmode="tel" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+        </div>
+        <div id="dd-photo-wrap">
+          <label class="font-bold text-charcoal-800 block mb-1">Foto (se quiser)</label>
+          <input autocomplete="off" type="file" id="dd-photo" accept="image/*" onchange="portalDiaPhotoPreview(this)" class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" />
+          <p class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900 mt-2">🚫 Proibido foto de rosto na postagem. Aqui só foto do produto ou da coisa achada/perdida. Foto da pessoa é só no perfil.</p>
+          <div id="dd-photo-preview" class="hidden mt-2"></div>
+        </div>
+        <button type="submit" id="dd-submit-btn" class="w-full py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold shadow-md transition">Publicar grátis</button>
+      </form>
+    </div>
+  </div>
+
   <!-- ALUGAR-IMOVEL-19-12: formulario proprio do aluguel -->
   <div id="rental-modal" class="fixed inset-0 z-50 hidden bg-charcoal-900/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white w-full max-w-2xl rounded-3xl border border-sand-300 shadow-2xl overflow-hidden my-auto">
@@ -4153,6 +4464,10 @@
             <div><label class="font-bold text-charcoal-800 block mb-1">Nome do responsável *</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="comp-responsible" placeholder="Quem responde pela empresa ou serviço"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             <div><label class="font-bold text-charcoal-800 block mb-1">Nome de usuário (único, da sua conta)</label><input autocomplete="off" type="text" id="comp-username" readonly class="w-full px-3 py-2.5 bg-sand-100 border border-sand-300 rounded-xl font-bold" /></div>
             <div><label class="font-bold text-charcoal-800 block mb-1">Horário de funcionamento</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="comp-hours" placeholder="Ex: seg a sex, 8h às 18h"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div class="sm:col-span-2 space-y-2">
+              <label class="flex items-start gap-2 font-bold text-charcoal-800"><input type="checkbox" id="comp-delivers-roca" class="mt-1 w-4 h-4" /> Entregamos na roça e nas comunidades</label>
+              <input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="comp-roca-where" placeholder="Quais comunidades? Ex: Caçaratiba, Poço Dantas" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+            </div>
         </div>
         <div><label class="font-bold text-charcoal-800 block mb-1">Descrição *</label><textarea data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" id="comp-description" rows="3" placeholder="Conte o que você faz, para quem e o que tem de bom..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></textarea></div>
         <div><label class="font-bold text-charcoal-800 block mb-1">Serviços e preços (um por linha)</label><textarea data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" id="comp-services" rows="4" placeholder="Corte de cabelo - R$ 30&#10;Barba - R$ 20&#10;Combo - a combinar" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></textarea><p class="text-[11px] text-charcoal-800/70 mt-1">Escreva o serviço e o preço na mesma linha. Sem preço, escreva "a combinar".</p></div>
@@ -4323,7 +4638,7 @@
             <div>
               <label for="ev-category" class="font-bold text-charcoal-800 block mb-1">Categoria do evento *</label>
               <select autocomplete="off" id="ev-category" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
-                <option value="">Escolha a categoria</option><option value="Festa popular">Festa popular</option><option value="Festa religiosa">Festa religiosa</option><option value="Show / Apresentação musical">Show / Apresentação musical</option><option value="Festival">Festival</option><option value="Rodeio">Rodeio</option><option value="Cavalgada">Cavalgada</option><option value="Campeonato / Torneio esportivo">Campeonato / Torneio esportivo</option><option value="Evento cultural">Evento cultural</option><option value="Evento beneficente">Evento beneficente</option><option value="Feira / Exposição">Feira / Exposição</option><option value="Encontro / Confraternização">Encontro / Confraternização</option><option value="Evento infantil">Evento infantil</option><option value="Curso / Palestra / Workshop">Curso / Palestra / Workshop</option><option value="Outros">Outros</option>
+                <option value="">Escolha a categoria</option><option value="Festa popular">Festa popular</option><option value="Festa junina">Festa junina</option><option value="Festa da comunidade">Festa da comunidade</option><option value="Festa religiosa">Festa religiosa</option><option value="Show / Apresentação musical">Show / Apresentação musical</option><option value="Festival">Festival</option><option value="Rodeio">Rodeio</option><option value="Cavalgada">Cavalgada</option><option value="Campeonato / Torneio esportivo">Campeonato / Torneio esportivo</option><option value="Evento cultural">Evento cultural</option><option value="Evento beneficente">Evento beneficente</option><option value="Feira / Exposição">Feira / Exposição</option><option value="Encontro / Confraternização">Encontro / Confraternização</option><option value="Evento infantil">Evento infantil</option><option value="Curso / Palestra / Workshop">Curso / Palestra / Workshop</option><option value="Outros">Outros</option>
               </select>
             </div>
             <div>
@@ -5249,7 +5564,7 @@ function loadState() {
     if (state.legalInfo.brandName === "SENA CONECTA") state.legalInfo.brandName = "PORTAL BR-367";
     if (window.portalNormalizeXpScale) window.portalNormalizeXpScale();
     if (window.portalCreditConfig) window.portalCreditConfig();
-    ["Artesanato de barro do Vale"].forEach((c) => {
+    ["Artesanato de barro do Vale", "Produto da roça"].forEach((c) => {
       if (!state.settings.categories.includes(c)) state.settings.categories.splice(12, 0, c);
     });
     if (window.portalMigrateEventAds) window.portalMigrateEventAds(false); /* EVENTOS-SEPARADO-17-12 */
@@ -7660,7 +7975,7 @@ const PORTAL_CATEGORY_GROUPS = [
   { id: "veiculos", label: "\u{1F697} Ve\xEDculos", categories: ["Motos", "Pe\xE7as e acess\xF3rios", "Ve\xEDculos"] },
   { id: "empregos", label: "\u{1F4BC} Empregos", categories: ["Empregos e vagas", "Procuro emprego"] },
   { id: "servicos", label: "\u{1F6E0}\uFE0F Servi\xE7os e empresas", categories: ["Alimenta\xE7\xE3o e delivery", "Educa\xE7\xE3o e cursos", "Empresas e com\xE9rcios", "Profissionais", "Restaurantes e lanchonetes", "Sa\xFAde e bem-estar", "Servi\xE7os", "Turismo e hospedagem"] },
-  { id: "mais", label: "\u2728 Mais", categories: ["Agro e animais", "Classificados gerais", "Esporte e lazer", "Ofertas e promo\xE7\xF5es", "Oportunidades"] }
+  { id: "mais", label: "\u2728 Mais", categories: ["Agro e animais", "Produto da roça", "Classificados gerais", "Esporte e lazer", "Ofertas e promo\xE7\xF5es", "Oportunidades"] }
 ];
 let activeCategoryTab = "produtos";
 let categoryPanelOpen = true; /* ABRE-FECHA-18-12: clica abre, clica de novo fecha */
@@ -7709,7 +8024,7 @@ function renderCategoriesAndAds() {
   renderQuickSellingSuggestions();
   const pillsBox = document.getElementById("categories-pills-container");
   if (pillsBox) {
-    const cityAds = state.ads.filter((a) => a.status === "aprovado" && a.category !== "Alugar imóvel" && !window.portalIsOwnSectionCategory(a.category) && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a)); /* ALUGAR-IMOVEL-19-12 */
+    const cityAds = state.ads.filter((a) => a.status === "aprovado" && a.category !== "Alugar imóvel" && !(window.portalIsDiaADiaCategory && window.portalIsDiaADiaCategory(a.category)) && !window.portalIsOwnSectionCategory(a.category) && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a)); /* ALUGAR-IMOVEL-19-12 */
     const groups = portalCategoryGroupsWithAll();
     const subcatBtn = (cat) => {
       const count = cityAds.filter((a) => a.category === cat).length;
@@ -7902,7 +8217,7 @@ function renderAdsSection() {
   let list = state.ads.filter(
     /* TESTAR-DENUNCIA-19-12: vendido continua aparecendo com
        VENDIDO em cima ate completar os 30 dias (vence e sai). */
-    (a) => a.status === "aprovado" && a.category !== "Alugar imóvel" && !window.portalIsOwnSectionCategory(a.category) && (!a.concludedStatus || a.concludedStatus === "Vendido") && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a) /* ALUGAR-IMOVEL-19-12: aluguel no lugar dele */
+    (a) => a.status === "aprovado" && a.category !== "Alugar imóvel" && !(window.portalIsDiaADiaCategory && window.portalIsDiaADiaCategory(a.category)) && !window.portalIsOwnSectionCategory(a.category) && (!a.concludedStatus || a.concludedStatus === "Vendido") && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a) /* ALUGAR-IMOVEL-19-12: aluguel no lugar dele */
   );
   if (state.selectedCategory !== "ALL") list = list.filter((a) => a.category === state.selectedCategory);
   if (priceMode !== "ALL") list = list.filter((a) => a.priceMode === priceMode);
@@ -8173,6 +8488,8 @@ function renderFoodSection() {
   if (!grid) return;
   const onlyOpen = Boolean((_a = document.getElementById("food-open-now-only")) == null ? void 0 : _a.checked);
   let list = state.foodPlaces.filter((f) => f.status === "aprovado" && !f.paused && normalizeCity(f.city) === normalizeCity(state.selectedCity));
+  const _foodTerm = currentSearchTerm(); /* IDEIAS-19-12 */
+  if (_foodTerm) list = list.filter((f) => normalizeSearchText([f.title, f.description, f.category, f.address].join(" ")).includes(_foodTerm));
   if (onlyOpen) list = list.filter((f) => isPlaceOpenNow(f.openTime, f.closeTime));
   if (!list.length) {
     grid.innerHTML = `<div class="col-span-full bg-sand-50 border border-sand-200 rounded-2xl p-6 text-center text-xs text-charcoal-800/75">Nenhum local cadastrado nesta condi\xE7\xE3o em <strong>${escapeHTML(state.selectedCity)}</strong>.</div>`;
@@ -8307,7 +8624,7 @@ function computeLevelFromXP(xp) {
   return { ...current, nextLevel: next, progress };
 }
 function awardLegitimateXP(participant, points, reason, meta) {
-  if (!participant || points <= 0 || participant.isCEO || participant.role === "ceo_equipe" || participant.naoQuerXp) return 0; /* SEM-XP-19-12 */
+  if (!participant || points <= 0 || participant.isCEO || participant.emLuto || participant.role === "ceo_equipe" || participant.naoQuerXp) return 0; /* SEM-XP-19-12 */
   if (!Array.isArray(participant.xpHistory)) participant.xpHistory = [];
   const caps = { "Novo Story": 3, "Perfil completo": 1 };
   const cap = caps[reason] || (String(reason).startsWith("Indica\xE7\xE3o") ? 10 : 5); /* INDICACAO-150XP-17-12 */
@@ -8609,6 +8926,11 @@ window.handleParticipantRegister = async function(e) {
   const genderRaw = (document.getElementById("reg-gender") || {}).value || ""; /* GENERO-CADASTRO-19-12 */
   const gender = ["feminino", "masculino", "nao_dizer"].includes(genderRaw) ? genderRaw : "";
   const referralCode = document.getElementById("reg-referral-code").value.trim();
+  const birthRaw = (document.getElementById("reg-birthdate") || {}).value || ""; /* ANIVERSARIO-19-12 */
+  const birthOptInWanted = Boolean((document.getElementById("reg-birthday-optin") || {}).checked);
+  const birthInfo = window.portalBirthdayFromDate ? window.portalBirthdayFromDate(birthRaw) : null;
+  if (birthRaw && !birthInfo) { showToast("Confira a data de nascimento ou deixe o campo vazio.", "error"); return; }
+  if (birthOptInWanted && !birthInfo) { showToast("Pra seu aniversário aparecer, informe sua data de nascimento.", "error"); return; }
   const isCompanyRoleEarly = ["loja_empresa", "profissional_autonomo", "prestador_servicos", "corretor_imobiliaria", "loja_veiculos", "parceiro"].includes(role); /* EMPRESA-SEM-ARROBA-19-12 */
   const username = isCompanyRoleEarly ? "" : window.portalNormalizeUsername(document.getElementById("reg-username").value);
   const companyNameEl = document.getElementById("reg-company-name");
@@ -8703,6 +9025,9 @@ window.handleParticipantRegister = async function(e) {
     city,
     neighborhood,
     gender, /* GENERO-CADASTRO-19-12 */
+    birthdayDayMonth: birthInfo ? birthInfo.dayMonth : "", /* ANIVERSARIO-19-12: ano nunca guardado */
+    birthdayAdult: birthInfo ? birthInfo.adult : false,
+    birthdayOptIn: Boolean(birthOptInWanted && birthInfo && birthInfo.adult),
     role,
     passwordHash: await portalHashPassword(password),
     whatsappOptIn,
@@ -8781,6 +9106,10 @@ window.handleParticipantLogin = async function(e) {
   portalLoginOk("user");
   if (found.status === "suspenso") {
     showToast("Conta suspensa pela administra\xE7\xE3o.", "error");
+    return;
+  }
+  if (found.emLuto) { /* LUTO-19-12: ninguem entra na conta */
+    showToast("Este perfil está em luto no Portal. Se você é da família, fale com a administração.", "error");
     return;
   }
   if (found.deactivated || found.status === "desativado") { /* DESATIVAR-CONTA-19-12 */
@@ -9056,6 +9385,7 @@ window.switchParticipantTab = function(tab) {
             <div><label class="font-bold block mb-1">CPF (opcional, nunca público)</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="cfg-cpf" inputmode="numeric" placeholder="${p.cpfHash ? "Já informado — deixe vazio pra manter" : "Só se quiser informar"}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             <div id="cfg-neighborhood-wrap"><label id="cfg-neighborhood-label" class="font-bold block mb-1">Bairro, comunidade ou distrito (opcional)</label><select autocomplete="off" id="cfg-neighborhood" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="cfg-neighborhood-other" maxlength="80" list="cfg-neighborhood-suggestions" value="${escapeHTML(p.neighborhood || "")}" placeholder="Escreva seu bairro, comunidade rural, distrito ou povoado" class="hidden w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /><datalist id="cfg-neighborhood-suggestions"></datalist><p id="cfg-neighborhood-help" class="text-[11px] text-charcoal-800/70 mt-1"></p></div>
             <div><label class="font-bold block mb-1">Gênero</label><select autocomplete="off" id="cfg-gender" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl font-semibold"><option value="feminino" ${p.gender === "feminino" ? "selected" : ""}>Feminino</option><option value="masculino" ${p.gender === "masculino" ? "selected" : ""}>Masculino</option><option value="nao_dizer" ${p.gender !== "feminino" && p.gender !== "masculino" ? "selected" : ""}>Prefiro não dizer</option></select><p class="text-[11px] text-charcoal-800/70 mt-1">Não aparece publicamente.</p></div> <!-- GENERO-CADASTRO-19-12 -->
+            <div><label class="font-bold block mb-1">Data de nascimento</label><input autocomplete="off" type="date" id="cfg-birthdate" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl font-semibold" /><p class="text-[11px] text-charcoal-800/70 mt-1">${p.birthdayDayMonth ? "Já informada: guardamos só o dia e o mês (" + escapeHTML(p.birthdayDayMonth.split("-").reverse().join("/")) + "). Informe de novo só se quiser trocar." : "A data inteira não fica guardada nem aparece pra ninguém. Guardamos só o dia e o mês."}</p><label class="flex items-start gap-2.5 mt-2 p-2.5 rounded-2xl bg-sand-50 border border-sand-200 cursor-pointer"><input autocomplete="off" type="checkbox" id="cfg-birthday-optin" ${p.birthdayOptIn ? "checked" : ""} class="mt-0.5" /><span class="text-[11px] leading-snug">Quero que meu aniversário apareça aqui no Portal, só com dia e mês, sem idade.</span></label></div> <!-- ANIVERSARIO-19-12 -->
             <div><label class="font-bold block mb-1">Endereço da empresa</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="cfg-company-address" value="${escapeHTML(p.companyAddress || "")}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             <div><label id="cfg-service-cities-label" class="font-bold block mb-1">Cidades onde atende</label>
               <select autocomplete="off" id="cfg-service-cities" multiple size="4" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">${state.settings.cities.map((c) => `<option value="${escapeHTML(c)}" ${(p.serviceCities || []).includes(c) ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}</select>
@@ -9115,6 +9445,11 @@ window.saveParticipantAccountConfig = async function(e) {
   e.preventDefault();
   const p = state.currentParticipant;
   if (!p) return;
+  const birthCfgRaw = (document.getElementById("cfg-birthdate") || {}).value || ""; /* ANIVERSARIO-19-12 */
+  const birthCfgOptIn = Boolean((document.getElementById("cfg-birthday-optin") || {}).checked);
+  const birthCfgInfo = birthCfgRaw && window.portalBirthdayFromDate ? window.portalBirthdayFromDate(birthCfgRaw) : null;
+  if (birthCfgRaw && !birthCfgInfo) { showToast("Confira a data de nascimento ou deixe o campo vazio.", "error"); return; }
+  if (birthCfgOptIn && !birthCfgInfo && !p.birthdayDayMonth) { showToast("Pra seu aniversário aparecer, informe sua data de nascimento.", "error"); return; }
   const wpp = document.getElementById("cfg-whatsapp").value.trim();
   const city = document.getElementById("cfg-city").value;
   if (!window.portalValidWhatsApp(wpp)) {
@@ -9169,6 +9504,8 @@ window.saveParticipantAccountConfig = async function(e) {
   p.whatsapp = wpp;
   p.phoneDigits = newDigits;
   p.whatsappOptIn = Boolean(document.getElementById("cfg-optin").checked);
+  if (birthCfgInfo) { p.birthdayDayMonth = birthCfgInfo.dayMonth; p.birthdayAdult = birthCfgInfo.adult; } /* ANIVERSARIO-19-12 */
+  p.birthdayOptIn = Boolean(birthCfgOptIn && p.birthdayDayMonth && p.birthdayAdult);
   if (city && city !== p.city && !getCityLockStatus(p).locked) {
     p.city = city;
     p.originCity = city;
@@ -9842,7 +10179,7 @@ function renderPublicRankings() {
   const cat = ((_c = document.getElementById("rk-filter-category")) == null ? void 0 : _c.value) || "ALL";
   const period = ((_d = document.getElementById("rk-filter-period")) == null ? void 0 : _d.value) || "geral";
   const role = ((_e = document.getElementById("rk-filter-role")) == null ? void 0 : _e.value) || "ALL";
-  let list = state.participants.filter((p) => !p.isCEO && !p.naoQuerXp && p.role !== "ceo_equipe" /* SEM-XP-19-12 */ && !/adellia/i.test((p.firstName || "") + " " + (p.lastName || "") + " " + (p.commercialName || "")) && !p.suspendedFromRanking && p.status !== "suspenso" && !p.deactivated && p.status !== "desativado");
+  let list = state.participants.filter((p) => !p.isCEO && !p.emLuto && !p.naoQuerXp && p.role !== "ceo_equipe" /* SEM-XP-19-12 */ && !/adellia/i.test((p.firstName || "") + " " + (p.lastName || "") + " " + (p.commercialName || "")) && !p.suspendedFromRanking && p.status !== "suspenso" && !p.deactivated && p.status !== "desativado");
   if (scope === "city") list = list.filter((p) => normalizeCity(p.city) === normalizeCity(city));
   if (cat !== "ALL") list = list.filter((p) => p.category === cat);
   if (role !== "ALL") list = list.filter((p) => p.role === role);
@@ -10132,7 +10469,7 @@ function renderInstitutionalSection() {
       "Cadastro: nome, WhatsApp, cidade, bairro, gênero (pra saber qual é o maior público, nunca público), tipo de conta e senha guardada com prote\xE7\xE3o (nunca do jeito que voc\xEA digitou).",
       "Perfil e publica\xE7\xF5es: nome comercial, categoria, descri\xE7\xE3o, fotos e o conte\xFAdo que voc\xEA publica.",
       "Uso do site: cidade escolhida, curtidas, seguidores, chamados de ajuda, den\xFAncias e registros de pagamento necess\xE1rios para liberar o que foi contratado.",
-      "N\xE3o pedimos CPF nem data de nascimento no cadastro principal. N\xE3o envie esses dados sem necessidade."
+      "N\xE3o CPF não pedimos. A data de nascimento pedimos no cadastro, mas a data inteira não fica guardada. Guardamos só o dia e o mês, e seu aniversário só aparece no Portal se você marcar a caixinha pedindo isso, sem idade. Menor de 18 anos não aparece."
     ]) + H("Para que usamos (finalidade e base legal)") + UL([
       "Criar e manter sua conta e mostrar suas publica\xE7\xF5es na sua cidade \u2014 execu\xE7\xE3o do servi\xE7o que voc\xEA contratou ou pediu.",
       "Liberar evento pago e cuidar de cr\xE9ditos \u2014 execu\xE7\xE3o de contrato e obriga\xE7\xE3o legal/fiscal quando houver.",
@@ -10306,6 +10643,7 @@ function renderAdminCentralModule() {
               <div class="flex gap-1.5">
                 <button type="button" onclick="adminResetParticipantPassword('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 font-bold">Recuperar conta</button>
                 <button type="button" onclick="adminToggleParticipantSuspend('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 font-bold">${p.status === "suspenso" ? "Reativar" : "Suspender"}</button>
+                <button type="button" onclick="portalAdminToggleLuto('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-charcoal-900 text-white font-bold">${p.emLuto ? "Tirar luto" : "Marcar em luto"}</button>
                 <button type="button" onclick="adminDeleteParticipant('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-800 font-bold">Excluir</button>
               </div>
             </div>
@@ -15327,7 +15665,7 @@ window.addEventListener("DOMContentLoaded", () => {
    (ver/editar/aprovar/pausar/recusar/excluir), nenhuma empresa
    ficticia. Credito so pra evento; guia segue o plano pago. */
 (function () {
-  var CATS = ["Construção e reformas", "Pedreiros e serventes", "Eletricistas", "Encanadores", "Pintores", "Mecânicos", "Funilaria e pintura", "Beleza e estética", "Cabeleireiros e barbeiros", "Manicure e pedicure", "Saúde e bem-estar", "Educação e aulas particulares", "Tecnologia e informática", "Contabilidade", "Advocacia", "Transporte e entregas", "Limpeza e conservação", "Jardinagem", "Fotografia e filmagem", "Festas e eventos", "Alimentação", "Lojas e comércio", "Agropecuária", "Serviços rurais", "Outros serviços"]; /* EVENTOS-LISTA-SERVICOS-VISIVEL-19-12: categorias da lista dela */
+  var CATS = ["Construção e reformas", "Pedreiros e serventes", "Eletricistas", "Encanadores", "Pintores", "Mecânicos", "Funilaria e pintura", "Beleza e estética", "Cabeleireiros e barbeiros", "Manicure e pedicure", "Saúde e bem-estar", "Educação e aulas particulares", "Tecnologia e informática", "Contabilidade", "Advocacia", "Transporte e entregas", "Limpeza e conservação", "Jardinagem", "Fotografia e filmagem", "Festas e eventos", "Alimentação", "Lojas e comércio", "Agropecuária", "Serviços rurais", "Babá e cuidador de idoso", "Entregas e motoboy", "Mudança e frete pequeno", "Conserto de celular", "Conserto de geladeira e fogão", "Conserto de bicicleta", "Bolo, salgado e marmita por encomenda", "Costureira e conserto de roupa", "Som e iluminação pra festa", "Aluguel de mesa, cadeira e pula-pula", "Professor particular e reforço escolar", "Manicure, sobrancelha e maquiagem em casa", "Capina, limpeza de lote e poda de árvore", "Vidraceiro", "Quem compra sucata, ferro velho e garrafa", "Aluguel de vestido de festa e fantasia", "Tatuador e piercing (só maior de idade)", "Academia, dança e luta (aula grátis pra conhecer)", "Cerca, curral e serviço na roça", "Veterinário e banho e tosa", "Papelaria, xerox e impressão", "Muda de planta e horta", "Serenata e carro de som pra homenagem", "Outros serviços"]; /* EVENTOS-LISTA-SERVICOS-VISIVEL-19-12: categorias da lista dela */
   window.PORTAL_COMPANY_CATEGORIES = CATS;
   function esc(v) { return escapeHTML(v == null ? "" : v); }
   function me() { return state.currentParticipant; }
@@ -15378,6 +15716,7 @@ window.addEventListener("DOMContentLoaded", () => {
         if (term && !hay.includes(term)) return false;
         if (state.activeDirectoryTab === "guia" && localTerm && !hay.includes(localTerm)) return false;
         if (state.activeDirectoryTab === "guia" && cat !== "ALL" && u.category !== cat) return false;
+        if (window.portalFreeTodayOnly && window.portalFreeTodayOnly() && !(window.portalIsFreeToday && window.portalIsFreeToday(u))) return false; /* IDEIAS-19-12 */
         return true;
       }).forEach(function (u) { items.push(u); });
     }
@@ -15400,6 +15739,7 @@ window.addEventListener("DOMContentLoaded", () => {
         (i.category ? '<p class="text-[11px] font-bold text-terracotta-700">' + esc(i.category) + (cp.type ? " • " + esc(cp.type) : "") + (i.neighborhood ? " • " + esc(i.neighborhood) : "") + " • " + esc(window.portalReachLabel(i)) + "</p>" : "") +
         '<p class="text-xs text-charcoal-800/80">' + esc(i.description || "") + "</p>" +
         (cp.hours ? '<p class="text-[11px] text-charcoal-800/70">🕐 ' + esc(cp.hours) + "</p>" : "") +
+        (window.portalFreeTodayBadge ? window.portalFreeTodayBadge(i) : "") +
         (isCompany ? '<p class="text-[11px] font-bold text-charcoal-800/70">❤️ ' + likesOf(i).length + " curtida(s) • 👁️ " + viewsOf(i) + " visualização(ões)</p>" : "") +
         '<div class="flex flex-wrap gap-2 pt-1">' +
         (isCompany ? '<button type="button" onclick="portalOpenCompanyProfile(\'' + esc(i.id) + '\')" class="px-3 py-1.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">Ver perfil</button>' : "") +
@@ -15544,6 +15884,8 @@ window.addEventListener("DOMContentLoaded", () => {
         attendance: Array.prototype.slice.call(document.querySelectorAll(".comp-attendance:checked")).map(function (c) { return c.value; }),
         scope: scope,
         hours: document.getElementById("comp-hours").value.trim(),
+        deliversRoca: !!(document.getElementById("comp-delivers-roca") || {}).checked,
+        rocaWhere: ((document.getElementById("comp-roca-where") || {}).value || "").trim(),
         services: parseServices(document.getElementById("comp-services").value),
         whatsapp: whatsapp,
         instagram: document.getElementById("comp-instagram").value.trim().replace(/^@+/, ""),
@@ -15726,5 +16068,772 @@ window.addEventListener("DOMContentLoaded", () => {
   setInterval(window.portalRenderPaymentStatus,5000);
 })();
 </script>
+
+<script>
+/* IDEIAS-19-12: busca rapida, aberto agora, ofertas do dia,
+   achei/perdi, carona, farmacia de plantao, onibus, aniversario
+   com escolha, quadro de avisos com analise, livre hoje, doacao,
+   bichos, cursos gratis, igreja, esporte e perfil em luto.
+   Tudo no sistema de anuncios que ja existe (state.ads, sincroniza
+   igual aos outros): categoria propria + diaADia.kind. Sem _type,
+   porque anuncio com _type sai da lista de anuncios ao carregar.
+   Gratis, 30 dias, renovacao gratis, sem credito. */
+(function () {
+  var KINDS = {
+    oferta:   { cat: "Ofertas do dia",        badge: "🏷️ Oferta",        done: "Encerrada",  doneBtn: "Encerrar oferta" },
+    achei:    { cat: "Achei ou perdi",        badge: "🔎 Achei ou perdi", done: "Resolvido",  doneBtn: "Marcar resolvido" },
+    carona:   { cat: "Carona entre cidades",  badge: "🚗 Carona",        done: "Lotada",     doneBtn: "Marcar lotada" },
+    farmacia: { cat: "Farmácia de plantão",   badge: "💊 De plantão",    done: "Encerrado",  doneBtn: "Encerrar plantão" },
+    onibus:   { cat: "Ônibus entre cidades",  badge: "🚌 Ônibus",        done: "Encerrada",  doneBtn: "Encerrar linha" },
+    aviso:    { cat: "Quadro de avisos",      badge: "📌 Aviso",         done: "Encerrado",  doneBtn: "Encerrar aviso" },
+    doacao:   { cat: "Doação",                badge: "🤲 Doação",        done: "Já doei",    doneBtn: "Já doei" },
+    bicho:    { cat: "Bichos",                badge: "🐶 Bicho",         done: "Resolvido",  doneBtn: "Marcar resolvido" },
+    curso:    { cat: "Cursos e aulas grátis", badge: "🎓 Curso grátis",  done: "Encerrado",  doneBtn: "Encerrar curso" },
+    igreja:   { cat: "Igreja e culto",        badge: "⛪ Igreja",        done: "Encerrado",  doneBtn: "Encerrar cadastro" },
+    esporte:  { cat: "Esporte",               badge: "⚽ Esporte",       done: "Encerrado",  doneBtn: "Encerrar" },
+    estrada:  { cat: "Tempo e estrada",       badge: "🌧️ Aviso de morador", done: "Encerrado", doneBtn: "Encerrar aviso" }
+  };
+  var CATS = Object.keys(KINDS).map(function (k) { return KINDS[k].cat; });
+  window.portalIsDiaADiaCategory = function (cat) { return CATS.indexOf(cat) >= 0; };
+  function $(id) { return document.getElementById(id); }
+  function esc(v) { return typeof escapeHTML === "function" ? escapeHTML(v == null ? "" : v) : String(v == null ? "" : v); }
+  function val(id) { var el = $(id); return el ? String(el.value || "").trim() : ""; }
+  function setVal(id, v) { var el = $(id); if (el) el.value = v == null ? "" : v; }
+  function money(n) { return "R$ " + Number(n || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 }); }
+  function hojeSP() {
+    try { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+    catch (e) { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  }
+  function fmtData(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? m[3] + "/" + m[2] + "/" + m[1] : ""; }
+  function fimDoDia(iso) { var t = Date.parse(String(iso || "") + "T23:59:59-03:00"); return isNaN(t) ? 0 : t; }
+  function kindOf(ad) {
+    if (!ad) return "";
+    if (ad.diaADia && KINDS[ad.diaADia.kind]) return ad.diaADia.kind;
+    for (var k in KINDS) if (KINDS[k].cat === ad.category) return k;
+    return "";
+  }
+  window.portalDiaKindOf = kindOf;
+
+  /* ---------- Aniversario: so dia e mes, ano nunca guardado ---------- */
+  window.portalBirthdayFromDate = function (raw) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(raw || "").trim());
+    if (!m) return null;
+    var ano = Number(m[1]), mes = Number(m[2]), dia = Number(m[3]);
+    var d = new Date(Date.UTC(ano, mes - 1, dia));
+    if (d.getUTCFullYear() !== ano || d.getUTCMonth() !== mes - 1 || d.getUTCDate() !== dia) return null;
+    var hoje = hojeSP().split("-").map(Number);
+    if (ano > hoje[0] || (ano === hoje[0] && (mes > hoje[1] || (mes === hoje[1] && dia > hoje[2])))) return null;
+    var idade = hoje[0] - ano - ((mes > hoje[1] || (mes === hoje[1] && dia > hoje[2])) ? 1 : 0);
+    return { dayMonth: m[2] + "-" + m[3], adult: idade >= 18 };
+  };
+
+  /* ---------- Busca rapida + aberto agora ---------- */
+  function scrollToId(id) { var el = $(id); if (el) el.scrollIntoView({ behavior: "smooth" }); }
+  function setSearch(term) {
+    var h = $("hero-search-input"), f = $("filter-ad-search"), c = $("company-filter-search");
+    if (h) h.value = term; if (f) f.value = term; if (c) c.value = term;
+  }
+  window.portalQuickSearch = function (kind) {
+    document.querySelectorAll("[data-quick]").forEach(function (b) {
+      var on = b.getAttribute("data-quick") === kind;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.classList.toggle("bg-terracotta-500", on);
+      b.classList.toggle("text-white", on);
+      b.classList.toggle("bg-white", !on);
+    });
+    if (kind === "salao") {
+      setSearch("");
+      var catSel = $("company-filter-category");
+      if (catSel) catSel.value = "Cabeleireiros e barbeiros";
+      var ft = $("company-free-today-only"); if (ft) ft.checked = true;
+      if (typeof renderDirectorySection === "function") renderDirectorySection();
+      scrollToId("guia-turismo");
+      return;
+    }
+    if (["pizza", "farmacia", "entrega", "conserto", "bolo", "frete"].indexOf(kind) >= 0) {
+      setSearch({ pizza: "pizza", farmacia: "farmácia", entrega: "entrega", conserto: "conserto", bolo: "bolo", frete: "frete" }[kind]);
+      if (typeof renderAdsSection === "function") renderAdsSection();
+      if (typeof renderDirectorySection === "function") renderDirectorySection();
+      if (typeof renderFoodSection === "function") renderFoodSection();
+      scrollToId(kind === "pizza" || kind === "bolo" ? "onde-comer" : "guia-turismo");
+      return;
+    }
+    setSearch("");
+    if (kind === "taxi") {
+      if (typeof renderMobilityAndEmergency === "function") renderMobilityAndEmergency();
+      scrollToId("mobilidade-socorro");
+    } else if (kind === "emprego") {
+      if (window.selectCategoryFilter) selectCategoryFilter("Empregos e vagas");
+      scrollToId("categorias-classificados");
+    } else if (kind === "aluguel") {
+      if (window.portalRenderRentals) portalRenderRentals();
+      scrollToId("alugar-imovel");
+    }
+  };
+  window.portalQuickOpenNow = function (ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var chk = $("food-open-now-only");
+    if (chk) chk.checked = true;
+    if (typeof renderFoodSection === "function") renderFoodSection();
+    scrollToId("onde-comer");
+    return false;
+  };
+
+  /* ---------- Livre hoje (prestador que ja existe) ---------- */
+  window.portalFreeTodayOnly = function () { var c = $("company-free-today-only"); return Boolean(c && c.checked); };
+  window.portalIsFreeToday = function (rec) {
+    var cp = (rec && rec.companyProfile) || {};
+    return cp.freeTodayDate === hojeSP();
+  };
+  window.portalFreeTodayBadge = function (rec) {
+    var mine = state.currentParticipant && rec && rec.participantId === state.currentParticipant.id;
+    var livre = window.portalIsFreeToday(rec);
+    var html = ((rec.companyProfile || {}).deliversRoca ? '<p class="text-[11px] font-extrabold text-emerald-700">🚜 Entrega na roça' + ((rec.companyProfile || {}).rocaWhere ? ': ' + esc((rec.companyProfile || {}).rocaWhere) : '') + '</p>' : "") + (livre ? '<p class="text-[11px] font-extrabold text-emerald-700">🟢 Livre hoje</p>' : "");
+    if (mine) html += '<button type="button" onclick="portalToggleFreeToday()" class="px-3 py-1.5 rounded-xl ' +
+      (livre ? "bg-emerald-600 text-white" : "bg-white border-2 border-emerald-600 text-emerald-700") +
+      ' text-xs font-extrabold">' + (livre ? "Estou livre hoje ✓ (toque pra tirar)" : "Estou livre hoje") + "</button>";
+    return html ? '<div class="flex flex-wrap items-center gap-2">' + html + "</div>" : "";
+  };
+  window.portalToggleFreeToday = function () {
+    var p = state.currentParticipant;
+    if (!p) { showToast("Entre na sua conta de prestador para marcar.", "error"); return; }
+    if (!p.companyProfile) p.companyProfile = {};
+    var hoje = hojeSP();
+    p.companyProfile.freeTodayDate = p.companyProfile.freeTodayDate === hoje ? "" : hoje;
+    p.updatedAt = Date.now();
+    saveState();
+    if (window.syncParticipantRecord) syncParticipantRecord(p);
+    if (window.syncCompanyProfile) syncCompanyProfile(p);
+    var rec = (window.portalCompanyProfilesAll || []).find(function (c) { return c.participantId === p.id; });
+    if (rec) {
+      if (!rec.companyProfile) rec.companyProfile = {};
+      rec.companyProfile.freeTodayDate = p.companyProfile.freeTodayDate;
+      rec.updatedAt = Date.now();
+      if (typeof supabaseAds === "function") supabaseAds("POST", { id: rec.id, data: Object.assign({ _type: "company_profile" }, rec) });
+    }
+    if (typeof renderDirectorySection === "function") renderDirectorySection();
+    showToast(p.companyProfile.freeTodayDate ? "Marcado: você está livre hoje. Amanhã sai sozinho." : "Tirado o livre hoje.");
+  };
+
+  /* ---------- Perfil em luto: so admin, a pedido da familia ---------- */
+  window.portalAdminToggleLuto = function (id) {
+    if (!state.isAdmin) { showToast("Só a administração marca perfil em luto.", "error"); return; }
+    var p = (state.participants || []).find(function (u) { return u.id === id; });
+    if (!p) return;
+    var nome = ((p.firstName || "") + " " + (p.lastName || "")).trim() || p.commercialName || "esta pessoa";
+    if (!p.emLuto && !confirm("Marcar o perfil de " + nome + " em luto? Só faça isso depois de pedido da família. O perfil continua no Portal com a faixa Em luto, sai do ranking, o aniversário não aparece e ninguém entra na conta.")) return;
+    if (p.emLuto && !confirm("Tirar o luto do perfil de " + nome + "?")) return;
+    p.emLuto = !p.emLuto;
+    p.emLutoAt = p.emLuto ? Date.now() : 0;
+    if (p.emLuto) p.birthdayOptIn = false;
+    p.updatedAt = Date.now();
+    saveState();
+    if (window.syncParticipantRecord) syncParticipantRecord(p);
+    if (typeof renderAdminCentralModule === "function") renderAdminCentralModule();
+    if (typeof renderPublicRankings === "function") renderPublicRankings();
+    window.portalRenderDiaADia();
+    showToast(p.emLuto ? "Perfil em luto, com respeito à família." : "Luto tirado do perfil.");
+  };
+  function lutoBanner() {
+    return '<div class="bg-charcoal-900 text-white text-center px-4 py-3 text-xs font-bold">🖤 Em luto — este perfil fica aqui em memória, com respeito à família.</div>';
+  }
+  var prevProfile = window.openPublicProfileModal;
+  if (prevProfile) window.openPublicProfileModal = function (pid) {
+    var r = prevProfile(pid);
+    var p = (state.participants || []).find(function (u) { return u.id === pid; });
+    var box = $("public-profile-content");
+    if (p && p.emLuto && box && !box.querySelector("[data-luto]")) {
+      var div = document.createElement("div");
+      div.setAttribute("data-luto", "1");
+      div.innerHTML = lutoBanner();
+      box.insertBefore(div, box.firstChild);
+    }
+    return r;
+  };
+  var prevCompanyProfile = window.portalOpenCompanyProfile;
+  if (prevCompanyProfile) window.portalOpenCompanyProfile = function (id, keep) {
+    var r = prevCompanyProfile(id, keep);
+    var rec = window.portalFindCompanyProfile ? portalFindCompanyProfile(id) : null;
+    var p = rec ? (state.participants || []).find(function (u) { return u.id === rec.participantId; }) : null;
+    var box = $("company-profile-body");
+    if (p && p.emLuto && box && !box.querySelector("[data-luto]")) {
+      var div = document.createElement("div");
+      div.setAttribute("data-luto", "1");
+      div.innerHTML = lutoBanner();
+      box.insertBefore(div, box.firstChild);
+    }
+    return r;
+  };
+
+  /* ---------- Formulario ---------- */
+  var TITLES = {
+    oferta:   ["Publicar oferta", "Produto da oferta *", "Conte a oferta: marca, tamanho, condição... *"],
+    achei:    ["Achei ou perdi", "O que você achou ou perdeu? *", "Conte como é, cor, marca e qualquer detalhe que ajude a reconhecer. *"],
+    carona:   ["Oferecer carona", "Título da carona *", "Conte o ponto de saída, se passa por alguma cidade e o que mais ajudar. *"],
+    farmacia: ["Plantão da farmácia", "Nome da farmácia *", "Endereço e qualquer aviso do plantão. *"],
+    onibus:   ["Linha de ônibus", "Nome da empresa *", "Ponto de saída, paradas e qualquer aviso da linha. *"],
+    aviso:    ["Publicar aviso", "Título do aviso *", "Escreva o aviso com palavras simples. *"],
+    doacao:   ["Doar um item", "O que você quer doar? *", "Conte como está o item e onde a pessoa retira. *"],
+    bicho:    ["Publicar bicho", "Qual bicho é? *", "Conte cor, tamanho, nome se tiver e qualquer detalhe que ajude. *"],
+    curso:    ["Curso ou aula grátis", "Nome do curso ou da aula *", "Conte o que vai aprender e pra quem é. *"],
+    igreja:   ["Cadastrar igreja", "Nome da igreja *", "Endereço e qualquer aviso para quem vai pela primeira vez."],
+    esporte:  ["Jogo, campeonato ou quadra", "Título *", "Conte como vai ser e quem pode participar. *"],
+    estrada:  ["Avisar tempo e estrada", "Título do aviso *", "Conte o que você viu, com palavras simples. É aviso de morador, não oficial. *"]
+  };
+  var previewPhoto = "";
+  function fillCities(sel, selected) {
+    if (!sel) return;
+    var cidades = ((state.settings && state.settings.cities) || []).slice().sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
+    sel.innerHTML = cidades.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("");
+    sel.value = selected && cidades.indexOf(selected) >= 0 ? selected : state.selectedCity;
+  }
+  window.portalDiaCaronaValorSync = function () {
+    var modo = val("dd-carona-valor-modo"), wrap = $("dd-carona-valor-wrap");
+    if (wrap) wrap.classList.toggle("hidden", modo !== "valor");
+  };
+  window.portalDiaPhotoPreview = async function (input) {
+    var files = input && input.files;
+    previewPhoto = "";
+    var box = $("dd-photo-preview");
+    if (!files || !files.length) { if (box) { box.innerHTML = ""; box.classList.add("hidden"); } return; }
+    var data = await readFilesAsCompressedDataURLs(files, 1);
+    if (data[0] && data[0].url) {
+      previewPhoto = data[0].url;
+      if (box) { box.innerHTML = '<img loading="lazy" decoding="async" src="' + esc(previewPhoto) + '" alt="Foto escolhida" class="w-20 h-20 rounded-xl object-cover border border-sand-300" />'; box.classList.remove("hidden"); }
+    }
+  };
+  function empresaOuAdmin() {
+    return state.isAdmin || (state.currentParticipant &&
+      (state.currentParticipant.isCEO || (window.portalIsCompanyAccount && portalIsCompanyAccount(state.currentParticipant))));
+  }
+  window.portalOpenDiaForm = function (kind, editId) {
+    if (!state.currentParticipant && !state.isAdmin) {
+      showToast("Faça seu cadastro ou login para publicar.", "error");
+      if (typeof openParticipantGate === "function") openParticipantGate();
+      return;
+    }
+    if ((kind === "farmacia" || kind === "onibus") && !empresaOuAdmin()) {
+      showToast(kind === "farmacia"
+        ? "Plantão só a própria farmácia ou a administração informa. Entre com a conta da empresa."
+        : "Linha de ônibus só a empresa ou a administração cadastra. Entre com a conta da empresa.", "error");
+      return;
+    }
+    var ad = editId ? (state.ads || []).find(function (a) { return a.id === editId; }) : null;
+    if (ad) kind = kindOf(ad) || kind;
+    if (ad && ad.concludedStatus) { showToast("Isso já foi encerrado e não edita mais. Se quiser, apague a publicação.", "error"); return; }
+    if (ad && !(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId))) {
+      showToast("Só quem publicou ou a administração pode editar.", "error"); return;
+    }
+    var d = (ad && ad.diaADia) || {};
+    var t = TITLES[kind] || TITLES.oferta;
+    setVal("dd-kind", kind);
+    setVal("dd-edit-id", ad ? ad.id : "");
+    $("dia-modal-title").textContent = ad ? "Editar: " + t[0] : t[0];
+    $("dd-title-label").textContent = t[1];
+    $("dd-desc-label").textContent = t[2];
+    $("dd-submit-btn").textContent = ad ? "Salvar alterações" : (kind === "aviso" ? "Enviar aviso pra análise" : "Publicar grátis");
+    ["oferta", "achei", "carona", "farmacia", "onibus", "aviso", "bicho", "curso", "igreja", "esporte", "estrada"].forEach(function (k) {
+      var el = $("dd-fields-" + k); if (el) el.classList.toggle("hidden", k !== kind);
+    });
+    var achei2 = $("dd-fields-achei2"); if (achei2) achei2.classList.toggle("hidden", kind !== "achei");
+    var photoWrap = $("dd-photo-wrap"); if (photoWrap) photoWrap.classList.toggle("hidden", kind === "carona");
+    setVal("dd-title", ad ? ad.title : "");
+    setVal("dd-description", ad ? ad.description : "");
+    setVal("dd-bairro", d.bairro || (ad && ad.authorNeighborhood) || "");
+    var p = state.currentParticipant;
+    setVal("dd-whatsapp", (ad && ad.protectedPhone) || (p ? p.whatsapp || "" : ""));
+    setVal("dd-oferta-preco", d.preco != null ? d.preco : (ad && ad.price ? ad.price : ""));
+    setVal("dd-oferta-dia", d.validade || hojeSP());
+    setVal("dd-achei-tipo", d.tipo || "achei");
+    setVal("dd-achei-onde", d.onde || "");
+    setVal("dd-achei-quando", d.quando || hojeSP());
+    fillCities($("dd-carona-de"), d.de || state.selectedCity);
+    fillCities($("dd-carona-para"), d.para || state.selectedCity);
+    setVal("dd-carona-dia", d.dia || hojeSP());
+    setVal("dd-carona-hora", d.hora || "");
+    setVal("dd-carona-lugares", d.lugares || "");
+    setVal("dd-carona-valor-modo", d.valorModo || "gratis");
+    setVal("dd-carona-valor", d.valor || "");
+    window.portalDiaCaronaValorSync();
+    setVal("dd-farmacia-inicio", d.inicio || "");
+    setVal("dd-farmacia-fim", d.fim || "");
+    fillCities($("dd-onibus-de"), d.de || state.selectedCity);
+    fillCities($("dd-onibus-para"), d.para || state.selectedCity);
+    setVal("dd-onibus-dias", d.dias || "");
+    setVal("dd-onibus-horarios", d.horarios || "");
+    setVal("dd-aviso-validade", d.validade || "");
+    setVal("dd-bicho-tipo", d.tipo || "perdi");
+    setVal("dd-bicho-quando", d.quando || "");
+    setVal("dd-curso-quem", d.quem || "");
+    setVal("dd-curso-onde", d.onde || "cidade");
+    setVal("dd-curso-dia", d.dia || "");
+    setVal("dd-curso-hora", d.hora || "");
+    setVal("dd-curso-vagas", d.vagas || "");
+    var gratis = $("dd-curso-gratis"); if (gratis) gratis.checked = Boolean(ad);
+    setVal("dd-igreja-horarios", d.horarios || "");
+    setVal("dd-esporte-tipo", d.tipo || "jogo");
+    setVal("dd-esporte-lugar", d.lugar || "");
+    setVal("dd-esporte-dia", d.dia || "");
+    setVal("dd-esporte-hora", d.hora || "");
+    setVal("dd-esporte-times", d.times || "");
+    var foto = $("dd-photo"); if (foto) foto.value = "";
+    previewPhoto = "";
+    var box = $("dd-photo-preview");
+    if (box) {
+      box.innerHTML = ad && ad.photos && ad.photos[0]
+        ? '<img loading="lazy" decoding="async" src="' + esc(ad.photos[0]) + '" alt="Foto atual" class="w-20 h-20 rounded-xl object-cover border border-sand-300" />' : "";
+      box.classList.toggle("hidden", !(ad && ad.photos && ad.photos[0]));
+    }
+    closeModal("participant-dashboard-modal");
+    openModal("dia-modal");
+  };
+
+  window.portalSubmitDia = async function (e) {
+    e.preventDefault();
+    if (e.target.dataset.portalPosting) return;
+    e.target.dataset.portalPosting = "1";
+    try { await submitDia(); } finally { delete e.target.dataset.portalPosting; }
+  };
+  async function submitDia() {
+    var p = state.currentParticipant;
+    if (!p && !state.isAdmin) { showToast("Faça seu cadastro ou login para publicar.", "error"); return; }
+    var kind = val("dd-kind") || "oferta";
+    var cfg = KINDS[kind];
+    if (!cfg) return;
+    if ((kind === "farmacia" || kind === "onibus") && !empresaOuAdmin()) {
+      showToast("Isso só a empresa ou a administração publica.", "error"); return;
+    }
+    var editId = val("dd-edit-id");
+    var existing = editId ? (state.ads || []).find(function (a) { return a.id === editId; }) : null;
+    if (existing && existing.concludedStatus) { showToast("Isso já foi encerrado e não edita mais.", "error"); return; }
+    var title = val("dd-title"), description = val("dd-description");
+    var bairro = val("dd-bairro"), whatsapp = val("dd-whatsapp");
+    if (!title) { showToast("Coloque o título.", "error"); $("dd-title").focus(); return; }
+    if (!description && kind !== "igreja") { showToast("Conte mais na descrição.", "error"); $("dd-description").focus(); return; }
+    var zapOpcional = kind === "aviso" || kind === "igreja" || kind === "estrada";
+    if (!zapOpcional && !window.portalValidWhatsApp(whatsapp)) {
+      showToast("Informe o WhatsApp para contato, com DDD, ex.: (38) 99999-9999.", "error"); $("dd-whatsapp").focus(); return;
+    }
+    if (zapOpcional && whatsapp && !window.portalValidWhatsApp(whatsapp)) {
+      showToast("Confira o WhatsApp ou deixe o campo vazio.", "error"); $("dd-whatsapp").focus(); return;
+    }
+    var d = { kind: kind, bairro: bairro };
+    var city = state.selectedCity, serviceCities = [], price = 0, priceMode = "Grátis";
+    var expiresAt = Date.now() + 30 * 864e5;
+    if (kind === "oferta") {
+      d.preco = val("dd-oferta-preco") === "" ? null : Number(val("dd-oferta-preco"));
+      d.validade = val("dd-oferta-dia");
+      if (!d.validade) { showToast("Informe a validade da oferta.", "error"); return; }
+      if (d.validade < hojeSP()) { showToast("A validade já passou. Escolha um dia de hoje em diante.", "error"); return; }
+      price = d.preco || 0; priceMode = d.preco ? "Preço fixo" : "A combinar";
+      expiresAt = fimDoDia(d.validade);
+    } else if (kind === "achei") {
+      d.tipo = val("dd-achei-tipo") || "achei";
+      d.onde = val("dd-achei-onde"); d.quando = val("dd-achei-quando");
+      if (!d.onde) { showToast("Informe onde foi, bairro ou lugar.", "error"); return; }
+      if (!d.quando) { showToast("Informe quando foi.", "error"); return; }
+    } else if (kind === "carona") {
+      d.de = val("dd-carona-de"); d.para = val("dd-carona-para");
+      d.dia = val("dd-carona-dia"); d.hora = val("dd-carona-hora");
+      d.lugares = Number(val("dd-carona-lugares") || 0);
+      d.valorModo = val("dd-carona-valor-modo") || "gratis";
+      d.valor = d.valorModo === "valor" ? Number(val("dd-carona-valor") || 0) : 0;
+      if (!d.de || !d.para) { showToast("Informe de onde sai e para onde vai.", "error"); return; }
+      if (d.de === d.para) { showToast("A carona é entre cidades: saída e chegada precisam ser diferentes.", "error"); return; }
+      if (!d.dia || !d.hora) { showToast("Informe o dia e a hora que sai.", "error"); return; }
+      if (d.dia < hojeSP()) { showToast("O dia já passou. Escolha um dia de hoje em diante.", "error"); return; }
+      if (!(d.lugares >= 1)) { showToast("Informe quantos lugares livres tem.", "error"); return; }
+      if (d.valorModo === "valor" && !(d.valor > 0)) { showToast("Informe o valor por pessoa ou escolha grátis/a combinar.", "error"); return; }
+      city = d.de; serviceCities = [d.para];
+      price = d.valor || 0; priceMode = d.valorModo === "valor" ? "Preço fixo" : d.valorModo === "gratis" ? "Grátis" : "A combinar";
+      expiresAt = fimDoDia(d.dia);
+    } else if (kind === "farmacia") {
+      d.inicio = val("dd-farmacia-inicio"); d.fim = val("dd-farmacia-fim");
+      if (!d.inicio || !d.fim) { showToast("Informe quando o plantão começa e termina.", "error"); return; }
+      if (Date.parse(d.fim) <= Date.parse(d.inicio)) { showToast("O fim do plantão precisa ser depois do começo.", "error"); return; }
+      expiresAt = Date.parse(d.fim);
+    } else if (kind === "onibus") {
+      d.de = val("dd-onibus-de"); d.para = val("dd-onibus-para");
+      d.dias = val("dd-onibus-dias"); d.horarios = val("dd-onibus-horarios");
+      if (!d.de || !d.para || d.de === d.para) { showToast("Informe a cidade de saída e a de chegada, diferentes.", "error"); return; }
+      if (!d.dias || !d.horarios) { showToast("Informe os dias e os horários do ônibus.", "error"); return; }
+      city = d.de; serviceCities = [d.para];
+    } else if (kind === "aviso") {
+      d.validade = val("dd-aviso-validade");
+      if (!d.validade) { showToast("Informe até quando o aviso vale.", "error"); return; }
+      if (d.validade < hojeSP()) { showToast("A validade já passou. Escolha um dia de hoje em diante.", "error"); return; }
+      if (fimDoDia(d.validade) > Date.now() + 31 * 864e5) { showToast("O aviso vale no máximo 30 dias.", "error"); return; }
+      expiresAt = fimDoDia(d.validade);
+    } else if (kind === "bicho") {
+      d.tipo = val("dd-bicho-tipo") || "perdi";
+      d.quando = val("dd-bicho-quando");
+      if (d.tipo !== "adocao" && !d.quando) { showToast("Informe quando perdeu ou achou o bicho.", "error"); return; }
+    } else if (kind === "curso") {
+      d.quem = val("dd-curso-quem"); d.onde = val("dd-curso-onde") || "cidade";
+      d.dia = val("dd-curso-dia"); d.hora = val("dd-curso-hora");
+      d.vagas = val("dd-curso-vagas") === "" ? null : Number(val("dd-curso-vagas"));
+      if (!d.quem) { showToast("Informe quem dá o curso.", "error"); return; }
+      if (!d.dia || !d.hora) { showToast("Informe o dia e a hora do curso.", "error"); return; }
+      if (d.dia < hojeSP()) { showToast("O dia já passou. Escolha um dia de hoje em diante.", "error"); return; }
+      if (!($("dd-curso-gratis") && $("dd-curso-gratis").checked)) {
+        showToast("Aqui só entra curso grátis de verdade. Marque a confirmação se for grátis.", "error"); return;
+      }
+      expiresAt = fimDoDia(d.dia);
+    } else if (kind === "igreja") {
+      d.horarios = val("dd-igreja-horarios");
+      if (!d.horarios) { showToast("Informe os dias e horários de missa ou culto.", "error"); return; }
+    } else if (kind === "estrada") {
+      d.tipo = val("dd-estrada-tipo") || "chuva";
+      d.onde = val("dd-estrada-onde");
+      d.horas = Number(val("dd-estrada-horas") || 3);
+      if (!d.onde) { showToast("Informe onde é: lugar, trecho ou comunidade.", "error"); return; }
+      if ([3, 6, 12, 24].indexOf(d.horas) < 0) d.horas = 3;
+      expiresAt = Date.now() + d.horas * 3600e3;
+    } else if (kind === "esporte") {
+      d.tipo = val("dd-esporte-tipo") || "jogo";
+      d.lugar = val("dd-esporte-lugar"); d.dia = val("dd-esporte-dia"); d.hora = val("dd-esporte-hora");
+      d.times = val("dd-esporte-times");
+      if (!d.lugar) { showToast("Informe o lugar.", "error"); return; }
+      if (!d.dia || !d.hora) { showToast("Informe o dia e a hora.", "error"); return; }
+      if (d.dia < hojeSP()) { showToast("O dia já passou. Escolha um dia de hoje em diante.", "error"); return; }
+      if (d.tipo !== "quadra" && !d.times) { showToast("Informe os times do jogo ou campeonato.", "error"); return; }
+      expiresAt = fimDoDia(d.dia);
+    }
+    var photos = previewPhoto ? [previewPhoto] : [];
+    if (!photos.length && existing && existing.photos && existing.photos.length) photos = existing.photos.slice();
+    var authorId = p ? p.id : "admin";
+    var authorName = p ? (p.commercialName || ((p.firstName || "") + " " + (p.lastName || "")).trim()) : "Administração do Portal";
+    if (!existing) {
+      var dup = (state.ads || []).find(function (a) {
+        return a.authorId === authorId && kindOf(a) === kind && !a.concludedStatus &&
+          !(typeof isAdExpired === "function" && isAdExpired(a)) &&
+          normalizeSearchText(a.title) === normalizeSearchText(title);
+      });
+      if (dup) { showToast("Você já tem uma publicação ativa com esse título aqui. Edite a que já existe.", "error"); return; }
+    }
+    var specific = {};
+    if (bairro) specific["Bairro"] = bairro;
+    var status = kind === "aviso" && !state.isAdmin && !(p && p.isCEO) ? "pendente" : "aprovado";
+    if (existing) {
+      if (!(state.isAdmin || existing.authorId === authorId)) { showToast("Só quem publicou ou a administração pode editar.", "error"); return; }
+      Object.assign(existing, {
+        title: title, description: description, price: price, priceMode: priceMode,
+        condition: "Não aplicável", city: city, originCity: city,
+        serviceCities: serviceCities, reachAuthorized: serviceCities.length > 0,
+        authorName: authorName, authorNeighborhood: bairro, protectedPhone: whatsapp,
+        diaADia: d, specificFields: specific,
+        specificInfo: typeof composeSpecificInfo === "function" ? composeSpecificInfo(specific, "") : "",
+        photos: photos, expiresAt: expiresAt, duration: "30",
+        status: kind === "aviso" && !state.isAdmin ? "pendente" : existing.status,
+        updatedAt: Date.now()
+      });
+      if (window.portalAdHistory) portalAdHistory(existing, "Editado");
+      if (typeof syncAdToSupabase === "function") syncAdToSupabase(existing);
+      saveState(); closeModal("dia-modal"); window.portalRenderDiaADia();
+      showToast(kind === "aviso" && !state.isAdmin ? "Aviso editado e enviado pra análise de novo." : "Publicação atualizada!");
+      return;
+    }
+    var ad = {
+      id: "ad-" + Date.now(), authorId: authorId, authorName: authorName,
+      authorNeighborhood: bairro, authorAvatarUrl: p ? p.avatarUrl || "" : "",
+      protectedPhone: whatsapp, city: city, originCity: city,
+      serviceCities: serviceCities, reachAuthorized: serviceCities.length > 0,
+      category: cfg.cat, title: title, description: description,
+      priceMode: priceMode, price: price, condition: "Não aplicável",
+      specificFields: specific,
+      specificInfo: typeof composeSpecificInfo === "function" ? composeSpecificInfo(specific, "") : "",
+      diaADia: d, duration: "30", expiresAt: expiresAt,
+      videoUrl: "", photos: photos, views: 0, likes: [], comments: [],
+      status: status, creditsPaid: 0, paymentStatus: "isento",
+      history: [{ at: Date.now(), action: status === "pendente" ? "Enviado pra análise" : "Publicado", by: authorName }],
+      createdAt: Date.now()
+    };
+    state.ads.unshift(ad);
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    if (p && status === "aprovado" && typeof awardLegitimateXP === "function" && state.settings.xpRules)
+      awardLegitimateXP(p, state.settings.xpRules.approvedAd, "Publicação aprovada");
+    saveState();
+    if (p && window.syncParticipantRecord) syncParticipantRecord(p);
+    closeModal("dia-modal"); window.portalRenderDiaADia();
+    showToast(status === "pendente"
+      ? "Aviso enviado! Ele aparece no Quadro depois que a administração aprovar."
+      : "Publicado grátis em " + city + "!");
+  }
+
+  window.portalDiaContact = function (id) {
+    if (!state.currentParticipant) {
+      showToast("Faça seu cadastro ou login antes de chamar no WhatsApp.", "error");
+      if (typeof openParticipantGate === "function") openParticipantGate();
+      return;
+    }
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad) return;
+    var owner = (state.participants || []).find(function (x) { return x.id === ad.authorId; });
+    var phone = String((owner && owner.whatsapp) || ad.protectedPhone || "").replace(/\D/g, "");
+    if (!phone) { showToast("Contato indisponível no momento.", "error"); return; }
+    if (!phone.startsWith("55")) phone = "55" + phone;
+    var kind = kindOf(ad);
+    var msg = "Olá! Vim pelo Portal BR-367. Vi \"" + ad.title + "\" em " + (ad.city || "") + ".";
+    if (kind === "carona") msg = "Olá! Vim pelo Portal BR-367. Vi sua carona de " + ad.diaADia.de + " para " + ad.diaADia.para + " e quero combinar.";
+    if (kind === "curso") msg = "Olá! Vim pelo Portal BR-367. Quero me inscrever no curso grátis \"" + ad.title + "\".";
+    if (kind === "doacao") msg = "Olá! Vim pelo Portal BR-367. Vi sua doação \"" + ad.title + "\" e tenho interesse.";
+    try { pushNotification("Novo interessado", "Interesse em \"" + ad.title + "\"", state.currentParticipant.firstName + " chamou no WhatsApp.", ad.authorId); } catch (e) {}
+    window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  };
+  window.portalDiaConclude = function (id) {
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad) return;
+    if (!(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId))) {
+      showToast("Só quem publicou ou a administração pode fazer isso.", "error"); return;
+    }
+    var cfg = KINDS[kindOf(ad)];
+    if (!confirm("Marcar \"" + ad.title + "\" como " + cfg.done.toLowerCase() + "?")) return;
+    ad.concludedStatus = cfg.done;
+    if (window.portalAdHistory) portalAdHistory(ad, "Concluído como " + cfg.done);
+    saveState();
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    window.portalRenderDiaADia();
+    showToast("Marcado como " + cfg.done.toLowerCase() + ".");
+  };
+
+  /* ---------- Lista ---------- */
+  function detalhes(ad) {
+    var d = ad.diaADia || {}, kind = kindOf(ad), out = [];
+    if (kind === "oferta") {
+      out.push(d.validade === hojeSP() ? "Só hoje" : "Vale até " + fmtData(d.validade));
+    } else if (kind === "achei") {
+      out.push(d.tipo === "perdi" ? "Perdi" : "Achei");
+      if (d.onde) out.push("Onde: " + d.onde);
+      if (d.quando) out.push("Quando: " + fmtData(d.quando));
+    } else if (kind === "carona") {
+      out.push(d.de + " → " + d.para);
+      out.push(fmtData(d.dia) + " às " + d.hora);
+      out.push(d.lugares + " lugar(es) livre(s)");
+      out.push(d.valorModo === "gratis" ? "Grátis" : d.valorModo === "valor" ? money(d.valor) + " por pessoa" : "Valor a combinar");
+    } else if (kind === "farmacia") {
+      out.push("De plantão agora");
+      out.push("Até " + new Date(Date.parse(d.fim)).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }));
+    } else if (kind === "onibus") {
+      out.push(d.de + " → " + d.para);
+      out.push("Dias: " + d.dias);
+      out.push("Horários: " + d.horarios);
+    } else if (kind === "aviso") {
+      out.push("Vale até " + fmtData(d.validade));
+    } else if (kind === "bicho") {
+      out.push(d.tipo === "perdi" ? "Perdi meu bicho" : d.tipo === "achei" ? "Achei um bicho" : "Adoção, sem venda");
+      if (d.quando) out.push("Quando: " + fmtData(d.quando));
+    } else if (kind === "curso") {
+      out.push("Grátis");
+      out.push("Quem dá: " + d.quem);
+      out.push(d.onde === "online" ? "Pela internet" : "Na cidade");
+      out.push(fmtData(d.dia) + " às " + d.hora);
+      if (d.vagas) out.push(d.vagas + " vaga(s)");
+    } else if (kind === "igreja") {
+      out.push(d.horarios);
+    } else if (kind === "estrada") {
+      out.push(d.tipo === "chuva" ? "Chuva forte" : d.tipo === "rio" ? "Rio cheio" : d.tipo === "estrada" ? "Estrada ruim ou interditada" : "Aviso do tempo");
+      out.push("Onde: " + d.onde);
+      out.push("Aviso de morador, não oficial");
+    } else if (kind === "esporte") {
+      out.push(d.tipo === "jogo" ? "Jogo do bairro" : d.tipo === "campeonato" ? "Campeonato" : "Quadra livre");
+      if (d.times) out.push(d.times);
+      out.push("Lugar: " + d.lugar);
+      out.push(fmtData(d.dia) + " às " + d.hora);
+    }
+    return out;
+  }
+  function precoTexto(ad) {
+    var kind = kindOf(ad), d = ad.diaADia || {};
+    if (kind === "oferta") return d.preco ? money(d.preco) : "Preço a combinar";
+    if (kind === "carona") return d.valorModo === "gratis" ? "Grátis" : d.valorModo === "valor" ? money(d.valor) : "A combinar";
+    if (kind === "doacao" || kind === "curso") return "Grátis";
+    return "";
+  }
+  function visivel(ad, kind) {
+    var d = ad.diaADia || {};
+    if (ad.paused) return false;
+    if (typeof isAdExpired === "function" && isAdExpired(ad)) return false;
+    var mine = state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId);
+    if (ad.status !== "aprovado" && !(kind === "aviso" && mine && ad.status === "pendente")) return false;
+    if (ad.concludedStatus) {
+      if (kind === "doacao" || kind === "bicho") return false;
+      if (!mine && kind !== "oferta") return false;
+    }
+    if (!(window.portalItemInSelectedCity && portalItemInSelectedCity(ad))) return false;
+    if (kind === "oferta" && d.validade && d.validade < hojeSP()) return false;
+    if (kind === "carona" && d.dia && d.dia < hojeSP()) return false;
+    if (kind === "curso" && d.dia && d.dia < hojeSP()) return false;
+    if (kind === "esporte" && d.dia && d.dia < hojeSP()) return false;
+    if (kind === "farmacia") {
+      var agora = Date.now();
+      if (!(Date.parse(d.inicio) <= agora && agora <= Date.parse(d.fim))) return false;
+    }
+    return true;
+  }
+  function card(ad) {
+    var kind = kindOf(ad), cfg = KINDS[kind], d = ad.diaADia || {};
+    var mine = state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId);
+    var foto = ad.photos && ad.photos[0];
+    var preco = precoTexto(ad);
+    var publicado = ad.createdAt ? new Date(Number(ad.createdAt)).toLocaleDateString("pt-BR") : "";
+    return '<article id="dia-card-' + ad.id + '" class="bg-white border border-sand-300 rounded-3xl overflow-hidden shadow-sm flex flex-col justify-between">'
+      + "<div>"
+      + (foto ? '<div class="relative h-40 bg-sand-200"><img loading="lazy" decoding="async" src="' + esc(foto) + '" alt="' + esc(ad.title) + '" class="w-full h-full object-cover" />'
+              + '<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-charcoal-900/85 text-white text-[10px] font-bold">' + esc(cfg.badge) + "</span></div>"
+              : '<div class="px-4 pt-4"><span class="px-2.5 py-1 rounded-full bg-charcoal-900 text-white text-[10px] font-bold">' + esc(cfg.badge) + "</span></div>")
+      + '<div class="p-4 space-y-2">'
+      + (preco ? '<p class="font-display font-extrabold text-lg text-terracotta-600">' + esc(preco) + "</p>" : "")
+      + '<h4 class="font-display font-bold text-base text-charcoal-900 break-words leading-snug">' + esc(ad.title) + "</h4>"
+      + (ad.status === "pendente" ? '<p class="text-[11px] font-extrabold text-amber-700">Em análise: só você e a administração veem por enquanto.</p>' : "")
+      + (ad.concludedStatus ? '<p class="text-[11px] font-extrabold text-red-700">' + esc(ad.concludedStatus.toUpperCase()) + "</p>" : "")
+      + '<p class="text-xs text-charcoal-800/80 break-words leading-relaxed">' + esc(ad.description || "") + "</p>"
+      + '<div class="flex flex-wrap gap-1.5 text-[10px] font-bold">'
+      + detalhes(ad).map(function (x) { return '<span class="px-2 py-0.5 rounded bg-sand-100">' + esc(x) + "</span>"; }).join("")
+      + "</div>"
+      + '<p class="text-[11px] text-charcoal-800/75">📍 ' + esc(ad.city || "") + (d.bairro ? " • " + esc(d.bairro) : "") + "</p>"
+      + '<p class="text-[11px] text-charcoal-800/60">Publicou: ' + esc(ad.authorName || "") + (publicado ? " • " + esc(publicado) : "") + "</p>"
+      + "</div></div>"
+      + '<div class="p-4 pt-0 space-y-3">'
+      + (ad.protectedPhone && !ad.concludedStatus
+          ? '<button type="button" onclick="portalDiaContact(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"><i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp</button>' : "")
+      + '<div class="flex items-center justify-between gap-2 flex-wrap text-xs pt-1 border-t border-sand-100">'
+      + '<button type="button" onclick="sharePortalAd(\'' + ad.id + '\')" class="font-bold text-charcoal-800 hover:text-terracotta-600"><i class="fa-solid fa-share-nodes mr-1"></i>Compartilhar</button>'
+      + '<button type="button" onclick="reportAdContent(\'' + ad.id + '\')" class="text-[11px] text-red-700 hover:underline font-semibold"><i class="fa-solid fa-flag mr-1"></i>Denunciar publicação</button>'
+      + (mine
+          ? (ad.concludedStatus ? "" : '<button type="button" onclick="portalOpenDiaForm(\'' + kind + '\',\'' + ad.id + '\')" class="text-[11px] text-charcoal-900 font-bold hover:underline"><i class="fa-solid fa-pen mr-1"></i>Editar</button>')
+          + (ad.concludedStatus ? "" : '<button type="button" onclick="renewMyAd(\'' + ad.id + '\')" class="text-[11px] text-terracotta-700 font-bold hover:underline">Renovar grátis</button>')
+          + (ad.concludedStatus ? "" : '<button type="button" onclick="portalDiaConclude(\'' + ad.id + '\')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>' + esc(cfg.doneBtn) + "</button>")
+          + '<button type="button" onclick="deleteMyAd(\'' + ad.id + '\')" class="text-[11px] text-red-700 font-bold hover:underline"><i class="fa-solid fa-trash mr-1"></i>Apagar publicação</button>'
+          : "")
+      + "</div></div></article>";
+  }
+  var VAZIO = {
+    oferta: "Nenhuma oferta valendo em <strong>{cidade}</strong> agora. Supermercado, mercado e loja podem publicar a oferta da semana aqui, grátis.",
+    achei: "Ninguém publicou achei ou perdi em <strong>{cidade}</strong> ainda.",
+    carona: "Nenhuma carona saindo ou chegando em <strong>{cidade}</strong> agora.",
+    farmacia: "Nenhuma farmácia informou plantão agora em <strong>{cidade}</strong>. Se precisar, ligue pra farmácia antes de sair de casa.",
+    onibus: "Nenhuma linha de ônibus cadastrada pra <strong>{cidade}</strong> ainda. A empresa pode cadastrar aqui, grátis.",
+    aviso: "Nenhum aviso no quadro de <strong>{cidade}</strong> agora.",
+    doacao: "Nenhuma doação em <strong>{cidade}</strong> agora.",
+    bicho: "Nenhum aviso de bicho em <strong>{cidade}</strong> agora.",
+    curso: "Nenhum curso grátis em <strong>{cidade}</strong> agora.",
+    igreja: "Nenhuma igreja cadastrada em <strong>{cidade}</strong> ainda. A própria igreja pode cadastrar os horários aqui, grátis.",
+    esporte: "Nenhum jogo, campeonato ou quadra livre em <strong>{cidade}</strong> agora.",
+    estrada: "Nenhum aviso de tempo e estrada em <strong>{cidade}</strong> agora."
+  };
+  function fillDestino(id) {
+    var sel = $(id);
+    if (!sel || sel.options.length > 1) return;
+    var cidades = ((state.settings && state.settings.cities) || []).slice().sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
+    sel.innerHTML = '<option value="ALL">Vai para: todas as cidades</option>' +
+      cidades.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("");
+  }
+  window.portalRenderDiaADia = function () {
+    fillDestino("dia-filter-carona-destino");
+    fillDestino("dia-filter-onibus-destino");
+    Object.keys(KINDS).forEach(function (kind) {
+      var grid = $("dia-grid-" + kind);
+      if (!grid) return;
+      var busca = normalizeSearchText(val("dia-search-" + kind));
+      var list = (state.ads || []).filter(function (a) {
+        if (kindOf(a) !== kind || !visivel(a, kind)) return false;
+        var d = a.diaADia || {};
+        if (kind === "achei") { var f = val("dia-filter-achei"); if (f && f !== "ALL" && d.tipo !== f) return false; }
+        if (kind === "bicho") { var fb = val("dia-filter-bicho"); if (fb && fb !== "ALL" && d.tipo !== fb) return false; }
+        if (kind === "esporte") { var fe = val("dia-filter-esporte"); if (fe && fe !== "ALL" && d.tipo !== fe) return false; }
+        if (kind === "carona") { var fc = val("dia-filter-carona-destino"); if (fc && fc !== "ALL" && d.para !== fc) return false; }
+        if (kind === "onibus") { var fo = val("dia-filter-onibus-destino"); if (fo && fo !== "ALL" && d.para !== fo) return false; }
+        if (busca && !normalizeSearchText([a.title, a.description, a.city, a.authorName,
+            Object.values(d).join(" ")].join(" ")).includes(busca)) return false;
+        return true;
+      });
+      list.sort(function (a, b) {
+        var da = a.diaADia || {}, db = b.diaADia || {};
+        if (kind === "carona" || kind === "curso" || kind === "esporte")
+          return String(da.dia || "").localeCompare(String(db.dia || "")) ||
+                 String(da.hora || "").localeCompare(String(db.hora || ""));
+        if (kind === "oferta") return String(da.validade || "").localeCompare(String(db.validade || ""));
+        return Number(b.createdAt || 0) - Number(a.createdAt || 0);
+      });
+      grid.innerHTML = list.length ? list.map(card).join("")
+        : '<div class="col-span-full bg-sand-50 border border-sand-200 rounded-3xl p-6 text-center text-xs text-charcoal-800/75">' +
+          VAZIO[kind].replace("{cidade}", esc(state.selectedCity)) + "</div>";
+    });
+    renderAniversariantes();
+  };
+
+  /* ---------- Aniversariantes do dia ---------- */
+  var remoteBirthdays = null;
+  function birthdayPeople() {
+    var byId = {};
+    (state.participants || []).forEach(function (p) { if (p && p.id) byId[p.id] = p; });
+    (remoteBirthdays || []).forEach(function (p) { if (p && p.id && !byId[p.id]) byId[p.id] = p; });
+    return Object.keys(byId).map(function (id) { return byId[id]; });
+  }
+  function renderAniversariantes() {
+    var grid = $("dia-grid-aniversario");
+    if (!grid) return;
+    var hoje = hojeSP().slice(5);
+    var list = birthdayPeople().filter(function (p) {
+      return p.birthdayOptIn && p.birthdayAdult && p.birthdayDayMonth === hoje &&
+        !p.isCEO && p.role !== "ceo_equipe" && !p.emLuto && !p.deactivated &&
+        p.status !== "suspenso" && p.status !== "desativado" &&
+        normalizeCity(p.originCity || p.city) === normalizeCity(state.selectedCity);
+    });
+    grid.innerHTML = list.length ? list.map(function (p) {
+      var nome = ((p.firstName || "") + " " + (p.lastName || "")).trim() || p.commercialName || "Aniversariante";
+      return '<article class="bg-white border border-sand-300 rounded-3xl p-4 shadow-sm flex items-center gap-3">'
+        + window.portalAvatarHTML(nome, p.avatarUrl, "w-12 h-12 text-sm")
+        + '<div><h4 class="font-display font-bold text-sm text-charcoal-900">' + esc(nome) + "</h4>"
+        + '<p class="text-[11px] text-charcoal-800/75">🎂 Faz aniversário hoje em ' + esc(p.originCity || p.city) + ". Parabéns!</p></div></article>";
+    }).join("")
+      : '<div class="col-span-full bg-sand-50 border border-sand-200 rounded-3xl p-6 text-center text-xs text-charcoal-800/75">Ninguém que escolheu aparecer faz aniversário hoje em <strong>' +
+        esc(state.selectedCity) + "</strong>. Quem quiser, marca a caixinha no cadastro ou em Minha Conta.</div>";
+  }
+  function loadBirthdays() {
+    if (!window.portalRemoteParticipants) return;
+    window.portalRemoteParticipants().then(function (rows) {
+      remoteBirthdays = (rows || []).map(function (p) {
+        return { id: p.id, firstName: p.firstName, lastName: p.lastName, commercialName: p.commercialName,
+          username: p.username, city: p.city, originCity: p.originCity, avatarUrl: p.avatarUrl,
+          birthdayDayMonth: p.birthdayDayMonth, birthdayOptIn: p.birthdayOptIn, birthdayAdult: p.birthdayAdult,
+          isCEO: p.isCEO, role: p.role, emLuto: p.emLuto, deactivated: p.deactivated, status: p.status };
+      });
+      renderAniversariantes();
+    }).catch(function () {});
+  }
+
+  /* ---------- Ligacoes com o que ja existe ---------- */
+  var prevEdit = window.editMyAd;
+  if (prevEdit) window.editMyAd = function (id) {
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    var kind = kindOf(ad);
+    if (kind) { window.portalOpenDiaForm(kind, id); return; }
+    return prevEdit(id);
+  };
+  ["deleteMyAd", "renewMyAd"].forEach(function (nome) {
+    var prev = window[nome];
+    if (!prev) return;
+    window[nome] = function (id) { var r = prev(id); window.portalRenderDiaADia(); return r; };
+  });
+  var prevRenderAds = window.renderAdsSection;
+  if (typeof prevRenderAds === "function") window.renderAdsSection = function () {
+    var r = prevRenderAds(); window.portalRenderDiaADia(); return r;
+  };
+  var prevRenderCats = window.renderCategoriesAndAds;
+  if (typeof prevRenderCats === "function") {
+    var origCats = prevRenderCats;
+    renderCategoriesAndAds = function () { var r = origCats(); window.portalRenderDiaADia(); return r; };
+  }
+  var prevAdminStatus = window.adminSetAdStatus;
+  if (prevAdminStatus) window.adminSetAdStatus = function (id, status) {
+    var r = prevAdminStatus(id, status); window.portalRenderDiaADia(); return r;
+  };
+  try { window.portalRenderDiaADia(); } catch (e) {}
+  loadBirthdays();
+  setInterval(function () { try { window.portalRenderDiaADia(); } catch (e) {} }, 5 * 60 * 1000);
+})();
+</script>
+
 </body>
 </html>
