@@ -24628,5 +24628,59 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   })();
   </script>
 
+
+  <script>
+  /* CEO-SEGUIR-19-12
+     Um toque em Seguir (cidade/perfil, inclusive em Minha
+     Conta e na conta CEO/Equipe) segue E marca o sininho na
+     hora, pedindo a permissao do aparelho. Antes o primeiro
+     toque so criava o seguir sem sininho e dependia do
+     convite; sem convite, o botao parecia morto e o Testar
+     notificacao barrava a Adellia na conta CEO. */
+  (function () {
+    if (window.__portalCeoSeguir) return;
+    window.__portalCeoSeguir = true;
+
+    function pessoa() {
+      return (typeof state !== "undefined") ? state.currentParticipant : null;
+    }
+    function comSininho(tipo, id) {
+      var p = pessoa();
+      return !!(p && window.portalSegueComSininho
+        && portalSegueComSininho(p, tipo, id));
+    }
+
+    /* Convite so faz sentido sem sininho marcado. */
+    var conviteOriginal = window.portalMostrarConviteNotificacao;
+    if (typeof conviteOriginal === "function") {
+      window.portalMostrarConviteNotificacao = function (tipo, id, nome, acao) {
+        if (comSininho(tipo, id)) return;
+        return conviteOriginal(tipo, id, nome, acao);
+      };
+    }
+
+    var sinoOriginal = window.portalToggleFollowBell;
+    if (typeof sinoOriginal === "function") {
+      window.portalToggleFollowBell = function (tipo, id, nome) {
+        var p = pessoa();
+        if (!p) return sinoOriginal(tipo, id, nome); /* visitante cadastra */
+        if (comSininho(tipo, id)) {
+          /* Seguindo com sino: tocar desmarca, como antes. */
+          return sinoOriginal(tipo, id, nome);
+        }
+        /* Seguir num toque so: cria o seguir e, se o sininho
+           ainda nao marcou, marca na mesma hora. A segunda
+           chamada tambem pede a permissao do aparelho. */
+        var r = sinoOriginal(tipo, id, nome);
+        if (!comSininho(tipo, id)) r = sinoOriginal(tipo, id, nome);
+        if (window.portalRenderEscolhaNotificacao) {
+          try { portalRenderEscolhaNotificacao(); } catch (e) {}
+        }
+        return r;
+      };
+    }
+  })();
+  </script>
+
 </body>
 </html>
