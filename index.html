@@ -3733,7 +3733,7 @@
             <div id="reg-username-wrap"> <!-- EMPRESA-SEM-ARROBA-19-12 -->
               <label class="font-bold text-charcoal-800 block mb-1">Nome de usuário (@) *</label>
               <input type="text" id="reg-username" required autocomplete="username" placeholder="@maria.silva" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
-              <p class="text-[11px] text-charcoal-800/70 mt-1">Exclusivo, fica vinculado à sua conta e serve pra entrar. Precisa ter um ponto, underline ou traço no meio, sem espaço e sem começar ou terminar com pontuação. Ex.: @maria.silva</p>
+              <p class="text-[11px] text-charcoal-800/70 mt-1">Exclusivo, fica vinculado à sua conta e serve pra entrar. Precisa ter um ponto, underline ou traço, pode ser em qualquer lugar, sem espaço. Ex.: @maria.silva</p>
               <p id="reg-username-feedback" class="text-[11px] font-bold mt-1" aria-live="polite"></p>
             </div>
             <div>
@@ -7718,8 +7718,8 @@ window.deleteMyAccount = async function() {
 /* USUARIO-UNICO-17-12 / ORIGEM-ALCANCE-17-12 */
 window.portalNormalizeUsername=function(v){return String(v||"").trim().replace(/^@+/,"").toLowerCase();};
 /* USUARIO-PONTUACAO-19-12 */
-window.portalValidUsername=function(v){var u=window.portalNormalizeUsername(v);return u.length>=3&&u.length<=30&&/^[a-z0-9][a-z0-9._-]*[a-z0-9]$/.test(u)&&!/[._-]{2}/.test(u)&&/[._-]/.test(u);}; /* ARROBA-PONTUACAO-19-12 */
-window.portalUsernameError=function(v){var u=window.portalNormalizeUsername(v);if(!u)return "";if(!/[._-]/.test(u))return "Coloque um ponto, underline ou traço no seu @, tipo @maria.silva.";if(!window.portalValidUsername(u))return "No @ use 3 a 30 caracteres: letras, números, ponto, underline ou traço no meio, sem espaço e sem começar ou terminar com pontuação.";return "";};
+window.portalValidUsername=function(v){var u=window.portalNormalizeUsername(v);return u.length>=3&&u.length<=30&&/^[a-z0-9._-]+$/.test(u)&&/[._-]/.test(u)&&/[a-z0-9]/.test(u);}; /* ARROBA-INSTAGRAM-19-12: pontuacao em qualquer lugar, igual Instagram */
+window.portalUsernameError=function(v){var u=window.portalNormalizeUsername(v);if(!u)return "";if(!/[._-]/.test(u))return "Coloque um ponto, underline ou traço no seu @, tipo @maria.silva.";if(!window.portalValidUsername(u))return "No @ use 3 a 30 caracteres: letras, números, ponto, underline ou traço em qualquer lugar, sem espaço."; /* ARROBA-INSTAGRAM-19-12 */return "";};
 window.portalValidPersonName=function(v){var s=String(v||"").trim().replace(/\s+/g," ");return s.length>=2&&/^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ '’][A-Za-zÀ-ÖØ-öø-ÿ]+)*$/.test(s);};
 window.portalSuggestStrongPassword=function(){ /* USUARIO-PONTUACAO-19-12 */var mai="ABCDEFGHJKLMNPQRSTUVWXYZ",min="abcdefghijkmnpqrstuvwxyz",num="23456789",sim="!@#$%*";var todos=mai+min+num+sim;function sorteia(txt){var n;if(window.crypto&&crypto.getRandomValues){var a=new Uint32Array(1);crypto.getRandomValues(a);n=a[0]%txt.length;}else{n=Math.floor(Math.random()*txt.length);}return txt[n];}var chars=[sorteia(mai),sorteia(min),sorteia(num),sorteia(sim)];while(chars.length<14)chars.push(sorteia(todos));for(var i=chars.length-1;i>0;i--){var j;if(window.crypto&&crypto.getRandomValues){var b=new Uint32Array(1);crypto.getRandomValues(b);j=b[0]%(i+1);}else{j=Math.floor(Math.random()*(i+1));}var t=chars[i];chars[i]=chars[j];chars[j]=t;}var el=document.getElementById("reg-password");if(!el)return;el.value=chars.join("");el.type="text";el.focus();try{el.select();}catch(e){}showToast("Senha forte colocada no campo. Guarde ela num lugar seguro. Se quiser, pode trocar por outra.");};
 window.portalCpfDigits=function(v){return String(v||"").replace(/\D/g,"");};
