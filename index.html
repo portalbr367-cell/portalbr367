@@ -11738,5 +11738,135 @@ window.addEventListener("DOMContentLoaded", () => {
   });
 })();
 </script>
+
+  <style>
+    /* BUSCAR-CIDADE-19-12 */
+    .portal-city-search { width:100%; box-sizing:border-box; font-size:16px; font-weight:600;
+      padding:9px 12px; margin:0 0 6px; border:1px solid #e3d5c3; border-radius:12px;
+      background:#fdf6ec; color:#3d2e24; }
+    .portal-city-search::placeholder { color:#8a7460; font-weight:600; }
+    .portal-city-picker .pcp-none { display:none; font-size:12px; font-weight:700;
+      color:#7c3f21; padding:6px 4px; }
+    .portal-city-suggestions { display:none; flex-wrap:wrap; gap:6px; margin:0 0 6px; }
+    .portal-city-suggestions button { min-height:38px; padding:6px 12px; border-radius:999px;
+      border:1px solid #e3d5c3; background:#fdf6ec; font-size:13px; font-weight:800;
+      color:#7c3f21; cursor:pointer; }
+    html.portal-dark .portal-city-search { background:#2e2119; border-color:#574334; color:#f5efe6; }
+    html.portal-dark .portal-city-search::placeholder { color:#c9b299; }
+    html.portal-dark .portal-city-suggestions button { background:#2e2119; border-color:#574334; color:#f0c9a8; }
+    html.portal-dark .portal-city-picker .pcp-none { color:#f0c9a8; }
+  </style>
+  <script>
+    /* BUSCAR-CIDADE-19-12: digitou "tu", ja aparece Turmalina.
+       Busca sem acento e sem maiuscula/minuscula. Nao mexe nas
+       caixinhas, no resumo de marcadas nem no valor dos seletores:
+       so filtra/mostra a referencia pra pessoa tocar. */
+    (function () {
+      function norm(s) {
+        return String(s || "").normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+      }
+      window.portalCitySearchNormalize = norm;
+
+      function makeSearch(placeholder) {
+        var input = document.createElement("input");
+        input.type = "search";
+        input.className = "portal-city-search";
+        input.placeholder = placeholder;
+        input.setAttribute("aria-label", placeholder);
+        input.autocomplete = "off";
+        return input;
+      }
+
+      /* --- listas de caixinhas (cidades onde atende) --- */
+      function filterPicker(box) {
+        var input = box.querySelector(".pcp-search");
+        var q = norm(input ? input.value : "");
+        var shown = 0;
+        box.querySelectorAll(".pcp-list label").forEach(function (label) {
+          var hit = !q || norm(label.textContent).indexOf(q) !== -1;
+          label.style.display = hit ? "" : "none";
+          if (hit) shown++;
+        });
+        var none = box.querySelector(".pcp-none");
+        if (none) {
+          none.style.display = shown ? "none" : "block";
+          if (!shown) none.textContent = "Nenhuma cidade com esse nome. Apague e tente de novo.";
+        }
+      }
+      function enhancePicker(box) {
+        if (!box || box.dataset.portalCitySearch) return;
+        box.dataset.portalCitySearch = "1";
+        var input = makeSearch("🔎 Buscar cidade (ex: tu)");
+        input.className += " pcp-search";
+        var none = document.createElement("div");
+        none.className = "pcp-none";
+        box.insertBefore(input, box.firstChild);
+        box.appendChild(none);
+        input.addEventListener("input", function () { filterPicker(box); });
+        /* a lista e redesenhada quando as opcoes mudam: refiltra */
+        var list = box.querySelector(".pcp-list");
+        if (list) new MutationObserver(function () { filterPicker(box); })
+          .observe(list, { childList: true });
+      }
+
+      /* --- seletores de uma cidade dos formularios --- */
+      var SINGLE_IDS = ["reg-city", "pub-city", "story-city", "rk-filter-city",
+                        "cfg-city", "aw-ins-city", "adm-entry-city"];
+      function enhanceSingle(sel) {
+        if (!sel || sel.dataset.portalCitySearch || sel.multiple) return;
+        if (SINGLE_IDS.indexOf(sel.id) === -1) return;
+        sel.dataset.portalCitySearch = "1";
+        var input = makeSearch("🔎 Buscar cidade (ex: tu)");
+        var sugg = document.createElement("div");
+        sugg.className = "portal-city-suggestions";
+        sel.parentNode.insertBefore(input, sel);
+        sel.parentNode.insertBefore(sugg, sel);
+        function show() {
+          var q = norm(input.value);
+          sugg.innerHTML = "";
+          if (!q) { sugg.style.display = "none"; return; }
+          var hits = Array.from(sel.options).filter(function (o) {
+            return o.value && norm(o.textContent || o.value).indexOf(q) !== -1;
+          }).slice(0, 8);
+          if (!hits.length) {
+            var span = document.createElement("span");
+            span.textContent = "Nenhuma cidade com esse nome.";
+            span.style.cssText = "font-size:12px;font-weight:700;color:#7c3f21;padding:6px 2px;";
+            sugg.appendChild(span);
+          }
+          hits.forEach(function (opt) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.textContent = opt.textContent || opt.value;
+            b.addEventListener("click", function () {
+              sel.value = opt.value;
+              input.value = opt.textContent || opt.value;
+              sugg.innerHTML = "";
+              sugg.style.display = "none";
+              sel.dispatchEvent(new Event("input", { bubbles: true }));
+              sel.dispatchEvent(new Event("change", { bubbles: true }));
+            });
+            sugg.appendChild(b);
+          });
+          sugg.style.display = "flex";
+        }
+        input.addEventListener("input", show);
+      }
+
+      function enhanceAll() {
+        document.querySelectorAll(".portal-city-picker").forEach(enhancePicker);
+        SINGLE_IDS.forEach(function (id) { enhanceSingle(document.getElementById(id)); });
+      }
+      function start() {
+        enhanceAll();
+        new MutationObserver(function () { enhanceAll(); })
+          .observe(document.body, { childList: true, subtree: true });
+      }
+      if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", start);
+      else start();
+    })();
+  </script>
 </body>
 </html>
