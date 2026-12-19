@@ -4515,7 +4515,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <div class="portal-search-pill bg-sand-50 border border-sand-200 rounded-2xl p-2.5 sm:p-3 flex flex-col md:flex-row items-stretch md:items-center gap-2.5">
           <div class="flex-1 flex items-center gap-2 bg-white border border-sand-300 text-charcoal-900 rounded-xl px-3.5 py-2.5">
             <i class="fa-solid fa-magnifying-glass text-terracotta-500"></i>
-            <input type="text" id="hero-search-input" name="portal-busca-geral" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="syncHeroSearch(this.value)" onkeydown="if(event.key==='Enter')goSearch()" placeholder="Buscar produto, empresa, bairro, festa ou serviço na cidade..." class="w-full text-xs sm:text-sm font-medium bg-transparent focus:outline-none" />
+            <input type="text" id="hero-search-input" value="" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="syncHeroSearch(this.value)" onkeydown="if(event.key==='Enter')goSearch()" placeholder="Buscar produto, empresa, bairro, festa ou serviço na cidade..." class="w-full text-xs sm:text-sm font-medium bg-transparent focus:outline-none" />
           </div>
           <button type="button" onclick="goSearch()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-extrabold">Pesquisar</button>
         </div>
@@ -4792,7 +4792,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <button type="button" onclick="resetCategoryFilters()" class="text-[11px] font-bold text-terracotta-600 hover:underline">Limpar filtros</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
-            <input type="text" id="filter-ad-search" name="portal-busca-classificados" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="renderAdsSection()" placeholder="Buscar título ou descrição..." class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+            <input type="text" id="filter-ad-search" value="" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="renderAdsSection()" placeholder="Buscar título ou descrição..." class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
             <select autocomplete="off" id="filter-ad-price-mode" onchange="renderAdsSection()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
               <option value="ALL">Qualquer Modalidade de Preço</option>
               <option value="Preço fixo">Preço fixo</option>
@@ -25428,6 +25428,74 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
       }
     }catch(e){}
   });
+})();
+</script>
+
+
+<!-- BUSCA-LIMPA-19-12: busca abre limpa toda vez. Atualizou,
+     sumiu o que estava escrito ("diarista" nao fica). Nao apaga
+     o que a pessoa esta digitando com a pagina aberta. -->
+<script id="portal-busca-limpa-19-12">
+(function () {
+  "use strict";
+  var IDS = ["hero-search-input", "filter-ad-search", "company-filter-search"];
+  var usuarioDigitou = false;
+
+  function campos() {
+    var lista = [];
+    IDS.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && lista.indexOf(el) < 0) lista.push(el);
+    });
+    document.querySelectorAll(
+      'input[id*="search"], input[id^="dia-search-"], ' +
+      'input[id="rent-filter-neighborhood"], input[id="company-filter-bairro"]'
+    ).forEach(function (el) {
+      if (lista.indexOf(el) < 0) lista.push(el);
+    });
+    return lista;
+  }
+
+  function limpar() {
+    var tinhaTexto = false;
+    campos().forEach(function (el) {
+      el.setAttribute("autocomplete", "off");
+      el.removeAttribute("name");
+      if (el.value) { el.value = ""; tinhaTexto = true; }
+    });
+    /* se o navegador tinha restaurado um termo e a lista ja
+       filtrou por ele, mostra tudo de novo */
+    if (tinhaTexto) {
+      try { if (typeof renderAdsSection === "function") renderAdsSection(); } catch (e) {}
+      try { if (typeof renderDirectorySection === "function") renderDirectorySection(); } catch (e) {}
+      try { if (window.portalRenderDiaADia) window.portalRenderDiaADia(); } catch (e) {}
+    }
+  }
+
+  /* pessoa digitando com a pagina aberta: nao apagar */
+  document.addEventListener("input", function (ev) {
+    if (ev.target && campos().indexOf(ev.target) >= 0) usuarioDigitou = true;
+  }, true);
+  document.addEventListener("keydown", function (ev) {
+    if (ev.target && campos().indexOf(ev.target) >= 0) usuarioDigitou = true;
+  }, true);
+
+  limpar();
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", limpar);
+  window.addEventListener("load", limpar);
+  /* atualizar ou voltar pra pagina: limpa sempre, mesmo que
+     ela tivesse digitado antes de sair */
+  window.addEventListener("pageshow", function () {
+    usuarioDigitou = false;
+    limpar();
+  });
+  /* navegador as vezes preenche atrasado; confere de novo,
+     mas so se ela ainda nao comecou a digitar */
+  [60, 250, 700].forEach(function (ms) {
+    setTimeout(function () { if (!usuarioDigitou) limpar(); }, ms);
+  });
+  window.portalLimparBusca = limpar;
 })();
 </script>
 
