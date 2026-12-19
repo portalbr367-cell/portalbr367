@@ -11944,7 +11944,7 @@ window.addEventListener("DOMContentLoaded", () => {
             b.textContent = opt.textContent || opt.value;
             b.addEventListener("click", function () {
               sel.value = opt.value;
-              input.value = opt.textContent || opt.value;
+              input.value = ""; /* CIDADE-SEM-REPETIR-19-12: busca limpa, cidade so no seletor */
               sugg.innerHTML = "";
               sugg.style.display = "none";
               sel.dispatchEvent(new Event("input", { bubbles: true }));
