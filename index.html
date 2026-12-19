@@ -3714,7 +3714,7 @@
         <div class="flex gap-1.5 mb-4 bg-sand-100 p-1 rounded-2xl text-xs font-bold">
           <button type="button" id="auth-mode-register-btn" onclick="switchAuthMode('register')" class="flex-1 py-2 rounded-xl bg-white text-charcoal-900 shadow-sm">Criar Conta</button>
           <button type="button" id="auth-mode-login-btn" onclick="switchAuthMode('login')" class="flex-1 py-2 rounded-xl text-charcoal-800">Entrar</button>
-          <button type="button" id="auth-mode-recover-btn" onclick="switchAuthMode('recover')" class="flex-1 py-2 rounded-xl text-charcoal-800">Recuperar</button>
+          <button type="button" id="auth-mode-recover-btn" onclick="switchAuthMode('recover')" class="flex-1 py-2 rounded-xl text-charcoal-800">Recuperar conta</button>
         </div>
 
         <form id="participant-register-form" onsubmit="handleParticipantRegister(event)" class="space-y-3 text-xs">
@@ -3858,13 +3858,16 @@
         </form>
 
         <form id="participant-recover-form" onsubmit="handleParticipantRecover(event)" class="hidden space-y-3 text-xs">
-          <p class="text-charcoal-800/80"><strong>Perdeu sua conta? Fale com o ADM que nós recuperamos sua conta pra você.</strong> Informe seu @ ou WhatsApp cadastrado e confirme pelo WhatsApp oficial do Portal; o ADM confere sua identidade pelo WhatsApp cadastrado e redefine sua senha, sem ver a senha antiga.</p>
+          <p class="text-charcoal-800/80"><strong>Perdeu sua conta?</strong> Coloque seu nome de usuário ou WhatsApp cadastrado. Se lembrar da senha, toque em Entrar. Se não lembrar, toque em Recuperar conta que nós recuperamos sua conta pra você.</p>
           <div>
-            <label class="font-bold text-charcoal-800 block mb-1">Nome de usuário (@) ou WhatsApp cadastrado *</label>
-            <input type="text" id="recover-whatsapp" required placeholder="@seunome ou (38) 99999-9999" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+            <label class="font-bold text-charcoal-800 block mb-1">Nome de usuário ou WhatsApp cadastrado *</label>
+            <input type="text" id="recover-whatsapp" required placeholder="seunome ou (38) 99999-9999" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
           </div>
+          <button type="button" onclick="portalRecoverGoLogin()" class="w-full py-3 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white font-bold transition">
+            Entrar
+          </button>
           <button type="submit" class="w-full py-3 rounded-xl bg-ochre-600 hover:bg-ochre-500 text-white font-bold transition">
-            Falar com o ADM pelo WhatsApp oficial
+            Recuperar conta
           </button>
         </form>
       </div>
@@ -8053,14 +8056,21 @@ window.handleParticipantLogin = async function(e) {
   closeModal("participant-auth-modal");
   showToast(`Bem-vindo(a), ${found.firstName}!`);
 };
+window.portalRecoverGoLogin = function() { /* RECUPERAR-ENTRAR-19-12 */
+  var raw = document.getElementById("recover-whatsapp").value.trim();
+  if (raw) document.getElementById("login-whatsapp").value = raw;
+  switchAuthMode("login");
+  var senha = document.getElementById("login-password");
+  if (senha) senha.focus();
+};
 window.handleParticipantRecover = function(e) {
   e.preventDefault();
   const raw = document.getElementById("recover-whatsapp").value.trim();
   if (!window.portalValidWhatsApp(raw) && !/^[a-z0-9._-]{3,30}$/.test(window.portalNormalizeUsername(raw))) { /* USUARIO-PONTUACAO-19-12 */
-    showToast("Informe seu @ ou WhatsApp cadastrado.", "error");
+    showToast("Informe seu nome de usuário ou WhatsApp cadastrado.", "error");
     return;
   }
-  const msg = encodeURIComponent("Olá, ADM! Perdi minha conta do PORTAL BR-367. Meu @ ou WhatsApp cadastrado é " + raw + ". Vocês recuperam minha conta pra mim?");
+  const msg = encodeURIComponent("Olá, ADM! Perdi minha conta do PORTAL BR-367. Meu nome de usuário ou WhatsApp cadastrado é " + raw + ". Vocês recuperam minha conta pra mim?");
   window.open("https://wa.me/" + SUPPORT_WHATSAPP + "?text=" + msg, "_blank", "noopener");
   showToast("Fale com o ADM pelo WhatsApp oficial que nós recuperamos sua conta pra você.");
 };
