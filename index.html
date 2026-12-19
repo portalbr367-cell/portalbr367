@@ -9143,7 +9143,7 @@ function renderInstitutionalSection() {
       "Viu algo errado ou golpe? Use o bot\xE3o <strong>Denunciar</strong> ou abra um chamado na Central de Ajuda."
     ]) + H("Contato oficial") + P("Fale com o Portal pelo bot\xE3o de WhatsApp oficial do site ou pela Central de Ajuda. Em emerg\xEAncia, ligue direto para os n\xFAmeros oficiais: 190 (Pol\xEDcia Militar), 192 (SAMU), 193 (Bombeiros) e 199 (Defesa Civil). O Portal n\xE3o \xE9 central de emerg\xEAncia.");
   } else if (t === "faq") {
-    body.innerHTML = H("Perguntas Frequentes") + P("<strong>Compradores pagam?</strong> N\xE3o. Ver an\xFAncios, curtir, compartilhar e seguir s\xE3o gr\xE1tis.") + P("<strong>H\xE1 comiss\xE3o obrigat\xF3ria na venda?</strong> N\xE3o. Contribui\xE7\xF5es volunt\xE1rias s\xE3o opcionais.") + P("<strong>O que \xE9 pago?</strong> Publicar: an\xFAncio, story, evento e demais publica\xE7\xF5es seguem os planos e valores mostrados na \xE1rea de Planos do site.") + P("<strong>Posso anunciar em várias cidades?</strong> Pessoa comum publica só na cidade selecionada: você quer publicar em outra cidade? Entre na cidade desejada para anunciar. Empresa cadastra as cidades onde atende e, autorizando, aparece nelas sem anúncio duplicado.") + P("<strong>Como denuncio um an\xFAncio?</strong> Pelo bot\xE3o Denunciar no conte\xFAdo ou pela Central de Ajuda, assunto Den\xFAncia ou modera\xE7\xE3o.") + P("<strong>Como excluo minha conta e meus dados?</strong> Em Minha Conta, bot\xE3o Excluir conta, ou pedindo pela Central de Ajuda, assunto Privacidade e LGPD.");
+    body.innerHTML = H("Perguntas Frequentes") + P("<strong>Compradores pagam?</strong> N\xE3o. Ver an\xFAncios, curtir, compartilhar e seguir s\xE3o gr\xE1tis.") + P("<strong>H\xE1 comiss\xE3o obrigat\xF3ria na venda?</strong> N\xE3o. Contribui\xE7\xF5es volunt\xE1rias s\xE3o opcionais.") + P("<strong>O que \xE9 pago?</strong> Publicar: an\xFAncio, story, evento e demais publica\xE7\xF5es seguem os planos e valores mostrados na \xE1rea de Planos do site.") + P("<strong>Posso anunciar em várias cidades?</strong> Pessoa comum publica só na cidade selecionada: você quer publicar em outra cidade? Entre na cidade desejada para anunciar. Empresa cadastra as cidades onde atende e, autorizando, aparece nelas sem anúncio duplicado.") + P("<strong>Como denuncio um an\xFAncio?</strong> Pelo bot\xE3o Denunciar no conte\xFAdo ou pela Central de Ajuda, assunto Den\xFAncia ou modera\xE7\xE3o.") + P("<strong>Como excluo minha conta e meus dados?</strong> Em Minha Conta, bot\xE3o Excluir conta. O pedido cai pra administra\xE7\xE3o do Portal aprovar e a conta s\xF3 \xE9 exclu\xEDda depois da aprova\xE7\xE3o. Tamb\xE9m pode pedir pela Central de Ajuda, assunto Privacidade e LGPD.");
   } else if (t === "termos") {
     body.innerHTML = H(`Termos de Uso (${escapeHTML(li.termsVersion || "vers\xE3o atual")})`) + P("Ao criar conta ou publicar no Portal BR-367, voc\xEA aceita estes Termos. Se n\xE3o concordar, n\xE3o use a \xE1rea de publica\xE7\xE3o.") + H("1. O que \xE9 o Portal") + P("O Portal BR-367 \xE9 uma vitrine regional das 55 cidades do Vale do Jequitinhonha. Quem anuncia \xE9 respons\xE1vel pelo que publica, pelo pre\xE7o, pela entrega e pelo atendimento. O Portal n\xE3o \xE9 parte da negocia\xE7\xE3o entre comprador e vendedor.") + H("2. Conta") + UL([
       "Use dados verdadeiros e mantenha sua senha em segredo. A conta \xE9 pessoal.",
@@ -12154,6 +12154,219 @@ window.addEventListener("DOMContentLoaded", () => {
       if (document.readyState === "loading")
         document.addEventListener("DOMContentLoaded", start);
       else start();
+    })();
+  </script>
+
+  <script>
+    /* EXCLUIR-APROVACAO-19-12: excluir conta vira pedido que cai
+       pra administracao aprovar no admin. Nao apaga direto: so
+       apaga depois que a Adellia aprovar em Moderacao & Denuncias.
+       Pedido sincronizado como os outros registros do Portal
+       (portal_delete_request na tabela ads). CEO/Equipe fora. */
+    (function () {
+      function esc(v) {
+        return typeof escapeHTML === "function" ? escapeHTML(String(v == null ? "" : v)) : String(v == null ? "" : v);
+      }
+      function requests() {
+        var byId = {};
+        try {
+          (window.__portalLastAdsAll || []).forEach(function (a) {
+            if (a && a._type === "portal_delete_request" && a.id) byId[a.id] = a;
+          });
+        } catch (e) {}
+        try {
+          (state.deleteRequests || []).forEach(function (r) {
+            if (!r || !r.id) return;
+            var atual = byId[r.id];
+            if (!atual || Number(r.updatedAt || r.createdAt || 0) >= Number(atual.updatedAt || atual.createdAt || 0)) byId[r.id] = r;
+          });
+        } catch (e) {}
+        var list = Object.keys(byId).map(function (k) {
+          var r = Object.assign({}, byId[k]);
+          delete r._type; delete r._rowId;
+          return r;
+        }).sort(function (a, b) { return Number(b.createdAt || 0) - Number(a.createdAt || 0); });
+        try { state.deleteRequests = list; } catch (e) {}
+        return list;
+      }
+      function saveRequest(req) {
+        req.updatedAt = Date.now();
+        var list = requests().filter(function (r) { return r.id !== req.id; });
+        list.unshift(req);
+        try { state.deleteRequests = list; saveState(); } catch (e) {}
+        try {
+          supabaseAds("POST", { id: req.id,
+            data: Object.assign({ _type: "portal_delete_request" }, req) });
+        } catch (e) {}
+        return req;
+      }
+      function myRequest(p) {
+        if (!p) return null;
+        var found = null;
+        requests().forEach(function (r) { if (r.participantId === p.id) found = r; });
+        return found;
+      }
+      window.portalDeleteRequests = requests;
+
+      /* Pessoa pede: nao apaga, manda o pedido pra aprovacao. */
+      window.deleteMyAccount = async function () {
+        var p = state.currentParticipant;
+        if (!p) { showToast("Entre na sua conta para excluir.", "error"); return; }
+        if (p.isCEO || p.role === "ceo_equipe") {
+          showToast("A conta CEO/Equipe não é excluída por aqui.", "error");
+          return;
+        }
+        var existente = myRequest(p);
+        if (existente && existente.status === "pendente") {
+          showToast("Seu pedido de exclusão já foi enviado e está esperando a administração do Portal aprovar. Sua conta continua ativa até lá.");
+          return;
+        }
+        if (!confirm("Pedir a exclusão da sua conta e dos seus dados do Portal BR-367? O pedido cai pra administração do Portal aprovar. Sua conta, seus anúncios e stories só saem do ar depois da aprovação.")) return;
+        var typed = prompt("Para confirmar o pedido, digite EXCLUIR:");
+        if ((typed || "").trim().toUpperCase() !== "EXCLUIR") {
+          showToast("Pedido de exclusão cancelado.", "error");
+          return;
+        }
+        saveRequest({
+          id: "delreq-" + p.id,
+          participantId: p.id,
+          name: ((p.firstName || "") + " " + (p.lastName || "")).trim() || p.commercialName || "",
+          username: p.username || "",
+          city: p.city || p.originCity || "",
+          whatsapp: p.whatsapp || p.phoneDigits || "",
+          status: "pendente",
+          createdAt: Date.now()
+        });
+        showToast("Pedido de exclusão enviado! A administração do Portal vai conferir e aprovar. Sua conta continua ativa até a aprovação.");
+      };
+
+      /* Aviso pra pessoa ao abrir Minha Conta: pendente ou recusado. */
+      if (typeof window.openParticipantDashboard === "function") {
+        var prevDash = window.openParticipantDashboard;
+        window.openParticipantDashboard = function (tab) {
+          var r = prevDash(tab);
+          try {
+            var p = state.currentParticipant;
+            var req = p && !p.isCEO ? myRequest(p) : null;
+            if (req && req.status === "pendente") {
+              var k1 = "PORTAL_BR367_DELREQ_PEND_" + req.id + "_" + req.createdAt;
+              if (!sessionStorage.getItem(k1)) {
+                sessionStorage.setItem(k1, "1");
+                showToast("Seu pedido de exclusão está esperando a administração do Portal aprovar. Sua conta continua ativa até lá.");
+              }
+            } else if (req && req.status === "recusado") {
+              var k2 = "PORTAL_BR367_DELREQ_REC_" + req.id + "_" + (req.decidedAt || req.updatedAt || "");
+              if (!localStorage.getItem(k2)) {
+                localStorage.setItem(k2, "1");
+                showToast("Seu pedido de exclusão não foi aprovado e sua conta continua ativa. Se quiser, peça de novo ou fale com a gente na Central de Ajuda.");
+              }
+            }
+          } catch (e) {}
+          return r;
+        };
+      }
+
+      /* Admin aprova: ai sim apaga conta, anuncios, stories e empresa. */
+      window.adminApproveDeleteRequest = async function (id) {
+        if (!state.isAdmin) return;
+        var req = null;
+        requests().forEach(function (r) { if (r.id === id) req = r; });
+        if (!req || req.status !== "pendente") return;
+        var quem = req.name || ("@" + (req.username || ""));
+        if (!confirm("Aprovar e excluir a conta de " + quem + "? Os anúncios e stories dela também saem do ar. Isso não tem volta.")) return;
+        var pid = req.participantId;
+        try {
+          (state.ads || []).filter(function (a) { return a.authorId === pid; }).forEach(function (a) {
+            if (window.deleteAdFromSupabase) deleteAdFromSupabase(a.id);
+          });
+          state.ads = (state.ads || []).filter(function (a) { return a.authorId !== pid; });
+          (state.stories || []).filter(function (x) { return x.authorId === pid; }).forEach(function (x) {
+            try { supabaseStories("DELETE", null, "?id=eq." + encodeURIComponent(x.id)); } catch (e) {}
+          });
+          state.stories = (state.stories || []).filter(function (x) { return x.authorId !== pid; });
+          if (window.deletePortalItem) deletePortalItem("company-" + pid);
+          await supabaseParticipants("DELETE", null, "?id=eq." + encodeURIComponent(pid));
+        } catch (e) {}
+        state.participants = (state.participants || []).filter(function (u) { return u.id !== pid; });
+        if (state.currentParticipant && state.currentParticipant.id === pid) {
+          state.currentParticipant = null;
+          try {
+            localStorage.removeItem("PORTAL_BR367_USER_ID");
+            sessionStorage.removeItem("PORTAL_BR367_USER_ID");
+          } catch (e) {}
+          if (typeof updateParticipantTopbarUI === "function") updateParticipantTopbarUI();
+        }
+        req.status = "aprovado";
+        req.decidedAt = Date.now();
+        saveRequest(req);
+        if (window.logAdminAction) logAdminAction("Excluir conta", "Pedido aprovado e conta excluída: " + quem + " (@" + (req.username || "sem-@") + ")");
+        try { saveState(); } catch (e) {}
+        if (typeof renderAllPortalSections === "function") renderAllPortalSections();
+        renderAdminCentralModule();
+        showToast("Conta de " + quem + " excluída, como ela pediu.");
+      };
+
+      /* Admin recusa: conta continua ativa, pessoa pode pedir de novo. */
+      window.adminRejectDeleteRequest = function (id) {
+        if (!state.isAdmin) return;
+        var req = null;
+        requests().forEach(function (r) { if (r.id === id) req = r; });
+        if (!req || req.status !== "pendente") return;
+        var quem = req.name || ("@" + (req.username || ""));
+        if (!confirm("Recusar o pedido de exclusão de " + quem + "? A conta dela continua ativa.")) return;
+        req.status = "recusado";
+        req.decidedAt = Date.now();
+        saveRequest(req);
+        if (window.logAdminAction) logAdminAction("Excluir conta", "Pedido recusado, conta continua ativa: " + quem + " (@" + (req.username || "sem-@") + ")");
+        renderAdminCentralModule();
+        showToast("Pedido recusado. A conta de " + quem + " continua ativa.");
+      };
+
+      /* Caixa no admin: Moderação & Denúncias, aviso na Visão Geral. */
+      function adminBox() {
+        if (typeof state === "undefined" || !state.isAdmin) return;
+        var mod = state.activeAdminModule;
+        if (mod !== "moderacao" && mod !== "relatorios") return;
+        var ws = document.getElementById("admin-central-workspace");
+        if (!ws || document.getElementById("admin-delete-requests")) return;
+        var list = requests();
+        var pendentes = list.filter(function (r) { return r.status === "pendente"; });
+        if (mod === "relatorios" && !pendentes.length) return;
+        var div = document.createElement("div");
+        div.id = "admin-delete-requests";
+        div.className = "bg-white border border-red-200 rounded-2xl p-4 space-y-3 mb-4";
+        var html = '<h3 class="font-display font-bold text-sm">🗑️ Pedidos de exclusão de conta (' + pendentes.length + " esperando sua aprovação)</h3>" +
+          '<p class="text-[11px] text-charcoal-800/70">Quando a pessoa pede pra excluir a conta, o pedido cai aqui pra você aprovar. A conta só é excluída depois que você aprovar.</p>';
+        if (mod === "relatorios") {
+          html += '<button type="button" onclick="selectAdminModule(\'moderacao\')" class="px-4 py-2 rounded-xl bg-terracotta-500 text-white font-bold">Ver pedidos e aprovar</button>';
+        } else {
+          if (!pendentes.length) html += '<p class="text-[11px] font-bold">Nenhum pedido esperando aprovação agora.</p>';
+          pendentes.forEach(function (r) {
+            html += '<div class="border border-sand-200 rounded-xl p-3 space-y-2">' +
+              '<p class="font-bold">' + esc(r.name || "Sem nome") + (r.username ? " (@" + esc(r.username) + ")" : "") + "</p>" +
+              '<p class="text-[11px] text-charcoal-800/70">' + esc(r.city || "") +
+              (r.whatsapp ? " • WhatsApp " + esc(r.whatsapp) : "") +
+              (r.createdAt ? " • pediu em " + new Date(Number(r.createdAt)).toLocaleString("pt-BR") : "") + "</p>" +
+              '<div class="flex flex-wrap gap-2">' +
+              '<button type="button" onclick="adminApproveDeleteRequest(\'' + esc(r.id) + '\')" class="px-4 py-2 rounded-xl bg-red-600 text-white font-bold">Aprovar exclusão</button>' +
+              '<button type="button" onclick="adminRejectDeleteRequest(\'' + esc(r.id) + '\')" class="px-4 py-2 rounded-xl bg-charcoal-900 text-white font-bold">Recusar</button>' +
+              "</div></div>";
+          });
+          var decididos = list.filter(function (r) { return r.status !== "pendente"; }).slice(0, 5);
+          if (decididos.length) {
+            html += '<p class="text-[11px] font-bold">Últimos pedidos decididos:</p>' + decididos.map(function (r) {
+              return '<p class="text-[11px] text-charcoal-800/70">' + esc(r.name || "") +
+                (r.username ? " (@" + esc(r.username) + ")" : "") + " — " +
+                (r.status === "aprovado" ? "exclusão aprovada" : "pedido recusado, conta ativa") +
+                (r.decidedAt ? " em " + new Date(Number(r.decidedAt)).toLocaleString("pt-BR") : "") + "</p>";
+            }).join("");
+          }
+        }
+        div.innerHTML = html;
+        ws.insertBefore(div, ws.firstChild);
+      }
+      var prevRender = renderAdminCentralModule;
+      renderAdminCentralModule = function () { prevRender(); adminBox(); };
     })();
   </script>
 </body>
