@@ -4317,6 +4317,34 @@ html.portal-dark body header.portal-main-header #portal-weather {
       }
     }
   </style>
+
+  <style id="portal-pizza-piscando-19-12">
+    /* CEU-ESTAVEL-19-12: visual igual, sem piscar ao atualizar.
+       Camadas do ceu sem transicao ate assentar e so aparecem ja
+       na posicao certa (script no fim marca portal-ceu-pronto). */
+    html:not(.portal-ceu-pronto) header.portal-main-header .portal-sky-fx {
+      visibility: hidden !important;
+    }
+    html:not(.portal-ceu-assentado) header.portal-main-header .portal-sky-fx,
+    html:not(.portal-ceu-assentado) header.portal-main-header .portal-sky-fx *,
+    html:not(.portal-ceu-assentado) header.portal-main-header .portal-sky-scene,
+    html:not(.portal-ceu-assentado) header.portal-main-header .portal-sky-scene *,
+    html:not(.portal-ceu-assentado) header.portal-main-header .portal-sky-shade {
+      transition: none !important;
+    }
+    /* PIZZA-PISCANDO-19-12: botao de lanche/pizza piscando suave */
+    @keyframes portalLanchePisca {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217,161,58,0); filter: brightness(1); }
+      50% { box-shadow: 0 0 0 4px rgba(217,161,58,.45); filter: brightness(1.12); }
+    }
+    header.portal-main-header[data-sky="noite"] #nav-almocar-lanche,
+    header.portal-main-header[data-sky="madrugada"] #nav-almocar-lanche {
+      animation: portalLanchePisca 2.4s ease-in-out infinite !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      header.portal-main-header #nav-almocar-lanche { animation: none !important; }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
@@ -8522,7 +8550,12 @@ function portalSaoPauloParts(now) {
 }
 function portalDayPart(now) {
   const p = portalSaoPauloParts(now || /* @__PURE__ */ new Date());
-  let sun = window.__portalSunTimes || null;
+  /* CEU-ESTAVEL-19-12: congela o sol da abertura */
+  if (!window.__portalSunFrozen) {
+    window.__portalSunFrozen = true;
+    window.__portalSunAtLoad = window.__portalSunTimes || null;
+  }
+  let sun = window.__portalSunAtLoad || null;
   try {
     if (sun && sun.city && state.selectedCity && sun.city !== state.selectedCity) sun = null;
   } catch (e) {}
@@ -8571,15 +8604,8 @@ window.updatePortalSky = function() {
      acompanha o clima, nao so o relogio. */
   let cidadeAtual = null;
   try { cidadeAtual = state.selectedCity; } catch (e) {}
-  if (window.__portalWeatherCity === cidadeAtual && window.__portalWeatherIsDay != null) {
-    const m = portalSaoPauloParts(new Date()).minutes;
-    if (window.__portalWeatherIsDay === 0 && (part === "amanhecer" || part === "dia" || part === "entardecer")) {
-      part = m < 720 ? "madrugada" : "noite";
-    }
-    if (window.__portalWeatherIsDay === 1 && (part === "madrugada" || part === "noite")) {
-      part = m < 720 ? "amanhecer" : "entardecer";
-    }
-  }
+  /* CEU-ESTAVEL-19-12: is_day chegando depois nao troca o ceu
+     que nasceu certo (era o piscar sol/lua ao atualizar). */
   header.setAttribute("data-sky", part);
   header.setAttribute("data-daypart", part);
   header.setAttribute("data-weather", window.__portalWeatherKind || "sem-dados"); /* CEU-DINAMICO-17-12 */
@@ -27892,6 +27918,16 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
       }
     }
   </style>
+
+  <script id="portal-ceu-estavel-19-12-js">
+  /* CEU-ESTAVEL-19-12: sol/lua ja posicionados, ceu aparece certo
+     de uma vez, sem trocar ao atualizar. */
+  (function () {
+    var root = document.documentElement;
+    root.classList.add("portal-ceu-pronto");
+    setTimeout(function () { root.classList.add("portal-ceu-assentado"); }, 2500);
+  })();
+  </script>
   <script id="portal-atualiza-certo-19-12-js">
   /* ATUALIZA-CERTO-19-12: versao nova de verdade.
      Registra o sw v9, procura atualizacao ao abrir/voltar/online,
