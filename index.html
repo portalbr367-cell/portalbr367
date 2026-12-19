@@ -11803,6 +11803,16 @@ window.addEventListener("DOMContentLoaded", () => {
     html.portal-dark .portal-city-search::placeholder { color:#c9b299; }
     html.portal-dark .portal-city-suggestions button { background:#2e2119; border-color:#574334; color:#f0c9a8; }
     html.portal-dark .portal-city-picker .pcp-none { color:#f0c9a8; }
+    /* LETRA-FORTE-CIDADES-19-12: nome da cidade forte e legivel,
+       claro e escuro, mesmo travado pra pessoa comum. */
+    .portal-city-picker label { color:#3d2e24; font-weight:700; opacity:1; }
+    .portal-city-picker label:has(input:checked) { color:#7c3f21; }
+    .portal-city-picker label:has(input:disabled) { color:#3d2e24; opacity:1; }
+    html.portal-dark .portal-city-picker { background:#2e2119; border-color:#574334; }
+    html.portal-dark .portal-city-picker .pcp-summary { color:#f0c9a8; }
+    html.portal-dark .portal-city-picker label { color:#f5efe6; opacity:1; }
+    html.portal-dark .portal-city-picker label:has(input:checked) { background:#4a3222; color:#f0c9a8; }
+    html.portal-dark .portal-city-picker label:has(input:disabled) { color:#f5efe6; opacity:1; }
   </style>
   <script>
     /* BUSCAR-CIDADE-19-12: digitou "tu", ja aparece Turmalina.
@@ -11845,7 +11855,7 @@ window.addEventListener("DOMContentLoaded", () => {
       function enhancePicker(box) {
         if (!box || box.dataset.portalCitySearch) return;
         box.dataset.portalCitySearch = "1";
-        var input = makeSearch("🔎 Buscar cidade (ex: tu)");
+        var input = makeSearch("🔎 Buscar cidade");
         input.className += " pcp-search";
         var none = document.createElement("div");
         none.className = "pcp-none";
@@ -11865,7 +11875,7 @@ window.addEventListener("DOMContentLoaded", () => {
         if (!sel || sel.dataset.portalCitySearch || sel.multiple) return;
         if (SINGLE_IDS.indexOf(sel.id) === -1) return;
         sel.dataset.portalCitySearch = "1";
-        var input = makeSearch("🔎 Buscar cidade (ex: tu)");
+        var input = makeSearch("🔎 Buscar cidade");
         var sugg = document.createElement("div");
         sugg.className = "portal-city-suggestions";
         sel.parentNode.insertBefore(input, sel);
@@ -11949,7 +11959,7 @@ window.addEventListener("DOMContentLoaded", () => {
             if (cb.disabled !== wantDisabled) cb.disabled = wantDisabled;
             var label = cb.closest ? cb.closest("label") : null;
             if (label) {
-              var op = onlyCity && cb.value !== onlyCity ? "0.45" : "";
+              var op = ""; /* letra forte mesmo travada (19-12) */
               if (label.style.opacity !== op) label.style.opacity = op;
             }
           });
