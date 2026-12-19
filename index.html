@@ -3067,6 +3067,59 @@
       box-shadow: none !important; text-shadow: none !important;
     }
   </style>
+
+  <style id="portal-clima-sem-quadro-19-12">
+    /* CLIMA-SEM-QUADRO-19-12: linha do clima sem quadro/borda e
+       sem fundo, texto direto na foto. Seguidores/seguindo mantem
+       a caixinha da foto. CIDADE-BRANCA-19-12: nome da cidade em
+       branco em qualquer ceu/modo, sem halo nem sombra. */
+    html body header.portal-main-header #portal-weather,
+    html.portal-dark body header.portal-main-header #portal-weather {
+      background: transparent !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      padding: 0 !important;
+      font-weight: 900 !important;
+      font-size: .95rem !important;
+      text-shadow: none !important;
+    }
+    html body header.portal-main-header .portal-header-text #portal-city-hero-name,
+    html body header.portal-main-header[data-sky="dia"] .portal-header-text #portal-city-hero-name,
+    html body header.portal-main-header[data-sky="amanhecer"] .portal-header-text #portal-city-hero-name,
+    html body header.portal-main-header[data-sky="entardecer"] .portal-header-text #portal-city-hero-name,
+    html body header.portal-main-header[data-sky="noite"] .portal-header-text #portal-city-hero-name,
+    html body header.portal-main-header[data-sky="madrugada"] .portal-header-text #portal-city-hero-name,
+    html body header.portal-main-header[data-weather="chuva"] .portal-header-text #portal-city-hero-name,
+    html body header.portal-main-header[data-weather="tempestade"] .portal-header-text #portal-city-hero-name,
+    html.portal-dark body header.portal-main-header .portal-header-text #portal-city-hero-name {
+      color: #FFFFFF !important;
+      font-weight: 900 !important;
+      text-shadow: none !important;
+    }
+  </style>
+
+  <style id="portal-seguir-sino-19-12">
+    /* SEGUIR-SINO-19-12: seguir menor, sino maior, mesma altura */
+    html body header.portal-main-header .portal-follow-top-btn,
+    html body header.portal-main-header .portal-bell-top-btn {
+      height: 48px !important; min-height: 48px !important;
+      display: inline-flex !important; align-items: center !important;
+      justify-content: center !important; vertical-align: middle !important;
+      box-sizing: border-box !important;
+    }
+    html body header.portal-main-header .portal-follow-top-btn {
+      padding: .55rem 1.1rem !important; font-size: .9rem !important;
+      border-radius: 16px !important;
+    }
+    html body header.portal-main-header .portal-bell-top-btn {
+      width: 64px !important; min-width: 64px !important;
+      padding: 0 !important; font-size: 1.45rem !important;
+      border-radius: 16px !important; line-height: 1 !important;
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
@@ -3321,7 +3374,7 @@
           }
           var clima = document.getElementById("portal-weather");
           if (clima && !clima.textContent.trim()) {
-            clima.textContent = "🌡️ Clima em " + cidadeAtual() + "…";
+            clima.textContent = "🌡️ Clima…"; /* CLIMA-SEM-QUADRO-19-12 */
           }
           var relogio = document.getElementById("portal-clock");
           if (relogio && !relogio.textContent.trim()) {
@@ -3370,7 +3423,7 @@
           var titulo = document.getElementById("portal-search-title");
           if (titulo) titulo.textContent = "O que você procura em " + c + "?";
           var clima = document.getElementById("portal-weather");
-          if (clima) clima.textContent = "🌡️ Clima em " + c + "…";
+          if (clima) clima.textContent = "🌡️ Clima…"; /* CLIMA-SEM-QUADRO-19-12 */
         };
       }
       if (!window.openParticipantGate) {
@@ -7171,7 +7224,7 @@ window.loadPortalWeather = function(cityName) {
     window.__portalSunTimes = { date: climaCache.sunDate, sunriseMin: Number(climaCache.sunriseMin), sunsetMin: Number(climaCache.sunsetMin), city };
   }
   if (cacheFresco) {
-    el.textContent = climaCache.txt;
+    el.textContent = String(climaCache.txt).replace(/ em [^-]+-MG$/, ""); /* CLIMA-SEM-QUADRO-19-12 */
     window.__portalWeatherKind = climaCache.kind || portalWeatherKind(climaCache.code, climaCache.cloudCover);
     window.__portalWeatherCity = city;
     window.__portalWeatherIsDay = climaCache.isDay == null ? null : Number(climaCache.isDay);
@@ -7179,7 +7232,7 @@ window.loadPortalWeather = function(cityName) {
   } else {
     /* Sem clima fresco: neutro, nunca o clima de outra cidade nem
        clima velho fingindo ser o de agora. */
-    el.textContent = "🌡️ Clima em " + city + "…";
+    el.textContent = "🌡️ Clima…"; /* CLIMA-SEM-QUADRO-19-12 */
     window.__portalWeatherKind = null;
     window.__portalWeatherCity = city;
     window.__portalWeatherIsDay = null;
@@ -7221,7 +7274,7 @@ window.loadPortalWeather = function(cityName) {
       : kind === "parcialmente-nublado" ? (dia ? "🌥️ Parcialmente nublado" : "☁️ Parcialmente nublado")
       : kind === "sol-nuvens" ? (dia ? "🌤️ Sol com nuvens" : "🌙 Céu com nuvens")
       : dia ? "☀️ Céu limpo" : "🌙 Céu limpo";
-    const txt = rotulo + " · " + Math.round(Number(d.current.temperature_2m)) + "°C em " + city;
+    const txt = rotulo + " · " + Math.round(Number(d.current.temperature_2m)) + "°C"; /* CLIMA-SEM-QUADRO-19-12 */
     el.textContent = txt;
     window.__portalWeatherKind = kind;
     window.__portalWeatherCity = city;
@@ -7250,7 +7303,7 @@ window.loadPortalWeather = function(cityName) {
     terminar();
     if (!aindaVale()) return;
     if (!cacheFresco) {
-      el.textContent = "🌡️ Clima de " + city + " indisponível agora";
+      el.textContent = "🌡️ Clima indisponível agora"; /* CLIMA-SEM-QUADRO-19-12 */
       window.__portalWeatherKind = null;
       window.__portalWeatherIsDay = null;
     }
