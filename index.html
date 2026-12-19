@@ -4704,9 +4704,9 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <!-- EVENTOS-LISTA-SERVICOS-VISIVEL-19-12: atalhos grandes -->
         <div class="grid grid-cols-2 gap-2.5">
           <a href="#guia-turismo" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-extrabold shadow transition">🛠️ Serviços e Empresas</a>
-          <a href="#alugar-imovel" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-sm font-extrabold shadow transition">🏠 Alugar Imóvel</a>
           <button type="button" onclick="portalAbrirTelaPropria('classificados')" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-white border-2 border-terracotta-500 text-charcoal-900 text-sm font-extrabold shadow transition">🛍️ Classificados</button>
-          <button type="button" onclick="portalAbrirTelaPropria('emprego')" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-white border-2 border-charcoal-900 text-charcoal-900 text-sm font-extrabold shadow transition">💼 Emprego</button>
+          <button type="button" onclick="portalAbrirTelaPropria('emprego')" class="col-span-2 flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-white border-2 border-charcoal-900 text-charcoal-900 text-sm font-extrabold shadow transition">💼 Emprego</button>
+          <a href="#alugar-imovel" class="col-span-2 flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-sm font-extrabold shadow transition">🏠 Alugar Imóvel</a>
         </div>
       </div>
     </section>
@@ -4886,7 +4886,8 @@ html.portal-dark body header.portal-main-header #portal-weather {
 
         <!-- Painel de Filtros Próprios da Categoria Ativa + Campo Rápido "O que você está vendendo / anunciando?" -->
         <div id="category-dynamic-filters-box" class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-3">
-          <div class="bg-white border border-terracotta-500/30 rounded-2xl p-3.5 shadow-sm space-y-2.5">
+          <button type="button" id="quick-job-open-btn" onclick="portalAbrirFormEmprego()" class="hidden w-full py-3 rounded-2xl text-white text-sm font-extrabold shadow" style="background:#315B47">💼 Publicar vaga ou procurar emprego (grátis)</button>
+          <div id="quick-selling-box" class="bg-white border border-terracotta-500/30 rounded-2xl p-3.5 shadow-sm space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <label for="quick-selling-input" class="text-xs font-extrabold text-charcoal-900 flex items-center gap-1.5">
                 <i class="fa-solid fa-tag text-terracotta-500"></i>
@@ -5079,15 +5080,20 @@ html.portal-dark body header.portal-main-header #portal-weather {
 
         <div class="space-y-3 border-t border-sand-200 pt-6">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-display text-lg font-extrabold text-charcoal-900">🐶 Bichos</h3>
-            <button type="button" onclick="portalOpenDiaForm('bicho')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Publicar bicho<span class="portal-pago-selo">Grátis</span></button>
+            <h3 class="font-display text-lg font-extrabold" style="color:#203A55">🐾 ACHEI, PERDI MEU BICHO!</h3>
+            <span class="flex flex-wrap gap-2"><button type="button" onclick="portalOpenBichoForm('perdi')" class="px-4 py-2 rounded-xl text-white text-xs font-bold transition shadow" style="background:#A94F36">🐾 PERDI MEU ANIMAL<span class="portal-pago-selo">Grátis</span></button><button type="button" onclick="portalOpenBichoForm('achei')" class="px-4 py-2 rounded-xl text-white text-xs font-bold transition shadow" style="background:#315B47">🐕 ACHEI UM ANIMAL<span class="portal-pago-selo">Grátis</span></button><button type="button" onclick="portalOpenBichoForm('adocao')" class="px-3 py-2 rounded-xl text-xs font-bold transition shadow" style="background:#F5F4EF;color:#203A55;border:1px solid #D9A13A">Adoção (sem venda)</button></span>
           </div>
-          <p class="text-xs text-charcoal-800/75">Perdi meu bicho, achei um bicho ou adoção de cachorro e gato. Adoção é sem venda de animal.</p>
+          <p class="text-xs" style="color:#203A55">Seu melhor amigo pode estar mais perto do que você imagina. Vamos ajudar a encontrá-lo! Perdeu ou achou um animal nas cidades do Vale? Publique aqui, grátis. Sem endereço completo de casa, por segurança.</p>
           <div class="flex flex-wrap gap-2">
-            <input type="text" id="dia-search-bicho" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar bicho..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
-            <select autocomplete="off" id="dia-filter-bicho" onchange="portalRenderDiaADia()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs font-semibold" aria-label="Tipo de aviso de bicho">
-              <option value="ALL">Todos</option><option value="perdi">Perdi meu bicho</option><option value="achei">Achei um bicho</option><option value="adocao">Adoção</option>
+            <input type="text" id="dia-search-bicho" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar nome, cor, raça..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
+            <select autocomplete="off" id="dia-filter-bicho" onchange="portalRenderDiaADia()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs font-semibold" aria-label="Animal perdido ou encontrado">
+              <option value="ALL">Perdido e encontrado</option><option value="perdi">Animal perdido</option><option value="achei">Animal encontrado</option><option value="adocao">Adoção</option>
             </select>
+            <select autocomplete="off" id="dia-filter-bicho-especie" onchange="portalRenderDiaADia()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs font-semibold" aria-label="Espécie do animal">
+              <option value="ALL">Todos os animais</option><option value="cachorro">Cachorro</option><option value="gato">Gato</option><option value="passaro">Pássaro</option><option value="outro">Outros animais</option>
+            </select>
+            <select autocomplete="off" id="dia-filter-bicho-cidade" onchange="portalRenderDiaADia()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs font-semibold" aria-label="Cidade do animal"><option value="ALL">Todas as 55 cidades</option></select>
+            <input type="text" id="dia-filter-bicho-bairro" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Bairro ou comunidade..." class="w-full sm:w-52 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" readonly />
           </div>
           <div id="dia-grid-bicho" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </div>
@@ -6132,8 +6138,18 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <label class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 cursor-pointer"><input autocomplete="off" type="checkbox" id="dd-curso-gratis" class="mt-0.5" /><span class="text-[11px] font-bold text-charcoal-800 leading-snug">Confirmo que é grátis de verdade, sem cobrar nada de quem participa. *</span></label>
         </div>
         <div id="dd-fields-bicho" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div><label class="font-bold text-charcoal-800 block mb-1">O que é? *</label><select autocomplete="off" id="dd-bicho-tipo" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="perdi">Perdi meu bicho</option><option value="achei">Achei um bicho</option><option value="adocao">Adoção (sem venda)</option></select></div>
-          <div><label class="font-bold text-charcoal-800 block mb-1">Quando foi? (se perdeu ou achou)</label><input autocomplete="off" type="date" id="dd-bicho-quando" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+          <div><label class="font-bold text-charcoal-800 block mb-1">O que é? *</label><select autocomplete="off" id="dd-bicho-tipo" onchange="portalBichoTipoSync()" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="perdi">🐾 Perdi meu animal</option><option value="achei">🐕 Achei um animal</option><option value="adocao">Adoção (sem venda)</option></select></div>
+          <div><label class="font-bold text-charcoal-800 block mb-1">Espécie *</label><select autocomplete="off" id="dd-bicho-especie" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="cachorro">Cachorro</option><option value="gato">Gato</option><option value="passaro">Pássaro</option><option value="outro">Outro</option></select></div>
+          <div><label class="font-bold text-charcoal-800 block mb-1">Raça (se souber)</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="dd-bicho-raca" placeholder="Ex: vira-lata, poodle, siamês" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+          <div><label class="font-bold text-charcoal-800 block mb-1">Sexo</label><select autocomplete="off" id="dd-bicho-sexo" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="">Não sei</option><option value="macho">Macho</option><option value="femea">Fêmea</option></select></div>
+          <div><label class="font-bold text-charcoal-800 block mb-1">Porte *</label><select autocomplete="off" id="dd-bicho-porte" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="pequeno">Pequeno</option><option value="medio">Médio</option><option value="grande">Grande</option></select></div>
+          <div><label class="font-bold text-charcoal-800 block mb-1" id="dd-bicho-cidade-label">Cidade onde desapareceu *</label><select autocomplete="off" id="dd-bicho-cidade" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select></div>
+          <div><label class="font-bold text-charcoal-800 block mb-1" id="dd-bicho-quando-label">Data em que desapareceu *</label><input autocomplete="off" type="date" id="dd-bicho-quando" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+          <div><label class="font-bold text-charcoal-800 block mb-1" id="dd-bicho-local-label">Local aproximado onde foi visto por último</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="dd-bicho-local" placeholder="Ex: perto da praça (sem número de casa)" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+          <div id="dd-bicho-estado-wrap" class="hidden"><label class="font-bold text-charcoal-800 block mb-1">Estado aparente do animal</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="dd-bicho-estado" placeholder="Ex: bem, com coleira, mancando, assustado" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+          <div><label class="font-bold text-charcoal-800 block mb-1" id="dd-bicho-responsavel-label">Nome do responsável *</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="dd-bicho-responsavel" placeholder="Quem cuida do animal" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+          <label class="flex items-start gap-2.5 p-2.5 rounded-2xl cursor-pointer sm:col-span-2" style="background:#F5F4EF;border:1px solid #D9A13A"><input autocomplete="off" type="checkbox" id="dd-bicho-autoriza-whatsapp" class="mt-0.5" checked /><span class="text-[11px] font-bold leading-snug" style="color:#203A55">Autorizo mostrar o botão de WhatsApp no anúncio, pra quem achar meu bicho falar comigo. Desmarque se não quiser mostrar.</span></label>
+          <p class="text-[11px] font-bold sm:col-span-2" style="color:#A94F36">🔒 Por segurança: não coloque endereço completo de casa. Só cidade, bairro ou comunidade e local aproximado.</p>
         </div>
         <div id="dd-fields-aviso" class="hidden">
           <label class="font-bold text-charcoal-800 block mb-1">Vale até quando? *</label>
@@ -6212,7 +6228,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <p class="font-extrabold text-charcoal-900 text-sm">2. Localização</p>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div><label class="font-bold text-charcoal-800 block mb-1">Estado *</label><select autocomplete="off" id="rent-state"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="MG">MG</option></select></div>
-            <div><label class="font-bold text-charcoal-800 block mb-1">Cidade *</label><select autocomplete="off" id="rent-city" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Cidade onde a casa está *</label><select autocomplete="off" id="rent-city" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select></div>
             <div><label class="font-bold text-charcoal-800 block mb-1">Bairro ou comunidade *</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="rent-neighborhood" placeholder="Ex: Centro, Pau D'Óleo..."  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
         </div>
         <p class="text-[11px] text-charcoal-800/70">Não coloque o endereço completo: no anúncio aparece só a cidade e o bairro.</p>
@@ -9494,6 +9510,7 @@ window.selectCategoryFilter = function(cat) {
     return;
   }
   state.selectedCategory = cat;
+  if (window.portalIsJobCategory(cat)) window.__portalJobFormOpen = false;
   categoryPanelOpen = true; /* ABRE-FECHA-18-12 */
   if (cat !== "ALL") {
     const grp = portalCategoryGroupsWithAll().find((g) => g.categories.includes(cat));
@@ -9514,9 +9531,20 @@ window.portalJobSalaryNumber = function(text) {
   var n = Number(t);
   return isFinite(n) ? n : 0;
 };
+window.portalAbrirFormEmprego = function() {
+  window.__portalJobFormOpen = true;
+  window.portalSyncQuickJobPanel();
+  var inp = document.getElementById("quick-selling-input");
+  if (inp) inp.focus();
+};
 window.portalSyncQuickJobPanel = function() {
   var cat = state.selectedCategory;
   var job = window.portalIsJobCategory(cat);
+  /* EMPREGO-FORM-FECHADO-19-12: formulario de emprego nao ocupa a tela */
+  var _box = document.getElementById("quick-selling-box");
+  var _btn = document.getElementById("quick-job-open-btn");
+  if (_box) _box.classList.toggle("hidden", job && !window.__portalJobFormOpen);
+  if (_btn) _btn.classList.toggle("hidden", !(job && !window.__portalJobFormOpen));
   var vaga = cat === "Empregos e vagas";
   var show = function(id, on) {
     var el = document.getElementById(id);
@@ -9888,7 +9916,6 @@ const PORTAL_CATEGORY_GROUPS = [
   { id: "produtos", label: "\u{1F6CD}\uFE0F Produtos", categories: ["Artesanato de barro do Vale", "Beb\xEAs e crian\xE7as", "Beleza e cosm\xE9ticos", "Bolsas e acess\xF3rios", "Cal\xE7ados", "Casa e decora\xE7\xE3o", "Celulares", "Computadores", "Eletrodom\xE9sticos", "Eletr\xF4nicos", "M\xF3veis", "Produtos novos e usados", "Roupas"] },
   { id: "imoveis", label: "\u{1F3E0} Im\xF3veis", categories: ["Aluguel e loca\xE7\xE3o", "Casas", "Ch\xE1caras e s\xEDtios", "Im\xF3veis", "Terrenos"] },
   { id: "veiculos", label: "\u{1F697} Ve\xEDculos", categories: ["Motos", "Pe\xE7as e acess\xF3rios", "Ve\xEDculos", "Veículo à venda"] },
-  { id: "empregos", label: "\u{1F4BC} Empregos", categories: ["Empregos e vagas", "Procuro emprego"] },
   { id: "servicos", label: "\u{1F6E0}\uFE0F Servi\xE7os e empresas", categories: ["Alimenta\xE7\xE3o e delivery", "Educa\xE7\xE3o e cursos", "Empresas e com\xE9rcios", "Profissionais", "Restaurantes e lanchonetes", "Sa\xFAde e bem-estar", "Servi\xE7os", "Turismo e hospedagem"] },
   { id: "mais", label: "\u2728 Mais", categories: ["Agro e animais", "Queijo curado", "Ração a granel", "Brechó da cidade", "Brechó infantil", "Gelo pra festa", "Carregador e capinha de celular", "Produto da roça", "Lenha, carvão e ração", "Tempero, pimenta e conserva caseira", "Terra, lote e casa na roça (confira o documento)", "Pinga artesanal e licor (só maior de idade)", "Rede e tapete", "Gado, cavalo e galinha", "Doce, rapadura e requeijão", "Bicicleta, celular e eletro usado", "Classificados gerais", "Esporte e lazer", "Ofertas e promo\xE7\xF5es", "Oportunidades"] }
 ];
@@ -9953,7 +9980,7 @@ function renderCategoriesAndAds() {
     } else if (state.categoriesExpanded) {
       panelsHtml = groups.map((g) => `<div class="portal-tab-panel"><h3>${escapeHTML(g.label)}</h3><div class="portal-subcat-row">${g.categories.map(subcatBtn).join("")}</div></div>`).join("");
     } else if (activeCategoryTab === "todas") {
-      const allCats = state.settings.categories.filter((c) => !window.portalIsOwnSectionCategory(c)).slice().sort((a, b) => a.localeCompare(b, "pt-BR"));
+      const allCats = state.settings.categories.filter((c) => !window.portalIsOwnSectionCategory(c) && !window.portalIsJobCategory(c)).slice().sort((a, b) => a.localeCompare(b, "pt-BR"));
       panelsHtml = `<div class="portal-tab-panel"><div class="portal-subcat-row">${allCats.map(subcatBtn).join("")}</div></div>`;
     } else {
       const group = groups.find((g) => g.id === activeCategoryTab) || groups[0];
@@ -10167,7 +10194,7 @@ function renderAdsSection() {
   const specific = (((_e = document.getElementById("filter-ad-specific")) == null ? void 0 : _e.value) || "").trim().toLowerCase();
   let list = state.ads.filter(
     /* TESTAR-DENUNCIA-19-12: vendido sai dos disponiveis e fica no historico do anunciante/admin. */
-    (a) => a.status === "aprovado" && a.category !== "Alugar imóvel" && !(window.portalIsDiaADiaCategory && window.portalIsDiaADiaCategory(a.category)) && !window.portalIsOwnSectionCategory(a.category) && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a) /* ALUGAR-IMOVEL-19-12: aluguel no lugar dele */
+    (a) => a.status === "aprovado" && a.category !== "Alugar imóvel" && !(window.portalIsDiaADiaCategory && window.portalIsDiaADiaCategory(a.category)) && !window.portalIsOwnSectionCategory(a.category) && (window.portalIsJobCategory(state.selectedCategory) || !window.portalIsJobCategory(a.category)) && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a) /* EMPREGO-FORA-CLASSIFICADOS-19-12 */
   );
   if (state.selectedCategory !== "ALL") list = list.filter((a) => a.category === state.selectedCategory);
   if (priceMode !== "ALL") list = list.filter((a) => a.priceMode === priceMode);
@@ -17556,12 +17583,8 @@ window.addEventListener("DOMContentLoaded", () => {
           showToast("Informe o WhatsApp para contato, com DDD, ex.: (38) 99999-9999.", "error");
           $("rent-whatsapp").focus(); return;
         }
-        var isCompany = window.portalIsCompanyAccount && window.portalIsCompanyAccount(p);
-        if (p && !p.isCEO && !isCompany && !state.isAdmin &&
-            normalizeCity(city) !== normalizeCity(state.selectedCity)) {
-          showToast("Você quer anunciar em outra cidade? Entre na cidade desejada para anunciar.", "error");
-          return;
-        }
+        /* ALUGUEL-CIDADE-CASA-19-12: mora em Turmalina e a casa e em
+           Capelinha? Anuncia daqui e aparece la, na cidade da casa. */
         var photos = previewPhotos.slice();
         if (!photos.length) {
           var input = $("rent-photos");
@@ -17641,7 +17664,7 @@ window.addEventListener("DOMContentLoaded", () => {
           authorAvatarUrl: p ? p.avatarUrl || "" : "",
           protectedPhone: whatsapp,
           city: city,
-          originCity: p && window.portalOriginCity ? window.portalOriginCity(p) : city,
+          originCity: city, /* ALUGUEL-CIDADE-CASA-19-12 */
           serviceCities: [], reachAuthorized: false,
           category: CAT,
           title: title, description: description,
@@ -17665,7 +17688,7 @@ window.addEventListener("DOMContentLoaded", () => {
         if (p && window.syncParticipantRecord) syncParticipantRecord(p);
         closeModal("rental-modal");
         window.portalRenderRentals();
-        showToast("Imóvel para alugar publicado grátis em " + city + "!");
+        showToast("Imóvel para alugar publicado grátis! Ele aparece em " + city + ", onde a casa está.");
       }
 
       window.portalRentalContact = function (id) {
@@ -18285,7 +18308,7 @@ window.addEventListener("DOMContentLoaded", () => {
     onibus:   { cat: "Ônibus entre cidades",  badge: "🚌 Ônibus",        done: "Encerrada",  doneBtn: "Encerrar linha" },
     aviso:    { cat: "Quadro de avisos",      badge: "📌 Aviso",         done: "Encerrado",  doneBtn: "Encerrar aviso" },
     doacao:   { cat: "Doação",                badge: "🤲 Doação",        done: "Já doei",    doneBtn: "Já doei" },
-    bicho:    { cat: "Bichos",                badge: "🐶 Bicho",         done: "Resolvido",  doneBtn: "Marcar resolvido" },
+    bicho:    { cat: "Bichos",                badge: "🐾 Bicho",         done: "Encontrado", doneBtn: "Marcar encontrado" }, /* ACHEI-PERDI-MEU-BICHO-19-12 */
     curso:    { cat: "Cursos e aulas grátis", badge: "🎓 Curso grátis",  done: "Encerrado",  doneBtn: "Encerrar curso" },
     igreja:   { cat: "Igreja e culto",        badge: "⛪ Igreja",        done: "Encerrado",  doneBtn: "Encerrar cadastro" },
     esporte:  { cat: "Esporte",               badge: "⚽ Esporte",       done: "Encerrado",  doneBtn: "Encerrar" },
@@ -18504,14 +18527,14 @@ window.addEventListener("DOMContentLoaded", () => {
     onibus:   ["Linha de ônibus", "Nome da empresa *", "Ponto de saída, paradas e qualquer aviso da linha. *"],
     aviso:    ["Publicar aviso", "Título do aviso *", "Escreva o aviso com palavras simples. *"],
     doacao:   ["Doar um item", "O que você quer doar? *", "Conte como está o item e onde a pessoa retira. *"],
-    bicho:    ["Publicar bicho", "Qual bicho é? *", "Conte cor, tamanho, nome se tiver e qualquer detalhe que ajude. *"],
+    bicho:    ["ACHEI, PERDI MEU BICHO!", "Nome do animal (se souber)", "Cor e características, e informações importantes que ajudem a reconhecer. *"],
     curso:    ["Curso ou aula grátis", "Nome do curso ou da aula *", "Conte o que vai aprender e pra quem é. *"],
     igreja:   ["Cadastrar igreja", "Nome da igreja *", "Endereço e qualquer aviso para quem vai pela primeira vez."],
     esporte:  ["Jogo, campeonato ou quadra", "Título *", "Conte como vai ser e quem pode participar. *"],
     estrada:  ["Avisar tempo e estrada", "Título do aviso *", "Conte o que você viu, com palavras simples. É aviso de morador, não oficial. *"],
     indicacao:["Me indique uma série, um filme, tudo", "Nome do filme, da série ou do desenho *", "Por que você indica? Conte sem contar o final. Não coloque link. *"]
   };
-  var previewPhoto = "";
+  var previewPhoto = ""; var previewPhotos = [];
   function fillCities(sel, selected) {
     if (!sel) return;
     var cidades = ((state.settings && state.settings.cities) || []).slice().sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
@@ -18527,10 +18550,12 @@ window.addEventListener("DOMContentLoaded", () => {
     previewPhoto = "";
     var box = $("dd-photo-preview");
     if (!files || !files.length) { if (box) { box.innerHTML = ""; box.classList.add("hidden"); } return; }
-    var data = await readFilesAsCompressedDataURLs(files, 1);
-    if (data[0] && data[0].url) {
-      previewPhoto = data[0].url;
-      if (box) { box.innerHTML = '<img loading="lazy" decoding="async" src="' + esc(previewPhoto) + '" alt="Foto escolhida" class="w-20 h-20 rounded-xl object-cover border border-sand-300" />'; box.classList.remove("hidden"); }
+    var ehBicho = val("dd-kind") === "bicho";
+    var data = await readFilesAsCompressedDataURLs(files, ehBicho ? 6 : 1);
+    previewPhotos = data.filter(function (x) { return x && x.url; }).map(function (x) { return x.url; });
+    if (previewPhotos[0]) {
+      previewPhoto = previewPhotos[0];
+      if (box) { box.innerHTML = previewPhotos.map(function (u) { return '<img loading="lazy" decoding="async" src="' + esc(u) + '" alt="Foto do animal" class="w-20 h-20 rounded-xl object-cover border border-sand-300 inline-block mr-2" />'; }).join(""); box.classList.remove("hidden"); }
     }
   };
   function empresaOuAdmin() {
@@ -18572,6 +18597,7 @@ window.addEventListener("DOMContentLoaded", () => {
     $("dd-title-label").textContent = t[1];
     $("dd-desc-label").textContent = t[2];
     $("dd-submit-btn").textContent = ad ? "Salvar alterações" : (kind === "aviso" ? "Publicar aviso no quadro" : kind === "indicacao" && !ehAdminOuCeo() ? "Enviar indicação pra aprovação" : "Publicar grátis");
+    if (kind === "bicho") window.portalBichoTipoSync();
     ["oferta", "achei", "carona", "farmacia", "onibus", "aviso", "bicho", "curso", "igreja", "esporte", "estrada", "indicacao"].forEach(function (k) {
       var el = $("dd-fields-" + k); if (el) el.classList.toggle("hidden", k !== kind);
     });
@@ -18606,8 +18632,19 @@ window.addEventListener("DOMContentLoaded", () => {
     setVal("dd-indicacao-onde-modo", d.ondeModo || "nao-sei");
     setVal("dd-indicacao-onde-nome", d.ondeNome || "");
     var confInd = $("dd-indicacao-confirmado"); if (confInd) confInd.checked = Boolean(d.ondeConfirmado);
-    setVal("dd-bicho-tipo", d.tipo || "perdi");
-    setVal("dd-bicho-quando", d.quando || "");
+    setVal("dd-bicho-tipo", d.tipo || window.portalBichoTipoInicial || "perdi");
+    window.portalBichoTipoInicial = "";
+    setVal("dd-bicho-especie", d.especie || "cachorro");
+    setVal("dd-bicho-raca", d.raca || "");
+    setVal("dd-bicho-sexo", d.sexo || "");
+    setVal("dd-bicho-porte", d.porte || "medio");
+    fillCities($("dd-bicho-cidade"), d.cidadeBicho || (ad && ad.city) || state.selectedCity);
+    setVal("dd-bicho-quando", d.quando || (ad ? "" : hojeSP()));
+    setVal("dd-bicho-local", d.local || "");
+    setVal("dd-bicho-estado", d.estado || "");
+    setVal("dd-bicho-responsavel", d.responsavel || (p ? ((p.firstName || "") + " " + (p.lastName || "")).trim() : ""));
+    var autZap = $("dd-bicho-autoriza-whatsapp"); if (autZap) autZap.checked = d.whatsappAutorizado !== false;
+    window.portalBichoTipoSync();
     setVal("dd-curso-tipo", d.tipo || "curso");
     setVal("dd-curso-quem", d.quem || "");
     setVal("dd-curso-onde", d.onde || "cidade");
@@ -18621,8 +18658,8 @@ window.addEventListener("DOMContentLoaded", () => {
     setVal("dd-esporte-dia", d.dia || "");
     setVal("dd-esporte-hora", d.hora || "");
     setVal("dd-esporte-times", d.times || "");
-    var foto = $("dd-photo"); if (foto) foto.value = "";
-    previewPhoto = "";
+    var foto = $("dd-photo"); if (foto) { foto.value = ""; foto.multiple = kind === "bicho"; }
+    previewPhoto = ""; previewPhotos = [];
     var box = $("dd-photo-preview");
     if (box) {
       box.innerHTML = ad && ad.photos && ad.photos[0]
@@ -18633,6 +18670,42 @@ window.addEventListener("DOMContentLoaded", () => {
     openModal("dia-modal");
   };
 
+  /* ACHEI-PERDI-MEU-BICHO-19-12 */
+  window.portalOpenBichoForm = function (tipo) {
+    window.portalBichoTipoInicial = tipo || "perdi";
+    window.portalOpenDiaForm("bicho");
+  };
+  window.portalBichoTipoSync = function () {
+    if (val("dd-kind") !== "bicho") return;
+    var tipo = val("dd-bicho-tipo") || "perdi";
+    var perdi = tipo === "perdi", achei = tipo === "achei";
+    var set = function (id, txt) { var el = $(id); if (el) el.textContent = txt; };
+    set("dd-bicho-cidade-label", perdi ? "Cidade onde desapareceu *" : achei ? "Cidade onde foi encontrado *" : "Cidade do animal *");
+    set("dd-bicho-quando-label", perdi ? "Data em que desapareceu *" : achei ? "Data em que encontrou *" : "Data (se tiver)");
+    set("dd-bicho-local-label", perdi ? "Local aproximado onde foi visto por último" : "Local aproximado onde encontrou");
+    set("dd-bicho-responsavel-label", achei ? "Nome de quem encontrou *" : "Nome do responsável *");
+    set("dd-title-label", perdi ? "Nome do animal *" : "Nome do animal (se souber)");
+    set("dd-desc-label", perdi ? "Cor, características e informações importantes *" : "Cor, características e informações adicionais *");
+    var est = $("dd-bicho-estado-wrap"); if (est) est.classList.toggle("hidden", !achei);
+    var btn = $("dd-submit-btn");
+    if (btn && !val("dd-edit-id")) btn.textContent = perdi ? "PUBLICAR ANIMAL PERDIDO" : achei ? "PUBLICAR ANIMAL ENCONTRADO" : "Publicar adoção grátis";
+    var sub = $("dia-modal-subtitle");
+    if (sub) sub.textContent = "Grátis. Seu melhor amigo pode estar mais perto do que você imagina. Vamos ajudar a encontrá-lo!";
+  };
+  window.portalBichoConclude = function (id, status) {
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad || kindOf(ad) !== "bicho") return;
+    if (!window.portalPodeApagarAd(ad)) { showToast("Só quem publicou ou a administração pode fazer isso.", "error"); return; }
+    if (!confirm("Marcar \"" + ad.title + "\" como " + status.toLowerCase() + "? Ele sai da lista de animais perdidos e encontrados.")) return;
+    ad.concludedStatus = status;
+    ad.updatedAt = Date.now();
+    if (window.portalAdHistory) portalAdHistory(ad, status);
+    saveState();
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    window.portalRenderDiaADia();
+    if (typeof renderCategoriesAndAds === "function") renderCategoriesAndAds();
+    showToast(status === "Voltou pra casa" ? "Que notícia boa! Animal de volta em casa. 🐾" : "Pronto: " + status.toLowerCase() + ".");
+  };
   window.portalSubmitDia = async function (e) {
     e.preventDefault();
     if (e.target.dataset.portalPosting) return;
@@ -18655,6 +18728,10 @@ window.addEventListener("DOMContentLoaded", () => {
     var existing = editId ? (state.ads || []).find(function (a) { return a.id === editId; }) : null;
     if (existing && existing.concludedStatus) { showToast("Isso já foi encerrado e não edita mais.", "error"); return; }
     var title = val("dd-title"), description = val("dd-description");
+    if (kind === "bicho" && !title && val("dd-bicho-tipo") !== "perdi") {
+      var espAuto = { cachorro: "Cachorro", gato: "Gato", passaro: "Pássaro", outro: "Animal" }[val("dd-bicho-especie")] || "Animal";
+      title = espAuto + (val("dd-bicho-tipo") === "achei" ? " encontrado" : " para adoção");
+    }
     var bairro = val("dd-bairro"), whatsapp = val("dd-whatsapp");
     if (!title) { showToast("Coloque o título.", "error"); $("dd-title").focus(); return; }
     if (!description && kind !== "igreja") { showToast("Conte mais na descrição.", "error"); $("dd-description").focus(); return; }
@@ -18733,8 +18810,18 @@ window.addEventListener("DOMContentLoaded", () => {
       if (!d.ondeConfirmado) { d.ondeModo = "nao-sei"; d.ondeNome = ""; }
     } else if (kind === "bicho") {
       d.tipo = val("dd-bicho-tipo") || "perdi";
+      d.especie = val("dd-bicho-especie") || "cachorro";
+      d.raca = val("dd-bicho-raca"); d.sexo = val("dd-bicho-sexo");
+      d.porte = val("dd-bicho-porte") || "medio";
+      d.cidadeBicho = val("dd-bicho-cidade") || state.selectedCity;
       d.quando = val("dd-bicho-quando");
-      if (d.tipo !== "adocao" && !d.quando) { showToast("Informe quando perdeu ou achou o bicho.", "error"); return; }
+      d.local = val("dd-bicho-local"); d.estado = val("dd-bicho-estado");
+      d.responsavel = val("dd-bicho-responsavel");
+      d.whatsappAutorizado = Boolean($("dd-bicho-autoriza-whatsapp") && $("dd-bicho-autoriza-whatsapp").checked);
+      if (!d.responsavel) { showToast(d.tipo === "achei" ? "Informe o nome de quem encontrou." : "Informe o nome do responsável.", "error"); $("dd-bicho-responsavel").focus(); return; }
+      if (d.tipo !== "adocao" && !d.quando) { showToast(d.tipo === "perdi" ? "Informe a data em que desapareceu." : "Informe a data em que encontrou.", "error"); return; }
+      if (d.quando && d.quando > hojeSP()) { showToast("A data não pode ser no futuro.", "error"); return; }
+      city = d.cidadeBicho;
     } else if (kind === "curso") {
       d.tipo = val("dd-curso-tipo") || "curso";
       d.quem = val("dd-curso-quem"); d.onde = val("dd-curso-onde") || "cidade";
@@ -18767,7 +18854,7 @@ window.addEventListener("DOMContentLoaded", () => {
       if (d.tipo !== "quadra" && !d.times) { showToast("Informe os times do jogo ou campeonato.", "error"); return; }
       expiresAt = fimDoDia(d.dia);
     }
-    var photos = previewPhoto ? [previewPhoto] : [];
+    var photos = previewPhotos.length ? previewPhotos.slice() : (previewPhoto ? [previewPhoto] : []);
     if (!photos.length && existing && existing.photos && existing.photos.length) photos = existing.photos.slice();
     var authorId = p ? p.id : "admin";
     var authorName = p ? (p.commercialName || ((p.firstName || "") + " " + (p.lastName || "")).trim()) : "Administração do Portal";
@@ -18839,6 +18926,9 @@ window.addEventListener("DOMContentLoaded", () => {
     }
     var ad = (state.ads || []).find(function (a) { return a.id === id; });
     if (!ad) return;
+    if (kindOf(ad) === "bicho" && ad.diaADia && ad.diaADia.whatsappAutorizado === false) {
+      showToast("Quem publicou não autorizou mostrar o WhatsApp neste anúncio.", "error"); return;
+    }
     var owner = (state.participants || []).find(function (x) { return x.id === ad.authorId; });
     var phone = String((owner && owner.whatsapp) || ad.protectedPhone || "").replace(/\D/g, "");
     if (!phone) { showToast("Contato indisponível no momento.", "error"); return; }
@@ -18848,6 +18938,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (kind === "carona") msg = "Olá! Vim pelo Portal BR-367. Vi sua carona de " + ad.diaADia.de + " para " + ad.diaADia.para + " e quero combinar.";
     if (kind === "curso") msg = "Olá! Vim pelo Portal BR-367. Quero me inscrever no curso grátis \"" + ad.title + "\".";
     if (kind === "doacao") msg = "Olá! Vim pelo Portal BR-367. Vi sua doação \"" + ad.title + "\" e tenho interesse.";
+    if (kind === "bicho") msg = "Olá! Vim pelo Portal BR-367, da área ACHEI, PERDI MEU BICHO. Vi o anúncio \"" + ad.title + "\" em " + (ad.city || "") + " e quero ajudar.";
     try { pushNotification("Novo interessado", "Interesse em \"" + ad.title + "\"", state.currentParticipant.firstName + " chamou no WhatsApp.", ad.authorId); } catch (e) {}
     window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
   };
@@ -18900,8 +18991,15 @@ window.addEventListener("DOMContentLoaded", () => {
     } else if (kind === "aviso") {
       out.push("Vale até " + fmtData(d.validade));
     } else if (kind === "bicho") {
-      out.push(d.tipo === "perdi" ? "Perdi meu bicho" : d.tipo === "achei" ? "Achei um bicho" : "Adoção, sem venda");
-      if (d.quando) out.push("Quando: " + fmtData(d.quando));
+      out.push(d.tipo === "perdi" ? "🔴 PERDIDO" : d.tipo === "achei" ? "🟢 ENCONTRADO" : "Adoção, sem venda");
+      var espNome = { cachorro: "Cachorro", gato: "Gato", passaro: "Pássaro", outro: "Outro animal" }[d.especie];
+      if (espNome) out.push(espNome + (d.raca ? " • " + d.raca : ""));
+      if (d.sexo) out.push(d.sexo === "macho" ? "Macho" : "Fêmea");
+      if (d.porte) out.push("Porte " + ({ pequeno: "pequeno", medio: "médio", grande: "grande" }[d.porte] || d.porte));
+      if (d.quando) out.push((d.tipo === "perdi" ? "Desapareceu em " : d.tipo === "achei" ? "Encontrado em " : "Data: ") + fmtData(d.quando));
+      if (d.local) out.push("Local aproximado: " + d.local);
+      if (d.estado) out.push("Estado: " + d.estado);
+      if (d.responsavel) out.push((d.tipo === "achei" ? "Quem encontrou: " : "Responsável: ") + d.responsavel);
     } else if (kind === "curso") {
       out.push("Grátis");
       if (d.tipo === "reforco") out.push("Reforço escolar");
@@ -18952,7 +19050,7 @@ window.addEventListener("DOMContentLoaded", () => {
       if (kind === "doacao" || kind === "bicho" || kind === "oferta") return false;
       if (!mine) return false;
     }
-    if (!(window.portalItemInSelectedCity && portalItemInSelectedCity(ad))) return false;
+    if (kind !== "bicho" && !(window.portalItemInSelectedCity && portalItemInSelectedCity(ad))) return false;
     if (kind === "carona" && d.dia && d.dia < hojeSP()) return false;
     if (kind === "curso" && d.dia && d.dia < hojeSP()) return false;
     if (kind === "esporte" && d.dia && d.dia < hojeSP()) return false;
@@ -18969,9 +19067,18 @@ window.addEventListener("DOMContentLoaded", () => {
     var foto = ad.photos && ad.photos[0];
     var preco = precoTexto(ad);
     var publicado = ad.createdAt ? new Date(Number(ad.createdAt)).toLocaleDateString("pt-BR") : "";
+    var seloBicho = kind === "bicho"
+      ? '<span class="absolute top-3 left-3 px-3 py-1 rounded-full text-white text-[11px] font-extrabold shadow" style="background:' + (d.tipo === "perdi" ? "#A94F36" : d.tipo === "achei" ? "#315B47" : "#203A55") + '">' + (d.tipo === "perdi" ? "🔴 PERDIDO" : d.tipo === "achei" ? "🟢 ENCONTRADO" : "🐾 ADOÇÃO") + "</span>" : "";
+    var fotosBicho = kind === "bicho" && ad.photos && ad.photos.length
+      ? '<div class="relative bg-sand-200"><div class="flex overflow-x-auto snap-x" style="scrollbar-width:none">'
+        + ad.photos.map(function (u) { return '<img loading="lazy" decoding="async" src="' + esc(u) + '" alt="' + esc(ad.title) + '" class="w-full h-52 object-cover shrink-0 snap-center" />'; }).join("")
+        + "</div>" + seloBicho
+        + (ad.photos.length > 1 ? '<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/60 text-white text-[10px] font-bold">1/' + ad.photos.length + " · deslize →</span>" : "")
+        + "</div>" : "";
     return '<article id="dia-card-' + ad.id + '" class="bg-white border border-sand-300 rounded-3xl overflow-hidden shadow-sm flex flex-col justify-between">'
       + "<div>"
-      + (foto ? '<div class="relative h-40 bg-sand-200"><img loading="lazy" decoding="async" src="' + esc(foto) + '" alt="' + esc(ad.title) + '" class="w-full h-full object-cover" />'
+      + (fotosBicho ? fotosBicho
+        : foto ? '<div class="relative h-40 bg-sand-200"><img loading="lazy" decoding="async" src="' + esc(foto) + '" alt="' + esc(ad.title) + '" class="w-full h-full object-cover" />'
               + '<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-charcoal-900/85 text-white text-[10px] font-bold">' + esc(cfg.badge) + "</span></div>"
               : '<div class="px-4 pt-4"><span class="px-2.5 py-1 rounded-full bg-charcoal-900 text-white text-[10px] font-bold">' + esc(cfg.badge) + "</span></div>")
       + '<div class="p-4 space-y-2">'
@@ -18990,15 +19097,23 @@ window.addEventListener("DOMContentLoaded", () => {
       + '<div class="p-4 pt-0 space-y-3">'
       + (kind === "aviso" && ehAdminOuCeo() && !avisoLiberado(ad)
           ? '<button type="button" onclick="portalQuadroAprovar(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">✅ Aprovar aviso pro quadro</button>' : "")
-      + (ad.protectedPhone && !ad.concludedStatus && kind !== "aviso" && kind !== "indicacao"
-          ? '<button type="button" onclick="portalDiaContact(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"><i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp</button>' : "")
+      + (ad.protectedPhone && !ad.concludedStatus && kind !== "aviso" && kind !== "indicacao" && !(kind === "bicho" && d.whatsappAutorizado === false)
+          ? '<button type="button" onclick="portalDiaContact(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"><i class="fa-brands fa-whatsapp"></i> ' + (kind === "bicho" ? "Falar no WhatsApp sobre o bicho" : "Chamar no WhatsApp") + "</button>"
+          : kind === "bicho" && d.whatsappAutorizado === false && !ad.concludedStatus
+            ? '<p class="text-[11px] font-bold text-charcoal-800/70">WhatsApp não autorizado por quem publicou.</p>' : "")
       + '<div class="flex items-center justify-between gap-2 flex-wrap text-xs pt-1 border-t border-sand-100">'
       + '<button type="button" onclick="sharePortalAd(\'' + ad.id + '\')" class="font-bold text-charcoal-800 hover:text-terracotta-600"><i class="fa-solid fa-share-nodes mr-1"></i>Compartilhar</button>'
       + '<button type="button" onclick="reportAdContent(\'' + ad.id + '\')" class="text-[11px] text-red-700 hover:underline font-semibold"><i class="fa-solid fa-flag mr-1"></i>Denunciar publicação</button>'
       + (mine
           ? (ad.concludedStatus ? "" : '<button type="button" onclick="portalOpenDiaForm(\'' + kind + '\',\'' + ad.id + '\')" class="text-[11px] text-charcoal-900 font-bold hover:underline"><i class="fa-solid fa-pen mr-1"></i>Editar</button>')
           + (ad.concludedStatus || kind === "oferta" ? "" : '<button type="button" onclick="renewMyAd(\'' + ad.id + '\')" class="text-[11px] text-terracotta-700 font-bold hover:underline">Renovar grátis</button>')
-          + (ad.concludedStatus ? "" : '<button type="button" onclick="portalDiaConclude(\'' + ad.id + '\')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>' + esc(cfg.doneBtn) + "</button>")
+          + (ad.concludedStatus ? "" : kind === "bicho" && d.tipo === "perdi"
+              ? '<button type="button" onclick="portalBichoConclude(\'' + ad.id + '\',\'Voltou pra casa\')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>Encontrado: voltou pra casa</button>'
+                + '<button type="button" onclick="portalBichoConclude(\'' + ad.id + '\',\'Encerrado\')" class="text-[11px] text-charcoal-800 font-bold hover:underline">Encerrar publicação</button>'
+              : kind === "bicho" && d.tipo === "achei"
+              ? '<button type="button" onclick="portalBichoConclude(\'' + ad.id + '\',\'Entregue ao responsável\')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>Entregue ao responsável</button>'
+                + '<button type="button" onclick="portalBichoConclude(\'' + ad.id + '\',\'Encerrado\')" class="text-[11px] text-charcoal-800 font-bold hover:underline">Encerrar publicação</button>'
+              : '<button type="button" onclick="portalDiaConclude(\'' + ad.id + '\')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>' + esc(cfg.doneBtn) + "</button>")
           + '<button type="button" onclick="deleteMyAd(\'' + ad.id + '\')" class="portal-apagar-btn"><i class="fa-solid fa-trash mr-1"></i>Apagar publicação</button>'
           : "")
       + "</div></div></article>";
@@ -19011,7 +19126,7 @@ window.addEventListener("DOMContentLoaded", () => {
     onibus: "Nenhuma linha de ônibus cadastrada pra <strong>{cidade}</strong> ainda. A empresa pode cadastrar aqui, grátis.",
     aviso: "Nenhum aviso no quadro de <strong>{cidade}</strong> agora.",
     doacao: "Nenhuma doação em <strong>{cidade}</strong> agora.",
-    bicho: "Nenhum aviso de bicho em <strong>{cidade}</strong> agora.",
+    bicho: "Nenhum animal perdido ou encontrado aqui agora. Perdeu ou achou um bichinho? Publique grátis: seu melhor amigo pode estar mais perto do que você imagina.",
     curso: "Nenhum curso grátis em <strong>{cidade}</strong> agora.",
     igreja: "Nenhuma igreja cadastrada em <strong>{cidade}</strong> ainda. A própria igreja pode cadastrar os horários aqui, grátis.",
     esporte: "Nenhum jogo, campeonato ou quadra livre em <strong>{cidade}</strong> agora.",
@@ -19029,6 +19144,11 @@ window.addEventListener("DOMContentLoaded", () => {
     atualizarBotaoQuadro();
     fillDestino("dia-filter-carona-destino");
     fillDestino("dia-filter-onibus-destino");
+    var selBichoCidade = $("dia-filter-bicho-cidade");
+    if (selBichoCidade && selBichoCidade.options.length <= 1) {
+      var cidadesBicho = ((state.settings && state.settings.cities) || []).slice().sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
+      selBichoCidade.innerHTML = '<option value="ALL">Todas as 55 cidades</option>' + cidadesBicho.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("");
+    }
     Object.keys(KINDS).forEach(function (kind) {
       var grid = $("dia-grid-" + kind);
       if (!grid) return;
@@ -19037,7 +19157,13 @@ window.addEventListener("DOMContentLoaded", () => {
         if (kindOf(a) !== kind || !visivel(a, kind)) return false;
         var d = a.diaADia || {};
         if (kind === "achei") { var f = val("dia-filter-achei"); if (f && f !== "ALL" && d.tipo !== f) return false; }
-        if (kind === "bicho") { var fb = val("dia-filter-bicho"); if (fb && fb !== "ALL" && d.tipo !== fb) return false; }
+        if (kind === "bicho") {
+          var fb = val("dia-filter-bicho"); if (fb && fb !== "ALL" && d.tipo !== fb) return false;
+          var fe2 = val("dia-filter-bicho-especie"); if (fe2 && fe2 !== "ALL" && (d.especie || "") !== fe2) return false;
+          var fc2 = val("dia-filter-bicho-cidade"); if (fc2 && fc2 !== "ALL" && normalizeCity(a.city) !== normalizeCity(fc2)) return false;
+          var fbairro = normalizeSearchText(val("dia-filter-bicho-bairro"));
+          if (fbairro && !normalizeSearchText((d.bairro || "") + " " + (a.authorNeighborhood || "")).includes(fbairro)) return false;
+        }
         if (kind === "esporte") { var fe = val("dia-filter-esporte"); if (fe && fe !== "ALL" && d.tipo !== fe) return false; }
         if (kind === "indicacao") { var fi = val("dia-filter-indicacao"); if (fi && fi !== "ALL" && d.tipo !== fi) return false; }
         if (kind === "carona") { var fc = val("dia-filter-carona-destino"); if (fc && fc !== "ALL" && d.para !== fc) return false; }
