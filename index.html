@@ -183,7 +183,7 @@
   <meta name="robots" content="index,follow" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://link.infinitepay.io; manifest-src 'self' data:; worker-src 'self'" />
-  <meta name="theme-color" content="#c2410c" />
+  <meta name="theme-color" content="#203A55" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Portal BR-367" />
   <meta property="og:locale" content="pt_BR" />
@@ -704,7 +704,7 @@ html.portal-dark .portal-followers-top .portal-followers-pill strong {color: #FF
       #portal-mini-bar { transition: none !important; }
     }
   </style>
-<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIlBvcnRhbCBCUi0zNjciLCAic2hvcnRfbmFtZSI6ICJCUi0zNjciLCAic3RhcnRfdXJsIjogIi4iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgImJhY2tncm91bmRfY29sb3IiOiAiI2ZmZmZmZiIsICJ0aGVtZV9jb2xvciI6ICIjYzI0MTBjIiwgImljb25zIjogW3sic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTAwIDEwMCclM0UlM0NyZWN0IHdpZHRoPScxMDAnIGhlaWdodD0nMTAwJyByeD0nMjAnIGZpbGw9JyUyM2MyNDEwYycvJTNFJTNDdGV4dCB4PSc1MCcgeT0nNjInIGZvbnQtc2l6ZT0nMzgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGZpbGw9J3doaXRlJyBmb250LWZhbWlseT0nQXJpYWwnIGZvbnQtd2VpZ2h0PSdib2xkJyUzRTM2NyUzQy90ZXh0JTNFJTNDL3N2ZyUzRSIsICJzaXplcyI6ICJhbnkiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIn1dfQ=="><meta name="theme-color" content="#c2410c">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIlBvcnRhbCBCUi0zNjciLCAic2hvcnRfbmFtZSI6ICJCUi0zNjciLCAic3RhcnRfdXJsIjogIi4iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgImJhY2tncm91bmRfY29sb3IiOiAiI0Y1RjRFRiIsICJ0aGVtZV9jb2xvciI6ICIjMjAzQTU1IiwgImljb25zIjogW3sic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTAwIDEwMCclM0UlM0NyZWN0IHdpZHRoPScxMDAnIGhlaWdodD0nMTAwJyByeD0nMjAnIGZpbGw9JyUyM2MyNDEwYycvJTNFJTNDdGV4dCB4PSc1MCcgeT0nNjInIGZvbnQtc2l6ZT0nMzgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGZpbGw9J3doaXRlJyBmb250LWZhbWlseT0nQXJpYWwnIGZvbnQtd2VpZ2h0PSdib2xkJyUzRTM2NyUzQy90ZXh0JTNFJTNDL3N2ZyUzRSIsICJzaXplcyI6ICJhbnkiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIn1dfQ=="><meta name="theme-color" content="#203A55">
   <!-- MODO-ESCURO-CLARO-16-12: escolha claro/escuro salva no aparelho.
        Roda no <head>, antes do corpo, pra nao piscar a tela errada.
        Primeira visita: respeita o modo do celular (prefers-color-scheme). -->
@@ -26582,6 +26582,350 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     } catch (e) {}
   })();
   </script>
+
+
+  <style id="portal-cores-oficiais-19-12">
+    /* CORES-OFICIAIS-19-12: identidade visual oficial do Portal.
+       Azul-marinho, dourado, verde, terracota e off-white em
+       todo o site. Derivados sao so claro/sombra dessas cores. */
+    :root {
+      --oficial-marinho: #203A55;
+      --oficial-dourado: #D9A13A;
+      --oficial-verde: #315B47;
+      --oficial-terracota: #A94F36;
+      --oficial-offwhite: #F5F4EF;
+      --oficial-marinho-escuro: #162A3F;
+      --oficial-marinho-claro: #2E4C6B;
+      --oficial-dourado-escuro: #7A5514;
+      --oficial-dourado-claro: #F7E8C8;
+      --oficial-verde-claro: #DCE8E0;
+      --oficial-terracota-escuro: #8A3F2B;
+      --oficial-terracota-claro: #F3DDD5;
+      /* variaveis antigas passam a apontar pras oficiais */
+      --portal-marinho: #203A55;
+      --portal-marinho-forte: #162A3F;
+      --portal-creme: #F5F4EF;
+      --portal-verde: #315B47;
+      --portal-sol: #D9A13A;
+      --portal-terracota: #A94F36;
+    }
+    html body {
+      background-color: var(--oficial-offwhite) !important;
+      color: var(--oficial-marinho) !important;
+    }
+    html body ::selection { background: var(--oficial-dourado); color: var(--oficial-marinho); }
+    html body main h1, html body main h2, html body main h3, html body main h4 {
+      color: var(--oficial-marinho) !important;
+    }
+    html body main a { color: var(--oficial-verde); }
+    html body main a:hover { color: var(--oficial-terracota); }
+    html body :focus-visible {
+      outline: 3px solid var(--oficial-dourado) !important;
+      outline-offset: 2px !important;
+    }
+    html body input, html body select, html body textarea {
+      background-color: #FFFFFF !important;
+      color: var(--oficial-marinho) !important;
+      border-color: rgba(32,58,85,.28) !important;
+    }
+    html body input:focus, html body select:focus, html body textarea:focus {
+      border-color: var(--oficial-dourado) !important;
+      box-shadow: 0 0 0 3px rgba(217,161,58,.28) !important;
+    }
+    html body input::placeholder, html body textarea::placeholder {
+      color: rgba(32,58,85,.55) !important;
+    }
+
+    /* superficies claras */
+    html body .bg-white { background-color: #FFFFFF !important; }
+    html body .bg-sand-50, html body .bg-sand-100 {
+      background-color: var(--oficial-offwhite) !important;
+    }
+    html body .bg-sand-200 { background-color: #ECE9DF !important; }
+    html body .bg-sand-300 { background-color: #E2DCCB !important; }
+    html body .text-charcoal-900, html body .text-charcoal-800,
+    html body .text-charcoal-700 { color: var(--oficial-marinho) !important; }
+    html body [class*="text-charcoal-800/"], html body [class*="text-charcoal-900/"] {
+      color: rgba(32,58,85,.78) !important;
+    }
+    html body .text-sand-50, html body .text-sand-100,
+    html body .text-sand-200, html body .text-sand-300 {
+      color: var(--oficial-offwhite) !important;
+    }
+    html body .border-sand-100, html body .border-sand-200 {
+      border-color: rgba(32,58,85,.14) !important;
+    }
+    html body .border-sand-300 { border-color: rgba(32,58,85,.24) !important; }
+    html body .border-charcoal-800 { border-color: var(--oficial-marinho) !important; }
+    html body .bg-charcoal-900, html body .bg-charcoal-800 {
+      background-color: var(--oficial-marinho) !important;
+      color: var(--oficial-offwhite) !important;
+    }
+    html body .clay-card {
+      background-color: #FFFFFF !important;
+      border-color: rgba(32,58,85,.16) !important;
+      box-shadow: 0 8px 24px rgba(32,58,85,.10) !important;
+    }
+
+    /* acoes: terracota chama, verde confirma, marinho estrutura */
+    html body .bg-terracotta-500, html body .bg-terracotta-600,
+    html body .bg-red-600, html body .bg-red-700, html body .bg-red-800 {
+      background-color: var(--oficial-terracota) !important;
+      color: var(--oficial-offwhite) !important;
+    }
+    html body [class~="hover:bg-terracotta-600"]:hover,
+    html body [class~="hover:bg-red-700"]:hover {
+      background-color: var(--oficial-terracota-escuro) !important;
+    }
+    html body .text-terracotta-500, html body .text-terracotta-600,
+    html body .text-terracotta-700, html body .text-red-600,
+    html body .text-red-700, html body .text-red-800, html body .text-red-900 {
+      color: var(--oficial-terracota) !important;
+    }
+    html body .border-terracotta-500, html body .border-terracotta-600,
+    html body .border-red-300, html body .border-red-400 {
+      border-color: var(--oficial-terracota) !important;
+    }
+    html body .bg-red-50, html body .bg-red-100 {
+      background-color: var(--oficial-terracota-claro) !important;
+    }
+    html body .border-red-200 { border-color: rgba(169,79,54,.35) !important; }
+    html body .bg-emerald-500, html body .bg-emerald-600,
+    html body .bg-emerald-700, html body .bg-emerald-800,
+    html body .bg-green-600, html body .bg-green-700 {
+      background-color: var(--oficial-verde) !important;
+      color: var(--oficial-offwhite) !important;
+    }
+    html body [class~="hover:bg-emerald-700"]:hover,
+    html body [class~="hover:bg-emerald-600"]:hover {
+      background-color: #274A3A !important;
+    }
+    html body .text-emerald-600, html body .text-emerald-700,
+    html body .text-emerald-800, html body .text-emerald-900,
+    html body .text-green-700 {
+      color: var(--oficial-verde) !important;
+    }
+    html body .bg-emerald-50, html body .bg-emerald-100 {
+      background-color: var(--oficial-verde-claro) !important;
+    }
+    html body .border-emerald-200, html body .border-emerald-300 {
+      border-color: rgba(49,91,71,.35) !important;
+    }
+    html body .border-emerald-600 { border-color: var(--oficial-verde) !important; }
+    html body .bg-amber-400, html body .bg-amber-500, html body .bg-amber-600,
+    html body .bg-yellow-400, html body .bg-yellow-500 {
+      background-color: var(--oficial-dourado) !important;
+      color: var(--oficial-marinho) !important;
+    }
+    html body .bg-amber-50, html body .bg-amber-100,
+    html body .bg-yellow-100, html body .bg-orange-50, html body .bg-orange-100 {
+      background-color: var(--oficial-dourado-claro) !important;
+    }
+    html body .text-amber-600, html body .text-amber-700,
+    html body .text-amber-800, html body .text-amber-900,
+    html body .text-yellow-800, html body .text-orange-700,
+    html body .text-orange-800 {
+      color: var(--oficial-dourado-escuro) !important;
+    }
+    html body .border-amber-200, html body .border-amber-300,
+    html body .border-amber-400, html body .border-orange-200 {
+      border-color: rgba(217,161,58,.55) !important;
+    }
+    html body .bg-blue-100, html body .bg-purple-100 {
+      background-color: #DCE4EC !important;
+    }
+    html body .bg-blue-600, html body .bg-blue-700, html body .bg-purple-700 {
+      background-color: var(--oficial-marinho) !important;
+      color: var(--oficial-offwhite) !important;
+    }
+    html body .text-blue-700, html body .text-blue-800,
+    html body .text-purple-900 { color: var(--oficial-marinho) !important; }
+
+    /* faixa, mini-barra, rodape */
+    html body .portal-top-strip {
+      background-color: var(--oficial-marinho) !important;
+      background-image: linear-gradient(90deg, var(--oficial-marinho-escuro),
+        var(--oficial-marinho) 58%, var(--oficial-verde)) !important;
+      color: var(--oficial-offwhite) !important;
+      border-bottom-width: 2px !important;
+      border-bottom-style: solid !important;
+      border-bottom-color: var(--oficial-dourado) !important;
+    }
+    html body .portal-top-strip button, html body .portal-top-strip a {
+      color: var(--oficial-offwhite) !important;
+    }
+    html body #portal-mini-bar {
+      background-color: var(--oficial-marinho) !important;
+      background-image: linear-gradient(90deg, var(--oficial-marinho-escuro),
+        var(--oficial-marinho)) !important;
+      border-bottom-width: 3px !important;
+      border-bottom-style: solid !important;
+      border-bottom-color: var(--oficial-dourado) !important;
+      color: var(--oficial-offwhite) !important;
+    }
+    html body footer {
+      background-color: var(--oficial-marinho) !important;
+      background-image: linear-gradient(180deg, var(--oficial-marinho),
+        var(--oficial-marinho-escuro)) !important;
+      color: var(--oficial-offwhite) !important;
+      border-top-width: 3px !important;
+      border-top-style: solid !important;
+      border-top-color: var(--oficial-dourado) !important;
+    }
+    html body footer a, html body footer p, html body footer span,
+    html body footer h2, html body footer h3, html body footer h4 {
+      color: var(--oficial-offwhite) !important;
+    }
+    html body footer a:hover { color: var(--oficial-dourado) !important; }
+
+    /* topo sobre a foto: letras off-white, sino dourado, sem caixa nova */
+    html body header.portal-main-header {
+      border-bottom: 3px solid var(--oficial-dourado) !important;
+    }
+    html body header.portal-main-header .portal-bell-top-btn {
+      background-color: var(--oficial-dourado) !important;
+      background-image: none !important;
+      color: var(--oficial-marinho) !important;
+      border-color: var(--oficial-dourado) !important;
+    }
+    html body header.portal-main-header .portal-follow-top-btn.is-following {
+      background-color: var(--oficial-offwhite) !important;
+      background-image: none !important;
+      color: var(--oficial-marinho) !important;
+    }
+    html body header.portal-main-header .portal-search-pill,
+    html body header.portal-main-header .portal-city-pill {
+      background: rgba(245,244,239,.94) !important;
+      color: var(--oficial-marinho) !important;
+    }
+    /* localizador laranja antes da cidade, igual print circulado */
+    html body header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name::before {
+      content: "" !important;
+      display: inline-block !important;
+      width: .62em !important; height: .78em !important;
+      margin-right: .14em !important;
+      vertical-align: -.06em !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath d='M12 29S2 19.6 2 11.5A10 10 0 1 1 22 11.5C22 19.6 12 29 12 29Z' fill='%23E86A2C' stroke='%23F5F4EF' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='11.5' r='4.2' fill='%23F5F4EF'/%3E%3C/svg%3E") !important;
+      background-repeat: no-repeat !important;
+      background-position: center !important;
+      background-size: contain !important;
+      filter: drop-shadow(0 2px 5px rgba(22,42,63,.45)) !important;
+    }
+    /* seguidores um do lado do outro, mesma linha, garantido:
+       nao quebra entre os dois; letra encolhe no celular estreito */
+    html body header.portal-main-header.portal-main-header .portal-followers-top {
+      display: flex !important; flex-wrap: wrap !important;
+      align-items: center !important;
+      column-gap: .34rem !important; row-gap: .5rem !important;
+      max-width: 100% !important;
+      font-size: clamp(.68rem, 3.15vw, .92rem) !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-followers-top .portal-followers-pill {
+      display: inline-flex !important; align-items: center !important;
+      flex: 0 0 auto !important; flex-shrink: 0 !important;
+      max-width: none !important; width: auto !important;
+      white-space: nowrap !important; word-break: keep-all !important;
+      order: 1 !important; font-size: inherit !important;
+      letter-spacing: -.01em !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-followers-top .portal-followers-pill:nth-of-type(2) {
+      order: 2 !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-followers-top .portal-followers-pill:nth-of-type(2)::before {
+      content: "\2022" !important; margin-right: .34rem !important;
+      color: var(--oficial-dourado) !important; font-weight: 800 !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-followers-top .portal-follow-top-btn {
+      order: 3 !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-followers-top .portal-bell-top-btn {
+      order: 4 !important; flex: 0 0 auto !important;
+    }
+    html body header.portal-main-header nav a,
+    html body header.portal-main-header nav button {
+      border-color: rgba(245,244,239,.45) !important;
+    }
+    html body #portal-instagram-flutuante {
+      background: linear-gradient(135deg, var(--oficial-dourado),
+        var(--oficial-terracota)) !important;
+      color: var(--oficial-offwhite) !important;
+    }
+    html body #portal-toast {
+      background-color: var(--oficial-marinho) !important;
+      color: var(--oficial-offwhite) !important;
+      border: 1px solid var(--oficial-dourado) !important;
+    }
+
+    /* escuro: marinho de fundo, off-white lendo, dourado destacando.
+       Ceu real do topo nao muda: dia continua dia. */
+    html.portal-dark body {
+      background-color: var(--oficial-marinho-escuro) !important;
+      color: var(--oficial-offwhite) !important;
+    }
+    html.portal-dark body main h1, html.portal-dark body main h2,
+    html.portal-dark body main h3, html.portal-dark body main h4 {
+      color: var(--oficial-offwhite) !important;
+    }
+    html.portal-dark body main a { color: var(--oficial-dourado); }
+    html.portal-dark body main a:hover { color: var(--oficial-offwhite); }
+    html.portal-dark body .bg-white, html.portal-dark body .bg-sand-50,
+    html.portal-dark body .bg-sand-100, html.portal-dark body .clay-card {
+      background-color: var(--oficial-marinho) !important;
+      color: var(--oficial-offwhite) !important;
+    }
+    html.portal-dark body .bg-sand-200, html.portal-dark body .bg-sand-300 {
+      background-color: var(--oficial-marinho-claro) !important;
+    }
+    html.portal-dark body .text-charcoal-900,
+    html.portal-dark body .text-charcoal-800,
+    html.portal-dark body .text-charcoal-700 {
+      color: var(--oficial-offwhite) !important;
+    }
+    html.portal-dark body [class*="text-charcoal-800/"],
+    html.portal-dark body [class*="text-charcoal-900/"] {
+      color: rgba(245,244,239,.82) !important;
+    }
+    html.portal-dark body .border-sand-100,
+    html.portal-dark body .border-sand-200,
+    html.portal-dark body .border-sand-300 {
+      border-color: rgba(245,244,239,.22) !important;
+    }
+    html.portal-dark body input, html.portal-dark body select,
+    html.portal-dark body textarea {
+      background-color: var(--oficial-marinho-escuro) !important;
+      color: var(--oficial-offwhite) !important;
+      border-color: rgba(245,244,239,.32) !important;
+    }
+    html.portal-dark body input::placeholder,
+    html.portal-dark body textarea::placeholder {
+      color: rgba(245,244,239,.6) !important;
+    }
+    html.portal-dark body .bg-amber-50, html.portal-dark body .bg-amber-100,
+    html.portal-dark body .bg-yellow-100 {
+      background-color: rgba(217,161,58,.18) !important;
+    }
+    html.portal-dark body .text-amber-600, html.portal-dark body .text-amber-700,
+    html.portal-dark body .text-amber-800, html.portal-dark body .text-amber-900 {
+      color: var(--oficial-dourado) !important;
+    }
+    html.portal-dark body .bg-emerald-50, html.portal-dark body .bg-emerald-100 {
+      background-color: rgba(49,91,71,.45) !important;
+    }
+    html.portal-dark body .text-emerald-600, html.portal-dark body .text-emerald-700,
+    html.portal-dark body .text-emerald-800, html.portal-dark body .text-emerald-900 {
+      color: #A9CBB8 !important;
+    }
+    html.portal-dark body .bg-red-50, html.portal-dark body .bg-red-100 {
+      background-color: rgba(169,79,54,.28) !important;
+    }
+    html.portal-dark body .text-red-600, html.portal-dark body .text-red-700,
+    html.portal-dark body .text-red-800, html.portal-dark body .text-red-900,
+    html.portal-dark body .text-terracotta-500,
+    html.portal-dark body .text-terracotta-600,
+    html.portal-dark body .text-terracotta-700 {
+      color: #E8A58F !important;
+    }
+  </style>
 
 </body>
 </html>
