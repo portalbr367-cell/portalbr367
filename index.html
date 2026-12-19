@@ -4463,9 +4463,7 @@
             <button type="button" onclick="likeCurrentStory()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-terracotta-500 font-bold transition">
               <i class="fa-solid fa-heart mr-1"></i><span id="story-viewer-likes">0</span>
             </button>
-            <button type="button" onclick="shareCurrentStory()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 font-bold transition">
-              <i class="fa-solid fa-share-nodes"></i>
-            </button>
+            <!-- STORY-SEM-COMPARTILHAR-19-12: sem compartilhar no story -->
             <button type="button" onclick="deleteCurrentStory()" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 font-bold transition" title="Apagar Story">
               <i class="fa-solid fa-trash"></i>
             </button>
@@ -6537,7 +6535,7 @@ function renderCurrentStorySlide() {
         <div class="h-1 flex-1 rounded-full ${i <= activeStoryIndex ? "bg-terracotta-500" : "bg-white/30"}"></div>
       `).join("");
   document.getElementById("story-viewer-author").innerHTML = '<span class="inline-flex items-center gap-2">' + window.portalAuthorAvatarHTML(story, "w-8 h-8 text-[11px]") + escapeHTML(story.authorName) + '</span>';
-  document.getElementById("story-viewer-meta").textContent = `${story.city} \u2022 Expira em ${state.settings.storyExpirationHours}h`;
+  document.getElementById("story-viewer-meta").textContent = `${story.city} \u2022 ${window.portalStoryTempoPostado ? window.portalStoryTempoPostado(story) : "agora"}`; /* STORY-SEM-COMPARTILHAR-19-12 */
   document.getElementById("story-viewer-caption").textContent = story.caption;
   document.getElementById("story-viewer-top-views").textContent = String(story.views);
   document.getElementById("story-viewer-views").innerHTML = `<i class="fa-solid fa-eye mr-1"></i>${story.views} visualiza\xE7\xF5es`;
@@ -6592,12 +6590,7 @@ window.likeCurrentStory = function() {
   saveState();
   document.getElementById("story-viewer-likes").textContent = story.likes.length;
 };
-window.shareCurrentStory = function() {
-  const story = getActiveCityStories()[activeStoryIndex];
-  if (!story) return;
-  const link = state.currentParticipant && window.portalReferralLink ? window.portalReferralLink(state.currentParticipant) : "";
-  copyTextToClipboard(`Story de ${story.authorName} (${story.city}): ${story.caption}` + (link ? `\nEntre e se cadastre no Portal BR-367 pelo meu link: ${link}` : ""), "Story");
-};
+/* STORY-SEM-COMPARTILHAR-19-12: compartilhar de story removido */
 window.deleteCurrentStory = function() {
   const story = getActiveCityStories()[activeStoryIndex];
   if (!story) return;
@@ -14358,8 +14351,7 @@ window.addEventListener("DOMContentLoaded", () => {
               + '</div></div>'
               + '<span class="text-[11px] font-bold text-charcoal-900 max-w-[76px] truncate">'
               + escapeHTML(recente.authorName || "") + '</span>'
-              + '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">'
-              + g.length + (g.length > 1 ? " stories" : " story") + '</span></button>';
+              + '</button>'; /* STORY-SEM-SELO-19-12 */
           }).join("");
         };
       } catch (e) {}
@@ -14410,8 +14402,7 @@ window.addEventListener("DOMContentLoaded", () => {
               + '</span></span>'
               + '<span class="text-[10px] font-bold break-words leading-tight">'
               + escapeHTML(recente.authorName || "") + '</span>'
-              + '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">'
-              + stories.length + ' stories</span></button></div>';
+              + '</button></div>'; /* STORY-SEM-SELO-19-12 */
           }
         } catch (e) {}
         return r;
