@@ -11500,12 +11500,24 @@ window.addEventListener("DOMContentLoaded", () => {
        original fica escondido e sincronizado, entao o resto do
        Portal continua lendo do mesmo lugar. */
     (function () {
+      var COMPANY_ROLES_PCP = ["loja_empresa", "profissional_autonomo", "prestador_servicos", "corretor_imobiliaria", "loja_veiculos", "parceiro"];
       function summary(box, sel) {
+        /* SELECIONE-CIDADE-19-12 */
         var marked = Array.from(sel.selectedOptions || []).map(function (o) { return o.value; });
         var el = box.querySelector(".pcp-summary");
+        var company = false;
+        try {
+          if (sel.id === "reg-service-cities") {
+            var role = document.getElementById("reg-role");
+            company = !!(role && COMPANY_ROLES_PCP.indexOf(role.value) !== -1);
+          } else if (window.portalIsCompanyAccount && typeof state !== "undefined" && state.currentParticipant) {
+            company = !!window.portalIsCompanyAccount(state.currentParticipant);
+          }
+        } catch (e) {}
+        var title = company ? "Selecione as cidades onde atende" : "Selecione uma cidade";
         el.textContent = marked.length
-          ? marked.length + (marked.length === 1 ? " cidade marcada: " : " cidades marcadas: ") + marked.join(", ")
-          : "Nenhuma cidade marcada. Toque nas caixinhas para marcar.";
+          ? title + " — " + (marked.length === 1 ? "marcada: " : "marcadas: ") + marked.join(", ")
+          : title + ". Toque nas caixinhas para marcar.";
       }
       function render(box, sel) {
         var list = box.querySelector(".pcp-list");
@@ -12002,9 +12014,17 @@ window.addEventListener("DOMContentLoaded", () => {
           });
           var marked = Array.from(sel.selectedOptions || []).map(function (o) { return o.value; });
           var summary = box.querySelector(".pcp-summary");
+          var companyTitle = false; /* SELECIONE-CIDADE-19-12 */
+          if (sel.id === "reg-service-cities") {
+            var roleEl2 = document.getElementById("reg-role");
+            companyTitle = !!(roleEl2 && COMPANY_ROLES.indexOf(roleEl2.value) !== -1);
+          } else {
+            companyTitle = currentIsCompany();
+          }
+          var cityTitle = companyTitle ? "Selecione as cidades onde atende" : "Selecione uma cidade";
           setText(summary, marked.length
-            ? marked.length + (marked.length === 1 ? " cidade marcada: " : " cidades marcadas: ") + marked.join(", ")
-            : "Nenhuma cidade marcada. Toque nas caixinhas para marcar.");
+            ? cityTitle + " — " + (marked.length === 1 ? "marcada: " : "marcadas: ") + marked.join(", ")
+            : cityTitle + ". Toque nas caixinhas para marcar.");
         }
         if (changed) sel.dispatchEvent(new Event("change", { bubbles: true }));
       }
@@ -12135,7 +12155,7 @@ window.addEventListener("DOMContentLoaded", () => {
           origin.dispatchEvent(new Event("change", { bubbles: true }));
         }
         var summary = box.querySelector(".pcp-summary");
-        if (summary) summary.textContent = "1 cidade marcada: " + cb.value;
+        if (summary) summary.textContent = "Selecione uma cidade — marcada: " + cb.value; /* SELECIONE-CIDADE-19-12 */
         sel.dispatchEvent(new Event("change", { bubbles: true }));
       });
     })();
