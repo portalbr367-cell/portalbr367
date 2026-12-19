@@ -4057,7 +4057,7 @@
             </p>
             <div id="credit-packages-public-grid" class="grid grid-cols-2 gap-2"></div>
             <button type="button" onclick="openParticipantDashboard('carteira')" class="w-full py-2.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-xs font-bold transition">
-              Abrir Carteira & Extrato
+              Ver meus pagamentos
             </button>
           </div>
 
@@ -4120,7 +4120,7 @@
               <label class="font-bold text-charcoal-800 block mb-1">Assunto *</label>
               <select autocomplete="off" id="ticket-subject" required class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
                 <option value="Dúvida sobre anúncio">Dúvida sobre anúncio</option>
-                <option value="Pagamentos ou créditos">Pagamentos ou créditos</option>
+                <option value="Pagamentos">Pagamentos</option>
                 <option value="Problema técnico">Problema técnico</option>
                 <option value="Conta, cidade ou recuperação">Conta, cidade ou recuperação</option>
                 <option value="Denúncia ou moderação">Denúncia ou moderação</option>
@@ -4487,7 +4487,7 @@
         <button type="button" onclick="switchParticipantTab('listas')" class="part-tab-btn px-3 py-1.5 rounded-xl bg-white text-charcoal-800" data-ptab="listas">🛒 Minhas Listas</button>
         <button type="button" onclick="switchParticipantTab('meudia')" class="part-tab-btn px-3 py-1.5 rounded-xl bg-white text-charcoal-800" data-ptab="meudia">⭐ Meu Dia</button>
         <button type="button" onclick="switchParticipantTab('perfil')" class="part-tab-btn px-3 py-1.5 rounded-xl bg-white text-charcoal-800" data-ptab="perfil">Perfil & Capa</button>
-        <button type="button" onclick="switchParticipantTab('carteira')" class="part-tab-btn px-3 py-1.5 rounded-xl bg-white text-charcoal-800" data-ptab="carteira">Carteira & Créditos</button>
+        <button type="button" onclick="switchParticipantTab('carteira')" class="part-tab-btn px-3 py-1.5 rounded-xl bg-white text-charcoal-800" data-ptab="carteira">Pagamentos</button>
         <button type="button" onclick="switchParticipantTab('recarga')" class="part-tab-btn px-3 py-1.5 rounded-xl bg-white text-charcoal-800" data-ptab="recarga">Recarga de Celular</button>
         <button type="button" onclick="switchParticipantTab('config')" class="part-tab-btn px-3 py-1.5 rounded-xl bg-white text-charcoal-800" data-ptab="config">WhatsApp, Cidade & LGPD</button>
       </div>
@@ -4546,7 +4546,7 @@
       <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 space-y-2">
         <label class="font-bold block">O que você vai pagar</label>
         <select autocomplete="off" id="mp-test-mode" class="w-full px-3 py-2 bg-white border border-sand-300 rounded-xl font-bold">
-          <option value="creditos">Créditos pra evento</option>
+          <option value="evento">Evento — R$ 89,90</option>
           <option value="destaque-evento">Destaque do evento</option>
           <option value="guia-empresas">Guia de empresas</option>
           <option value="contribuicao">Contribuição Voluntária</option>
@@ -5746,14 +5746,7 @@ const state = {
       Profissional: { priceLabel: "Consulte valores", benefits: "Maior limite de an\xFAncios, visibilidade regional e m\xE9tricas." },
       Premium: { priceLabel: "Consulte valores", benefits: "Mais an\xFAncios ativos, maior visibilidade, estat\xEDsticas avan\xE7adas, Selo Premium, prioridade em promo\xE7\xF5es, vitrine exclusiva, banners e ferramentas especiais." }
     },
-    welcomeCredits: 10,
-    publicationCreditCosts: { anuncio: 1, evento: 1, gastronomia: 1, mobilidade: 1, socorro: 1, story: 1, quick: 1, boost: 5 },
-    creditPackages: [
-      { id: "cp-10", price: 10, credits: 10 },
-      { id: "cp-25", price: 25, credits: 27 },
-      { id: "cp-50", price: 50, credits: 57 },
-      { id: "cp-100", price: 100, credits: 120 }
-    ],
+    welcomeCredits: 0, publicationCreditCosts: { anuncio: 0, evento: 0, gastronomia: 0, mobilidade: 0, socorro: 0, story: 0, quick: 0, boost: 0 }, creditPackages: [], /* VALORES-XP-19-12 */
     rechargeConfig: {
       enabled: false,
       providerIntegrated: false,
@@ -6025,14 +6018,11 @@ window.portalNormalizeXpScale = function() {
   state.settings.xpLevels = window.portalXpScale();
   return state.settings.xpLevels;
 };
-window.portalCreditConfig = function() {
+window.portalCreditConfig = function() { /* VALORES-XP-19-12: sem credito por enquanto, mesmo com config antiga salva */
   if (!state.settings) state.settings = {};
-  if (state.settings.welcomeCredits === undefined || state.settings.welcomeCredits === null || isNaN(Number(state.settings.welcomeCredits))) state.settings.welcomeCredits = 10;
-  var padrao = { anuncio: 0, evento: 1, gastronomia: 0, mobilidade: 0, socorro: 0, story: 0, quick: 0, boost: 0 }; /* CREDITO-SO-EVENTO-19-12 */
-  if (!state.settings.publicationCreditCosts || typeof state.settings.publicationCreditCosts !== "object") state.settings.publicationCreditCosts = {};
-  Object.keys(padrao).forEach(function(k) {
-    if (state.settings.publicationCreditCosts[k] === undefined || isNaN(Number(state.settings.publicationCreditCosts[k]))) state.settings.publicationCreditCosts[k] = padrao[k];
-  });
+  state.settings.welcomeCredits = 0;
+  state.settings.publicationCreditCosts = { anuncio: 0, evento: 0, gastronomia: 0, mobilidade: 0, socorro: 0, story: 0, quick: 0, boost: 0 };
+  state.settings.creditPackages = [];
   return state.settings;
 };
 window.portalPublicationCost = function(type) {
@@ -6061,11 +6051,10 @@ window.portalHasPaidPlan = function(p) { return Boolean(p && p.plan && p.plan !=
 window.portalCreditXpBadgeHTML = function(p) {
   if (!p) return "";
   if (window.portalIsCeo(p)) return '<span class="portal-creditos-xp inline-flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold"><span class="px-2 py-0.5 rounded-full bg-ochre-500/25 text-ochre-600">CEO/Equipe</span><span class="px-2 py-0.5 rounded-full bg-sand-100 text-charcoal-800">sem XP</span></span>';
-  if (window.portalNaoQuerXp(p)) return '<span class="portal-creditos-xp inline-flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold"><span class="px-2 py-0.5 rounded-full bg-ochre-500/25 text-ochre-600">' + Math.max(0, Number(p.credits || 0)) + ' créditos</span><span class="px-2 py-0.5 rounded-full bg-sand-100 text-charcoal-800">sem XP</span></span>'; /* SEM-XP-19-12 */
+  if (window.portalNaoQuerXp(p)) return '<span class="portal-creditos-xp inline-flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold"><span class="px-2 py-0.5 rounded-full bg-sand-100 text-charcoal-800">sem XP</span></span>'; /* SEM-XP-19-12 */
   var lvl = computeLevelFromXP(Number(p.xp || 0));
   return '<span class="portal-creditos-xp inline-flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">'
-    + '<span class="px-2 py-0.5 rounded-full bg-ochre-500/25 text-ochre-600">' + Math.max(0, Number(p.credits || 0)) + ' créditos</span>'
-    + '<span data-nivel="' + escapeHTML(lvl.name) + '" class="portal-nivel px-2 py-0.5 rounded-full ' + escapeHTML(lvl.color || "bg-sand-100 text-charcoal-800") + '">' + (lvl.name === "Lenda do Vale" ? '◆ ' : '') + escapeHTML(lvl.name) + ' • ' + window.portalFormatXP(p.xp) + ' XP</span></span>';
+        + '<span data-nivel="' + escapeHTML(lvl.name) + '" class="portal-nivel px-2 py-0.5 rounded-full ' + escapeHTML(lvl.color || "bg-sand-100 text-charcoal-800") + '">' + (lvl.name === "Lenda do Vale" ? '◆ ' : '') + escapeHTML(lvl.name) + ' • ' + window.portalFormatXP(p.xp) + ' XP</span></span>';
 };
 window.portalXpScaleHTML = function(p) { /* CEO-SEM-XP-19-12 */
   if (p && (window.portalIsCeo(p) || window.portalNaoQuerXp(p))) return ""; /* SEM-XP-19-12 */
@@ -7413,7 +7402,7 @@ window.handleCreateStory = async function(e) {
   e.target.reset();
   renderStoriesBar();
   pushNotification("Novo Story", `Novo Story em ${city}`, caption);
-  showToast(charge.cost ? `Story publicado! ${charge.cost} crédito usado. Saldo: ${Number(state.currentParticipant.credits || 0)}.` : "Story publicado!");
+  showToast(charge.cost ? `Story publicado! ${charge.cost} publicado. Saldo: ${Number(state.currentParticipant.credits || 0)}.` : "Story publicado!");
   } finally { delete e.target.dataset.portalPosting; }
 };
 window.openStoryViewer = function(index) {
@@ -8246,7 +8235,7 @@ window.handleQuickSellingPublish = function() {
   if (state.currentParticipant && window.syncParticipantRecord) syncParticipantRecord(state.currentParticipant);
   renderCategoriesAndAds();
   window.__portalQuickPosting = false;
-  showToast(charge.cost ? `"${title}" publicado em ${state.selectedCity} (${category})! ${charge.cost} crédito usado.` : `"${title}" publicado em ${state.selectedCity} (${category})!`);
+  showToast(charge.cost ? `"${title}" publicado em ${state.selectedCity} (${category})! ${charge.cost} publicado.` : `"${title}" publicado em ${state.selectedCity} (${category})!`);
 };
 window.resetCategoryFilters = function() {
   state.selectedCategory = "ALL";
@@ -8484,7 +8473,7 @@ window.renewMyAd = function(id) {
   }
   const days = Number(ad.duration) > 0 ? Number(ad.duration) : 30;
   const _renCost = window.portalPublicationCost ? window.portalPublicationCost("anuncio") : 1;
-  if (!confirm("Renovar este an\xFAncio por mais " + days + " dias? Custa " + _renCost + " cr\xE9dito(s).")) return;
+  if (!confirm("Renovar este an\xFAncio por mais " + days + " dias? A renova\xE7\xE3o \xE9 gr\xE1tis.")) return;
   const _renCharge = window.portalChargePublicationCredits("anuncio", "Renova\xE7\xE3o: " + ad.title, "renovar-" + ad.id + "-" + Date.now());
   if (!_renCharge.ok) { if (window.portalOpenBuyCredits) window.portalOpenBuyCredits(); return; }
   ad.expiresAt = Math.max(Date.now(), adExpiresAt(ad)) + days * 864e5;
@@ -10448,7 +10437,7 @@ window.__portalUniversalPublishInner = async function(e) {
   renderAllPortalSections();
   showToast(type === "evento" && !editingEvent && !(state.isAdmin || (state.currentParticipant && state.currentParticipant.isCEO))
     ? "Evento enviado e está em análise! A administração do Portal vai conferir. Se não for aceito, o valor volta pra você (estorno)."
-    : editingEvent ? "Evento atualizado e em análise de novo!" : charge.cost ? `Publicado! ${charge.cost} crédito usado. Saldo: ${Number(state.currentParticipant ? state.currentParticipant.credits || 0 : 0)}.` : "Publicado!");
+    : editingEvent ? "Evento atualizado e em análise de novo!" : charge.cost ? `Publicado! ${charge.cost} publicado. Saldo: ${Number(state.currentParticipant ? state.currentParticipant.credits || 0 : 0)}.` : "Publicado!");
 };
 function initRankingsAndBestOfMonthUI() {
   const catSel = document.getElementById("rk-filter-category");
@@ -10473,7 +10462,7 @@ function renderPublicRankings() {
   const cat = ((_c = document.getElementById("rk-filter-category")) == null ? void 0 : _c.value) || "ALL";
   const period = ((_d = document.getElementById("rk-filter-period")) == null ? void 0 : _d.value) || "geral";
   const role = ((_e = document.getElementById("rk-filter-role")) == null ? void 0 : _e.value) || "ALL";
-  let list = state.participants.filter((p) => !p.isCEO && !p.emLuto && !p.naoQuerXp && p.role !== "ceo_equipe" /* SEM-XP-19-12 */ && !/adellia/i.test((p.firstName || "") + " " + (p.lastName || "") + " " + (p.commercialName || "")) && !p.suspendedFromRanking && p.status !== "suspenso" && !p.deactivated && p.status !== "desativado");
+  let list = state.participants.filter((p) => !p.isCEO && !p.emLuto && !p.naoQuerXp && p.role !== "ceo_equipe" /* SEM-XP-19-12 */ && !p.suspendedFromRanking && p.status !== "suspenso" && !p.deactivated && p.status !== "desativado");
   if (scope === "city") list = list.filter((p) => normalizeCity(p.city) === normalizeCity(city));
   if (cat !== "ALL") list = list.filter((p) => p.category === cat);
   if (role !== "ALL") list = list.filter((p) => p.role === role);
@@ -10594,75 +10583,20 @@ window.submitAwardInscription = function(e) {
   e.target.reset();
   showToast("Inscri\xE7\xE3o enviada!");
 };
-function renderPricingAndCommercialSection() {
-  const avGrid = document.getElementById("pricing-avulsos-grid");
-  if (avGrid) {
-    avGrid.innerHTML = Object.entries(state.settings.avulsoPrices).map(([days, info]) => `
-          <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 flex flex-col justify-between gap-2">
-            <div>
-              <span class="text-[10px] font-bold uppercase text-terracotta-600">${escapeHTML(info.label)}</span>
-              <p class="font-display font-extrabold text-lg text-charcoal-900 mt-0.5">R$ ${Number(info.price).toFixed(2).replace(".", ",")}</p>
-              <span class="text-[10px] text-charcoal-800/70">${escapeHTML(info.note)}</span>
-            </div>
-            <button type="button" onclick="openWhatsAppWithSubject('Quero anunciar no site. Avulso ${escapeHTML(info.label)}.')" class="w-full py-1.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-[11px] font-bold">Contratar</button>
-          </div>
-        `).join("");
-  }
-  const annualBox = document.getElementById("pricing-annual-packs-box");
-  if (annualBox) {
-    const p500 = state.settings.annualPack500;
-    const p700 = state.settings.annualPack700;
-    annualBox.innerHTML = `
-          <h3 class="font-display text-lg font-extrabold text-charcoal-900">2. Pacote Anual</h3>
-          ${p500.enabled ? `<div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 space-y-1 text-xs">
-            <strong>Pacote Anual R$ ${p500.price}/ano</strong>
-            <p class="text-charcoal-800/80">1 an\xFAncio novo por dia \u2022 Cada an\xFAncio ativo por 30 dias \u2022 At\xE9 365 publica\xE7\xF5es/ano \u2022 ${p500.unusedDailyRule === "acumula" ? "Se n\xE3o publicar num dia, acumula para o dia seguinte." : "Se n\xE3o publicar num dia, a regra ainda est\xE1 em defini\xE7\xE3o e ser\xE1 confirmada antes do lan\xE7amento."}</p>
-            <button type="button" onclick="openWhatsAppWithSubject('Quero o Pacote Anual de R$ 500.')" class="w-full py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-[11px] font-bold">Contratar</button>
-          </div>` : ""}
-          <div class="p-4 rounded-2xl bg-sand-50 border border-ochre-500/50 space-y-1 text-xs">
-            <strong>Pacote Anual R$ ${p700.price}/ano</strong>
-            <p class="text-charcoal-800/80">Publica\xE7\xF5es leg\xEDtimas ilimitadas \u2022 Sem limite di\xE1rio \u2022 Cada an\xFAncio ativo por 30 dias \u2022 Anti-spam \u2022 Elegibilidade: <strong>${p700.eligibilityRule === "todas_categorias" ? "Todas as categorias" : "Regras especiais empresas/imobili\xE1rias/ve\xEDculos"}</strong>.</p>
-            <button type="button" onclick="openWhatsAppWithSubject('Quero o Pacote Anual de R$ 700.')" class="w-full py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-[11px] font-bold">Contratar</button>
-          </div>
-        `;
-  }
-  const tiersBox = document.getElementById("pricing-commercial-tiers-box");
-  if (tiersBox) {
-    tiersBox.innerHTML = `
-          <h3 class="font-display text-lg font-extrabold text-charcoal-900">3. Planos Comerciais</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-            ${Object.entries(state.settings.commercialPlans).map(([name, cfg]) => `
-              <div class="p-3.5 rounded-2xl ${name === "Premium" ? "bg-charcoal-900 text-white" : "bg-sand-50 border border-sand-200 text-charcoal-900"} space-y-1">
-                <div class="flex justify-between items-center">
-                  <strong class="font-display text-sm">${escapeHTML(name)}</strong>
-                  <span class="text-[10px] font-bold ${name === "Premium" ? "text-ochre-500" : "text-terracotta-600"}">${escapeHTML(cfg.priceLabel)}</span>
-                </div>
-                <p class="text-[11px] ${name === "Premium" ? "text-sand-200" : "text-charcoal-800/80"}">${escapeHTML(cfg.benefits)}</p>
-                ${name === "Gratuito" ? `<button type="button" onclick="openParticipantGate()" class="w-full py-1.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-[11px] font-bold">Criar conta gr\xE1tis</button>` : `<button type="button" onclick="openWhatsAppWithSubject('Quero o plano ${escapeHTML(name)}.')" class="w-full py-1.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-[11px] font-bold">Contratar</button>`}
-              </div>
-            `).join("")}
-          </div>
-        `;
-  }
-  const cpGrid = document.getElementById("credit-packages-public-grid");
-  if (cpGrid) {
-    cpGrid.innerHTML = state.settings.creditPackages.map((cp) => `
-          <div class="p-2.5 rounded-xl bg-white border border-sand-200 text-xs flex justify-between">
-            <strong>R$ ${cp.price}</strong>
-            <span class="text-terracotta-600 font-bold">= ${cp.credits} cr\xE9d.</span>
-          </div>
-        `).join("");
-  }
+function renderPricingAndCommercialSection() { /* VALORES-XP-19-12 */
+  var av = document.getElementById("pricing-avulsos-grid");
+  if (av) av.innerHTML = '<div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 text-xs space-y-1"><strong>Grátis</strong><p>Anúncio de produto, vaga de emprego e story são grátis. Anúncio vale 30 dias e renovar é grátis.</p></div>'
+    + '<div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 text-xs space-y-1"><strong>Evento — R$ 89,90 por evento</strong><p>Fica em análise; se não for aceito, o valor volta (estorno).</p></div>'
+    + '<div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 text-xs space-y-1"><strong>Táxi — R$ 59,90/mês</strong><p>Táxi, Uber e moto-táxi que levam pessoa, fixo por mês.</p></div>'
+    + '<div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 text-xs space-y-1"><strong>Socorro — R$ 45,90/mês</strong><p>Guincho, mecânico, borracheiro e chaveiro, fixo por mês.</p></div>';
+  ["pricing-annual-packs-box", "pricing-commercial-tiers-box"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = id === "pricing-commercial-tiers-box"
+      ? '<div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 text-xs space-y-1"><strong>Guia de comércios</strong><p>É pago à parte e o valor ainda vai ser definido. Sem crédito por enquanto: nada se paga com crédito.</p></div>' : "";
+  });
+  var cp = document.getElementById("credit-packages-public-grid");
+  if (cp && !document.getElementById("portal-valores-explicados")) cp.innerHTML = "";
   renderPricingCompareBox();
-  const rcBadge = document.getElementById("recharge-public-status-badge");
-  if (rcBadge) {
-    rcBadge.textContent = rechargeReallyActive() ? "Ativo" : "Em breve";
-  }
-  const rem = document.getElementById("promo-remaining-count");
-  if (rem) {
-    const used = state.participants.filter((p) => p.hasPromo50).length;
-    rem.textContent = Math.max(0, Number(state.settings.promoSlotsTotal || 50) - used);
-  }
 }
 window.submitSupportTicket = async function(e) {
   var _a, _b;
@@ -10799,7 +10733,7 @@ const ADMIN_SIDEBAR_MODULES = [
   { id: "stories", label: "Stories & M\xEDdia", icon: "fa-clapperboard" },
   { id: "planos", label: "Valores antigos (fora da vitrine)", icon: "fa-tags" },
   { id: "pagamentos", label: "Pagamentos & InfinitePay", icon: "fa-credit-card" },
-  { id: "carteira_recarga", label: "Carteira & Recarga", icon: "fa-wallet" },
+  { id: "carteira_recarga", label: "Pagamentos", icon: "fa-wallet" },
   { id: "xp_rankings", label: "XP, Rankings & Melhor do M\xEAs", icon: "fa-trophy" },
   { id: "premio", label: "Pr\xEAmio PORTAL BR-367", icon: "fa-award" },
   { id: "chamados", label: "Central de Ajuda & Chamados", icon: "fa-headset" },
@@ -11064,7 +10998,7 @@ function renderAdminCentralModule() {
             <div class="p-3.5 rounded-2xl bg-white border border-sand-300 flex flex-wrap items-center justify-between gap-2">
               <div class="min-w-0">
                 <strong>${escapeHTML(a.title)}</strong> \u2022 ${escapeHTML(a.city)} \u2022 ${escapeHTML(a.category)} \u2022 <span class="uppercase font-bold text-terracotta-600">${escapeHTML(a.status)}</span>
-                <p class="text-[11px] text-charcoal-800/75">Anunciante: ${escapeHTML(a.authorName || "")}${adExpiryLabel(a) ? " \u2022 " + escapeHTML(adExpiryLabel(a)) : ""}${a.concludedStatus ? " \u2022 " + escapeHTML(a.concludedStatus) : ""}${a.paused ? " \u2022 Pausado" : ""} \u2022 ${a.paymentStatus === "pago" || Number(a.creditsPaid || 0) > 0 ? "Pago (" + Number(a.creditsPaid || 0) + " créd.)" : a.status === "aprovado" ? "Isento/plano" : "Pendente"}</p>
+                <p class="text-[11px] text-charcoal-800/75">Anunciante: ${escapeHTML(a.authorName || "")}${adExpiryLabel(a) ? " \u2022 " + escapeHTML(adExpiryLabel(a)) : ""}${a.concludedStatus ? " \u2022 " + escapeHTML(a.concludedStatus) : ""}${a.paused ? " \u2022 Pausado" : ""} \u2022 ${a.paymentStatus === "pago" || Number(a.creditsPaid || 0) > 0 ? "Pago" : a.status === "aprovado" ? "Grátis" : "Pendente"}</p>
                 ${(a.history || []).length ? `<p class="text-[10px] text-charcoal-800/60">Histórico: ${(a.history || []).slice(-3).map((h) => escapeHTML(h.action) + " (" + new Date(h.at).toLocaleDateString("pt-BR") + ")").join(" \u2022 ")}</p>` : ""}
               </div>
               <div class="flex flex-wrap gap-1.5">
@@ -11570,7 +11504,7 @@ function renderXpHowItWorks() {
   const box = document.getElementById("xp-how-it-works");
   if (!box) return;
   const r = state.settings.xpRules || {};
-  const active = [["Completar o perfil", r.completeProfile], ["Publicar anúncio, story ou evento aprovado", r.approvedAd], ["Publicar um Story", 15], ["Atualização legítima de anúncio", r.legitimateUpdate], ["Indica\xE7\xE3o: pessoa se cadastrou pelo seu link", 150]];
+  const active = [["Completar o perfil", r.completeProfile], ["Publicar anúncio ou evento aprovado", r.approvedAd], ["Publicar um Story", 15], ["Atualização legítima de anúncio", r.legitimateUpdate], ["Indica\xE7\xE3o: pessoa se cadastrou pelo seu link", 150]];
   const planned = [["Confirmar o WhatsApp", r.confirmWhatsApp], ["Avalia\xE7\xE3o v\xE1lida", r.validReview], ["Participar de campanha", r.campaignJoin]];
   const levels = window.portalXpScale();
   box.innerHTML = `
@@ -11583,9 +11517,9 @@ function renderXpHowItWorks() {
               <p class="text-[11px] text-charcoal-800/70 mt-2">Vale para usuário comum, vendedor, profissional e empresa. Limite por dia contra repeti\xE7\xE3o: Story at\xE9 3 por dia, publicação at\xE9 5 por dia e indica\xE7\xE3o premiada at\xE9 10 cadastros por dia. Curtir, ver e só compartilhar n\xE3o d\xE3o XP: a indica\xE7\xE3o só pontua quando a pessoa entra pelo seu link e se cadastra. Conta CEO/Equipe n\xE3o ganha XP e fica fora do ranking.</p>
             </div>
             <div>
-              <p class="font-bold mb-1">Previsto no c\xF3digo, ainda n\xE3o ativado</p>
-              <ul class="space-y-1">${planned.map(([label, pts]) => `<li class="flex justify-between gap-2"><span>${escapeHTML(label)}</span><span class="font-bold text-charcoal-800/60">+${Number(pts || 0)} XP</span></li>`).join("")}</ul>
-              <p class="text-[11px] text-charcoal-800/70 mt-2">Essas a\xE7\xF5es s\xF3 passam a pontuar quando forem ativadas. Hoje o XP total n\xE3o expira; no ranking por per\xEDodo contam os \xFAltimos 30, 90 ou 365 dias. Achou erro na sua pontua\xE7\xE3o? Abra um chamado na Central de Ajuda.</p>
+              <p class="font-bold mb-1">Ainda falta a dona decidir</p>
+              <ul class="space-y-1">${planned.map(([label, pts]) => `<li class="flex justify-between gap-2"><span>${escapeHTML(label)}</span><span class="font-bold text-charcoal-800/60">a decidir</span></li>`).join("")}</ul>
+              <p class="text-[11px] text-charcoal-800/70 mt-2">Essas a\xE7\xF5es ainda n\xE3o pontuam: a pontua\xE7\xE3o delas falta a dona decidir. Intera\xE7\xE3o de verdade (mensagem e compra de verdade) tamb\xE9m falta decidir quantos pontos vale; funcion\xE1rio interagindo na pr\xF3pria empresa n\xE3o vale, e a empresa tamb\xE9m ganha XP. Quem marcou \u201CN\xE3o quero ganhar XP\u201D n\xE3o ganha nem aparece no ranking. Hoje o XP total n\xE3o expira; no ranking por per\xEDodo contam os \xFAltimos 30, 90 ou 365 dias. Achou erro na sua pontua\xE7\xE3o? Abra um chamado na Central de Ajuda.</p>
             </div>
           </div>
           <div>
@@ -11612,16 +11546,15 @@ function xpStatementHTML(p) { /* CEO-SEM-XP-19-12 */
 function renderPricingCompareBox() {
   const box = document.getElementById("pricing-compare-box");
   if (!box) return;
-  const cards = [
-    ["An\xFAncio avulso", "Para anunciar um item s\xF3, sem mensalidade. Voc\xEA escolhe o prazo (7 a 180 dias) e o an\xFAncio vence sozinho no fim do prazo, podendo renovar."],
-    ["Pacote anual R$ 500", "Para quem anuncia sempre: 1 nova publica\xE7\xE3o por dia, cada an\xFAncio ativo por 30 dias, at\xE9 365 publica\xE7\xF5es no ano."],
-    ["Pacote anual R$ 700", "Para quem anuncia muito: publica\xE7\xF5es leg\xEDtimas ilimitadas, sem limite di\xE1rio, cada an\xFAncio ativo por 30 dias, com regra anti-spam."],
-    ["Plano comercial", "Perfil da empresa no guia da cidade com os benef\xEDcios de cada n\xEDvel (Gratuito, B\xE1sico, Profissional e Premium). Valores dos planos pagos: consulte no WhatsApp."],
-    ["Cr\xE9ditos da carteira", "Para impulsionar an\xFAncio j\xE1 publicado: 5 cr\xE9ditos colocam o an\xFAncio em destaque, na frente da lista da cidade/categoria, enquanto ele estiver ativo e aprovado. Sem saque ou transfer\xEAncia entre usu\xE1rios."]
+  const cards = [ /* VALORES-XP-19-12 */
+    ["Grátis", "Anúncio de produto, vaga de emprego e story são grátis. O anúncio vale 30 dias e renovar é grátis."],
+    ["Evento — R$ 89,90", "Você paga R$ 89,90 por evento. Ele fica em análise esperando a administração aprovar. Se não for aceito, o valor volta (estorno)."],
+    ["Táxi — R$ 59,90/mês", "Táxi, Uber e moto-táxi que levam pessoa: R$ 59,90 fixo por mês."],
+    ["Socorro — R$ 45,90/mês", "Guincho, mecânico, borracheiro e chaveiro: R$ 45,90 fixo por mês."],
+    ["Guia de empresas", "Aparecer no guia de comércios é plano pago à parte. O valor ainda vai ser definido — ninguém paga sem saber o preço antes."]
   ];
-  if (!(state.settings.annualPack500 && state.settings.annualPack500.enabled)) cards.splice(1, 1); /* SEM-PLANO500-18-12 */
   box.innerHTML = `
-        <h3 class="font-display text-lg font-extrabold text-charcoal-900">Qual serve pra qu\xEA?</h3>
+        <h3 class="font-display text-lg font-extrabold text-charcoal-900">O que é grátis e o que paga</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           ${cards.map(([title, text]) => `<div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 space-y-1"><strong class="font-display text-sm">${escapeHTML(title)}</strong><p class="text-[11px] text-charcoal-800/80">${escapeHTML(text)}</p></div>`).join("")}
         </div>
@@ -15085,19 +15018,13 @@ window.addEventListener("DOMContentLoaded", () => {
           ["anuncio", "gastronomia", "mobilidade", "socorro", "story", "quick", "boost"]
             .forEach(function (k) { state.settings.publicationCreditCosts[k] = 0; });
           if (!(Number(state.settings.publicationCreditCosts.evento) > 0))
-            state.settings.publicationCreditCosts.evento = 1;
+            state.settings.publicationCreditCosts.evento = 0; /* VALORES-XP-19-12 */
         }
       } catch (e) {}
       var prevCost = window.portalPublicationCost;
-      window.portalPublicationCost = function (type) {
-        if (type !== "evento") return 0;
-        return prevCost ? Math.max(1, prevCost(type)) : 1;
-      };
+      window.portalPublicationCost = function (type) { return 0; }; /* VALORES-XP-19-12 sem credito */
       var prevCharge = window.portalChargePublicationCredits;
-      window.portalChargePublicationCredits = function (type, label, refId) {
-        if (type !== "evento") return { ok: true, exempt: true, cost: 0 };
-        return prevCharge(type, label, refId);
-      };
+      window.portalChargePublicationCredits = function (type, label, refId) { return { ok: true, exempt: true, cost: 0 }; }; /* VALORES-XP-19-12 */
       /* Renovar anuncio: gratis, +30 dias (vendido nao renova) */
       window.renewMyAd = function (id) {
         var ad = (state.ads || []).find(function (a) { return a.id === id; });
@@ -20671,6 +20598,31 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
   };
   setTimeout(function () { window.portalPausaCafeAgora(false); }, 4000);
   setInterval(function () { window.portalPausaCafeAgora(false); }, 5 * 60 * 1000);
+})();
+</script>
+
+<script>
+/* VALORES-XP-19-12: valores em palavra simples, sem credito misturado.
+   Onde ficavam os pacotes de credito entra a explicacao. Sem
+   observador de pagina: roda na abertura e uma vez depois. */
+(function () {
+  var HTML = '<div class="col-span-2 text-xs space-y-1.5" id="portal-valores-explicados">'
+    + '<p><strong>Grátis:</strong> anúncio de produto, vaga de emprego e story. Anúncio vale 30 dias e renovar é grátis.</p>'
+    + '<p><strong>Evento: R$ 89,90 por evento.</strong> Fica em análise; se não for aceito, o valor volta (estorno).</p>'
+    + '<p><strong>Táxi/Uber/moto-táxi: R$ 59,90 por mês.</strong></p>'
+    + '<p><strong>Socorro de veículo: R$ 45,90 por mês</strong> (guincho, mecânico, borracheiro, chaveiro).</p>'
+    + '<p><strong>Sem crédito por enquanto:</strong> nada aqui se paga com crédito.</p>'
+    + '<p>Guia de comércios é pago à parte e o valor ainda vai ser definido.</p></div>';
+  function por() {
+    var g = document.getElementById("credit-packages-public-grid");
+    if (g && !document.getElementById("portal-valores-explicados")) g.innerHTML = HTML;
+    document.querySelectorAll("button").forEach(function (b) {
+      if (/Carteira & Cr/.test(b.textContent)) b.textContent = "Pagamentos";
+      if (/Abrir Carteira/.test(b.textContent)) b.textContent = "Ver meus pagamentos";
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", por); else por();
+  setTimeout(por, 1500);
 })();
 </script>
 </body>
