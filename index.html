@@ -3018,12 +3018,6 @@
               Stories ao Vivo — <span class="city-name-label text-terracotta-600">Turmalina-MG</span>
             </h2>
           </div>
-          <div class="flex items-center gap-2 text-xs">
-            <button type="button" onclick="openCreateStoryModal()" class="px-3 py-1.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold transition flex items-center gap-1.5">
-              <i class="fa-solid fa-camera"></i>
-              <span>Adicionar Story</span><span class="portal-pago-selo">Grátis</span>
-            </button>
-          </div>
         </div>
         <div id="stories-carousel" class="flex items-center gap-4 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
@@ -13182,9 +13176,11 @@ window.addEventListener("DOMContentLoaded", () => {
 
   <style>
     /* RECEITA-ADORO-19-12 */
-    .portal-receita-voto{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}
-    .portal-receita-voto-pergunta{font-size:13px;font-weight:800;color:#3D2E24}
-    .portal-receita-voto-btn{min-height:44px;min-width:152px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:2px solid #C2593F;background:#FFF9F0;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:800;color:#3D2E24;cursor:pointer}
+    /* RECEITA-LADO-A-LADO-19-12: pergunta em cima, Eu adoro e
+       Eu nao gosto lado a lado dividindo a linha em partes iguais */
+    .portal-receita-voto{display:flex;align-items:stretch;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .portal-receita-voto-pergunta{flex:1 1 100%;font-size:13px;font-weight:800;color:#3D2E24}
+    .portal-receita-voto-btn{flex:1 1 0;min-width:0;box-sizing:border-box;white-space:nowrap;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:2px solid #C2593F;background:#FFF9F0;border-radius:999px;padding:8px 10px;font-size:14px;font-weight:800;color:#3D2E24;cursor:pointer}
     .portal-receita-voto-btn small{font-size:12px;margin-left:4px;opacity:.85;display:inline-block;min-width:1.2em;text-align:center}
     /* RECEITA-SEM-PULAR-19-12: aviso fixo, nao empurra a tela */
     #portal-toast{position:fixed!important;pointer-events:none}
@@ -14060,6 +14056,151 @@ window.addEventListener("DOMContentLoaded", () => {
       if (document.readyState === "loading")
         document.addEventListener("DOMContentLoaded", start);
       else start();
+    })();
+  </script>
+  <script>
+    /* STORY-POR-PERFIL-19-12: 1 bolinha por perfil com varios
+       stories dentro (tocar abre um depois do outro), tempo
+       postado igual Instagram (sem "sumir em 24 horas") e
+       segurar nao abre menu de copiar/baixar imagem. */
+    (function () {
+      function chave(st) {
+        return String(st.authorId || st.authorUsername || st.authorName || "")
+          .toLowerCase().trim();
+      }
+      function gruposDe(list) {
+        var grupos = [], mapa = {};
+        (list || []).forEach(function (st) {
+          var k = chave(st);
+          if (!mapa[k]) { mapa[k] = []; grupos.push(mapa[k]); }
+          mapa[k].push(st);
+        });
+        grupos.forEach(function (g) {
+          g.sort(function (a, b) {
+            return Number(a.createdAt || 0) - Number(b.createdAt || 0);
+          });
+        });
+        return grupos;
+      }
+      function tempoPostado(st) {
+        var min = Math.max(0, Math.floor((Date.now() - Number(st.createdAt || Date.now())) / 60000));
+        if (min < 1) return "agora";
+        if (min < 60) return "há " + min + " min";
+        return "há " + Math.floor(min / 60) + " h";
+      }
+      window.portalStoryTempoPostado = tempoPostado;
+      /* Fila do visualizador agrupada por perfil: os stories da
+         mesma pessoa ficam juntos, do mais antigo pro mais novo. */
+      try {
+        var prevGet = getActiveCityStories;
+        getActiveCityStories = function () {
+          var out = [];
+          gruposDe(prevGet()).forEach(function (g) {
+            g.forEach(function (st) { out.push(st); });
+          });
+          return out;
+        };
+      } catch (e) {}
+      /* Barra: 1 bolinha por perfil */
+      try {
+        renderStoriesBar = function () {
+          var carousel = document.getElementById("stories-carousel");
+          if (!carousel) return;
+          var list = getActiveCityStories();
+          var addCard = '<button type="button" onclick="openCreateStoryModal()" class="flex flex-col items-center gap-1.5 shrink-0 group">'
+            + '<div class="w-16 h-16 rounded-full border-2 border-dashed border-terracotta-500 bg-sand-50 group-hover:bg-terracotta-500/10 flex items-center justify-center text-terracotta-600 transition"><i class="fa-solid fa-plus text-lg"></i></div>'
+            + '<span class="text-[11px] font-bold text-charcoal-900 max-w-[74px] truncate">Adicionar</span></button>';
+          if (!list.length) {
+            carousel.innerHTML = addCard
+              + '<div class="text-xs text-charcoal-800/75 bg-sand-50 border border-sand-200 rounded-2xl px-4 py-3 flex-1">Nenhum Story ativo em <strong>'
+              + escapeHTML(state.selectedCity)
+              + '</strong>. Vendedores, lojas, profissionais, prestadores, parceiros, imobiliárias e veículos podem publicar Stories.</div>';
+            return;
+          }
+          var idx = 0;
+          carousel.innerHTML = addCard + gruposDe(list).map(function (g) {
+            var primeiro = idx; idx += g.length;
+            var recente = g[g.length - 1];
+            return '<button type="button" onclick="openStoryViewer(' + primeiro + ')" class="flex flex-col items-center gap-1.5 shrink-0" aria-label="Stories de '
+              + escapeHTML(recente.authorName || "") + '">'
+              + '<div class="w-16 h-16 rounded-full story-ring"><div class="w-full h-full rounded-full bg-white p-0.5 overflow-hidden">'
+              + window.portalAuthorAvatarHTML(recente, "w-full h-full text-lg")
+              + '</div></div>'
+              + '<span class="text-[11px] font-bold text-charcoal-900 max-w-[76px] truncate">'
+              + escapeHTML(recente.authorName || "") + '</span>'
+              + '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">'
+              + g.length + (g.length > 1 ? " stories" : " story") + '</span></button>';
+          }).join("");
+        };
+      } catch (e) {}
+      /* Visualizador: barrinhas so daquele perfil + tempo postado */
+      try {
+        var prevSlide = renderCurrentStorySlide;
+        renderCurrentStorySlide = function () {
+          prevSlide();
+          var list = getActiveCityStories();
+          var story = list[activeStoryIndex];
+          if (!story) return;
+          var grupo = list.filter(function (st) { return chave(st) === chave(story); });
+          var pos = grupo.indexOf(story);
+          var bars = document.getElementById("story-progress-bars");
+          if (bars) bars.innerHTML = grupo.map(function (_, i) {
+            return '<div class="h-1 flex-1 rounded-full '
+              + (i <= pos ? "bg-terracotta-500" : "bg-white/30") + '"></div>';
+          }).join("");
+          var meta = document.getElementById("story-viewer-meta");
+          if (meta) meta.textContent = story.city + " • " + tempoPostado(story)
+            + (grupo.length > 1 ? " • Story " + (pos + 1) + " de " + grupo.length : "");
+          var stage = document.getElementById("story-media-stage");
+          if (stage) stage.querySelectorAll("img,video").forEach(function (el) {
+            el.setAttribute("draggable", "false");
+          });
+        };
+      } catch (e) {}
+      /* Perfil publico do autor: 1 bolinha so, com a quantidade */
+      var prevProfile = window.openPublicProfileModal;
+      window.openPublicProfileModal = function (pid) {
+        var r = prevProfile ? prevProfile(pid) : undefined;
+        try {
+          var p = (state.participants || []).find(function (u) { return u.id === pid; });
+          var sec = document.getElementById("portal-profile-stories");
+          if (!p || !sec) return r;
+          var expMs = Number(state.settings.storyExpirationHours || 24) * 3600 * 1e3;
+          var stories = (state.stories || []).filter(function (st) {
+            return st.status === "aprovado" && Date.now() - Number(st.createdAt || 0) < expMs
+              && (st.authorId === p.id || (p.username && st.authorUsername === p.username));
+          }).sort(function (a, b) { return Number(a.createdAt || 0) - Number(b.createdAt || 0); });
+          if (stories.length > 1) {
+            var recente = stories[stories.length - 1];
+            sec.innerHTML = "<strong>Stories no ar (" + stories.length + ")</strong>"
+              + '<div class="flex flex-wrap gap-3 pt-1">'
+              + '<button type="button" onclick="portalOpenProfileStory(\'' + stories[0].id + '\')" class="flex flex-col items-center gap-1 w-20 text-center">'
+              + '<span class="w-16 h-16 rounded-full story-ring block"><span class="w-full h-full rounded-full bg-white p-0.5 overflow-hidden block">'
+              + window.portalAuthorAvatarHTML(recente, "w-full h-full text-lg")
+              + '</span></span>'
+              + '<span class="text-[10px] font-bold break-words leading-tight">'
+              + escapeHTML(recente.authorName || "") + '</span>'
+              + '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">'
+              + stories.length + ' stories</span></button></div>';
+          }
+        } catch (e) {}
+        return r;
+      };
+      /* Segurar nao abre menu de copiar/baixar imagem */
+      var css = document.createElement("style");
+      css.textContent = "#stories-carousel,#story-viewer-modal,#portal-profile-stories"
+        + "{-webkit-touch-callout:none}"
+        + "#stories-carousel button,#stories-carousel img,"
+        + "#story-viewer-modal img,#story-viewer-modal video,"
+        + "#portal-profile-stories button,#portal-profile-stories img"
+        + "{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}";
+      document.head.appendChild(css);
+      document.addEventListener("contextmenu", function (e) {
+        if (e.target && e.target.closest
+            && e.target.closest("#stories-carousel,#story-viewer-modal,#portal-profile-stories"))
+          e.preventDefault();
+      }, true);
+      try { renderStoriesBar(); } catch (e) {}
     })();
   </script>
 </body>
