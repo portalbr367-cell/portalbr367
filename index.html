@@ -4784,7 +4784,6 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold cursor-pointer"><input autocomplete="off" type="checkbox" id="company-open-now-only" onchange="renderDirectorySection()" class="rounded text-emerald-600" /><span>🟢 Aberto agora — pelo horário cadastrado</span></label> <!-- SURPRESA-19-12 -->
           <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold cursor-pointer"><input autocomplete="off" type="checkbox" id="company-roca-today-only" onchange="renderDirectorySection()" class="rounded text-emerald-600" /><span>🚜 Entrega hoje na roça</span></label> <!-- SURPRESA-19-12 -->
           <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-bold cursor-pointer"><input autocomplete="off" type="checkbox" id="company-marmita-only" onchange="renderDirectorySection()" class="rounded text-amber-600" /><span>🍱 Marmita no almoço</span></label> <!-- SURPRESA-19-12 -->
-          <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-bold cursor-pointer"><input autocomplete="off" type="checkbox" id="company-fiado-only" onchange="renderDirectorySection()" class="rounded text-amber-600" /><span>📒 Vende fiado anotado</span></label> <!-- SURPRESA-19-12 -->
           <input type="text" id="company-filter-bairro" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="renderDirectorySection()" placeholder="Bairro ou comunidade perto de você..." class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl" aria-label="Filtrar por bairro ou comunidade" /> <!-- SURPRESA-19-12 -->
         </div>
         <div id="directory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -5692,7 +5691,6 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <div><label class="font-bold text-charcoal-800 block mb-1">Horário de funcionamento</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="comp-hours" placeholder="Ex: seg a sex, 8h às 18h"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             <div class="sm:col-span-2 space-y-2">
               <label class="flex items-start gap-2 font-bold text-charcoal-800"><input type="checkbox" id="comp-delivers-roca" class="mt-1 w-4 h-4" /> Entregamos na roça e nas comunidades</label>
-              <label class="flex items-start gap-2 font-bold text-charcoal-800"><input type="checkbox" id="comp-fiado" class="mt-1 w-4 h-4" /> Vendemos fiado anotado pra cliente conhecido (sem expor quem deve)</label>
               <label class="flex items-start gap-2 font-bold text-charcoal-800"><input type="checkbox" id="comp-marmita-almoco" class="mt-1 w-4 h-4" /> Entregamos marmita no almoço</label>
               <input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="comp-marmita-bairros" placeholder="Bairros da marmita no almoço. Ex: Centro, Vila Nova" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -17332,7 +17330,6 @@ window.addEventListener("DOMContentLoaded", () => {
         if (bairroTerm && !normalizeSearchText([u.neighborhood, cp.rocaWhere, u.companyAddress].join(" ")).includes(bairroTerm)) return false; /* SURPRESA-19-12 */
         if (window.portalRocaTodayOnly && window.portalRocaTodayOnly() && !(window.portalEntregaRocaHoje && window.portalEntregaRocaHoje(u))) return false; /* SURPRESA-19-12 */
         if ((document.getElementById("company-marmita-only") || {}).checked && !cp.marmitaAlmoco) return false; /* SURPRESA-19-12 */
-        if ((document.getElementById("company-fiado-only") || {}).checked && !cp.vendeFiado) return false; /* SURPRESA-19-12 */
         return true;
       }).forEach(function (u) { items.push(u); });
     }
@@ -17502,7 +17499,6 @@ window.addEventListener("DOMContentLoaded", () => {
         scope: scope,
         hours: document.getElementById("comp-hours").value.trim(),
         deliversRoca: !!(document.getElementById("comp-delivers-roca") || {}).checked,
-        vendeFiado: !!(document.getElementById("comp-fiado") || {}).checked,
         marmitaAlmoco: !!(document.getElementById("comp-marmita-almoco") || {}).checked,
         marmitaBairros: ((document.getElementById("comp-marmita-bairros") || {}).value || "").trim(),
         hoursFestaDia: ((document.getElementById("comp-hours-festa-dia") || {}).value || "").trim(),
@@ -20715,7 +20711,10 @@ window.addEventListener("DOMContentLoaded", () => {
       + '<div class="flex flex-wrap gap-2">'
       + '<button type="button" onclick="portalToggleFollowBell(\'cidade\',\'' + esc(cidadeAtual) + '\',\'' + esc(cidadeAtual) + '\')" class="px-3 py-2 rounded-xl ' + (segueCidade ? "bg-charcoal-900 text-white" : "bg-terracotta-500 text-white") + ' text-[11px] font-bold">'
       + (segueCidade ? "🔔 Seguindo " + esc(cidadeAtual) + " — desmarcar sininho" : "Seguir " + esc(cidadeAtual)) + "</button>"
-      + '<button type="button" onclick="portalDesmarcarTodasNotificacoes()" class="px-3 py-2 rounded-xl bg-white border border-red-300 text-red-700 text-[11px] font-bold">Desmarcar tudo</button></div>'
+      + '<button type="button" onclick="portalDesmarcarTodasNotificacoes()" class="px-3 py-2 rounded-xl bg-white border border-red-300 text-red-700 text-[11px] font-bold">Desmarcar tudo</button>'
+      + '<button type="button" onclick="portalTestarNotificacao()" class="px-3 py-2 rounded-xl bg-emerald-700 text-white text-[11px] font-bold">🔔 Testar notificação</button></div>'
+      + '<p class="text-[11px] text-charcoal-800/70">Testar notificação manda um aviso na tela deste aparelho, se o navegador permitir. Só pra quem tem cadastro, segue e marcou o sininho. O aviso automático no WhatsApp ainda está em preparação.</p>'
+      + '<p id="portal-teste-notificacao-status" class="text-[11px] font-bold text-charcoal-800/80"></p>'
       + [["oferta", "Oferta do dia"], ["vaga", "Vaga de emprego nova"], ["festa", "Festa e evento da cidade"], ["sino", "Sino da cidade (aviso importante)"], ["cafe", "☕ Pausa pro café (de tarde)"]]
         .map(function (t) {
           return '<label class="flex items-center gap-2.5 cursor-pointer text-xs font-bold">'
@@ -20967,8 +20966,6 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     if (rec && (rec.companyProfile || {}).respondeRapido)
       html += ' <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold" title="A administração conferiu: responde no WhatsApp no mesmo dia">⚡ Responde rápido</span>';
     var cp2 = (rec && rec.companyProfile) || {};
-    if (cp2.vendeFiado)
-      html += ' <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">📒 Fiado anotado pra cliente conhecido</span>';
     if (cp2.marmitaAlmoco)
       html += ' <span class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-900 text-[10px] font-extrabold">🍱 Marmita no almoço'
         + (cp2.marmitaBairros ? ": " + String(cp2.marmitaBairros).replace(/</g, "&lt;") : "") + "</span>";
@@ -21481,8 +21478,8 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     return !!(p && (p.commercialName || (window.portalIsCompanyAccount && portalIsCompanyAccount(p))));
   }
   window.portalAddStoreNote = function () {
-    if (!ehEmpresaMeuDia()) { showToast("Caderno da loja é só pra empresa cadastrada.", "error"); return; }
-    var tipo = ($("meudia-loja-tipo") || {}).value || "Fiado";
+    if (!ehEmpresaMeuDia()) { showToast("Encomendas da loja é só pra empresa cadastrada.", "error"); return; }
+    var tipo = "Encomenda"; /* PORTAL-SEM-CADERNO-19-12 */
     var cliente = ($("meudia-loja-cliente") || {}).value || "";
     var detalhe = ($("meudia-loja-detalhe") || {}).value || "";
     var valor = ($("meudia-loja-valor") || {}).value || "";
@@ -21493,7 +21490,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     dadosMeuDia("storeNotes").unshift({ id: "nota-" + Date.now(), kind: tipo,
       client: cliente.trim(), detail: detalhe.trim(), value: valor, due: dia, done: false, ready: false, at: Date.now() });
     salvarMeuDia("storeNotes"); renderMeuDia();
-    showToast("Anotado no caderno da loja. Ninguém mais vê.");
+    showToast("Encomenda anotada. Ninguém mais vê.");
   };
   window.portalToggleStoreNote = function (id) {
     var nota = dadosMeuDia("storeNotes").find(function (n) { return n.id === id; });
@@ -21663,7 +21660,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     });
     var favs = dadosMeuDia("favorites");
     var viagens = dadosMeuDia("savedTrips");
-    var notas = dadosMeuDia("storeNotes");
+    var notas = dadosMeuDia("storeNotes").filter(function (n) { return n.kind === "Encomenda"; });
     var rotuloFav = { loja: "🏪 Loja", oferta: "🏷️ Oferta", vaga: "💼 Vaga", anuncio: "🛍️ Anúncio" };
     body.innerHTML =
       '<div class="p-4 rounded-2xl bg-white border border-sand-300 space-y-3">'
@@ -21767,30 +21764,29 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
       + '<input autocomplete="off" type="text" inputmode="decimal" id="meudia-compra-valor" placeholder="Valor" class="w-28 px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />'
       + '<button type="button" onclick="portalAddPurchase()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white font-bold">Anotar</button></div></div>'
       + '<div class="p-4 rounded-2xl bg-white border border-sand-300 space-y-3">'
-      + '<h3 class="font-display font-extrabold text-base">📒 Caderno da loja — fiado e encomenda</h3>'
+      + '<h3 class="font-display font-extrabold text-base">📦 Encomendas da loja</h3>'
       + (ehEmpresaMeuDia()
-        ? '<p class="text-charcoal-800/75">Privado da sua empresa: <strong>ninguém vê quem deve</strong>, nem o cliente de outro.</p>'
+        ? '<p class="text-charcoal-800/75">Privado da sua empresa: <strong>só você vê</strong> suas encomendas.</p>'
           + (notas.length ? notas.map(function (n) {
               return '<div class="flex flex-wrap items-center gap-2 bg-sand-50 border border-sand-200 rounded-xl px-3 py-2">'
                 + '<span class="flex-1 font-semibold ' + (n.done ? "line-through text-charcoal-800/50" : "") + '">'
-                + (n.kind === "Encomenda" ? "📦 Encomenda" : "📒 Fiado") + " • " + esc2(n.client)
+                + "📦 Encomenda" + " • " + esc2(n.client)
                 + " • " + esc2(n.detail) + (n.value ? " • R$ " + esc2(n.value) : "")
                 + (n.due ? " • Pra " + String(n.due).split("-").reverse().join("/") : "")
                 + (n.ready ? " • ✅ Pronta" : "") + "</span>"
                 + (n.kind === "Encomenda" && !n.done
                   ? '<button type="button" onclick="portalStoreNoteReady(\'' + esc2(n.id) + '\')" class="px-3 py-1.5 rounded-lg bg-purple-700 text-white font-bold">Avisar que tá pronta</button>' : "")
                 + '<button type="button" onclick="portalToggleStoreNote(\'' + esc2(n.id) + '\')" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-bold">'
-                + (n.done ? "Desmarcar" : n.kind === "Encomenda" ? "Entregue" : "Pago") + "</button>"
+                + (n.done ? "Desmarcar" : "Entregue") + "</button>"
                 + '<button type="button" onclick="portalDeleteStoreNote(\'' + esc2(n.id) + '\')" class="text-red-700 font-extrabold px-1" aria-label="Apagar anotação">✕</button></div>';
-            }).join("") : '<p class="text-charcoal-800/70">Nada anotado ainda no caderno.</p>')
+            }).join("") : '<p class="text-charcoal-800/70">Nenhuma encomenda anotada ainda.</p>')
           + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">'
-          + '<select id="meudia-loja-tipo" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"><option>Fiado</option><option>Encomenda</option></select>'
           + '<input autocomplete="off" type="text" id="meudia-loja-cliente" placeholder="Nome do cliente" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />'
-          + '<input autocomplete="off" type="text" id="meudia-loja-detalhe" placeholder="O que anotar? Ex: compra do mês" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />'
+          + '<input autocomplete="off" type="text" id="meudia-loja-detalhe" placeholder="O que é a encomenda?" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />'
           + '<input autocomplete="off" type="text" inputmode="decimal" id="meudia-loja-valor" placeholder="Valor (se tiver)" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />'
           + '<input autocomplete="off" type="date" id="meudia-loja-dia" aria-label="Data da encomenda" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>'
-          + '<button type="button" onclick="portalAddStoreNote()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white font-bold">Anotar no caderno</button>'
-        : '<p class="text-charcoal-800/75">Este caderno é só pra empresa cadastrada anotar fiado e encomenda sem expor ninguém.</p>'
+          + '<button type="button" onclick="portalAddStoreNote()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white font-bold">Anotar encomenda</button>'
+        : '<p class="text-charcoal-800/75">Este espaço é só pra empresa cadastrada anotar encomenda.</p>'
           + '<button type="button" onclick="portalFecharMeuDia();portalOpenCompanyForm()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white font-bold">Cadastrar minha empresa</button>')
       + "</div>";
   }
@@ -21818,7 +21814,6 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     var texto = function (id, valor) { var el = $(id); if (el) el.value = valor || ""; };
     marca("comp-delivers-roca", cp.deliversRoca);
     texto("comp-roca-where", cp.rocaWhere);
-    marca("comp-fiado", cp.vendeFiado);
     marca("comp-marmita-almoco", cp.marmitaAlmoco);
     texto("comp-marmita-bairros", cp.marmitaBairros);
     texto("comp-hours-festa-dia", cp.hoursFestaDia);
@@ -22269,6 +22264,37 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     if (state.currentParticipant && window.syncParticipantRecord)
       syncParticipantRecord(state.currentParticipant);
   }
+
+  /* CAFEZINHO-GALERIA-19-12: galeria do cafezinho da tarde na
+     Pausa pro Cafe. Varias fotos aprovadas, pode mandar mais de
+     uma de uma vez, cai pra aprovacao dela, sem foto de rosto. */
+  function galeriaCafezinhoHTML() {
+    var fotos = [];
+    aprovados("cafezinho").forEach(function (a) {
+      (a.photos || []).forEach(function (src) {
+        if (src) fotos.push({ src: src, a: a });
+      });
+    });
+    var galeria = fotos.length
+      ? '<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">' + fotos.map(function (f) {
+          var nome = (f.a.pausaCafe && f.a.pausaCafe.nome) || f.a.authorName || "";
+          var legenda = f.a.title && f.a.title !== "Cafezinho da tarde" ? f.a.title : "";
+          return '<figure class="space-y-1"><img src="' + f.src + '" alt="Foto do cafezinho da tarde" class="w-full h-32 sm:h-40 object-cover rounded-2xl" loading="lazy" />'
+            + '<figcaption class="text-[11px] text-charcoal-800/70">' + esc(nome) + " • " + esc(f.a.city)
+            + (legenda ? " — " + esc(legenda) : "") + "</figcaption></figure>";
+        }).join("") + "</div>"
+      : texto("Ainda sem foto aprovada aqui. Manda foto do seu cafezinho da tarde pra nós ver!");
+    var p = state.currentParticipant;
+    var meuNome = p ? (p.commercialName || ((p.firstName || "") + " " + (p.lastName || "")).trim()) : "";
+    return texto("Manda foto do seu cafezinho da tarde pra nós ver! Pode mandar mais de uma foto. Só aparece na galeria depois que a administração aprovar, com seu nome e sua cidade. Sem foto de rosto: foto só do café, da mesa, do bolo ou do lugar.")
+      + galeria
+      + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">'
+      + '<input id="cafezinho-nome" type="text" maxlength="60" value="' + esc(meuNome) + '" placeholder="Seu nome (aparece junto) *" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl text-xs" />'
+      + '<input id="cafezinho-legenda" type="text" maxlength="90" placeholder="Legenda (se quiser). Ex: café com broa" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl text-xs" /></div>'
+      + '<label class="block text-xs font-bold text-charcoal-800">Foto do cafezinho (pode escolher mais de uma)<input id="cafezinho-fotos" type="file" accept="image/*" multiple class="block mt-1 text-xs" /></label>'
+      + '<label class="flex items-start gap-2 text-xs text-charcoal-800"><input type="checkbox" id="cafezinho-autoriza" class="mt-0.5" /> A foto é minha ou autorizada, sem foto de rosto, e autorizo mostrar no Portal com meu nome.</label>'
+      + botao("Enviar foto pra aprovação", "portalEnviarCafezinho()");
+  }
   var diaSimulado = null;
   function render() {
     var corpo = $("pausa-cafe-corpo");
@@ -22316,6 +22342,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
                   + botao("Chutar", "portalChutarFotoCafe('" + a.id + "')");
               }).join("")
             : texto("Ainda sem foto misteriosa aprovada. Foto aqui só entra autorizada e aprovada, sem foto de rosto. Mande a sua aqui embaixo."))
+      + cartao("☕ Galeria do cafezinho da tarde", galeriaCafezinhoHTML())
       + cartao("📊 Enquete do café",
           texto(enquete[0])
           + '<div class="flex flex-wrap gap-2">'
@@ -22377,7 +22404,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     return cartao("🛡️ Administração — Pausa para o Café esperando aprovação (" + pendentes.length + ")",
       pendentes.length ? pendentes.map(function (a) {
         return '<div class="border-t border-sand-200 pt-2 space-y-1">'
-          + (a.photos && a.photos[0] ? '<img src="' + a.photos[0] + '" alt="Foto enviada pra Pausa" class="w-full max-w-xs rounded-2xl" />' : "")
+          + ((a.photos || []).map(function (src) { return '<img src="' + src + '" alt="Foto enviada pra Pausa" class="w-full max-w-xs rounded-2xl" />'; }).join(""))
           + '<p class="text-xs"><strong>' + esc(a.title) + "</strong> • " + esc(a.pausaCafe ? a.pausaCafe.tipo : "") + " • " + esc(a.city)
           + (a.pausaCafe && a.pausaCafe.lugar ? " • Lugar: " + esc(a.pausaCafe.lugar) : "") + "</p>"
           + texto(a.description)
@@ -22511,6 +22538,47 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     showToast(ad.status === "aprovado" ? "Publicado na Pausa para o Café!"
       : "Enviado! Aparece depois que a administração aprovar.");
   };
+
+  window.portalEnviarCafezinho = async function () {
+    if (precisaCadastro()) return;
+    var nome = ($("cafezinho-nome").value || "").trim();
+    var legenda = ($("cafezinho-legenda").value || "").trim();
+    var arquivos = Array.prototype.slice.call(($("cafezinho-fotos").files || []), 0, 6);
+    if (!nome) { showToast("Escreva seu nome pra aparecer junto da foto.", "error"); return; }
+    if (!arquivos.length) { showToast("Escolha a foto do seu cafezinho da tarde.", "error"); return; }
+    if (!$("cafezinho-autoriza").checked) {
+      showToast("Marque que a foto é sua ou autorizada, sem foto de rosto.", "error"); return;
+    }
+    var fotos = [];
+    for (var i = 0; i < arquivos.length; i++) {
+      var foto = await lerFoto(arquivos[i]);
+      if (foto) fotos.push(foto);
+    }
+    if (!fotos.length) { showToast("Não consegui ler essa foto. Tente outra.", "error"); return; }
+    var p = state.currentParticipant;
+    var ad = {
+      id: "ad-cafezinho-" + Date.now(), authorId: p.id,
+      authorName: p.commercialName || ((p.firstName || "") + " " + (p.lastName || "")).trim(),
+      authorNeighborhood: p.neighborhood || "", authorAvatarUrl: p.avatarUrl || "",
+      protectedPhone: "", city: state.selectedCity, originCity: state.selectedCity,
+      serviceCities: [], reachAuthorized: false, category: CAT,
+      title: legenda || "Cafezinho da tarde", description: legenda,
+      priceMode: "Grátis", price: 0, condition: "Não aplicável",
+      specificFields: {}, specificInfo: "",
+      pausaCafe: { tipo: "cafezinho", nome: nome, lugar: state.selectedCity },
+      duration: "30", expiresAt: Date.now() + 365 * 864e5, videoUrl: "",
+      photos: fotos, views: 0, likes: [], comments: [],
+      status: (state.isAdmin || p.isCEO) ? "aprovado" : "pendente",
+      creditsPaid: 0, paymentStatus: "isento",
+      history: [{ at: Date.now(), action: "Foto do cafezinho enviada pra Pausa para o Café", by: nome }],
+      createdAt: Date.now()
+    };
+    state.ads.unshift(ad);
+    if (window.syncAdToSupabase) syncAdToSupabase(ad);
+    saveState(); render();
+    showToast(ad.status === "aprovado" ? "Foto na galeria do cafezinho!"
+      : "Foto enviada! Aparece na galeria depois que a administração aprovar.");
+  };
   /* ---------- Aba propria com voltar ---------- */
   window.portalAbrirPausaCafe = function (dia) {
     diaSimulado = (dia == null ? null : Number(dia));
@@ -22547,7 +22615,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     sec.innerHTML = '<div class="clay-card border border-sand-300 rounded-3xl p-4 sm:p-6 shadow-sm space-y-2">'
       + '<h2 class="font-display font-extrabold text-lg sm:text-xl text-charcoal-900">☕ Pausa para o Café — todo dia às 15h</h2>'
       + '<p class="text-xs sm:text-sm text-charcoal-800/85">Seu cafezinho da tarde tem encontro marcado com o Vale. Hoje: <strong>'
-      + esc(TEMAS[diaSemanaSP()]) + "</strong>. Frase do dia, curiosidade, receita da tarde, pergunta, foto misteriosa, enquete e desafio valendo XP.</p>"
+      + esc(TEMAS[diaSemanaSP()]) + "</strong>. Frase do dia, curiosidade, receita da tarde, pergunta, foto misteriosa, galeria do cafezinho, enquete e desafio valendo XP.</p>"
       + '<button type="button" onclick="portalAbrirPausaCafe()" class="px-4 py-2.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-extrabold transition">Abrir a Pausa para o Café</button>'
       + "</div>";
     ref.parentNode.insertBefore(sec, ref.nextSibling);
@@ -23968,6 +24036,67 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', aplicar);
     } else { aplicar(); }
+  })();
+  </script>
+
+  <script>
+  /* TESTE-NOTIFICACAO-19-12: botao testar notificacao em Minha
+     Conta. So pra quem tem cadastro, segue e marcou o sininho.
+     Manda aviso na tela do aparelho se o navegador permitir.
+     WhatsApp automatico ainda em preparacao, sem prometer. */
+  (function () {
+    function aviso(texto, erro) {
+      var el = document.getElementById("portal-teste-notificacao-status");
+      if (el) el.textContent = texto;
+      if (typeof showToast === "function") showToast(texto, erro ? "error" : undefined);
+    }
+    window.portalTestarNotificacao = async function () {
+      var p = (typeof state !== "undefined") ? state.currentParticipant : null;
+      if (!p) {
+        aviso("Só quem tem cadastro pode testar. Crie sua conta grátis ou entre na sua conta.", true);
+        if (typeof openParticipantGate === "function") openParticipantGate();
+        return false;
+      }
+      var segue = (p.notificationFollows || []).some(function (f) { return f && f.bell === true; });
+      if (!segue) {
+        aviso("Pra testar, siga uma cidade ou perfil e marque o sininho primeiro. Sem sininho, não recebe notificação.", true);
+        return false;
+      }
+      var titulo = "🔔 Teste do Portal BR-367";
+      var corpo = "Funcionou! É assim que o aviso cai na tela do seu aparelho. O aviso automático no WhatsApp ainda está em preparação.";
+      try { if (typeof pushNotification === "function") pushNotification("Teste de notificação", titulo, corpo, p.id); } catch (e) {}
+      if (!("Notification" in window)) {
+        aviso("Este navegador não mostra aviso na tela do aparelho. O teste ficou guardado aqui no Portal. O aviso automático no WhatsApp ainda está em preparação.", true);
+        return false;
+      }
+      var permissao = Notification.permission;
+      if (permissao === "default") {
+        try { permissao = await Notification.requestPermission(); } catch (e) { permissao = "denied"; }
+      }
+      if (permissao !== "granted") {
+        aviso("O aparelho não permitiu o aviso. Permita notificações do Portal nas configurações do navegador e teste de novo. O aviso automático no WhatsApp ainda está em preparação.", true);
+        return false;
+      }
+      var mostrou = false;
+      try {
+        if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+          var reg = await navigator.serviceWorker.ready;
+          if (reg && reg.showNotification) {
+            await reg.showNotification(titulo, { body: corpo, tag: "portal-teste-notificacao" });
+            mostrou = true;
+          }
+        }
+      } catch (e) {}
+      if (!mostrou) {
+        try { new Notification(titulo, { body: corpo, tag: "portal-teste-notificacao" }); mostrou = true; }
+        catch (e) {}
+      }
+      aviso(mostrou
+        ? "Teste mandado! Olhe o aviso na tela do aparelho. O aviso automático no WhatsApp ainda está em preparação."
+        : "Não consegui mostrar o aviso neste aparelho. O teste ficou guardado aqui no Portal. O aviso automático no WhatsApp ainda está em preparação.",
+        !mostrou);
+      return mostrou;
+    };
   })();
   </script>
 </body>
