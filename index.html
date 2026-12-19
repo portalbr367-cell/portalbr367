@@ -5053,7 +5053,8 @@ window.portalCreditXpBadgeHTML = function(p) {
     + '<span class="px-2 py-0.5 rounded-full bg-ochre-500/25 text-ochre-600">' + Math.max(0, Number(p.credits || 0)) + ' créditos</span>'
     + '<span data-nivel="' + escapeHTML(lvl.name) + '" class="portal-nivel px-2 py-0.5 rounded-full ' + escapeHTML(lvl.color || "bg-sand-100 text-charcoal-800") + '">' + (lvl.name === "Lenda do Vale" ? '◆ ' : '') + escapeHTML(lvl.name) + ' • ' + window.portalFormatXP(p.xp) + ' XP</span></span>';
 };
-window.portalXpScaleHTML = function(p) {
+window.portalXpScaleHTML = function(p) { /* CEO-SEM-XP-19-12 */
+  if (p && window.portalIsCeo(p)) return "";
   var levels = window.portalXpScale();
   var atual = p && !window.portalIsCeo(p) ? computeLevelFromXP(Number(p.xp || 0)).name : "";
   return '<div class="portal-xp-escala bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-2">'
@@ -8020,7 +8021,9 @@ window.openParticipantDashboard = function(tab = "resumo") {
   if (window.portalCheckLevelUpOnOpen) window.portalCheckLevelUpOnOpen(p);
   const roleCfg = PARTICIPANT_ROLES_CONFIG[p.role] || PARTICIPANT_ROLES_CONFIG.usuario_comum;
   document.getElementById("part-dash-role-badge").textContent = `${roleCfg.label} \u2022 ${p.city}`;
-  document.getElementById("part-dash-fullname").innerHTML = '<span class="inline-flex flex-wrap items-center gap-2">' + window.portalAvatarHTML(p.commercialName || p.firstName + " " + p.lastName, p.avatarUrl, "w-10 h-10 text-xs") + escapeHTML(p.commercialName || `${p.firstName} ${p.lastName}`) + (p.username ? ` <span class="text-sm text-ochre-500">@${escapeHTML(p.username)}</span>` : "") + window.portalCreditXpBadgeHTML(p) + '</span>';
+  document.getElementById("part-dash-fullname").innerHTML = '<span class="inline-flex flex-wrap items-center gap-2">' + (p.avatarUrl ? '<img loading="lazy" decoding="async" src="' + escapeHTML(p.avatarUrl) + '" alt="" class="w-10 h-10 rounded-full object-cover shrink-0 border border-sand-300" onerror="this.remove()" />' : "") + escapeHTML( /* CEO-SEM-XP-19-12 */p.commercialName || `${p.firstName} ${p.lastName}`) + (p.username ? ` <span class="text-sm text-ochre-500">@${escapeHTML(p.username)}</span>` : "") + window.portalCreditXpBadgeHTML(p) + '</span>';
+  var abaResumo = document.querySelector('.part-tab-btn[data-ptab="resumo"]'); /* CEO-SEM-XP-19-12 */
+  if (abaResumo) abaResumo.textContent = window.portalIsCeo(p) ? "Resumo" : "XP, N\xEDveis & Selos";
   openModal("participant-dashboard-modal");
   switchParticipantTab(tab);
 };
@@ -8032,22 +8035,25 @@ window.switchParticipantTab = function(tab) {
   const p = state.currentParticipant;
   if (!body || !p) return;
   const lvl = computeLevelFromXP(Number(p.xp || 0));
+  const ehCeo = Boolean(window.portalIsCeo && window.portalIsCeo(p)); /* CEO-SEM-XP-19-12 */
+  const nivelCardHTML = ehCeo ? "" : `<div class="p-4 rounded-2xl bg-sand-50 border border-sand-200"><span class="text-[10px] uppercase text-charcoal-800/60">N\xEDvel & XP</span><p class="font-display font-extrabold text-lg text-terracotta-600 mt-1">${escapeHTML(lvl.name)} \u2022 ${window.portalFormatXP(p.xp)} XP</p></div>`;
+  const progressoHTML = ehCeo ? "" : `<div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-2">
+              <div class="flex justify-between font-bold"><span>Progresso: ${lvl.nextLevel ? lvl.nextLevel.name : "M\xE1ximo"}</span><span>${lvl.progress}%</span></div>
+              <div class="w-full h-2.5 bg-sand-200 rounded-full overflow-hidden"><div class="h-full bg-terracotta-500" style="width:${lvl.progress}%"></div></div>
+              ${window.portalReferralBoxHTML ? window.portalReferralBoxHTML(p) : ""}
+            </div>`;
   const myAds = state.ads.filter((a) => a.authorId === p.id);
   const cityLock = getCityLockStatus(p);
   if (tab === "resumo") {
     body.innerHTML = `
           <div class="space-y-4">
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200"><span class="text-[10px] uppercase text-charcoal-800/60">N\xEDvel & XP</span><p class="font-display font-extrabold text-lg text-terracotta-600 mt-1">${escapeHTML(lvl.name)} \u2022 ${window.portalFormatXP(p.xp)} XP</p></div>
+              ${nivelCardHTML}
               <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200"><span class="text-[10px] uppercase text-charcoal-800/60">Plano</span><p class="font-display font-extrabold text-lg mt-1">${escapeHTML(p.plan || "Gratuito")}</p></div>
               <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200"><span class="text-[10px] uppercase text-charcoal-800/60">Cr\xE9ditos</span><p class="font-display font-extrabold text-lg text-ochre-600 mt-1">${Number(p.credits || 0)}</p></div>
               <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200"><span class="text-[10px] uppercase text-charcoal-800/60">Seguidores</span><p class="font-display font-extrabold text-lg mt-1">${(p.followers || []).length}</p></div>
             </div>
-            <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-2">
-              <div class="flex justify-between font-bold"><span>Progresso: ${lvl.nextLevel ? lvl.nextLevel.name : "M\xE1ximo"}</span><span>${lvl.progress}%</span></div>
-              <div class="w-full h-2.5 bg-sand-200 rounded-full overflow-hidden"><div class="h-full bg-terracotta-500" style="width:${lvl.progress}%"></div></div>
-              ${window.portalReferralBoxHTML ? window.portalReferralBoxHTML(p) : ""}
-            </div>
+            ${progressoHTML}
             ${window.portalXpScaleHTML(p)}
             ${xpStatementHTML(p)}
           </div>
@@ -8109,7 +8115,7 @@ window.switchParticipantTab = function(tab) {
             <div><label class="font-bold block mb-1">Descri\xE7\xE3o</label><textarea id="edit-prof-bio" rows="3" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">${escapeHTML(p.bio || "")}</textarea></div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div><label class="font-bold block mb-1">Foto de Perfil</label>
-                <div class="flex items-center gap-3 mb-2">${window.portalAvatarHTML(p.commercialName || `${p.firstName} ${p.lastName}`, p.avatarUrl, "w-16 h-16 text-base")}<span class="text-[11px] text-charcoal-800/75">${p.avatarUrl ? "Essa é sua foto atual. Escolha outra pra trocar." : "Sem foto ainda: aparece suas iniciais. Escolha uma foto sua ou da empresa."}</span></div>
+                <div class="flex items-center gap-3 mb-2">${p.avatarUrl ? `<img loading="lazy" decoding="async" src="${escapeHTML(p.avatarUrl)}" alt="" class="w-16 h-16 rounded-full object-cover shrink-0 border border-sand-300" onerror="this.remove()" />` : ""}<span class="text-[11px] text-charcoal-800/75">${p.avatarUrl ? "Essa é sua foto atual. Escolha outra pra trocar." : "Sem foto ainda. Escolha uma foto sua ou da empresa."}</span></div>
                 <input type="file" id="edit-prof-avatar" accept="image/jpeg,image/png,image/webp" class="w-full bg-sand-50 border border-sand-300 rounded-xl p-2" />
                 ${p.avatarUrl ? `<label class="flex items-center gap-2 mt-2 cursor-pointer"><input type="checkbox" id="edit-prof-avatar-remove" /> <span class="text-xs font-bold text-red-800">Remover minha foto de perfil</span></label>` : ""}
               </div>
@@ -9831,7 +9837,8 @@ function renderXpHowItWorks() {
           </div>
         </div>`;
 }
-function xpStatementHTML(p) {
+function xpStatementHTML(p) { /* CEO-SEM-XP-19-12 */
+  if (window.portalIsCeo && window.portalIsCeo(p)) return "";
   const hist = [...p.xpHistory || []].sort((a, b) => Number(b.timestamp) - Number(a.timestamp)).slice(0, 30);
   return `
         <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-2">
