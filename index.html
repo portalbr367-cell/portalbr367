@@ -4231,13 +4231,13 @@
         <h3 class="font-display font-extrabold text-base text-charcoal-900">🔔 Aviso no WhatsApp</h3>
         <button type="button" onclick="closeModal('whatsapp-alert-modal')" class="w-8 h-8 rounded-full bg-sand-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <p class="text-charcoal-800/80 leading-relaxed">Ative pra receber aviso do Portal BR-367 no seu WhatsApp. O envio automático ainda está em preparação: ao ativar, seu cadastro de aviso fica pronto e você recebe quando o serviço começar. Pra desligar, toque no sino de novo.</p>
+      <p class="text-charcoal-800/80 leading-relaxed">Só recebe notificação quem segue o perfil ou a cidade e marcou o sininho. Quem não segue ou não marcou não recebe nada. O envio automático ainda está em preparação. Pra desligar, toque no sino de novo ou desmarque em Minha Conta.</p>
       <div class="space-y-2">
         <label class="font-bold block" for="whatsapp-alert-number">Seu WhatsApp com DDD</label>
         <input data-lpignore="true" data-1p-ignore="" data-form-type="other" id="whatsapp-alert-number" type="tel" inputmode="tel" autocomplete="off" placeholder="Ex.: (38) 99999-9999" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-bold" />
         <label class="flex items-start gap-2 leading-relaxed">
           <input autocomplete="off" type="checkbox" id="whatsapp-alert-consent" class="mt-0.5 rounded text-terracotta-500" />
-          <span>Autorizo o Portal BR-367 a me enviar avisos neste WhatsApp. Posso desligar quando quiser tocando no sino.</span>
+          <span>Quero receber notificação só do perfil ou da cidade que eu sigo, com o sininho marcado. Posso desmarcar quando quiser em Minha Conta.</span>
         </label>
       </div>
       <button type="button" onclick="confirmWhatsAppAlert()" class="w-full py-3 rounded-2xl bg-terracotta-500 text-white font-extrabold">Ativar aviso</button>
@@ -10644,7 +10644,7 @@ function renderAdminCentralModule() {
               <div class="flex gap-1.5">
                 <button type="button" onclick="adminResetParticipantPassword('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 font-bold">Recuperar conta</button>
                 <button type="button" onclick="adminToggleParticipantSuspend('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 font-bold">${p.status === "suspenso" ? "Reativar" : "Suspender"}</button>
-                <button type="button" onclick="portalAdminToggleLuto('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-charcoal-900 text-white font-bold">${p.emLuto ? "Tirar luto" : "Marcar em luto"}</button><button type="button" onclick="portalAdminToggleHelper('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 font-bold">${p.helperCity ? "Ajudante de " + escapeHTML(p.helperCity) : "Nomear ajudante da cidade"}</button>
+                <button type="button" onclick="portalAdminToggleLuto('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-charcoal-900 text-white font-bold">${p.emLuto ? "Tirar luto" : "Marcar em luto"}</button><button type="button" onclick="portalAdminToggleHelper('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 font-bold">${p.helperCity ? "Guardião de " + escapeHTML(p.helperCity) : "Nomear guardião da cidade"}</button>
                 <button type="button" onclick="adminDeleteParticipant('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-800 font-bold">Excluir</button>
               </div>
             </div>
@@ -10718,7 +10718,7 @@ function renderAdminCentralModule() {
                 <p class="text-[11px] text-charcoal-800/75">${escapeHTML(c.description || "")}</p>
               </div>
               <div class="flex gap-1.5">
-                <button type="button" onclick="portalOpenCompanyProfile('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-sand-100 border border-sand-300 font-bold">Ver perfil</button>
+                <button type="button" onclick="portalOpenCompanyProfile('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-sand-100 border border-sand-300 font-bold">Ver perfil</button><button type="button" onclick="portalAdminToggleSelo('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 font-bold">${c.seloConfianca || (c.companyProfile && c.companyProfile.seloConfianca) ? "Tirar selo" : "Dar selo de confiança"}</button>
                 <button type="button" onclick="portalAdminEditCompany('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-sand-100 border border-sand-300 font-bold">Editar</button>
                 <button type="button" onclick="adminSetCompanyStatus('${c.id}', 'aprovado')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Aprovar</button>
                 <button type="button" onclick="adminSetCompanyStatus('${c.id}', 'pausado')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 font-bold">Pausar</button>
@@ -15736,7 +15736,7 @@ window.addEventListener("DOMContentLoaded", () => {
       return '<div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-1.5">' +
         (i.coverUrl ? '<img loading="lazy" decoding="async" src="' + esc(i.coverUrl) + '" alt="Foto de capa" class="w-full h-24 object-cover rounded-xl" />' : "") +
         '<div class="flex items-center gap-2.5">' + window.portalAvatarHTML(i.title, window.portalAvatarUrlFor(i), "w-10 h-10 text-xs") +
-        '<h4 class="font-display font-bold text-sm text-charcoal-900">' + esc(i.title) + "</h4></div>" +
+        '<h4 class="font-display font-bold text-sm text-charcoal-900">' + esc(i.title) + "</h4>" + (window.portalSeloHTML ? window.portalSeloHTML(i) : "") + "</div>" +
         (i.category ? '<p class="text-[11px] font-bold text-terracotta-700">' + esc(i.category) + (cp.type ? " • " + esc(cp.type) : "") + (i.neighborhood ? " • " + esc(i.neighborhood) : "") + " • " + esc(window.portalReachLabel(i)) + "</p>" : "") +
         '<p class="text-xs text-charcoal-800/80">' + esc(i.description || "") + "</p>" +
         (cp.hours ? '<p class="text-[11px] text-charcoal-800/70">🕐 ' + esc(cp.hours) + "</p>" : "") +
@@ -17331,7 +17331,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (!ad) return;
     var kind = kindOf(ad) || (window.portalDiaKindOf ? portalDiaKindOf(ad) : "");
     var permitido = ["aviso", "rua", "concursoFoto", "receitaVovo"].indexOf(kind) >= 0;
-    if (!permitido) { showToast("Ajudante só aprova aviso e foto da cidade dele.", "error"); return; }
+    if (!permitido) { showToast("Guardião só aprova aviso e foto da cidade dele.", "error"); return; }
     if (!state.isAdmin && !ehAjudanteDaCidade(ad.city)) {
       showToast("Você só aprova da sua cidade de ajudante.", "error"); return;
     }
@@ -17357,7 +17357,7 @@ window.addEventListener("DOMContentLoaded", () => {
     box.innerHTML = '<div class="bg-sand-50 border border-sand-200 rounded-3xl p-4 space-y-2">'
       + '<p class="text-xs font-extrabold text-charcoal-900">🤝 ' + (state.isAdmin
           ? "Avisos e fotos esperando aprovação"
-          : "Você ajuda em " + esc(p.helperCity) + ": aprova aviso e foto só da sua cidade, sem acesso a dinheiro nem senha.")
+          : "Você é guardião de " + esc(p.helperCity) + ": aprova aviso e foto só da sua cidade, sem acesso a dinheiro nem senha.")
       + " (" + pendentes.length + ")</p>"
       + (pendentes.length ? pendentes.map(function (a) {
           return '<div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-sand-200 rounded-2xl p-3">'
@@ -17730,6 +17730,1261 @@ window.addEventListener("DOMContentLoaded", () => {
   setTimeout(function () { try { window.portalRenderSonhoAlto(); } catch (e) {} }, 900);
   loadRatings();
   setInterval(function () { try { window.portalRenderSonhoAlto(); } catch (e) {} }, 5 * 60 * 1000);
+})();
+</script>
+
+<script>
+/* BOCA-ABERTA-19-12: autorizacao geral da Adellia em 19/12 13:38
+   ("coloca tudo, so organiza direitinho, nao faz bagunca") + regra
+   de notificacao: so recebe quem segue o perfil/cidade E marcou o
+   sininho; desmarcar facil em Minha Conta. Reaproveita anuncios
+   (state.ads, bocaAberta.kind, sem _type), empresas, eventos,
+   ajudante da cidade (guardiao), aniversario com escolha e sininho
+   que ja existiam. Gratis/sem credito; valores intactos: evento
+   R$ 89,90, taxi R$ 59,90/mes, socorro R$ 45,90/mes. Guia de
+   comercios e selo sem preco inventado. */
+(function () {
+  var KINDS = {
+    precoJusto: { cat: "Preço justo da cidade", badge: "🏷️ Preço justo", grupo: "comprar", pendente: true,
+      titulo: "Mostrar quanto você pagou", botao: "Mostrar preço que paguei", done: "Encerrado", doneBtn: "Encerrar",
+      nota: "Morador mostra quanto pagou, com loja e dia. Passa por análise pra não virar briga nem propaganda escondida.",
+      fields: [["produto", "Produto ou serviço *", "text"], ["preco", "Quanto pagou (R$) *", "number"],
+               ["loja", "Onde comprou? (loja ou lugar) *", "text"], ["quando", "Quando comprou? *", "date"]] },
+    achadosFeira: { cat: "Achados da feira", badge: "🧺 Achado da feira", grupo: "comprar",
+      titulo: "Postar achado da feira", botao: "Postar achado da feira", done: "Acabou", doneBtn: "Marcar que acabou",
+      nota: "Sobrou da feira e vai vender barato no fim do dia. Vale só hoje; amanhã sai sozinho.",
+      fields: [["preco", "Preço de hoje (R$) *", "number"], ["onde", "Onde retira? *", "text"]] },
+    caravana: { cat: "Caravana do Vale", badge: "🚌 Caravana", grupo: "festas",
+      titulo: "Organizar caravana", botao: "Organizar caravana", done: "Lotada", doneBtn: "Marcar lotada",
+      nota: "Ônibus pra festa em outra cidade, com lista de quem vai. O Portal não vende passagem: combina direto com o organizador.",
+      fields: [["de", "Sai de onde? *", "city"], ["para", "Vai para onde? *", "city"],
+               ["dia", "Dia *", "date"], ["hora", "Hora que sai *", "time"],
+               ["lugares", "Lugares no ônibus *", "number"], ["valor", "Valor por pessoa (R$, se tiver)", "number"]] },
+    aniversarioCidade: { cat: "Aniversário da cidade", badge: "🎂 Aniversário da cidade", grupo: "conheca", adminOnly: true, zapOpt: true,
+      titulo: "Cadastrar aniversário da cidade", botao: "Administração: aniversário da cidade", done: "Encerrado", doneBtn: "Encerrar",
+      nota: "Só data confirmada, cadastrada pela administração. A contagem aparece todo ano.",
+      fields: [["dia", "Data do aniversário da cidade *", "date"]] },
+    quemFaz: { cat: "Quem faz por você", badge: "🙋 Quem faz por você", grupo: "servicos", pendente: true,
+      titulo: "Pedir uma tarefa", botao: "Pedir uma tarefa", done: "Feito", doneBtn: "Marcar feito",
+      nota: "Você pede, pessoa perto aceita e combina no WhatsApp. Passa por análise. Confira quem é antes de combinar.",
+      fields: [["tarefa", "Qual tarefa? *", "text"], ["quando", "Quando precisa? *", "date"],
+               ["valor", "Quanto paga (R$, se tiver)", "number"]] },
+    fotoAntigaHoje: { cat: "Foto antiga e foto de hoje", badge: "🖼️ Antes e hoje", grupo: "conheca", pendente: true, fotoObrigatoria: true, segundaFoto: true, zapOpt: true,
+      titulo: "Mandar foto antiga e foto de hoje", botao: "Mandar antes e hoje", done: "Encerrado", doneBtn: "Encerrar",
+      nota: "Foto antiga do lugar do lado da foto de hoje, sem foto de rosto. Passa por aprovação e fica o nome de quem mandou.",
+      fields: [["lugar", "Lugar da foto *", "text"], ["quemMandou", "Nome de quem mandou *", "text"],
+               ["anoAntiga", "Ano da foto antiga (se souber)", "text"]] },
+    jogoCidade: { cat: "Jogo da cidade", badge: "⚽ Jogo da cidade", grupo: "festas", pendente: true, zapOpt: true,
+      titulo: "Cadastrar jogo da cidade", botao: "Cadastrar jogo", done: "Acabou", doneBtn: "Marcar que acabou",
+      nota: "Placar atualizado por quem cadastrou, pelo guardião da cidade ou pela administração.",
+      fields: [["timeCasa", "Time da casa *", "text"], ["timeFora", "Time visitante *", "text"],
+               ["placarCasa", "Gols da casa", "number"], ["placarFora", "Gols do visitante", "number"],
+               ["lugar", "Lugar do jogo *", "text"], ["dia", "Dia *", "date"], ["hora", "Hora *", "time"]] },
+    receitaVoz: { cat: "Receita com voz de quem faz", badge: "🎙️ Receita com voz", grupo: "comer", pendente: true, audio: true, zapOpt: true,
+      titulo: "Mandar receita com sua voz", botao: "Mandar receita com voz", done: "Encerrada", doneBtn: "Encerrar",
+      nota: "Receita contada pela voz de quem faz, com o nome de quem mandou. Áudio curto, até 3 MB. Passa por aprovação.",
+      fields: [["quemMandou", "Nome de quem mandou *", "text"]] },
+    muralSaudade: { cat: "Mural da saudade", badge: "💌 Mural da saudade", grupo: "conheca", pendente: true, zapOpt: true, semFoto: true,
+      titulo: "Mandar recado pra sua cidade", botao: "Mandar recado de saudade", done: "Encerrado", doneBtn: "Encerrar",
+      nota: "Quem mora longe manda recado pra cidade. Passa por análise, sem xingamento e sem número de telefone no texto.",
+      fields: [["moraOnde", "Você mora onde agora? *", "text"], ["quemMandou", "Seu nome *", "text"]] },
+    bancoHoras: { cat: "Banco de horas da vizinhança", badge: "🤝 Banco de horas", grupo: "cidade", pendente: true,
+      titulo: "Oferecer ou pedir ajuda por horas", botao: "Entrar no banco de horas", done: "Encerrado", doneBtn: "Encerrar",
+      nota: "Você ajuda 1 hora e ganha 1 hora de ajuda de volta, sem dinheiro. Combine com cuidado e confira quem é a pessoa.",
+      fields: [["tipo", "Você quer o quê? *", "select", [["oferece", "Ofereço ajuda"], ["precisa", "Preciso de ajuda"]]],
+               ["habilidade", "Ajuda com o quê? *", "text"], ["horas", "Quantas horas? *", "number"]] },
+    memoriaCidade: { cat: "Memória da cidade", badge: "📜 Memória da cidade", grupo: "conheca", pendente: true, zapOpt: true,
+      titulo: "Guardar memória da cidade", botao: "Mandar foto ou história antiga", done: "Encerrado", doneBtn: "Encerrar",
+      nota: "Foto antiga e história contada por morador, aprovadas e guardadas por cidade, com o nome de quem mandou.",
+      fields: [["quemMandou", "Nome de quem mandou *", "text"], ["ano", "Ano aproximado (se souber)", "text"],
+               ["lugar", "Lugar da foto ou da história", "text"]] },
+    sinoCidade: { cat: "Sino da cidade", badge: "🔔 Sino da cidade", grupo: "cidade", sino: true, semFoto: true, zapOpt: true,
+      titulo: "Tocar o sino da cidade", botao: "Administração/guardião: tocar o sino", done: "Encerrado", doneBtn: "Encerrar aviso",
+      nota: "Aviso importante só pra quem segue esta cidade E marcou o sininho. Quem não segue ou não marcou não recebe nada.",
+      fields: [["validade", "Vale até quando? *", "date"]] },
+    filaCidade: { cat: "Fila e atendimento da cidade", badge: "🎫 Atendimento da cidade", grupo: "cidade", empresaAdmin: true, semFoto: true,
+      titulo: "Cadastrar atendimento", botao: "Responsável: cadastrar atendimento", done: "Encerrado", doneBtn: "Encerrar",
+      nota: "Lista de interesse cadastrada pelo responsável do lugar. Não é senha oficial de posto, banco nem prefeitura.",
+      fields: [["lugar", "Lugar do atendimento *", "text"], ["dia", "Dia *", "date"], ["hora", "Hora *", "time"]] }
+  };
+  var CATS = Object.keys(KINDS).map(function (k) { return KINDS[k].cat; });
+  var prevDiaCat = window.portalIsDiaADiaCategory;
+  window.portalIsDiaADiaCategory = function (cat) {
+    return CATS.indexOf(cat) >= 0 || (prevDiaCat ? prevDiaCat(cat) : false);
+  };
+  function $(id) { return document.getElementById(id); }
+  function esc(v) { return typeof escapeHTML === "function" ? escapeHTML(v == null ? "" : v) : String(v == null ? "" : v); }
+  function val(id) { var el = $(id); return el ? String(el.value || "").trim() : ""; }
+  function money(n) { return "R$ " + Number(n || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 }); }
+  function hojeSP() {
+    try { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+    catch (e) { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  }
+  function fmtData(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? m[3] + "/" + m[2] + "/" + m[1] : ""; }
+  function fimDoDia(iso) { var t = Date.parse(String(iso || "") + "T23:59:59-03:00"); return isNaN(t) ? 0 : t; }
+  function diasAte(iso) {
+    var hoje = Date.parse(hojeSP() + "T12:00:00-03:00"), alvo = Date.parse(String(iso || "").slice(0, 10) + "T12:00:00-03:00");
+    if (isNaN(alvo)) return null;
+    return Math.round((alvo - hoje) / 864e5);
+  }
+  function diasAniversario(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+    if (!m) return null;
+    var hoje = hojeSP(), ano = Number(hoje.slice(0, 4));
+    var alvo = ano + "-" + m[2] + "-" + m[3];
+    if (alvo < hoje) alvo = (ano + 1) + "-" + m[2] + "-" + m[3];
+    return diasAte(alvo);
+  }
+  function kindOf(ad) {
+    if (!ad) return "";
+    if (ad.bocaAberta && KINDS[ad.bocaAberta.kind]) return ad.bocaAberta.kind;
+    for (var k in KINDS) if (KINDS[k].cat === ad.category) return k;
+    return "";
+  }
+  window.portalBocaKindOf = kindOf;
+  function me() { return state.currentParticipant; }
+  function empresaOuAdmin() {
+    return state.isAdmin || (me() && (me().isCEO || (window.portalIsCompanyAccount && portalIsCompanyAccount(me()))));
+  }
+  function guardiaoDaCidade(cidade) {
+    var p = me();
+    return !!(p && p.helperCity && normalizeCity(p.helperCity) === normalizeCity(cidade || state.selectedCity));
+  }
+  window.portalGuardiaoDaCidade = guardiaoDaCidade;
+
+  /* ---------- Notificacao: so quem segue E marcou o sininho ---------- */
+  function followsOf(p) { return (p && Array.isArray(p.notificationFollows)) ? p.notificationFollows : []; }
+  function segueComSininho(p, tipo, id) {
+    return followsOf(p).some(function (f) {
+      if (!f || f.bell !== true || f.kind !== tipo) return false;
+      if (tipo === "cidade") return normalizeCity(f.id) === normalizeCity(id);
+      return String(f.id) === String(id);
+    });
+  }
+  window.portalSegueComSininho = segueComSininho;
+  /* Quem pode receber: segue a cidade/perfil E marcou o sininho
+     (e, nos tipos oferta/vaga/festa/sino, escolheu aquele tipo).
+     Quem nao segue ou nao marcou NAO entra. Sem excecao. */
+  window.portalNotificationRecipients = function (opts) {
+    opts = opts || {};
+    return (state.participants || []).filter(function (p) {
+      if (!p || p.deactivated || p.emLuto) return false;
+      if (opts.profileId) return segueComSininho(p, "perfil", opts.profileId);
+      var cidade = opts.city || state.selectedCity;
+      if (!segueComSininho(p, "cidade", cidade)) return false;
+      if (opts.type && (p.alertTypes || []).indexOf(opts.type) < 0) return false;
+      return true;
+    });
+  };
+  function salvarPessoa(p) {
+    if (!p) return;
+    p.updatedAt = Date.now();
+    saveState();
+    if (window.syncParticipantRecord) syncParticipantRecord(p);
+  }
+  function sincronizarEscolha(p) {
+    var tipos = p.alertTypes || [];
+    var cidadeSino = followsOf(p).find(function (f) { return f.kind === "cidade" && f.bell; });
+    if (typeof supabaseAds === "function" && window.portalFollowKey && portalFollowKey()) {
+      supabaseAds("POST", { id: "alert-" + portalFollowKey(), data: {
+        _type: "portal_whatsapp_alert", id: "alert-" + portalFollowKey(),
+        followerKey: portalFollowKey(), city: cidadeSino ? cidadeSino.id : (p.city || state.selectedCity),
+        active: !!cidadeSino, alertTypes: tipos,
+        notificationFollows: followsOf(p), updatedAt: Date.now() } });
+    }
+    try { localStorage.setItem("PORTAL_BR367_WHATSAPP_ALERT", cidadeSino ? "1" : "0"); } catch (e) {}
+    if (window.renderWhatsAppAlertButton) renderWhatsAppAlertButton();
+  }
+  window.portalToggleFollowBell = function (tipo, id, nome) {
+    var p = me();
+    if (!p) {
+      /* Visitante sem conta nao ativa sininho nem recebe notificacao. */
+      showToast("Só quem tem cadastro pode ativar o sininho. Crie sua conta grátis ou entre na sua conta.", "error");
+      if (window.openParticipantGate) openParticipantGate();
+      return;
+    }
+    p.notificationFollows = followsOf(p).slice();
+    var i = p.notificationFollows.findIndex(function (f) {
+      return f.kind === tipo && (tipo === "cidade" ? normalizeCity(f.id) === normalizeCity(id) : String(f.id) === String(id));
+    });
+    if (i >= 0 && p.notificationFollows[i].bell) {
+      p.notificationFollows[i].bell = false;
+      showToast("Sininho desmarcado. Você não recebe mais notificação de " + (nome || id) + ".");
+    } else if (i >= 0) {
+      p.notificationFollows[i].bell = true;
+      showToast("Sininho marcado em " + (nome || id) + ". Só quem segue e marcou recebe.");
+    } else {
+      p.notificationFollows.push({ kind: tipo, id: id, name: nome || id, bell: true, since: Date.now() });
+      showToast("Agora você segue " + (nome || id) + " com o sininho marcado.");
+    }
+    if (tipo === "cidade") {
+      var seguindo = p.notificationFollows.some(function (f) { return f.kind === "cidade" && f.bell; });
+      try { localStorage.setItem("PORTAL_BR367_FOLLOWING", seguindo ? "1" : "0"); } catch (e) {}
+      if (window.portalFollowSave && window.portalFollowKey) portalFollowSave(portalFollowKey(), seguindo, id);
+      if (window.renderFollowPortalButton) renderFollowPortalButton();
+    }
+    salvarPessoa(p); sincronizarEscolha(p);
+    renderBoca(); renderEscolhaNotificacao();
+    if (window.portalOpenCompanyProfile && tipo === "perfil") { /* perfil aberto se atualiza ao reabrir */ }
+  };
+  window.portalUnfollowBell = function (tipo, id) {
+    var p = me(); if (!p) return;
+    p.notificationFollows = followsOf(p).filter(function (f) {
+      return !(f.kind === tipo && (tipo === "cidade" ? normalizeCity(f.id) === normalizeCity(id) : String(f.id) === String(id)));
+    });
+    salvarPessoa(p); sincronizarEscolha(p);
+    showToast("Desmarcado. Você não recebe mais notificação daqui.");
+    renderBoca(); renderEscolhaNotificacao();
+  };
+  window.portalDesmarcarTodasNotificacoes = function () {
+    var p = me(); if (!p) return;
+    p.notificationFollows = [];
+    p.alertTypes = [];
+    p.whatsappOptIn = false;
+    salvarPessoa(p); sincronizarEscolha(p);
+    showToast("Tudo desmarcado. Você não recebe notificação nenhuma.");
+    renderBoca(); renderEscolhaNotificacao();
+  };
+  /* Fila do WhatsApp + aviso dentro do Portal: SO pra quem segue
+     a cidade/perfil E marcou o sininho. Envio automatico segue em
+     preparacao, sem prometer pronto. */
+  window.portalQueueNotification = function (opts) {
+    var quem = window.portalNotificationRecipients(opts);
+    quem.forEach(function (p) {
+      var rec = { id: "fila-" + Date.now() + "-" + p.id, _type: "portal_whatsapp_queue",
+        participantId: p.id, city: opts.city || state.selectedCity,
+        profileId: opts.profileId || "", type: opts.type || "sino",
+        title: opts.title || "", detail: opts.detail || "",
+        status: "na fila", createdAt: Date.now(), updatedAt: Date.now() };
+      if (typeof supabaseAds === "function") supabaseAds("POST", { id: rec.id, data: rec });
+      try { pushNotification("Sino da cidade", rec.title, rec.detail, p.id, { sectionId: "grupo-cidade" }); } catch (e) {}
+    });
+    return quem.length;
+  };
+
+  /* ---------- Organizacao: poucos grupos, cada coisa num lugar ---------- */
+  var GRUPOS = [
+    ["comprar", "🛍️ Comprar e vender", "Anúncio, oferta, aluguel, brechó, doação e preço da cidade."],
+    ["comer", "🍽️ Comer e sair", "Onde comer, receita do dia e receita com voz."],
+    ["servicos", "🛠️ Serviços e empresas", "Empresa, prestador, táxi, socorro e quem faz por você."],
+    ["emprego", "💼 Emprego", "Vaga grátis. Currículo só direto no WhatsApp da empresa."],
+    ["cidade", "🏘️ Cidade e avisos", "Quadro de avisos, sino da cidade, ônibus, tempo e banco de horas."],
+    ["festas", "🎉 Festas e esporte", "Agenda, jogo da cidade, caravana e contagem pra festa."],
+    ["conheca", "📍 Conheça sua cidade", "Lugares, foto antiga, memória, mural da saudade e mapa do Vale."],
+    ["conta", "👤 Minha conta", "Ranking, prêmio, valores, ajuda e suas escolhas."]
+  ];
+  function grupoBox(id) { return $("grupo-" + id + "-itens"); }
+  function mover(el, grupo) {
+    var box = grupoBox(grupo);
+    if (!el || !box || el.parentNode === box) return;
+    box.appendChild(el);
+  }
+  function moverSecao(id, grupo) { mover($(id), grupo); }
+  function moverBloco(gridId, grupo) {
+    var grid = $(gridId);
+    if (!grid) return;
+    var bloco = grid.closest ? grid.closest("div.space-y-3") : grid.parentNode;
+    if (!bloco) return;
+    bloco.classList.add("bg-white", "rounded-3xl", "border", "border-sand-300", "p-5", "sm:p-8", "shadow-sm");
+    mover(bloco, grupo);
+  }
+  function montarGrupos() {
+    var main = document.querySelector("main");
+    if (!main || $("grupo-comprar")) return;
+    GRUPOS.forEach(function (g) {
+      var sec = document.createElement("section");
+      sec.id = "grupo-" + g[0];
+      sec.className = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8";
+      sec.innerHTML = '<div class="border-t-2 border-terracotta-500/40 pt-4">'
+        + '<h2 class="font-display text-xl sm:text-2xl font-extrabold text-charcoal-900">' + esc(g[1]) + "</h2>"
+        + '<p class="text-xs text-charcoal-800/75 mt-0.5">' + esc(g[2]) + "</p></div>"
+        + '<div id="grupo-' + g[0] + '-itens" class="space-y-2"></div>';
+      main.appendChild(sec);
+    });
+    /* Comprar e vender */
+    moverSecao("categorias-classificados", "comprar");
+    ["dia-grid-oferta", "dia-grid-doacao", "dia-grid-bicho"].forEach(function (id) { moverBloco(id, "comprar"); });
+    ["feiraRoca", "cestaRoca", "chegouHoje", "brecho", "veiculo", "cupom", "aniversarioLoja", "empresaMes", "doacaoBebe"]
+      .forEach(function (k) { moverBloco("sonho-grid-" + k, "comprar"); });
+    moverSecao("alugar-imovel", "comprar");
+    moverSecao("artesanato-vale", "comprar");
+    /* Comer e sair */
+    moverSecao("onde-comer", "comer");
+    moverSecao("receita-versiculo", "comer");
+    moverBloco("sonho-grid-receitaVovo", "comer");
+    /* Servicos e empresas */
+    moverSecao("guia-turismo", "servicos");
+    moverSecao("mobilidade-socorro", "servicos");
+    moverBloco("sonho-grid-remedio", "servicos");
+    /* Emprego: atalho claro, sem duplicar a vaga dos classificados */
+    var emprego = document.createElement("div");
+    emprego.className = "bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-3 my-6";
+    emprego.innerHTML = '<h3 class="font-display text-lg font-extrabold text-charcoal-900">💼 Vagas de emprego — <span class="city-name-label text-terracotta-600">' + esc(state.selectedCity) + "</span></h3>"
+      + '<p class="text-xs text-charcoal-800/80">Vaga é grátis, inclusive jovem aprendiz e primeiro emprego. Currículo vai só direto no WhatsApp da empresa, ninguém mais vê.</p>'
+      + '<div class="flex flex-wrap gap-2">'
+      + '<button type="button" onclick="portalQuickSearch(\'emprego\')" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">Ver vagas da cidade</button>'
+      + '<button type="button" onclick="portalQuickSearch(\'emprego\')" class="px-4 py-2.5 rounded-xl bg-white border border-sand-300 text-xs font-bold">Publicar vaga grátis</button></div>';
+    grupoBox("emprego").appendChild(emprego);
+    /* Cidade e avisos */
+    moverSecao("quadro-avisos", "cidade");
+    ["dia-grid-achei", "dia-grid-carona", "dia-grid-farmacia", "dia-grid-onibus", "dia-grid-estrada", "dia-grid-aniversario"]
+      .forEach(function (id) { moverBloco(id, "cidade"); });
+    ["aguaLuz", "lixo", "mutirao", "rua", "documento", "transporteConsulta"]
+      .forEach(function (k) { moverBloco("sonho-grid-" + k, "cidade"); });
+    var ajudante = $("sonho-ajudante");
+    if (ajudante) mover(ajudante, "cidade");
+    /* Festas e esporte */
+    moverSecao("agenda-eventos", "festas");
+    moverBloco("dia-grid-esporte", "festas");
+    /* Conheca sua cidade */
+    moverSecao("conheca-turmalina", "conheca");
+    moverSecao("conheca-cidade", "conheca");
+    moverBloco("sonho-grid-concursoFoto", "conheca");
+    var roteiro = $("sonho-roteiro");
+    if (roteiro && roteiro.parentNode) mover(roteiro.parentNode, "conheca");
+    /* Minha conta */
+    moverSecao("rankings-melhor-mes", "conta");
+    moverSecao("premio-br367", "conta");
+    moverSecao("anuncie-aqui", "conta");
+    moverSecao("central-ajuda", "conta");
+    moverSecao("institucional-lgpd", "conta");
+    /* Escola do Vale: cursos gratis que ja existiam, sem duplicar */
+    var cursoGrid = $("dia-grid-curso");
+    if (cursoGrid) {
+      var blocoCurso = cursoGrid.closest ? cursoGrid.closest("div.space-y-3") : null;
+      if (blocoCurso) {
+        var h = blocoCurso.querySelector("h3");
+        if (h) h.textContent = "🎓 Escola do Vale — cursos e aulas grátis";
+        var nota = blocoCurso.querySelector("p");
+        if (nota) nota.textContent = "Quem sabe e quer ensinar cadastra o curso grátis: professor, artesã, empresa, igreja, prefeitura. Quem quer aprender se inscreve. Se for pago, não entra aqui.";
+        blocoCurso.classList.add("bg-white", "rounded-3xl", "border", "border-sand-300", "p-5", "sm:p-8", "shadow-sm");
+        mover(blocoCurso, "cidade");
+      }
+    }
+    var igrejaGrid = $("dia-grid-igreja");
+    if (igrejaGrid) moverBloco("dia-grid-igreja", "cidade");
+    /* Caixas antigas que ficaram vazias somem, sem repetir titulo */
+    ["ofertas-achei-carona", "sonho-alto"].forEach(function (id) {
+      var sec = $(id);
+      if (sec && !sec.querySelector("[id^='dia-grid-'], [id^='sonho-grid-']")) sec.style.display = "none";
+    });
+    montarMenu();
+  }
+  function montarMenu() {
+    var nav = document.querySelector("header nav");
+    if (!nav || nav.querySelector("[data-grupo-menu]")) return;
+    var aberto = nav.querySelector("a[href='#onde-comer']");
+    var almocar = $("nav-almocar-lanche");
+    nav.innerHTML = "";
+    if (aberto) nav.appendChild(aberto);
+    if (almocar) nav.appendChild(almocar);
+    GRUPOS.forEach(function (g) {
+      var a = document.createElement("a");
+      a.href = "#grupo-" + g[0];
+      a.setAttribute("data-grupo-menu", g[0]);
+      a.className = "px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition";
+      a.textContent = g[1];
+      nav.appendChild(a);
+    });
+  }
+
+  /* ---------- Entrada: cidade acorda, foto do dia, parabens, contagem ---------- */
+  function adsDaCidade() {
+    return (state.ads || []).filter(function (a) {
+      return a.status === "aprovado" && !a.paused && !a.concludedStatus
+        && !(typeof isAdExpired === "function" && isAdExpired(a))
+        && window.portalItemInSelectedCity && portalItemInSelectedCity(a);
+    });
+  }
+  function resumoDoDia() {
+    var cidade = state.selectedCity, hoje = hojeSP(), ads = adsDaCidade();
+    var tempoEl = $("portal-weather");
+    var tempo = tempoEl ? tempoEl.textContent.trim() : "";
+    var oferta = ads.find(function (a) { return (a.diaADia && a.diaADia.kind === "oferta") || a.category === "Ofertas do dia"; });
+    var vaga = ads.find(function (a) { return /emprego|vaga/i.test(a.category || ""); });
+    var aviso = ads.find(function (a) { return a.diaADia && a.diaADia.kind === "aviso"; });
+    var festa = (state.events || []).filter(function (e) {
+      return e.status === "aprovado" && !e.paused && normalizeCity(e.city || e.originCity) === normalizeCity(cidade)
+        && String(e.startDate || e.eventDate || e.date || "").slice(0, 10) >= hoje;
+    }).sort(function (a, b) {
+      return String(a.startDate || a.eventDate || a.date).localeCompare(String(b.startDate || b.eventDate || b.date));
+    })[0];
+    var linhas = [];
+    linhas.push(tempo ? "🌤️ Tempo agora: " + tempo : "🌤️ Tempo: ainda sem dado confirmado agora.");
+    linhas.push(oferta ? "🏷️ Oferta: " + oferta.title : "🏷️ Oferta: nenhuma oferta cadastrada hoje.");
+    linhas.push(vaga ? "💼 Vaga: " + vaga.title : "💼 Vaga: nenhuma vaga cadastrada agora.");
+    linhas.push(festa ? "🎉 Festa: " + festa.title + " em " + fmtData(String(festa.startDate || festa.eventDate || festa.date).slice(0, 10))
+                       : "🎉 Festa: nenhuma festa cadastrada agora.");
+    linhas.push(aviso ? "📌 Aviso: " + aviso.title : "📌 Aviso: nenhum aviso novo no quadro.");
+    return linhas;
+  }
+  function fotoDoDia() {
+    var candidatas = adsDaCidade().filter(function (a) {
+      var d = a.bocaAberta || {}, s = a.sonhoAlto || {};
+      return a.photos && a.photos[0] && (d.fotoDoDia || s.fotoDoDia);
+    }).sort(function (a, b) {
+      return String((b.bocaAberta || b.sonhoAlto).fotoDoDia).localeCompare(String((a.bocaAberta || a.sonhoAlto).fotoDoDia));
+    });
+    return candidatas[0] || null;
+  }
+  window.portalEscolherFotoDoDia = function (id) {
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad) return;
+    if (!state.isAdmin && !guardiaoDaCidade(ad.city)) {
+      showToast("Só a administração ou o guardião da cidade escolhe a foto do dia.", "error"); return;
+    }
+    if (!ad.bocaAberta) ad.bocaAberta = { kind: kindOf(ad) || "memoriaCidade" };
+    ad.bocaAberta.fotoDoDia = hojeSP();
+    ad.updatedAt = Date.now();
+    saveState();
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    renderBoca();
+    showToast("Foto do dia escolhida!");
+  };
+  function aniversariantesHoje() {
+    var hoje = hojeSP().slice(5);
+    return (state.participants || []).filter(function (p) {
+      return p.birthdayOptIn && p.birthdayAdult && p.birthdayDayMonth === hoje && !p.emLuto
+        && !p.isCEO && p.role !== "ceo_equipe"
+        && normalizeCity(p.originCity || p.city) === normalizeCity(state.selectedCity);
+    });
+  }
+  function contagemFestas() {
+    var hoje = hojeSP(), cidade = state.selectedCity, itens = [];
+    (state.events || []).forEach(function (e) {
+      var data = String(e.startDate || e.eventDate || e.date || "").slice(0, 10);
+      if (e.status === "aprovado" && !e.paused && data >= hoje
+        && normalizeCity(e.city || e.originCity) === normalizeCity(cidade))
+        itens.push({ titulo: e.title, data: data, dias: diasAte(data) });
+    });
+    adsDaCidade().forEach(function (a) {
+      if (kindOf(a) === "aniversarioCidade" && a.bocaAberta.dia)
+        itens.push({ titulo: a.title, data: a.bocaAberta.dia, dias: diasAniversario(a.bocaAberta.dia) });
+    });
+    return itens.filter(function (i) { return i.dias != null && i.dias >= 0; })
+      .sort(function (a, b) { return a.dias - b.dias; }).slice(0, 5);
+  }
+  function montarEntrada() {
+    if ($("cidade-acorda")) return;
+    var main = document.querySelector("main");
+    if (!main) return;
+    var sec = document.createElement("section");
+    sec.id = "cidade-acorda";
+    sec.className = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6";
+    sec.innerHTML = '<div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-4">'
+      + '<div class="flex flex-wrap items-center justify-between gap-2">'
+      + '<h2 class="font-display text-xl sm:text-2xl font-extrabold text-charcoal-900">☀️ A cidade acorda — <span class="city-name-label text-terracotta-600">' + esc(state.selectedCity) + "</span></h2>"
+      + '<span class="flex gap-2"><button type="button" onclick="portalOuvirCidade()" class="px-4 py-2 rounded-xl bg-charcoal-900 text-white text-xs font-bold">🔊 Ouvir avisos e ofertas</button>'
+      + '<button type="button" onclick="portalPararVoz()" class="px-3 py-2 rounded-xl bg-white border border-sand-300 text-xs font-bold">Parar</button></span></div>'
+      + '<div id="cidade-acorda-resumo" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-semibold text-charcoal-800"></div>'
+      + '<div id="cidade-acorda-foto"></div>'
+      + '<div id="cidade-acorda-parabens" class="text-xs"></div>'
+      + '<div id="cidade-acorda-contagem" class="text-xs"></div>'
+      + "</div>";
+    var grupo = $("grupo-comprar");
+    if (grupo) main.insertBefore(sec, grupo); else main.appendChild(sec);
+  }
+  window.portalOuvirCidade = function () {
+    var texto = "Resumo de " + state.selectedCity + ". " + resumoDoDia().join(". ")
+      + ". Avisos e ofertas da cidade estão no Portal BR-367.";
+    if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+      showToast("Este aparelho não tem voz pra ler agora.", "error"); return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      var fala = new SpeechSynthesisUtterance(texto);
+      fala.lang = "pt-BR";
+      window.speechSynthesis.speak(fala);
+    } catch (e) { showToast("Não consegui ler agora neste aparelho.", "error"); }
+  };
+  window.portalPararVoz = function () {
+    try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+  };
+  function renderEntrada() {
+    montarEntrada();
+    var resumo = $("cidade-acorda-resumo");
+    if (resumo) resumo.innerHTML = resumoDoDia().map(function (l) {
+      return '<p class="bg-sand-50 border border-sand-200 rounded-2xl px-3 py-2.5">' + esc(l) + "</p>";
+    }).join("");
+    var fotoBox = $("cidade-acorda-foto"), foto = fotoDoDia();
+    if (fotoBox) {
+      fotoBox.innerHTML = foto
+        ? '<div class="space-y-1.5"><h3 class="font-display font-extrabold text-sm text-charcoal-900">📷 Foto do dia do Vale</h3>'
+          + '<img loading="lazy" decoding="async" src="' + esc(foto.photos[0]) + '" alt="' + esc(foto.title) + '" class="w-full h-52 object-cover rounded-3xl border border-sand-300" />'
+          + '<p class="text-[11px] text-charcoal-800/75">' + esc(foto.title) + " • Foto de " + esc(foto.authorName || "morador") + " • " + esc(foto.city || "") + "</p></div>"
+        : '<p class="text-[11px] text-charcoal-800/70">📷 Foto do dia: nenhuma foto aprovada escolhida ainda. Morador manda foto de lugar e a administração ou o guardião escolhe.</p>';
+    }
+    var parabens = $("cidade-acorda-parabens"), lista = aniversariantesHoje();
+    if (parabens) parabens.innerHTML = lista.length
+      ? '<p class="font-bold text-charcoal-900">🎂 Parabéns hoje: ' + lista.map(function (p) {
+          return esc(((p.firstName || "") + " " + (p.lastName || "")).trim() || p.commercialName || "Aniversariante");
+        }).join(", ") + "!</p>"
+      : '<p class="text-charcoal-800/70">🎂 Aniversário hoje: só aparece quem marcou que quer ser lembrado aqui.</p>';
+    var cont = $("cidade-acorda-contagem"), festas = contagemFestas();
+    if (cont) cont.innerHTML = festas.length
+      ? '<p class="font-bold text-charcoal-900">⏳ Contagem pra festa: ' + festas.map(function (f) {
+          return esc(f.titulo) + (f.dias === 0 ? " é hoje" : f.dias === 1 ? " falta 1 dia" : " faltam " + f.dias + " dias");
+        }).join(" • ") + "</p>"
+      : '<p class="text-charcoal-800/70">⏳ Contagem pra festa: nenhuma festa com data cadastrada agora.</p>';
+  }
+
+  /* ---------- Blocos novos, cada um no seu grupo ---------- */
+  function blocoKind(kind) {
+    var cfg = KINDS[kind];
+    return '<div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-3 my-6" id="boca-bloco-' + kind + '">'
+      + '<div class="flex flex-wrap items-center justify-between gap-2">'
+      + '<h3 class="font-display text-lg font-extrabold text-charcoal-900">' + esc(cfg.badge) + "</h3>"
+      + '<button type="button" onclick="portalOpenBocaForm(\'' + kind + '\')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">'
+      + esc(cfg.botao) + '<span class="portal-pago-selo">Grátis</span></button></div>'
+      + '<p class="text-xs text-charcoal-800/75">' + esc(cfg.nota) + "</p>"
+      + (kind === "bancoHoras" ? '<div id="boca-banco-saldo" class="text-xs font-bold text-charcoal-800"></div>' : "")
+      + '<div id="boca-grid-' + kind + '" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div></div>';
+  }
+  function montarBlocos() {
+    Object.keys(KINDS).forEach(function (kind) {
+      if ($("boca-bloco-" + kind)) return;
+      var box = grupoBox(KINDS[kind].grupo);
+      if (!box) return;
+      var wrap = document.createElement("div");
+      wrap.innerHTML = blocoKind(kind);
+      box.appendChild(wrap.firstChild);
+    });
+    if (!$("boca-pendentes")) {
+      var pend = document.createElement("div");
+      pend.id = "boca-pendentes";
+      var cidade = grupoBox("cidade");
+      if (cidade) cidade.insertBefore(pend, cidade.firstChild);
+    }
+    if (!$("saudade-caminho")) {
+      var box = grupoBox("conheca");
+      if (box) {
+        var div = document.createElement("div");
+        div.id = "saudade-caminho";
+        div.className = "bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-3 my-6";
+        box.appendChild(div);
+      }
+    }
+  }
+  function renderSaudade() {
+    var box = $("saudade-caminho");
+    if (!box) return;
+    var p = me(), cidade = state.selectedCity;
+    var seguindo = p && segueComSininho(p, "cidade", cidade);
+    box.innerHTML = '<h3 class="font-display text-lg font-extrabold text-charcoal-900">🏠 Mora longe e quer matar a saudade?</h3>'
+      + '<p class="text-xs text-charcoal-800/80">Siga sua cidade de origem e marque o sininho: você vê foto, festa e aviso dela, e só recebe notificação porque seguiu e marcou. Dá pra desmarcar quando quiser em Minha Conta.</p>'
+      + (p ? "" : '<p class="text-[11px] font-bold text-charcoal-800/80">Só quem tem cadastro pode ativar o sininho. Visitante sem conta não recebe notificação.</p>')
+      + '<div class="flex flex-wrap gap-2">'
+      + '<button type="button" onclick="portalToggleFollowBell(\'cidade\',\'' + esc(cidade) + '\',\'' + esc(cidade) + '\')" class="px-4 py-2.5 rounded-xl ' + (seguindo ? "bg-charcoal-900 text-white" : "bg-terracotta-500 text-white") + ' text-xs font-bold">'
+      + (seguindo ? "🔔 Seguindo " + esc(cidade) + " — desmarcar sininho" : "Seguir " + esc(cidade) + " e marcar o sininho") + "</button>"
+      + '<a href="#grupo-conheca" class="px-4 py-2.5 rounded-xl bg-white border border-sand-300 text-xs font-bold">Ver fotos e lugares</a>'
+      + '<a href="#grupo-festas" class="px-4 py-2.5 rounded-xl bg-white border border-sand-300 text-xs font-bold">Ver festas</a>'
+      + '<a href="#grupo-cidade" class="px-4 py-2.5 rounded-xl bg-white border border-sand-300 text-xs font-bold">Ver avisos</a></div>';
+  }
+
+  /* ---------- Formulario ---------- */
+  var previewPhoto = "", previewPhoto2 = "", previewAudio = "";
+  function fillCities(sel, selected) {
+    if (!sel) return;
+    var cidades = ((state.settings && state.settings.cities) || []).slice()
+      .sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
+    sel.innerHTML = cidades.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("");
+    sel.value = selected && cidades.indexOf(selected) >= 0 ? selected : state.selectedCity;
+  }
+  function montarModal() {
+    if ($("boca-modal")) return;
+    var m = document.createElement("div");
+    m.id = "boca-modal";
+    m.className = "fixed inset-0 z-50 hidden bg-charcoal-900/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto";
+    m.innerHTML = '<div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden my-auto">'
+      + '<div class="flex items-center justify-between px-5 py-4 border-b border-sand-200">'
+      + '<h3 id="boca-modal-title" class="font-display font-extrabold text-lg">Publicar</h3>'
+      + '<button type="button" onclick="closeModal(\'boca-modal\')" class="text-charcoal-800 font-bold px-2" aria-label="Fechar">✕</button></div>'
+      + '<form autocomplete="off" id="boca-form" onsubmit="portalSubmitBoca(event)" class="p-5 sm:p-6 space-y-3 text-xs max-h-[82vh] overflow-y-auto">'
+      + '<input type="hidden" id="ba-edit-id" value="" /><input type="hidden" id="ba-kind" value="" />'
+      + '<p id="ba-nota" class="text-[11px] font-bold text-charcoal-800/80"></p>'
+      + '<div><label class="font-bold text-charcoal-800 block mb-1">Título *</label>'
+      + '<input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="ba-title" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>'
+      + '<div><label class="font-bold text-charcoal-800 block mb-1">Conte mais *</label>'
+      + '<textarea data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" id="ba-description" rows="3" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></textarea></div>'
+      + '<div id="ba-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>'
+      + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">'
+      + '<div><label class="font-bold text-charcoal-800 block mb-1">Bairro ou comunidade</label>'
+      + '<input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="ba-bairro" placeholder="Ex: Centro" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>'
+      + '<div><label class="font-bold text-charcoal-800 block mb-1" id="ba-whatsapp-label">Seu WhatsApp para contato *</label>'
+      + '<input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="tel" id="ba-whatsapp" placeholder="(38) 99999-9999" inputmode="tel" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div></div>'
+      + '<div id="ba-photo-wrap"><label class="font-bold text-charcoal-800 block mb-1" id="ba-photo-label">Foto (só do produto, item, bicho ou lugar. Foto de rosto é proibida)</label>'
+      + '<input autocomplete="off" type="file" id="ba-photo" accept="image/*" onchange="portalBocaPhotoPreview(this,1)" class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" />'
+      + '<div id="ba-photo-preview" class="hidden mt-2"></div></div>'
+      + '<div id="ba-photo2-wrap" class="hidden"><label class="font-bold text-charcoal-800 block mb-1">Foto de hoje do mesmo lugar</label>'
+      + '<input autocomplete="off" type="file" id="ba-photo2" accept="image/*" onchange="portalBocaPhotoPreview(this,2)" class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" />'
+      + '<div id="ba-photo2-preview" class="hidden mt-2"></div></div>'
+      + '<div id="ba-audio-wrap" class="hidden"><label class="font-bold text-charcoal-800 block mb-1">Áudio da receita (curto, até 3 MB)</label>'
+      + '<input autocomplete="off" type="file" id="ba-audio" accept="audio/*" onchange="portalBocaAudioPreview(this)" class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" /></div>'
+      + '<button type="submit" id="ba-submit-btn" class="w-full py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold shadow-md transition">Publicar grátis</button>'
+      + "</form></div>";
+    document.body.appendChild(m);
+  }
+  window.portalBocaPhotoPreview = async function (input, qual) {
+    var files = input && input.files;
+    var box = $(qual === 2 ? "ba-photo2-preview" : "ba-photo-preview");
+    if (qual === 2) previewPhoto2 = ""; else previewPhoto = "";
+    if (!files || !files.length) { if (box) { box.innerHTML = ""; box.classList.add("hidden"); } return; }
+    var data = await readFilesAsCompressedDataURLs(files, 1);
+    if (data[0] && data[0].url) {
+      if (qual === 2) previewPhoto2 = data[0].url; else previewPhoto = data[0].url;
+      if (box) {
+        box.innerHTML = '<img loading="lazy" decoding="async" src="' + esc(data[0].url) + '" alt="Foto escolhida" class="w-20 h-20 rounded-xl object-cover border border-sand-300" />';
+        box.classList.remove("hidden");
+      }
+    }
+  };
+  window.portalBocaAudioPreview = function (input) {
+    previewAudio = "";
+    var file = input && input.files && input.files[0];
+    if (!file) return;
+    if (file.size > 3 * 1024 * 1024) { showToast("Áudio grande demais. Grave um áudio curto, até 3 MB.", "error"); input.value = ""; return; }
+    var reader = new FileReader();
+    reader.onload = function () { previewAudio = String(reader.result || ""); };
+    reader.readAsDataURL(file);
+  };
+  function podePublicar(kind, cfg) {
+    if (cfg.adminOnly) return state.isAdmin;
+    if (cfg.sino) return state.isAdmin || guardiaoDaCidade(state.selectedCity);
+    if (cfg.empresaAdmin) return empresaOuAdmin();
+    return true;
+  }
+  window.portalOpenBocaForm = function (kind, editId) {
+    montarGrupos(); montarBlocos(); montarModal();
+    if (!me() && !state.isAdmin) {
+      showToast("Faça seu cadastro ou login para publicar.", "error");
+      if (typeof openParticipantGate === "function") openParticipantGate();
+      return;
+    }
+    var cfg = KINDS[kind];
+    if (!cfg) return;
+    if (!podePublicar(kind, cfg)) {
+      showToast(cfg.sino ? "Só a administração ou o guardião da cidade toca o sino."
+        : cfg.adminOnly ? "Isso só a administração cadastra."
+        : "Isso só o responsável pelo lugar ou a administração cadastra.", "error");
+      return;
+    }
+    var ad = editId ? (state.ads || []).find(function (a) { return a.id === editId; }) : null;
+    if (ad) kind = kindOf(ad) || kind;
+    cfg = KINDS[kind];
+    if (ad && ad.concludedStatus) { showToast("Isso já foi encerrado e não edita mais.", "error"); return; }
+    var podeEditar = ad && (state.isAdmin || (me() && me().id === ad.authorId)
+      || (kind === "jogoCidade" && guardiaoDaCidade(ad.city)));
+    if (ad && !podeEditar) { showToast("Só quem publicou, o guardião da cidade (no jogo) ou a administração pode editar.", "error"); return; }
+    var d = (ad && ad.bocaAberta) || {};
+    $("ba-kind").value = kind;
+    $("ba-edit-id").value = ad ? ad.id : "";
+    $("boca-modal-title").textContent = ad ? "Editar: " + cfg.titulo : cfg.titulo;
+    $("ba-nota").textContent = cfg.nota;
+    $("ba-submit-btn").textContent = ad ? "Salvar alterações"
+      : (cfg.pendente && !state.isAdmin ? "Enviar pra análise" : "Publicar grátis");
+    $("ba-title").value = ad ? ad.title : "";
+    $("ba-description").value = ad ? ad.description : "";
+    $("ba-bairro").value = d.bairro || (ad && ad.authorNeighborhood) || "";
+    $("ba-whatsapp").value = (ad && ad.protectedPhone) || (me() ? me().whatsapp || "" : "");
+    $("ba-whatsapp-label").textContent = cfg.zapOpt ? "Seu WhatsApp para contato (se quiser)" : "Seu WhatsApp para contato *";
+    $("ba-fields").innerHTML = cfg.fields.map(function (f) {
+      var id = "ba-f-" + f[0], input;
+      if (f[2] === "select") {
+        input = '<select autocomplete="off" id="' + id + '" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl">'
+          + f[3].map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + "</option>"; }).join("") + "</select>";
+      } else if (f[2] === "city") {
+        input = '<select autocomplete="off" id="' + id + '" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select>';
+      } else {
+        input = '<input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="' + f[2] + '" id="' + id + '"'
+          + (f[2] === "number" ? ' step="0.01" min="0" inputmode="decimal"' : "")
+          + ' class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />';
+      }
+      return '<div><label class="font-bold text-charcoal-800 block mb-1">' + esc(f[1]) + "</label>" + input + "</div>";
+    }).join("");
+    cfg.fields.forEach(function (f) {
+      var el = $("ba-f-" + f[0]);
+      if (!el) return;
+      if (f[2] === "city") fillCities(el, d[f[0]] || state.selectedCity);
+      else if (d[f[0]] != null && d[f[0]] !== "") el.value = d[f[0]];
+      else if (["validade", "dia", "quando"].indexOf(f[0]) >= 0) el.value = hojeSP();
+      else if (f[2] !== "select") el.value = "";
+    });
+    $("ba-photo-wrap").classList.toggle("hidden", !!cfg.semFoto);
+    $("ba-photo-label").textContent = kind === "fotoAntigaHoje"
+      ? "Foto antiga do lugar (sem foto de rosto)"
+      : "Foto (só do produto, item, bicho ou lugar. Foto de rosto é proibida)";
+    $("ba-photo2-wrap").classList.toggle("hidden", !cfg.segundaFoto);
+    $("ba-audio-wrap").classList.toggle("hidden", !cfg.audio);
+    ["ba-photo", "ba-photo2", "ba-audio"].forEach(function (id) { var el = $(id); if (el) el.value = ""; });
+    previewPhoto = ""; previewPhoto2 = ""; previewAudio = "";
+    [1, 2].forEach(function (n) {
+      var box = $(n === 2 ? "ba-photo2-preview" : "ba-photo-preview");
+      var foto = ad && ad.photos && ad.photos[n - 1];
+      if (box) {
+        box.innerHTML = foto ? '<img loading="lazy" decoding="async" src="' + esc(foto) + '" alt="Foto atual" class="w-20 h-20 rounded-xl object-cover border border-sand-300" />' : "";
+        box.classList.toggle("hidden", !foto);
+      }
+    });
+    closeModal("participant-dashboard-modal");
+    openModal("boca-modal");
+  };
+  window.portalSubmitBoca = async function (e) {
+    e.preventDefault();
+    if (e.target.dataset.portalPosting) return;
+    e.target.dataset.portalPosting = "1";
+    try { await submitBoca(); } finally { delete e.target.dataset.portalPosting; }
+  };
+  async function submitBoca() {
+    var p = me();
+    if (!p && !state.isAdmin) { showToast("Faça seu cadastro ou login para publicar.", "error"); return; }
+    var kind = val("ba-kind"), cfg = KINDS[kind];
+    if (!cfg || !podePublicar(kind, cfg)) { showToast("Você não pode publicar isso aqui.", "error"); return; }
+    var editId = val("ba-edit-id");
+    var existing = editId ? (state.ads || []).find(function (a) { return a.id === editId; }) : null;
+    if (existing && existing.concludedStatus) { showToast("Isso já foi encerrado e não edita mais.", "error"); return; }
+    var title = val("ba-title"), description = val("ba-description");
+    var bairro = val("ba-bairro"), whatsapp = val("ba-whatsapp");
+    if (!title) { showToast("Coloque o título.", "error"); $("ba-title").focus(); return; }
+    if (!description) { showToast("Conte mais na descrição.", "error"); $("ba-description").focus(); return; }
+    if (!cfg.zapOpt && !window.portalValidWhatsApp(whatsapp)) {
+      showToast("Informe o WhatsApp para contato, com DDD, ex.: (38) 99999-9999.", "error"); $("ba-whatsapp").focus(); return;
+    }
+    if (cfg.zapOpt && whatsapp && !window.portalValidWhatsApp(whatsapp)) {
+      showToast("Confira o WhatsApp ou deixe o campo vazio.", "error"); $("ba-whatsapp").focus(); return;
+    }
+    if (kind === "muralSaudade" && /\d{8,}/.test(title + " " + description)) {
+      showToast("Não coloque número de telefone no recado.", "error"); return;
+    }
+    var d = Object.assign({}, existing && existing.bocaAberta, { kind: kind, bairro: bairro });
+    var falta = "";
+    cfg.fields.forEach(function (f) {
+      var v = val("ba-f-" + f[0]);
+      d[f[0]] = f[2] === "number" && v !== "" ? Number(v) : v;
+      if (f[1].indexOf("*") >= 0 && v === "") falta = f[1].replace(" *", "");
+    });
+    if (falta) { showToast("Informe: " + falta + ".", "error"); return; }
+    var city = state.selectedCity, serviceCities = [], price = 0, priceMode = "Grátis";
+    var expiresAt = Date.now() + 365 * 864e5;
+    if (d.preco) { price = Number(d.preco); priceMode = "Preço fixo"; }
+    if (kind === "achadosFeira") { d.validade = hojeSP(); expiresAt = fimDoDia(hojeSP()); }
+    if (d.validade) {
+      if (d.validade < hojeSP()) { showToast("A validade já passou.", "error"); return; }
+      expiresAt = fimDoDia(d.validade);
+    }
+    if (d.dia && kind !== "aniversarioCidade") {
+      if (d.dia < hojeSP() && kind !== "precoJusto") { showToast("O dia já passou.", "error"); return; }
+      expiresAt = fimDoDia(d.dia);
+    }
+    if (kind === "caravana") {
+      if (d.de === d.para) { showToast("Saída e chegada precisam ser cidades diferentes.", "error"); return; }
+      if (!(Number(d.lugares) >= 1)) { showToast("Informe quantos lugares tem.", "error"); return; }
+      if (!Array.isArray(d.passageiros)) d.passageiros = [];
+      city = d.de; serviceCities = [d.para];
+    }
+    if (kind === "bancoHoras" && !(Number(d.horas) > 0)) { showToast("Informe quantas horas.", "error"); return; }
+    if (kind === "sinoCidade") d.somenteInscritos = true;
+    var photos = [];
+    if (previewPhoto) photos.push(previewPhoto);
+    else if (existing && existing.photos && existing.photos[0]) photos.push(existing.photos[0]);
+    if (cfg.segundaFoto) {
+      if (previewPhoto2) photos[1] = previewPhoto2;
+      else if (existing && existing.photos && existing.photos[1]) photos[1] = existing.photos[1];
+    }
+    if (cfg.fotoObrigatoria && !photos[0]) { showToast("Coloque a foto antiga do lugar.", "error"); return; }
+    if (cfg.semFoto) photos = [];
+    if (previewAudio) d.audioUrl = previewAudio;
+    var authorId = p ? p.id : "admin";
+    var authorName = p ? (p.commercialName || ((p.firstName || "") + " " + (p.lastName || "")).trim()) : "Administração do Portal";
+    if (!existing) {
+      var dup = (state.ads || []).find(function (a) {
+        return a.authorId === authorId && kindOf(a) === kind && !a.concludedStatus
+          && !(typeof isAdExpired === "function" && isAdExpired(a))
+          && normalizeSearchText(a.title) === normalizeSearchText(title);
+      });
+      if (dup) { showToast("Você já tem uma publicação ativa com esse título aqui. Edite a que já existe.", "error"); return; }
+    }
+    var specific = {};
+    if (bairro) specific["Bairro"] = bairro;
+    var status = cfg.pendente && !state.isAdmin && !(p && p.isCEO) ? "pendente" : "aprovado";
+    if (existing) {
+      var podeEditar = state.isAdmin || existing.authorId === authorId
+        || (kind === "jogoCidade" && guardiaoDaCidade(existing.city));
+      if (!podeEditar) { showToast("Só quem publicou ou a administração pode editar.", "error"); return; }
+      Object.assign(existing, {
+        title: title, description: description, price: price, priceMode: priceMode,
+        condition: "Não aplicável", city: city, originCity: city,
+        serviceCities: serviceCities, reachAuthorized: serviceCities.length > 0,
+        authorName: authorName, authorNeighborhood: bairro, protectedPhone: whatsapp,
+        bocaAberta: d, specificFields: specific,
+        specificInfo: typeof composeSpecificInfo === "function" ? composeSpecificInfo(specific, "") : "",
+        photos: photos, expiresAt: expiresAt, duration: "365",
+        status: cfg.pendente && !state.isAdmin && existing.authorId === authorId ? "pendente" : existing.status,
+        updatedAt: Date.now()
+      });
+      if (window.portalAdHistory) portalAdHistory(existing, "Editado");
+      if (typeof syncAdToSupabase === "function") syncAdToSupabase(existing);
+      saveState(); closeModal("boca-modal"); renderBoca();
+      showToast("Publicação atualizada!");
+      return;
+    }
+    var ad = {
+      id: "ad-" + Date.now(), authorId: authorId, authorName: authorName,
+      authorNeighborhood: bairro, authorAvatarUrl: p ? p.avatarUrl || "" : "",
+      protectedPhone: whatsapp, city: city, originCity: city,
+      serviceCities: serviceCities, reachAuthorized: serviceCities.length > 0,
+      category: cfg.cat, title: title, description: description,
+      priceMode: priceMode, price: price, condition: "Não aplicável",
+      specificFields: specific,
+      specificInfo: typeof composeSpecificInfo === "function" ? composeSpecificInfo(specific, "") : "",
+      bocaAberta: d, duration: "365", expiresAt: expiresAt,
+      videoUrl: "", photos: photos, views: 0, likes: [], comments: [],
+      status: status, creditsPaid: 0, paymentStatus: "isento",
+      history: [{ at: Date.now(), action: status === "pendente" ? "Enviado pra análise" : "Publicado", by: authorName }],
+      createdAt: Date.now()
+    };
+    state.ads.unshift(ad);
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    if (kind === "sinoCidade" && status === "aprovado") {
+      var n = window.portalQueueNotification({ city: city, type: "sino", title: title, detail: description });
+      showToast("Sino tocado só pra quem segue " + city + " e marcou o sininho (" + n + " pessoa(s) na fila).");
+    }
+    saveState();
+    closeModal("boca-modal"); renderBoca();
+    if (kind !== "sinoCidade") showToast(status === "pendente"
+      ? "Enviado! Aparece depois que a administração ou o guardião aprovar."
+      : "Publicado grátis em " + city + "!");
+  }
+  window.portalBocaContact = function (id) {
+    if (!me()) {
+      showToast("Faça seu cadastro ou login antes de chamar no WhatsApp.", "error");
+      if (typeof openParticipantGate === "function") openParticipantGate();
+      return;
+    }
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad) return;
+    var owner = (state.participants || []).find(function (x) { return x.id === ad.authorId; });
+    var phone = String((owner && owner.whatsapp) || ad.protectedPhone || "").replace(/\D/g, "");
+    if (!phone) { showToast("Contato indisponível no momento.", "error"); return; }
+    if (!phone.startsWith("55")) phone = "55" + phone;
+    var msg = "Olá! Vim pelo Portal BR-367. Vi \"" + ad.title + "\" em " + (ad.city || "") + " e quero combinar.";
+    window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  };
+  window.portalBocaConclude = function (id) {
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad) return;
+    if (!(state.isAdmin || (me() && me().id === ad.authorId))) {
+      showToast("Só quem publicou ou a administração pode fazer isso.", "error"); return;
+    }
+    var cfg = KINDS[kindOf(ad)];
+    if (!confirm("Marcar \"" + ad.title + "\" como " + cfg.done.toLowerCase() + "?")) return;
+    ad.concludedStatus = cfg.done;
+    ad.updatedAt = Date.now();
+    saveState();
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    renderBoca();
+    showToast("Marcado como " + cfg.done.toLowerCase() + ".");
+  };
+  window.portalBocaApprove = function (id, status) {
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad || !kindOf(ad)) return;
+    if (!state.isAdmin && !guardiaoDaCidade(ad.city)) {
+      showToast("Você só aprova da sua cidade de guardião.", "error"); return;
+    }
+    ad.status = status;
+    ad.updatedAt = Date.now();
+    if (window.portalAdHistory) portalAdHistory(ad, status === "aprovado" ? "Aprovado" : "Recusado");
+    saveState();
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    renderBoca();
+    showToast(status === "aprovado" ? "Aprovado e no ar." : "Recusado.");
+  };
+  window.portalCaravanaEntrar = function (id) {
+    var p = me();
+    if (!p) { showToast("Entre na sua conta pra entrar na lista da caravana.", "error"); if (window.openParticipantGate) openParticipantGate(); return; }
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad) return;
+    var d = ad.bocaAberta;
+    if (!Array.isArray(d.passageiros)) d.passageiros = [];
+    var i = d.passageiros.findIndex(function (x) { return x.id === p.id; });
+    if (i >= 0) {
+      d.passageiros.splice(i, 1);
+      showToast("Você saiu da lista da caravana.");
+    } else {
+      if (d.passageiros.length >= Number(d.lugares || 0)) { showToast("Caravana lotada.", "error"); return; }
+      d.passageiros.push({ id: p.id, name: ((p.firstName || "") + " " + (p.lastName || "")).trim() || p.commercialName || "Passageiro", at: Date.now() });
+      showToast("Você entrou na lista. Combine direto com o organizador.");
+    }
+    ad.updatedAt = Date.now();
+    saveState();
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    renderBoca();
+  };
+  window.portalFilaEntrar = function (id) {
+    var p = me();
+    if (!p) { showToast("Entre na sua conta pra entrar na lista de interesse.", "error"); if (window.openParticipantGate) openParticipantGate(); return; }
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad) return;
+    var d = ad.bocaAberta;
+    if (!Array.isArray(d.interessados)) d.interessados = [];
+    var i = d.interessados.findIndex(function (x) { return x.id === p.id; });
+    if (i >= 0) { d.interessados.splice(i, 1); showToast("Você saiu da lista de interesse."); }
+    else {
+      d.interessados.push({ id: p.id, name: ((p.firstName || "") + " " + (p.lastName || "")).trim() || "Interessado", at: Date.now() });
+      showToast("Você entrou na lista de interesse. Isso não é senha oficial.");
+    }
+    ad.updatedAt = Date.now();
+    saveState();
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    renderBoca();
+  };
+  window.portalBancoHorasConfirmar = function (id) {
+    var p = me();
+    if (!p) { showToast("Entre na sua conta pra confirmar a ajuda.", "error"); if (window.openParticipantGate) openParticipantGate(); return; }
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad) return;
+    if (ad.authorId === p.id) { showToast("Quem confirma é a outra pessoa, não quem publicou.", "error"); return; }
+    var d = ad.bocaAberta;
+    if (!Array.isArray(d.confirmacoes)) d.confirmacoes = [];
+    if (d.confirmacoes.some(function (x) { return x.id === p.id; })) { showToast("Você já confirmou esta ajuda."); return; }
+    d.confirmacoes.push({ id: p.id, name: ((p.firstName || "") + " " + (p.lastName || "")).trim() || "Vizinho", horas: Number(d.horas || 0), at: Date.now() });
+    ad.updatedAt = Date.now();
+    saveState();
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    renderBoca();
+    showToast("Ajuda confirmada no banco de horas.");
+  };
+  function saldoBancoHoras(p) {
+    var saldo = 0;
+    (state.ads || []).forEach(function (a) {
+      if (kindOf(a) !== "bancoHoras" || a.status !== "aprovado") return;
+      var d = a.bocaAberta || {};
+      (d.confirmacoes || []).forEach(function (c) {
+        var horas = Number(c.horas || d.horas || 0);
+        if (d.tipo === "oferece" && a.authorId === p.id) saldo += horas;
+        if (d.tipo === "oferece" && c.id === p.id) saldo -= horas;
+        if (d.tipo === "precisa" && c.id === p.id) saldo += horas;
+        if (d.tipo === "precisa" && a.authorId === p.id) saldo -= horas;
+      });
+    });
+    return saldo;
+  }
+
+  /* ---------- Lista ---------- */
+  function detalhes(ad) {
+    var d = ad.bocaAberta || {}, kind = kindOf(ad), out = [];
+    if (kind === "precoJusto") out.push(d.produto, "Loja: " + d.loja, "Comprou em " + fmtData(d.quando));
+    else if (kind === "achadosFeira") out.push("Só hoje", "Retira: " + d.onde);
+    else if (kind === "caravana") {
+      out.push(d.de + " → " + d.para, fmtData(d.dia) + " às " + d.hora);
+      out.push((d.passageiros || []).length + " de " + d.lugares + " lugar(es) na lista");
+      out.push("Sem venda de passagem pelo Portal");
+    } else if (kind === "aniversarioCidade") {
+      var dias = diasAniversario(d.dia);
+      out.push("Data confirmada: " + fmtData(d.dia));
+      out.push(dias === 0 ? "É hoje!" : dias === 1 ? "Falta 1 dia" : "Faltam " + dias + " dias");
+    } else if (kind === "quemFaz") {
+      out.push("Tarefa: " + d.tarefa, "Quando: " + fmtData(d.quando));
+      if (d.valor) out.push("Paga " + money(d.valor));
+    } else if (kind === "fotoAntigaHoje") {
+      out.push("Lugar: " + d.lugar, "Mandou: " + d.quemMandou);
+      if (d.anoAntiga) out.push("Foto antiga de " + d.anoAntiga);
+    } else if (kind === "jogoCidade") {
+      out.push(d.timeCasa + " " + Number(d.placarCasa || 0) + " × " + Number(d.placarFora || 0) + " " + d.timeFora);
+      out.push("Lugar: " + d.lugar, fmtData(d.dia) + " às " + d.hora);
+    } else if (kind === "receitaVoz") out.push("Mandou: " + d.quemMandou, d.audioUrl ? "Tem áudio da receita" : "Sem áudio ainda");
+    else if (kind === "muralSaudade") out.push("Mora em " + d.moraOnde, "Recado de " + d.quemMandou);
+    else if (kind === "bancoHoras") {
+      out.push(d.tipo === "precisa" ? "Precisa de ajuda" : "Oferece ajuda");
+      out.push(d.habilidade, d.horas + " hora(s), sem dinheiro");
+      out.push((d.confirmacoes || []).length + " confirmação(ões)");
+    } else if (kind === "memoriaCidade") {
+      out.push("Mandou: " + d.quemMandou);
+      if (d.ano) out.push("Ano aproximado: " + d.ano);
+      if (d.lugar) out.push("Lugar: " + d.lugar);
+    } else if (kind === "sinoCidade") {
+      out.push("Só pra quem segue a cidade e marcou o sininho", "Vale até " + fmtData(d.validade));
+    } else if (kind === "filaCidade") {
+      out.push("Lugar: " + d.lugar, fmtData(d.dia) + " às " + d.hora);
+      out.push((d.interessados || []).length + " na lista de interesse", "Não é senha oficial");
+    }
+    return out.filter(Boolean);
+  }
+  function visivel(ad) {
+    var d = ad.bocaAberta || {}, kind = kindOf(ad);
+    if (ad.paused) return false;
+    if (typeof isAdExpired === "function" && isAdExpired(ad) && kind !== "aniversarioCidade" && kind !== "memoriaCidade") return false;
+    var mine = state.isAdmin || (me() && me().id === ad.authorId) || guardiaoDaCidade(ad.city);
+    if (ad.status !== "aprovado" && !(mine && ad.status === "pendente")) return false;
+    if (ad.concludedStatus && !mine) return false;
+    if (!(window.portalItemInSelectedCity && portalItemInSelectedCity(ad))) return false;
+    if (d.validade && d.validade < hojeSP()) return false;
+    if (d.dia && kind !== "aniversarioCidade" && d.dia < hojeSP() && kind !== "jogoCidade") return false;
+    return true;
+  }
+  function card(ad) {
+    var kind = kindOf(ad), cfg = KINDS[kind], d = ad.bocaAberta || {};
+    var mine = state.isAdmin || (me() && me().id === ad.authorId);
+    var podeFotoDia = (state.isAdmin || guardiaoDaCidade(ad.city))
+      && ad.status === "aprovado" && ad.photos && ad.photos[0]
+      && ["fotoAntigaHoje", "memoriaCidade"].indexOf(kind) >= 0;
+    var preco = d.preco ? money(d.preco) : (d.valor && kind === "caravana" ? money(d.valor) : "");
+    var publicado = ad.createdAt ? new Date(Number(ad.createdAt)).toLocaleDateString("pt-BR") : "";
+    var fotos = "";
+    if (kind === "fotoAntigaHoje" && ad.photos && ad.photos.length) {
+      fotos = '<div class="grid grid-cols-2 gap-1 p-3 pb-0">'
+        + '<figure><img loading="lazy" decoding="async" src="' + esc(ad.photos[0]) + '" alt="Foto antiga" class="w-full h-32 object-cover rounded-2xl" /><figcaption class="text-[10px] font-bold text-center mt-1">Antes</figcaption></figure>'
+        + (ad.photos[1]
+          ? '<figure><img loading="lazy" decoding="async" src="' + esc(ad.photos[1]) + '" alt="Foto de hoje" class="w-full h-32 object-cover rounded-2xl" /><figcaption class="text-[10px] font-bold text-center mt-1">Hoje</figcaption></figure>'
+          : '<div class="h-32 rounded-2xl bg-sand-100 border border-sand-200 flex items-center justify-center text-[11px] font-bold text-charcoal-800/70 p-2 text-center">Foto de hoje ainda não mandada</div>')
+        + "</div>";
+    } else if (ad.photos && ad.photos[0]) {
+      fotos = '<div class="relative h-40 bg-sand-200"><img loading="lazy" decoding="async" src="' + esc(ad.photos[0]) + '" alt="' + esc(ad.title) + '" class="w-full h-full object-cover" /></div>';
+    }
+    var listaExtra = "";
+    if (kind === "caravana" && (mine || guardiaoDaCidade(ad.city))) {
+      listaExtra = '<p class="text-[11px] text-charcoal-800/80"><strong>Quem vai:</strong> '
+        + ((d.passageiros || []).map(function (x) { return esc(x.name); }).join(", ") || "ninguém ainda") + "</p>";
+    }
+    if (kind === "filaCidade" && mine) {
+      listaExtra = '<p class="text-[11px] text-charcoal-800/80"><strong>Lista de interesse:</strong> '
+        + ((d.interessados || []).map(function (x) { return esc(x.name); }).join(", ") || "ninguém ainda") + "</p>";
+    }
+    var acaoExtra = "";
+    if (kind === "caravana" && !ad.concludedStatus)
+      acaoExtra = '<button type="button" onclick="portalCaravanaEntrar(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl bg-charcoal-900 text-white text-xs font-extrabold">Quero ir / sair da lista</button>';
+    if (kind === "filaCidade" && !ad.concludedStatus)
+      acaoExtra = '<button type="button" onclick="portalFilaEntrar(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl bg-charcoal-900 text-white text-xs font-extrabold">Entrar / sair da lista de interesse</button>';
+    if (kind === "bancoHoras" && !ad.concludedStatus && !(me() && me().id === ad.authorId))
+      acaoExtra = '<button type="button" onclick="portalBancoHorasConfirmar(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl bg-charcoal-900 text-white text-xs font-extrabold">Confirmar ajuda feita</button>';
+    return '<article id="boca-card-' + ad.id + '" class="bg-white border border-sand-300 rounded-3xl overflow-hidden shadow-sm flex flex-col justify-between">'
+      + "<div>" + fotos
+      + '<div class="p-4 space-y-2">'
+      + '<span class="px-2.5 py-1 rounded-full bg-charcoal-900 text-white text-[10px] font-bold">' + esc(cfg.badge) + "</span>"
+      + (preco ? '<p class="font-display font-extrabold text-lg text-terracotta-600">' + esc(preco) + "</p>" : "")
+      + '<h4 class="font-display font-bold text-base text-charcoal-900 break-words leading-snug">' + esc(ad.title) + "</h4>"
+      + (ad.status === "pendente" ? '<p class="text-[11px] font-extrabold text-amber-700">Em análise: só você, a administração e o guardião da cidade veem por enquanto.</p>' : "")
+      + (ad.concludedStatus ? '<p class="text-[11px] font-extrabold text-red-700">' + esc(ad.concludedStatus.toUpperCase()) + "</p>" : "")
+      + '<p class="text-xs text-charcoal-800/80 break-words leading-relaxed">' + esc(ad.description || "") + "</p>"
+      + (d.audioUrl ? '<audio controls preload="none" src="' + esc(d.audioUrl) + '" class="w-full"></audio>' : "")
+      + '<div class="flex flex-wrap gap-1.5 text-[10px] font-bold">'
+      + detalhes(ad).map(function (x) { return '<span class="px-2 py-0.5 rounded bg-sand-100">' + esc(x) + "</span>"; }).join("")
+      + "</div>" + listaExtra
+      + '<p class="text-[11px] text-charcoal-800/75">📍 ' + esc(ad.city || "") + (d.bairro ? " • " + esc(d.bairro) : "") + "</p>"
+      + '<p class="text-[11px] text-charcoal-800/60">Publicou: ' + esc(ad.authorName || "") + (publicado ? " • " + esc(publicado) : "") + "</p>"
+      + "</div></div>"
+      + '<div class="p-4 pt-0 space-y-3">' + acaoExtra
+      + (ad.protectedPhone && !ad.concludedStatus
+          ? '<button type="button" onclick="portalBocaContact(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"><i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp</button>' : "")
+      + '<div class="flex items-center justify-between gap-2 flex-wrap text-xs pt-1 border-t border-sand-100">'
+      + '<button type="button" onclick="sharePortalAd(\'' + ad.id + '\')" class="font-bold text-charcoal-800 hover:text-terracotta-600"><i class="fa-solid fa-share-nodes mr-1"></i>Compartilhar</button>'
+      + '<button type="button" onclick="reportAdContent(\'' + ad.id + '\')" class="text-[11px] text-red-700 hover:underline font-semibold"><i class="fa-solid fa-flag mr-1"></i>Denunciar publicação</button>'
+      + (podeFotoDia ? '<button type="button" onclick="portalEscolherFotoDoDia(\'' + ad.id + '\')" class="text-[11px] font-bold text-terracotta-700 hover:underline">📷 Foto do dia</button>' : "")
+      + (mine || (kind === "jogoCidade" && guardiaoDaCidade(ad.city))
+          ? (ad.concludedStatus ? "" : '<button type="button" onclick="portalOpenBocaForm(\'' + kind + '\',\'' + ad.id + '\')" class="text-[11px] text-charcoal-900 font-bold hover:underline"><i class="fa-solid fa-pen mr-1"></i>Editar</button>')
+          : "")
+      + (mine
+          ? (ad.concludedStatus ? "" : '<button type="button" onclick="portalBocaConclude(\'' + ad.id + '\')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>' + esc(cfg.doneBtn) + "</button>")
+          + '<button type="button" onclick="deleteMyAd(\'' + ad.id + '\')" class="text-[11px] text-red-700 font-bold hover:underline"><i class="fa-solid fa-trash mr-1"></i>Apagar publicação</button>'
+          : "")
+      + "</div></div></article>";
+  }
+  var VAZIO = {
+    precoJusto: "Ninguém mostrou preço pago em <strong>{cidade}</strong> ainda.",
+    achadosFeira: "Nenhum achado da feira hoje em <strong>{cidade}</strong>.",
+    caravana: "Nenhuma caravana saindo ou chegando em <strong>{cidade}</strong> agora.",
+    aniversarioCidade: "O aniversário de <strong>{cidade}</strong> ainda não foi cadastrado com data confirmada.",
+    quemFaz: "Nenhum pedido de tarefa em <strong>{cidade}</strong> agora.",
+    fotoAntigaHoje: "Nenhuma foto antiga aprovada de <strong>{cidade}</strong> ainda.",
+    jogoCidade: "Nenhum jogo cadastrado em <strong>{cidade}</strong> agora.",
+    receitaVoz: "Nenhuma receita com voz aprovada em <strong>{cidade}</strong> ainda.",
+    muralSaudade: "Nenhum recado de saudade pra <strong>{cidade}</strong> ainda.",
+    bancoHoras: "Ninguém entrou no banco de horas de <strong>{cidade}</strong> ainda.",
+    memoriaCidade: "Nenhuma memória aprovada de <strong>{cidade}</strong> ainda.",
+    sinoCidade: "O sino de <strong>{cidade}</strong> não tocou agora.",
+    filaCidade: "Nenhum atendimento cadastrado em <strong>{cidade}</strong> agora."
+  };
+  function renderPendentes() {
+    var box = $("boca-pendentes");
+    if (!box) return;
+    var p = me();
+    if (!state.isAdmin && !(p && p.helperCity)) { box.innerHTML = ""; return; }
+    var pendentes = (state.ads || []).filter(function (a) {
+      return kindOf(a) && a.status === "pendente"
+        && (state.isAdmin || normalizeCity(a.city) === normalizeCity(p.helperCity));
+    });
+    box.innerHTML = '<div class="bg-sand-50 border border-sand-200 rounded-3xl p-4 space-y-2 my-6">'
+      + '<p class="text-xs font-extrabold text-charcoal-900">🤝 ' + (state.isAdmin
+          ? "Publicações esperando aprovação"
+          : "Você é guardião de " + esc(p.helperCity) + ": aprova aviso e foto só da sua cidade, sem acesso a dinheiro nem senha.")
+      + " (" + pendentes.length + ")</p>"
+      + (pendentes.length ? pendentes.map(function (a) {
+          return '<div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-sand-200 rounded-2xl p-3">'
+            + '<span class="text-xs"><strong>' + esc(a.title) + "</strong> • " + esc(a.city) + " • " + esc(a.category) + "</span>"
+            + '<span class="flex gap-1.5"><button type="button" onclick="portalBocaApprove(\'' + a.id + '\',\'aprovado\')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Aprovar</button>'
+            + '<button type="button" onclick="portalBocaApprove(\'' + a.id + '\',\'rejeitado\')" class="px-2.5 py-1.5 rounded-lg bg-amber-600 text-white text-[11px] font-bold">Recusar</button></span></div>';
+        }).join("")
+        : '<p class="text-[11px] text-charcoal-800/70">Nada esperando aprovação agora.</p>')
+      + "</div>";
+  }
+  function renderBoca() {
+    montarGrupos(); montarBlocos(); montarEntrada();
+    Object.keys(KINDS).forEach(function (kind) {
+      var grid = $("boca-grid-" + kind);
+      if (!grid) return;
+      var list = (state.ads || []).filter(function (a) { return kindOf(a) === kind && visivel(a); });
+      list.sort(function (a, b) { return Number(b.createdAt || 0) - Number(a.createdAt || 0); });
+      grid.innerHTML = list.length ? list.map(card).join("")
+        : '<div class="col-span-full bg-sand-50 border border-sand-200 rounded-3xl p-6 text-center text-xs text-charcoal-800/75">'
+          + VAZIO[kind].replace("{cidade}", esc(state.selectedCity)) + "</div>";
+    });
+    var saldo = $("boca-banco-saldo");
+    if (saldo) saldo.textContent = me()
+      ? "Seu saldo no banco de horas: " + saldoBancoHoras(me()) + " hora(s). Ajudou, ganha hora. Recebeu ajuda, usa hora."
+      : "Entre na sua conta pra ver seu saldo de horas.";
+    renderPendentes();
+    renderSaudade();
+    renderEntrada();
+  }
+  window.portalRenderBocaAberta = renderBoca;
+
+  /* ---------- Selo de confianca: so admin concede, sem preco ---------- */
+  window.portalAdminToggleSelo = function (companyId) {
+    if (!state.isAdmin) { showToast("Só a administração concede o selo de confiança.", "error"); return; }
+    var rec = (window.portalCompanyProfilesAll || []).find(function (c) { return c.id === companyId; });
+    var p = (state.participants || []).find(function (u) {
+      return rec ? u.id === rec.participantId : u.id === String(companyId).replace(/^company-/, "");
+    });
+    var atual = !!((rec && (rec.seloConfianca || (rec.companyProfile && rec.companyProfile.seloConfianca))) || (p && p.seloConfianca));
+    var novo = !atual;
+    if (p) { p.seloConfianca = novo; salvarPessoa(p); }
+    if (rec) {
+      rec.seloConfianca = novo;
+      if (!rec.companyProfile) rec.companyProfile = {};
+      rec.companyProfile.seloConfianca = novo;
+      rec.updatedAt = Date.now();
+      if (typeof supabaseAds === "function")
+        supabaseAds("POST", { id: rec.id, data: Object.assign({ _type: "company_profile" }, rec) });
+    }
+    saveState();
+    if (window.renderDirectorySection) renderDirectorySection();
+    if (typeof renderAdminCentralModule === "function") renderAdminCentralModule();
+    showToast(novo ? "Selo de confiança concedido." : "Selo de confiança retirado.");
+  };
+  window.portalSeloHTML = function (rec) {
+    var tem = rec && (rec.seloConfianca || (rec.companyProfile && rec.companyProfile.seloConfianca));
+    return tem ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-extrabold">✅ Empresa conferida</span>' : "";
+  };
+
+  /* ---------- Minha Conta: escolha de notificacao, desmarcar facil ---------- */
+  function renderEscolhaNotificacao() {
+    var box = document.querySelector("[data-boca-notificacoes]");
+    if (!box || !me()) return;
+    var p = me(), tipos = p.alertTypes || [], follows = followsOf(p);
+    var cidadeAtual = state.selectedCity;
+    var segueCidade = segueComSininho(p, "cidade", cidadeAtual);
+    box.innerHTML = '<p class="font-display font-extrabold text-sm text-charcoal-900">🔔 Notificação só pra quem é inscrito</p>'
+      + '<p class="text-[11px] text-charcoal-800/80">Só recebe notificação quem segue o perfil ou a cidade <strong>e</strong> marcou o sininho. Quem não segue ou não marcou não recebe nada. Dá pra desmarcar aqui quando quiser.</p>'
+      + '<div class="flex flex-wrap gap-2">'
+      + '<button type="button" onclick="portalToggleFollowBell(\'cidade\',\'' + esc(cidadeAtual) + '\',\'' + esc(cidadeAtual) + '\')" class="px-3 py-2 rounded-xl ' + (segueCidade ? "bg-charcoal-900 text-white" : "bg-terracotta-500 text-white") + ' text-[11px] font-bold">'
+      + (segueCidade ? "🔔 Seguindo " + esc(cidadeAtual) + " — desmarcar sininho" : "Seguir " + esc(cidadeAtual) + " e marcar o sininho") + "</button>"
+      + '<button type="button" onclick="portalDesmarcarTodasNotificacoes()" class="px-3 py-2 rounded-xl bg-white border border-red-300 text-red-700 text-[11px] font-bold">Desmarcar tudo</button></div>'
+      + [["oferta", "Oferta do dia"], ["vaga", "Vaga de emprego nova"], ["festa", "Festa e evento da cidade"], ["sino", "Sino da cidade (aviso importante)"]]
+        .map(function (t) {
+          return '<label class="flex items-center gap-2.5 cursor-pointer text-xs font-bold">'
+            + '<input autocomplete="off" type="checkbox" id="boca-alert-' + t[0] + '" ' + (tipos.indexOf(t[0]) >= 0 ? "checked" : "")
+            + ' onchange="portalSaveAlertTypes()" class="w-5 h-5" />' + t[1] + "</label>";
+        }).join("")
+      + (follows.length
+          ? '<div class="space-y-1.5"><p class="text-[11px] font-extrabold text-charcoal-900">Você segue com sininho:</p>'
+            + follows.map(function (f) {
+                return '<div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-sand-200 rounded-2xl px-3 py-2">'
+                  + '<span class="text-[11px] font-bold">' + (f.kind === "cidade" ? "🏘️ " : "👤 ") + esc(f.name || f.id)
+                  + (f.bell ? " 🔔" : " (sininho desmarcado)") + "</span>"
+                  + '<button type="button" onclick="portalUnfollowBell(\'' + f.kind + '\',\'' + esc(f.id) + '\')" class="text-[11px] font-bold text-red-700 hover:underline">Desmarcar</button></div>';
+              }).join("") + "</div>"
+          : '<p class="text-[11px] text-charcoal-800/70">Você ainda não segue nenhuma cidade ou perfil com sininho. Sem marcar, não recebe notificação.</p>')
+      + '<p class="text-[11px] text-charcoal-800/70">O envio automático no WhatsApp está em preparação. Sua escolha já fica guardada na fila, só pra quem é inscrito.</p>';
+  }
+  window.portalRenderEscolhaNotificacao = renderEscolhaNotificacao;
+  window.portalSaveAlertTypes = function () {
+    var p = me();
+    if (!p) return;
+    var tipos = ["oferta", "vaga", "festa", "sino"].filter(function (t) {
+      var el = $("boca-alert-" + t) || $("sonho-alert-" + t);
+      return el && el.checked;
+    });
+    p.alertTypes = tipos;
+    salvarPessoa(p);
+    sincronizarEscolha(p);
+    showToast(tipos.length
+      ? "Escolha guardada. Só recebe quem segue e marcou o sininho."
+      : "Tipos de aviso desmarcados.");
+    renderEscolhaNotificacao();
+  };
+  var prevTab = window.switchParticipantTab;
+  if (typeof prevTab === "function") window.switchParticipantTab = function (tab) {
+    var r = prevTab(tab);
+    var body = $("participant-dashboard-body"), p = me();
+    if (body && p && (tab === "resumo" || tab === "perfil" || tab === "config")) {
+      var antigo = body.querySelector("[data-sonho-alerts]");
+      if (antigo) antigo.remove();
+      if (!body.querySelector("[data-boca-notificacoes]")) {
+        var div = document.createElement("div");
+        div.setAttribute("data-boca-notificacoes", "1");
+        div.className = "p-4 rounded-2xl bg-sand-50 border border-sand-200 space-y-2 mt-4";
+        body.appendChild(div);
+      }
+      renderEscolhaNotificacao();
+    }
+    return r;
+  };
+  /* Perfil da empresa: seguir o perfil + sininho daquele perfil */
+  var prevCompany = window.portalOpenCompanyProfile;
+  if (typeof prevCompany === "function") window.portalOpenCompanyProfile = function (id, keep) {
+    var r = prevCompany(id, keep);
+    var rec = window.portalFindCompanyProfile ? portalFindCompanyProfile(id) : null;
+    var box = $("company-profile-body");
+    if (rec && box && !box.querySelector("[data-boca-perfil]")) {
+      var p = me(), seguindo = p && segueComSininho(p, "perfil", rec.id);
+      var div = document.createElement("div");
+      div.setAttribute("data-boca-perfil", "1");
+      div.className = "px-5 sm:px-6 pb-5 space-y-2";
+      div.innerHTML = (window.portalSeloHTML(rec)
+          ? '<p>' + window.portalSeloHTML(rec) + ' <span class="text-[11px] text-charcoal-800/70">Selo dado pela administração, depois de conferir a empresa.</span></p>' : "")
+        + '<button type="button" onclick="portalToggleFollowBell(\'perfil\',\'' + esc(rec.id) + '\',\'' + esc(rec.title || "este perfil") + '\');portalOpenCompanyProfile(\'' + esc(rec.id) + '\',true)" class="px-4 py-2.5 rounded-xl ' + (seguindo ? "bg-charcoal-900 text-white" : "bg-terracotta-500 text-white") + ' text-xs font-bold">'
+        + (seguindo ? "🔔 Seguindo este perfil — desmarcar sininho" : "Seguir este perfil e marcar o sininho") + "</button>"
+        + '<p class="text-[11px] text-charcoal-800/70">Só quem tem cadastro, segue este perfil e marcou o sininho recebe notificação dele. Visitante sem conta não ativa o sininho. Dá pra desmarcar aqui ou em Minha Conta.</p>';
+      box.appendChild(div);
+    }
+    return r;
+  };
+
+  /* ---------- Ligacoes com o que ja existe ---------- */
+  var prevEdit = window.editMyAd;
+  if (prevEdit) window.editMyAd = function (id) {
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    var kind = kindOf(ad);
+    if (kind) { window.portalOpenBocaForm(kind, id); return; }
+    return prevEdit(id);
+  };
+  ["deleteMyAd", "renewMyAd"].forEach(function (nome) {
+    var prev = window[nome];
+    if (!prev) return;
+    window[nome] = function (id) { var r = prev(id); renderBoca(); return r; };
+  });
+  var prevRenderAds = window.renderAdsSection;
+  if (typeof prevRenderAds === "function") window.renderAdsSection = function () {
+    var r = prevRenderAds(); renderBoca(); return r;
+  };
+  var prevChangeCity = window.changeSelectedCity;
+  if (typeof prevChangeCity === "function") window.changeSelectedCity = function (cidade) {
+    var r = prevChangeCity(cidade);
+    try { renderBoca(); } catch (e) {}
+    return r;
+  };
+  try { renderBoca(); } catch (e) {}
+  setTimeout(function () { try { renderBoca(); } catch (e) {} }, 900);
+  setInterval(function () { try { renderBoca(); } catch (e) {} }, 5 * 60 * 1000);
 })();
 </script>
 
