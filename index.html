@@ -204,7 +204,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=optional" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Playfair+Display:wght@700;800;900&display=optional" onload="this.onload=null;this.rel='stylesheet'" />
   <style>
     /* reserva com a fonte do aparelho, medida parecida com a do site:
        a letra ja nasce visivel e no lugar, sem sumir nem pular */
@@ -264,12 +264,9 @@
       text-shadow: 0 2px 10px rgba(0,0,0,.35);
     }
     header.portal-main-header a[href="#hero-portal"] p { color: #F3DFC8 !important; }
-    header.portal-main-header #portal-clock { color: #FFB25E !important; }
-    header.portal-main-header #portal-weather {
-      background: rgba(255, 247, 234, .14) !important;
-      border-color: rgba(255, 178, 94, .55) !important;
+    header.portal-main-header #portal-clock { color: #FFB25E !important; }header.portal-main-header #portal-weather {
       color: #FFF7EA !important;
-    }
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
     header.portal-main-header nav { border-top-color: rgba(255, 247, 234, .22) !important; }
     header.portal-main-header nav a {
       border-radius: 999px !important;
@@ -576,39 +573,32 @@
     }
     /* clima e seguidores sem pilula branca: so borda e letra forte */
     header.portal-main-header .portal-header-text #portal-weather,
-    .portal-followers-top .portal-followers-pill {
-      background: transparent !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-    }
-    header.portal-main-header[data-sky="dia"] .portal-header-text #portal-weather,
-    header.portal-main-header[data-sky="amanhecer"] .portal-header-text #portal-weather,
-    header.portal-main-header[data-sky="dia"] .portal-followers-pill,
-    header.portal-main-header[data-sky="amanhecer"] .portal-followers-pill {
-      color: #2B1B12 !important; border: 1.5px solid rgba(92,36,21,.65) !important;
-    }
-    header.portal-main-header[data-sky="dia"] .portal-followers-pill strong,
-    header.portal-main-header[data-sky="amanhecer"] .portal-followers-pill strong { color: #7D3220 !important; }
-    header.portal-main-header[data-sky="entardecer"] .portal-header-text #portal-weather,
-    header.portal-main-header[data-sky="noite"] .portal-header-text #portal-weather,
-    header.portal-main-header[data-sky="madrugada"] .portal-header-text #portal-weather,
-    header.portal-main-header[data-weather="chuva"] .portal-header-text #portal-weather,
-    header.portal-main-header[data-weather="tempestade"] .portal-header-text #portal-weather,
-    html.portal-dark header.portal-main-header .portal-header-text #portal-weather,
-    header.portal-main-header[data-sky="entardecer"] .portal-followers-pill,
-    header.portal-main-header[data-sky="noite"] .portal-followers-pill,
-    header.portal-main-header[data-sky="madrugada"] .portal-followers-pill,
-    header.portal-main-header[data-weather="chuva"] .portal-followers-pill,
-    header.portal-main-header[data-weather="tempestade"] .portal-followers-pill,
-    html.portal-dark .portal-followers-top .portal-followers-pill {
-      color: #FFF7EA !important; border: 1.5px solid rgba(255,207,153,.75) !important;
-    }
-    header.portal-main-header[data-sky="entardecer"] .portal-followers-pill strong,
-    header.portal-main-header[data-sky="noite"] .portal-followers-pill strong,
-    header.portal-main-header[data-sky="madrugada"] .portal-followers-pill strong,
-    header.portal-main-header[data-weather="chuva"] .portal-followers-pill strong,
-    header.portal-main-header[data-weather="tempestade"] .portal-followers-pill strong,
-    html.portal-dark .portal-followers-top .portal-followers-pill strong { color: #FFCF99 !important; }
+.portal-followers-top .portal-followers-pill {
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}header.portal-main-header[data-sky="dia"] .portal-header-text #portal-weather,
+header.portal-main-header[data-sky="amanhecer"] .portal-header-text #portal-weather,
+header.portal-main-header[data-sky="dia"] .portal-followers-pill,
+header.portal-main-header[data-sky="amanhecer"] .portal-followers-pill {
+      color: #2B1B12 !important;
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}header.portal-main-header[data-sky="dia"] .portal-followers-pill strong,
+header.portal-main-header[data-sky="amanhecer"] .portal-followers-pill strong {color: #7D3220 !important;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}header.portal-main-header[data-sky="entardecer"] .portal-header-text #portal-weather,
+header.portal-main-header[data-sky="noite"] .portal-header-text #portal-weather,
+header.portal-main-header[data-sky="madrugada"] .portal-header-text #portal-weather,
+header.portal-main-header[data-weather="chuva"] .portal-header-text #portal-weather,
+header.portal-main-header[data-weather="tempestade"] .portal-header-text #portal-weather,
+html.portal-dark header.portal-main-header .portal-header-text #portal-weather,
+header.portal-main-header[data-sky="entardecer"] .portal-followers-pill,
+header.portal-main-header[data-sky="noite"] .portal-followers-pill,
+header.portal-main-header[data-sky="madrugada"] .portal-followers-pill,
+header.portal-main-header[data-weather="chuva"] .portal-followers-pill,
+header.portal-main-header[data-weather="tempestade"] .portal-followers-pill,
+html.portal-dark .portal-followers-top .portal-followers-pill {
+      color: #FFF7EA !important;
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}header.portal-main-header[data-sky="entardecer"] .portal-followers-pill strong,
+header.portal-main-header[data-sky="noite"] .portal-followers-pill strong,
+header.portal-main-header[data-sky="madrugada"] .portal-followers-pill strong,
+header.portal-main-header[data-weather="chuva"] .portal-followers-pill strong,
+header.portal-main-header[data-weather="tempestade"] .portal-followers-pill strong,
+html.portal-dark .portal-followers-top .portal-followers-pill strong {color: #FFCF99 !important;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
     /* ja seguindo: sem fundo branco tambem */
     .portal-followers-top .portal-follow-top-btn.is-following {
       background: transparent !important; color: #2B1B12 !important;
@@ -973,18 +963,11 @@
     html.portal-dark #portal-offline-banner { color: #FFF3E0; }
 
     /* ===== TOPO-SEGUIDORES-STORIES-16-12: seguidores no topo, destaque por horario, foto de evento ===== */
-    .portal-followers-top { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.45rem; }
-    .portal-followers-top .portal-followers-pill {
+    .portal-followers-top { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.45rem; }.portal-followers-top .portal-followers-pill {
       display:inline-flex; align-items:center; gap:.35rem;
-      padding:.28rem .7rem; border-radius:999px;
-      background:#FFF7EA; border:1px solid rgba(194,89,63,.45);
       color:#7D3220; font-size:11px; font-weight:800; line-height:1.25;
-    }
-    .portal-followers-top .portal-followers-pill strong { color:#9E422B; font-size:13px; }
-    html.portal-dark .portal-followers-top .portal-followers-pill {
-      background:#3A2A1C !important; border-color:rgba(255,160,122,.55) !important; color:#FFF3E0 !important;
-    }
-    html.portal-dark .portal-followers-top .portal-followers-pill strong { color:#FFB25E !important; }
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}.portal-followers-top .portal-followers-pill strong {color:#9E422B; font-size:13px;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}html.portal-dark .portal-followers-top .portal-followers-pill {color:#FFF3E0 !important;
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}html.portal-dark .portal-followers-top .portal-followers-pill strong {color:#FFB25E !important;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
     /* SEGUIR-NO-TOPO-16-12: botao Seguir do lado dos seguidores, no topo */
     .portal-followers-top { align-items:center; }
     .portal-followers-top .portal-follow-top-btn {
@@ -1104,11 +1087,9 @@
     header.portal-main-header[data-sky="dia"] a[href="#hero-portal"] p,
     header.portal-main-header[data-sky="amanhecer"] a[href="#hero-portal"] p { color: #4F3D31 !important; }
     header.portal-main-header[data-sky="dia"] #portal-clock,
-    header.portal-main-header[data-sky="amanhecer"] #portal-clock { color: #7D3220 !important; }
-    header.portal-main-header[data-sky="dia"] #portal-weather,
-    header.portal-main-header[data-sky="amanhecer"] #portal-weather {
-      background: rgba(255,247,234,.72) !important; border-color: rgba(158,66,43,.5) !important; color: #3D2E24 !important;
-    }
+    header.portal-main-header[data-sky="amanhecer"] #portal-clock { color: #7D3220 !important; }header.portal-main-header[data-sky="dia"] #portal-weather,
+header.portal-main-header[data-sky="amanhecer"] #portal-weather {color: #3D2E24 !important;
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
     header.portal-main-header[data-sky="dia"] nav,
     header.portal-main-header[data-sky="amanhecer"] nav { border-top-color: rgba(125,50,32,.28) !important; }
     /* chuva/tempestade: texto claro em qualquer horario */
@@ -1119,11 +1100,9 @@
     header.portal-main-header[data-weather="chuva"] a[href="#hero-portal"] p,
     header.portal-main-header[data-weather="tempestade"] a[href="#hero-portal"] p { color: #F3DFC8 !important; }
     header.portal-main-header[data-weather="chuva"] #portal-clock,
-    header.portal-main-header[data-weather="tempestade"] #portal-clock { color: #FFE3B8 !important; }
-    header.portal-main-header[data-weather="chuva"] #portal-weather,
-    header.portal-main-header[data-weather="tempestade"] #portal-weather {
-      background: rgba(255,247,234,.16) !important; border-color: rgba(255,178,94,.55) !important; color: #FFF7EA !important;
-    }
+    header.portal-main-header[data-weather="tempestade"] #portal-clock { color: #FFE3B8 !important; }header.portal-main-header[data-weather="chuva"] #portal-weather,
+header.portal-main-header[data-weather="tempestade"] #portal-weather {color: #FFF7EA !important;
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
     /* modo escuro do usuario: cena escurece, nao volta o marrom chapado */
     html.portal-dark header.portal-main-header .portal-sky-scene { filter: brightness(.72) saturate(.92); }
     html.portal-dark header.portal-main-header .portal-sky-shade {
@@ -1133,10 +1112,8 @@
     html.portal-dark header.portal-main-header #portal-city-hero-name { color: #FFF7EA; }
     html.portal-dark header.portal-main-header a[href="#hero-portal"] .font-display { color: #FFF7EA !important; }
     html.portal-dark header.portal-main-header a[href="#hero-portal"] p { color: #F3DFC8 !important; }
-    html.portal-dark header.portal-main-header #portal-clock { color: #FFB25E !important; }
-    html.portal-dark header.portal-main-header #portal-weather {
-      background: rgba(255,247,234,.14) !important; border-color: rgba(255,178,94,.55) !important; color: #FFF7EA !important;
-    }
+    html.portal-dark header.portal-main-header #portal-clock { color: #FFB25E !important; }html.portal-dark header.portal-main-header #portal-weather {color: #FFF7EA !important;
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
 
     /* cena animada: chuva caindo, sol se movendo, lua e estrelas */
     .portal-sky-scene .sky-sun, .portal-sky-scene .sky-moon,
@@ -1324,13 +1301,10 @@
 
     /* clima em pilula solida, legivel em qualquer ceu */
     header.portal-main-header .portal-header-text #portal-weather {
-      background: #FFF7EA !important; border-color: rgba(158,66,43,.55) !important;
       color: #2B1B12 !important;
-    }
-    html.portal-dark header.portal-main-header .portal-header-text #portal-weather {
-      background: #3A2A1C !important; border-color: rgba(255,160,122,.55) !important;
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}html.portal-dark header.portal-main-header .portal-header-text #portal-weather {
       color: #FFF3E0 !important;
-    }
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
     /* Seguir e destaque do horario: terracota mais fechado, branco legivel */
     .portal-followers-top .portal-follow-top-btn {
       background: linear-gradient(90deg,#9E422B 0%,#B04A30 100%);
@@ -1457,12 +1431,8 @@
       color: #7D3220 !important;
       text-shadow: 0 1px 0 rgba(255,250,238,.95), 0 0 8px rgba(255,250,238,.9) !important; }
     html[data-theme="light"] header.portal-main-header .portal-header-text .flex > span {
-      background: transparent !important; color: #7D3220 !important; border: 1px solid rgba(125,50,32,.65) !important; }
-    html[data-theme="light"] header.portal-main-header .portal-header-text #portal-weather,
-    html[data-theme="light"] .portal-followers-top .portal-followers-pill {
-      background: transparent !important; color: #2B1B12 !important;
-      border: 1.5px solid rgba(92,36,21,.65) !important; }
-    html[data-theme="light"] .portal-followers-top .portal-followers-pill strong { color: #7D3220 !important; }
+      background: transparent !important; color: #7D3220 !important; border: 1px solid rgba(125,50,32,.65) !important; }html[data-theme="light"] header.portal-main-header .portal-header-text #portal-weather,
+html[data-theme="light"] .portal-followers-top .portal-followers-pill {color: #2B1B12 !important;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}html[data-theme="light"] .portal-followers-top .portal-followers-pill strong {color: #7D3220 !important;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
     html[data-theme="light"] .portal-followers-top .portal-follow-top-btn.is-following {
       background: transparent !important; color: #2B1B12 !important;
       border: 1.5px solid rgba(92,36,21,.7) !important; }
@@ -1776,16 +1746,12 @@
     html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-header-text .flex > span,
     html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-header-text .flex > span {
       background: transparent !important; color: #FFD9A0 !important; border: 1px solid rgba(255,217,160,.75) !important;
-    }
-    html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-header-text #portal-weather,
-    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-header-text #portal-weather,
-    html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-followers-pill,
-    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-followers-pill {
-      background: transparent !important; color: #FFF7EA !important;
-      border: 1.5px solid rgba(255,217,160,.8) !important;
-    }
-    html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-followers-pill strong,
-    html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-followers-pill strong { color: #FFCF99 !important; }
+    }html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-header-text #portal-weather,
+html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-header-text #portal-weather,
+html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-followers-pill,
+html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-followers-pill {color: #FFF7EA !important;
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-followers-pill strong,
+html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-followers-pill strong {color: #FFCF99 !important;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
     html[data-theme="light"] header.portal-main-header[data-sky="noite"] .portal-follow-top-btn.is-following,
     html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal-follow-top-btn.is-following {
       background: transparent !important; color: #FFF7EA !important;
@@ -2160,8 +2126,7 @@
        toque e a pagina nao rolava nem respondia. */
     .hidden { display: none !important; }
     html, body { overflow-y: auto !important; touch-action: pan-y; }
-    body { position: static !important; }
-    #portal-weather:empty { display: none !important; }
+    body { position: static !important; }#portal-weather:empty {display: none !important;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
   </style>
   <script>
     /* BOTOES-VIVOS-17-12: faxina do estado guardado de versoes
@@ -2663,8 +2628,6 @@
       padding: .15rem 0 .25rem !important;
     }
     /* clima, seguidores e selo: texto direto na foto, sem caixinha */
-    html body header.portal-main-header .portal-header-text #portal-weather,
-    html body header.portal-main-header .portal-followers-top .portal-followers-pill,
     html body header.portal-main-header .portal-header-text .flex > span {
       background: transparent !important;
       border: 0 !important;
@@ -2675,64 +2638,70 @@
       padding: 0 !important;
       font-weight: 900 !important;
     }
-    html body header.portal-main-header .portal-header-text #portal-weather,
-    html body header.portal-main-header .portal-followers-top .portal-followers-pill {
+html body header.portal-main-header .portal-header-text #portal-weather,
+html body header.portal-main-header .portal-followers-top .portal-followers-pill {
+      font-weight: 900 !important;
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}html body header.portal-main-header .portal-header-text #portal-weather,
+html body header.portal-main-header .portal-followers-top .portal-followers-pill {
       font-size: 12.5px !important;
       line-height: 1.35 !important;
-    }
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
     /* ceus claros (dia/amanhecer, sem chuva): letra bem escura e grossa */
     html body header.portal-main-header .portal-header-text,
-    html body header.portal-main-header .portal-header-text a[href="#hero-portal"],
-    html body header.portal-main-header .portal-header-text #portal-city-hero-name,
-    html body header.portal-main-header .portal-header-text #portal-weather,
-    html body header.portal-main-header .portal-followers-top .portal-followers-pill {
+html body header.portal-main-header .portal-header-text a[href="#hero-portal"],
+html body header.portal-main-header .portal-header-text #portal-city-hero-name {
       color: #1F120B !important;
     }
+html body header.portal-main-header .portal-header-text #portal-weather,
+html body header.portal-main-header .portal-followers-top .portal-followers-pill {
+      color: #1F120B !important;
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
     html body header.portal-main-header .portal-header-text > p:nth-of-type(1) {
       color: #2B1B12 !important; font-weight: 800 !important;
     }
     html body header.portal-main-header .portal-header-text #portal-clock {
       color: #6E2A18 !important; font-weight: 900 !important;
-    }
-    html body header.portal-main-header .portal-followers-top .portal-followers-pill strong {
+    }html body header.portal-main-header .portal-followers-top .portal-followers-pill strong {
       color: #6E2A18 !important;
-    }
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
     html body header.portal-main-header .portal-header-text .flex > span {
       color: #6E2A18 !important;
     }
     /* ceus escuros, chuva e modo escuro: letra clara e grossa */
     html body header.portal-main-header[data-sky="entardecer"] .portal-header-text,
-    html body header.portal-main-header[data-sky="noite"] .portal-header-text,
-    html body header.portal-main-header[data-sky="madrugada"] .portal-header-text,
-    html body header.portal-main-header[data-weather="chuva"] .portal-header-text,
-    html body header.portal-main-header[data-weather="tempestade"] .portal-header-text,
-    html.portal-dark body header.portal-main-header .portal-header-text,
-    html body header.portal-main-header[data-sky="entardecer"] .portal-header-text a[href="#hero-portal"],
-    html body header.portal-main-header[data-sky="noite"] .portal-header-text a[href="#hero-portal"],
-    html body header.portal-main-header[data-sky="madrugada"] .portal-header-text a[href="#hero-portal"],
-    html body header.portal-main-header[data-weather="chuva"] .portal-header-text a[href="#hero-portal"],
-    html body header.portal-main-header[data-weather="tempestade"] .portal-header-text a[href="#hero-portal"],
-    html.portal-dark body header.portal-main-header .portal-header-text a[href="#hero-portal"],
-    html body header.portal-main-header[data-sky="entardecer"] .portal-header-text #portal-city-hero-name,
-    html body header.portal-main-header[data-sky="noite"] .portal-header-text #portal-city-hero-name,
-    html body header.portal-main-header[data-sky="madrugada"] .portal-header-text #portal-city-hero-name,
-    html body header.portal-main-header[data-weather="chuva"] .portal-header-text #portal-city-hero-name,
-    html body header.portal-main-header[data-weather="tempestade"] .portal-header-text #portal-city-hero-name,
-    html.portal-dark body header.portal-main-header .portal-header-text #portal-city-hero-name,
-    html body header.portal-main-header[data-sky="entardecer"] .portal-header-text #portal-weather,
-    html body header.portal-main-header[data-sky="noite"] .portal-header-text #portal-weather,
-    html body header.portal-main-header[data-sky="madrugada"] .portal-header-text #portal-weather,
-    html body header.portal-main-header[data-weather="chuva"] .portal-header-text #portal-weather,
-    html body header.portal-main-header[data-weather="tempestade"] .portal-header-text #portal-weather,
-    html.portal-dark body header.portal-main-header .portal-header-text #portal-weather,
-    html body header.portal-main-header[data-sky="entardecer"] .portal-followers-top .portal-followers-pill,
-    html body header.portal-main-header[data-sky="noite"] .portal-followers-top .portal-followers-pill,
-    html body header.portal-main-header[data-sky="madrugada"] .portal-followers-top .portal-followers-pill,
-    html body header.portal-main-header[data-weather="chuva"] .portal-followers-top .portal-followers-pill,
-    html body header.portal-main-header[data-weather="tempestade"] .portal-followers-top .portal-followers-pill,
-    html.portal-dark body header.portal-main-header .portal-followers-top .portal-followers-pill {
+html body header.portal-main-header[data-sky="noite"] .portal-header-text,
+html body header.portal-main-header[data-sky="madrugada"] .portal-header-text,
+html body header.portal-main-header[data-weather="chuva"] .portal-header-text,
+html body header.portal-main-header[data-weather="tempestade"] .portal-header-text,
+html.portal-dark body header.portal-main-header .portal-header-text,
+html body header.portal-main-header[data-sky="entardecer"] .portal-header-text a[href="#hero-portal"],
+html body header.portal-main-header[data-sky="noite"] .portal-header-text a[href="#hero-portal"],
+html body header.portal-main-header[data-sky="madrugada"] .portal-header-text a[href="#hero-portal"],
+html body header.portal-main-header[data-weather="chuva"] .portal-header-text a[href="#hero-portal"],
+html body header.portal-main-header[data-weather="tempestade"] .portal-header-text a[href="#hero-portal"],
+html.portal-dark body header.portal-main-header .portal-header-text a[href="#hero-portal"],
+html body header.portal-main-header[data-sky="entardecer"] .portal-header-text #portal-city-hero-name,
+html body header.portal-main-header[data-sky="noite"] .portal-header-text #portal-city-hero-name,
+html body header.portal-main-header[data-sky="madrugada"] .portal-header-text #portal-city-hero-name,
+html body header.portal-main-header[data-weather="chuva"] .portal-header-text #portal-city-hero-name,
+html body header.portal-main-header[data-weather="tempestade"] .portal-header-text #portal-city-hero-name,
+html.portal-dark body header.portal-main-header .portal-header-text #portal-city-hero-name {
       color: #FFF7EA !important;
     }
+html body header.portal-main-header[data-sky="entardecer"] .portal-header-text #portal-weather,
+html body header.portal-main-header[data-sky="noite"] .portal-header-text #portal-weather,
+html body header.portal-main-header[data-sky="madrugada"] .portal-header-text #portal-weather,
+html body header.portal-main-header[data-weather="chuva"] .portal-header-text #portal-weather,
+html body header.portal-main-header[data-weather="tempestade"] .portal-header-text #portal-weather,
+html.portal-dark body header.portal-main-header .portal-header-text #portal-weather,
+html body header.portal-main-header[data-sky="entardecer"] .portal-followers-top .portal-followers-pill,
+html body header.portal-main-header[data-sky="noite"] .portal-followers-top .portal-followers-pill,
+html body header.portal-main-header[data-sky="madrugada"] .portal-followers-top .portal-followers-pill,
+html body header.portal-main-header[data-weather="chuva"] .portal-followers-top .portal-followers-pill,
+html body header.portal-main-header[data-weather="tempestade"] .portal-followers-top .portal-followers-pill,
+html.portal-dark body header.portal-main-header .portal-followers-top .portal-followers-pill {
+      color: #FFF7EA !important;
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
     html body header.portal-main-header[data-sky="entardecer"] .portal-header-text > p:nth-of-type(1),
     html body header.portal-main-header[data-sky="noite"] .portal-header-text > p:nth-of-type(1),
     html body header.portal-main-header[data-sky="madrugada"] .portal-header-text > p:nth-of-type(1),
@@ -2740,27 +2709,28 @@
     html body header.portal-main-header[data-weather="tempestade"] .portal-header-text > p:nth-of-type(1),
     html.portal-dark body header.portal-main-header .portal-header-text > p:nth-of-type(1) {
       color: #FFF3D6 !important;
-    }
-    html body header.portal-main-header[data-sky="entardecer"] .portal-header-text #portal-clock,
-    html body header.portal-main-header[data-sky="noite"] .portal-header-text #portal-clock,
-    html body header.portal-main-header[data-sky="madrugada"] .portal-header-text #portal-clock,
-    html body header.portal-main-header[data-weather="chuva"] .portal-header-text #portal-clock,
-    html body header.portal-main-header[data-weather="tempestade"] .portal-header-text #portal-clock,
-    html.portal-dark body header.portal-main-header .portal-header-text #portal-clock,
-    html body header.portal-main-header[data-sky="entardecer"] .portal-followers-top .portal-followers-pill strong,
-    html body header.portal-main-header[data-sky="noite"] .portal-followers-top .portal-followers-pill strong,
-    html body header.portal-main-header[data-sky="madrugada"] .portal-followers-top .portal-followers-pill strong,
-    html body header.portal-main-header[data-weather="chuva"] .portal-followers-top .portal-followers-pill strong,
-    html body header.portal-main-header[data-weather="tempestade"] .portal-followers-top .portal-followers-pill strong,
-    html.portal-dark body header.portal-main-header .portal-followers-top .portal-followers-pill strong,
-    html body header.portal-main-header[data-sky="entardecer"] .portal-header-text .flex > span,
-    html body header.portal-main-header[data-sky="noite"] .portal-header-text .flex > span,
-    html body header.portal-main-header[data-sky="madrugada"] .portal-header-text .flex > span,
-    html body header.portal-main-header[data-weather="chuva"] .portal-header-text .flex > span,
-    html body header.portal-main-header[data-weather="tempestade"] .portal-header-text .flex > span,
-    html.portal-dark body header.portal-main-header .portal-header-text .flex > span {
+    }html body header.portal-main-header[data-sky="entardecer"] .portal-header-text #portal-clock,
+html body header.portal-main-header[data-sky="noite"] .portal-header-text #portal-clock,
+html body header.portal-main-header[data-sky="madrugada"] .portal-header-text #portal-clock,
+html body header.portal-main-header[data-weather="chuva"] .portal-header-text #portal-clock,
+html body header.portal-main-header[data-weather="tempestade"] .portal-header-text #portal-clock,
+html.portal-dark body header.portal-main-header .portal-header-text #portal-clock,
+html body header.portal-main-header[data-sky="entardecer"] .portal-header-text .flex > span,
+html body header.portal-main-header[data-sky="noite"] .portal-header-text .flex > span,
+html body header.portal-main-header[data-sky="madrugada"] .portal-header-text .flex > span,
+html body header.portal-main-header[data-weather="chuva"] .portal-header-text .flex > span,
+html body header.portal-main-header[data-weather="tempestade"] .portal-header-text .flex > span,
+html.portal-dark body header.portal-main-header .portal-header-text .flex > span {
       color: #FFCF99 !important;
     }
+html body header.portal-main-header[data-sky="entardecer"] .portal-followers-top .portal-followers-pill strong,
+html body header.portal-main-header[data-sky="noite"] .portal-followers-top .portal-followers-pill strong,
+html body header.portal-main-header[data-sky="madrugada"] .portal-followers-top .portal-followers-pill strong,
+html body header.portal-main-header[data-weather="chuva"] .portal-followers-top .portal-followers-pill strong,
+html body header.portal-main-header[data-weather="tempestade"] .portal-followers-top .portal-followers-pill strong,
+html.portal-dark body header.portal-main-header .portal-followers-top .portal-followers-pill strong {
+      color: #FFCF99 !important;
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
     /* seguir/sininho: botao continua botao, mas sem sombra atras;
        sininho e "ja seguindo" sem caixinha branca */
     html body header.portal-main-header .portal-followers-top .portal-follow-top-btn,
@@ -2935,24 +2905,18 @@
     }
     /* caixinhas arredondadas com borda marrom: clima/seguidores/seguindo */
     html body header.portal-main-header #portal-weather,
-    html body header.portal-main-header .portal-followers-pill {
-      background: rgba(255,247,234,.92) !important;
-      border: 1.5px solid #8A4A2B !important; border-radius: 999px !important;
+html body header.portal-main-header .portal-followers-pill {
       color: #2B1B12 !important; font-weight: 800 !important;
-      padding: .55rem .95rem !important; box-shadow: none !important;
-      backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
-    }
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
     html body header.portal-main-header .portal-followers-top {
       display: flex !important; flex-wrap: wrap !important;
       gap: .5rem !important; align-items: center !important;
-    }
-    html body header.portal-main-header .portal-followers-pill {
+    }html body header.portal-main-header .portal-followers-pill {
       flex: 1 1 100% !important; max-width: max-content !important;
       display: inline-flex !important; gap: .35rem !important; align-items: center !important;
-    }
-    html body header.portal-main-header .portal-followers-pill strong {
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}html body header.portal-main-header .portal-followers-pill strong {
       color: #241611 !important;
-    }
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
     /* Seguir o Portal marrom + sininho em caixinha, lado a lado */
     html body header.portal-main-header .portal-follow-top-btn {
       background: linear-gradient(90deg,#9E422B 0%,#B04A30 100%) !important;
@@ -3046,16 +3010,15 @@
     html body header.portal-main-header[data-sky="noite"] .portal-header-text > p:nth-of-type(1),
     html body header.portal-main-header[data-sky="noite"] .portal-header-text #portal-clock {
       color: #FFF3D6 !important;
-    }
-    html.portal-dark body header.portal-main-header #portal-weather,
-    html.portal-dark body header.portal-main-header .portal-followers-pill,
-    html.portal-dark body header.portal-main-header .portal-bell-top-btn {
+    }html.portal-dark body header.portal-main-header .portal-bell-top-btn {
       background: rgba(43,27,18,.92) !important; color: #FFF7EA !important;
       border-color: #E8B34B !important;
     }
-    html.portal-dark body header.portal-main-header .portal-followers-pill strong {
+html.portal-dark body header.portal-main-header #portal-weather,
+html.portal-dark body header.portal-main-header .portal-followers-pill {color: #FFF7EA !important;
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}html.portal-dark body header.portal-main-header .portal-followers-pill strong {
       color: #FFF7EA !important;
-    }
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
     /* Apagar publicação: botão grande e vermelho, dono/admin acham
        fácil também no vendido (print dela 19/12) */
     .portal-apagar-btn {
@@ -3074,18 +3037,11 @@
        a caixinha da foto. CIDADE-BRANCA-19-12: nome da cidade em
        branco em qualquer ceu/modo, sem halo nem sombra. */
     html body header.portal-main-header #portal-weather,
-    html.portal-dark body header.portal-main-header #portal-weather {
-      background: transparent !important;
-      border: 0 !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      padding: 0 !important;
+html.portal-dark body header.portal-main-header #portal-weather {
       font-weight: 900 !important;
       font-size: .95rem !important;
       text-shadow: none !important;
-    }
+;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
     html body header.portal-main-header .portal-header-text #portal-city-hero-name,
     html body header.portal-main-header[data-sky="dia"] .portal-header-text #portal-city-hero-name,
     html body header.portal-main-header[data-sky="amanhecer"] .portal-header-text #portal-city-hero-name,
@@ -3147,6 +3103,117 @@
       .portal-instagram-flutuante:hover{transform:none}
     }
   </style>
+
+  <style id="portal-clima-sem-caixa-19-12">
+    /* CLIMA-SEM-CAIXA-19-12: clima e seguidores sao so texto
+       direto na foto. Sem quadro, sem borda, sem fundo, sem
+       sombra, sem pilula. Pedido repetido da Adellia 19/12. */
+    html body header.portal-main-header .portal-header-text p #portal-weather,
+    html body header.portal-main-header .portal-followers-top .portal-followers-pill,
+    html.portal-dark body header.portal-main-header .portal-header-text p #portal-weather,
+    html.portal-dark body header.portal-main-header .portal-followers-top .portal-followers-pill,
+    html[data-theme="light"] body header.portal-main-header .portal-header-text p #portal-weather,
+    html[data-theme="dark"] body header.portal-main-header .portal-header-text p #portal-weather {
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+      border: 0 !important;
+      border-width: 0 !important;
+      border-style: none !important;
+      border-color: transparent !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      outline: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      padding: 0 !important;
+      text-shadow: none !important;
+    }
+
+    /* FLUTUANTES-IGUAIS-19-12: WhatsApp e Instagram mesmo tamanho */
+    html body .portal-acoes-flutuantes .portal-instagram-flutuante,
+    html body .portal-acoes-flutuantes .portal-whatsapp-flutuante {
+      width: 56px !important; height: 56px !important;
+      min-width: 56px !important; min-height: 56px !important;
+      max-width: 56px !important; max-height: 56px !important;
+      flex: none !important; box-sizing: border-box !important;
+      display: inline-flex !important; align-items: center !important;
+      justify-content: center !important; padding: 0 !important;
+    }
+    html body .portal-acoes-flutuantes .portal-whatsapp-flutuante i {
+      font-size: 28px !important; line-height: 1 !important;
+    }
+    /* CIDADE-BONITA-19-12: fonte linda, branca, sombra suave
+       bonita SO na cidade (clima continua sem caixa/sombra) */
+    html body header.portal-main-header .portal-header-text #portal-city-hero-name,
+    html.portal-dark body header.portal-main-header .portal-header-text #portal-city-hero-name {
+      font-family: "Playfair Display", "Plus Jakarta Sans", Georgia, serif !important;
+      font-weight: 800 !important;
+      letter-spacing: .02em !important;
+      color: #FFFFFF !important;
+      text-shadow: 0 2px 6px rgba(43,27,18,.55),
+                   0 6px 22px rgba(43,27,18,.45),
+                   0 0 18px rgba(246,196,83,.35) !important;
+    }
+    /* NATAL-19-12: tema natalino no site todo, discreto.
+       Luzinhas no topo, neve leve sem cobrir nem travar,
+       verde/vermelho/dourado; botao tira o tema. */
+    .portal-natal-msg { display: none; }
+    html.portal-natal .portal-natal-msg {
+      display: inline-flex; align-items: center; gap: .3rem;
+      color: #FFE9A8; font-weight: 800;
+    }
+    html.portal-natal .portal-top-strip {
+      background: linear-gradient(90deg,#0B3D24 0%,#14532D 55%,#7F1D1D 130%) !important;
+    }
+    html.portal-natal body {
+      background: linear-gradient(180deg,#FDF6E9 0%,#F7F3E8 320px,#EEF5EC 100%) !important;
+    }
+    html.portal-natal.portal-dark body {
+      background: linear-gradient(180deg,#12261B 0%,#1A1F1A 340px,#201714 100%) !important;
+    }
+    html.portal-natal header.portal-main-header {
+      border-bottom: 3px solid #C9A227 !important;
+    }
+    html.portal-natal header.portal-main-header::after {
+      content: ""; position: absolute; left: 0; right: 0; top: 0;
+      height: 12px; pointer-events: none; z-index: 6;
+      background-image:
+        radial-gradient(circle at 8px 6px,#FFD166 3px,transparent 4px),
+        radial-gradient(circle at 32px 6px,#EF476F 3px,transparent 4px),
+        radial-gradient(circle at 56px 6px,#06D6A0 3px,transparent 4px),
+        radial-gradient(circle at 80px 6px,#FFF3B0 3px,transparent 4px);
+      background-size: 96px 12px; background-repeat: repeat-x;
+      animation: portalNatalPisca 1.6s ease-in-out infinite alternate;
+    }
+    @keyframes portalNatalPisca {
+      from { opacity: .55; } to { opacity: 1; }
+    }
+    html.portal-natal main h2 { color: #14532D !important; }
+    html.portal-natal.portal-dark main h2 { color: #A7E8BD !important; }
+    html.portal-natal footer {
+      background: linear-gradient(180deg,#14532D,#0B3D24) !important;
+    }
+    #portal-natal-neve {
+      position: fixed; inset: 0; z-index: 30; overflow: hidden;
+      pointer-events: none;
+    }
+    #portal-natal-neve span {
+      position: absolute; top: -4vh; color: #FFFFFF; opacity: .75;
+      animation-name: portalNatalNeve; animation-timing-function: linear;
+      animation-iteration-count: infinite; will-change: transform;
+      text-shadow: 0 1px 4px rgba(20,60,40,.35);
+    }
+    @keyframes portalNatalNeve {
+      to { transform: translate3d(2vw,108vh,0) rotate(160deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #portal-natal-neve { display: none !important; }
+      html.portal-natal header.portal-main-header::after {
+        animation: none !important;
+      }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
@@ -3154,6 +3221,7 @@
   <div class="portal-top-strip bg-charcoal-900 text-sand-100 text-[11px] sm:text-xs py-2 px-4">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
+        <span class="portal-natal-msg">🎄 Feliz Natal, Vale!</span>
         <span class="hidden md:inline text-sand-200">
           55 cidades do Vale do Jequitinhonha • Zero anúncios fictícios
         </span>
@@ -3169,6 +3237,8 @@
           <i class="fa-solid fa-download text-ochre-500"></i>
           <span>Instalar app</span>
         </button>
+        <span class="text-sand-400">|</span>
+        <button type="button" id="portal-natal-btn" onclick="portalAlternarNatal()" aria-pressed="true" title="Tirar o tema de Natal" class="hover:text-ochre-500 transition font-semibold">🎄 Tirar Natal</button>
         <span class="text-sand-400">|</span>
         <button type="button" onclick="openAdminGate()" class="hover:text-ochre-500 transition font-semibold flex items-center gap-1">
           <i class="fa-solid fa-shield-halved text-ochre-500"></i>
@@ -3293,11 +3363,11 @@
                 } catch (e) {}
               })();
             </script>
-            <p class="mt-1.5"><span id="portal-weather" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sand-200 border border-terracotta-500/30 text-[11px] sm:text-xs font-bold text-charcoal-800"></span></p>
+            <p class="mt-1.5"><span id="portal-weather" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold text-charcoal-800" style="background:transparent !important;background-color:transparent !important;border:0 !important;border-style:none !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;padding:0 !important"></span></p>
             <!-- TOPO-SEGUIDORES-STORIES-16-12: total do Portal + cidade selecionada, bem no topo -->
             <p class="portal-followers-top" aria-live="polite">
-              <span class="portal-followers-pill">👥 <strong id="portal-followers-total">0</strong> <span id="portal-followers-label">seguidores</span> no Portal</span>
-              <span class="portal-followers-pill">📍 <strong id="city-followers-count">0</strong> seguindo <span class="city-name-label">Turmalina-MG</span></span>
+              <span class="portal-followers-pill" style="background:transparent !important;background-color:transparent !important;border:0 !important;border-style:none !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;padding:0 !important">👥 <strong id="portal-followers-total">0</strong> <span id="portal-followers-label">seguidores</span> no Portal</span>
+              <span class="portal-followers-pill" style="background:transparent !important;background-color:transparent !important;border:0 !important;border-style:none !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;padding:0 !important">📍 <strong id="city-followers-count">0</strong> seguindo <span class="city-name-label">Turmalina-MG</span></span>
               <!-- SEGUIR-NO-TOPO-16-12: seguir bem do lado dos seguidores -->
               <button type="button" id="follow-portal-btn" class="portal-follow-top-btn" aria-pressed="false" onclick="toggleFollowPortal()">+ Seguir o Portal</button>
               <!-- SEGUIR-UMA-VEZ-17-12: sino pra ativar aviso no WhatsApp -->
@@ -4546,7 +4616,7 @@
       </div>
     </div>
     <a href="https://www.instagram.com/portalbr367/" target="_blank" rel="noopener" id="portal-instagram-flutuante" class="portal-instagram-flutuante" aria-label="Instagram do Portal BR-367: @portalbr367" title="Instagram @portalbr367"><!-- INSTA-WHATSAPP-19-12 --><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="0.6" fill="#fff" stroke="none"/></svg></a>
-    <button type="button" onclick="toggleWhatsAppMenu()" class="ml-auto w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl flex items-center justify-center text-2xl transition hover:scale-105" aria-label="Atendimento WhatsApp">
+    <button type="button" onclick="toggleWhatsAppMenu()" class="portal-whatsapp-flutuante ml-auto w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl flex items-center justify-center text-2xl transition hover:scale-105" aria-label="Atendimento WhatsApp">
       <i class="fa-brands fa-whatsapp"></i>
     </button>
   </div>
@@ -12543,7 +12613,7 @@ window.addEventListener("DOMContentLoaded", () => {
           window.location.reload();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js").then(function (reg) {
+          navigator.serviceWorker.register("/sw.js?v=20261219-clima-sem-caixa") /* CLIMA-SEM-CAIXA-19-12 */.then(function (reg) {
             reg.update().catch(function () {});
             setInterval(function () { reg.update().catch(function () {}); }, 3600000);
             document.addEventListener("visibilitychange", function () {
@@ -23049,5 +23119,56 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
 })();
 </script>
 
+
+<script>
+/* NATAL-19-12: tema de Natal no site todo, com botao pra tirar.
+   Neve leve (24 floquinhos), sem cobrir conteudo nem travar
+   toque; escolha guardada no aparelho. */
+(function () {
+  var CHAVE = "PORTAL_BR367_NATAL";
+  function ligado() {
+    try { return localStorage.getItem(CHAVE) !== "off"; }
+    catch (e) { return true; }
+  }
+  function neve(on) {
+    var velha = document.getElementById("portal-natal-neve");
+    if (velha) velha.remove();
+    if (!on) return;
+    var caixa = document.createElement("div");
+    caixa.id = "portal-natal-neve";
+    caixa.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 24; i++) {
+      var f = document.createElement("span");
+      f.textContent = "❄";
+      f.style.left = ((i * 41) % 100) + "vw";
+      f.style.fontSize = (9 + (i % 4) * 3) + "px";
+      f.style.animationDuration = (11 + (i % 7) * 2) + "s";
+      f.style.animationDelay = (-(i * 1.7) % 14) + "s";
+      caixa.appendChild(f);
+    }
+    document.body.appendChild(caixa);
+  }
+  function aplicar(on) {
+    document.documentElement.classList.toggle("portal-natal", on);
+    var btn = document.getElementById("portal-natal-btn");
+    if (btn) {
+      btn.textContent = on ? "🎄 Tirar Natal" : "🎄 Pôr Natal";
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.title = on ? "Tirar o tema de Natal" : "Pôr o tema de Natal";
+    }
+    neve(on);
+  }
+  window.portalAlternarNatal = function () {
+    var on = !document.documentElement.classList.contains("portal-natal");
+    try { localStorage.setItem(CHAVE, on ? "on" : "off"); } catch (e) {}
+    aplicar(on);
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      aplicar(ligado());
+    });
+  } else { aplicar(ligado()); }
+})();
+</script>
 </body>
 </html>
