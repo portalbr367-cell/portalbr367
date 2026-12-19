@@ -3733,6 +3733,39 @@ html.portal-dark body header.portal-main-header #portal-weather {
     /* instagram do topo fora, mesmo se voltar em render */
     html body header.portal-main-header.portal-main-header .portal-instagram-topo { display: none !important; }
   </style>
+
+  <style id="portal-chapeu-natal-19-12">
+    /* CHAPEU-NATAL-19-12: chapeuzinho do Papai Noel no logo,
+       no WhatsApp e no Instagram flutuantes. So aparece com o
+       tema de Natal ligado e nao cobre o toque. */
+    .portal-chapeu-natal { display: none; }
+    html.portal-natal .portal-chapeu-natal {
+      display: block; position: absolute; z-index: 30;
+      pointer-events: none !important; line-height: 0;
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,.35));
+    }
+    .portal-logo-chapeu-wrap {
+      position: relative; display: inline-flex; flex: 0 0 auto;
+      line-height: 0; overflow: visible;
+    }
+    html.portal-natal .portal-logo-chapeu-wrap .portal-chapeu-natal {
+      width: 36px; height: 30px; top: -15px; right: -7px;
+      transform: rotate(16deg);
+    }
+    html body .portal-acoes-flutuantes .portal-instagram-flutuante,
+    html body .portal-acoes-flutuantes .portal-whatsapp-flutuante {
+      position: relative !important; overflow: visible !important;
+    }
+    html.portal-natal .portal-acoes-flutuantes .portal-chapeu-natal {
+      width: 34px; height: 28px; top: -14px; right: -5px;
+      transform: rotate(16deg);
+    }
+    @media (max-width: 640px) {
+      html.portal-natal .portal-logo-chapeu-wrap .portal-chapeu-natal {
+        width: 33px; height: 27px; top: -13px; right: -6px;
+      }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
@@ -23897,5 +23930,45 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   } else { aplicar(ligado()); }
 })();
 </script>
+
+  <script>
+  /* CHAPEU-NATAL-19-12: desenha o chapeuzinho do Papai Noel
+     (SVG) no logo do Portal e nos flutuantes de WhatsApp e
+     Instagram. Sem cobrir toque; some com o tema de Natal. */
+  (function () {
+    var CHAPEU = '<svg viewBox="0 0 64 52" width="100%" height="100%" aria-hidden="true" focusable="false">'
+      + '<path d="M8 42 C14 22 30 8 52 4 C44 14 42 24 46 36 L50 42 Z" fill="#C62828"/>'
+      + '<path d="M8 42 C14 22 30 8 52 4 C46 12 43 20 44 28 C34 22 20 28 12 42 Z" fill="#E53935"/>'
+      + '<rect x="4" y="40" width="52" height="10" rx="5" fill="#FFFFFF"/>'
+      + '<circle cx="54" cy="7" r="7" fill="#FFFFFF"/></svg>';
+    function porChapeu(alvo, nome) {
+      if (!alvo || alvo.querySelector(':scope > .portal-chapeu-natal')) return;
+      var span = document.createElement('span');
+      span.className = 'portal-chapeu-natal';
+      span.setAttribute('aria-hidden', 'true');
+      span.setAttribute('data-chapeu', nome);
+      span.innerHTML = CHAPEU;
+      alvo.appendChild(span);
+    }
+    function aplicar() {
+      var logo = document.querySelector('header.portal-main-header .portal-logo-foto');
+      if (logo && logo.parentNode) {
+        var wrap = logo.parentNode;
+        if (!wrap.classList || !wrap.classList.contains('portal-logo-chapeu-wrap')) {
+          wrap = document.createElement('span');
+          wrap.className = 'portal-logo-chapeu-wrap';
+          logo.parentNode.insertBefore(wrap, logo);
+          wrap.appendChild(logo);
+        }
+        porChapeu(wrap, 'logo');
+      }
+      porChapeu(document.querySelector('.portal-acoes-flutuantes .portal-whatsapp-flutuante'), 'whatsapp');
+      porChapeu(document.querySelector('.portal-acoes-flutuantes .portal-instagram-flutuante'), 'instagram');
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', aplicar);
+    } else { aplicar(); }
+  })();
+  </script>
 </body>
 </html>
