@@ -3775,6 +3775,12 @@
             </div>
           </div>
 
+          <div id="reg-partnership-wrap" class="hidden"> <!-- NUMERO-PARCERIA-19-12 -->
+            <label class="font-bold text-charcoal-800 block mb-1">Parceria</label>
+            <input type="text" id="reg-partnership-number" autocomplete="off" placeholder="Coloque aqui seu número de parceria" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold" />
+            <p class="text-[11px] text-charcoal-800/70 mt-1">Parceiro só entra com o número de parceria que a administração do Portal fornece. Sem o número certo, escolha outro tipo de conta.</p>
+          </div>
+
           <div id="reg-neighborhood-wrap">
             <label id="reg-neighborhood-label" class="font-bold text-charcoal-800 block mb-1">Bairro, comunidade ou distrito (opcional)</label>
             <select id="reg-neighborhood" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select>
@@ -7893,6 +7899,17 @@ window.handleParticipantRegister = async function(e) {
     return;
   }
   if (!window.portalValidUsername(username)) { showToast(window.portalUsernameError(username), "error"); return; } /* ARROBA-PONTUACAO-19-12 */
+  if (role === "parceiro") { /* NUMERO-PARCERIA-19-12 */
+    var parceriaEl = document.getElementById("reg-partnership-number");
+    var parceria = await window.portalCheckPartnershipNumber(parceriaEl ? parceriaEl.value : "");
+    if (!parceria.ok) {
+      showToast(parceria.msg, "error");
+      var parceriaWrap = document.getElementById("reg-partnership-wrap");
+      if (parceriaWrap) parceriaWrap.classList.remove("hidden");
+      if (parceriaEl) parceriaEl.focus();
+      return;
+    }
+  }
   if (cpfRaw && window.portalCpfDigits(cpfRaw).length !== 11) { showToast("Confira o CPF informado ou deixe o campo vazio.", "error"); return; }
   const cpfHash = cpfRaw ? await window.portalCpfHash(cpfRaw) : "";
   const duplicate = await window.portalDuplicateAccount(username, phoneDigits, cpfHash, "");
@@ -12016,6 +12033,124 @@ window.addEventListener("DOMContentLoaded", () => {
           setTimeout(function () { pending = false; applyAll(); }, 60);
         }).observe(document.body, { childList: true, subtree: true });
       }
+      if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", start);
+      else start();
+    })();
+  </script>
+
+  <script>
+    /* NUMERO-PARCERIA-19-12: parceiro so entra com o numero de
+       parceria que a administracao fornece. So a conferencia (hash
+       com sal, igual senha) fica guardada e sincronizada; o numero
+       aberto nao aparece na tela do visitante nem no codigo. */
+    (function () {
+      function norm(v) {
+        return String(v || "").trim().toUpperCase().replace(/[\s-]/g, "");
+      }
+      function cfg() {
+        var c = null;
+        try {
+          (window.__portalLastAdsAll || [])
+            .filter(function (a) { return a && a._type === "portal_partnership" && a.hash; })
+            .sort(function (a, b) { return Number(a.updatedAt || 0) - Number(b.updatedAt || 0); })
+            .forEach(function (a) { c = a; });
+        } catch (e) {}
+        if (!c) { try { c = (state.settings && state.settings.partnership) || null; } catch (e) {} }
+        return c && c.hash ? c : null;
+      }
+      window.portalPartnershipConfigured = function () { return !!cfg(); };
+      function tries(key) {
+        try { return JSON.parse(localStorage.getItem("PORTAL_BR367_PARCERIA_TRIES") || "{}"); }
+        catch (e) { return {}; }
+      }
+      window.portalCheckPartnershipNumber = async function (value) {
+        var num = norm(value);
+        if (!num) return { ok: false, msg: "Parceiro só entra com o número de parceria. Coloque aqui seu número de parceria, o que a administração do Portal te passou." };
+        var d = tries();
+        if (d.until && Date.now() < d.until) {
+          return { ok: false, msg: "Muitas tentativas do número de parceria. Aguarde " + Math.ceil((d.until - Date.now()) / 60000) + " min e tente de novo." };
+        }
+        var c = cfg();
+        if (!c && typeof loadSupabaseAds === "function") {
+          try { await loadSupabaseAds(); } catch (e) {}
+          c = cfg();
+        }
+        if (!c) return { ok: false, msg: "A parceria ainda não está aberta no Portal. Fale com a administração ou escolha outro tipo de conta." };
+        var ok = false;
+        try { ok = await portalVerifyPassword(num, { passwordHash: c }); } catch (e) {}
+        if (!ok) {
+          d.n = (d.n || 0) + 1;
+          if (d.n >= 5) { d.until = Date.now() + 15 * 60000; d.n = 0; }
+          try { localStorage.setItem("PORTAL_BR367_PARCERIA_TRIES", JSON.stringify(d)); } catch (e) {}
+          return { ok: false, msg: "Número de parceria errado. Confira o número que a administração do Portal te passou." };
+        }
+        try { localStorage.removeItem("PORTAL_BR367_PARCERIA_TRIES"); } catch (e) {}
+        return { ok: true, msg: "" };
+      };
+      /* Campo Parceria aparece so quando escolhe Parceiro. */
+      function toggleField() {
+        var role = document.getElementById("reg-role");
+        var wrap = document.getElementById("reg-partnership-wrap");
+        if (!role || !wrap) return;
+        wrap.classList.toggle("hidden", role.value !== "parceiro");
+      }
+      document.addEventListener("change", function (e) {
+        if (e.target && e.target.id === "reg-role") toggleField();
+      });
+      /* Admin: gerar/trocar o numero, em Configuracoes Globais. */
+      function adminForm() {
+        if (typeof state === "undefined" || state.activeAdminModule !== "configuracoes") return;
+        var ws = document.getElementById("admin-central-workspace");
+        if (!ws || document.getElementById("admin-partnership-form")) return;
+        var c = cfg();
+        var div = document.createElement("div");
+        div.id = "admin-partnership-form";
+        div.className = "bg-white border border-sand-300 rounded-2xl p-4 space-y-3 max-w-2xl mt-4";
+        div.innerHTML =
+          '<h3 class="font-display font-bold text-sm">🤝 Parceria — número de parceria</h3>' +
+          '<p class="text-[11px] text-charcoal-800/70">Quem escolher Parceiro no cadastro só entra colocando este número. Passe o número só pra quem for parceiro de verdade. O número aparece só na hora de gerar: guarde ele. Se perder ou vazar, gere outro — o antigo para de valer na hora.</p>' +
+          '<p class="text-[11px] font-bold">' + (c
+            ? "Número de parceria criado" + (c.updatedAt ? " em " + new Date(Number(c.updatedAt)).toLocaleString("pt-BR") : "") + ". Por segurança ele não fica aberto aqui."
+            : "Nenhum número de parceria criado ainda. Enquanto não criar, ninguém entra como parceiro.") + '</p>' +
+          '<div><label class="font-bold block mb-1">Número de parceria (novo)</label>' +
+          '<input type="text" id="adm-partnership-number" autocomplete="off" placeholder="Gere um número ou escreva o seu (mínimo 6 caracteres)" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></div>' +
+          '<div class="flex flex-wrap gap-2">' +
+          '<button type="button" onclick="adminGeneratePartnershipNumber()" class="px-4 py-2 rounded-xl bg-charcoal-900 text-white font-bold">Gerar número</button>' +
+          '<button type="button" onclick="adminSavePartnershipNumber()" class="px-4 py-2 rounded-xl bg-terracotta-500 text-white font-bold">Salvar número de parceria</button>' +
+          '</div>';
+        ws.appendChild(div);
+      }
+      window.adminGeneratePartnershipNumber = function () {
+        if (!state.isAdmin) return;
+        var bytes = crypto.getRandomValues(new Uint8Array(4));
+        var num = Array.prototype.map.call(bytes, function (b) {
+          return ("0" + (b % 100)).slice(-2);
+        }).join("");
+        var el = document.getElementById("adm-partnership-number");
+        if (el) { el.value = num.slice(0, 4) + "-" + num.slice(4); el.focus(); el.select(); }
+        showToast("Número gerado. Guarde ele e toque em Salvar número de parceria.");
+      };
+      window.adminSavePartnershipNumber = async function () {
+        if (!state.isAdmin) return;
+        var el = document.getElementById("adm-partnership-number");
+        var num = norm(el ? el.value : "");
+        if (num.length < 6) { showToast("Escreva ou gere um número de parceria com pelo menos 6 caracteres.", "error"); return; }
+        var hashed = await portalHashPassword(num);
+        var c = { salt: hashed.salt, hash: hashed.hash, iterations: hashed.iterations, updatedAt: Date.now() };
+        try { state.settings.partnership = c; saveState(); } catch (e) {}
+        try {
+          supabaseAds("POST", { id: "partnership-config",
+            data: Object.assign({ _type: "portal_partnership", id: "partnership-config" }, c) });
+        } catch (e) {}
+        if (window.logAdminAction) logAdminAction("Parceria", "Número de parceria criado/trocado");
+        if (el) el.value = "";
+        renderAdminCentralModule();
+        showToast("Número de parceria salvo! Só entra como parceiro quem tiver esse número.");
+      };
+      var prevRender = renderAdminCentralModule;
+      renderAdminCentralModule = function () { prevRender(); adminForm(); };
+      function start() { toggleField(); }
       if (document.readyState === "loading")
         document.addEventListener("DOMContentLoaded", start);
       else start();
