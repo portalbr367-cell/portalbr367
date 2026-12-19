@@ -3753,9 +3753,33 @@ html.portal-dark body header.portal-main-header #portal-weather {
       width: 36px; height: 30px; top: -15px; right: -7px;
       transform: rotate(16deg);
     }
+    html body .portal-acoes-flutuantes .portal-link-flutuante,
     html body .portal-acoes-flutuantes .portal-instagram-flutuante,
     html body .portal-acoes-flutuantes .portal-whatsapp-flutuante {
       position: relative !important; overflow: visible !important;
+    }
+    /* LINK-PORTAL-FLUTUANTE-19-12: mesmo tamanho dos outros */
+    html body .portal-acoes-flutuantes .portal-link-flutuante {
+      display: inline-flex !important; align-items: center !important;
+      justify-content: center !important; flex: none !important;
+      width: 56px !important; height: 56px !important;
+      min-width: 56px !important; min-height: 56px !important;
+      max-width: 56px !important; max-height: 56px !important;
+      margin: 0 0 10px auto !important; padding: 0 !important;
+      border-radius: 999px !important; box-sizing: border-box !important;
+      background: #203A55 !important;
+      box-shadow: 0 10px 24px rgba(60,30,10,.35) !important;
+      transition: transform .15s ease;
+    }
+    html body .portal-acoes-flutuantes .portal-link-flutuante img {
+      width: 56px !important; height: 56px !important;
+      border-radius: 999px !important; object-fit: cover !important;
+      display: block !important;
+    }
+    html body .portal-acoes-flutuantes .portal-link-flutuante:hover { transform: scale(1.05); }
+    html body .portal-acoes-flutuantes .portal-link-flutuante:active { transform: scale(.95); }
+    html body .portal-acoes-flutuantes .portal-link-flutuante:focus-visible {
+      outline: 3px solid #D9A13A; outline-offset: 2px;
     }
     html.portal-natal .portal-acoes-flutuantes .portal-chapeu-natal {
       width: 34px; height: 28px; top: -14px; right: -5px;
@@ -4918,7 +4942,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
 
         <!-- Painel de Filtros Próprios da Categoria Ativa + Campo Rápido "O que você está vendendo / anunciando?" -->
         <div id="category-dynamic-filters-box" class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-3">
-          <button type="button" id="quick-job-open-btn" onclick="portalAbrirFormEmprego()" class="hidden w-full py-3 rounded-2xl text-white text-sm font-extrabold shadow" style="background:#315B47">💼 Publicar vaga ou procurar emprego (grátis)</button>
+          <button type="button" id="quick-job-open-btn" onclick="portalAbrirFormEmprego()" class="hidden w-full py-3 rounded-2xl text-white text-sm font-extrabold shadow" style="background:#315B47">💼 Publicar vaga de emprego (grátis)</button>
           <div id="quick-selling-box" class="bg-white border border-terracotta-500/30 rounded-2xl p-3.5 shadow-sm space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <label for="quick-selling-input" class="text-xs font-extrabold text-charcoal-900 flex items-center gap-1.5">
@@ -5791,6 +5815,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         </button>
       </div>
     </div>
+    <a href="https://portalbr367.vercel.app/" id="portal-link-flutuante" class="portal-link-flutuante" aria-label="Portal BR-367" title="Portal BR-367"><img loading="lazy" decoding="async" src="/logo-portal.webp?v=20261219b" alt="" aria-hidden="true" /></a>
     <a href="https://www.instagram.com/portalbr367/" target="_blank" rel="noopener" id="portal-instagram-flutuante" class="portal-instagram-flutuante" aria-label="Instagram do Portal BR-367: @portalbr367" title="Instagram @portalbr367"><!-- INSTA-WHATSAPP-19-12 --><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="0.6" fill="#fff" stroke="none"/></svg></a>
     <button type="button" onclick="toggleWhatsAppMenu()" class="portal-whatsapp-flutuante ml-auto w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl flex items-center justify-center text-2xl transition hover:scale-105" aria-label="Atendimento WhatsApp">
       <i class="fa-brands fa-whatsapp"></i>
@@ -7198,7 +7223,6 @@ const NATIVE_23_CATEGORIES = [
   "Alimenta\xE7\xE3o e delivery",
   "Restaurantes e lanchonetes",
   "Empregos e vagas",
-  "Procuro emprego",
   "Ofertas e promo\xE7\xF5es",
   "Agro e animais",
   "Esporte e lazer",
@@ -7561,9 +7585,10 @@ window.portalEventFromClassifiedAd = function(ad) {
 window.portalMigrateEventAds = function(syncRemote) {
   if (!state.settings) state.settings = {};
   if (Array.isArray(state.settings.categories)) {
-    state.settings.categories = state.settings.categories.filter(function(c) { return !window.portalIsOwnSectionCategory(c); });
+    /* SO-VAGA-19-12: procurando emprego saiu; so vaga oferecida. */
+    state.settings.categories = state.settings.categories.filter(function(c) { return !window.portalIsOwnSectionCategory(c) && c !== "Procuro emprego"; });
   }
-  if (window.portalIsOwnSectionCategory(state.selectedCategory)) state.selectedCategory = "ALL";
+  if (window.portalIsOwnSectionCategory(state.selectedCategory) || state.selectedCategory === "Procuro emprego") state.selectedCategory = "ALL";
   if (!Array.isArray(state.ads)) state.ads = [];
   if (!Array.isArray(state.events)) state.events = [];
   var antigos = state.ads.filter(function(a) { return a && window.portalIsEventCategory(a.category); });
@@ -9618,7 +9643,7 @@ window.selectCategoryFilter = function(cat) {
 /* EMPREGO-CAMPOS-19-12: emprego tem campos proprios, sem
    formulario de produto. VENDIDO-SEM-EDITAR-19-12 idem. */
 window.portalIsJobCategory = function(cat) {
-  return cat === "Empregos e vagas" || cat === "Procuro emprego";
+  return cat === "Empregos e vagas"; /* SO-VAGA-19-12 */
 };
 window.portalJobSalaryNumber = function(text) {
   var t = String(text || "").replace(/[^\d.,]/g, "");
@@ -9641,7 +9666,6 @@ window.portalSyncQuickJobPanel = function() {
   var _btn = document.getElementById("quick-job-open-btn");
   if (_box) _box.classList.toggle("hidden", job && !window.__portalJobFormOpen);
   if (_btn) _btn.classList.toggle("hidden", !(job && !window.__portalJobFormOpen));
-  var vaga = cat === "Empregos e vagas";
   var show = function(id, on) {
     var el = document.getElementById(id);
     if (el) el.classList.toggle("hidden", !on);
@@ -9653,12 +9677,12 @@ window.portalSyncQuickJobPanel = function() {
   if (job) show("quick-selling-photo-preview-box", false);
   var label = document.getElementById("quick-selling-title-label");
   if (label) label.textContent = job
-    ? (vaga ? "Qual vaga você está oferecendo? (Grátis, sem foto)" : "Qual trabalho você procura? (Grátis, sem foto)")
+    ? "Qual vaga você está oferecendo? (Grátis, sem foto)"
     : "O que você está vendendo / anunciando? (Foto obrigatória)";
   var compLabel = document.getElementById("quick-job-company-label");
-  if (compLabel) compLabel.textContent = vaga ? "Empresa ou pessoa que contrata *" : "Seu nome *";
+  if (compLabel) compLabel.textContent = "Empresa ou pessoa que contrata *";
   var salLabel = document.getElementById("quick-job-salary-label");
-  if (salLabel) salLabel.textContent = vaga ? "Salário (opcional)" : "Salário que procura (opcional)";
+  if (salLabel) salLabel.textContent = "Salário (opcional)";
   /* Filtros de produto fora do emprego */
   show("filter-ad-price-mode", !job);
   show("filter-ad-condition", !job);
@@ -9687,7 +9711,6 @@ window.portalSyncJobForm = function() {
   if (!typeEl || !catEl || typeEl.value !== "anuncio") return;
   var cat = catEl.value;
   var job = window.portalIsJobCategory(cat);
-  var vaga = cat === "Empregos e vagas";
   var show = function(id, on) {
     var el = document.getElementById(id);
     if (el) el.classList.toggle("hidden", !on);
@@ -9698,11 +9721,11 @@ window.portalSyncJobForm = function() {
   show("pub-media-fields", !job);
   var titulo = document.getElementById("pub-title-label");
   if (titulo) titulo.textContent = job
-    ? (vaga ? "Cargo da vaga * (ex: Atendente, Motorista)" : "Trabalho que você procura * (ex: Atendente, Motorista)")
+    ? "Cargo da vaga * (ex: Atendente, Motorista)"
     : "O que você está vendendo / anunciando? (Título) *";
   var desc = document.getElementById("pub-description-label");
   if (desc) desc.textContent = job
-    ? (vaga ? "Sobre a vaga * (o que faz, horário, o que precisa)" : "Sobre você e sua experiência *")
+    ? "Sobre a vaga * (o que faz, horário, o que precisa)"
     : "Descrição Completa *";
   var zapLabel = document.getElementById("pub-whatsapp-label");
   if (zapLabel) zapLabel.textContent = job ? "Seu WhatsApp para contato *" : "Seu WhatsApp para pedidos *";
@@ -9713,7 +9736,7 @@ window.portalSyncJobForm = function() {
   var btn = document.getElementById("pub-submit-btn");
   var editId = document.getElementById("pub-edit-id");
   if (btn) btn.textContent = editId && editId.value ? "Salvar alterações"
-    : job ? (vaga ? "Publicar vaga grátis" : "Publicar grátis") : "Enviar Publicação";
+    : job ? "Publicar vaga grátis" : "Enviar Publicação";
 };
 function getCategorySellingSuggestions(cat) {
   const map = {
@@ -9742,7 +9765,6 @@ function getCategorySellingSuggestions(cat) {
     "Peças e acessórios": ["Peça de moto", "Acessório de carro", "Pneu usado", "Som automotivo"],
     "Chácaras e sítios": ["Chácara com casa", "Sítio com água", "Terreno rural", "Chácara para lazer"],
     "Restaurantes e lanchonetes": ["Almoço do dia", "Lanche artesanal", "Pizza da casa", "Marmita pronta"],
-    "Procuro emprego": ["Procuro vaga de atendente", "Procuro trabalho de motorista", "Disponível para serviços gerais", "Procuro oportunidade"],
     "Agro e animais": ["Bezerro", "Galinha caipira", "Ração", "Muda de planta"],
     "Esporte e lazer": ["Bicicleta", "Chuteira", "Equipamento de pesca", "Violão"],
     "Saúde e bem-estar": ["Massagem", "Atendimento domiciliar", "Produto natural", "Aula de alongamento"],
@@ -9835,14 +9857,13 @@ window.handleQuickSellingPublish = function() {
       openParticipantGate();
       return;
     }
-    var _vaga = state.selectedCategory === "Empregos e vagas";
     var _emp = (document.getElementById("quick-job-company").value || "").trim();
     var _cidade = (document.getElementById("quick-job-city").value || "").trim() || state.selectedCity;
     var _salario = (document.getElementById("quick-job-salary").value || "").trim();
     var _zap = (document.getElementById("quick-job-whatsapp").value || "").trim() ||
       (state.currentParticipant ? state.currentParticipant.whatsapp || "" : "");
     if (!_emp) {
-      showToast(_vaga ? "Informe a empresa ou pessoa que contrata." : "Informe seu nome.", "error");
+      showToast("Informe a empresa ou pessoa que contrata.", "error");
       document.getElementById("quick-job-company").focus();
       return;
     }
@@ -9864,9 +9885,9 @@ window.handleQuickSellingPublish = function() {
     var _charge = window.portalChargePublicationCredits("quick", "Publicação de emprego", _jobId);
     if (!_charge.ok) { window.__portalQuickPosting = false; window.portalOpenBuyCredits(); return; }
     var _specific = {};
-    _specific[_vaga ? "Empresa ou pessoa que contrata" : "Seu nome"] = _emp;
+    _specific["Empresa ou pessoa que contrata"] = _emp;
     _specific["Cidade"] = _cidade;
-    if (_salario) _specific[_vaga ? "Salário (opcional)" : "Salário que procura (opcional)"] = _salario;
+    if (_salario) _specific["Salário (opcional)"] = _salario;
     state.ads.unshift({
       id: _jobId,
       authorId: _authorId,
@@ -9880,9 +9901,7 @@ window.handleQuickSellingPublish = function() {
       reachAuthorized: false,
       category: state.selectedCategory,
       title,
-      description: _vaga
-        ? _emp + " está contratando " + title + " em " + _cidade + "." + (_salario ? " Salário: " + _salario + "." : " Salário a combinar.")
-        : _emp + " procura trabalho de " + title + " em " + _cidade + "." + (_salario ? " Salário que procura: " + _salario + "." : ""),
+      description: _emp + " está contratando " + title + " em " + _cidade + "." + (_salario ? " Salário: " + _salario + "." : " Salário a combinar."),
       priceMode: _salario ? "Salário" : "Salário a combinar",
       price: window.portalJobSalaryNumber(_salario),
       condition: "Não aplicável",
@@ -9911,7 +9930,7 @@ window.handleQuickSellingPublish = function() {
     if (state.currentParticipant && window.syncParticipantRecord) syncParticipantRecord(state.currentParticipant);
     renderCategoriesAndAds();
     window.__portalQuickPosting = false;
-    showToast((_vaga ? "Vaga" : "Procuro emprego") + " publicado grátis em " + _cidade + "!");
+    showToast("Vaga publicada grátis em " + _cidade + "!");
     return;
   }
   if (!quickSellingPhotoDataUrl) {
@@ -10062,7 +10081,7 @@ function renderCategoriesAndAds() {
   renderQuickSellingSuggestions();
   const pillsBox = document.getElementById("categories-pills-container");
   if (pillsBox) {
-    const cityAds = state.ads.filter((a) => a.status === "aprovado" && a.category !== "Alugar imóvel" && !(window.portalIsDiaADiaCategory && window.portalIsDiaADiaCategory(a.category)) && !window.portalIsOwnSectionCategory(a.category) && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a)); /* ALUGAR-IMOVEL-19-12 */
+    const cityAds = state.ads.filter((a) => a.status === "aprovado" && a.category !== "Procuro emprego" && a.category !== "Alugar imóvel" && !(window.portalIsDiaADiaCategory && window.portalIsDiaADiaCategory(a.category)) && !window.portalIsOwnSectionCategory(a.category) && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a)); /* ALUGAR-IMOVEL-19-12 */
     const groups = portalCategoryGroupsWithAll();
     const subcatBtn = (cat) => {
       const count = cityAds.filter((a) => a.category === cat).length;
@@ -10113,7 +10132,6 @@ const CATEGORY_SPECIFIC_FIELDS = {
   "Alimenta\xE7\xE3o e delivery": ["Tipo de comida", "Faz entrega?", "Hor\xE1rio"],
   "Restaurantes e lanchonetes": ["Tipo de comida", "Faz entrega?", "Hor\xE1rio"],
   "Empregos e vagas": ["Empresa ou pessoa que contrata", "Regime", "Experi\xEAncia exigida", "Sal\xE1rio (opcional)", "Jovem aprendiz ou primeiro emprego?"],
-  "Procuro emprego": ["Seu nome", "Experi\xEAncia", "Disponibilidade", "Sal\xE1rio que procura (opcional)"],
   "Agro e animais": ["Tipo/ra\xE7a", "Idade", "Quantidade"],
   "Esporte e lazer": ["Tipo", "Tamanho/medida"],
   "Sa\xFAde e bem-estar": ["Tipo de atendimento", "Hor\xE1rio"],
@@ -10290,7 +10308,7 @@ function renderAdsSection() {
   const specific = (((_e = document.getElementById("filter-ad-specific")) == null ? void 0 : _e.value) || "").trim().toLowerCase();
   let list = state.ads.filter(
     /* TESTAR-DENUNCIA-19-12: vendido sai dos disponiveis e fica no historico do anunciante/admin. */
-    (a) => a.status === "aprovado" && a.category !== "Alugar imóvel" && !(window.portalIsDiaADiaCategory && window.portalIsDiaADiaCategory(a.category)) && !window.portalIsOwnSectionCategory(a.category) && (window.portalIsJobCategory(state.selectedCategory) || !window.portalIsJobCategory(a.category)) && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a) /* EMPREGO-FORA-CLASSIFICADOS-19-12 */
+    (a) => a.status === "aprovado" && a.category !== "Procuro emprego" && a.category !== "Alugar imóvel" && !(window.portalIsDiaADiaCategory && window.portalIsDiaADiaCategory(a.category)) && !window.portalIsOwnSectionCategory(a.category) && (window.portalIsJobCategory(state.selectedCategory) || !window.portalIsJobCategory(a.category)) && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a) /* EMPREGO-FORA-CLASSIFICADOS-19-12 */
   );
   if (state.selectedCategory !== "ALL") list = list.filter((a) => a.category === state.selectedCategory);
   if (priceMode !== "ALL") list = list.filter((a) => a.priceMode === priceMode);
@@ -10321,7 +10339,7 @@ function renderAdsSection() {
               <div class="relative ${isJobAd && !(ad.photos && ad.photos[0]) ? "h-24" : "h-48"} bg-sand-200">
                 ${((_a2 = ad.photos) == null ? void 0 : _a2[0]) ? `<img loading="lazy" decoding="async" src="${escapeHTML(ad.photos[0])}" alt="${escapeHTML(ad.title)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-charcoal-800/40 text-xs font-bold">${isJobAd ? "\u{1F4BC} " + escapeHTML(ad.category) : "Sem imagem"}</div>`}
                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-charcoal-900/85 text-white text-[10px] font-bold">${escapeHTML(ad.category)}</span>
-                ${ad.concludedStatus === "Vendido" ? `<span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold tracking-wide shadow">${isJobAd ? (ad.category === "Procuro emprego" ? "JÁ CONSEGUIU" : "VAGA PREENCHIDA") : "VENDIDO"}</span>` : ""}
+                ${ad.concludedStatus === "Vendido" ? `<span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold tracking-wide shadow">${isJobAd ? "VAGA PREENCHIDA" : "VENDIDO"}</span>` : ""}
               </div>
               <div class="p-4 space-y-2">
                 <div class="flex items-center justify-between gap-2">
@@ -10344,7 +10362,7 @@ function renderAdsSection() {
             </div>
 
             <div class="p-4 pt-0 space-y-3" onclick="event.stopPropagation()">
-              ${ad.concludedStatus ? `<p class="w-full py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-extrabold text-center">${isJobAd ? (ad.category === "Procuro emprego" ? "Já conseguiu — sem contato" : "Vaga preenchida — sem contato") : "Vendido — não está mais disponível"}</p>` /* PRAZOS-19-12 vendido sem contato */ : isJobAd ? `<button type="button" onclick="initiateProtectedAdvertiserContact('${ad.id}')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"><i class="fa-brands fa-whatsapp"></i> ${ad.category === "Procuro emprego" ? "Chamar no WhatsApp" : "Enviar currículo no WhatsApp"}</button>` : `<div class="grid grid-cols-2 gap-2 portal-order-buttons">
+              ${ad.concludedStatus ? `<p class="w-full py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-extrabold text-center">${isJobAd ? "Vaga preenchida — sem contato" : "Vendido — não está mais disponível"}</p>` /* PRAZOS-19-12 vendido sem contato */ : isJobAd ? `<button type="button" onclick="initiateProtectedAdvertiserContact('${ad.id}')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"><i class="fa-brands fa-whatsapp"></i> Enviar currículo no WhatsApp</button>` : `<div class="grid grid-cols-2 gap-2 portal-order-buttons">
                 <button type="button" onclick="portalOrderAd('${ad.id}','pedido')" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">
                   <i class="fa-brands fa-whatsapp"></i><span>Fazer pedido no WhatsApp</span>
                 </button>
@@ -10362,7 +10380,7 @@ function renderAdsSection() {
                 <button type="button" onclick="reportAdContent('${ad.id}')" class="text-[11px] text-red-700 hover:underline font-semibold">
                   <i class="fa-solid fa-flag mr-1"></i>Denunciar publicação
                 </button>
-                ${window.portalPodeApagarAd(ad) ? `${ad.concludedStatus ? "" : `<button type="button" onclick="editMyAd('${ad.id}')" class="text-[11px] text-charcoal-900 font-bold hover:underline"><i class="fa-solid fa-pen mr-1"></i>Editar an\xFAncio</button>`}${ad.concludedStatus ? "" : `<button type="button" onclick="concludeMyAd('${ad.id}', 'Vendido')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>${isJobAd ? (ad.category === "Procuro emprego" ? "Marcar que já conseguiu" : "Marcar vaga preenchida") : "Marcar vendido"}</button>`}` : ""}
+                ${window.portalPodeApagarAd(ad) ? `${ad.concludedStatus ? "" : `<button type="button" onclick="editMyAd('${ad.id}')" class="text-[11px] text-charcoal-900 font-bold hover:underline"><i class="fa-solid fa-pen mr-1"></i>Editar an\xFAncio</button>`}${ad.concludedStatus ? "" : `<button type="button" onclick="concludeMyAd('${ad.id}', 'Vendido')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>${isJobAd ? "Marcar vaga preenchida" : "Marcar vendido"}</button>`}` : ""}
                 </div>
               </div>
 
@@ -12111,7 +12129,7 @@ window.__portalUniversalPublishInner = async function(e) {
     /* EMPREGO-CAMPOS-19-12: salario opcional no lugar do preco,
        sem conservacao e sem foto de produto. */
     const _isJobPub = window.portalIsJobCategory(chosenCat);
-    const _salaryText = _isJobPub ? (specificFields["Sal\xE1rio (opcional)"] || specificFields["Sal\xE1rio que procura (opcional)"] || "") : "";
+    const _salaryText = _isJobPub ? (specificFields["Sal\xE1rio (opcional)"] || "") : "";
     const _pubPriceMode = _isJobPub ? (_salaryText ? "Sal\xE1rio" : "Sal\xE1rio a combinar") : document.getElementById("pub-price-mode").value;
     const _pubPrice = _isJobPub ? window.portalJobSalaryNumber(_salaryText) : (_pubPriceMode === "Preço fixo" ? Number(document.getElementById("pub-price").value || 0) : 0); /* VALOR-SOME-19-12 */
     const _pubCondition = _isJobPub ? "N\xE3o aplic\xE1vel" : document.getElementById("pub-condition").value;
@@ -23999,12 +24017,12 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
 
 <!-- VOLTAR-TOPO-19-12: botao flutuante voltar ao topo -->
 <style>
-#portal-voltar-topo{position:fixed;right:20px;bottom:calc(152px + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:#9C4221;color:#FFF7EA;font-size:12px;font-weight:800;line-height:1;box-shadow:0 10px 24px rgba(60,30,10,.35);cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+#portal-voltar-topo{position:fixed;right:20px;bottom:calc(218px + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:#9C4221;color:#FFF7EA;font-size:12px;font-weight:800;line-height:1;box-shadow:0 10px 24px rgba(60,30,10,.35);cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
 #portal-voltar-topo.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
 #portal-voltar-topo:hover{background:#B34A24}
 #portal-voltar-topo:focus-visible{outline:3px solid #FFCF99;outline-offset:2px}
 html.portal-dark #portal-voltar-topo{background:#C2593F;color:#FFF7EA;border-color:rgba(255,207,153,.6)}
-@media (max-width:640px){#portal-voltar-topo{right:20px;bottom:calc(152px + env(safe-area-inset-bottom,0px));padding:10px 12px}}
+@media (max-width:640px){#portal-voltar-topo{right:20px;bottom:calc(218px + env(safe-area-inset-bottom,0px));padding:10px 12px}}
 @media (prefers-reduced-motion:reduce){#portal-voltar-topo{transition:none;transform:none}}
 </style>
 <button type="button" id="portal-voltar-topo" aria-label="Voltar ao topo da página" title="Voltar ao topo">↑ Voltar ao topo</button>
@@ -24953,6 +24971,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
         }
         porChapeu(wrap, 'logo');
       }
+      porChapeu(document.querySelector('.portal-acoes-flutuantes .portal-link-flutuante'), 'portal');
       porChapeu(document.querySelector('.portal-acoes-flutuantes .portal-whatsapp-flutuante'), 'whatsapp');
       porChapeu(document.querySelector('.portal-acoes-flutuantes .portal-instagram-flutuante'), 'instagram');
     }
@@ -28388,173 +28407,37 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     }
   </style>
 
-  <style id="portal-por-sol-19-12">
-    /* POR-SOL-19-12: sol descendo ate o horizonte na hora real
-       do por do sol da cidade, ceu laranja no entardecer e,
-       depois que ele some, a lua assume o ceu. */
-    html body header.portal-main-header.portal-main-header {
-      --por-sol-laranja: 0;
-    }
-    /* banho laranja do entardecer sobre a foto, mais forte
-       perto do horizonte e na hora do por do sol */
-    html body header.portal-main-header.portal-main-header .portal-sky-shade::after {
-      content: "" !important; position: absolute !important; inset: 0 !important;
-      background: linear-gradient(180deg,
-        rgba(64,52,96,.20) 0%,
-        rgba(217,116,54,.34) 46%,
-        rgba(244,110,40,.62) 78%,
-        rgba(217,84,32,.78) 100%) !important;
-      opacity: var(--por-sol-laranja) !important;
-      mix-blend-mode: soft-light !important;
-      pointer-events: none !important;
-      transition: opacity 2s ease !important;
-    }
-    /* sol descendo devagar, sem pulo, ate encostar no horizonte */
-    html body header.portal-main-header.portal-main-header .portal-sky-fx .fx-sun {
-      transition: opacity 2s ease, left 2s linear, top 2s linear !important;
-    }
-    /* versiculo: caixa largura normal centralizada, sem alargar
-       no tablet; frase nao estica de ponta a ponta */
+  <style id="portal-versiculo-forte-19-12">
+    /* VERSICULO-FORTE-19-12: por do sol desfeito a pedido da
+       Adellia (sol volta ao jeito de antes). Versiculo com
+       letra forte e legivel, caixa largura normal centralizada. */
     html body #versiculo-topo {
       width: min(640px, 92vw) !important;
       max-width: min(640px, 92vw) !important;
       margin-left: auto !important; margin-right: auto !important;
-      box-sizing: border-box !important;
+      box-sizing: border-box !important; opacity: 1 !important;
     }
     html body #versiculo-topo .clay-card {
       width: 100% !important; max-width: 100% !important;
       margin-left: auto !important; margin-right: auto !important;
-      box-sizing: border-box !important;
+      box-sizing: border-box !important; opacity: 1 !important;
+      background: #F5F4EF !important;
+      border: 2px solid #D9A13A !important;
+    }
+    html body #versiculo-topo h2 {
+      color: #A94F36 !important; font-weight: 900 !important;
+      opacity: 1 !important;
     }
     html body #versiculo-topo #versiculo-dia-texto {
-      max-width: 52ch !important;
+      color: #203A55 !important; font-weight: 800 !important;
+      opacity: 1 !important; max-width: 52ch !important;
       margin-left: auto !important; margin-right: auto !important;
     }
+    html body #versiculo-topo #versiculo-dia-ref {
+      color: #315B47 !important; font-weight: 900 !important;
+      opacity: 1 !important;
+    }
   </style>
-  <script id="portal-por-sol-19-12-js">
-  /* POR-SOL-19-12: posicao do sol pela hora real da cidade.
-     Nas ultimas 2 horas antes do por do sol ele desce ate o
-     horizonte (y 80%), o ceu fica laranja, ele some logo
-     depois do horario e a lua real assume. */
-  (function () {
-    if (window.__portalPorSol) return;
-    window.__portalPorSol = true;
-    var header = document.querySelector("header.portal-main-header");
-    if (!header) return;
-    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-    function numero(v) { var n = Number(v); return v == null || isNaN(n) ? null : n; }
-    function cidadeEscolhida() {
-      try {
-        return (window.state && window.state.selectedCity) ||
-          localStorage.getItem("PORTAL_BR367_SELECTED_CITY") ||
-          window.__portalWeatherCity || "Turmalina-MG";
-      } catch (e) { return window.__portalWeatherCity || "Turmalina-MG"; }
-    }
-    function partesSP() {
-      try {
-        if (window.__portalSaoPauloParts) {
-          return window.__portalSaoPauloParts(new Date());
-        }
-      } catch (e) {}
-      var d = new Date();
-      return { minutes: d.getHours() * 60 + d.getMinutes(), date: "" };
-    }
-    function horarioPor(o, cidade, data) {
-      var por = numero(o.sunsetMin);
-      if (por != null) return por;
-      var salvo = window.__portalSunTimes;
-      if (salvo && salvo.city === cidade && (!data || salvo.date === data)) {
-        por = numero(salvo.sunsetMin);
-        if (por != null) return por;
-      }
-      try {
-        var nome = String(cidade).replace(/-MG$/, "").trim();
-        var c = JSON.parse(localStorage.getItem(
-          "PORTAL_WEATHER_V2_" + nome) || "null");
-        if (c && (!data || c.sunDate === data)) {
-          por = numero(c.sunsetMin);
-          if (por != null) return por;
-        }
-      } catch (e) {}
-      return 1110; /* reserva 18:30, so sem dado da cidade */
-    }
-    var ultimo = {};
-    function aplicarVar(nome, valor) {
-      var texto = String(valor);
-      if (ultimo[nome] === texto) return;
-      ultimo[nome] = texto;
-      header.style.setProperty(nome, texto);
-    }
-    function atualizar(opcoes) {
-      var o = opcoes || {};
-      var partes = partesSP();
-      var minutos = numero(o.minutes);
-      if (minutos == null) minutos = partes.minutes;
-      var cidade = o.city || cidadeEscolhida();
-      var por = horarioPor(o, cidade, o.date || partes.date || "");
-      var kind = o.weather || header.getAttribute("data-tempo-realista") ||
-        header.getAttribute("data-weather") || "sem-dados";
-      var faltam = por - minutos; /* >0 antes, <0 depois do por */
-      var fatorTempo = kind === "tempestade" ? 0 : kind === "chuva" ? .08 :
-        kind === "nublado" ? .28 : kind === "parcialmente-nublado" ? .62 :
-        kind === "sol-nuvens" ? .88 : kind === "limpo" ? 1 : .72;
-      var estado, x, y, opacidade, laranja;
-      if (faltam > 150) {
-        estado = "dia"; x = null; y = null; opacidade = null; laranja = 0;
-      } else if (faltam >= 0) {
-        /* descida das ultimas 2h30 ate o horizonte */
-        var d = clamp(1 - faltam / 150, 0, 1);
-        var suave = d * d * (3 - 2 * d);
-        estado = faltam <= 10 ? "no-horizonte" : "descendo";
-        x = 64 + 24 * suave;
-        y = 30 + 50 * suave; /* termina em 80%: encostado nas serras */
-        opacidade = fatorTempo * (0.55 + 0.45 * suave);
-        laranja = clamp(1 - faltam / 95, 0, 1);
-        laranja = laranja * laranja * (3 - 2 * laranja) * .92 * fatorTempo;
-      } else {
-        /* ja se pos: afunda atras das serras e some; lua assume */
-        var depois = -faltam;
-        estado = depois >= 15 ? "noite-lua" : "se-pondo";
-        x = 88; y = 80 + clamp(depois / 20, 0, 1) * 14;
-        opacidade = fatorTempo * clamp(1 - depois / 18, 0, 1);
-        laranja = .92 * fatorTempo * clamp(1 - depois / 32, 0, 1);
-      }
-      aplicarVar("--por-sol-laranja", laranja.toFixed(3));
-      if (x != null) {
-        aplicarVar("--tr-sun-x", x.toFixed(1) + "%");
-        aplicarVar("--tr-sun-y", y.toFixed(1) + "%");
-        aplicarVar("--tr-sun-opacity", opacidade.toFixed(3));
-        aplicarVar("--tr-sun-core", "255,214,150");
-        aplicarVar("--tr-sun-mid", "244,110,40");
-      }
-      header.setAttribute("data-por-sol", estado);
-      header.setAttribute("data-por-sol-horario",
-        String(Math.floor(por / 60)).padStart(2, "0") + ":" +
-        String(por % 60).padStart(2, "0"));
-      if (estado === "noite-lua" && window.portalLuaReal) {
-        try {
-          window.portalLuaReal.atualizar({ sky: "noite", minutes: minutos });
-        } catch (e) {}
-      }
-      return { city: cidade, minutes: minutos, sunsetMin: por,
-        faltamMin: faltam, estado: estado, sunX: x, sunY: y,
-        sunOpacity: opacidade, laranja: laranja, weather: kind };
-    }
-    window.portalPorSol = { atualizar: atualizar };
-    /* roda depois do tempo realista pra posicao do entardecer valer */
-    setTimeout(atualizar, 400);
-    setInterval(function () { if (!document.hidden) atualizar(); }, 10000);
-    document.addEventListener("visibilitychange", function () {
-      if (!document.hidden) atualizar();
-    });
-    try {
-      new MutationObserver(function () { atualizar(); }).observe(header, {
-        attributes: true,
-        attributeFilter: ["data-sky", "data-weather", "data-tempo-realista"]
-      });
-    } catch (e) {}
-  })();
-  </script>
 
   <script id="portal-atualiza-novo-19-12-js">
   /* ATUALIZA-NOVO-19-12: atualizar sempre traz a versao nova,
