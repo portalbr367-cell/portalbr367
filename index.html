@@ -7999,6 +7999,7 @@ window.handleParticipantRegister = async function(e) {
   window.portalRememberSession(user.id, true);
   saveState();
   updateParticipantTopbarUI();
+  if (window.portalLimparCadastro) window.portalLimparCadastro(); /* LIMPA-CADASTRO-19-12 */
   closeModal("participant-auth-modal");
   renderAllPortalSections();
   try { localStorage.removeItem("PORTAL_BR367_REFERRAL"); } catch (e) {}
@@ -12167,6 +12168,10 @@ window.addEventListener("DOMContentLoaded", () => {
       }
       function save() {
         if (restoring) return;
+        if (window.__portalCadastroLimpoAte && Date.now() < window.__portalCadastroLimpoAte) {
+          try { localStorage.removeItem(KEY); } catch (e) {}
+          return;
+        } /* LIMPA-CADASTRO-19-12 */
         try {
           var m = modal();
           var fields = {};
@@ -12603,6 +12608,55 @@ window.addEventListener("DOMContentLoaded", () => {
       }
       var prevRender = renderAdminCentralModule;
       renderAdminCentralModule = function () { prevRender(); adminBox(); };
+    })();
+  </script>
+
+  <script>
+    /* LIMPA-CADASTRO-19-12: depois que cria a conta, os dados nao
+       continuam no formulario: limpa todos os campos do cadastro e
+       apaga o rascunho salvo (atualizar a pagina nao traz de volta).
+       Se der erro no cadastro, nada e limpo: fica preenchido pra
+       pessoa corrigir. */
+    (function () {
+      function apagarRascunhos() {
+        try {
+          var d = JSON.parse(localStorage.getItem("PORTAL_BR367_FORM_DRAFTS_V1") || "{}") || {};
+          Object.keys(d).forEach(function (k) {
+            if (k.indexOf("id:reg-") === 0) delete d[k];
+          });
+          if (Object.keys(d).length)
+            localStorage.setItem("PORTAL_BR367_FORM_DRAFTS_V1", JSON.stringify(d));
+          else localStorage.removeItem("PORTAL_BR367_FORM_DRAFTS_V1");
+        } catch (e) {}
+        try { localStorage.removeItem("PORTAL_BR367_MANTER_LUGAR_V1"); } catch (e) {}
+      }
+      window.portalLimparCadastro = function () {
+        window.__portalCadastroLimpoAte = Date.now() + 4000;
+        var form = document.getElementById("participant-register-form");
+        if (form) {
+          try { form.reset(); } catch (e) {}
+          var fields = form.querySelectorAll("input,select,textarea");
+          for (var i = 0; i < fields.length; i++) {
+            var el = fields[i], type = String(el.type || "").toLowerCase();
+            if (type === "checkbox" || type === "radio") el.checked = false;
+            else if (type !== "hidden") el.value = "";
+          }
+          var city = document.getElementById("reg-city");
+          var want = "";
+          try { want = (typeof state !== "undefined" && state.selectedCity) || ""; } catch (e) {}
+          if (city && want) city.value = want;
+          if (window.portalSetSelectedCities && city && city.value)
+            window.portalSetSelectedCities("reg-service-cities", [city.value]);
+          var fb = document.getElementById("reg-username-feedback");
+          if (fb) fb.textContent = "";
+          ["reg-role", "reg-city"].forEach(function (id) {
+            var el2 = document.getElementById(id);
+            if (el2) el2.dispatchEvent(new Event("change", { bubbles: true }));
+          });
+        }
+        apagarRascunhos();
+        setTimeout(apagarRascunhos, 600);
+      };
     })();
   </script>
 </body>
