@@ -3513,7 +3513,7 @@
           <div>
             <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Avisos da cidade</span>
             <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">📌 Quadro de Avisos — <span class="city-name-label text-terracotta-600">Turmalina-MG</span></h2>
-            <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Aviso da cidade num lugar só. Publicar é grátis e o aviso passa pela análise da administração antes de aparecer. Rio hoje: morador manda foto do dia, vale só hoje, confira a segurança antes de entrar — aviso de morador, não oficial. Fila do caixa: quem tá lá avisa, vale por poucas horas. Aviso de missa ou velório só com autorização da família e análise — sem autorização, não publica. <!-- SURPRESA-19-12 --></p>
+            <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Aviso da cidade num lugar só. Publicar é grátis e o aviso passa pela análise da administração antes de aparecer. Rio hoje: morador manda foto do dia, vale só hoje, confira a segurança antes de entrar — aviso de morador, não oficial. Fila do caixa: quem tá lá avisa, vale por poucas horas. Aviso de missa ou velório só com autorização da família e análise — sem autorização, não publica. Aviso de golpe na cidade também entra aqui, com análise. Documento, chave ou celular achado: não mostre número nem identificação, confira se é da pessoa antes de entregar. Nunca passe sua senha pra ninguém, nem pra quem ensina a usar o banco no celular. <!-- CEM-IDEIAS-19-12 --></p>
           </div>
           <button type="button" onclick="portalOpenDiaForm('aviso')" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow shrink-0">Publicar aviso<span class="portal-pago-selo">Grátis</span></button>
         </div>
@@ -4163,6 +4163,24 @@
     </section>
 
     <!-- ==================== PÁGINAS INSTITUCIONAIS, LGPD & CONTRATOS ==================== -->
+    <!-- CEM-IDEIAS-19-12: contagem do lancamento + conheca a dona -->
+    <section id="conheca-a-dona" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-700 text-white text-xs font-extrabold">BR-367</span>
+          <span id="portal-contagem-lancamento" class="text-sm font-extrabold text-charcoal-900">Lançamento do Portal: 05/01/2027</span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-4 sm:items-start">
+          <div id="portal-dona-foto" class="shrink-0 w-20 h-20 rounded-full bg-terracotta-500 text-white flex items-center justify-center font-display font-extrabold text-2xl" aria-hidden="true">A</div>
+          <div>
+            <h2 class="font-display text-2xl font-extrabold text-charcoal-900">Conheça a dona do Portal</h2>
+            <p class="text-sm sm:text-base text-charcoal-800 mt-2">Sou Adellia Sena, dona do Portal BR-367. Criei o Portal pra juntar as 55 cidades do Vale do Jequitinhonha num lugar só: comércio, serviço, festa, vaga e aviso da sua cidade. Pra ajudar dona de casa, senhor, comerciante e quem trabalha na roça a achar tudo da cidade sem sair de casa.</p>
+            <p class="text-xs text-charcoal-800/70 mt-2">Story de apresentação dela fica fixo aqui quando ela mandar a foto — sem foto inventada.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="institucional-lgpd" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-14">
       <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-6">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -5831,7 +5849,7 @@ function loadState() {
     if (state.legalInfo.brandName === "SENA CONECTA") state.legalInfo.brandName = "PORTAL BR-367";
     if (window.portalNormalizeXpScale) window.portalNormalizeXpScale();
     if (window.portalCreditConfig) window.portalCreditConfig();
-    ["Artesanato de barro do Vale", "Produto da roça", "Lenha, carvão e ração", "Tempero, pimenta e conserva caseira", "Terra, lote e casa na roça (confira o documento)", "Pinga artesanal e licor (só maior de idade)", "Rede e tapete", "Gado, cavalo e galinha", "Doce, rapadura e requeijão", "Bicicleta, celular e eletro usado"].forEach((c) => {
+    ["Artesanato de barro do Vale", "Queijo curado", "Ração a granel", "Brechó infantil", "Gelo pra festa", "Carregador e capinha de celular", "Produto da roça", "Lenha, carvão e ração", "Tempero, pimenta e conserva caseira", "Terra, lote e casa na roça (confira o documento)", "Pinga artesanal e licor (só maior de idade)", "Rede e tapete", "Gado, cavalo e galinha", "Doce, rapadura e requeijão", "Bicicleta, celular e eletro usado"].forEach((c) => {
       if (!state.settings.categories.includes(c)) state.settings.categories.splice(12, 0, c);
     });
     if (window.portalMigrateEventAds) window.portalMigrateEventAds(false); /* EVENTOS-SEPARADO-17-12 */
@@ -8250,7 +8268,7 @@ const PORTAL_CATEGORY_GROUPS = [
   { id: "veiculos", label: "\u{1F697} Ve\xEDculos", categories: ["Motos", "Pe\xE7as e acess\xF3rios", "Ve\xEDculos"] },
   { id: "empregos", label: "\u{1F4BC} Empregos", categories: ["Empregos e vagas", "Procuro emprego"] },
   { id: "servicos", label: "\u{1F6E0}\uFE0F Servi\xE7os e empresas", categories: ["Alimenta\xE7\xE3o e delivery", "Educa\xE7\xE3o e cursos", "Empresas e com\xE9rcios", "Profissionais", "Restaurantes e lanchonetes", "Sa\xFAde e bem-estar", "Servi\xE7os", "Turismo e hospedagem"] },
-  { id: "mais", label: "\u2728 Mais", categories: ["Agro e animais", "Produto da roça", "Lenha, carvão e ração", "Tempero, pimenta e conserva caseira", "Terra, lote e casa na roça (confira o documento)", "Pinga artesanal e licor (só maior de idade)", "Rede e tapete", "Gado, cavalo e galinha", "Doce, rapadura e requeijão", "Bicicleta, celular e eletro usado", "Classificados gerais", "Esporte e lazer", "Ofertas e promo\xE7\xF5es", "Oportunidades"] }
+  { id: "mais", label: "\u2728 Mais", categories: ["Agro e animais", "Queijo curado", "Ração a granel", "Brechó infantil", "Gelo pra festa", "Carregador e capinha de celular", "Produto da roça", "Lenha, carvão e ração", "Tempero, pimenta e conserva caseira", "Terra, lote e casa na roça (confira o documento)", "Pinga artesanal e licor (só maior de idade)", "Rede e tapete", "Gado, cavalo e galinha", "Doce, rapadura e requeijão", "Bicicleta, celular e eletro usado", "Classificados gerais", "Esporte e lazer", "Ofertas e promo\xE7\xF5es", "Oportunidades"] }
 ];
 let activeCategoryTab = "produtos";
 let categoryPanelOpen = true; /* ABRE-FECHA-18-12: clica abre, clica de novo fecha */
@@ -15941,7 +15959,7 @@ window.addEventListener("DOMContentLoaded", () => {
    (ver/editar/aprovar/pausar/recusar/excluir), nenhuma empresa
    ficticia. Credito so pra evento; guia segue o plano pago. */
 (function () {
-  var CATS = ["Construção e reformas", "Pedreiros e serventes", "Eletricistas", "Encanadores", "Pintores", "Mecânicos", "Funilaria e pintura", "Beleza e estética", "Cabeleireiros e barbeiros", "Manicure e pedicure", "Saúde e bem-estar", "Educação e aulas particulares", "Tecnologia e informática", "Contabilidade", "Advocacia", "Transporte e entregas", "Limpeza e conservação", "Jardinagem", "Fotografia e filmagem", "Festas e eventos", "Alimentação", "Lojas e comércio", "Agropecuária", "Serviços rurais", "Babá e cuidador de idoso", "Entregas e motoboy", "Mudança e frete pequeno", "Conserto de celular", "Conserto de geladeira e fogão", "Conserto de bicicleta", "Bolo, salgado e marmita por encomenda", "Costureira e conserto de roupa", "Som e iluminação pra festa", "Aluguel de mesa, cadeira e pula-pula", "Professor particular e reforço escolar", "Manicure, sobrancelha e maquiagem em casa", "Capina, limpeza de lote e poda de árvore", "Vidraceiro", "Quem compra sucata, ferro velho e garrafa", "Aluguel de vestido de festa e fantasia", "Tatuador e piercing (só maior de idade)", "Academia, dança e luta (aula grátis pra conhecer)", "Cerca, curral e serviço na roça", "Veterinário e banho e tosa", "Papelaria, xerox e impressão", "Muda de planta e horta", "Serenata e carro de som pra homenagem", "Diarista e limpeza", "Ajudante de obra", "Arte pra loja (banner, cardápio e rede social)", "Acompanhante de consulta", "Busca de remédio pra idoso", "Aluguel de tenda e freezer pra festa", "Unha, cabelo e sobrancelha a domicílio", "Conserto de eletrodoméstico e ar-condicionado", "Aula de música, violão e teclado", "Convite, lembrancinha e decoração de festa", "Entrega de encomenda pra outra cidade", "Cuida de casa quando a pessoa viaja", "Aluguel de carro e moto por dia", "Horta, cerca elétrica e poço", "Conserto de máquina de costura e motor", "Aula de capoeira, dança e forró", "Bolo de casamento e bem-casado", "Transporte de animal e mudança pra roça", "Lava carro, moto e sofá a domicílio", "Perfume, maquiagem e cosmético por catálogo", "Aluguel de gerador e betoneira", "Toldo, grade e portão", "Conserto de som, TV e videogame", "Aula de inglês, informática e celular pra idoso", "Cesta de café da manhã e presente", "Entrega de gás e água mineral", "Pintura de casa, muro e portão", "Posto de gasolina", "Aula de reforço antes da prova", "Conserto de telhado e calha", "Marmita fitness e caseira por bairro", "Aluguel de salão de festa", "Mudança com ajudante", "Dança e academia — primeira aula grátis", "Planta, muda e vaso", "Sombra e água fresca — lugar pra descansar", "Conta história da cidade em áudio", "Ensina celular pra idoso em casa", "Artesanato direto de quem faz", "Almoço pra obra com entrega", "Empresta ferramenta do bairro", "Outros serviços"]; /* EVENTOS-LISTA-SERVICOS-VISIVEL-19-12: categorias da lista dela */
+  var CATS = ["Construção e reformas", "Pedreiros e serventes", "Eletricistas", "Encanadores", "Pintores", "Mecânicos", "Funilaria e pintura", "Beleza e estética", "Cabeleireiros e barbeiros", "Manicure e pedicure", "Saúde e bem-estar", "Educação e aulas particulares", "Tecnologia e informática", "Contabilidade", "Advocacia", "Transporte e entregas", "Limpeza e conservação", "Jardinagem", "Fotografia e filmagem", "Festas e eventos", "Alimentação", "Lojas e comércio", "Agropecuária", "Serviços rurais", "Babá e cuidador de idoso", "Entregas e motoboy", "Mudança e frete pequeno", "Conserto de celular", "Conserto de geladeira e fogão", "Conserto de bicicleta", "Bolo, salgado e marmita por encomenda", "Costureira e conserto de roupa", "Som e iluminação pra festa", "Aluguel de mesa, cadeira e pula-pula", "Professor particular e reforço escolar", "Manicure, sobrancelha e maquiagem em casa", "Capina, limpeza de lote e poda de árvore", "Vidraceiro", "Quem compra sucata, ferro velho e garrafa", "Aluguel de vestido de festa e fantasia", "Tatuador e piercing (só maior de idade)", "Academia, dança e luta (aula grátis pra conhecer)", "Cerca, curral e serviço na roça", "Veterinário e banho e tosa", "Papelaria, xerox e impressão", "Muda de planta e horta", "Serenata e carro de som pra homenagem", "Diarista e limpeza", "Ajudante de obra", "Arte pra loja (banner, cardápio e rede social)", "Acompanhante de consulta", "Busca de remédio pra idoso", "Aluguel de tenda e freezer pra festa", "Unha, cabelo e sobrancelha a domicílio", "Conserto de eletrodoméstico e ar-condicionado", "Aula de música, violão e teclado", "Convite, lembrancinha e decoração de festa", "Entrega de encomenda pra outra cidade", "Cuida de casa quando a pessoa viaja", "Aluguel de carro e moto por dia", "Horta, cerca elétrica e poço", "Conserto de máquina de costura e motor", "Aula de capoeira, dança e forró", "Bolo de casamento e bem-casado", "Transporte de animal e mudança pra roça", "Lava carro, moto e sofá a domicílio", "Perfume, maquiagem e cosmético por catálogo", "Aluguel de gerador e betoneira", "Toldo, grade e portão", "Conserto de som, TV e videogame", "Aula de inglês, informática e celular pra idoso", "Cesta de café da manhã e presente", "Entrega de gás e água mineral", "Pintura de casa, muro e portão", "Posto de gasolina", "Aula de reforço antes da prova", "Conserto de telhado e calha", "Marmita fitness e caseira por bairro", "Aluguel de salão de festa", "Mudança com ajudante", "Dança e academia — primeira aula grátis", "Planta, muda e vaso", "Sombra e água fresca — lugar pra descansar", "Conta história da cidade em áudio", "Ensina celular pra idoso em casa", "Artesanato direto de quem faz", "Almoço pra obra com entrega", "Empresta ferramenta do bairro", "Marmita no domingo", "Cuidador de idoso à noite", "Babá por hora", "Busca criança na escola (só com autorização da família)", "Reforço de matemática", "Currículo bonito (manda só pra empresa, não fica público)", "Foto pra documento", "Impressão de foto", "Banho e tosa em casa", "Vacina de cachorro — só veterinário", "Aluguel de som pra igreja", "Decoração de casamento", "Bolo de aniversário infantil", "Transporte pra hemodiálise, combinando antes", "Cesta básica montada", "Muda de café", "Horta comunitária", "Compostagem e adubo orgânico", "Coleta de óleo usado", "Quem compra alumínio", "Enxoval bordado", "Aula de crochê", "Tapete de retalho", "Artesanato de palha", "Boneca de barro", "Feira de artesanato online", "Bodas e homenagem de aniversário de casamento", "Cesta romântica", "Floricultura que entrega hoje", "Cabelo pra formatura", "Aluguel de vestido de formatura", "Organiza chá de bebê", "Algodão doce pra festa", "Pipoca pra festa", "Espetinho por encomenda", "Feijoada no sábado", "Galinhada beneficente (só com autorização e análise)", "Bingo da comunidade (só com autorização e análise)", "Leilão beneficente (só com autorização e análise)", "Doação de livro usado", "Biblioteca da comunidade", "Aula de leitura pra adulto", "Ensina banco no celular — nunca peça senha", "Conserto de tela de celular hoje", "Internet e antena na roça", "Instalação de câmera", "Portão eletrônico", "Receita fácil de sábado (receitas da comunidade)", "Filme e desenho pra criança indicado por mãe (só indicação, sem vídeo pirata)", "Almoço de domingo por bairro", "Jogo e brincadeira em família sem gastar", "Foto do fim de semana da cidade (morador manda, com aprovação)", "Outros serviços"] /* CEM-IDEIAS-19-12 */; /* EVENTOS-LISTA-SERVICOS-VISIVEL-19-12: categorias da lista dela */
   window.PORTAL_COMPANY_CATEGORIES = CATS;
   function esc(v) { return escapeHTML(v == null ? "" : v); }
   function me() { return state.currentParticipant; }
@@ -20492,6 +20510,37 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
   /* Resumo do dia atualiza quando os dados chegam */
   setTimeout(function () { try { if (window.renderAdsSection) renderAdsSection(); } catch (e) {} }, 2000);
   setInterval(juntarAjuda, 60000);
+})();
+</script>
+<script>
+/* CEM-IDEIAS-19-12: contagem pro lancamento 05/01/2027 e foto da dona
+   somente se ja existir no perfil CEO; nunca inventa foto. */
+(function () {
+  function cemIdeias() {
+    var alvo = new Date("2027-01-05T00:00:00-03:00");
+    var hoje = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
+    var dias = Math.ceil((alvo - new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())) / 86400000);
+    var el = document.getElementById("portal-contagem-lancamento");
+    if (el) el.textContent = dias > 1 ? ("Faltam " + dias + " dias pro lançamento do Portal — 05/01/2027")
+      : dias === 1 ? "Falta 1 dia pro lançamento do Portal — 05/01/2027"
+      : dias === 0 ? "Hoje é o lançamento do Portal BR-367!"
+      : "Portal BR-367 lançado em 05/01/2027";
+    try {
+      var ceo = (window.state && state.participants || []).find(function (p) { return p && p.isCEO; });
+      var foto = ceo && (ceo.avatarUrl || ceo.photoUrl || "");
+      var caixa = document.getElementById("portal-dona-foto");
+      if (caixa && foto) {
+        caixa.innerHTML = "";
+        var img = document.createElement("img");
+        img.src = foto; img.alt = "Adellia Sena, dona do Portal BR-367";
+        img.className = "w-20 h-20 rounded-full object-cover";
+        caixa.appendChild(img); caixa.classList.remove("bg-terracotta-500");
+      }
+    } catch (e) { /* sem foto no perfil: fica a letra, sem inventar */ }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", cemIdeias);
+  else cemIdeias();
+  setTimeout(cemIdeias, 2500);
 })();
 </script>
 </body>
