@@ -7323,7 +7323,12 @@ window.renewMyAd = function(id) {
     return;
   }
   const days = Number(ad.duration) > 0 ? Number(ad.duration) : 30;
+  const _renCost = window.portalPublicationCost ? window.portalPublicationCost("anuncio") : 1;
+  if (!confirm("Renovar este an\xFAncio por mais " + days + " dias? Custa " + _renCost + " cr\xE9dito(s).")) return;
+  const _renCharge = window.portalChargePublicationCredits("anuncio", "Renova\xE7\xE3o: " + ad.title, "renovar-" + ad.id + "-" + Date.now());
+  if (!_renCharge.ok) { if (window.portalOpenBuyCredits) window.portalOpenBuyCredits(); return; }
   ad.expiresAt = Math.max(Date.now(), adExpiresAt(ad)) + days * 864e5;
+  if (window.portalAdHistory) window.portalAdHistory(ad, "Renovado por mais " + days + " dias");
   ad.renewedAt = Date.now();
   ad.paused = false;
   saveState();
@@ -7376,18 +7381,18 @@ function renderAdsSection() {
                   <span class="font-display font-extrabold text-lg text-terracotta-600">${escapeHTML(priceText)}</span>
                   <span class="px-2 py-0.5 rounded-md bg-sand-100 text-charcoal-800 text-[10px] font-bold">${escapeHTML(ad.priceMode)}</span>
                 </div>
-                <h3 class="font-display font-bold text-base text-charcoal-900">${escapeHTML(ad.title)}</h3>
-                <p class="text-xs text-charcoal-800/80">${escapeHTML(ad.description)}</p>
+                <h3 class="font-display font-bold text-base text-charcoal-900 break-words leading-snug">${escapeHTML(ad.title)}</h3>
+                <p class="text-xs text-charcoal-800/80 break-words leading-relaxed">${escapeHTML(ad.description)}</p>
                 <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
                   ${ad.condition && ad.condition !== "N\xE3o aplic\xE1vel" ? `<span class="px-2 py-0.5 rounded bg-sand-100">${escapeHTML(ad.condition)}</span>` : ""}
                   ${ad.specificFields && Object.keys(ad.specificFields).length ? Object.entries(ad.specificFields).map(([k, v]) => `<span class="px-2 py-0.5 rounded bg-sand-100">${escapeHTML(k)}: ${escapeHTML(v)}</span>`).join("") : ad.specificInfo ? `<span class="px-2 py-0.5 rounded bg-sand-100">${escapeHTML(ad.specificInfo)}</span>` : ""}
                   ${adExpiryLabel(ad) ? `<span class="px-2 py-0.5 rounded bg-sand-100">\u23F3 ${escapeHTML(adExpiryLabel(ad))}</span>` : ""}
                 </div>
-                <div class="pt-2 border-t border-sand-100 flex items-center justify-between text-[11px]">
+                <div class="pt-2 border-t border-sand-100 flex flex-col items-start gap-1 text-[11px]">
                   <button type="button" onclick="event.stopPropagation(); openPublicProfileModal('${ad.authorId}')" class="font-bold text-charcoal-900 hover:text-terracotta-600">
                     <span class="inline-flex items-center gap-1.5">${window.portalAuthorAvatarHTML(ad, "w-7 h-7 text-[10px]")}${escapeHTML(ad.authorName)}</span>
                   </button>
-                  <span class="text-charcoal-800/60">${escapeHTML(window.portalReachLabel(ad))}${window.portalAdNeighborhood && window.portalAdNeighborhood(ad) ? " • " + escapeHTML(window.portalAdNeighborhood(ad)) : ""}</span>
+                  <span class="text-charcoal-800/60 break-words">Origem: ${escapeHTML(window.portalReachLabel(ad))}${window.portalAdNeighborhood && window.portalAdNeighborhood(ad) ? " • " + escapeHTML(window.portalAdNeighborhood(ad)) : ""}</span>
                 </div>
               </div>
             </div>
@@ -7408,7 +7413,7 @@ function renderAdsSection() {
                     <i class="fa-solid fa-share-nodes mr-1"></i>Compartilhar
                   </button>
                 <button type="button" onclick="reportAdContent('${ad.id}')" class="text-[11px] text-red-700 hover:underline font-semibold">
-                  <i class="fa-solid fa-flag mr-1"></i>Denunciar
+                  <i class="fa-solid fa-flag mr-1"></i>Denunciar publicação
                 </button>
                 ${state.isAdmin || ((_b2 = state.currentParticipant) == null ? void 0 : _b2.id) === ad.authorId ? `<button type="button" onclick="deleteMyAd('${ad.id}')" class="text-[11px] text-red-700 font-bold hover:underline"><i class="fa-solid fa-trash mr-1"></i>Apagar publica\xE7\xE3o</button>` : ""}
                 </div>
@@ -7420,7 +7425,7 @@ function renderAdsSection() {
       var _a3;
       return `
                     <div class="flex items-start justify-between gap-2 bg-white p-1.5 rounded-lg border border-sand-200">
-                      <div class="flex items-center gap-2">${window.portalAuthorAvatarHTML(c, "w-7 h-7 text-[10px]")}<span><strong>${escapeHTML(c.authorName)}:</strong> ${escapeHTML(c.text)}</span></div>
+                      <div class="flex items-center gap-2">${window.portalAuthorAvatarHTML(c, "w-7 h-7 text-[10px]")}<span class="break-words min-w-0"><strong>${escapeHTML(c.authorName)}:</strong> ${escapeHTML(c.text)}</span></div>
                       <div class="flex items-center gap-1.5 shrink-0">
                         <button type="button" onclick="reportComment('${ad.id}', '${c.id}')" class="text-[10px] text-amber-700 hover:underline">Denunciar</button>
                         ${state.isAdmin || ((_a3 = state.currentParticipant) == null ? void 0 : _a3.id) === c.authorId ? `<button type="button" onclick="deleteAdComment('${ad.id}', '${c.id}')" class="text-[10px] text-red-700 font-bold hover:underline">Remover</button>` : ""}
@@ -7487,6 +7492,8 @@ window.portalOpenSharedAdFromUrl = function() {
   }, 500);
 };
 window.deleteMyAd = function(adId) {
+  const _adG = state.ads.find((a) => a.id === adId);
+  if (!_adG || !(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === _adG.authorId))) { showToast("S\xF3 o dono do an\xFAncio ou a administra\xE7\xE3o pode fazer isso.", "error"); return; }
   if (!confirm("Apagar esta publica\xE7\xE3o?")) return;
   deleteAdFromSupabase(adId);
   state.ads = state.ads.filter((a) => a.id !== adId);
@@ -7561,52 +7568,31 @@ window.submitAdComment = function(e, adId) {
   });
   e.target.elements.commentText.value = "";
   saveState();
+  if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
   renderAdsSection();
   pushNotification("Coment\xE1rio", `Novo coment\xE1rio em "${ad.title}"`, text, ad.authorId);
   showToast("Coment\xE1rio publicado!");
 };
 window.reportComment = function(adId, commentId) {
-  var _a;
-  const ad = state.ads.find((a) => a.id === adId);
-  const cmt = (_a = ad == null ? void 0 : ad.comments) == null ? void 0 : _a.find((c) => c.id === commentId);
-  if (!cmt) return;
-  state.reports.unshift({
-    id: "rep-" + Date.now(),
-    targetType: "Coment\xE1rio",
-    targetId: commentId,
-    adId,
-    city: ad.city,
-    title: `Coment\xE1rio denunciado: "${cmt.text}"`,
-    status: "pendente",
-    createdAt: Date.now()
-  });
-  saveState();
-  if (window.syncPortalItem) syncPortalItem("denuncia", state.reports[0]);
-  showToast("Coment\xE1rio denunciado para modera\xE7\xE3o.");
+  if (window.portalOpenReport) window.portalOpenReport("Coment\xE1rio", adId, commentId);
 };
 window.deleteAdComment = function(adId, commentId) {
   const ad = state.ads.find((a) => a.id === adId);
   if (!ad) return;
+  const cmt = (ad.comments || []).find((c) => c.id === commentId);
+  if (!cmt) return;
+  if (!(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === cmt.authorId))) {
+    showToast("S\xF3 quem escreveu o coment\xE1rio ou a administra\xE7\xE3o pode remover.", "error");
+    return;
+  }
   ad.comments = (ad.comments || []).filter((c) => c.id !== commentId);
   saveState();
+  if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
   renderAdsSection();
   if (state.isAdmin) renderAdminCentralModule();
 };
 window.reportAdContent = function(adId) {
-  const ad = state.ads.find((a) => a.id === adId);
-  if (!ad) return;
-  state.reports.unshift({
-    id: "rep-" + Date.now(),
-    targetType: "An\xFAncio",
-    targetId: ad.id,
-    city: ad.city,
-    title: `An\xFAncio denunciado: "${ad.title}"`,
-    status: "pendente",
-    createdAt: Date.now()
-  });
-  saveState();
-  if (window.syncPortalItem) syncPortalItem("denuncia", state.reports[0]);
-  showToast("Den\xFAncia enviada para modera\xE7\xE3o.");
+  if (window.portalOpenReport) window.portalOpenReport("An\xFAncio", adId, "");
 };
 function isPlaceOpenNow(openStr, closeStr) {
   if (!openStr || !closeStr || !openStr.includes(":") || !closeStr.includes(":")) return true;
@@ -8351,8 +8337,8 @@ window.switchParticipantTab = function(tab) {
           </div>
         `;
   } else if (tab === "anuncios") {
-    const activeAds = myAds.filter((a) => !a.concludedStatus);
-    const historyAds = myAds.filter((a) => Boolean(a.concludedStatus));
+    const activeAds = myAds.filter((a) => !a.concludedStatus && !isAdExpired(a));
+    const historyAds = myAds.filter((a) => Boolean(a.concludedStatus) || isAdExpired(a));
     body.innerHTML = `
           <div class="space-y-4">
             <div>
@@ -8367,12 +8353,12 @@ window.switchParticipantTab = function(tab) {
               <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <strong>${escapeHTML(ad.title)}</strong> <span class="text-[10px] uppercase text-terracotta-600 font-bold">[${escapeHTML(ad.status)}]</span>
-                  <span class="block text-[11px] text-charcoal-800/70">${escapeHTML(ad.city)} \u2022 ${escapeHTML(ad.category)} \u2022 ${Number(ad.views || 0)} visualiza\xE7\xF5es${ad.paused ? " \u2022 Pausado" : ""}${adExpiryLabel(ad) ? " \u2022 " + escapeHTML(adExpiryLabel(ad)) : ""}</span>
+                  <span class="block text-[11px] text-charcoal-800/70">${escapeHTML(ad.city)} \u2022 ${escapeHTML(ad.category)} \u2022 ${Number(ad.views || 0)} visualiza\xE7\xF5es${ad.paused ? " \u2022 Pausado" : ""}${adExpiryLabel(ad) ? " \u2022 " + escapeHTML(adExpiryLabel(ad)) : ""}${window.portalAdExpiringSoon && window.portalAdExpiringSoon(ad) ? " \u2022 \u26A0\uFE0F perto de vencer: renove pra n\xE3o sair do ar" : ""}</span>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
                   <button type="button" onclick="editMyAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-sand-300 font-bold">Editar</button>
                   <button type="button" onclick="togglePauseMyAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-sand-300 font-bold">${ad.paused ? "Reativar" : "Pausar"}</button>
-                  <button type="button" onclick="renewMyAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-terracotta-500 text-white font-bold">Renovar</button>
+                  <button type="button" onclick="renewMyAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-terracotta-500 text-white font-bold">Renovar (${window.portalPublicationCost("anuncio")} créd.)</button>
                   <button type="button" onclick="boostMyAdWithCredits('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-ochre-500/20 text-ochre-600 font-bold">Impulsionar (${window.portalPublicationCost("boost")} cr\xE9d.)</button>
                   <select onchange="concludeMyAd('${ad.id}', this.value)" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">
                     <option value="">Concluir como...</option>
@@ -8424,7 +8410,7 @@ window.switchParticipantTab = function(tab) {
               ${historyAds.map((ad) => `
                 <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex justify-between mb-1.5">
                   <strong>${escapeHTML(ad.title)}</strong>
-                  <span class="font-bold text-emerald-800">${escapeHTML(ad.concludedStatus)}</span>
+                  <span class="font-bold text-emerald-800">${escapeHTML(ad.concludedStatus || "Vencido")}</span>
                 </div>
               `).join("") || `<p class="text-charcoal-800/60">Sem hist\xF3rico de conclu\xEDdos.</p>`}
             </div>
@@ -8627,6 +8613,7 @@ window.saveParticipantAccountConfig = async function(e) {
 window.togglePauseMyAd = function(id) {
   const ad = state.ads.find((a) => a.id === id);
   if (!ad) return;
+  if (!(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId))) { showToast("S\xF3 o dono do an\xFAncio ou a administra\xE7\xE3o pode fazer isso.", "error"); return; }
   ad.paused = !ad.paused;
   saveState();
   syncAdToSupabase(ad);
@@ -8637,7 +8624,9 @@ window.concludeMyAd = function(id, val) {
   if (!val) return;
   const ad = state.ads.find((a) => a.id === id);
   if (!ad) return;
+  if (!(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId))) { showToast("S\xF3 o dono do an\xFAncio ou a administra\xE7\xE3o pode fazer isso.", "error"); return; }
   ad.concludedStatus = val;
+  if (window.portalAdHistory) window.portalAdHistory(ad, "Conclu\xEDdo como " + val);
   saveState();
   syncAdToSupabase(ad);
   switchParticipantTab("anuncios");
@@ -8663,6 +8652,8 @@ window.sendVoluntaryContribution = function(amount) {
   openWhatsAppWithSubject(`Outro assunto. Contribui\xE7\xE3o volunt\xE1ria de R$ ${amount},00 ao PORTAL BR-367.`);
 };
 window.deleteMyAd = function(id) {
+  const _adG = state.ads.find((a) => a.id === id);
+  if (!_adG || !(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === _adG.authorId))) { showToast("S\xF3 o dono do an\xFAncio ou a administra\xE7\xE3o pode fazer isso.", "error"); return; }
   if (!confirm("Apagar esta publica\xE7\xE3o?")) return;
   deleteAdFromSupabase(id);
   state.ads = state.ads.filter((a) => a.id !== id);
@@ -8675,6 +8666,7 @@ window.boostMyAdWithCredits = function(id) {
   const p = state.currentParticipant;
   const ad = state.ads.find((a) => a.id === id);
   if (!p || !ad) return;
+  if (!state.isAdmin && p.id !== ad.authorId) { showToast("S\xF3 o dono do an\xFAncio pode impulsionar.", "error"); return; }
   if (ad.boosted) { showToast("Este anúncio já está impulsionado."); return; }
   const boostId = "bst-" + Date.now();
   const charge = window.portalChargePublicationCredits("boost", `Impulsionamento: ${ad.title}`, boostId);
@@ -9035,6 +9027,10 @@ window.__portalUniversalPublishInner = async function(e) {
     }
     return;
   }
+  if (type === "anuncio" && !editingExisting) {
+    const _dup = state.ads.find((a) => a.authorId === authorId && !a.concludedStatus && !isAdExpired(a) && normalizeSearchText(a.title) === normalizeSearchText(title));
+    if (_dup) { showToast("Voc\xEA j\xE1 tem um an\xFAncio ativo com esse t\xEDtulo. Edite o que j\xE1 existe em Minhas Publica\xE7\xF5es.", "error"); return; }
+  }
   let charge = { ok: true, exempt: true, cost: 0 };
   if (!editingExisting && !editingEvent) {
     charge = window.portalChargePublicationCredits(type, "Publicação: " + title, type + "-" + Date.now() + "-" + authorId);
@@ -9063,6 +9059,7 @@ window.__portalUniversalPublishInner = async function(e) {
         updatedAt: Date.now()
       });
       if (photos.length) existing.photos = photos;
+      if (window.portalAdHistory) window.portalAdHistory(existing, "Editado");
       if (!existing.expiresAt) existing.expiresAt = adExpiresAt(existing);
       if (state.currentParticipant) awardLegitimateXP(state.currentParticipant, state.settings.xpRules.legitimateUpdate, "Atualização legítima");
       syncAdToSupabase(existing);
@@ -9099,6 +9096,9 @@ window.__portalUniversalPublishInner = async function(e) {
       likes: [],
       comments: [],
       status: initialStatus,
+      creditsPaid: charge.cost || 0,
+      paymentStatus: charge.exempt ? "isento" : "pago",
+      history: [{ at: Date.now(), action: "Publicado", by: authorName }],
       createdAt: Date.now()
     });
     syncAdToSupabase(state.ads[0]);
@@ -9754,11 +9754,12 @@ function renderAdminCentralModule() {
             <div class="p-3.5 rounded-2xl bg-white border border-sand-300 flex items-center justify-between gap-2">
               <div>
                 <strong>${escapeHTML(r.targetType)}</strong> \u2022 ${escapeHTML(r.city)} \u2022 <span class="uppercase text-[10px] font-bold">${escapeHTML(r.status)}</span>
-                <p class="text-[11px]">${escapeHTML(r.title)}</p>
+                <p class="text-[11px]">${escapeHTML(r.title)}${r.reason ? " \u2022 Motivo: " + escapeHTML(r.reason) : ""}${r.reporterName ? " \u2022 Denunciado por " + escapeHTML(r.reporterName) : ""}</p>
               </div>
               <div class="flex gap-1.5">
+                <button type="button" onclick="adminRemoveReportedContent('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-600 text-white font-bold">Remover conteúdo</button>
                 <button type="button" onclick="adminResolveReport('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Aprovar/Manter</button>
-                <button type="button" onclick="adminDeleteReport('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-600 text-white font-bold">Excluir</button>
+                <button type="button" onclick="adminDeleteReport('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-sand-100 border border-sand-300 font-bold">Excluir denúncia</button>
               </div>
             </div>
           `).join("") || `<p class="text-charcoal-800/70">Nenhuma den\xFAncia pendente.</p>`}</div>
@@ -9795,20 +9796,42 @@ function renderAdminCentralModule() {
           `).join("")}
         `;
   } else if (mod === "anuncios") {
+    /* CLASSIFICADOS-AJUSTES-19-12: busca por cidade/categoria/
+       titulo/anunciante e filtro de situacao no admin. */
+    const _q = String(window.__admAdQ || "").trim().toLowerCase();
+    const _sit = String(window.__admAdSit || "todos");
+    const _adsAdm = state.ads.filter((a) => {
+      if (_q && ![a.title, a.city, a.category, a.authorName].join(" ").toLowerCase().includes(_q)) return false;
+      if (_sit === "ativos") return a.status === "aprovado" && !a.concludedStatus && !a.paused && !isAdExpired(a);
+      if (_sit === "vencidos") return isAdExpired(a) || Boolean(a.concludedStatus);
+      if (_sit === "pendentes") return a.status !== "aprovado" && a.status !== "rejeitado";
+      if (_sit === "pagos") return a.paymentStatus === "pago" || Number(a.creditsPaid || 0) > 0;
+      return true;
+    });
     ws.innerHTML = `
-          <h3 class="font-display font-extrabold text-lg">An\xFAncios (${state.ads.length})</h3><p class="text-[11px] font-bold text-red-800">Motivo de recusa: foto de rosto/selfie na postagem — só produto, serviço ou negócio. Foto da pessoa é só no perfil.</p>
-          <div class="space-y-2.5">${state.ads.map((a) => `
+          <h3 class="font-display font-extrabold text-lg">An\xFAncios (${_adsAdm.length} de ${state.ads.length})</h3><p class="text-[11px] font-bold text-red-800">Motivo de recusa: foto de rosto/selfie na postagem — só produto, serviço ou negócio. Foto da pessoa é só no perfil.</p>
+          <div class="flex flex-wrap gap-2 my-3">
+            <input type="text" id="adm-ad-busca" value="${escapeHTML(window.__admAdQ || "")}" placeholder="Buscar por cidade, categoria, título ou anunciante" class="flex-1 min-w-[200px] px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs" />
+            <select id="adm-ad-sit" class="px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs font-bold">
+              ${[["todos", "Todos"], ["ativos", "Ativos"], ["vencidos", "Vencidos/encerrados"], ["pendentes", "Pendentes"], ["pagos", "Pagos"]].map(([v, l]) => `<option value="${v}"${_sit === v ? " selected" : ""}>${l}</option>`).join("")}
+            </select>
+            <button type="button" onclick="window.__admAdQ=document.getElementById('adm-ad-busca').value;window.__admAdSit=document.getElementById('adm-ad-sit').value;renderAdminCentralModule()" class="px-3.5 py-2 rounded-xl bg-terracotta-500 text-white text-xs font-bold">Buscar</button>
+          </div>
+          <div class="space-y-2.5">${_adsAdm.map((a) => `
             <div class="p-3.5 rounded-2xl bg-white border border-sand-300 flex flex-wrap items-center justify-between gap-2">
-              <div>
+              <div class="min-w-0">
                 <strong>${escapeHTML(a.title)}</strong> \u2022 ${escapeHTML(a.city)} \u2022 ${escapeHTML(a.category)} \u2022 <span class="uppercase font-bold text-terracotta-600">${escapeHTML(a.status)}</span>
+                <p class="text-[11px] text-charcoal-800/75">Anunciante: ${escapeHTML(a.authorName || "")}${adExpiryLabel(a) ? " \u2022 " + escapeHTML(adExpiryLabel(a)) : ""}${a.concludedStatus ? " \u2022 " + escapeHTML(a.concludedStatus) : ""}${a.paused ? " \u2022 Pausado" : ""} \u2022 ${a.paymentStatus === "pago" || Number(a.creditsPaid || 0) > 0 ? "Pago (" + Number(a.creditsPaid || 0) + " créd.)" : a.status === "aprovado" ? "Isento/plano" : "Pendente"}</p>
+                ${(a.history || []).length ? `<p class="text-[10px] text-charcoal-800/60">Histórico: ${(a.history || []).slice(-3).map((h) => escapeHTML(h.action) + " (" + new Date(h.at).toLocaleDateString("pt-BR") + ")").join(" \u2022 ")}</p>` : ""}
               </div>
-              <div class="flex gap-1.5">
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="editMyAd('${a.id}')" class="px-2.5 py-1.5 rounded-lg bg-sand-100 border border-sand-300 font-bold">Editar</button>
                 <button type="button" onclick="adminSetAdStatus('${a.id}', 'aprovado')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Aprovar</button>
                 <button type="button" onclick="adminSetAdStatus('${a.id}', 'rejeitado')" class="px-2.5 py-1.5 rounded-lg bg-amber-600 text-white font-bold">Recusar</button>
                 <button type="button" onclick="adminDeleteAd('${a.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-600 text-white font-bold">Excluir</button>
               </div>
             </div>
-          `).join("") || `<p class="text-charcoal-800/70">Nenhum an\xFAncio.</p>`}</div>
+          `).join("") || `<p class="text-charcoal-800/70">Nenhum an\xFAncio nessa busca.</p>`}</div>
         `;
   } else if (mod === "stories") {
     ws.innerHTML = `
@@ -10005,6 +10028,7 @@ window.adminSetAdStatus = function(id, status) {
   const a = state.ads.find((x) => x.id === id);
   if (!a) return;
   a.status = status;
+  if (window.portalAdHistory) window.portalAdHistory(a, "Administra\xE7\xE3o: " + status);
   if (window.syncAdToSupabase) syncAdToSupabase(a);
   saveState();
   renderCategoriesAndAds();
@@ -13550,5 +13574,119 @@ window.addEventListener("DOMContentLoaded", () => {
   setTimeout(conferirSessao, 1500);
 })();
 </script>
+
+  <script>
+    /* CLASSIFICADOS-AJUSTES-19-12: denuncia com motivo, sem
+       repetir, nao apaga sozinho; historico e aviso de
+       vencimento; admin remove o conteudo denunciado. */
+    (function () {
+      var MOTIVOS = ["Foto inadequada", "Produto proibido", "Golpe ou fraude",
+        "Informação falsa", "Conteúdo ofensivo", "Outro motivo"];
+      var pendente = null;
+      function reporter() {
+        try {
+          if (typeof state !== "undefined" && state.currentParticipant) {
+            var p = state.currentParticipant;
+            return { id: p.id, name: ((p.firstName || "") + " " + (p.lastName || "")).trim() || p.commercialName || "" };
+          }
+        } catch (e) {}
+        var id = localStorage.getItem("portalbr367_guest_id");
+        if (!id) { id = "guest-" + Date.now(); localStorage.setItem("portalbr367_guest_id", id); }
+        return { id: id, name: "Visitante" };
+      }
+      window.portalAdHistory = function (ad, action) {
+        if (!ad) return;
+        if (!Array.isArray(ad.history)) ad.history = [];
+        var by = "";
+        try { by = state.isAdmin ? "Administração" : (state.currentParticipant ? ((state.currentParticipant.firstName || "") + " " + (state.currentParticipant.lastName || "")).trim() : ""); } catch (e) {}
+        ad.history.push({ at: Date.now(), action: action, by: by });
+        if (ad.history.length > 30) ad.history = ad.history.slice(-30);
+      };
+      window.portalAdExpiringSoon = function (ad) {
+        try {
+          var exp = adExpiresAt(ad);
+          if (!exp) return false;
+          var left = exp - Date.now();
+          return left > 0 && left <= 3 * 864e5;
+        } catch (e) { return false; }
+      };
+      window.portalOpenReport = function (targetType, adId, commentId) {
+        var ad = (state.ads || []).find(function (a) { return a.id === adId; });
+        if (!ad) return;
+        pendente = { targetType: targetType, adId: adId, commentId: commentId || "" };
+        var old = document.getElementById("portal-report-modal");
+        if (old) old.remove();
+        var box = document.createElement("div");
+        box.id = "portal-report-modal";
+        box.setAttribute("role", "dialog");
+        box.className = "fixed inset-0 z-[95] bg-charcoal-900/70 flex items-center justify-center p-4";
+        box.innerHTML = '<div class="bg-white w-full max-w-sm rounded-3xl border border-sand-300 shadow-2xl p-5 space-y-3">'
+          + '<h3 class="font-display font-extrabold text-base text-charcoal-900">Denunciar ' + (targetType === "Comentário" ? "comentário" : "publicação") + '</h3>'
+          + '<p class="text-xs text-charcoal-800/80">Qual é o problema? A denúncia vai pra administração analisar. Nada é apagado sozinho.</p>'
+          + MOTIVOS.map(function (m) {
+              return '<button type="button" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-sand-50 border border-sand-300 text-sm font-bold" onclick="portalSubmitReport(\'' + m + '\')">' + m + '</button>';
+            }).join("")
+          + '<button type="button" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand-300 text-sm font-bold" onclick="document.getElementById(\'portal-report-modal\').remove()">Cancelar</button>'
+          + '</div>';
+        document.body.appendChild(box);
+      };
+      window.portalSubmitReport = function (reason) {
+        var modal = document.getElementById("portal-report-modal");
+        if (modal) modal.remove();
+        if (!pendente) return;
+        var ad = (state.ads || []).find(function (a) { return a.id === pendente.adId; });
+        if (!ad) { pendente = null; return; }
+        var rep = reporter();
+        var targetId = pendente.targetType === "Comentário" ? pendente.commentId : ad.id;
+        var jaTem = (state.reports || []).some(function (r) {
+          return r.status === "pendente" && r.targetType === pendente.targetType
+            && String(r.targetId) === String(targetId) && r.reporterId === rep.id;
+        });
+        if (jaTem) { showToast("Você já denunciou isso. A administração vai analisar."); pendente = null; return; }
+        var cmt = pendente.commentId ? (ad.comments || []).find(function (c) { return c.id === pendente.commentId; }) : null;
+        state.reports.unshift({
+          id: "rep-" + Date.now(),
+          targetType: pendente.targetType,
+          targetId: targetId,
+          adId: ad.id,
+          city: ad.city,
+          reason: reason,
+          reporterId: rep.id,
+          reporterName: rep.name,
+          title: pendente.targetType === "Comentário"
+            ? 'Comentário denunciado: "' + (cmt ? cmt.text : "") + '"'
+            : 'Anúncio denunciado: "' + ad.title + '"',
+          status: "pendente",
+          createdAt: Date.now()
+        });
+        saveState();
+        if (window.syncPortalItem) syncPortalItem("denuncia", state.reports[0]);
+        showToast("Denúncia enviada para a administração analisar.");
+        pendente = null;
+      };
+      window.adminRemoveReportedContent = function (reportId) {
+        if (!state.isAdmin) return;
+        var r = (state.reports || []).find(function (x) { return x.id === reportId; });
+        if (!r) return;
+        if (!confirm("Remover o conteúdo denunciado?")) return;
+        if (r.targetType === "Comentário") {
+          var ad = (state.ads || []).find(function (a) { return a.id === (r.adId || r.targetId); })
+            || (state.ads || []).find(function (a) { return (a.comments || []).some(function (c) { return c.id === r.targetId; }); });
+          if (ad) {
+            ad.comments = (ad.comments || []).filter(function (c) { return c.id !== r.targetId; });
+            if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+          }
+        } else {
+          state.ads = (state.ads || []).filter(function (a) { return a.id !== r.targetId; });
+          if (typeof deleteAdFromSupabase === "function") deleteAdFromSupabase(r.targetId);
+        }
+        r.status = "resolvido";
+        saveState();
+        if (typeof renderCategoriesAndAds === "function") renderCategoriesAndAds();
+        if (typeof renderAdminCentralModule === "function") renderAdminCentralModule();
+        showToast("Conteúdo removido.");
+      };
+    })();
+  </script>
 </body>
 </html>
