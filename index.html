@@ -20135,7 +20135,7 @@ window.addEventListener("DOMContentLoaded", () => {
                ["lugar", "Lugar da foto ou da história", "text"]] },
     sinoCidade: { cat: "Sino da cidade", badge: "🔔 Sino da cidade", grupo: "cidade", sino: true, semFoto: true, zapOpt: true,
       titulo: "Tocar o sino da cidade", botao: "Administração/guardião: tocar o sino", done: "Encerrado", doneBtn: "Encerrar aviso",
-      nota: "Aviso importante só pra quem segue esta cidade E marcou o sininho. Quem não segue ou não marcou não recebe nada.",
+      nota: "O sino da cidade é o aviso importante da cidade: falta de água, falta de luz, estrada fechada ou festa chegando. Só recebe quem segue esta cidade e marcou o sininho. Quem não segue ou não marcou não recebe nada.",
       fields: [["validade", "Vale até quando? *", "date"]] },
     filaCidade: { cat: "Fila e atendimento da cidade", badge: "🎫 Atendimento da cidade", grupo: "cidade", empresaAdmin: true, semFoto: true,
       titulo: "Cadastrar atendimento", botao: "Responsável: cadastrar atendimento", done: "Encerrado", doneBtn: "Encerrar",
@@ -20352,7 +20352,7 @@ window.addEventListener("DOMContentLoaded", () => {
     ["comer", "🍽️ Comer e sair", "Onde comer, receita do dia e receita com voz."],
     ["servicos", "🛠️ Serviços e empresas", "Empresa, prestador, táxi, socorro e quem faz por você."],
     ["emprego", "💼 Emprego", "Vaga grátis. Currículo só direto no WhatsApp da empresa."],
-    ["cidade", "🏘️ Cidade e avisos", "Sino da cidade, ônibus, tempo e banco de horas."],
+    ["cidade", "🏘️ Cidade e avisos", "Sino da cidade (aviso de falta de água/luz, estrada e festa), ônibus, tempo e banco de horas."],
     ["festas", "🎉 Festas e esporte", "Agenda, jogo da cidade, caravana e contagem pra festa."],
     ["conheca", "📍 Conheça sua cidade", "Lugares, foto antiga, memória, mural da saudade e mapa do Vale."],
     ["conta", "👤 Minha conta", "Ranking, prêmio, valores, ajuda e suas escolhas."]
@@ -21199,7 +21199,7 @@ window.addEventListener("DOMContentLoaded", () => {
     muralSaudade: "Nenhum recado de saudade pra <strong>{cidade}</strong> ainda.",
     bancoHoras: "Ninguém entrou no banco de horas de <strong>{cidade}</strong> ainda.",
     memoriaCidade: "Nenhuma memória aprovada de <strong>{cidade}</strong> ainda.",
-    sinoCidade: "O sino de <strong>{cidade}</strong> não tocou agora.",
+    sinoCidade: "O sino de <strong>{cidade}</strong> não tocou agora. Quando tiver aviso importante — falta de água, falta de luz, estrada ou festa — aparece aqui. Só recebe quem segue a cidade e marcou o sininho.",
     filaCidade: "Nenhum atendimento cadastrado em <strong>{cidade}</strong> agora."
   };
   function renderPendentes() {
@@ -21290,7 +21290,7 @@ window.addEventListener("DOMContentLoaded", () => {
       + '<button type="button" onclick="portalTestarNotificacao()" class="px-3 py-2 rounded-xl bg-emerald-700 text-white text-[11px] font-bold">🔔 Testar notificação</button></div>'
       + '<p class="text-[11px] text-charcoal-800/70">Testar notificação manda um aviso na tela deste aparelho, se o navegador permitir. Só pra quem tem cadastro, segue e marcou o sininho. O aviso automático no WhatsApp ainda está em preparação.</p>'
       + '<p id="portal-teste-notificacao-status" class="text-[11px] font-bold text-charcoal-800/80"></p>'
-      + [["oferta", "Oferta do dia"], ["vaga", "Vaga de emprego nova"], ["festa", "Festa e evento da cidade"], ["sino", "Sino da cidade (aviso importante)"], ["cafe", "☕ Pausa pro café (de tarde)"]]
+      + [["oferta", "Oferta do dia"], ["vaga", "Vaga de emprego nova"], ["festa", "Festa e evento da cidade"], ["sino", "Sino da cidade — aviso de falta de água/luz, estrada e festa (só quem segue a cidade e marcou o sininho)"], ["cafe", "☕ Pausa pro café (de tarde)"]]
         .map(function (t) {
           return '<label class="flex items-center gap-2.5 cursor-pointer text-xs font-bold">'
             + '<input autocomplete="off" type="checkbox" id="boca-alert-' + t[0] + '" ' + (tipos.indexOf(t[0]) >= 0 ? "checked" : "")
