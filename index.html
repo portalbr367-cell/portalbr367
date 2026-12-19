@@ -2620,6 +2620,20 @@
       }
     }
   </style>
+  <style id="portal-botoes-pedido-19-12">
+    /* BOTOES-PEDIDO-19-12: pedido e disponibilidade organizados,
+       mesma altura, texto inteiro sem apertar/cortar. */
+    .portal-order-buttons { align-items: stretch; }
+    .portal-order-buttons > button {
+      min-height: 3rem; height: 100%; width: 100%;
+      padding: .625rem .75rem;
+      display: flex; align-items: center; justify-content: center;
+      gap: .375rem; text-align: center; line-height: 1.25;
+      white-space: normal; overflow-wrap: break-word;
+    }
+    .portal-order-buttons > button > i { flex: 0 0 auto; font-size: 1rem; }
+    .portal-order-buttons > button > span { min-width: 0; }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
@@ -4429,9 +4443,9 @@
       <div class="relative z-20 p-4 bg-gradient-to-t from-black/90 to-transparent text-white space-y-3">
         <p id="story-viewer-caption" class="text-xs font-medium"></p>
         <div id="story-reaction-bar" class="flex items-center gap-1.5 flex-wrap"></div>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="portalOrderStory('pedido')" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold"><i class="fa-brands fa-whatsapp mr-1"></i>Fazer pedido</button>
-          <button type="button" onclick="portalOrderStory('disponivel')" class="py-2.5 rounded-xl bg-white/15 border border-white/40 text-white text-xs font-extrabold">Esse item está disponível?</button>
+        <div class="grid grid-cols-2 gap-2 portal-order-buttons">
+          <button type="button" onclick="portalOrderStory('pedido')" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold"><i class="fa-brands fa-whatsapp"></i><span>Fazer pedido</span></button>
+          <button type="button" onclick="portalOrderStory('disponivel')" class="rounded-xl bg-white/15 border border-white/40 text-white text-xs font-extrabold"><span>Esse item está disponível?</span></button>
         </div>
         <div class="flex items-center justify-between text-xs">
           <span id="story-viewer-views" class="px-2.5 py-1 rounded-full bg-white/15 text-amber-200 font-extrabold"><i class="fa-solid fa-eye mr-1"></i>0 visualizações</span>
@@ -7398,11 +7412,11 @@ function renderAdsSection() {
             </div>
 
             <div class="p-4 pt-0 space-y-3" onclick="event.stopPropagation()">
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="portalOrderAd('${ad.id}','pedido')" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition flex items-center justify-center gap-1.5">
+              <div class="grid grid-cols-2 gap-2 portal-order-buttons">
+                <button type="button" onclick="portalOrderAd('${ad.id}','pedido')" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">
                   <i class="fa-brands fa-whatsapp"></i><span>Fazer pedido</span>
                 </button>
-                <button type="button" onclick="portalOrderAd('${ad.id}','disponivel')" class="py-2.5 rounded-xl bg-white border-2 border-emerald-600 text-emerald-700 text-xs font-extrabold transition">Esse item está disponível?</button>
+                <button type="button" onclick="portalOrderAd('${ad.id}','disponivel')" class="rounded-xl bg-white border-2 border-emerald-600 text-emerald-700 text-xs font-extrabold transition"><span>Esse item está disponível?</span></button>
               </div>
               ${/emprego|vaga|trabalho/i.test(ad.category + " " + ad.title) ? `<button type="button" onclick="initiateProtectedAdvertiserContact('${ad.id}')" class="w-full py-2.5 rounded-xl bg-charcoal-900 text-white text-xs font-bold">\u{1F4C4} Enviar seu curr\xEDculo</button>` : ""}
 
