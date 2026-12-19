@@ -1,4 +1,4 @@
-/* Portal BR-367 - service worker v7
+/* Portal BR-367 - service worker v8
    ATUALIZACAO-AUTOMATICA-19-12: quem entra ja esta na versao
    nova. Navegacao busca a pagina nova sem cache; se a rede
    demorar e abrir a copia salva, quando a nova chegar e for
@@ -6,7 +6,7 @@
    Sem internet abre a ultima copia salva. Login, dados e
    pagamento: sempre rede, nunca cache. Cadastro e cidade
    ficam no aparelho (aqui so cache de pagina e apagado). */
-const CACHE = "portal-br367-v7";
+const CACHE = "portal-br367-v8";
 const CORE = ["/", "/og-image.jpg", "/apple-touch-icon.png", "/bolo-fuba.jpg",
   "/receita-mandioca.jpg", "/receita-angu.jpg", "/receita-feijao-tropeiro.jpg",
   "/receita-canjiquinha.jpg", "/receita-biscoito.jpg", "/receita-frango-quiabo.jpg"];

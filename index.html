@@ -4655,7 +4655,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <div class="portal-search-pill bg-sand-50 border border-sand-200 rounded-2xl p-2.5 sm:p-3 flex flex-col md:flex-row items-stretch md:items-center gap-2.5">
           <div class="flex-1 flex items-center gap-2 bg-white border border-sand-300 text-charcoal-900 rounded-xl px-3.5 py-2.5">
             <i class="fa-solid fa-magnifying-glass text-terracotta-500"></i>
-            <input type="text" id="hero-search-input" value="" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="syncHeroSearch(this.value)" onkeydown="if(event.key==='Enter')goSearch()" placeholder="Buscar produto, empresa, bairro, festa ou serviço na cidade..." class="w-full text-xs sm:text-sm font-medium bg-transparent focus:outline-none" />
+            <input type="text" id="hero-search-input" value="" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="syncHeroSearch(this.value)" onkeydown="if(event.key==='Enter')goSearch()" placeholder="Buscar produto, empresa, bairro, festa ou serviço na cidade..." class="w-full text-xs sm:text-sm font-medium bg-transparent focus:outline-none"  readonly />
           </div>
           <button type="button" onclick="goSearch()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-extrabold">Pesquisar</button>
         </div>
@@ -4724,7 +4724,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           </div>
           <button type="button" id="quadro-publicar-btn" onclick="portalOpenDiaForm('aviso')" class="hidden px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow shrink-0">Publicar aviso</button>
         </div>
-        <input type="text" id="dia-search-aviso" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar aviso..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+        <input type="text" id="dia-search-aviso" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar aviso..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
         <div id="dia-grid-aviso" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
     </section>
@@ -4812,7 +4812,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <button type="button" onclick="portalOpenDiaForm('indicacao')" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow shrink-0">Indicar série, filme ou desenho<span class="portal-pago-selo">Grátis</span></button>
         </div>
         <div class="flex flex-wrap gap-2">
-          <input type="text" id="dia-search-indicacao" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar série, filme ou desenho..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+          <input type="text" id="dia-search-indicacao" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar série, filme ou desenho..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
           <select autocomplete="off" id="dia-filter-indicacao" onchange="portalRenderDiaADia()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs font-semibold" aria-label="Tipo de indicação"><option value="ALL">Série, filme e desenho</option><option value="serie">Só série</option><option value="filme">Só filme</option><option value="desenho">Só desenho</option></select>
         </div>
         <div id="dia-grid-indicacao" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -4932,7 +4932,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <button type="button" onclick="resetCategoryFilters()" class="text-[11px] font-bold text-terracotta-600 hover:underline">Limpar filtros</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
-            <input type="text" id="filter-ad-search" value="" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="renderAdsSection()" placeholder="Buscar título ou descrição..." class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+            <input type="text" id="filter-ad-search" value="" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="renderAdsSection()" placeholder="Buscar título ou descrição..." class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl"  readonly />
             <select autocomplete="off" id="filter-ad-price-mode" onchange="renderAdsSection()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
               <option value="ALL">Qualquer Modalidade de Preço</option>
               <option value="Preço fixo">Preço fixo</option>
@@ -4976,7 +4976,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <button type="button" onclick="portalOpenDiaForm('oferta')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Supermercado ou loja: publicar oferta<span class="portal-pago-selo">Grátis</span></button>
           </div>
           <p class="text-xs text-charcoal-800/75">Oferta de supermercado, mercado e loja, com preço. Vale 24 horas da publicação ou até acabar o estoque: o dono marca que acabou e ela sai na hora.</p>
-          <input type="text" id="dia-search-oferta" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar oferta, produto ou mercado..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+          <input type="text" id="dia-search-oferta" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar oferta, produto ou mercado..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
           <div id="dia-grid-oferta" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </div>
 
@@ -4987,7 +4987,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           </div>
           <p class="text-xs text-charcoal-800/75">Achou ou perdeu documento, chave, celular ou animal? Publique aqui. Não entregue nada sem conferir que é mesmo da pessoa.</p>
           <div class="flex flex-wrap gap-2">
-            <input type="text" id="dia-search-achei" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar o que achou ou perdeu..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+            <input type="text" id="dia-search-achei" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar o que achou ou perdeu..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
             <select autocomplete="off" id="dia-filter-achei" onchange="portalRenderDiaADia()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs font-semibold" aria-label="Achei ou perdi">
               <option value="ALL">Achei e perdi</option><option value="achei">Só achei</option><option value="perdi">Só perdi</option>
             </select>
@@ -5002,7 +5002,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           </div>
           <p class="text-xs text-charcoal-800/75">A carona é combinada direto com a pessoa pelo WhatsApp. Confira quem é, o carro e o valor antes de ir. O Portal só mostra o aviso.</p>
           <div class="flex flex-wrap gap-2">
-            <input type="text" id="dia-search-carona" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar cidade de saída ou de chegada..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+            <input type="text" id="dia-search-carona" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar cidade de saída ou de chegada..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
             <select autocomplete="off" id="dia-filter-carona-destino" onchange="portalRenderDiaADia()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs font-semibold" aria-label="Cidade para onde vai a carona"><option value="ALL">Vai para: todas as cidades</option></select>
           </div>
           <div id="dia-grid-carona" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -5024,7 +5024,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           </div>
           <p class="text-xs text-charcoal-800/75">Horário informado pela empresa. Confirme o horário com a empresa antes de ir para o ponto.</p>
           <div class="flex flex-wrap gap-2">
-            <input type="text" id="dia-search-onibus" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar cidade de saída ou de chegada..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+            <input type="text" id="dia-search-onibus" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar cidade de saída ou de chegada..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
             <select autocomplete="off" id="dia-filter-onibus-destino" onchange="portalRenderDiaADia()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs font-semibold" aria-label="Cidade para onde vai o ônibus"><option value="ALL">Vai para: todas as cidades</option></select>
           </div>
           <div id="dia-grid-onibus" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -5037,7 +5037,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <button type="button" onclick="portalOpenDiaForm('doacao')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Quero doar um item<span class="portal-pago-selo">Grátis</span></button>
           </div>
           <p class="text-xs text-charcoal-800/75">Roupa, móvel, comida e outras coisas pra quem precisa. Aqui é só doação de item, sem pedir dinheiro.</p>
-          <input type="text" id="dia-search-doacao" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar doação..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+          <input type="text" id="dia-search-doacao" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar doação..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
           <div id="dia-grid-doacao" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </div>
 
@@ -5049,7 +5049,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           </div>
           <p class="text-xs text-charcoal-800/75">Perdi meu bicho, achei um bicho ou adoção de cachorro e gato. Adoção é sem venda de animal.</p>
           <div class="flex flex-wrap gap-2">
-            <input type="text" id="dia-search-bicho" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar bicho..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+            <input type="text" id="dia-search-bicho" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar bicho..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
             <select autocomplete="off" id="dia-filter-bicho" onchange="portalRenderDiaADia()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs font-semibold" aria-label="Tipo de aviso de bicho">
               <option value="ALL">Todos</option><option value="perdi">Perdi meu bicho</option><option value="achei">Achei um bicho</option><option value="adocao">Adoção</option>
             </select>
@@ -5064,7 +5064,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <button type="button" onclick="portalOpenDiaForm('curso')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Publicar curso grátis<span class="portal-pago-selo">Grátis</span></button>
           </div>
           <p class="text-xs text-charcoal-800/75">Aula e curso grátis na cidade ou pela internet. Se for pago, não entra aqui.</p>
-          <input type="text" id="dia-search-curso" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar curso ou aula..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+          <input type="text" id="dia-search-curso" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar curso ou aula..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
           <div id="dia-grid-curso" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </div>
 
@@ -5075,7 +5075,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <button type="button" onclick="portalOpenDiaForm('igreja')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Cadastrar igreja<span class="portal-pago-selo">Grátis</span></button>
           </div>
           <p class="text-xs text-charcoal-800/75">Horário de missa e culto informado pela própria igreja. Todas as religiões são bem-vindas aqui.</p>
-          <input type="text" id="dia-search-igreja" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar igreja..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+          <input type="text" id="dia-search-igreja" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar igreja..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
           <div id="dia-grid-igreja" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </div>
 
@@ -5087,7 +5087,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           </div>
           <p class="text-xs text-charcoal-800/75">Jogo do bairro, campeonato e quadra livre na cidade. Depois da data, sai sozinho daqui.</p>
           <div class="flex flex-wrap gap-2">
-            <input type="text" id="dia-search-esporte" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar time, jogo ou quadra..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+            <input type="text" id="dia-search-esporte" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar time, jogo ou quadra..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
             <select autocomplete="off" id="dia-filter-esporte" onchange="portalRenderDiaADia()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs font-semibold" aria-label="Tipo de esporte">
               <option value="ALL">Todos</option><option value="jogo">Jogo do bairro</option><option value="campeonato">Campeonato</option><option value="quadra">Quadra livre</option>
             </select>
@@ -5125,7 +5125,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <button type="button" onclick="portalOpenRentalForm()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow shrink-0"><i class="fa-solid fa-plus mr-1.5"></i>Anunciar aluguel<span class="portal-pago-selo">Grátis</span></button>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          <input type="text" id="rent-filter-search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderRentals()" placeholder="Buscar imóvel..." class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+          <input type="text" id="rent-filter-search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderRentals()" placeholder="Buscar imóvel..." class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl"  readonly />
           <select autocomplete="off" id="rent-filter-city" onchange="portalRenderRentals()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold" aria-label="Filtrar aluguel por cidade"><option value="ATUAL">Cidade: a selecionada</option></select>
           <input type="text" id="rent-filter-neighborhood" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderRentals()" placeholder="Filtrar por bairro ou comunidade..." class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
           <select autocomplete="off" id="rent-filter-type" onchange="portalRenderRentals()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold" aria-label="Tipo de imóvel">
@@ -5303,7 +5303,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         </div>
         <!-- SERVICOS-EMPRESAS-19-12 -->
         <div id="company-toolbar" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <input type="text" id="company-filter-search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="renderDirectorySection()" placeholder="Buscar empresa, serviço ou profissional..." class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+          <input type="text" id="company-filter-search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="renderDirectorySection()" placeholder="Buscar empresa, serviço ou profissional..." class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl"  readonly />
           <select autocomplete="off" id="company-filter-category" onchange="renderDirectorySection()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold" aria-label="Categoria de serviço ou empresa"><option value="ALL">Categoria: todas</option></select>
           <button type="button" onclick="portalOpenCompanyForm()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold transition shadow">Cadastrar minha empresa ou serviço</button>
           <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold cursor-pointer"><input autocomplete="off" type="checkbox" id="company-free-today-only" onchange="renderDirectorySection()" class="rounded text-emerald-600" /><span>🟢 Livre hoje — quem marcou que está livre hoje</span></label> <!-- IDEIAS-19-12 -->
@@ -6240,7 +6240,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <div><span class="font-bold text-charcoal-800 block mb-1">Autoriza aparecer em outras cidades onde atende? *</span><label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="comp-reach" value="sim" onchange="portalCompanyReachSync()" /> Sim</label><label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="radio" name="comp-reach" value="nao" checked onchange="portalCompanyReachSync()" /> Não, só na minha cidade</label></div>
         <div><span class="font-bold text-charcoal-800 block mb-1">Como atende? (pode marcar mais de um)</span><label class="inline-flex items-center gap-1.5 mr-3"><input autocomplete="off" type="checkbox" class="comp-attendance" value="presencial" /> Presencial</label><label class="inline-flex items-center gap-1.5 mr-3"><input autocomplete="off" type="checkbox" class="comp-attendance" value="online" /> Online</label><label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="checkbox" class="comp-attendance" value="domicilio" /> Em domicílio</label></div>
         <div><label class="font-bold text-charcoal-800 block mb-1">Onde atende?</label><select autocomplete="off" id="comp-scope" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="cidade">Somente na minha cidade</option><option value="outras">Em outras cidades (marcar abaixo)</option><option value="vale">Todo o Vale do Jequitinhonha</option><option value="brasil">Todo o Brasil</option></select></div>
-        <div id="comp-cities-wrap" class="hidden space-y-2"><label class="font-bold text-charcoal-800 block">Cidades onde atende (pode marcar várias)</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="comp-cities-search" placeholder="Buscar cidade..." oninput="portalCompanyCitiesFilter(this.value)" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /><div id="comp-cities" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-48 overflow-y-auto bg-sand-50 border border-sand-300 rounded-xl p-3"></div></div>
+        <div id="comp-cities-wrap" class="hidden space-y-2"><label class="font-bold text-charcoal-800 block">Cidades onde atende (pode marcar várias)</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="comp-cities-search" placeholder="Buscar cidade..." oninput="portalCompanyCitiesFilter(this.value)" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"  readonly /><div id="comp-cities" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-48 overflow-y-auto bg-sand-50 border border-sand-300 rounded-xl p-3"></div></div>
         <p class="font-extrabold text-charcoal-900 text-sm">3. Logo, capa e galeria</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div><label class="font-bold text-charcoal-800 block mb-1">Logo ou foto do perfil</label><input autocomplete="off" type="file" id="comp-logo" accept="image/*" onchange="portalCompanyPhotoPreview(this,'comp-logo-preview')" class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" /><div id="comp-logo-preview" class="hidden flex flex-wrap gap-2 mt-2"></div></div>
@@ -6842,7 +6842,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
             </select>
           </div>
           <div>
-            <input type="text" id="admin-global-search" name="portal-busca-admin" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="renderAdminCentralModule()" placeholder="Buscar participante, cidade, WhatsApp..." class="w-full px-3 py-2 rounded-xl bg-charcoal-900 border border-white/15 text-white placeholder:text-sand-400" />
+            <input type="text" id="admin-global-search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="renderAdminCentralModule()" placeholder="Buscar participante, cidade, WhatsApp..." class="w-full px-3 py-2 rounded-xl bg-charcoal-900 border border-white/15 text-white placeholder:text-sand-400"  readonly />
           </div>
         </div>
       </div>
@@ -12689,7 +12689,7 @@ function renderAdminCentralModule() {
     ws.innerHTML = `
           <h3 class="font-display font-extrabold text-lg">An\xFAncios (${_adsAdm.length} de ${state.ads.length})</h3><p class="text-[11px] font-bold text-red-800">Motivo de recusa: foto de rosto/selfie na postagem — só produto, serviço ou negócio. Foto da pessoa é só no perfil.</p>
           <div class="flex flex-wrap gap-2 my-3">
-            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="adm-ad-busca" value="${escapeHTML(window.__admAdQ || "")}" placeholder="Buscar por cidade, categoria, título ou anunciante" class="flex-1 min-w-[200px] px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs" />
+            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="adm-ad-busca" value="${escapeHTML(window.__admAdQ || "")}" placeholder="Buscar por cidade, categoria, título ou anunciante" class="flex-1 min-w-[200px] px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
             <select autocomplete="off" id="adm-ad-sit" class="px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs font-bold">
               ${[["todos", "Todos"], ["ativos", "Ativos"], ["vencidos", "Vencidos/encerrados"], ["pendentes", "Pendentes"], ["pagos", "Pagos"]].map(([v, l]) => `<option value="${v}"${_sit === v ? " selected" : ""}>${l}</option>`).join("")}
             </select>
@@ -13767,7 +13767,7 @@ window.addEventListener("DOMContentLoaded", () => {
             window.portalRecarregarNovaVersao();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js?v=7", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=8", { updateViaCache: "none" })
             .then(function (reg) {
               function buscarNova() { reg.update().catch(function () {}); }
               if (reg.waiting && navigator.serviceWorker.controller)
@@ -24119,7 +24119,7 @@ section.py-6:has(> div > div.grid > div.col-span-full:only-child){padding-top:10
       : '<p class="text-xs sm:text-sm text-charcoal-800/85">Nada na vitrine de ' + esc(state.selectedCity) + " agora. Quando alguém publicar, aparece aqui, o mais novo primeiro.</p>";
     return '<p class="text-xs sm:text-sm text-charcoal-800/85">Publicações mais recentes primeiro em <strong>'
       + esc(state.selectedCity) + '</strong>, cada uma com o relógio de quanto falta pra vencer. É a mesma publicação dos classificados, sem duplicar.</p>'
-      + '<input id="portal-vitrine-busca" type="search" placeholder="Procurar na vitrine..." value="' + esc(busca) + '" oninput="portalRenderVitrine(true)" class="w-full px-4 py-3 bg-white border border-sand-300 rounded-2xl text-sm" />'
+      + '<input id="portal-vitrine-busca" type="search" placeholder="Procurar na vitrine..." value="' + esc(busca) + '" oninput="portalRenderVitrine(true)" class="w-full px-4 py-3 bg-white border border-sand-300 rounded-2xl text-sm"  readonly />'
       + '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">' + lista + "</div>"
       + regrasHTML();
   }
@@ -25717,6 +25717,166 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     setTimeout(pilulaClima, ms);
   });
   window.portalIgualExemploLimparBusca = limpar;
+})();
+</script>
+
+
+  <style id="portal-diarista-some-19-12">
+    /* DIARISTA-SOME-19-12
+       1) busca nasce escondida ate limpar: valor restaurado
+          pelo navegador nunca aparece na tela;
+       2) boa tarde sem sombra/halo, letra limpa;
+       3) seguidores um do lado do outro, mesma linha;
+       4) sino amarelo igual print exemplo. */
+    html:not(.portal-busca-pronta) #hero-search-input,
+    html:not(.portal-busca-pronta) #filter-ad-search,
+    html:not(.portal-busca-pronta) #company-filter-search,
+    html:not(.portal-busca-pronta) #rent-filter-search,
+    html:not(.portal-busca-pronta) #portal-vitrine-busca {
+      visibility: hidden !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-header-text #portal-clock {
+      text-shadow: none !important;
+      filter: none !important;
+      -webkit-text-stroke: 0 !important;
+      color: #FFFFFF !important;
+      font-weight: 700 !important;
+      white-space: nowrap !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name,
+    html body header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name .city-hero-label {
+      font-family: "Plus Jakarta Sans", Inter, system-ui, Arial, sans-serif !important;
+      font-weight: 800 !important;
+      letter-spacing: -.01em !important;
+      color: #FFFFFF !important;
+      white-space: nowrap !important;
+      text-transform: uppercase !important;
+      text-shadow: none !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name::before {
+      content: "📍 " !important;
+      font-size: .72em !important;
+      vertical-align: .08em !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-followers-top {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      column-gap: .45rem !important;
+      row-gap: .45rem !important;
+      max-width: 100% !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-followers-top .portal-followers-pill {
+      display: inline-flex !important;
+      align-items: center !important;
+      flex: 0 1 auto !important;
+      white-space: nowrap !important;
+      font-size: 11.5px !important;
+      line-height: 1.25 !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-followers-top .portal-bell-top-btn {
+      width: 44px !important; height: 44px !important;
+      min-width: 44px !important; min-height: 44px !important;
+      border-radius: 12px !important;
+      background: linear-gradient(180deg, #FFC93C 0%, #F5A623 100%) !important;
+      background-color: #F5A623 !important;
+      border: 1px solid rgba(146,90,0,.35) !important;
+      color: #5C3A00 !important;
+      box-shadow: 0 3px 10px rgba(146,90,0,.28) !important;
+      filter: none !important;
+      opacity: 1 !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-followers-top .portal-bell-top-btn.is-muted,
+    html body header.portal-main-header.portal-main-header .portal-followers-top .portal-bell-top-btn[aria-pressed="false"] {
+      background: linear-gradient(180deg, #FFC93C 0%, #F5A623 100%) !important;
+      background-color: #F5A623 !important;
+      color: #5C3A00 !important;
+      opacity: 1 !important;
+      filter: none !important;
+    }
+  </style>
+
+<script id="portal-diarista-some-19-12-js">
+(function () {
+  "use strict";
+  /* Busca forte: campo nasce readonly, sem name, escondido ate
+     limpar; so libera ao tocar. Restauracao do navegador
+     (diarista) e apagada antes de mostrar e nas voltas. */
+  var SEL = "#hero-search-input,#filter-ad-search,#company-filter-search," +
+    "#rent-filter-search,#portal-vitrine-busca,#adm-ad-busca," +
+    "input[id^='dia-search-'],input[placeholder^='Buscar']";
+  var digitou = new WeakSet();
+  var limpando = false;
+
+  function campos() {
+    return Array.prototype.slice.call(document.querySelectorAll(SEL));
+  }
+  function limparUm(el, forcar) {
+    if (!el) return;
+    if (!forcar && digitou.has(el)) return;
+    if (el.value) {
+      limpando = true;
+      el.value = "";
+      try { el.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
+      limpando = false;
+    }
+  }
+  function travar(el) {
+    el.removeAttribute("name");
+    el.setAttribute("autocomplete", "off");
+    el.setAttribute("autocorrect", "off");
+    el.setAttribute("autocapitalize", "none");
+    el.setAttribute("spellcheck", "false");
+    el.setAttribute("data-lpignore", "true");
+    el.setAttribute("data-form-type", "other");
+    el.readOnly = true;
+    el.dataset.portalBuscaLimpa = "1";
+  }
+  function liberar(el) {
+    if (!digitou.has(el)) limparUm(el, true);
+    el.readOnly = false;
+  }
+  function preparar(el) {
+    if (el.dataset.portalBuscaPreparada) return;
+    el.dataset.portalBuscaPreparada = "1";
+    travar(el);
+    limparUm(el, true);
+    ["pointerdown", "touchstart", "mousedown", "click", "focus"].forEach(function (ev) {
+      el.addEventListener(ev, function () { liberar(el); }, true);
+    });
+    el.addEventListener("input", function () {
+      if (!limpando && el.value) digitou.add(el);
+    });
+    el.addEventListener("blur", function () {
+      if (!el.value) { digitou.delete(el); travar(el); }
+    });
+  }
+  function limparTudo(forcar) {
+    campos().forEach(function (el) {
+      preparar(el);
+      if (forcar) { digitou.delete(el); travar(el); }
+      limparUm(el, forcar);
+    });
+    document.documentElement.classList.add("portal-busca-pronta");
+  }
+  limparTudo(true);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { limparTudo(true); });
+  }
+  window.addEventListener("load", function () { limparTudo(false); });
+  window.addEventListener("pageshow", function () { limparTudo(true); });
+  window.addEventListener("focus", function () { limparTudo(false); });
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) limparTudo(false);
+  });
+  /* restauracao atrasada do navegador: vigia os primeiros 6s,
+     sem apagar o que ela digitar com a pagina aberta */
+  var vigia = setInterval(function () { limparTudo(false); }, 200);
+  setTimeout(function () { clearInterval(vigia); }, 6000);
+  [0, 60, 250, 700, 1500, 3000].forEach(function (ms) {
+    setTimeout(function () { limparTudo(false); }, ms);
+  });
+  window.portalLimparBuscaForte = function () { limparTudo(true); };
 })();
 </script>
 
