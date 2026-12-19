@@ -3733,7 +3733,7 @@
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Nome de usuário (@) *</label>
               <input type="text" id="reg-username" required autocomplete="username" placeholder="@seunome" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
-              <p class="text-[11px] text-charcoal-800/70 mt-1">Exclusivo, fica vinculado à sua conta e serve pra entrar. Letras, números, ponto ou underline.</p>
+              <p class="text-[11px] text-charcoal-800/70 mt-1">Exclusivo, fica vinculado à sua conta e serve pra entrar. Pode usar letras, números, ponto, underline e traço, sem espaço e sem começar ou terminar com pontuação. Ex.: @maria.silva</p>
             </div>
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">CPF (opcional)</label>
@@ -3770,6 +3770,7 @@
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Senha Segura *</label>
               <input type="password" id="reg-password" required minlength="8" autocomplete="new-password" placeholder="Mínimo 8 caracteres, com letra e número" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+              <button type="button" onclick="portalSuggestStrongPassword()" class="mt-1.5 text-[11px] font-bold text-terracotta-600 underline">Sugerir senha forte</button><span class="text-[11px] text-charcoal-800/70"> (opcional, só se quiser)</span>
             </div>
           </div>
 
@@ -7704,7 +7705,10 @@ window.deleteMyAccount = async function() {
 
 /* USUARIO-UNICO-17-12 / ORIGEM-ALCANCE-17-12 */
 window.portalNormalizeUsername=function(v){return String(v||"").trim().replace(/^@+/,"").toLowerCase();};
-window.portalValidUsername=function(v){return /^[a-z0-9][a-z0-9._]{2,29}$/.test(window.portalNormalizeUsername(v));};
+/* USUARIO-PONTUACAO-19-12 */
+window.portalValidUsername=function(v){var u=window.portalNormalizeUsername(v);return u.length>=3&&u.length<=30&&/^[a-z0-9][a-z0-9._-]*[a-z0-9]$/.test(u)&&!/[._-]{2}/.test(u);};
+window.portalValidPersonName=function(v){var s=String(v||"").trim().replace(/\s+/g," ");return s.length>=2&&/^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ '’][A-Za-zÀ-ÖØ-öø-ÿ]+)*$/.test(s);};
+window.portalSuggestStrongPassword=function(){ /* USUARIO-PONTUACAO-19-12 */var mai="ABCDEFGHJKLMNPQRSTUVWXYZ",min="abcdefghijkmnpqrstuvwxyz",num="23456789",sim="!@#$%*";var todos=mai+min+num+sim;function sorteia(txt){var n;if(window.crypto&&crypto.getRandomValues){var a=new Uint32Array(1);crypto.getRandomValues(a);n=a[0]%txt.length;}else{n=Math.floor(Math.random()*txt.length);}return txt[n];}var chars=[sorteia(mai),sorteia(min),sorteia(num),sorteia(sim)];while(chars.length<14)chars.push(sorteia(todos));for(var i=chars.length-1;i>0;i--){var j;if(window.crypto&&crypto.getRandomValues){var b=new Uint32Array(1);crypto.getRandomValues(b);j=b[0]%(i+1);}else{j=Math.floor(Math.random()*(i+1));}var t=chars[i];chars[i]=chars[j];chars[j]=t;}var el=document.getElementById("reg-password");if(!el)return;el.value=chars.join("");el.type="text";el.focus();try{el.select();}catch(e){}showToast("Senha forte colocada no campo. Guarde ela num lugar seguro. Se quiser, pode trocar por outra.");};
 window.portalCpfDigits=function(v){return String(v||"").replace(/\D/g,"");};
 window.portalCpfHash=async function(v){const d=window.portalCpfDigits(v);if(!d)return "";if(crypto&&crypto.subtle){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("portalbr367-cpf:"+d));return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");}let h1=0x811c9dc5,h2=0x01000193;const t="portalbr367-cpf:"+d;for(let i=0;i<t.length;i++){h1=Math.imul(h1^t.charCodeAt(i),0x01000193)>>>0;h2=Math.imul(h2+t.charCodeAt(i),0x85ebca6b)>>>0;}return "fnv"+h1.toString(16)+h2.toString(16);};
 window.portalIsCompanyAccount=function(p){return !!(p&&(p.commercialName||["loja_empresa","profissional_autonomo","prestador_servicos","corretor_imobiliaria","loja_veiculos","parceiro"].includes(p.role)));};
@@ -7723,12 +7727,12 @@ window.portalDuplicateAccount=async function(username,phoneDigits,cpfHash,exclud
 };
 window.portalRememberSession=function(id,remember){try{if(remember){localStorage.setItem("PORTAL_BR367_USER_ID",id);sessionStorage.removeItem("PORTAL_BR367_USER_ID");}else{sessionStorage.setItem("PORTAL_BR367_USER_ID",id);localStorage.removeItem("PORTAL_BR367_USER_ID");}}catch(e){}};
 window.portalEnsureUsername=async function(p){
-  if(!p||p.isCEO||p.role==="ceo_equipe"||window.portalValidUsername(p.username))return true;
+  if(!p||p.isCEO||p.role==="ceo_equipe"||window.portalNormalizeUsername(p.username))return true; /* USUARIO-PONTUACAO-19-12: @ antigo continua valendo */
   for(let i=0;i<3;i++){
     const typed=prompt("Escolha seu nome de usuário (@) do Portal BR-367. Ele é exclusivo e fica vinculado à sua conta:","@"+window.portalNormalizeUsername((p.firstName||"")+"." +(p.lastName||"")));
     if(typed===null){showToast("Escolha seu @ em Minha Conta para concluir.","error");return false;}
     const username=window.portalNormalizeUsername(typed);
-    if(!window.portalValidUsername(username)){showToast("Use 3 a 30 caracteres: letras, números, ponto ou underline.","error");continue;}
+    if(!window.portalValidUsername(username)){showToast("No @ use 3 a 30 caracteres: letras, números, ponto, underline ou traço, sem espaço e sem começar ou terminar com pontuação.","error");continue;}
     if(await window.portalDuplicateAccount(username,"","",p.id)){showToast("Esse @ já está em uso. Escolha outro.","error");continue;}
     p.username=username;p.usernameSetAt=Date.now();saveState();if(window.syncParticipantRecord)syncParticipantRecord(p);showToast("Seu @ ficou @"+username+".");return true;
   }
@@ -7838,8 +7842,8 @@ window.portalAwardReferralForNewUser = async function(user, referralRaw) {
 };
 window.handleParticipantRegister = async function(e) {
   e.preventDefault();
-  const firstName = document.getElementById("reg-first-name").value.trim();
-  const lastName = document.getElementById("reg-last-name").value.trim();
+  const firstName = document.getElementById("reg-first-name").value.trim().replace(/\s+/g, " ");
+  const lastName = document.getElementById("reg-last-name").value.trim().replace(/\s+/g, " ");
   const whatsapp = document.getElementById("reg-whatsapp").value.trim();
   const phoneDigits = window.portalNormalizeWhatsApp(whatsapp);
   const city = document.getElementById("reg-city").value;
@@ -7854,6 +7858,7 @@ window.handleParticipantRegister = async function(e) {
   const companyAddress = document.getElementById("reg-company-address").value.trim();
   const serviceCities = window.portalSelectedCities("reg-service-cities");
   const whatsappOptIn = Boolean(document.getElementById("reg-whatsapp-optin").checked);
+  if (!window.portalValidPersonName(firstName) || !window.portalValidPersonName(lastName)) { showToast("No nome e no sobrenome use só letras, sem pontuação nem símbolo. Ex.: Maria Silva. Ponto, underline e traço são só no @.", "error"); return; } /* USUARIO-PONTUACAO-19-12 */
   if (!window.portalValidWhatsApp(whatsapp)) {
     showToast("Informe um WhatsApp v\xE1lido com DDD, ex.: (38) 99999-9999.", "error");
     return;
@@ -7862,14 +7867,24 @@ window.handleParticipantRegister = async function(e) {
     showToast("Crie uma senha com pelo menos 8 caracteres, com letra e n\xFAmero.", "error");
     return;
   }
-  if (!window.portalValidUsername(username)) { showToast("Escolha um nome de usuário (@) válido: 3 a 30 caracteres, letras, números, ponto ou underline.", "error"); return; }
+  if (!window.portalValidUsername(username)) { showToast("No @ use 3 a 30 caracteres: letras, números, ponto, underline ou traço, sem espaço e sem começar ou terminar com pontuação.", "error"); return; }
   if (cpfRaw && window.portalCpfDigits(cpfRaw).length !== 11) { showToast("Confira o CPF informado ou deixe o campo vazio.", "error"); return; }
   const cpfHash = cpfRaw ? await window.portalCpfHash(cpfRaw) : "";
   const duplicate = await window.portalDuplicateAccount(username, phoneDigits, cpfHash, "");
-  if (duplicate) {
-    const samePerson = window.portalNormalizeWhatsApp(duplicate.phoneDigits || duplicate.whatsapp) === phoneDigits || (cpfHash && duplicate.cpfHash === cpfHash);
-    showToast(samePerson ? "Você já possui uma conta no Portal BR-367. Entre na sua conta em vez de criar outra." : "Esse @ já está em uso. Escolha outro nome de usuário.", "error");
-    if (samePerson) switchAuthMode("login");
+  if (duplicate) { /* USUARIO-PONTUACAO-19-12 */
+    const samePhone = window.portalNormalizeWhatsApp(duplicate.phoneDigits || duplicate.whatsapp) === phoneDigits;
+    const samePerson = samePhone || (cpfHash && duplicate.cpfHash === cpfHash);
+    if (samePhone) {
+      showToast("Esse número já está cadastrado. Deseja recuperar sua conta?", "error");
+      const recoverEl = document.getElementById("recover-whatsapp");
+      if (recoverEl) recoverEl.value = whatsapp;
+      const loginEl = document.getElementById("login-whatsapp");
+      if (loginEl) loginEl.value = whatsapp;
+      switchAuthMode("recover");
+    } else {
+      showToast(samePerson ? "Você já possui uma conta no Portal BR-367. Entre na sua conta em vez de criar outra." : "Esse @ já está em uso. Escolha outro nome de usuário.", "error");
+      if (samePerson) switchAuthMode("login");
+    }
     return;
   }
   const prefs = {};
@@ -7983,7 +7998,7 @@ window.handleParticipantLogin = async function(e) {
 window.handleParticipantRecover = function(e) {
   e.preventDefault();
   const raw = document.getElementById("recover-whatsapp").value.trim();
-  if (!window.portalValidWhatsApp(raw) && !window.portalValidUsername(raw)) {
+  if (!window.portalValidWhatsApp(raw) && !/^[a-z0-9._-]{3,30}$/.test(window.portalNormalizeUsername(raw))) { /* USUARIO-PONTUACAO-19-12 */
     showToast("Informe seu @ ou WhatsApp cadastrado.", "error");
     return;
   }
@@ -8255,7 +8270,7 @@ window.saveParticipantAccountConfig = async function(e) {
   const cfgUsernameEl = document.getElementById("cfg-username");
   if (!p.username && cfgUsernameEl && cfgUsernameEl.value.trim()) {
     const username = window.portalNormalizeUsername(cfgUsernameEl.value);
-    if (!window.portalValidUsername(username)) { showToast("Escolha um @ válido.", "error"); return; }
+    if (!window.portalValidUsername(username)) { showToast("No @ use 3 a 30 caracteres: letras, números, ponto, underline ou traço, sem espaço e sem começar ou terminar com pontuação.", "error"); return; }
     if (await window.portalDuplicateAccount(username, "", "", p.id)) { showToast("Esse @ já está em uso. Escolha outro.", "error"); return; }
     p.username = username; p.usernameSetAt = Date.now();
   }
@@ -8266,8 +8281,11 @@ window.saveParticipantAccountConfig = async function(e) {
     if (await window.portalDuplicateAccount("", "", cpfHash, p.id)) { showToast("Você já possui uma conta no Portal BR-367. Entre na sua conta em vez de criar outra.", "error"); return; }
     p.cpfHash = cpfHash;
   }
-  p.firstName = document.getElementById("cfg-first-name").value.trim() || p.firstName;
-  p.lastName = document.getElementById("cfg-last-name").value.trim() || p.lastName;
+  const cfgFirstName = document.getElementById("cfg-first-name").value.trim().replace(/\s+/g, " "); /* USUARIO-PONTUACAO-19-12 */
+  const cfgLastName = document.getElementById("cfg-last-name").value.trim().replace(/\s+/g, " ");
+  if ((cfgFirstName && cfgFirstName !== p.firstName && !window.portalValidPersonName(cfgFirstName)) || (cfgLastName && cfgLastName !== p.lastName && !window.portalValidPersonName(cfgLastName))) { showToast("No nome e no sobrenome use só letras, sem pontuação nem símbolo. Ex.: Maria Silva. Ponto, underline e traço são só no @.", "error"); return; }
+  p.firstName = cfgFirstName || p.firstName;
+  p.lastName = cfgLastName || p.lastName;
   p.neighborhood = window.portalConfigNeighborhood ? window.portalConfigNeighborhood() : document.getElementById("cfg-neighborhood").value.trim();
   const cfgGender = (document.getElementById("cfg-gender") || {}).value || ""; /* GENERO-CADASTRO-19-12 */
   p.gender = ["feminino", "masculino", "nao_dizer"].includes(cfgGender) ? cfgGender : (p.gender || "");
