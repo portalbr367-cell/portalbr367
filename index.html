@@ -7370,10 +7370,6 @@ function renderAdsSection() {
               <div class="relative h-48 bg-sand-200">
                 ${((_a2 = ad.photos) == null ? void 0 : _a2[0]) ? `<img loading="lazy" decoding="async" src="${escapeHTML(ad.photos[0])}" alt="${escapeHTML(ad.title)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-charcoal-800/40 text-xs font-bold">Sem imagem</div>`}
                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-charcoal-900/85 text-white text-[10px] font-bold">${escapeHTML(ad.category)}</span>
-                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-extrabold flex items-center gap-1 shadow">
-                  <i class="fa-solid fa-eye text-terracotta-600"></i>
-                  <span id="ad-views-count-${ad.id}">${viewsCount}</span>
-                </span>
               </div>
               <div class="p-4 space-y-2">
                 <div class="flex items-center justify-between gap-2">
@@ -7405,17 +7401,17 @@ function renderAdsSection() {
               </div>
               ${/emprego|vaga|trabalho/i.test(ad.category + " " + ad.title) ? `<button type="button" onclick="initiateProtectedAdvertiserContact('${ad.id}')" class="w-full py-2.5 rounded-xl bg-charcoal-900 text-white text-xs font-bold">\u{1F4C4} Enviar seu curr\xEDculo</button>` : ""}
 
-              <div class="flex items-center justify-between text-xs pt-1 border-t border-sand-100">
-                <div class="flex items-center gap-3">
-                  <span class="portal-reaction-slot" data-kind="ad" data-id="${ad.id}">${window.portalReactionBarHTML ? window.portalReactionBarHTML(ad, "ad") : ""}</span>
+              <div class="text-xs pt-1 border-t border-sand-100 space-y-2">
+                <span class="portal-reaction-slot block" data-kind="ad" data-id="${ad.id}">${window.portalReactionBarHTML ? window.portalReactionBarHTML(ad, "ad") : ""}</span>
+                <div class="flex items-center justify-between gap-2 flex-wrap">
                   <button type="button" onclick="sharePortalAd('${ad.id}')" class="font-bold text-charcoal-800 hover:text-terracotta-600">
                     <i class="fa-solid fa-share-nodes mr-1"></i>Compartilhar
                   </button>
-                </div>
                 <button type="button" onclick="reportAdContent('${ad.id}')" class="text-[11px] text-red-700 hover:underline font-semibold">
                   <i class="fa-solid fa-flag mr-1"></i>Denunciar
                 </button>
                 ${state.isAdmin || ((_b2 = state.currentParticipant) == null ? void 0 : _b2.id) === ad.authorId ? `<button type="button" onclick="deleteMyAd('${ad.id}')" class="text-[11px] text-red-700 font-bold hover:underline"><i class="fa-solid fa-trash mr-1"></i>Apagar publica\xE7\xE3o</button>` : ""}
+                </div>
               </div>
 
               <div class="bg-sand-50 rounded-2xl p-2.5 space-y-2 text-[11px]">
@@ -11062,6 +11058,9 @@ window.addEventListener("DOMContentLoaded", () => {
   <style>
     /* REACOES-PEDIDO-17-12 */
     .portal-reaction-bar{display:inline-flex;align-items:center;gap:2px;flex-wrap:wrap}
+    /* REACOES-LADO-A-LADO-19-12: no anuncio, uma do lado da outra numa linha so */
+    .portal-reaction-slot .portal-reaction-bar{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:4px}
+    .portal-reaction-slot .portal-reaction-btn{flex:1 1 0;min-width:0;padding:7px 2px;font-size:16px;text-align:center}
     .portal-reaction-btn{border:1px solid #E7D8C3;background:#FFF9F0;border-radius:999px;padding:3px 7px;font-size:13px;line-height:1.2;font-weight:700;color:#3B2A20;cursor:pointer}
     .portal-reaction-btn small{font-size:10px;margin-left:2px}
     .portal-reaction-btn.mine{background:#9E422B;border-color:#9E422B;color:#fff}
