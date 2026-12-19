@@ -3732,8 +3732,9 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Nome de usuário (@) *</label>
-              <input type="text" id="reg-username" required autocomplete="username" placeholder="@seunome" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
-              <p class="text-[11px] text-charcoal-800/70 mt-1">Exclusivo, fica vinculado à sua conta e serve pra entrar. Pode usar letras, números, ponto, underline e traço, sem espaço e sem começar ou terminar com pontuação. Ex.: @maria.silva</p>
+              <input type="text" id="reg-username" required autocomplete="username" placeholder="@maria.silva" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+              <p class="text-[11px] text-charcoal-800/70 mt-1">Exclusivo, fica vinculado à sua conta e serve pra entrar. Precisa ter um ponto, underline ou traço no meio, sem espaço e sem começar ou terminar com pontuação. Ex.: @maria.silva</p>
+              <p id="reg-username-feedback" class="text-[11px] font-bold mt-1" aria-live="polite"></p>
             </div>
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">CPF (opcional)</label>
@@ -7706,7 +7707,8 @@ window.deleteMyAccount = async function() {
 /* USUARIO-UNICO-17-12 / ORIGEM-ALCANCE-17-12 */
 window.portalNormalizeUsername=function(v){return String(v||"").trim().replace(/^@+/,"").toLowerCase();};
 /* USUARIO-PONTUACAO-19-12 */
-window.portalValidUsername=function(v){var u=window.portalNormalizeUsername(v);return u.length>=3&&u.length<=30&&/^[a-z0-9][a-z0-9._-]*[a-z0-9]$/.test(u)&&!/[._-]{2}/.test(u);};
+window.portalValidUsername=function(v){var u=window.portalNormalizeUsername(v);return u.length>=3&&u.length<=30&&/^[a-z0-9][a-z0-9._-]*[a-z0-9]$/.test(u)&&!/[._-]{2}/.test(u)&&/[._-]/.test(u);}; /* ARROBA-PONTUACAO-19-12 */
+window.portalUsernameError=function(v){var u=window.portalNormalizeUsername(v);if(!u)return "";if(!/[._-]/.test(u))return "Coloque um ponto, underline ou traço no seu @, tipo @maria.silva.";if(!window.portalValidUsername(u))return "No @ use 3 a 30 caracteres: letras, números, ponto, underline ou traço no meio, sem espaço e sem começar ou terminar com pontuação.";return "";};
 window.portalValidPersonName=function(v){var s=String(v||"").trim().replace(/\s+/g," ");return s.length>=2&&/^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ '’][A-Za-zÀ-ÖØ-öø-ÿ]+)*$/.test(s);};
 window.portalSuggestStrongPassword=function(){ /* USUARIO-PONTUACAO-19-12 */var mai="ABCDEFGHJKLMNPQRSTUVWXYZ",min="abcdefghijkmnpqrstuvwxyz",num="23456789",sim="!@#$%*";var todos=mai+min+num+sim;function sorteia(txt){var n;if(window.crypto&&crypto.getRandomValues){var a=new Uint32Array(1);crypto.getRandomValues(a);n=a[0]%txt.length;}else{n=Math.floor(Math.random()*txt.length);}return txt[n];}var chars=[sorteia(mai),sorteia(min),sorteia(num),sorteia(sim)];while(chars.length<14)chars.push(sorteia(todos));for(var i=chars.length-1;i>0;i--){var j;if(window.crypto&&crypto.getRandomValues){var b=new Uint32Array(1);crypto.getRandomValues(b);j=b[0]%(i+1);}else{j=Math.floor(Math.random()*(i+1));}var t=chars[i];chars[i]=chars[j];chars[j]=t;}var el=document.getElementById("reg-password");if(!el)return;el.value=chars.join("");el.type="text";el.focus();try{el.select();}catch(e){}showToast("Senha forte colocada no campo. Guarde ela num lugar seguro. Se quiser, pode trocar por outra.");};
 window.portalCpfDigits=function(v){return String(v||"").replace(/\D/g,"");};
@@ -7719,6 +7721,28 @@ window.portalReachLabel=function(item){const o=item&&(item.originCity||item.city
 window.portalSelectedCities=function(id){const el=document.getElementById(id);return el?Array.from(el.selectedOptions||[]).map(o=>o.value).filter(Boolean):[];};
 window.portalSetSelectedCities=function(id,cities){const el=document.getElementById(id);if(!el)return;const set=new Set(cities||[]);Array.from(el.options).forEach(o=>o.selected=set.has(o.value));};
 window.portalRemoteParticipants=async function(){const rows=await supabaseParticipants("GET",null,"?select=id,whatsapp,data");return Array.isArray(rows)?rows.map(r=>r.data||{}).filter(p=>p&&p.id):[];};
+window.portalCheckUsernameLive=function(input){ /* ARROBA-PONTUACAO-19-12 */
+  if(!input||input._portalUsernameLive)return;input._portalUsernameLive=true;
+  var fb=document.getElementById(input.id+"-feedback");
+  if(!fb){fb=document.createElement("p");fb.id=input.id+"-feedback";fb.className="text-[11px] font-bold mt-1";fb.setAttribute("aria-live","polite");input.parentNode.appendChild(fb);}
+  var timer=null,seq=0;
+  function mostra(txt,cor){fb.textContent=txt;fb.style.color=cor;}
+  function confere(){
+    var meu=++seq;var u=window.portalNormalizeUsername(input.value);
+    if(!u){mostra("","");return;}
+    var erro=window.portalUsernameError(u);
+    if(erro){mostra(erro,"#b3261e");return;}
+    var excludeId=(typeof state!=="undefined"&&state.currentParticipant&&input.id==="cfg-username")?state.currentParticipant.id:"";
+    window.portalDuplicateAccount(u,"","",excludeId).then(function(dup){
+      if(meu!==seq||window.portalNormalizeUsername(input.value)!==u)return;
+      if(dup)mostra("Esse nome já foi cadastrado, escolha outro.","#b3261e");
+      else mostra("Esse @ está livre.","#1e7d32");
+    }).catch(function(){});
+  }
+  input.addEventListener("input",function(){clearTimeout(timer);timer=setTimeout(confere,600);});
+  input.addEventListener("blur",function(){clearTimeout(timer);confere();});
+};
+document.addEventListener("focusin",function(e){if(e.target&&(e.target.id==="reg-username"||e.target.id==="cfg-username"))window.portalCheckUsernameLive(e.target);});
 window.portalDuplicateAccount=async function(username,phoneDigits,cpfHash,excludeId){
   const all=[...(state.participants||[])];
   const remote=await window.portalRemoteParticipants();
@@ -7732,8 +7756,8 @@ window.portalEnsureUsername=async function(p){
     const typed=prompt("Escolha seu nome de usuário (@) do Portal BR-367. Ele é exclusivo e fica vinculado à sua conta:","@"+window.portalNormalizeUsername((p.firstName||"")+"." +(p.lastName||"")));
     if(typed===null){showToast("Escolha seu @ em Minha Conta para concluir.","error");return false;}
     const username=window.portalNormalizeUsername(typed);
-    if(!window.portalValidUsername(username)){showToast("No @ use 3 a 30 caracteres: letras, números, ponto, underline ou traço, sem espaço e sem começar ou terminar com pontuação.","error");continue;}
-    if(await window.portalDuplicateAccount(username,"","",p.id)){showToast("Esse @ já está em uso. Escolha outro.","error");continue;}
+    if(!window.portalValidUsername(username)){showToast(window.portalUsernameError(username),"error");continue;} /* ARROBA-PONTUACAO-19-12 */
+    if(await window.portalDuplicateAccount(username,"","",p.id)){showToast("Esse nome já foi cadastrado, escolha outro.","error");continue;}
     p.username=username;p.usernameSetAt=Date.now();saveState();if(window.syncParticipantRecord)syncParticipantRecord(p);showToast("Seu @ ficou @"+username+".");return true;
   }
   return false;
@@ -7868,7 +7892,7 @@ window.handleParticipantRegister = async function(e) {
     showToast("Crie uma senha com pelo menos 8 caracteres, com letra e n\xFAmero.", "error");
     return;
   }
-  if (!window.portalValidUsername(username)) { showToast("No @ use 3 a 30 caracteres: letras, números, ponto, underline ou traço, sem espaço e sem começar ou terminar com pontuação.", "error"); return; }
+  if (!window.portalValidUsername(username)) { showToast(window.portalUsernameError(username), "error"); return; } /* ARROBA-PONTUACAO-19-12 */
   if (cpfRaw && window.portalCpfDigits(cpfRaw).length !== 11) { showToast("Confira o CPF informado ou deixe o campo vazio.", "error"); return; }
   const cpfHash = cpfRaw ? await window.portalCpfHash(cpfRaw) : "";
   const duplicate = await window.portalDuplicateAccount(username, phoneDigits, cpfHash, "");
@@ -7883,7 +7907,7 @@ window.handleParticipantRegister = async function(e) {
       if (loginEl) loginEl.value = whatsapp;
       switchAuthMode("recover");
     } else {
-      showToast(samePerson ? "Você já possui uma conta no Portal BR-367. Entre na sua conta em vez de criar outra." : "Esse @ já está em uso. Escolha outro nome de usuário.", "error");
+      showToast(samePerson ? "Você já possui uma conta no Portal BR-367. Entre na sua conta em vez de criar outra." : "Esse nome já foi cadastrado, escolha outro.", "error"); /* ARROBA-PONTUACAO-19-12 */
       if (samePerson) switchAuthMode("login");
     }
     return;
@@ -8272,8 +8296,8 @@ window.saveParticipantAccountConfig = async function(e) {
   const cfgUsernameEl = document.getElementById("cfg-username");
   if (!p.username && cfgUsernameEl && cfgUsernameEl.value.trim()) {
     const username = window.portalNormalizeUsername(cfgUsernameEl.value);
-    if (!window.portalValidUsername(username)) { showToast("No @ use 3 a 30 caracteres: letras, números, ponto, underline ou traço, sem espaço e sem começar ou terminar com pontuação.", "error"); return; }
-    if (await window.portalDuplicateAccount(username, "", "", p.id)) { showToast("Esse @ já está em uso. Escolha outro.", "error"); return; }
+    if (!window.portalValidUsername(username)) { showToast(window.portalUsernameError(username), "error"); return; } /* ARROBA-PONTUACAO-19-12 */
+    if (await window.portalDuplicateAccount(username, "", "", p.id)) { showToast("Esse nome já foi cadastrado, escolha outro.", "error"); return; } /* ARROBA-PONTUACAO-19-12 */
     p.username = username; p.usernameSetAt = Date.now();
   }
   const cfgCpf = document.getElementById("cfg-cpf").value.trim();
