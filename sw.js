@@ -1,4 +1,4 @@
-/* Portal BR-367 - service worker v10 (19/12, atualiza novo)
+/* Portal BR-367 - service worker v11 (19/12, logo na notificacao)
    Quem abre ja cai na versao nova: instala e ativa na hora,
    apaga todos os caches velhos e avisa a pagina pra recarregar
    UMA vez. Navegacao busca a pagina nova direto da rede com
@@ -6,9 +6,10 @@
    falhar (offline abre a ultima copia). Login, dados e
    pagamento: sempre rede, nunca cache. Conta e cidade ficam
    no aparelho (localStorage nao e tocado aqui). */
-const CACHE = "portal-br367-v10";
+const CACHE = "portal-br367-v11";
 const CORE = ["/", "/logo-portal.webp", "/logo-portal.jpg",
-  "/og-image.jpg", "/apple-touch-icon.png", "/bolo-fuba.jpg",
+  "/og-image.jpg", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png",
+  "/icon-maskable-512.png", "/badge-96.png", "/favicon-32.png", "/manifest.webmanifest", "/bolo-fuba.jpg",
   "/receita-mandioca.jpg", "/receita-angu.jpg", "/receita-feijao-tropeiro.jpg",
   "/receita-canjiquinha.jpg", "/receita-biscoito.jpg", "/receita-frango-quiabo.jpg"];
 
@@ -73,7 +74,7 @@ function neverCache(url) {
 
 async function avisarNovaVersao() {
   const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-  clients.forEach((c) => c.postMessage({ type: "PORTAL_NOVA_VERSAO", versao: 10 }));
+  clients.forEach((c) => c.postMessage({ type: "PORTAL_NOVA_VERSAO", versao: 11 }));
 }
 
 self.addEventListener("fetch", (event) => {

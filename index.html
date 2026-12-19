@@ -195,12 +195,13 @@
   <meta name="twitter:title" content="Portal BR-367" />
   <meta name="twitter:description" content="Tudo o que movimenta o Vale! Classificados, empregos, eventos e empresas das 55 cidades do Vale do Jequitinhonha." />
   <meta name="twitter:image" content="https://portalbr367.vercel.app/og-image.jpg" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261219" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="BR-367" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Portal BR-367","url":"https://portalbr367.vercel.app/","inLanguage":"pt-BR","publisher":{"@type":"Organization","name":"Adellia Pinheiro Sena","brand":"Portal BR-367"}}</script>
   <!-- SEGURANCA-SEO-16-12 -->
-<link rel="icon" href="/logo-portal.webp?v=20261219b">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <!-- LETRAS-SEM-PISCAR-17-12: fontes pedidas cedo, sem trocar letra depois -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -705,7 +706,7 @@ html.portal-dark .portal-followers-top .portal-followers-pill strong {color: #FF
       #portal-mini-bar { transition: none !important; }
     }
   </style>
-<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIlBvcnRhbCBCUi0zNjciLCAic2hvcnRfbmFtZSI6ICJCUi0zNjciLCAic3RhcnRfdXJsIjogIi4iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgImJhY2tncm91bmRfY29sb3IiOiAiI0Y1RjRFRiIsICJ0aGVtZV9jb2xvciI6ICIjMjAzQTU1IiwgImljb25zIjogW3sic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTAwIDEwMCclM0UlM0NyZWN0IHdpZHRoPScxMDAnIGhlaWdodD0nMTAwJyByeD0nMjAnIGZpbGw9JyUyM2MyNDEwYycvJTNFJTNDdGV4dCB4PSc1MCcgeT0nNjInIGZvbnQtc2l6ZT0nMzgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGZpbGw9J3doaXRlJyBmb250LWZhbWlseT0nQXJpYWwnIGZvbnQtd2VpZ2h0PSdib2xkJyUzRTM2NyUzQy90ZXh0JTNFJTNDL3N2ZyUzRSIsICJzaXplcyI6ICJhbnkiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIn1dfQ=="><meta name="theme-color" content="#203A55">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#203A55">
   <!-- MODO-ESCURO-CLARO-16-12: escolha claro/escuro salva no aparelho.
        Roda no <head>, antes do corpo, pra nao piscar a tela errada.
        Primeira visita: respeita o modo do celular (prefers-color-scheme). -->
@@ -13970,7 +13971,7 @@ window.addEventListener("DOMContentLoaded", () => {
             window.portalRecarregarNovaVersao();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js?v=10", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=11", { updateViaCache: "none" })
             .then(function (reg) {
               function buscarNova() { reg.update().catch(function () {}); }
               if (reg.waiting && navigator.serviceWorker.controller)
@@ -21706,10 +21707,8 @@ window.addEventListener("DOMContentLoaded", () => {
       + '<div class="flex flex-wrap gap-2">'
       + '<button type="button" onclick="portalToggleFollowBell(\'cidade\',\'' + esc(cidadeAtual) + '\',\'' + esc(cidadeAtual) + '\')" class="px-3 py-2 rounded-xl ' + (segueCidade ? "bg-charcoal-900 text-white" : "bg-terracotta-500 text-white") + ' text-[11px] font-bold">'
       + (segueCidade ? "🔔 Seguindo " + esc(cidadeAtual) + " — desmarcar sininho" : "Seguir " + esc(cidadeAtual)) + "</button>"
-      + '<button type="button" onclick="portalDesmarcarTodasNotificacoes()" class="px-3 py-2 rounded-xl bg-white border border-red-300 text-red-700 text-[11px] font-bold">Desmarcar tudo</button>'
-      + '<button type="button" onclick="portalTestarNotificacao()" class="px-3 py-2 rounded-xl bg-emerald-700 text-white text-[11px] font-bold">🔔 Testar notificação</button></div>'
-      + '<p class="text-[11px] text-charcoal-800/70">Testar notificação manda um aviso na tela deste aparelho, se o navegador permitir. Só pra quem tem cadastro, segue e marcou o sininho. O aviso automático no WhatsApp ainda está em preparação.</p>'
-      + '<p id="portal-teste-notificacao-status" class="text-[11px] font-bold text-charcoal-800/80"></p>'
+      + '<button type="button" onclick="portalDesmarcarTodasNotificacoes()" class="px-3 py-2 rounded-xl bg-white border border-red-300 text-red-700 text-[11px] font-bold">Desmarcar tudo</button>' + '</div>'
+      + '<p class="text-[11px] text-charcoal-800/70">O aviso automático no WhatsApp ainda está em preparação.</p>'
       + [["oferta", "Oferta do dia"], ["vaga", "Vaga de emprego nova"], ["festa", "Festa e evento da cidade"], ["sino", "Sino da cidade — aviso de falta de água/luz, estrada e festa (só quem segue a cidade e marcou o sininho)"], ["cafe", "☕ Pausa pro café (de tarde)"]]
         .map(function (t) {
           return '<label class="flex items-center gap-2.5 cursor-pointer text-xs font-bold">'
@@ -25008,64 +25007,23 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   </script>
 
   <script>
-  /* TESTE-NOTIFICACAO-19-12: botao testar notificacao em Minha
-     Conta. So pra quem tem cadastro, segue e marcou o sininho.
-     Manda aviso na tela do aparelho se o navegador permitir.
-     WhatsApp automatico ainda em preparacao, sem prometer. */
-  (function () {
-    function aviso(texto, erro) {
-      var el = document.getElementById("portal-teste-notificacao-status");
-      if (el) el.textContent = texto;
-      if (typeof showToast === "function") showToast(texto, erro ? "error" : undefined);
-    }
-    window.portalTestarNotificacao = async function () {
-      var p = (typeof state !== "undefined") ? state.currentParticipant : null;
-      if (!p) {
-        aviso("Só quem tem cadastro pode testar. Crie sua conta grátis ou entre na sua conta.", true);
-        if (typeof openParticipantGate === "function") openParticipantGate();
-        return false;
-      }
-      var segue = (p.notificationFollows || []).some(function (f) { return f && f.bell === true; });
-      if (!segue) {
-        aviso("Pra testar, siga uma cidade ou perfil e marque o sininho primeiro. Sem sininho, não recebe notificação.", true);
-        return false;
-      }
-      var titulo = "🔔 Teste do Portal BR-367";
-      var corpo = "Funcionou! É assim que o aviso cai na tela do seu aparelho. O aviso automático no WhatsApp ainda está em preparação.";
-      try { if (typeof pushNotification === "function") pushNotification("Teste de notificação", titulo, corpo, p.id); } catch (e) {}
-      if (!("Notification" in window)) {
-        aviso("Este navegador não mostra aviso na tela do aparelho. O teste ficou guardado aqui no Portal. O aviso automático no WhatsApp ainda está em preparação.", true);
-        return false;
-      }
-      var permissao = Notification.permission;
-      if (permissao === "default") {
-        try { permissao = await Notification.requestPermission(); } catch (e) { permissao = "denied"; }
-      }
-      if (permissao !== "granted") {
-        aviso("O aparelho não permitiu o aviso. Permita notificações do Portal nas configurações do navegador e teste de novo. O aviso automático no WhatsApp ainda está em preparação.", true);
-        return false;
-      }
-      var mostrou = false;
-      try {
-        if (navigator.serviceWorker && navigator.serviceWorker.ready) {
-          var reg = await navigator.serviceWorker.ready;
-          if (reg && reg.showNotification) {
-            await reg.showNotification(titulo, { body: corpo, tag: "portal-teste-notificacao" });
-            mostrou = true;
-          }
+  /* NOTIF-LOGO-19-12: aviso de verdade com a logo do Portal
+     (icon + badge 367), sem testador. WhatsApp automatico
+     ainda em preparacao, sem prometer. */
+  window.portalMostrarAvisoComLogo = async function (titulo, corpo) {
+    var opcoes = { body: corpo || "", icon: "/icon-192.png",
+      badge: "/badge-96.png", image: "/icon-512.png" };
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+        var reg = await navigator.serviceWorker.ready;
+        if (reg && reg.showNotification) {
+          await reg.showNotification(titulo, opcoes); return true;
         }
-      } catch (e) {}
-      if (!mostrou) {
-        try { new Notification(titulo, { body: corpo, tag: "portal-teste-notificacao" }); mostrou = true; }
-        catch (e) {}
       }
-      aviso(mostrou
-        ? "Teste mandado! Olhe o aviso na tela do aparelho. O aviso automático no WhatsApp ainda está em preparação."
-        : "Não consegui mostrar o aviso neste aparelho. O teste ficou guardado aqui no Portal. O aviso automático no WhatsApp ainda está em preparação.",
-        !mostrou);
-      return mostrou;
-    };
-  })();
+    } catch (e) {}
+    try { new Notification(titulo, opcoes); return true; }
+    catch (e) { return false; }
+  };
   </script>
 
   <style id="portal-login-senha-19-12-style">
@@ -28505,7 +28463,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     try {
       if ("serviceWorker" in navigator) {
         var registrar = function () {
-          navigator.serviceWorker.register("/sw.js?v=10", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=11", { updateViaCache: "none" })
             .then(function (reg) {
               if (reg.waiting && navigator.serviceWorker.controller)
                 reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
