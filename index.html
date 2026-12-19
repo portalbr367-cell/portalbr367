@@ -5396,17 +5396,35 @@ window.portalPublicationCost = function(type) {
   return Math.max(0, Math.floor(Number(cfg.publicationCreditCosts[type] || 0)));
 };
 window.portalIsCeo = function(p) { return Boolean(p && (p.isCEO || p.role === "ceo_equipe")); };
+window.portalNaoQuerXp = function(p) { return Boolean(p && p.naoQuerXp); }; /* SEM-XP-19-12 */
+window.portalToggleNaoQuerXp = function(el) { /* SEM-XP-19-12 */
+  var p = state.currentParticipant;
+  if (!p || window.portalIsCeo(p)) return;
+  p.naoQuerXp = Boolean(el && el.checked);
+  var reg = (state.participants || []).find(function(u) { return u.id === p.id; });
+  if (reg && reg !== p) reg.naoQuerXp = p.naoQuerXp;
+  if (p.naoQuerXp && typeof computeLevelFromXP === "function")
+    p.lastNotifiedXpLevelMin = computeLevelFromXP(Number(p.xp || 0)).minXP;
+  if (typeof saveState === "function") saveState();
+  if (window.syncParticipantRecord) syncParticipantRecord(p);
+  if (typeof renderPublicRankings === "function") renderPublicRankings();
+  if (typeof openParticipantDashboard === "function") openParticipantDashboard("resumo");
+  if (typeof showToast === "function") showToast(p.naoQuerXp
+    ? "Pronto: você não ganha mais XP nem aparece no ranking."
+    : "Pronto: você voltou a ganhar XP.");
+};
 window.portalHasPaidPlan = function(p) { return Boolean(p && p.plan && p.plan !== "Gratuito"); };
 window.portalCreditXpBadgeHTML = function(p) {
   if (!p) return "";
   if (window.portalIsCeo(p)) return '<span class="portal-creditos-xp inline-flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold"><span class="px-2 py-0.5 rounded-full bg-ochre-500/25 text-ochre-600">CEO/Equipe</span><span class="px-2 py-0.5 rounded-full bg-sand-100 text-charcoal-800">sem XP</span></span>';
+  if (window.portalNaoQuerXp(p)) return '<span class="portal-creditos-xp inline-flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold"><span class="px-2 py-0.5 rounded-full bg-ochre-500/25 text-ochre-600">' + Math.max(0, Number(p.credits || 0)) + ' créditos</span><span class="px-2 py-0.5 rounded-full bg-sand-100 text-charcoal-800">sem XP</span></span>'; /* SEM-XP-19-12 */
   var lvl = computeLevelFromXP(Number(p.xp || 0));
   return '<span class="portal-creditos-xp inline-flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">'
     + '<span class="px-2 py-0.5 rounded-full bg-ochre-500/25 text-ochre-600">' + Math.max(0, Number(p.credits || 0)) + ' créditos</span>'
     + '<span data-nivel="' + escapeHTML(lvl.name) + '" class="portal-nivel px-2 py-0.5 rounded-full ' + escapeHTML(lvl.color || "bg-sand-100 text-charcoal-800") + '">' + (lvl.name === "Lenda do Vale" ? '◆ ' : '') + escapeHTML(lvl.name) + ' • ' + window.portalFormatXP(p.xp) + ' XP</span></span>';
 };
 window.portalXpScaleHTML = function(p) { /* CEO-SEM-XP-19-12 */
-  if (p && window.portalIsCeo(p)) return "";
+  if (p && (window.portalIsCeo(p) || window.portalNaoQuerXp(p))) return ""; /* SEM-XP-19-12 */
   var levels = window.portalXpScale();
   var atual = p && !window.portalIsCeo(p) ? computeLevelFromXP(Number(p.xp || 0)).name : "";
   return '<div class="portal-xp-escala bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-2">'
@@ -5471,13 +5489,13 @@ window.portalShowLevelUpNotice = function(levelName) {
   document.body.appendChild(box);
 };
 window.portalBaselineXpLevel = function(p) {
-  if (!p || window.portalIsCeo(p)) return;
+  if (!p || (window.portalIsCeo(p) || window.portalNaoQuerXp(p))) return;
   if (p.lastNotifiedXpLevelMin === undefined || p.lastNotifiedXpLevelMin === null) {
     p.lastNotifiedXpLevelMin = computeLevelFromXP(Number(p.xp || 0)).minXP;
   }
 };
 window.portalMaybeAnnounceLevelUp = function(p, beforeXP) {
-  if (!p || window.portalIsCeo(p)) return false;
+  if (!p || (window.portalIsCeo(p) || window.portalNaoQuerXp(p))) return false;
   var before = computeLevelFromXP(Number(beforeXP || 0));
   var after = computeLevelFromXP(Number(p.xp || 0));
   var marker = Number(p.lastNotifiedXpLevelMin || 0);
@@ -5492,7 +5510,7 @@ window.portalMaybeAnnounceLevelUp = function(p, beforeXP) {
   return false;
 };
 window.portalCheckLevelUpOnOpen = function(p) {
-  if (!p || window.portalIsCeo(p)) return;
+  if (!p || (window.portalIsCeo(p) || window.portalNaoQuerXp(p))) return;
   if (p.lastNotifiedXpLevelMin === undefined || p.lastNotifiedXpLevelMin === null) { window.portalBaselineXpLevel(p); return; }
   var after = computeLevelFromXP(Number(p.xp || 0));
   if (after.minXP > Number(p.lastNotifiedXpLevelMin || 0)) {
@@ -6732,7 +6750,7 @@ window.handleCreateStory = async function(e) {
     views: 0,
     likes: [],
     status: "aprovado",
-    xpAwarded: state.currentParticipant.isCEO ? 0 : 15,
+    xpAwarded: (state.currentParticipant.isCEO || state.currentParticipant.naoQuerXp) ? 0 : 15, /* SEM-XP-19-12 */
     createdAt: Date.now()
   });
   awardLegitimateXP(state.currentParticipant, state.stories[0].xpAwarded, "Novo Story");
@@ -8208,7 +8226,7 @@ function computeLevelFromXP(xp) {
   return { ...current, nextLevel: next, progress };
 }
 function awardLegitimateXP(participant, points, reason, meta) {
-  if (!participant || points <= 0 || participant.isCEO || participant.role === "ceo_equipe") return 0;
+  if (!participant || points <= 0 || participant.isCEO || participant.role === "ceo_equipe" || participant.naoQuerXp) return 0; /* SEM-XP-19-12 */
   if (!Array.isArray(participant.xpHistory)) participant.xpHistory = [];
   const caps = { "Novo Story": 3, "Perfil completo": 1 };
   const cap = caps[reason] || (String(reason).startsWith("Indica\xE7\xE3o") ? 10 : 5); /* INDICACAO-150XP-17-12 */
@@ -8444,6 +8462,7 @@ window.portalCopyReferralLink = async function() {
   catch (_) { copyTextToClipboard(url, "Link de indicação"); }
 };
 window.portalReferralBoxHTML = function(p) {
+  if (p && p.naoQuerXp) return ""; /* SEM-XP-19-12 */
   const u = window.portalReferralUsername(p);
   if (!u) return "";
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
@@ -8773,8 +8792,17 @@ window.switchParticipantTab = function(tab) {
   if (!body || !p) return;
   const lvl = computeLevelFromXP(Number(p.xp || 0));
   const ehCeo = Boolean(window.portalIsCeo && window.portalIsCeo(p)); /* CEO-SEM-XP-19-12 */
-  const nivelCardHTML = ehCeo ? "" : `<div class="p-4 rounded-2xl bg-sand-50 border border-sand-200"><span class="text-[10px] uppercase text-charcoal-800/60">N\xEDvel & XP</span><p class="font-display font-extrabold text-lg text-terracotta-600 mt-1">${escapeHTML(lvl.name)} \u2022 ${window.portalFormatXP(p.xp)} XP</p></div>`;
-  const progressoHTML = ehCeo ? "" : `<div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-2">
+  const semXp = Boolean(p.naoQuerXp); /* SEM-XP-19-12 */
+  const opcaoXpHTML = ehCeo ? "" : `<div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 space-y-1.5">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input autocomplete="off" type="checkbox" id="portal-nao-quer-xp" ${semXp ? "checked" : ""} onchange="portalToggleNaoQuerXp(this)" class="mt-0.5 w-5 h-5 shrink-0" />
+                <span><strong class="font-display text-sm text-charcoal-900">Não quero ganhar XP</strong>
+                <span class="block text-[11px] text-charcoal-800/75">Marcado: você não ganha XP, não sobe de nível e não aparece no ranking. Desmarcado: você ganha XP normalmente.</span>
+                <span class="block text-[11px] font-bold ${semXp ? "text-terracotta-700" : "text-emerald-700"}">${semXp ? "Agora: sem XP." : "Agora: ganhando XP."}</span></span>
+              </label>
+            </div>`;
+  const nivelCardHTML = (ehCeo || semXp) ? "" : /* SEM-XP-19-12 */ `<div class="p-4 rounded-2xl bg-sand-50 border border-sand-200"><span class="text-[10px] uppercase text-charcoal-800/60">N\xEDvel & XP</span><p class="font-display font-extrabold text-lg text-terracotta-600 mt-1">${escapeHTML(lvl.name)} \u2022 ${window.portalFormatXP(p.xp)} XP</p></div>`;
+  const progressoHTML = (ehCeo || semXp) ? "" : /* SEM-XP-19-12 */ `<div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-2">
               <div class="flex justify-between font-bold"><span>Progresso: ${lvl.nextLevel ? lvl.nextLevel.name : "M\xE1ximo"}</span><span>${lvl.progress}%</span></div>
               <div class="w-full h-2.5 bg-sand-200 rounded-full overflow-hidden"><div class="h-full bg-terracotta-500" style="width:${lvl.progress}%"></div></div>
               ${window.portalReferralBoxHTML ? window.portalReferralBoxHTML(p) : ""}
@@ -8790,6 +8818,7 @@ window.switchParticipantTab = function(tab) {
               <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200"><span class="text-[10px] uppercase text-charcoal-800/60">Cr\xE9ditos</span><p class="font-display font-extrabold text-lg text-ochre-600 mt-1">${Number(p.credits || 0)}</p></div>
               <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200"><span class="text-[10px] uppercase text-charcoal-800/60">Seguidores</span><p class="font-display font-extrabold text-lg mt-1">${(p.followers || []).length}</p></div>
             </div>
+            ${opcaoXpHTML}
             ${progressoHTML}
             ${window.portalXpScaleHTML(p)}
             ${xpStatementHTML(p)}
@@ -9182,7 +9211,7 @@ window.openPublicProfileModal = function(pid) {
           <p class="text-charcoal-800/75">${escapeHTML(p.originCity || p.city)}${p.neighborhood && p.neighborhood !== "Não moro em Turmalina" ? " • " + escapeHTML(p.neighborhood) : ""} \u2022 ${escapeHTML(p.category || "")}</p>
           <p>${escapeHTML(p.bio || "")}</p>
           <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-full font-bold ${lvl.color}">${escapeHTML(lvl.name)} (${window.portalFormatXP(p.xp)} XP)</span>
+            ${p.naoQuerXp ? '<span class="px-3 py-1 rounded-full font-bold bg-sand-100 text-charcoal-800">sem XP</span>' : `<span class="px-3 py-1 rounded-full font-bold ${lvl.color}">${escapeHTML(lvl.name)} (${window.portalFormatXP(p.xp)} XP)</span>`} <!-- SEM-XP-19-12 -->
             <span class="px-3 py-1 rounded-full bg-sand-100 font-bold"><i class="fa-solid fa-lock mr-1 text-terracotta-500"></i>Contato Protegido</span>
           </div>
           ${window.portalXpScaleHTML(p)}
@@ -9729,7 +9758,7 @@ function renderPublicRankings() {
   const cat = ((_c = document.getElementById("rk-filter-category")) == null ? void 0 : _c.value) || "ALL";
   const period = ((_d = document.getElementById("rk-filter-period")) == null ? void 0 : _d.value) || "geral";
   const role = ((_e = document.getElementById("rk-filter-role")) == null ? void 0 : _e.value) || "ALL";
-  let list = state.participants.filter((p) => !p.isCEO && p.role !== "ceo_equipe" && !/adellia/i.test((p.firstName || "") + " " + (p.lastName || "") + " " + (p.commercialName || "")) && !p.suspendedFromRanking && p.status !== "suspenso" && !p.deactivated && p.status !== "desativado");
+  let list = state.participants.filter((p) => !p.isCEO && !p.naoQuerXp && p.role !== "ceo_equipe" /* SEM-XP-19-12 */ && !/adellia/i.test((p.firstName || "") + " " + (p.lastName || "") + " " + (p.commercialName || "")) && !p.suspendedFromRanking && p.status !== "suspenso" && !p.deactivated && p.status !== "desativado");
   if (scope === "city") list = list.filter((p) => normalizeCity(p.city) === normalizeCity(city));
   if (cat !== "ALL") list = list.filter((p) => p.category === cat);
   if (role !== "ALL") list = list.filter((p) => p.role === role);
@@ -10852,6 +10881,7 @@ function renderXpHowItWorks() {
 }
 function xpStatementHTML(p) { /* CEO-SEM-XP-19-12 */
   if (window.portalIsCeo && window.portalIsCeo(p)) return "";
+  if (p && p.naoQuerXp) return ""; /* SEM-XP-19-12 */
   const hist = [...p.xpHistory || []].sort((a, b) => Number(b.timestamp) - Number(a.timestamp)).slice(0, 30);
   return `
         <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-2">
