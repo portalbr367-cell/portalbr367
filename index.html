@@ -3127,7 +3127,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <label for="quick-selling-input" class="text-xs font-extrabold text-charcoal-900 flex items-center gap-1.5">
                 <i class="fa-solid fa-tag text-terracotta-500"></i>
-                <span>O que você está vendendo / anunciando? (Foto obrigatória)</span>
+                <span id="quick-selling-title-label">O que você está vendendo / anunciando? (Foto obrigatória)</span>
               </label>
               <span class="text-[10px] font-bold text-terracotta-700 bg-terracotta-500/10 px-2.5 py-0.5 rounded-full">
                 Categoria: <span id="quick-selling-category-label">Todas as Categorias</span> • <span class="city-name-label">Turmalina-MG</span>
@@ -3138,17 +3138,17 @@
               <div class="sm:col-span-4">
                 <input type="text" id="quick-selling-input" name="portal-busca-venda" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="syncQuickSellingToSearch(this.value)" placeholder="Ex: iPhone 13, Honda CG 160, Casa no Centro..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-medium text-charcoal-900 focus:outline-none focus:border-terracotta-500" />
               </div>
-              <div class="sm:col-span-2">
+              <div class="sm:col-span-2" id="quick-price-mode-wrap">
                 <select autocomplete="off" id="quick-selling-price-mode" class="w-full px-2.5 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold text-charcoal-900">
                   <option value="Preço fixo">Preço fixo</option>
                   <option value="Aceita negociação">Aceita negociação</option>
                   <option value="A combinar">A combinar</option>
                 </select>
               </div>
-              <div class="sm:col-span-2">
+              <div class="sm:col-span-2" id="quick-price-wrap">
                 <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" step="0.01" id="quick-selling-price" placeholder="Valor (R$)" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-medium text-charcoal-900" />
               </div>
-              <div class="sm:col-span-2">
+              <div class="sm:col-span-2" id="quick-photo-wrap">
                 <label class="w-full py-2.5 px-2.5 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300 text-charcoal-900 font-bold cursor-pointer flex items-center justify-center gap-1.5 transition">
                   <i class="fa-solid fa-camera text-terracotta-500"></i>
                   <span id="quick-photo-btn-label">Colocar foto *</span>
@@ -3161,6 +3161,27 @@
                   <span>Publicar</span><span class="portal-pago-selo">Grátis</span>
                 </button>
               </div>
+            </div>
+
+            <!-- EMPREGO-CAMPOS-19-12: campos de emprego, sem foto -->
+            <div id="quick-job-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div>
+                <label for="quick-job-company" id="quick-job-company-label" class="font-bold text-charcoal-800 block mb-1">Empresa ou pessoa que contrata *</label>
+                <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="quick-job-company" placeholder="Ex: Mercado Silva, Dona Maria..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-medium text-charcoal-900" />
+              </div>
+              <div>
+                <label for="quick-job-city" class="font-bold text-charcoal-800 block mb-1">Cidade do emprego *</label>
+                <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="quick-job-city" placeholder="Ex: Turmalina-MG" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-medium text-charcoal-900" />
+              </div>
+              <div>
+                <label for="quick-job-salary" id="quick-job-salary-label" class="font-bold text-charcoal-800 block mb-1">Salário (opcional)</label>
+                <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" inputmode="decimal" id="quick-job-salary" placeholder="Ex: R$ 1.500,00 ou a combinar" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-medium text-charcoal-900" />
+              </div>
+              <div>
+                <label for="quick-job-whatsapp" class="font-bold text-charcoal-800 block mb-1">WhatsApp para contato *</label>
+                <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="tel" inputmode="tel" id="quick-job-whatsapp" placeholder="(38) 99999-9999" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-medium text-charcoal-900" />
+              </div>
+              <p class="sm:col-span-2 text-[11px] text-charcoal-800/70">Emprego é grátis e não precisa de foto. Vale 30 dias e a renovação é grátis.</p>
             </div>
 
             <div id="quick-selling-photo-preview-box" class="hidden flex items-center gap-3 bg-sand-50 border border-sand-200 rounded-xl p-2">
@@ -4046,7 +4067,7 @@
         <div>
           <label for="pub-whatsapp" id="pub-whatsapp-label" class="font-bold text-charcoal-800 block mb-1">Seu WhatsApp para pedidos *</label>
           <input data-lpignore="true" data-1p-ignore="" data-form-type="other" inputmode="tel" autocomplete="off" type="tel" id="pub-whatsapp" required placeholder="(38) 99999-9999" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
-          <p class="text-[11px] text-charcoal-800/70 mt-1">É para esse número que o cliente chama ao clicar em Fazer pedido. Não aparece escrito no anúncio.</p>
+          <p id="pub-whatsapp-hint" class="text-[11px] text-charcoal-800/70 mt-1">É para esse número que o cliente chama ao clicar em Fazer pedido. Não aparece escrito no anúncio.</p>
         </div>
 
         <div>
@@ -4061,7 +4082,7 @@
         </div>
 
         <div id="pub-ad-fields" class="space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div id="pub-price-row" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Opção de Preço</label>
               <select autocomplete="off" id="pub-price-mode" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl">
@@ -4088,7 +4109,7 @@
           <div id="pub-specific-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
+            <div id="pub-specific-info-wrap">
               <label class="font-bold text-charcoal-800 block mb-1">Outro detalhe (opcional)</label>
               <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="pub-specific-info" placeholder="Ex: aceito troca, entrego no centro..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
             </div>
@@ -4116,7 +4137,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div id="pub-media-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label id="pub-photos-label" class="font-bold text-charcoal-800 block mb-1">Fotos da Galeria (até 4 imagens)</label>
             <input autocomplete="off" type="file" id="pub-photos" accept="image/*" multiple class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" /><p class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900">🚫 Proibido foto de rosto/selfie na postagem. Aqui só foto do produto, do serviço ou do negócio. Foto da pessoa é só no perfil.</p>
@@ -6910,6 +6931,95 @@ window.selectCategoryFilter = function(cat) {
   window.portalSyncCategoryForm(cat);
   renderCategoriesAndAds();
 };
+/* EMPREGO-CAMPOS-19-12: emprego tem campos proprios, sem
+   formulario de produto. VENDIDO-SEM-EDITAR-19-12 idem. */
+window.portalIsJobCategory = function(cat) {
+  return cat === "Empregos e vagas" || cat === "Procuro emprego";
+};
+window.portalJobSalaryNumber = function(text) {
+  var t = String(text || "").replace(/[^\d.,]/g, "");
+  if (!t) return 0;
+  if (t.indexOf(",") >= 0) t = t.replace(/\./g, "").replace(",", ".");
+  var n = Number(t);
+  return isFinite(n) ? n : 0;
+};
+window.portalSyncQuickJobPanel = function() {
+  var cat = state.selectedCategory;
+  var job = window.portalIsJobCategory(cat);
+  var vaga = cat === "Empregos e vagas";
+  var show = function(id, on) {
+    var el = document.getElementById(id);
+    if (el) el.classList.toggle("hidden", !on);
+  };
+  show("quick-price-mode-wrap", !job);
+  show("quick-price-wrap", !job);
+  show("quick-photo-wrap", !job);
+  show("quick-job-fields", job);
+  if (job) show("quick-selling-photo-preview-box", false);
+  var label = document.getElementById("quick-selling-title-label");
+  if (label) label.textContent = job
+    ? (vaga ? "Qual vaga você está oferecendo? (Grátis, sem foto)" : "Qual trabalho você procura? (Grátis, sem foto)")
+    : "O que você está vendendo / anunciando? (Foto obrigatória)";
+  var compLabel = document.getElementById("quick-job-company-label");
+  if (compLabel) compLabel.textContent = vaga ? "Empresa ou pessoa que contrata *" : "Seu nome *";
+  var salLabel = document.getElementById("quick-job-salary-label");
+  if (salLabel) salLabel.textContent = vaga ? "Salário (opcional)" : "Salário que procura (opcional)";
+  /* Filtros de produto fora do emprego */
+  show("filter-ad-price-mode", !job);
+  show("filter-ad-condition", !job);
+  show("filter-ad-max-price", !job);
+  var busca = document.getElementById("filter-ad-search");
+  if (busca) busca.placeholder = job ? "Buscar cargo, empresa ou cidade..." : "Buscar título ou descrição...";
+  var esp = document.getElementById("filter-ad-specific");
+  if (esp) esp.placeholder = job ? "Cargo, empresa ou cidade..." : "Detalhe específico (Tam, Ano, Quartos...)";
+  if (job) {
+    var cidade = document.getElementById("quick-job-city");
+    if (cidade && (!cidade.value || cidade.value === cidade.dataset.autoCity)) {
+      cidade.value = state.selectedCity;
+      cidade.dataset.autoCity = state.selectedCity;
+    }
+    var zap = document.getElementById("quick-job-whatsapp");
+    if (zap && !zap.value && state.currentParticipant) zap.value = state.currentParticipant.whatsapp || "";
+    var emp = document.getElementById("quick-job-company");
+    if (emp && !emp.value && state.currentParticipant)
+      emp.value = state.currentParticipant.commercialName ||
+        ((state.currentParticipant.firstName || "") + " " + (state.currentParticipant.lastName || "")).trim();
+  }
+};
+window.portalSyncJobForm = function() {
+  var typeEl = document.getElementById("pub-type");
+  var catEl = document.getElementById("pub-category");
+  if (!typeEl || !catEl || typeEl.value !== "anuncio") return;
+  var cat = catEl.value;
+  var job = window.portalIsJobCategory(cat);
+  var vaga = cat === "Empregos e vagas";
+  var show = function(id, on) {
+    var el = document.getElementById(id);
+    if (el) el.classList.toggle("hidden", !on);
+  };
+  /* Sem preco/conservacao/foto de produto no emprego */
+  show("pub-price-row", !job);
+  show("pub-specific-info-wrap", !job);
+  show("pub-media-fields", !job);
+  var titulo = document.getElementById("pub-title-label");
+  if (titulo) titulo.textContent = job
+    ? (vaga ? "Cargo da vaga * (ex: Atendente, Motorista)" : "Trabalho que você procura * (ex: Atendente, Motorista)")
+    : "O que você está vendendo / anunciando? (Título) *";
+  var desc = document.getElementById("pub-description-label");
+  if (desc) desc.textContent = job
+    ? (vaga ? "Sobre a vaga * (o que faz, horário, o que precisa)" : "Sobre você e sua experiência *")
+    : "Descrição Completa *";
+  var zapLabel = document.getElementById("pub-whatsapp-label");
+  if (zapLabel) zapLabel.textContent = job ? "Seu WhatsApp para contato *" : "Seu WhatsApp para pedidos *";
+  var zapHint = document.getElementById("pub-whatsapp-hint");
+  if (zapHint) zapHint.textContent = job
+    ? "É para esse número que a pessoa chama no WhatsApp. Não aparece escrito no anúncio."
+    : "É para esse número que o cliente chama ao clicar em Fazer pedido. Não aparece escrito no anúncio.";
+  var btn = document.getElementById("pub-submit-btn");
+  var editId = document.getElementById("pub-edit-id");
+  if (btn) btn.textContent = editId && editId.value ? "Salvar alterações"
+    : job ? (vaga ? "Publicar vaga grátis" : "Publicar grátis") : "Enviar Publicação";
+};
 function getCategorySellingSuggestions(cat) {
   const map = {
     "Celulares": ["iPhone 13", "Samsung Galaxy", "Xiaomi Redmi", "Carregador / Capa"],
@@ -6974,6 +7084,7 @@ function renderQuickSellingSuggestions() {
   if (mBox) mBox.innerHTML = suggestionButtons(modalList);
   const pubTitle = document.getElementById("pub-title");
   if (pubTitle) pubTitle.placeholder = "Ex: " + modalList.slice(0, 3).join(", ") + "...";
+  if (window.portalSyncQuickJobPanel) window.portalSyncQuickJobPanel();
 }
 window.applySellingSuggestion = function(text) {
   const qInp = document.getElementById("quick-selling-input");
@@ -7019,6 +7130,93 @@ window.handleQuickSellingPublish = function() {
   if (!title) {
     showToast("Digite o que voc\xEA est\xE1 vendendo ou anunciando.", "error");
     qInp == null ? void 0 : qInp.focus();
+    return;
+  }
+  if (window.portalIsJobCategory(state.selectedCategory)) {
+    /* EMPREGO-CAMPOS-19-12: cargo, empresa/pessoa, cidade,
+       salario opcional e WhatsApp. Gratis, sem foto. */
+    if (!state.currentParticipant && !state.isAdmin) {
+      showToast("Faça seu cadastro ou login para publicar.", "error");
+      openParticipantGate();
+      return;
+    }
+    var _vaga = state.selectedCategory === "Empregos e vagas";
+    var _emp = (document.getElementById("quick-job-company").value || "").trim();
+    var _cidade = (document.getElementById("quick-job-city").value || "").trim() || state.selectedCity;
+    var _salario = (document.getElementById("quick-job-salary").value || "").trim();
+    var _zap = (document.getElementById("quick-job-whatsapp").value || "").trim() ||
+      (state.currentParticipant ? state.currentParticipant.whatsapp || "" : "");
+    if (!_emp) {
+      showToast(_vaga ? "Informe a empresa ou pessoa que contrata." : "Informe seu nome.", "error");
+      document.getElementById("quick-job-company").focus();
+      return;
+    }
+    if (!window.portalValidWhatsApp(_zap)) {
+      showToast("Informe seu WhatsApp para contato, com DDD, ex.: (38) 99999-9999.", "error");
+      document.getElementById("quick-job-whatsapp").focus();
+      return;
+    }
+    var _authorId = state.currentParticipant ? state.currentParticipant.id : "admin";
+    var _dupJob = state.ads.find((a) => a.authorId === _authorId && !a.concludedStatus && !isAdExpired(a) &&
+      a.category === state.selectedCategory && normalizeSearchText(a.title) === normalizeSearchText(title));
+    if (_dupJob) {
+      showToast("Você já tem uma publicação ativa com esse cargo. Edite a que já existe em Minhas Publicações.", "error");
+      return;
+    }
+    if (window.__portalQuickPosting) return;
+    window.__portalQuickPosting = true;
+    var _jobId = "ad-" + Date.now();
+    var _charge = window.portalChargePublicationCredits("quick", "Publicação de emprego", _jobId);
+    if (!_charge.ok) { window.__portalQuickPosting = false; window.portalOpenBuyCredits(); return; }
+    var _specific = {};
+    _specific[_vaga ? "Empresa ou pessoa que contrata" : "Seu nome"] = _emp;
+    _specific["Cidade"] = _cidade;
+    if (_salario) _specific[_vaga ? "Salário (opcional)" : "Salário que procura (opcional)"] = _salario;
+    state.ads.unshift({
+      id: _jobId,
+      authorId: _authorId,
+      authorName: _emp,
+      authorNeighborhood: state.currentParticipant ? (window.portalCleanNeighborhood ? window.portalCleanNeighborhood(state.currentParticipant.neighborhood) : state.currentParticipant.neighborhood || "") : "",
+      authorAvatarUrl: state.currentParticipant ? state.currentParticipant.avatarUrl || "" : "",
+      protectedPhone: _zap,
+      city: state.selectedCity,
+      originCity: state.currentParticipant ? window.portalOriginCity(state.currentParticipant) : state.selectedCity,
+      serviceCities: [],
+      reachAuthorized: false,
+      category: state.selectedCategory,
+      title,
+      description: _vaga
+        ? _emp + " está contratando " + title + " em " + _cidade + "." + (_salario ? " Salário: " + _salario + "." : " Salário a combinar.")
+        : _emp + " procura trabalho de " + title + " em " + _cidade + "." + (_salario ? " Salário que procura: " + _salario + "." : ""),
+      priceMode: _salario ? "Salário" : "Salário a combinar",
+      price: window.portalJobSalaryNumber(_salario),
+      condition: "Não aplicável",
+      specificFields: _specific,
+      specificInfo: composeSpecificInfo(_specific, ""),
+      duration: "30",
+      expiresAt: Date.now() + 30 * 864e5,
+      videoUrl: "",
+      photos: [],
+      views: 0,
+      likes: [],
+      comments: [],
+      status: "aprovado",
+      creditsPaid: 0,
+      paymentStatus: "isento",
+      history: [{ at: Date.now(), action: "Publicado", by: _emp }],
+      createdAt: Date.now()
+    });
+    syncAdToSupabase(state.ads[0]);
+    qInp.value = "";
+    document.getElementById("quick-job-salary").value = "";
+    var _sInp = document.getElementById("filter-ad-search");
+    if (_sInp) _sInp.value = "";
+    if (state.currentParticipant) awardLegitimateXP(state.currentParticipant, state.settings.xpRules.approvedAd, "Publicação aprovada");
+    saveState();
+    if (state.currentParticipant && window.syncParticipantRecord) syncParticipantRecord(state.currentParticipant);
+    renderCategoriesAndAds();
+    window.__portalQuickPosting = false;
+    showToast((_vaga ? "Vaga" : "Procuro emprego") + " publicado grátis em " + _cidade + "!");
     return;
   }
   if (!quickSellingPhotoDataUrl) {
@@ -7220,8 +7418,8 @@ const CATEGORY_SPECIFIC_FIELDS = {
   "Empresas e com\xE9rcios": ["Ramo", "Hor\xE1rio de funcionamento"],
   "Alimenta\xE7\xE3o e delivery": ["Tipo de comida", "Faz entrega?", "Hor\xE1rio"],
   "Restaurantes e lanchonetes": ["Tipo de comida", "Faz entrega?", "Hor\xE1rio"],
-  "Empregos e vagas": ["Cargo/fun\xE7\xE3o", "Regime", "Experi\xEAncia exigida", "Sal\xE1rio/benef\xEDcios"],
-  "Procuro emprego": ["\xC1rea/fun\xE7\xE3o", "Experi\xEAncia", "Disponibilidade"],
+  "Empregos e vagas": ["Empresa ou pessoa que contrata", "Regime", "Experi\xEAncia exigida", "Sal\xE1rio (opcional)"],
+  "Procuro emprego": ["Seu nome", "Experi\xEAncia", "Disponibilidade", "Sal\xE1rio que procura (opcional)"],
   "Agro e animais": ["Tipo/ra\xE7a", "Idade", "Quantidade"],
   "Esporte e lazer": ["Tipo", "Tamanho/medida"],
   "Sa\xFAde e bem-estar": ["Tipo de atendimento", "Hor\xE1rio"],
@@ -7238,6 +7436,9 @@ window.renderPubSpecificFields = function(values) {
   if (!box) return;
   const cat = ((_a = document.getElementById("pub-category")) == null ? void 0 : _a.value) || "";
   const fields = CATEGORY_SPECIFIC_FIELDS[cat] || ["Bairro/local de retirada"];
+  if (values && !values["Sal\xE1rio (opcional)"] && values["Sal\xE1rio/benef\xEDcios"])
+    values = Object.assign({}, values, { "Sal\xE1rio (opcional)": values["Sal\xE1rio/benef\xEDcios"] });
+  if (window.portalSyncJobForm) window.portalSyncJobForm();
   box.innerHTML = fields.map(
     (label) => `<div><label class="font-bold text-charcoal-800 block mb-1">${escapeHTML(label)}</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" data-specific-label="${escapeHTML(label)}" value="${escapeHTML(values && values[label] || "")}" placeholder="${escapeHTML(label)}" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>`
   ).join("");
@@ -7277,6 +7478,12 @@ window.editMyAd = function(id) {
   var _a;
   const ad = state.ads.find((a) => a.id === id);
   if (!ad) return;
+  /* VENDIDO-SEM-EDITAR-19-12: concluiu/vendeu, nao edita mais;
+     apagar antes continua podendo. */
+  if (ad.concludedStatus) {
+    showToast("Anúncio já concluído (" + ad.concludedStatus + ") não edita mais. Se quiser, apague a publicação.", "error");
+    return;
+  }
   if (window.portalIsOwnSectionCategory(ad.category)) {
     const eraReceita = window.portalIsRecipeCategory(ad.category);
     window.portalMigrateEventAds(false);
@@ -7346,9 +7553,10 @@ function renderAdsSection() {
   const grid = document.getElementById("ads-grid");
   if (!grid) return;
   const search = (((_a = document.getElementById("filter-ad-search")) == null ? void 0 : _a.value) || "").trim().toLowerCase();
-  const priceMode = ((_b = document.getElementById("filter-ad-price-mode")) == null ? void 0 : _b.value) || "ALL";
-  const condition = ((_c = document.getElementById("filter-ad-condition")) == null ? void 0 : _c.value) || "ALL";
-  const maxPrice = Number(((_d = document.getElementById("filter-ad-max-price")) == null ? void 0 : _d.value) || 0);
+  const _jobCat = window.portalIsJobCategory(state.selectedCategory);
+  const priceMode = _jobCat ? "ALL" : ((_b = document.getElementById("filter-ad-price-mode")) == null ? void 0 : _b.value) || "ALL";
+  const condition = _jobCat ? "ALL" : ((_c = document.getElementById("filter-ad-condition")) == null ? void 0 : _c.value) || "ALL";
+  const maxPrice = _jobCat ? 0 : Number(((_d = document.getElementById("filter-ad-max-price")) == null ? void 0 : _d.value) || 0);
   const specific = (((_e = document.getElementById("filter-ad-specific")) == null ? void 0 : _e.value) || "").trim().toLowerCase();
   let list = state.ads.filter(
     /* TESTAR-DENUNCIA-19-12: vendido continua aparecendo com
@@ -7361,9 +7569,9 @@ function renderAdsSection() {
   if (maxPrice > 0) list = list.filter((a) => Number(a.price || 0) <= maxPrice);
   if (search) {
     const term = normalizeSearchText(search);
-    list = list.filter((a) => normalizeSearchText([a.title, a.description, a.category, a.authorName].join(" ")).includes(term));
+    list = list.filter((a) => normalizeSearchText([a.title, a.description, a.category, a.authorName, a.city, a.specificInfo, Object.values(a.specificFields || {}).join(" ")].join(" ")).includes(term));
   }
-  if (specific) list = list.filter((a) => (a.specificInfo || "").toLowerCase().includes(specific));
+  if (specific) list = list.filter((a) => normalizeSearchText([a.title, a.description, a.category, a.authorName, a.city, a.specificInfo, Object.values(a.specificFields || {}).join(" ")].join(" ")).includes(normalizeSearchText(specific)));
   list.sort((a, b) => (a.concludedStatus ? 1 : 0) - (b.concludedStatus ? 1 : 0) || (b.boosted ? 1 : 0) - (a.boosted ? 1 : 0) || Number(b.createdAt) - Number(a.createdAt));
   if (!list.length) {
     grid.innerHTML = `<div class="col-span-full bg-sand-50 border border-sand-200 rounded-3xl p-8 text-center text-xs text-charcoal-800/75">Nenhum an\xFAncio ativo neste filtro em <strong>${escapeHTML(state.selectedCity)}</strong>.</div>`;
@@ -7374,19 +7582,22 @@ function renderAdsSection() {
     const viewsCount = Number(ad.views || 0);
     const likesCount = Array.isArray(ad.likes) ? ad.likes.length : 0;
     const comments = Array.isArray(ad.comments) ? ad.comments : [];
-    const priceText = ad.priceMode === "A combinar" ? "A combinar" : ad.price > 0 ? `R$ ${Number(ad.price).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}` : ad.priceMode;
+    const isJobAd = window.portalIsJobCategory(ad.category);
+    const priceText = isJobAd
+      ? (ad.price > 0 ? `Sal\xE1rio: R$ ${Number(ad.price).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}` : "Sal\xE1rio a combinar")
+      : ad.priceMode === "A combinar" ? "A combinar" : ad.price > 0 ? `R$ ${Number(ad.price).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}` : ad.priceMode;
     return `
           <article id="ad-card-${ad.id}" onclick="registerAdView('${ad.id}')" class="bg-white border ${ad.boosted ? "border-ochre-500 ring-2 ring-ochre-500/20" : "border-sand-300"} rounded-3xl overflow-hidden shadow-sm flex flex-col justify-between cursor-pointer">
             <div>
-              <div class="relative h-48 bg-sand-200">
-                ${((_a2 = ad.photos) == null ? void 0 : _a2[0]) ? `<img loading="lazy" decoding="async" src="${escapeHTML(ad.photos[0])}" alt="${escapeHTML(ad.title)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-charcoal-800/40 text-xs font-bold">Sem imagem</div>`}
+              <div class="relative ${isJobAd && !(ad.photos && ad.photos[0]) ? "h-24" : "h-48"} bg-sand-200">
+                ${((_a2 = ad.photos) == null ? void 0 : _a2[0]) ? `<img loading="lazy" decoding="async" src="${escapeHTML(ad.photos[0])}" alt="${escapeHTML(ad.title)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-charcoal-800/40 text-xs font-bold">${isJobAd ? "\u{1F4BC} " + escapeHTML(ad.category) : "Sem imagem"}</div>`}
                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-charcoal-900/85 text-white text-[10px] font-bold">${escapeHTML(ad.category)}</span>
-                ${ad.concludedStatus === "Vendido" ? `<span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold tracking-wide shadow">VENDIDO</span>` : ""}
+                ${ad.concludedStatus === "Vendido" ? `<span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold tracking-wide shadow">${isJobAd ? (ad.category === "Procuro emprego" ? "JÁ CONSEGUIU" : "VAGA PREENCHIDA") : "VENDIDO"}</span>` : ""}
               </div>
               <div class="p-4 space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-display font-extrabold text-lg text-terracotta-600">${escapeHTML(priceText)}</span>
-                  <span class="px-2 py-0.5 rounded-md bg-sand-100 text-charcoal-800 text-[10px] font-bold">${escapeHTML(ad.priceMode)}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-sand-100 text-charcoal-800 text-[10px] font-bold">${escapeHTML(isJobAd ? "Grátis" : ad.priceMode)}</span>
                 </div>
                 <h3 class="font-display font-bold text-base text-charcoal-900 break-words leading-snug">${escapeHTML(ad.title)}</h3>
                 <p class="text-xs text-charcoal-800/80 break-words leading-relaxed">${escapeHTML(ad.description)}</p>
@@ -7405,13 +7616,12 @@ function renderAdsSection() {
             </div>
 
             <div class="p-4 pt-0 space-y-3" onclick="event.stopPropagation()">
-              <div class="grid grid-cols-2 gap-2 portal-order-buttons">
+              ${isJobAd ? `<button type="button" onclick="initiateProtectedAdvertiserContact('${ad.id}')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"><i class="fa-brands fa-whatsapp"></i> ${ad.category === "Procuro emprego" ? "Chamar no WhatsApp" : "Enviar currículo no WhatsApp"}</button>` : `<div class="grid grid-cols-2 gap-2 portal-order-buttons">
                 <button type="button" onclick="portalOrderAd('${ad.id}','pedido')" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">
                   <i class="fa-brands fa-whatsapp"></i><span>Fazer pedido</span>
                 </button>
                 <button type="button" onclick="portalOrderAd('${ad.id}','disponivel')" class="rounded-xl bg-white border-2 border-emerald-600 text-emerald-700 text-xs font-extrabold transition"><span>Esse item está disponível?</span></button>
-              </div>
-              ${/emprego|vaga|trabalho/i.test(ad.category + " " + ad.title) ? `<button type="button" onclick="initiateProtectedAdvertiserContact('${ad.id}')" class="w-full py-2.5 rounded-xl bg-charcoal-900 text-white text-xs font-bold">\u{1F4C4} Enviar seu curr\xEDculo</button>` : ""}
+              </div>`}
 
               <div class="text-xs pt-1 border-t border-sand-100 space-y-2">
                 <span class="portal-reaction-slot block" data-kind="ad" data-id="${ad.id}">${window.portalReactionBarHTML ? window.portalReactionBarHTML(ad, "ad") : ""}</span>
@@ -7422,7 +7632,7 @@ function renderAdsSection() {
                 <button type="button" onclick="reportAdContent('${ad.id}')" class="text-[11px] text-red-700 hover:underline font-semibold">
                   <i class="fa-solid fa-flag mr-1"></i>Denunciar publicação
                 </button>
-                ${state.isAdmin || ((_b2 = state.currentParticipant) == null ? void 0 : _b2.id) === ad.authorId ? `<button type="button" onclick="editMyAd('${ad.id}')" class="text-[11px] text-charcoal-900 font-bold hover:underline"><i class="fa-solid fa-pen mr-1"></i>Editar an\xFAncio</button>${ad.concludedStatus ? "" : `<button type="button" onclick="concludeMyAd('${ad.id}', 'Vendido')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>Marcar vendido</button>`}<button type="button" onclick="deleteMyAd('${ad.id}')" class="text-[11px] text-red-700 font-bold hover:underline"><i class="fa-solid fa-trash mr-1"></i>Apagar publica\xE7\xE3o</button>` : ""}
+                ${state.isAdmin || ((_b2 = state.currentParticipant) == null ? void 0 : _b2.id) === ad.authorId ? `${ad.concludedStatus ? "" : `<button type="button" onclick="editMyAd('${ad.id}')" class="text-[11px] text-charcoal-900 font-bold hover:underline"><i class="fa-solid fa-pen mr-1"></i>Editar an\xFAncio</button>`}${ad.concludedStatus ? "" : `<button type="button" onclick="concludeMyAd('${ad.id}', 'Vendido')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>${isJobAd ? (ad.category === "Procuro emprego" ? "Marcar que já conseguiu" : "Marcar vaga preenchida") : "Marcar vendido"}</button>`}<button type="button" onclick="deleteMyAd('${ad.id}')" class="text-[11px] text-red-700 font-bold hover:underline"><i class="fa-solid fa-trash mr-1"></i>Apagar publica\xE7\xE3o</button>` : ""}
                 </div>
               </div>
 
@@ -8885,7 +9095,7 @@ window.__portalUniversalPublishInner = async function(e) {
   const authorId = ((_a = state.currentParticipant) == null ? void 0 : _a.id) || "admin";
   const authorName = state.currentParticipant ? state.currentParticipant.commercialName || `${state.currentParticipant.firstName} ${state.currentParticipant.lastName}` : "Administra\xE7\xE3o PORTAL BR-367";
   const protectedPhone = (document.getElementById("pub-whatsapp") && document.getElementById("pub-whatsapp").value.trim()) || ((_b = state.currentParticipant) == null ? void 0 : _b.whatsapp) || "";
-  if (!window.portalValidWhatsApp(protectedPhone)) { showToast("Informe seu WhatsApp para pedidos, com DDD, ex.: (38) 99999-9999.", "error"); return; }
+  if (!window.portalValidWhatsApp(protectedPhone)) { showToast("Informe seu WhatsApp para contato, com DDD, ex.: (38) 99999-9999.", "error"); return; }
   const initialStatus = "aprovado";
   let driverData = null;
   if (type === "mobilidade" || type === "socorro") {
@@ -9046,26 +9256,38 @@ window.__portalUniversalPublishInner = async function(e) {
   if (type === "anuncio") {
     const chosenCat = document.getElementById("pub-category").value;
     const specificFields = collectPubSpecificFields();
+    /* EMPREGO-CAMPOS-19-12: salario opcional no lugar do preco,
+       sem conservacao e sem foto de produto. */
+    const _isJobPub = window.portalIsJobCategory(chosenCat);
+    const _salaryText = _isJobPub ? (specificFields["Sal\xE1rio (opcional)"] || specificFields["Sal\xE1rio que procura (opcional)"] || "") : "";
+    const _pubPriceMode = _isJobPub ? (_salaryText ? "Sal\xE1rio" : "Sal\xE1rio a combinar") : document.getElementById("pub-price-mode").value;
+    const _pubPrice = _isJobPub ? window.portalJobSalaryNumber(_salaryText) : Number(document.getElementById("pub-price").value || 0);
+    const _pubCondition = _isJobPub ? "N\xE3o aplic\xE1vel" : document.getElementById("pub-condition").value;
     const specificExtra = document.getElementById("pub-specific-info").value.trim();
     const durationDays = 30; /* CREDITO-SO-EVENTO-19-12: validade 30 dias */
     const editId = document.getElementById("pub-edit-id").value;
     const existing = editId ? state.ads.find((a) => a.id === editId) : null;
+    if (existing && existing.concludedStatus) {
+      /* VENDIDO-SEM-EDITAR-19-12 */
+      showToast("Anúncio já concluído (" + existing.concludedStatus + ") não edita mais. Se quiser, apague a publicação.", "error");
+      return;
+    }
     if (existing && (state.isAdmin || existing.authorId === authorId)) {
       Object.assign(existing, {
         originCity, serviceCities, reachAuthorized,
         category: chosenCat,
         title,
         description,
-        priceMode: document.getElementById("pub-price-mode").value,
-        price: Number(document.getElementById("pub-price").value || 0),
-        condition: document.getElementById("pub-condition").value,
+        priceMode: _pubPriceMode,
+        price: _pubPrice,
+        condition: _pubCondition,
         specificFields,
         specificInfo: composeSpecificInfo(specificFields, specificExtra),
         duration: String(durationDays),
         videoUrl: document.getElementById("pub-video-url").value.trim(),
         updatedAt: Date.now()
       });
-      if (photos.length) existing.photos = photos;
+      if (photos.length && !_isJobPub) existing.photos = photos;
       if (window.portalAdHistory) window.portalAdHistory(existing, "Editado");
       if (!existing.expiresAt) existing.expiresAt = adExpiresAt(existing);
       if (state.currentParticipant) awardLegitimateXP(state.currentParticipant, state.settings.xpRules.legitimateUpdate, "Atualização legítima");
@@ -9090,15 +9312,15 @@ window.__portalUniversalPublishInner = async function(e) {
       category: chosenCat,
       title,
       description,
-      priceMode: document.getElementById("pub-price-mode").value,
-      price: Number(document.getElementById("pub-price").value || 0),
-      condition: document.getElementById("pub-condition").value,
+      priceMode: _pubPriceMode,
+      price: _pubPrice,
+      condition: _pubCondition,
       specificFields,
       specificInfo: composeSpecificInfo(specificFields, specificExtra),
       duration: String(durationDays),
       expiresAt: Date.now() + durationDays * 864e5,
-      videoUrl: document.getElementById("pub-video-url").value.trim(),
-      photos,
+      videoUrl: _isJobPub ? "" : document.getElementById("pub-video-url").value.trim(),
+      photos: _isJobPub ? [] : photos,
       views: 0,
       likes: [],
       comments: [],
@@ -9832,7 +10054,7 @@ function renderAdminCentralModule() {
                 ${(a.history || []).length ? `<p class="text-[10px] text-charcoal-800/60">Histórico: ${(a.history || []).slice(-3).map((h) => escapeHTML(h.action) + " (" + new Date(h.at).toLocaleDateString("pt-BR") + ")").join(" \u2022 ")}</p>` : ""}
               </div>
               <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="editMyAd('${a.id}')" class="px-2.5 py-1.5 rounded-lg bg-sand-100 border border-sand-300 font-bold">Editar</button>
+                ${a.concludedStatus ? "" : `<button type="button" onclick="editMyAd('${a.id}')" class="px-2.5 py-1.5 rounded-lg bg-sand-100 border border-sand-300 font-bold">Editar</button>`}
                 <button type="button" onclick="adminSetAdStatus('${a.id}', 'aprovado')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Aprovar</button>
                 <button type="button" onclick="adminSetAdStatus('${a.id}', 'rejeitado')" class="px-2.5 py-1.5 rounded-lg bg-amber-600 text-white font-bold">Recusar</button>
                 <button type="button" onclick="adminDeleteAd('${a.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-600 text-white font-bold">Excluir</button>
@@ -11186,10 +11408,11 @@ window.addEventListener("DOMContentLoaded", () => {
         var owner = null;
         try { owner = (state.participants || []).find(function (p) { return p.id === ad.authorId; }); } catch (e) {}
         var phone = (owner && owner.whatsapp) || ad.protectedPhone || "";
-        var link = location.origin + location.pathname + "?cidade=" + encodeURIComponent(ad.city || "") + "&anuncio=" + encodeURIComponent(ad.id);
+        /* PEDIDO-SEM-LINK-19-12: sem link na mensagem, so
+           Vim pelo Portal BR-367 + anuncio/cidade. */
         var msg = tipo === "disponivel"
-          ? "Olá! Vim pelo Portal BR-367. Vi seu anúncio \"" + ad.title + "\" (" + (ad.city || "") + "). Esse item ainda está disponível? " + link
-          : "Olá! Vim pelo Portal BR-367. Esse item ainda está disponível? Quero fazer um pedido: \"" + ad.title + "\" (" + (ad.city || "") + "). " + link;
+          ? "Olá! Vim pelo Portal BR-367. Vi seu anúncio \"" + ad.title + "\" (" + (ad.city || "") + "). Esse item ainda está disponível?"
+          : "Olá! Vim pelo Portal BR-367. Esse item ainda está disponível? Quero fazer um pedido: \"" + ad.title + "\" (" + (ad.city || "") + ").";
         try { pushNotification("Novo pedido", "Pedido em \"" + ad.title + "\"", state.currentParticipant.firstName + " quer fazer um pedido.", ad.authorId); } catch (e) {}
         openOrder(phone, msg);
       };
