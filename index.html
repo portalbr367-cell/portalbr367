@@ -2832,26 +2832,6 @@
       letter-spacing: .015em !important;
       text-shadow: none !important;
     }
-    /* plaquinha verde de rodovia BR no lugar do logo redondo:
-       verde, letra branca, borda branca, sem sombra */
-    html body header.portal-main-header .portal-placa-logo {
-      display: inline-block;
-      flex: 0 0 auto;
-      align-self: center;
-      background: #007A3D !important;
-      color: #FFFFFF !important;
-      border: 3px solid #FFFFFF !important;
-      border-radius: 10px !important;
-      padding: .32em .5em !important;
-      font-family: "Plus Jakarta Sans", Inter, system-ui, Arial, sans-serif !important;
-      font-size: clamp(1.05rem, 4.6vw, 1.6rem) !important;
-      font-weight: 900 !important;
-      letter-spacing: .05em !important;
-      line-height: 1.1 !important;
-      box-shadow: none !important;
-      text-shadow: none !important;
-      white-space: nowrap;
-    }
     /* convite pra ativar notificacao ao seguir: cartao simples,
        embaixo, sem travar a tela e sem sombra nas letras */
     #portal-convite-sino {
@@ -2880,6 +2860,211 @@
     #portal-convite-sino .convite-agora-nao {
       flex: 0 0 auto; padding: 0 14px; background: transparent;
       border: 1.5px solid currentColor; color: inherit;
+    }
+  </style>
+
+  <style id="portal-topo-foto-19-12">
+    /* TOPO-FOTO-19-12: topo igual ao print dela (19/12 13:50).
+       Logo redondo, letra marrom, caixinhas com borda marrom.
+       NENHUMA sombra/halo branco embaixo das letras. */
+    .portal-top-strip {
+      background: linear-gradient(180deg, #C7501F 0 5px, #FFF3DC 5px) !important;
+      color: #2B1B12 !important;
+      border-bottom: 1px solid rgba(125,50,32,.25) !important;
+    }
+    .portal-top-strip .text-sand-100, .portal-top-strip .text-sand-200,
+    .portal-top-strip .text-sand-400 { color: #5C2415 !important; }
+    .portal-top-strip button { color: #2B1B12 !important; font-weight: 800 !important; }
+    .portal-theme-choice {
+      border: 1.5px solid rgba(125,50,32,.55) !important;
+      background: rgba(255,255,255,.65) !important; border-radius: 999px !important;
+    }
+    .portal-theme-option { color: #5C2415 !important; }
+    .portal-theme-option.is-active {
+      background: #C2593F !important; color: #FFFFFF !important; box-shadow: none !important;
+    }
+    /* foto do Vale clara de novo (sem escurecer pra letra branca) */
+    html body header.portal-main-header .portal-vale-photo {
+      filter: none !important;
+    }
+    html body header.portal-main-header[data-sky="noite"] .portal-vale-photo,
+    html body header.portal-main-header[data-sky="madrugada"] .portal-vale-photo,
+    html.portal-dark body header.portal-main-header .portal-vale-photo {
+      filter: brightness(.62) saturate(.85) !important;
+    }
+    /* marca: logo redondo à esquerda, textos ao lado, como na foto */
+    html body header.portal-main-header .max-w-7xl > .flex > .group {
+      display: grid !important;
+      grid-template-columns: auto minmax(0, 1fr) !important;
+      column-gap: .85rem !important; align-items: start !important;
+      flex: 1 1 100% !important; min-width: 0 !important;
+    }
+    html body header.portal-main-header .portal-logo-foto {
+      width: 76px !important; height: 76px !important;
+      border-radius: 999px !important; object-fit: cover !important;
+      border: 3px solid #E8B34B !important; box-shadow: none !important;
+      margin-top: 7.2rem !important; flex: 0 0 auto !important;
+    }
+    @media (max-width: 640px) {
+      html body header.portal-main-header .portal-logo-foto {
+        width: 64px !important; height: 64px !important; margin-top: 6.4rem !important;
+      }
+    }
+    /* letras marrons, sem sombra nenhuma */
+    html body header.portal-main-header .portal-header-text,
+    html body header.portal-main-header .portal-header-text * {
+      text-shadow: none !important;
+    }
+    html body header.portal-main-header .portal-header-text a[href="#hero-portal"] {
+      color: #7A2E1B !important; font-weight: 900 !important;
+      font-size: clamp(1.55rem, 6vw, 2.5rem) !important; letter-spacing: .01em !important;
+    }
+    html body header.portal-main-header .portal-header-text .flex > span {
+      display: none !important; /* selo ao lado do nome não tinha na foto */
+    }
+    html body header.portal-main-header .portal-header-text > p:nth-of-type(1) {
+      color: #2B1B12 !important; font-weight: 700 !important;
+      font-size: clamp(.85rem, 3.4vw, 1rem) !important;
+    }
+    html body header.portal-main-header .portal-header-text #portal-city-hero-name {
+      color: #241611 !important; font-weight: 900 !important;
+      text-transform: uppercase !important;
+    }
+    html body header.portal-main-header .portal-header-text #portal-clock {
+      color: #8A3B22 !important; font-weight: 900 !important;
+    }
+    /* caixinhas arredondadas com borda marrom: clima/seguidores/seguindo */
+    html body header.portal-main-header #portal-weather,
+    html body header.portal-main-header .portal-followers-pill {
+      background: rgba(255,247,234,.92) !important;
+      border: 1.5px solid #8A4A2B !important; border-radius: 999px !important;
+      color: #2B1B12 !important; font-weight: 800 !important;
+      padding: .55rem .95rem !important; box-shadow: none !important;
+      backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    }
+    html body header.portal-main-header .portal-followers-top {
+      display: flex !important; flex-wrap: wrap !important;
+      gap: .5rem !important; align-items: center !important;
+    }
+    html body header.portal-main-header .portal-followers-pill {
+      flex: 1 1 100% !important; max-width: max-content !important;
+      display: inline-flex !important; gap: .35rem !important; align-items: center !important;
+    }
+    html body header.portal-main-header .portal-followers-pill strong {
+      color: #241611 !important;
+    }
+    /* Seguir o Portal marrom + sininho em caixinha, lado a lado */
+    html body header.portal-main-header .portal-follow-top-btn {
+      background: linear-gradient(90deg,#9E422B 0%,#B04A30 100%) !important;
+      color: #FFFFFF !important; border: 0 !important; border-radius: 18px !important;
+      padding: .85rem 1.5rem !important; font-weight: 900 !important;
+      font-size: 1rem !important; box-shadow: none !important; min-height: 52px !important;
+    }
+    html body header.portal-main-header .portal-follow-top-btn.is-following {
+      background: rgba(255,247,234,.92) !important; color: #7A2E1B !important;
+      border: 1.5px solid #8A4A2B !important;
+    }
+    html body header.portal-main-header .portal-bell-top-btn {
+      background: rgba(255,247,234,.92) !important;
+      border: 1.5px solid #8A4A2B !important; border-radius: 18px !important;
+      width: 58px !important; min-height: 52px !important;
+      font-size: 1.25rem !important; box-shadow: none !important;
+    }
+    html body header.portal-main-header .portal-bell-top-btn.is-active {
+      background: linear-gradient(90deg,#9E422B 0%,#B04A30 100%) !important;
+    }
+    /* cidade selecionada branca arredondada */
+    html body header.portal-main-header .portal-city-pill {
+      background: #FFFFFF !important; border: 1px solid #E7D8C4 !important;
+      border-radius: 22px !important; padding: .7rem 1rem !important;
+      box-shadow: none !important; flex: 1 1 100% !important; max-width: 34rem !important;
+    }
+    html body header.portal-main-header .portal-city-pill label {
+      color: #8A7A6B !important; letter-spacing: .08em !important;
+    }
+    html body header.portal-main-header .portal-city-pill select {
+      color: #241611 !important; font-weight: 900 !important; font-size: 1rem !important;
+    }
+    /* Minha Conta + Anunciar Grátis */
+    html body header.portal-main-header #topbar-participant-btn {
+      background: #FFFFFF !important; color: #241611 !important;
+      border: 1px solid #E7D8C4 !important; border-radius: 20px !important;
+      padding: .9rem 1.25rem !important; font-weight: 900 !important;
+      font-size: .95rem !important; box-shadow: none !important; min-height: 52px !important;
+    }
+    html body header.portal-main-header button[onclick^="openPublishModal"] {
+      background: linear-gradient(90deg,#9E422B 0%,#B04A30 100%) !important;
+      color: #FFFFFF !important; border-radius: 20px !important;
+      padding: .9rem 1.25rem !important; font-weight: 900 !important;
+      font-size: .95rem !important; box-shadow: none !important; min-height: 52px !important;
+    }
+    html body header.portal-main-header .portal-pago-selo {
+      background: #F6C453 !important; color: #5C2415 !important;
+      border-radius: 999px !important; padding: .15rem .55rem !important;
+      font-size: .72rem !important; font-weight: 900 !important;
+    }
+    /* atalhos: Aberto agora / Onde almoçar AGORA / O que tá tendo */
+    html body header.portal-main-header nav { border-top: 0 !important; gap: .55rem !important; }
+    html body header.portal-main-header nav > a {
+      border-radius: 999px !important; padding: .7rem 1.05rem !important;
+      background: rgba(255,247,234,.95) !important; color: #2B1B12 !important;
+      border: 1px solid #E7D8C4 !important; font-weight: 900 !important;
+      box-shadow: none !important; text-shadow: none !important;
+    }
+    html body header.portal-main-header nav > a:nth-of-type(1) { color: #1E6B3A !important; }
+    html body header.portal-main-header nav > a:nth-of-type(2) {
+      background: linear-gradient(90deg,#9E422B 0%,#B04A30 100%) !important;
+      color: #FFFFFF !important; border-color: transparent !important;
+    }
+    html body header.portal-main-header #nav-almocar-lanche::after {
+      content: "AGORA"; background: #FFF3DC; color: #7A2E1B;
+      border-radius: 999px; padding: .1rem .45rem; margin-left: .45rem;
+      font-size: .65rem; font-weight: 900; letter-spacing: .05em;
+    }
+    /* noite / escuro: letra clara pra ler, caixinha escura, sem halo */
+    html.portal-dark .portal-top-strip,
+    html body header.portal-main-header[data-sky="noite"] ~ * .portal-top-strip {
+      background: #2B1B12 !important; color: #FFF7EA !important;
+    }
+    html.portal-dark .portal-top-strip button { color: #FFF7EA !important; }
+    html.portal-dark body header.portal-main-header .portal-header-text a[href="#hero-portal"],
+    html body header.portal-main-header[data-sky="noite"] .portal-header-text a[href="#hero-portal"],
+    html body header.portal-main-header[data-sky="madrugada"] .portal-header-text a[href="#hero-portal"],
+    html body header.portal-main-header[data-weather="chuva"] .portal-header-text a[href="#hero-portal"],
+    html body header.portal-main-header[data-weather="tempestade"] .portal-header-text a[href="#hero-portal"] {
+      color: #FFCF99 !important;
+    }
+    html.portal-dark body header.portal-main-header .portal-header-text #portal-city-hero-name,
+    html body header.portal-main-header[data-sky="noite"] .portal-header-text #portal-city-hero-name,
+    html body header.portal-main-header[data-sky="madrugada"] .portal-header-text #portal-city-hero-name,
+    html body header.portal-main-header[data-weather="chuva"] .portal-header-text #portal-city-hero-name,
+    html body header.portal-main-header[data-weather="tempestade"] .portal-header-text #portal-city-hero-name {
+      color: #FFF7EA !important;
+    }
+    html.portal-dark body header.portal-main-header .portal-header-text > p:nth-of-type(1),
+    html.portal-dark body header.portal-main-header .portal-header-text #portal-clock,
+    html body header.portal-main-header[data-sky="noite"] .portal-header-text > p:nth-of-type(1),
+    html body header.portal-main-header[data-sky="noite"] .portal-header-text #portal-clock {
+      color: #FFF3D6 !important;
+    }
+    html.portal-dark body header.portal-main-header #portal-weather,
+    html.portal-dark body header.portal-main-header .portal-followers-pill,
+    html.portal-dark body header.portal-main-header .portal-bell-top-btn {
+      background: rgba(43,27,18,.92) !important; color: #FFF7EA !important;
+      border-color: #E8B34B !important;
+    }
+    html.portal-dark body header.portal-main-header .portal-followers-pill strong {
+      color: #FFF7EA !important;
+    }
+    /* Apagar publicação: botão grande e vermelho, dono/admin acham
+       fácil também no vendido (print dela 19/12) */
+    .portal-apagar-btn {
+      display: inline-flex !important; align-items: center !important; gap: .4rem !important;
+      background: #B91C1C !important; color: #FFFFFF !important; border: 0 !important;
+      border-radius: 14px !important; padding: .7rem 1.1rem !important;
+      font-size: .85rem !important; font-weight: 900 !important;
+      min-height: 46px !important; cursor: pointer !important;
+      box-shadow: none !important; text-shadow: none !important;
     }
   </style>
 </head>
@@ -2993,10 +3178,10 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <!-- Marca -->
         <div class="flex items-center gap-3 group">
-<span class="portal-placa-logo" aria-label="BR-367">BR-367</span>
+<img loading="eager" decoding="async" src="data:image/jpeg;base64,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" alt="Portal BR-367" class="portal-logo-foto" />
           <div class="portal-header-text">
             <div class="flex items-center gap-2">
-              <a href="#hero-portal" class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-charcoal-900">PORTAL</a>
+              <a href="#hero-portal" class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-charcoal-900">PORTAL BR-367</a>
               <span class="hidden sm:inline-block px-2 py-0.5 rounded-md bg-terracotta-500/15 text-terracotta-700 text-[10px] font-bold uppercase">Vale do Jequitinhonha</span>
             </div>
             <p class="text-[11px] sm:text-xs font-medium text-charcoal-800/80">Tudo o que movimenta o Vale!</p>
@@ -8548,17 +8733,17 @@ function renderAdsSection() {
                   <button type="button" onclick="event.stopPropagation(); openPublicProfileModal('${ad.authorId}')" class="font-bold text-charcoal-900 hover:text-terracotta-600">
                     <span class="inline-flex items-center gap-1.5">${window.portalAuthorAvatarHTML(ad, "w-7 h-7 text-[10px]")}${escapeHTML(ad.authorName)}</span>
                   </button>
-                  <span class="text-charcoal-800/60 break-words">Origem: ${escapeHTML(window.portalReachLabel(ad))}${window.portalAdNeighborhood && window.portalAdNeighborhood(ad) ? " • " + escapeHTML(window.portalAdNeighborhood(ad)) : ""}</span>
+                  <span class="text-charcoal-800/60 break-words">${escapeHTML(window.portalReachLabel(ad))}${window.portalAdNeighborhood && window.portalAdNeighborhood(ad) ? " • " + escapeHTML(window.portalAdNeighborhood(ad)) : ""}</span>
                 </div>
               </div>
             </div>
 
             <div class="p-4 pt-0 space-y-3" onclick="event.stopPropagation()">
               ${isJobAd ? `<button type="button" onclick="initiateProtectedAdvertiserContact('${ad.id}')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"><i class="fa-brands fa-whatsapp"></i> ${ad.category === "Procuro emprego" ? "Chamar no WhatsApp" : "Enviar currículo no WhatsApp"}</button>` : `<div class="grid grid-cols-2 gap-2 portal-order-buttons">
-                <button type="button" onclick="portalOrderAd('${ad.id}','pedido')" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">
+                <button type="button" onclick="portalOrderAd('${ad.id}','pedido')" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition ${ad.concludedStatus ? "col-span-2" : ""}">
                   <i class="fa-brands fa-whatsapp"></i><span>Fazer pedido</span>
                 </button>
-                <button type="button" onclick="portalOrderAd('${ad.id}','disponivel')" class="rounded-xl bg-white border-2 border-emerald-600 text-emerald-700 text-xs font-extrabold transition"><span>Esse item está disponível?</span></button>
+                ${ad.concludedStatus ? "" : `<button type="button" onclick="portalOrderAd('${ad.id}','disponivel')" class="rounded-xl bg-white border-2 border-emerald-600 text-emerald-700 text-xs font-extrabold transition"><span>Esse item está disponível?</span></button>`}
               </div>`}
 
               <div class="text-xs pt-1 border-t border-sand-100 space-y-2">
@@ -8571,7 +8756,7 @@ function renderAdsSection() {
                 <button type="button" onclick="reportAdContent('${ad.id}')" class="text-[11px] text-red-700 hover:underline font-semibold">
                   <i class="fa-solid fa-flag mr-1"></i>Denunciar publicação
                 </button>
-                ${state.isAdmin || ((_b2 = state.currentParticipant) == null ? void 0 : _b2.id) === ad.authorId ? `${ad.concludedStatus ? "" : `<button type="button" onclick="editMyAd('${ad.id}')" class="text-[11px] text-charcoal-900 font-bold hover:underline"><i class="fa-solid fa-pen mr-1"></i>Editar an\xFAncio</button>`}${ad.concludedStatus ? "" : `<button type="button" onclick="concludeMyAd('${ad.id}', 'Vendido')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>${isJobAd ? (ad.category === "Procuro emprego" ? "Marcar que já conseguiu" : "Marcar vaga preenchida") : "Marcar vendido"}</button>`}<button type="button" onclick="deleteMyAd('${ad.id}')" class="text-[11px] text-red-700 font-bold hover:underline"><i class="fa-solid fa-trash mr-1"></i>Apagar publica\xE7\xE3o</button>` : ""}
+                ${state.isAdmin || ((_b2 = state.currentParticipant) == null ? void 0 : _b2.id) === ad.authorId ? `${ad.concludedStatus ? "" : `<button type="button" onclick="editMyAd('${ad.id}')" class="text-[11px] text-charcoal-900 font-bold hover:underline"><i class="fa-solid fa-pen mr-1"></i>Editar an\xFAncio</button>`}${ad.concludedStatus ? "" : `<button type="button" onclick="concludeMyAd('${ad.id}', 'Vendido')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>${isJobAd ? (ad.category === "Procuro emprego" ? "Marcar que já conseguiu" : "Marcar vaga preenchida") : "Marcar vendido"}</button>`}<button type="button" onclick="deleteMyAd('${ad.id}')" class="portal-apagar-btn"><i class="fa-solid fa-trash mr-1"></i>Apagar publica\xE7\xE3o</button>` : ""}
                 </div>
               </div>
 
@@ -9548,7 +9733,7 @@ window.switchParticipantTab = function(tab) {
                     <option value="Negociado">Negociado</option>
                     <option value="Servi\xE7o conclu\xEDdo">Servi\xE7o conclu\xEDdo</option>
                   </select>
-                  <button type="button" onclick="deleteMyAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-800 font-bold">Excluir</button>
+                  <button type="button" onclick="deleteMyAd('${ad.id}')" class="portal-apagar-btn">🗑️ Apagar publicação</button>
                 </div>
               </div>
             `).join("") || `<p class="text-charcoal-800/70">Nenhum an\xFAncio ativo.</p>`}
@@ -9582,7 +9767,7 @@ window.switchParticipantTab = function(tab) {
                     <button type="button" onclick="openEventDetail('${i.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-sand-300 font-bold">Ver</button>
                     <button type="button" onclick="adminEditEvent('${i.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-sand-300 font-bold">Editar</button>
                     ${i.cancelled ? "" : `<button type="button" onclick="portalCancelEvent('${i.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-900 font-bold">Cancelar evento</button>`}
-                    <button type="button" onclick="deleteMyEvent('${i.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-800 font-bold">Excluir</button>
+                    <button type="button" onclick="deleteMyEvent('${i.id}')" class="portal-apagar-btn">🗑️ Apagar publicação</button>
                   </div>` : ""}
                 </div>`)).join("") || `<p class="text-charcoal-800/70">Nenhuma outra publicação ainda. Evento, gastronomia, mobilidade e socorro que você publicar aparecem aqui.</p>`}
             </div>
@@ -9592,7 +9777,7 @@ window.switchParticipantTab = function(tab) {
               ${historyAds.map((ad) => `
                 <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex justify-between mb-1.5">
                   <strong>${escapeHTML(ad.title)}</strong>
-                  <span class="flex items-center gap-2"><span class="font-bold text-emerald-800">${escapeHTML(ad.concludedStatus || "Vencido")}</span>${ad.concludedStatus ? "" : `<button type="button" onclick="renewMyAd('${ad.id}')" class="px-2.5 py-1 rounded-lg bg-terracotta-500 text-white font-bold">Renovar grátis (+30 dias)</button>`}<button type="button" onclick="deleteMyAd('${ad.id}')" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-800 font-bold">Apagar</button></span>
+                  <span class="flex items-center gap-2"><span class="font-bold text-emerald-800">${escapeHTML(ad.concludedStatus || "Vencido")}</span>${ad.concludedStatus ? "" : `<button type="button" onclick="renewMyAd('${ad.id}')" class="px-2.5 py-1 rounded-lg bg-terracotta-500 text-white font-bold">Renovar grátis (+30 dias)</button>`}<button type="button" onclick="deleteMyAd('${ad.id}')" class="portal-apagar-btn">🗑️ Apagar publicação</button></span>
                 </div>
               `).join("") || `<p class="text-charcoal-800/60">Sem hist\xF3rico de conclu\xEDdos.</p>`}
             </div>
@@ -10872,7 +11057,7 @@ function renderAdminCentralModule() {
                 <button type="button" onclick="adminResetParticipantPassword('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 font-bold">Recuperar conta</button>
                 <button type="button" onclick="adminToggleParticipantSuspend('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 font-bold">${p.status === "suspenso" ? "Reativar" : "Suspender"}</button>
                 <button type="button" onclick="portalAdminToggleLuto('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-charcoal-900 text-white font-bold">${p.emLuto ? "Tirar luto" : "Marcar em luto"}</button><button type="button" onclick="portalAdminToggleHelper('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 font-bold">${p.helperCity ? "Guardião de " + escapeHTML(p.helperCity) : "Nomear guardião da cidade"}</button>
-                <button type="button" onclick="adminDeleteParticipant('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-800 font-bold">Excluir</button>
+                <button type="button" onclick="adminDeleteParticipant('${p.id}')" class="portal-apagar-btn">🗑️ Apagar publicação</button>
               </div>
             </div>
           `;
@@ -15824,7 +16009,7 @@ window.addEventListener("DOMContentLoaded", () => {
                 ? (ad.concludedStatus ? "" : '<button type="button" onclick="portalOpenRentalForm(\'' + ad.id + '\')" class="text-[11px] text-charcoal-900 font-bold hover:underline"><i class="fa-solid fa-pen mr-1"></i>Editar anúncio</button>')
                 + (ad.concludedStatus ? "" : '<button type="button" onclick="renewMyAd(\'' + ad.id + '\')" class="text-[11px] text-terracotta-700 font-bold hover:underline">Renovar grátis</button>')
                 + (ad.concludedStatus ? "" : '<button type="button" onclick="concludeMyAd(\'' + ad.id + '\', \'Alugado\')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>Marcar alugado</button>')
-                + '<button type="button" onclick="deleteMyAd(\'' + ad.id + '\')" class="text-[11px] text-red-700 font-bold hover:underline"><i class="fa-solid fa-trash mr-1"></i>Apagar publicação</button>'
+                + '<button type="button" onclick="deleteMyAd(\'' + ad.id + '\')" class="portal-apagar-btn"><i class="fa-solid fa-trash mr-1"></i>Apagar publicação</button>'
                 : "")
             + "</div></div></article>";
         }).join("");
@@ -16944,7 +17129,7 @@ window.addEventListener("DOMContentLoaded", () => {
           ? (ad.concludedStatus ? "" : '<button type="button" onclick="portalOpenDiaForm(\'' + kind + '\',\'' + ad.id + '\')" class="text-[11px] text-charcoal-900 font-bold hover:underline"><i class="fa-solid fa-pen mr-1"></i>Editar</button>')
           + (ad.concludedStatus ? "" : '<button type="button" onclick="renewMyAd(\'' + ad.id + '\')" class="text-[11px] text-terracotta-700 font-bold hover:underline">Renovar grátis</button>')
           + (ad.concludedStatus ? "" : '<button type="button" onclick="portalDiaConclude(\'' + ad.id + '\')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>' + esc(cfg.doneBtn) + "</button>")
-          + '<button type="button" onclick="deleteMyAd(\'' + ad.id + '\')" class="text-[11px] text-red-700 font-bold hover:underline"><i class="fa-solid fa-trash mr-1"></i>Apagar publicação</button>'
+          + '<button type="button" onclick="deleteMyAd(\'' + ad.id + '\')" class="portal-apagar-btn"><i class="fa-solid fa-trash mr-1"></i>Apagar publicação</button>'
           : "")
       + "</div></div></article>";
   }
@@ -17690,7 +17875,7 @@ window.addEventListener("DOMContentLoaded", () => {
       + (mine
           ? (ad.concludedStatus ? "" : '<button type="button" onclick="portalOpenSonhoForm(\'' + kind + '\',\'' + ad.id + '\')" class="text-[11px] text-charcoal-900 font-bold hover:underline"><i class="fa-solid fa-pen mr-1"></i>Editar</button>')
           + (ad.concludedStatus ? "" : '<button type="button" onclick="portalSonhoConclude(\'' + ad.id + '\')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>' + esc(cfg.doneBtn) + "</button>")
-          + '<button type="button" onclick="deleteMyAd(\'' + ad.id + '\')" class="text-[11px] text-red-700 font-bold hover:underline"><i class="fa-solid fa-trash mr-1"></i>Apagar publicação</button>'
+          + '<button type="button" onclick="deleteMyAd(\'' + ad.id + '\')" class="portal-apagar-btn"><i class="fa-solid fa-trash mr-1"></i>Apagar publicação</button>'
           : "")
       + "</div></div></article>";
   }
@@ -19084,7 +19269,7 @@ window.addEventListener("DOMContentLoaded", () => {
           : "")
       + (mine
           ? (ad.concludedStatus ? "" : '<button type="button" onclick="portalBocaConclude(\'' + ad.id + '\')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>' + esc(cfg.doneBtn) + "</button>")
-          + '<button type="button" onclick="deleteMyAd(\'' + ad.id + '\')" class="text-[11px] text-red-700 font-bold hover:underline"><i class="fa-solid fa-trash mr-1"></i>Apagar publicação</button>'
+          + '<button type="button" onclick="deleteMyAd(\'' + ad.id + '\')" class="portal-apagar-btn"><i class="fa-solid fa-trash mr-1"></i>Apagar publicação</button>'
           : "")
       + "</div></div></article>";
   }
@@ -20623,6 +20808,804 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", por); else por();
   setTimeout(por, 1500);
+})();
+</script>
+
+<script>
+/* PAUSA-CAFE-COMPLETA-19-12: quadro fixo das 15h, tema por dia da
+   semana, conteudo da tarde e envio de morador com aprovacao no
+   admin. Desafio vale XP, nao credito: sem credito por enquanto.
+   Notificacao so pra quem tem cadastro, segue a cidade, marcou o
+   sininho e escolheu a pausa; aviso na tela, envio automatico em
+   preparacao. Reaproveita Receita do dia e Mural da saudade. */
+(function () {
+  var CAT = "Pausa para o Café";
+  var prevCat = window.portalIsDiaADiaCategory;
+  window.portalIsDiaADiaCategory = function (cat) {
+    return cat === CAT || (prevCat ? prevCat(cat) : false);
+  };
+  function $(id) { return document.getElementById(id); }
+  function esc(v) { return typeof escapeHTML === "function" ? escapeHTML(v == null ? "" : v) : String(v == null ? "" : v).replace(/</g, "&lt;"); }
+  function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim(); }
+  function hojeSP() {
+    try { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+    catch (e) { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  }
+  function diaSemanaSP() {
+    try {
+      var nome = new Intl.DateTimeFormat("en-US", { timeZone: "America/Sao_Paulo", weekday: "short" }).format(new Date());
+      return { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[nome];
+    } catch (e) { return new Date().getDay(); }
+  }
+  function diaDoAno() {
+    var p = hojeSP().split("-").map(Number);
+    return Math.floor((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(p[0], 0, 0)) / 864e5);
+  }
+  var TEMAS = ["Domingo — Fé e gratidão", "Segunda — Comece bem a semana",
+    "Terça — Curiosidades do Vale", "Quarta — Receita da vovó",
+    "Quinta — Desafio", "Sexta — Humor e descontração",
+    "Sábado — Memórias e histórias"];
+  window.portalPausaCafeTema = function (dia) {
+    return TEMAS[((Number(dia) % 7) + 7) % 7];
+  };
+  var FRASES = [
+    "Quem tem raiz no Vale nunca anda sozinho.",
+    "Comece a semana com café passado e coração leve.",
+    "Cada cidade do Vale guarda uma história esperando pra ser contada.",
+    "Receita de vó é abraço que se come.",
+    "Errar faz parte; tentar de novo é o que conta.",
+    "Sextou no Vale: risada boa também é remédio.",
+    "Memória boa é aquela que a gente conta pros outros."];
+  var HUMOR = [
+    "O café daqui é tão forte que acorda até o vizinho.",
+    "Segunda sem café é igual estrada sem placa: a gente se perde.",
+    "No Vale, visita boa é a que chega na hora do café.",
+    "Bolo de fubá some mais rápido que notícia boa.",
+    "Desafio de verdade é guardar biscoito de queijo pra depois.",
+    "Quem ri na sexta já começou o fim de semana.",
+    "Prosa boa não tem hora pra acabar, só café pra repor."];
+  var PERGUNTAS = [
+    "Pelo que você agradece hoje?",
+    "O que você quer conquistar nesta semana?",
+    "Qual lugar da sua cidade todo mundo devia conhecer?",
+    "Qual receita da sua vó você nunca esquece?",
+    "Qual foi a coisa mais difícil que você já aprendeu?",
+    "Qual é a lembrança mais engraçada da sua cidade?",
+    "Qual história antiga da sua família você guarda com carinho?"];
+  var ENQUETES = [
+    ["Café com leite ou café puro?", "Com leite", "Puro"],
+    ["Café cedo ou café da tarde?", "Cedo", "Da tarde"],
+    ["Biscoito de queijo ou broa?", "Biscoito de queijo", "Broa"],
+    ["Bolo de fubá com ou sem queijo?", "Com queijo", "Sem queijo"],
+    ["Desafio fácil ou difícil?", "Fácil", "Difícil"],
+    ["Prosa na calçada ou na cozinha?", "Na calçada", "Na cozinha"],
+    ["Foto antiga ou foto de hoje?", "Antiga", "De hoje"]];
+  var DESAFIOS = [
+    { q: "Quantas cidades o Portal BR-367 junta?", ops: ["10 cidades", "55 cidades", "100 cidades"], certa: 1 },
+    { q: "Qual é o nome da rodovia que dá nome ao Portal?", ops: ["BR-101", "BR-367", "BR-040"], certa: 1 },
+    { q: "Em que estado fica o Vale do Jequitinhonha?", ops: ["Bahia", "Minas Gerais", "Goiás"], certa: 1 },
+    { q: "O que vai na receita de broa de fubá?", ops: ["Fubá", "Arroz cru", "Feijão"], certa: 0 },
+    { q: "O desafio da Pausa para o Café vale o quê?", ops: ["Crédito", "Dinheiro", "XP"], certa: 2 },
+    { q: "Que horas é a Pausa para o Café?", ops: ["7h da manhã", "15h da tarde", "Meia-noite"], certa: 1 },
+    { q: "Quem pode mandar receita pra Pausa?", ops: ["Só a administração", "Morador, com aprovação", "Ninguém"], certa: 1 }];
+  var RECEITAS_TARDE = [
+    ["Bolo de fubá", "2 xícaras de fubá, 1 xícara de farinha de trigo, 1 e meia xícara de açúcar, 3 ovos, 1 xícara de leite, meia xícara de óleo e 1 colher de fermento. Bata tudo, ponha na forma untada e asse em forno médio até dourar."],
+    ["Broa de fubá", "2 xícaras de fubá, 1 xícara de farinha de trigo, 1 xícara de açúcar, 2 ovos, meia xícara de leite, 2 colheres de manteiga e 1 colher de fermento. Misture, faça bolinhas com a colher e asse até firmar."],
+    ["Biscoito de queijo", "3 xícaras de polvilho, 2 xícaras de queijo ralado, 2 ovos, meia xícara de leite morno e uma pitada de sal. Amasse, enrole os biscoitos e asse em forno quente até crescer."]];
+  var VERSICULOS = [
+    "“Este é o dia que o Senhor fez; regozijemo-nos e alegremo-nos nele.” (Salmo 118,24)",
+    "“O choro pode durar uma noite, mas a alegria vem pela manhã.” (Salmo 30,5)",
+    "“Sede fortes e corajosos; não temais.” (Josué 1,9)"];
+  function gira(lista) { return lista[diaDoAno() % lista.length]; }
+  function aprovados(tipo) {
+    return (state.ads || []).filter(function (a) {
+      return a.category === CAT && a.pausaCafe && a.pausaCafe.tipo === tipo
+        && a.status === "aprovado" && !a.paused && !a.concludedStatus;
+    });
+  }
+  function cidadeOk(a) {
+    return !window.portalItemInSelectedCity || window.portalItemInSelectedCity(a);
+  }
+  function cartao(titulo, corpo) {
+    return '<div class="clay-card border border-sand-300 rounded-3xl p-4 sm:p-5 shadow-sm space-y-2">'
+      + '<h3 class="font-display font-extrabold text-base sm:text-lg text-charcoal-900">' + titulo + "</h3>"
+      + corpo + "</div>";
+  }
+  function texto(t) { return '<p class="text-xs sm:text-sm text-charcoal-800/85">' + esc(t) + "</p>"; }
+  function botao(rotulo, acao) {
+    return '<button type="button" onclick="' + acao + '" class="px-4 py-2.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-extrabold transition">' + rotulo + "</button>";
+  }
+  function precisaCadastro() {
+    if (state.currentParticipant) return false;
+    showToast("Faça seu cadastro ou login pra participar da Pausa para o Café.", "error");
+    if (typeof openParticipantGate === "function") openParticipantGate();
+    return true;
+  }
+  function salvarPessoa() {
+    saveState();
+    if (state.currentParticipant && window.syncParticipantRecord)
+      syncParticipantRecord(state.currentParticipant);
+  }
+  var diaSimulado = null;
+  function render() {
+    var corpo = $("pausa-cafe-corpo");
+    if (!corpo) return;
+    var dia = diaSimulado == null ? diaSemanaSP() : diaSimulado;
+    var p = state.currentParticipant;
+    var enquete = ENQUETES[dia], desafio = DESAFIOS[dia];
+    var meuVoto = p && p.cafeVotos ? p.cafeVotos[hojeSP()] : null;
+    var votos = [0, 0];
+    (state.participants || []).forEach(function (u) {
+      var v = u.cafeVotos && u.cafeVotos[hojeSP()];
+      if (v === 0 || v === 1) votos[v]++;
+    });
+    var receita = gira(RECEITAS_TARDE);
+    var receitasMorador = aprovados("receita").filter(cidadeOk);
+    var curiosidades = aprovados("curiosidade").filter(cidadeOk);
+    var fotos = aprovados("foto").filter(cidadeOk);
+    var historias = aprovados("historia").filter(cidadeOk);
+    var querVersiculo = false;
+    try { querVersiculo = localStorage.getItem("PORTAL_BR367_CAFE_VERSICULO") === "1"; } catch (e) {}
+    if (p && typeof p.cafeVersiculo === "boolean") querVersiculo = p.cafeVersiculo;
+    var html = '<p class="text-xs sm:text-sm text-charcoal-800/85">Seu cafezinho da tarde tem encontro marcado com o Vale: todo dia às <strong>15h</strong>, uma pausa, uma curiosidade, uma brincadeira e um pouquinho de prosa.</p>'
+      + cartao("☕ Hoje: " + esc(TEMAS[dia]),
+          texto("Frase do dia: " + FRASES[dia]) + texto("Humor do Vale: " + HUMOR[dia]))
+      + cartao("🤔 Você sabia?",
+          curiosidades.length
+            ? curiosidades.slice(0, 3).map(function (a) {
+                return texto(a.description) + '<p class="text-[11px] text-charcoal-800/60">Curiosidade de ' + esc(a.city) + ", mandada por " + esc(a.pausaCafe.nome || a.authorName) + " e aprovada.</p>";
+              }).join("")
+            : texto("Ainda sem curiosidade aprovada da sua cidade. Curiosidade aqui só entra com fato confirmado e aprovação — nada inventado. Mande a sua aqui embaixo."))
+      + cartao("🍰 Receita da tarde — " + esc(receita[0]),
+          texto(receita[1])
+          + (receitasMorador.length ? receitasMorador.slice(0, 3).map(function (a) {
+              return '<p class="text-xs sm:text-sm text-charcoal-800/85"><strong>' + esc(a.title) + "</strong> — " + esc(a.description) + '</p><p class="text-[11px] text-charcoal-800/60">Receita mandada por ' + esc(a.pausaCafe.nome || a.authorName) + ".</p>";
+            }).join("") : "")
+          + '<a href="#receita-versiculo" onclick="portalFecharPausaCafe()" class="inline-block text-xs font-extrabold text-terracotta-700 underline">Ver a Receita do dia do Portal</a>')
+      + cartao("💬 Pergunta do dia",
+          texto(PERGUNTAS[dia])
+          + '<textarea id="pausa-cafe-resposta" rows="2" maxlength="300" placeholder="Escreva sua resposta" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl text-xs"></textarea>'
+          + botao("Responder", "portalResponderPausaCafe()")
+          + '<div id="pausa-cafe-respostas">' + respostasHTML() + "</div>")
+      + cartao("🕵️ Foto misteriosa",
+          fotos.length
+            ? fotos.slice(0, 1).map(function (a) {
+                return (a.photos && a.photos[0] ? '<img src="' + a.photos[0] + '" alt="Foto misteriosa do Vale" class="w-full rounded-2xl" loading="lazy" />' : "")
+                  + texto("Onde foi tirada essa foto? Escreva o lugar ou a cidade.")
+                  + '<input id="pausa-cafe-palpite" type="text" placeholder="Seu palpite" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl text-xs" />'
+                  + botao("Chutar", "portalChutarFotoCafe('" + a.id + "')");
+              }).join("")
+            : texto("Ainda sem foto misteriosa aprovada. Foto aqui só entra autorizada e aprovada, sem foto de rosto. Mande a sua aqui embaixo."))
+      + cartao("📊 Enquete do café",
+          texto(enquete[0])
+          + '<div class="flex flex-wrap gap-2">'
+          + [1, 2].map(function (i) {
+              var v = i - 1;
+              return '<button type="button" onclick="portalVotarEnqueteCafe(' + v + ')" class="px-4 py-2.5 rounded-2xl text-xs font-extrabold transition '
+                + (meuVoto === v ? "bg-terracotta-500 text-white" : "bg-white border border-terracotta-500/40 text-terracotta-700")
+                + '">' + esc(enquete[i]) + " (" + votos[v] + ")</button>";
+            }).join("") + "</div>"
+          + texto(meuVoto == null ? "Toque pra votar. Um voto por pessoa por dia." : "Seu voto de hoje já contou. Pode trocar tocando na outra opção."))
+      + cartao("⚡ Desafio relâmpago — vale XP",
+          texto(desafio.q)
+          + texto("Acertou, ganha XP uma vez por dia. Não é crédito: sem crédito por enquanto, o desafio vale XP.")
+          + '<div class="flex flex-wrap gap-2">'
+          + desafio.ops.map(function (op, i) {
+              return '<button type="button" onclick="portalResponderDesafioCafe(' + i + ')" class="px-4 py-2.5 rounded-2xl bg-white border border-terracotta-500/40 text-terracotta-700 text-xs font-extrabold transition">' + esc(op) + "</button>";
+            }).join("") + "</div>")
+      + cartao("💌 Cantinho da saudade",
+          historias.length
+            ? historias.slice(0, 3).map(function (a) {
+                return '<p class="text-xs sm:text-sm text-charcoal-800/85"><strong>' + esc(a.title) + "</strong> — " + esc(a.description) + '</p><p class="text-[11px] text-charcoal-800/60">História mandada por ' + esc(a.pausaCafe.nome || a.authorName) + ".</p>";
+              }).join("")
+            : texto("Uma lembrança antiga do Vale, contada por morador e aprovada. Ainda sem história aprovada da sua cidade — mande a sua aqui embaixo.")
+          + '<p class="text-xs"><a href="#quadro-avisos" onclick="portalFecharPausaCafe()" class="font-extrabold text-terracotta-700 underline">Ver o Mural da saudade</a></p>')
+      + cartao("🙏 Versículo do dia (só pra quem quiser)",
+          '<label class="flex items-center gap-2 text-xs font-bold text-charcoal-800"><input type="checkbox" id="pausa-cafe-versiculo-opt" '
+          + (querVersiculo ? "checked " : "") + 'onchange="portalVersiculoCafe(this.checked)" /> Quero ver o versículo do dia</label>'
+          + (querVersiculo ? texto(gira(VERSICULOS)) : texto("Desligado. Só aparece se você marcar a caixinha.")))
+      + cartao("✉️ Mande pra Pausa para o Café",
+          texto("Receita, foto de lugar, história ou curiosidade da sua cidade. Cai pra aprovação da administração e só aparece depois de aprovado, com o seu nome. Sem foto de rosto: foto só de lugar, comida ou objeto, e só foto sua ou autorizada.")
+          + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">'
+          + '<select id="pausa-cafe-tipo" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl text-xs font-bold">'
+          + '<option value="receita">Receita</option><option value="foto">Foto misteriosa (lugar)</option>'
+          + '<option value="historia">História / saudade</option><option value="curiosidade">Curiosidade da cidade</option></select>'
+          + '<input id="pausa-cafe-nome" type="text" maxlength="60" placeholder="Seu nome (aparece junto) *" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl text-xs" />'
+          + '<input id="pausa-cafe-titulo" type="text" maxlength="90" placeholder="Título *" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl text-xs" />'
+          + '<input id="pausa-cafe-lugar" type="text" maxlength="80" placeholder="Lugar/cidade da foto ou curiosidade" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl text-xs" />'
+          + "</div>"
+          + '<textarea id="pausa-cafe-texto" rows="3" maxlength="900" placeholder="Escreva aqui: receita, história ou curiosidade *" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl text-xs"></textarea>'
+          + '<label class="block text-xs font-bold text-charcoal-800">Foto (obrigatória pra foto misteriosa)<input id="pausa-cafe-foto" type="file" accept="image/*" class="block mt-1 text-xs" /></label>'
+          + '<label class="flex items-start gap-2 text-xs text-charcoal-800"><input type="checkbox" id="pausa-cafe-autoriza" class="mt-0.5" /> A foto é minha ou autorizada, sem foto de rosto, e autorizo mostrar no Portal com meu nome.</label>'
+          + botao("Enviar pra aprovação", "portalEnviarPausaCafe()"))
+      + adminHTML();
+    corpo.innerHTML = html;
+  }
+  function respostasHTML() {
+    var lista = [];
+    (state.participants || []).forEach(function (u) {
+      var r = u.cafeRespostas && u.cafeRespostas[hojeSP()];
+      if (r) lista.push({ nome: (u.commercialName || ((u.firstName || "") + " " + (u.lastName || "")).trim()), texto: r });
+    });
+    if (!lista.length) return '<p class="text-[11px] text-charcoal-800/60">Ninguém respondeu ainda hoje. Seja a primeira pessoa.</p>';
+    return lista.slice(0, 10).map(function (r) {
+      return '<p class="text-xs text-charcoal-800/85 border-t border-sand-200 pt-1.5"><strong>' + esc(r.nome) + ":</strong> " + esc(r.texto) + "</p>";
+    }).join("");
+  }
+  function adminHTML() {
+    if (!state.isAdmin) return "";
+    var pendentes = (state.ads || []).filter(function (a) {
+      return a.category === CAT && a.status === "pendente";
+    });
+    return cartao("🛡️ Administração — Pausa para o Café esperando aprovação (" + pendentes.length + ")",
+      pendentes.length ? pendentes.map(function (a) {
+        return '<div class="border-t border-sand-200 pt-2 space-y-1">'
+          + (a.photos && a.photos[0] ? '<img src="' + a.photos[0] + '" alt="Foto enviada pra Pausa" class="w-full max-w-xs rounded-2xl" />' : "")
+          + '<p class="text-xs"><strong>' + esc(a.title) + "</strong> • " + esc(a.pausaCafe ? a.pausaCafe.tipo : "") + " • " + esc(a.city)
+          + (a.pausaCafe && a.pausaCafe.lugar ? " • Lugar: " + esc(a.pausaCafe.lugar) : "") + "</p>"
+          + texto(a.description)
+          + '<p class="text-[11px] text-charcoal-800/60">Mandado por ' + esc(a.pausaCafe ? a.pausaCafe.nome : a.authorName) + ".</p>"
+          + '<div class="flex gap-2"><button type="button" onclick="portalAprovarPausaCafe(\'' + a.id + '\',\'aprovado\')" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Aprovar</button>'
+          + '<button type="button" onclick="portalAprovarPausaCafe(\'' + a.id + '\',\'rejeitado\')" class="px-3 py-2 rounded-xl bg-amber-600 text-white text-xs font-extrabold">Recusar</button></div></div>';
+      }).join("") : texto("Nada esperando aprovação agora."));
+  }
+  window.portalAprovarPausaCafe = function (id, status) {
+    if (!state.isAdmin) { showToast("Só a administração aprova.", "error"); return; }
+    if (typeof adminSetAdStatus === "function") adminSetAdStatus(id, status);
+    else {
+      var a = (state.ads || []).find(function (x) { return x.id === id; });
+      if (a) { a.status = status; a.updatedAt = Date.now(); saveState();
+        if (window.syncAdToSupabase) syncAdToSupabase(a); }
+    }
+    render();
+  };
+  window.portalResponderPausaCafe = function () {
+    if (precisaCadastro()) return;
+    var t = ($("pausa-cafe-resposta").value || "").trim();
+    if (!t) { showToast("Escreva sua resposta primeiro.", "error"); return; }
+    var p = state.currentParticipant;
+    p.cafeRespostas = p.cafeRespostas || {};
+    p.cafeRespostas[hojeSP()] = t.slice(0, 300);
+    salvarPessoa(); render();
+    showToast("Resposta publicada na Pergunta do dia. Obrigado!");
+  };
+  window.portalVotarEnqueteCafe = function (v) {
+    if (precisaCadastro()) return;
+    var p = state.currentParticipant;
+    p.cafeVotos = p.cafeVotos || {};
+    p.cafeVotos[hojeSP()] = v;
+    salvarPessoa(); render();
+  };
+  window.portalResponderDesafioCafe = function (i) {
+    if (precisaCadastro()) return;
+    var dia = diaSimulado == null ? diaSemanaSP() : diaSimulado;
+    if (i !== DESAFIOS[dia].certa) {
+      showToast("Não foi dessa vez. Tente de novo, sem pressa.", "error"); return;
+    }
+    var p = state.currentParticipant;
+    var ganhou = 0;
+    if (typeof awardLegitimateXP === "function")
+      ganhou = awardLegitimateXP(p, 15, "Desafio da Pausa para o Café",
+        { refId: "pausa-cafe-desafio-" + hojeSP() });
+    salvarPessoa();
+    showToast(ganhou ? "Acertou! +" + ganhou + " XP pra você."
+      : "Acertou! O XP de hoje já tinha contado.");
+  };
+  window.portalChutarFotoCafe = function (id) {
+    var a = (state.ads || []).find(function (x) { return x.id === id; });
+    var palpite = norm(($("pausa-cafe-palpite") || {}).value);
+    if (!a || !palpite) { showToast("Escreva seu palpite primeiro.", "error"); return; }
+    var certo = norm(a.pausaCafe && a.pausaCafe.lugar), cidade = norm(a.city);
+    if (palpite && (certo.indexOf(palpite) >= 0 || palpite.indexOf(certo) >= 0
+        || cidade.indexOf(palpite) >= 0))
+      showToast("Acertou! É " + ((a.pausaCafe && a.pausaCafe.lugar) || a.city) + ".");
+    else showToast("Ainda não. Olhe a foto de novo e tente outra vez.", "error");
+  };
+  window.portalVersiculoCafe = function (quer) {
+    try { localStorage.setItem("PORTAL_BR367_CAFE_VERSICULO", quer ? "1" : "0"); } catch (e) {}
+    if (state.currentParticipant) {
+      state.currentParticipant.cafeVersiculo = !!quer; salvarPessoa();
+    }
+    render();
+  };
+  function lerFoto(file) {
+    return new Promise(function (resolve) {
+      if (!file) return resolve("");
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        try {
+          var escala = Math.min(1, 900 / Math.max(img.width, img.height));
+          var c = document.createElement("canvas");
+          c.width = Math.round(img.width * escala);
+          c.height = Math.round(img.height * escala);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(url);
+          resolve(c.toDataURL("image/jpeg", 0.82));
+        } catch (e) { resolve(""); }
+      };
+      img.onerror = function () { resolve(""); };
+      img.src = url;
+    });
+  }
+  window.portalEnviarPausaCafe = async function () {
+    if (precisaCadastro()) return;
+    var tipo = $("pausa-cafe-tipo").value;
+    var nome = ($("pausa-cafe-nome").value || "").trim();
+    var titulo = ($("pausa-cafe-titulo").value || "").trim();
+    var lugar = ($("pausa-cafe-lugar").value || "").trim();
+    var textoEnvio = ($("pausa-cafe-texto").value || "").trim();
+    var arquivo = $("pausa-cafe-foto").files && $("pausa-cafe-foto").files[0];
+    if (!nome || !titulo || !textoEnvio) {
+      showToast("Preencha seu nome, o título e o texto.", "error"); return;
+    }
+    if (tipo === "foto" && !arquivo) {
+      showToast("Pra foto misteriosa, escolha a foto do lugar.", "error"); return;
+    }
+    if (arquivo && !$("pausa-cafe-autoriza").checked) {
+      showToast("Marque que a foto é sua ou autorizada, sem foto de rosto.", "error"); return;
+    }
+    if ((tipo === "foto" || tipo === "curiosidade") && !lugar) {
+      showToast("Escreva o lugar ou a cidade.", "error"); return;
+    }
+    var foto = await lerFoto(arquivo);
+    if (tipo === "foto" && !foto) {
+      showToast("Não consegui ler essa foto. Tente outra.", "error"); return;
+    }
+    var p = state.currentParticipant;
+    var ad = {
+      id: "ad-cafe-" + Date.now(), authorId: p.id,
+      authorName: p.commercialName || ((p.firstName || "") + " " + (p.lastName || "")).trim(),
+      authorNeighborhood: p.neighborhood || "", authorAvatarUrl: p.avatarUrl || "",
+      protectedPhone: "", city: state.selectedCity, originCity: state.selectedCity,
+      serviceCities: [], reachAuthorized: false, category: CAT,
+      title: titulo, description: textoEnvio, priceMode: "Grátis", price: 0,
+      condition: "Não aplicável", specificFields: {}, specificInfo: "",
+      pausaCafe: { tipo: tipo, nome: nome, lugar: lugar },
+      duration: "30", expiresAt: Date.now() + 365 * 864e5, videoUrl: "",
+      photos: foto ? [foto] : [], views: 0, likes: [], comments: [],
+      status: (state.isAdmin || p.isCEO) ? "aprovado" : "pendente",
+      creditsPaid: 0, paymentStatus: "isento",
+      history: [{ at: Date.now(), action: "Enviado pra Pausa para o Café", by: nome }],
+      createdAt: Date.now()
+    };
+    state.ads.unshift(ad);
+    if (window.syncAdToSupabase) syncAdToSupabase(ad);
+    saveState(); render();
+    showToast(ad.status === "aprovado" ? "Publicado na Pausa para o Café!"
+      : "Enviado! Aparece depois que a administração aprovar.");
+  };
+  /* ---------- Aba propria com voltar ---------- */
+  window.portalAbrirPausaCafe = function (dia) {
+    diaSimulado = (dia == null ? null : Number(dia));
+    var tela = $("pausa-cafe-tela");
+    if (!tela) {
+      tela = document.createElement("div");
+      tela.id = "pausa-cafe-tela";
+      tela.className = "fixed inset-0 z-[60] hidden bg-sand-50 overflow-y-auto";
+      tela.innerHTML = '<div class="max-w-3xl mx-auto px-4 sm:px-6 py-5 space-y-4">'
+        + '<div class="flex flex-wrap items-center gap-3">'
+        + '<button type="button" onclick="portalFecharPausaCafe()" class="px-4 py-2.5 rounded-xl bg-charcoal-900 text-white text-xs font-extrabold">← Voltar</button>'
+        + '<h2 class="font-display text-xl sm:text-2xl font-extrabold text-charcoal-900">☕ Pausa para o Café</h2></div>'
+        + '<div id="pausa-cafe-corpo" class="space-y-4"></div></div>';
+      document.body.appendChild(tela);
+    }
+    render();
+    tela.classList.remove("hidden");
+    tela.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+  };
+  window.portalFecharPausaCafe = function () {
+    var tela = $("pausa-cafe-tela");
+    if (tela) tela.classList.add("hidden");
+    document.body.style.overflow = "";
+  };
+  /* ---------- Cartao de entrada depois da Receita do dia ---------- */
+  function montarEntrada() {
+    if ($("pausa-cafe-entrada")) return;
+    var ref = $("receita-versiculo");
+    if (!ref || !ref.parentNode) return;
+    var sec = document.createElement("section");
+    sec.id = "pausa-cafe-entrada";
+    sec.className = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5";
+    sec.innerHTML = '<div class="clay-card border border-sand-300 rounded-3xl p-4 sm:p-6 shadow-sm space-y-2">'
+      + '<h2 class="font-display font-extrabold text-lg sm:text-xl text-charcoal-900">☕ Pausa para o Café — todo dia às 15h</h2>'
+      + '<p class="text-xs sm:text-sm text-charcoal-800/85">Seu cafezinho da tarde tem encontro marcado com o Vale. Hoje: <strong>'
+      + esc(TEMAS[diaSemanaSP()]) + "</strong>. Frase do dia, curiosidade, receita da tarde, pergunta, foto misteriosa, enquete e desafio valendo XP.</p>"
+      + '<button type="button" onclick="portalAbrirPausaCafe()" class="px-4 py-2.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-extrabold transition">Abrir a Pausa para o Café</button>'
+      + "</div>";
+    ref.parentNode.insertBefore(sec, ref.nextSibling);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href="#pausa-cafe"]') : null;
+    if (a) { ev.preventDefault(); window.portalAbrirPausaCafe(); }
+  });
+  /* ---------- Notificacao das 15h, texto da Adellia ---------- */
+  var CHAVE = "PORTAL_BR367_PAUSA_CAFE_DIA";
+  function podeReceber() {
+    try {
+      var p = state.currentParticipant;
+      if (!p || p.deactivated || p.emLuto) return false;
+      if ((p.alertTypes || []).indexOf("cafe") < 0) return false;
+      if (!window.portalSegueComSininho) return false;
+      return window.portalSegueComSininho(p, "cidade", state.selectedCity);
+    } catch (e) { return false; }
+  }
+  window.portalPausaCafeAgora = function (forcar) {
+    if (!podeReceber()) return false;
+    if (!forcar) {
+      var h = new Date().getHours();
+      if (h < 15 || h >= 16) return false;
+      try { if (localStorage.getItem(CHAVE) === hojeSP()) return false; } catch (e) {}
+    }
+    if ($("portal-pausa-cafe")) return true;
+    try { localStorage.setItem(CHAVE, hojeSP()); } catch (e) {}
+    var caixa = document.createElement("div");
+    caixa.id = "portal-pausa-cafe";
+    caixa.setAttribute("role", "status");
+    caixa.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:520px;margin:0 auto;background:#fff8ec;border:2px solid #d97706;border-radius:20px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:13px;color:#292524";
+    caixa.innerHTML = '<p style="font-weight:900;font-size:15px;margin:0 0 4px">☕ Ei, o café já está passando!</p>'
+      + '<p style="margin:0 0 6px">Pare um pouquinho, respire e venha tomar um cafezinho com a gente.</p>'
+      + '<p style="margin:0 0 6px">Hoje tem curiosidade, uma perguntinha especial e uma surpresa para você!</p>'
+      + '<p style="margin:0 0 10px"><strong>O Vale te espera! ❤️</strong> '
+      + '<span style="color:#78716c">Aviso na tela; o envio automático ainda está em preparação.</span></p>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
+      + '<button type="button" id="portal-pausa-cafe-abrir" style="background:#b45309;color:#fff;border:0;border-radius:12px;padding:9px 14px;font-weight:800;cursor:pointer">☕ Abrir a Pausa</button>'
+      + '<button type="button" id="portal-pausa-cafe-ok" style="background:#fff;border:1px solid #d6d3d1;border-radius:12px;padding:9px 14px;font-weight:800;cursor:pointer">Agora não</button>'
+      + '<button type="button" id="portal-pausa-cafe-off" style="background:#fff;border:1px solid #d6d3d1;border-radius:12px;padding:9px 14px;font-weight:800;cursor:pointer">Desligar em Minha Conta</button>'
+      + "</div>";
+    document.body.appendChild(caixa);
+    $("portal-pausa-cafe-abrir").onclick = function () {
+      caixa.remove(); window.portalAbrirPausaCafe();
+    };
+    $("portal-pausa-cafe-ok").onclick = function () { caixa.remove(); };
+    $("portal-pausa-cafe-off").onclick = function () {
+      caixa.remove();
+      if (window.openParticipantDashboard) openParticipantDashboard("perfil");
+    };
+    return true;
+  };
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", montarEntrada);
+  else montarEntrada();
+  setTimeout(montarEntrada, 1500);
+})();
+</script>
+
+<script>
+/* PROGRAMACAO-DIA-19-12: quadros fixos pra voltar todo dia +
+   prioridades da Adellia (Quiz XP sem credito, Oferta relampago
+   so real com hora de acabar, Batalha das cidades sem premio
+   inventado e equipe fora, Alerta de oportunidades so sininho).
+   Cada um em aba propria com voltar. Notificacao opcional: so
+   cadastro + segue cidade + sininho + escolheu o tipo; aviso na
+   tela, envio automatico em preparacao. So dado real da cidade. */
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function esc(v) { return typeof escapeHTML === "function" ? escapeHTML(v == null ? "" : v) : String(v == null ? "" : v).replace(/</g, "&lt;"); }
+  function hojeSP() {
+    try { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+    catch (e) { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  }
+  function horaSP(ts) {
+    try { return new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }).format(new Date(ts)); }
+    catch (e) { var d = new Date(ts); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+  }
+  function naCidade(a) {
+    return !window.portalItemInSelectedCity || window.portalItemInSelectedCity(a);
+  }
+  function ativo(a) {
+    return a.status === "aprovado" && !a.paused && !a.concludedStatus
+      && !(typeof isAdExpired === "function" && isAdExpired(a));
+  }
+  function ehOferta(a) {
+    return (a.diaADia && a.diaADia.kind === "oferta") || a.category === "Ofertas do dia";
+  }
+  function ehVaga(a) { return a.category === "Empregos e vagas"; }
+  function recentes(lista) {
+    return lista.filter(function (a) { return Date.now() - Number(a.createdAt || 0) < 48 * 3600e3; })
+      .sort(function (x, y) { return Number(y.createdAt || 0) - Number(x.createdAt || 0); });
+  }
+  function ofertas() { return (state.ads || []).filter(function (a) { return ativo(a) && ehOferta(a) && naCidade(a); }); }
+  function vagas() { return (state.ads || []).filter(function (a) { return ativo(a) && ehVaga(a) && naCidade(a); }); }
+  function relampago() {
+    return ofertas().filter(function (a) {
+      var fim = Number(a.expiresAt || 0);
+      var validade = a.diaADia && a.diaADia.validade;
+      return fim > Date.now() && fim - Date.now() <= 12 * 3600e3
+        && (!validade || validade === hojeSP());
+    }).sort(function (x, y) { return Number(x.expiresAt) - Number(y.expiresAt); });
+  }
+  function almocos() {
+    var lugares = (state.foodPlaces || []).filter(function (f) {
+      return f.status === "aprovado" && !f.paused
+        && normalizeCity(f.city) === normalizeCity(state.selectedCity);
+    }).map(function (f) { return { title: f.title || f.name, description: f.description || "", authorName: "" }; });
+    var anuncios = (state.ads || []).filter(function (a) {
+      return ativo(a) && naCidade(a) && /marmita|almoço|almoco|restaurante|gastronomia/i
+        .test((a.category || "") + " " + (a.title || ""));
+    });
+    return lugares.concat(anuncios);
+  }
+  function curiosidades() {
+    return (state.ads || []).filter(function (a) {
+      return a.category === "Pausa para o Café" && a.pausaCafe
+        && a.pausaCafe.tipo === "curiosidade" && ativo(a) && naCidade(a);
+    });
+  }
+  function cartao(titulo, corpo) {
+    return '<div class="clay-card border border-sand-300 rounded-3xl p-4 sm:p-5 shadow-sm space-y-2">'
+      + '<h3 class="font-display font-extrabold text-base sm:text-lg text-charcoal-900">' + titulo + "</h3>" + corpo + "</div>";
+  }
+  function texto(t) { return '<p class="text-xs sm:text-sm text-charcoal-800/85">' + esc(t) + "</p>"; }
+  function listaItens(itens, vazio, extra) {
+    if (!itens.length) return texto(vazio);
+    return itens.slice(0, 6).map(function (a) {
+      return '<p class="text-xs sm:text-sm text-charcoal-800/85 border-t border-sand-200 pt-1.5"><strong>'
+        + esc(a.title) + "</strong>" + (a.description ? " — " + esc(String(a.description).slice(0, 140)) : "")
+        + (extra ? extra(a) : "") + "</p>";
+    }).join("");
+  }
+  function botao(rotulo, acao) {
+    return '<button type="button" onclick="' + acao + '" class="px-4 py-2.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-extrabold transition">' + rotulo + "</button>";
+  }
+  /* ---------- Quiz do Vale: XP, sem credito ---------- */
+  var QUIZ = [
+    { q: "Qual rio dá nome ao nosso Vale?", ops: ["Rio Jequitinhonha", "Rio São Francisco", "Rio Doce"], certa: 0 },
+    { q: "Turmalina fica em qual estado?", ops: ["Bahia", "Minas Gerais", "Espírito Santo"], certa: 1 },
+    { q: "O artesanato famoso do Vale é feito de quê?", ops: ["Vidro", "Barro", "Plástico"], certa: 1 },
+    { q: "Quantas cidades o Portal junta?", ops: ["55", "20", "200"], certa: 0 },
+    { q: "Que horas é a Pausa para o Café?", ops: ["9h", "15h", "20h"], certa: 1 },
+    { q: "Anúncio de produto no Portal é...", ops: ["Pago por dia", "Grátis por 30 dias", "Só com crédito"], certa: 1 },
+    { q: "O Quiz do Vale vale o quê?", ops: ["Crédito", "XP", "Dinheiro"], certa: 1 }];
+  function quizDoDia() {
+    var p = hojeSP().split("-").map(Number);
+    var dia = Math.floor((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(p[0], 0, 0)) / 864e5);
+    return QUIZ[dia % QUIZ.length];
+  }
+  function quizHTML() {
+    var q = quizDoDia();
+    return texto(q.q) + texto("Acertou, ganha XP uma vez por dia. Sem crédito: o Quiz vale XP.")
+      + '<div class="flex flex-wrap gap-2">' + q.ops.map(function (op, i) {
+          return '<button type="button" onclick="portalResponderQuiz(' + i + ')" class="px-4 py-2.5 rounded-2xl bg-white border border-terracotta-500/40 text-terracotta-700 text-xs font-extrabold transition">' + esc(op) + "</button>";
+        }).join("") + "</div>";
+  }
+  window.portalResponderQuiz = function (i) {
+    var p = state.currentParticipant;
+    if (!p) {
+      showToast("Faça seu cadastro ou login pra jogar o Quiz.", "error");
+      if (typeof openParticipantGate === "function") openParticipantGate();
+      return;
+    }
+    if (i !== quizDoDia().certa) { showToast("Não foi dessa vez. Tente de novo.", "error"); return; }
+    var ganhou = 0;
+    if (typeof awardLegitimateXP === "function")
+      ganhou = awardLegitimateXP(p, 15, "Quiz do Vale", { refId: "quiz-vale-" + hojeSP() });
+    saveState();
+    if (window.syncParticipantRecord) syncParticipantRecord(p);
+    showToast(ganhou ? "Acertou! +" + ganhou + " XP pra você." : "Acertou! O XP de hoje já tinha contado.");
+  };
+  /* ---------- Batalha das cidades ---------- */
+  function batalha() {
+    var porCidade = {};
+    (state.participants || []).forEach(function (u) {
+      if (!u || u.isCEO || u.role === "ceo_equipe" || u.naoQuerXp || u.emLuto || u.deactivated) return;
+      var cidade = u.originCity || u.city || "";
+      if (!cidade) return;
+      if (!porCidade[cidade]) porCidade[cidade] = { cidade: cidade, xp: 0, pessoas: 0 };
+      porCidade[cidade].xp += Number(u.xp || 0);
+      porCidade[cidade].pessoas++;
+    });
+    return Object.keys(porCidade).map(function (k) { return porCidade[k]; })
+      .sort(function (a, b) { return b.xp - a.xp || b.pessoas - a.pessoas; });
+  }
+  function batalhaHTML() {
+    var lista = batalha();
+    return texto("As cidades competindo em participação e XP de quem usa o Portal. Equipe do Portal fica fora. Sem prêmio inventado: por enquanto é só a brincadeira e o orgulho da cidade.")
+      + (lista.length ? lista.slice(0, 10).map(function (c, i) {
+          return '<p class="text-xs sm:text-sm text-charcoal-800/85 border-t border-sand-200 pt-1.5"><strong>'
+            + (i + 1) + "º " + esc(c.cidade) + "</strong> — "
+            + Number(c.xp).toLocaleString("pt-BR") + " XP • " + c.pessoas
+            + (c.pessoas === 1 ? " pessoa participando" : " pessoas participando") + "</p>";
+        }).join("")
+        : texto("Ainda sem participação contada. Quando o pessoal da cidade entrar e ganhar XP, a batalha aparece aqui."));
+  }
+  /* ---------- Escolha de aviso: so sininho ---------- */
+  function temTipo(tipo) {
+    var p = state.currentParticipant;
+    return !!(p && (p.alertTypes || []).indexOf(tipo) >= 0);
+  }
+  function toggleHTML(tipo, rotulo) {
+    var p = state.currentParticipant;
+    if (!p) return texto("Pra receber aviso, faça cadastro, siga a cidade e marque o sininho. Visitante não ativa notificação.");
+    return '<label class="flex items-center gap-2 text-xs font-bold text-charcoal-800"><input type="checkbox" '
+      + (temTipo(tipo) ? "checked " : "") + 'onchange="portalToggleAvisoProgramacao(\'' + tipo + '\',this.checked)" /> '
+      + esc(rotulo) + "</label>"
+      + texto("Só recebe quem tem cadastro, segue a cidade escolhida, marcou o sininho e escolheu esse aviso. Aviso na tela do Portal; o envio automático ainda está em preparação. Desligar é só desmarcar.");
+  }
+  window.portalToggleAvisoProgramacao = function (tipo, quer) {
+    var p = state.currentParticipant;
+    if (!p) return;
+    p.alertTypes = (p.alertTypes || []).filter(function (t) { return t !== tipo; });
+    if (quer) p.alertTypes.push(tipo);
+    saveState();
+    if (window.syncParticipantRecord) syncParticipantRecord(p);
+    showToast(quer ? "Aviso ligado pra quem marcou o sininho." : "Aviso desligado.");
+    renderTodas();
+  };
+  function podeAvisar(tipo) {
+    try {
+      var p = state.currentParticipant;
+      if (!p || p.deactivated || p.emLuto) return false;
+      if (!temTipo(tipo)) return false;
+      if (!window.portalSegueComSininho) return false;
+      return window.portalSegueComSininho(p, "cidade", state.selectedCity);
+    } catch (e) { return false; }
+  }
+  /* ---------- Programacao do dia ---------- */
+  var QUADROS = [
+    [7, "🌅 Bom dia, Vale!", "bomdia"],
+    [9, "💼 Oportunidade do dia", "oportunidade"],
+    [11, "🍽️ Onde almoçar?", "almoco"],
+    [14, "🤔 Curiosidade do Vale", "curiosidade"],
+    [15, "☕ Pausa para o Café", "cafe"],
+    [17, "🔄 Giro de oportunidades", "giro"],
+    [19, "🧠 Quiz do Vale", "quiz"],
+    [20, "🌙 Mensagem da noite", "noite"]];
+  window.portalProgramacaoQuadros = function () {
+    return QUADROS.map(function (q) { return q[0] + "h " + q[1]; });
+  };
+  function quadroHTML(chave) {
+    var cidade = state.selectedCity;
+    if (chave === "bomdia") {
+      var o = recentes(ofertas()).length, v = recentes(vagas()).length;
+      return texto("Bom dia, " + cidade + "! Hoje tem " + o + (o === 1 ? " oferta nova" : " ofertas novas")
+        + " e " + v + (v === 1 ? " vaga nova" : " vagas novas") + " na sua cidade. "
+        + "A cidade acorda com o que é de verdade, sem inventar nada.");
+    }
+    if (chave === "oportunidade")
+      return listaItens(recentes(vagas().concat(ofertas())),
+        "Nenhuma oportunidade nova em " + cidade + " agora. Só aparece vaga e oferta de verdade, postada na cidade.");
+    if (chave === "almoco")
+      return listaItens(almocos(),
+        "Ainda sem lugar de almoço cadastrado em " + cidade + ". Quando restaurante ou marmita cadastrar, aparece aqui.");
+    if (chave === "curiosidade")
+      return listaItens(curiosidades(),
+        "Ainda sem curiosidade aprovada da sua cidade. Só entra fato confirmado e aprovado, nada inventado.");
+    if (chave === "cafe")
+      return texto("Seu cafezinho da tarde tem encontro marcado com o Vale.")
+        + botao("Abrir a Pausa para o Café", "portalFecharProgramacao();portalAbrirPausaCafe()");
+    if (chave === "giro")
+      return listaItens(recentes(ofertas().concat(vagas())),
+        "Nada novo no giro de " + cidade + " agora. Volte mais tarde: vaga e oferta nova aparecem aqui.");
+    if (chave === "quiz") return quizHTML();
+    return texto("Boa noite, " + cidade + ". Descanse bem: amanhã o Vale acorda junto com você no Portal.");
+  }
+  function programacaoHTML() {
+    var hora = new Date().getHours();
+    return texto("Quadros fixos pra você voltar todo dia, com dado real de " + state.selectedCity + ". Ajudar pessoas, movimentar o comércio e divertir os moradores.")
+      + QUADROS.map(function (q) {
+          var agora = hora === q[0] ? ' <span class="px-2 py-0.5 rounded-full bg-terracotta-500 text-white text-[10px] font-extrabold">AGORA</span>' : "";
+          return cartao(q[0] + "h — " + q[1] + agora, quadroHTML(q[2]));
+        }).join("")
+      + cartao("🔔 Avisos da programação", toggleHTML("programacao", "Quero aviso dos quadros do dia"));
+  }
+  function relampagoHTML() {
+    return texto("Só oferta de verdade, com hora de acabar, da sua cidade. Sem inventar desconto nem urgência falsa.")
+      + listaItens(relampago(),
+          "Nenhuma oferta relâmpago agora em " + state.selectedCity + ". Quando uma loja postar oferta que acaba hoje, ela aparece aqui com a hora que acaba.",
+          function (a) {
+            return '<span class="block text-[11px] font-extrabold text-terracotta-700">⚡ Acaba hoje às '
+              + horaSP(a.expiresAt) + "</span>";
+          });
+  }
+  function alertaHTML() {
+    return texto("Vaga e oferta nova só pra quem marcou o sininho na cidade escolhida. Ninguém recebe sem escolher.")
+      + cartao("🔔 Alerta de oportunidades", toggleHTML("oferta", "Oferta nova") + toggleHTML("vaga", "Vaga de emprego nova"))
+      + cartao("🆕 Novo em " + esc(state.selectedCity),
+          listaItens(recentes(vagas().concat(ofertas())),
+            "Nada novo agora. Quando entrar vaga ou oferta, aparece aqui e avisa quem marcou o sininho."));
+  }
+  /* ---------- Abas proprias com voltar ---------- */
+  var TELAS = {
+    programacao: ["📅 Programação do dia", programacaoHTML],
+    quiz: ["🧠 Quiz do Vale", function () { return cartao("🧠 Quiz de hoje", quizHTML()); }],
+    relampago: ["⚡ Oferta relâmpago", relampagoHTML],
+    batalha: ["🏆 Batalha das cidades", function () { return cartao("🏆 Quem tá na frente", batalhaHTML()); }],
+    alerta: ["🔔 Alerta de oportunidades", alertaHTML]
+  };
+  function tela(chave) {
+    var id = "portal-tela-" + chave, el = $(id);
+    if (!el) {
+      el = document.createElement("div");
+      el.id = id;
+      el.className = "fixed inset-0 z-[60] hidden bg-sand-50 overflow-y-auto";
+      el.innerHTML = '<div class="max-w-3xl mx-auto px-4 sm:px-6 py-5 space-y-4">'
+        + '<div class="flex flex-wrap items-center gap-3">'
+        + '<button type="button" onclick="portalFecharTelaProgramacao(\'' + chave + '\')" class="px-4 py-2.5 rounded-xl bg-charcoal-900 text-white text-xs font-extrabold">← Voltar</button>'
+        + '<h2 class="font-display text-xl sm:text-2xl font-extrabold text-charcoal-900">' + TELAS[chave][0] + "</h2></div>"
+        + '<div id="portal-tela-' + chave + '-corpo" class="space-y-4"></div></div>';
+      document.body.appendChild(el);
+    }
+    return el;
+  }
+  function renderTodas() {
+    Object.keys(TELAS).forEach(function (chave) {
+      var corpo = $("portal-tela-" + chave + "-corpo");
+      if (corpo && !$("portal-tela-" + chave).classList.contains("hidden"))
+        corpo.innerHTML = TELAS[chave][1]();
+    });
+  }
+  window.portalAbrirTelaProgramacao = function (chave) {
+    if (!TELAS[chave]) return;
+    var el = tela(chave);
+    $("portal-tela-" + chave + "-corpo").innerHTML = TELAS[chave][1]();
+    el.classList.remove("hidden");
+    el.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+  };
+  window.portalFecharTelaProgramacao = function (chave) {
+    var el = $("portal-tela-" + chave);
+    if (el) el.classList.add("hidden");
+    document.body.style.overflow = "";
+  };
+  window.portalFecharProgramacao = function () {
+    window.portalFecharTelaProgramacao("programacao");
+  };
+  /* ---------- Aviso na tela na hora do quadro ---------- */
+  window.portalProgramacaoAvisoAgora = function (forcar, horaSimulada) {
+    var hora = horaSimulada == null ? new Date().getHours() : Number(horaSimulada);
+    var quadro = QUADROS.find(function (q) { return q[0] === hora; });
+    if (!quadro || quadro[2] === "cafe") return false;
+    if (!podeAvisar("programacao")) return false;
+    var chave = "PORTAL_BR367_PROGRAMACAO_" + hojeSP() + "_" + hora;
+    if (!forcar) {
+      try { if (localStorage.getItem(chave)) return false; } catch (e) {}
+    }
+    if ($("portal-programacao-aviso")) return true;
+    try { localStorage.setItem(chave, "1"); } catch (e) {}
+    var caixa = document.createElement("div");
+    caixa.id = "portal-programacao-aviso";
+    caixa.setAttribute("role", "status");
+    caixa.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:520px;margin:0 auto;background:#fff8ec;border:2px solid #d97706;border-radius:20px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:13px;color:#292524";
+    caixa.innerHTML = '<p style="font-weight:900;font-size:15px;margin:0 0 4px">' + esc(quadro[1]) + "</p>"
+      + '<p style="margin:0 0 10px">Chegou a hora do quadro das ' + hora + "h em " + esc(state.selectedCity)
+      + '. Aviso na tela; o envio automático ainda está em preparação.</p>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
+      + '<button type="button" id="portal-programacao-abrir" style="background:#b45309;color:#fff;border:0;border-radius:12px;padding:9px 14px;font-weight:800;cursor:pointer">Ver agora</button>'
+      + '<button type="button" id="portal-programacao-ok" style="background:#fff;border:1px solid #d6d3d1;border-radius:12px;padding:9px 14px;font-weight:800;cursor:pointer">Agora não</button>'
+      + "</div>";
+    document.body.appendChild(caixa);
+    $("portal-programacao-abrir").onclick = function () {
+      caixa.remove(); window.portalAbrirTelaProgramacao("programacao");
+    };
+    $("portal-programacao-ok").onclick = function () { caixa.remove(); };
+    return true;
+  };
+  setInterval(function () { window.portalProgramacaoAvisoAgora(false); }, 5 * 60 * 1000);
+  /* ---------- Cartao de entrada ---------- */
+  function montarEntrada() {
+    if ($("programacao-dia-entrada")) return;
+    var ref = $("pausa-cafe-entrada") || $("receita-versiculo");
+    if (!ref || !ref.parentNode) return;
+    var sec = document.createElement("section");
+    sec.id = "programacao-dia-entrada";
+    sec.className = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5";
+    sec.innerHTML = '<div class="clay-card border border-sand-300 rounded-3xl p-4 sm:p-6 shadow-sm space-y-3">'
+      + '<h2 class="font-display font-extrabold text-lg sm:text-xl text-charcoal-900">📅 Programação do dia</h2>'
+      + '<p class="text-xs sm:text-sm text-charcoal-800/85">07h Bom dia, Vale! • 09h Oportunidade do dia • 11h Onde almoçar? • 14h Curiosidade do Vale • 15h Pausa para o Café • 17h Giro de oportunidades • 19h Quiz do Vale • 20h Mensagem da noite</p>'
+      + '<div class="flex flex-wrap gap-2">'
+      + botao("📅 Programação do dia", "portalAbrirTelaProgramacao('programacao')")
+      + botao("🧠 Quiz do Vale", "portalAbrirTelaProgramacao('quiz')")
+      + botao("⚡ Oferta relâmpago", "portalAbrirTelaProgramacao('relampago')")
+      + botao("🏆 Batalha das cidades", "portalAbrirTelaProgramacao('batalha')")
+      + botao("🔔 Alerta de oportunidades", "portalAbrirTelaProgramacao('alerta')")
+      + "</div></div>";
+    ref.parentNode.insertBefore(sec, ref.nextSibling);
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", montarEntrada);
+  else montarEntrada();
+  setTimeout(montarEntrada, 1800);
 })();
 </script>
 </body>
