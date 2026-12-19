@@ -4082,6 +4082,76 @@ html.portal-dark body header.portal-main-header #portal-weather {
     }
   </style>
 
+
+  <style id="portal-topo-faixa-19-12">
+    /* TOPO-FAIXA-19-12: mesmo visual do print (faixa verde,
+       pilulas e cores iguais); no celular so compacta para
+       Claro, Escuro, Instalar App, Tirar Natal e Admin
+       caberem inteiros, sem cortar nem misturar. */
+    @media (max-width: 640px) {
+      html body .portal-top-strip.portal-top-strip {
+        padding: .3rem .4rem !important;
+        overflow: hidden !important;
+      }
+      html body .portal-top-strip.portal-top-strip > div {
+        width: 100% !important; max-width: 100% !important;
+        min-width: 0 !important; flex-wrap: nowrap !important;
+        gap: 0 !important;
+      }
+      html body .portal-top-strip.portal-top-strip > div > div:first-child {
+        display: none !important;
+      }
+      html body .portal-top-strip.portal-top-strip > div > div:last-child {
+        display: flex !important; align-items: center !important;
+        flex-wrap: nowrap !important; justify-content: space-between !important;
+        width: 100% !important; max-width: 100% !important;
+        min-width: 0 !important; margin-left: 0 !important;
+        gap: .22rem !important;
+      }
+      html body .portal-top-strip.portal-top-strip .text-sand-400 {
+        display: none !important;
+      }
+      html body .portal-top-strip.portal-top-strip .portal-theme-choice {
+        display: inline-flex !important; align-items: center !important;
+        flex: 0 1 auto !important; min-width: 0 !important;
+        padding: 1px !important; gap: 1px !important;
+      }
+      html body .portal-top-strip.portal-top-strip .portal-theme-option,
+      html body .portal-top-strip.portal-top-strip > div > div:last-child > button {
+        display: inline-flex !important; align-items: center !important;
+        justify-content: center !important;
+        flex: 0 1 auto !important; min-width: 0 !important;
+        min-height: 30px !important;
+        padding: .18rem .34rem !important;
+        gap: .18rem !important;
+        font-size: clamp(10px, 2.85vw, 12px) !important;
+        line-height: 1.1 !important;
+        white-space: nowrap !important;
+        overflow: visible !important; text-overflow: clip !important;
+      }
+      html body .portal-top-strip.portal-top-strip #header-admin-status-label {
+        max-width: none !important; overflow: visible !important;
+        text-overflow: clip !important; white-space: nowrap !important;
+      }
+    }
+    @media (max-width: 380px) {
+      html body .portal-top-strip.portal-top-strip {
+        padding-left: .3rem !important; padding-right: .3rem !important;
+      }
+      html body .portal-top-strip.portal-top-strip > div > div:last-child {
+        gap: .14rem !important;
+      }
+      html body .portal-top-strip.portal-top-strip .portal-theme-option,
+      html body .portal-top-strip.portal-top-strip > div > div:last-child > button {
+        padding: .16rem .24rem !important; gap: .12rem !important;
+      }
+      /* icones de baixar/escudo saem so no celular bem estreito;
+         os nomes dos botoes continuam inteiros */
+      html body .portal-top-strip.portal-top-strip > div > div:last-child > button i {
+        display: none !important;
+      }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
