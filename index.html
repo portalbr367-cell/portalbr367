@@ -4667,6 +4667,17 @@ html.portal-dark body header.portal-main-header #portal-weather {
 
   <main class="flex-1">
 
+    <!-- VERSICULO-ACIMA-BUSCA-19-12: versiculo do dia acima de
+         "O que voce procura em <cidade>?", pedido da Adellia. -->
+    <!-- ==================== VERSÍCULO DO DIA (EM CIMA, PEDIDO 16/12) ==================== -->
+    <section id="versiculo-topo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+      <div class="clay-card border border-sand-300 rounded-3xl p-4 sm:p-6 shadow-sm">
+        <h2 class="font-display font-extrabold text-lg sm:text-xl text-charcoal-900">🙏 Versículo do dia</h2>
+        <p id="versiculo-dia-texto" class="text-sm sm:text-base text-charcoal-800 mt-2 italic"></p>
+        <p id="versiculo-dia-ref" class="text-xs font-bold text-terracotta-700 mt-2"></p>
+      </div>
+    </section>
+
     <!-- ==================== HERO DA PÁGINA INICIAL ==================== -->
     <section id="hero-portal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3">
       <div class="clay-card border border-sand-300 text-charcoal-900 rounded-3xl p-3 sm:p-5 shadow-sm space-y-3">
@@ -4689,10 +4700,18 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" role="group" aria-label="Busca rápida">
           <span class="text-[11px] font-extrabold text-charcoal-800 whitespace-nowrap">Busca rápida:</span>
           <button type="button" data-quick="pizza" aria-pressed="false" onclick="portalQuickSearch('pizza')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🍕 Pizza</button>
+          <!-- BUSCA-RAPIDA-PIZZA-LANCHE-19-12 -->
+          <button type="button" data-quick="lanche" aria-pressed="false" onclick="portalQuickSearch('lanche')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🍔 Lanche</button>
           <button type="button" data-quick="farmacia" aria-pressed="false" onclick="portalQuickSearch('farmacia')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">💊 Farmácia</button>
           <button type="button" data-quick="posto" aria-pressed="false" onclick="portalQuickSearch('posto')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">⛽ Posto aberto</button>
-          <button type="button" data-quick="livre" aria-pressed="false" onclick="portalQuickSearch('livre')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🟢 Livre agora</button>
+          <!-- BUSCA-RAPIDA-URGENTE-19-12 -->
+          <button type="button" data-quick="diarista" aria-pressed="false" onclick="portalQuickSearch('diarista')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🧹 Diarista</button>
           <button type="button" data-quick="taxi" aria-pressed="false" onclick="portalQuickSearch('taxi')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🚕 Táxi</button>
+          <button type="button" data-quick="guincho" aria-pressed="false" onclick="portalQuickSearch('guincho')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🪝 Guincho</button>
+          <button type="button" data-quick="borracheiro" aria-pressed="false" onclick="portalQuickSearch('borracheiro')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🛞 Borracheiro</button>
+          <button type="button" data-quick="chaveiro" aria-pressed="false" onclick="portalQuickSearch('chaveiro')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🔑 Chaveiro</button>
+          <button type="button" data-quick="marmita" aria-pressed="false" onclick="portalQuickSearch('marmita')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🍱 Marmita</button>
+          <button type="button" data-quick="livre" aria-pressed="false" onclick="portalQuickSearch('livre')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🟢 Livre agora</button>
           <button type="button" data-quick="emprego" aria-pressed="false" onclick="portalQuickSearch('emprego')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">💼 Emprego</button>
           <button type="button" data-quick="entrega" aria-pressed="false" onclick="portalQuickSearch('entrega')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🛵 Entrega</button>
           <button type="button" data-quick="conserto" aria-pressed="false" onclick="portalQuickSearch('conserto')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🔧 Conserto</button>
@@ -4703,24 +4722,13 @@ html.portal-dark body header.portal-main-header #portal-weather {
         </div>
         <!-- EVENTOS-LISTA-SERVICOS-VISIVEL-19-12: atalhos grandes -->
         <div class="grid grid-cols-2 gap-2.5">
-          <a href="#guia-turismo" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-extrabold shadow transition">🛠️ Serviços e Empresas</a>
-          <button type="button" onclick="portalAbrirTelaPropria('classificados')" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-white border-2 border-terracotta-500 text-charcoal-900 text-sm font-extrabold shadow transition">🛍️ Classificados</button>
-          <button type="button" onclick="portalAbrirTelaPropria('emprego')" class="col-span-2 flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-white border-2 border-charcoal-900 text-charcoal-900 text-sm font-extrabold shadow transition">💼 Emprego</button>
-          <a href="#alugar-imovel" class="col-span-2 flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-sm font-extrabold shadow transition">🏠 Alugar Imóvel</a>
+          <button type="button" onclick="portalAbrirTelaPropria('classificados')" class="col-span-2 flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-white border-2 border-terracotta-500 text-charcoal-900 text-sm font-extrabold shadow transition">🛍️ Classificados</button>
         </div>
       </div>
     </section>
 
 
 
-    <!-- ==================== VERSÍCULO DO DIA (EM CIMA, PEDIDO 16/12) ==================== -->
-    <section id="versiculo-topo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
-      <div class="clay-card border border-sand-300 rounded-3xl p-4 sm:p-6 shadow-sm">
-        <h2 class="font-display font-extrabold text-lg sm:text-xl text-charcoal-900">🙏 Versículo do dia</h2>
-        <p id="versiculo-dia-texto" class="text-sm sm:text-base text-charcoal-800 mt-2 italic"></p>
-        <p id="versiculo-dia-ref" class="text-xs font-bold text-terracotta-700 mt-2"></p>
-      </div>
-    </section>
 
     <!-- ==================== STORIES FUNCIONAIS EM TELA CHEIA ==================== -->
     <section id="stories-bar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-3">
@@ -5668,6 +5676,16 @@ html.portal-dark body header.portal-main-header #portal-weather {
           </div>
         </div>
         <div id="institutional-tab-body" class="bg-sand-50 border border-sand-200 rounded-2xl p-5 text-sm leading-relaxed space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ORDEM-ACIMA-COMPRAR-19-12: acima de Comprar e vender,
+         um debaixo do outro, pedido da Adellia. -->
+    <section id="atalhos-acima-comprar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8" aria-label="Aluguel de casas, Serviços e Empresas e Vagas de emprego">
+      <div class="flex flex-col gap-2.5">
+        <a href="#alugar-imovel" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-sm font-extrabold shadow transition">🏠 Aluguel de casas</a>
+        <a href="#guia-turismo" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-extrabold shadow transition">🛠️ Serviços e Empresas</a>
+        <button type="button" onclick="portalAbrirTelaPropria('emprego')" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-white border-2 border-charcoal-900 text-charcoal-900 text-sm font-extrabold shadow transition">💼 Vagas de emprego</button>
       </div>
     </section>
 
@@ -9382,6 +9400,15 @@ window.portalSearchGroups = [
   { label: "Borracheiro e borracharia", section: "mobilidade-socorro", publish: "socorro",
     query: ["borracheiro", "borracharia", "pneu"],
     match: ["borracheiro", "borracharia", "pneu"] },
+  { label: "Chaveiro", section: "mobilidade-socorro", publish: "socorro",
+    query: ["chaveiro", "chave codificada", "abrir carro"],
+    match: ["chaveiro", "chave codificada", "socorro 24 horas"] },
+  { label: "Pizza", section: "onde-comer",
+    query: ["pizza", "pizzaria"],
+    match: ["pizza", "pizzaria", "pizza da casa"] },
+  { label: "Lanche", section: "onde-comer",
+    query: ["lanche", "hamburguer", "hamburger", "sanduiche", "lanchonete"],
+    match: ["lanche", "lanches", "hamburguer", "lanchonete", "sanduiche", "lanche artesanal"] },
   { label: "Marmita", section: "guia-turismo",
     query: ["marmita", "almoco por encomenda"],
     match: ["marmita", "almoco pra obra", "almoco de domingo", "bolo, salgado e marmita"] },
@@ -18385,6 +18412,7 @@ window.addEventListener("DOMContentLoaded", () => {
   function setSearch(term) {
     var h = $("hero-search-input"), f = $("filter-ad-search"), c = $("company-filter-search");
     if (h) h.value = term; if (f) f.value = term; if (c) c.value = term;
+    if (term && h) { try { h.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {} }
   }
   window.portalQuickSearch = function (kind) {
     document.querySelectorAll("[data-quick]").forEach(function (b) {
@@ -18403,15 +18431,15 @@ window.addEventListener("DOMContentLoaded", () => {
       scrollToId("guia-turismo");
       return;
     }
-    if (["pizza", "farmacia", "entrega", "conserto", "bolo", "frete"].indexOf(kind) >= 0) {
-      setSearch({ pizza: "pizza", farmacia: "farmácia", entrega: "entrega", conserto: "conserto", bolo: "bolo", frete: "frete" }[kind]);
+    if (["pizza", "lanche", "farmacia", "diarista", "guincho", "borracheiro", "chaveiro", "marmita", "entrega", "conserto", "bolo", "frete"].indexOf(kind) >= 0) {
+      setSearch({ pizza: "pizza", lanche: "lanche", farmacia: "farmácia", diarista: "diarista", guincho: "guincho", borracheiro: "borracheiro", chaveiro: "chaveiro", marmita: "marmita", entrega: "entrega", conserto: "conserto", bolo: "bolo", frete: "frete" }[kind]);
       if (typeof renderAdsSection === "function") renderAdsSection();
       if (typeof renderDirectorySection === "function") renderDirectorySection();
       if (typeof renderFoodSection === "function") renderFoodSection();
-      scrollToId(kind === "pizza" || kind === "bolo" ? "onde-comer" : "guia-turismo");
+      scrollToId(["pizza", "lanche", "marmita", "bolo"].indexOf(kind) >= 0 ? "onde-comer" : (["guincho", "borracheiro", "chaveiro"].indexOf(kind) >= 0 ? "mobilidade-socorro" : "guia-turismo"));
       return;
     }
-    setSearch("");
+    setSearch(kind === "taxi" ? "táxi" : "");
     if (kind === "taxi") {
       if (typeof renderMobilityAndEmergency === "function") renderMobilityAndEmergency();
       scrollToId("mobilidade-socorro");
@@ -23694,12 +23722,23 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     return true;
   };
   setInterval(function () { window.portalProgramacaoAvisoAgora(false); }, 5 * 60 * 1000);
-  /* ---------- Cartao de entrada ---------- */
+  /* ---------- Cartao de entrada ----------
+     PROGRAMACAO-CIMA-PAUSA-19-12: pedido da Adellia — a
+     Programacao do dia fica em cima da Pausa pro Cafe. Se os
+     dois cartoes montarem em tempos diferentes, esta funcao
+     recoloca a ordem certa sem duplicar nenhum dos dois. */
   function montarEntrada() {
-    if ($("programacao-dia-entrada")) return;
-    var ref = $("pausa-cafe-entrada") || $("receita-versiculo");
+    var pausa = $("pausa-cafe-entrada");
+    var sec = $("programacao-dia-entrada");
+    if (sec) {
+      if (pausa && pausa.parentNode && sec.parentNode === pausa.parentNode
+          && (pausa.compareDocumentPosition(sec) & Node.DOCUMENT_POSITION_FOLLOWING))
+        pausa.parentNode.insertBefore(sec, pausa);
+      return;
+    }
+    var ref = pausa || $("receita-versiculo");
     if (!ref || !ref.parentNode) return;
-    var sec = document.createElement("section");
+    sec = document.createElement("section");
     sec.id = "programacao-dia-entrada";
     sec.className = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5";
     sec.innerHTML = '<div class="clay-card border border-sand-300 rounded-3xl p-4 sm:p-6 shadow-sm space-y-3">'
@@ -23712,12 +23751,16 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
       + botao("🏆 Batalha das cidades", "portalAbrirTelaProgramacao('batalha')")
       + botao("🔔 Alerta de oportunidades", "portalAbrirTelaProgramacao('alerta')")
       + "</div></div>";
-    ref.parentNode.insertBefore(sec, ref.nextSibling);
+    if (pausa && pausa.parentNode)
+      pausa.parentNode.insertBefore(sec, pausa);
+    else
+      ref.parentNode.insertBefore(sec, ref.nextSibling);
   }
   if (document.readyState === "loading")
     document.addEventListener("DOMContentLoaded", montarEntrada);
   else montarEntrada();
   setTimeout(montarEntrada, 1800);
+  setTimeout(montarEntrada, 3500);
 })();
 </script>
 <style>
@@ -24311,7 +24354,7 @@ section.py-6:has(> div > div.grid > div.col-span-full:only-child){padding-top:10
   };
   function montarEntrada() {
     if ($("vitrine-vale-entrada")) return;
-    var ref = $("programacao-dia-entrada") || $("pausa-cafe-entrada") || $("receita-versiculo");
+    var ref = $("pausa-cafe-entrada") || $("programacao-dia-entrada") || $("receita-versiculo");
     if (!ref || !ref.parentNode) return;
     var sec = document.createElement("section");
     sec.id = "vitrine-vale-entrada";
@@ -28076,6 +28119,52 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   } catch (e) {}
 })();
 </script>
+
+  <style id="portal-tablet-versiculo-normal-19-12">
+    /* TABLET-VERSICULO-NORMAL-19-12: no tablet o conteudo nao
+       estica de ponta a ponta e o versiculo fica tamanho normal,
+       igual ao resto da pagina. */
+    #versiculo-topo { height: auto !important; min-height: 0 !important; }
+    #versiculo-topo .clay-card {
+      height: auto !important; min-height: 0 !important;
+      padding: 1rem 1.15rem !important; border-radius: 1.35rem !important;
+    }
+    #versiculo-topo h2 {
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem) !important;
+      line-height: 1.25 !important; margin: 0 !important;
+    }
+    #versiculo-topo #versiculo-dia-texto {
+      font-size: clamp(.95rem, 2vw, 1.05rem) !important;
+      line-height: 1.5 !important; max-width: 72ch !important;
+    }
+    #versiculo-topo #versiculo-dia-ref {
+      font-size: .8rem !important; line-height: 1.35 !important;
+    }
+    @media (min-width: 641px) and (max-width: 1180px) {
+      html, body { max-width: 100% !important; overflow-x: hidden !important; }
+      html body main > section,
+      html body header.portal-main-header > div {
+        width: 100% !important; max-width: 920px !important;
+        margin-left: auto !important; margin-right: auto !important;
+        padding-left: 1.5rem !important; padding-right: 1.5rem !important;
+        box-sizing: border-box !important;
+      }
+      html body #versiculo-topo {
+        max-width: 920px !important; padding-top: 1rem !important;
+      }
+      html body #versiculo-topo .clay-card {
+        padding: 1.1rem 1.4rem !important;
+      }
+      html body #portal-search-title {
+        font-size: 1.6rem !important; line-height: 1.2 !important;
+      }
+    }
+    @media (min-width: 641px) and (max-width: 860px) {
+      html body main > section,
+      html body header.portal-main-header > div,
+      html body #versiculo-topo { max-width: 820px !important; }
+    }
+  </style>
 
 </body>
 </html>
