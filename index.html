@@ -12135,9 +12135,9 @@ window.addEventListener("DOMContentLoaded", () => {
     .portal-city-picker .pcp-summary { font-size:11px; font-weight:800; color:#7c3f21; padding:2px 4px 6px; }
     .portal-city-picker .pcp-list { max-height:168px; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; touch-action:pan-y; display:grid; grid-template-columns:1fr 1fr; gap:2px 8px; } /* MANTER-LUGAR-19-12 */
     @media (max-width:480px){ .portal-city-picker .pcp-list{ grid-template-columns:1fr; } }
-    .portal-city-picker label { display:flex; align-items:center; gap:8px; min-height:36px; padding:4px 6px; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer; }
+    .portal-city-picker label { display:flex; align-items:center; gap:8px; min-height:44px; /* SELECIONAR-CIDADE-19-12 */ padding:4px 6px; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer; }
     .portal-city-picker label:has(input:checked) { background:#f7e8dc; color:#7c3f21; }
-    .portal-city-picker input[type=checkbox] { width:18px; height:18px; flex:none; accent-color:#b5542d; }
+    .portal-city-picker input[type=checkbox] { width:22px; height:22px; /* SELECIONAR-CIDADE-19-12 */ flex:none; accent-color:#b5542d; }
     .portal-place-suggestions { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
     .portal-place-suggestions button { min-height:36px; padding:6px 12px; border-radius:999px; border:1px solid #e3d5c3; background:#fdf6ec; font-size:12px; font-weight:700; color:#7c3f21; cursor:pointer; }
   </style>
@@ -12799,7 +12799,13 @@ window.addEventListener("DOMContentLoaded", () => {
           applyPicker(sel, null);
         } else {
           setText(label, "Sua cidade (pessoa comum marca só uma)");
-          applyPicker(sel, p.city || null);
+          /* SELECIONAR-CIDADE-19-12: a cidade que a pessoa tocou
+             fica marcada; so volta pra cidade da conta quando
+             nao tem nenhuma marcada (ou tem mais de uma). Antes
+             o observador desfazia o toque na hora e nao dava
+             pra selecionar outra cidade no formulario. */
+          var markedPub = Array.from(sel.selectedOptions || []).map(function (o) { return o.value; });
+          applyPicker(sel, markedPub.length === 1 ? markedPub[0] : (p.city || null));
         }
       }
       function applyAll() { applyRegister(); applyConfig(); applyPublish(); }
@@ -12865,7 +12871,8 @@ window.addEventListener("DOMContentLoaded", () => {
         });
         Array.from(sel.options).forEach(function (o) { o.selected = o.value === cb.value; });
         var originId = sel.id === "reg-service-cities" ? "reg-city"
-          : sel.id === "cfg-service-cities" ? "cfg-city" : "";
+          : sel.id === "cfg-service-cities" ? "cfg-city"
+          : sel.id === "pub-service-cities" ? "pub-city" : ""; /* SELECIONAR-CIDADE-19-12 */
         var origin = originId ? document.getElementById(originId) : null;
         if (origin && origin.value !== cb.value) {
           origin.value = cb.value;
