@@ -2847,6 +2847,7 @@
         <a href="#receita-versiculo" class="px-3 py-1.5 rounded-xl bg-ochre-500/20 border border-ochre-500/40 text-charcoal-800 whitespace-nowrap transition">🍲 Receita do dia</a>
         <a href="#stories-bar" class="px-3 py-1.5 rounded-xl bg-terracotta-500/10 text-terracotta-700 whitespace-nowrap hover:bg-terracotta-500 hover:text-white transition">Stories</a>
         <a href="#categorias-classificados" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Categorias & Classificados</a>
+        <a href="#alugar-imovel" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">🏠 Alugar Imóvel</a> <!-- ALUGAR-IMOVEL-19-12 -->
         <a href="#agenda-eventos" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Agenda & Eventos</a>
         <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Onde Comer & Sair</a>
         <a href="#mobilidade-socorro" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Uber/Táxi & Socorro</a>
@@ -3139,7 +3140,7 @@
                 <input type="text" id="quick-selling-input" name="portal-busca-venda" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="syncQuickSellingToSearch(this.value)" placeholder="Ex: iPhone 13, Honda CG 160, Casa no Centro..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-medium text-charcoal-900 focus:outline-none focus:border-terracotta-500" />
               </div>
               <div class="sm:col-span-2" id="quick-price-mode-wrap">
-                <select autocomplete="off" id="quick-selling-price-mode" class="w-full px-2.5 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold text-charcoal-900">
+                <select autocomplete="off" id="quick-selling-price-mode" onchange="portalSyncPriceValueField()" class="w-full px-2.5 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold text-charcoal-900"> <!-- VALOR-SOME-19-12 -->
                   <option value="Preço fixo">Preço fixo</option>
                   <option value="Aceita negociação">Aceita negociação</option>
                   <option value="A combinar">A combinar</option>
@@ -3224,6 +3225,30 @@
 
         <!-- Vitrine de Anúncios Ativos -->
         <div id="ads-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+
+    <!-- ALUGAR-IMOVEL-19-12: lugar proprio, separado do anuncio comum -->
+    <section id="alugar-imovel" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Casa, apartamento, kitnet e sítio para alugar</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">🏠 Alugar Imóvel — <span class="city-name-label text-terracotta-600">Turmalina-MG</span></h2>
+            <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Aluguel separado de venda. Anunciar é grátis, vale 30 dias e a renovação é grátis. O endereço completo não aparece: só cidade e bairro.</p>
+          </div>
+          <button type="button" onclick="portalOpenRentalForm()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow shrink-0"><i class="fa-solid fa-plus mr-1.5"></i>Anunciar aluguel<span class="portal-pago-selo">Grátis</span></button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <input type="text" id="rent-filter-search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderRentals()" placeholder="Buscar imóvel..." class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+          <select autocomplete="off" id="rent-filter-city" onchange="portalRenderRentals()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold" aria-label="Filtrar aluguel por cidade"><option value="ATUAL">Cidade: a selecionada</option></select>
+          <input type="text" id="rent-filter-neighborhood" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderRentals()" placeholder="Filtrar por bairro ou comunidade..." class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+          <select autocomplete="off" id="rent-filter-type" onchange="portalRenderRentals()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold" aria-label="Tipo de imóvel">
+            <option value="ALL">Tipo: todos</option><option value="Casa">Casa</option><option value="Apartamento">Apartamento</option><option value="Kitnet">Kitnet</option><option value="Sítio">Sítio</option><option value="Outro">Outro</option>
+          </select>
+        </div>
+        <div id="rentals-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
     </section>
 
@@ -3387,6 +3412,12 @@
             <button type="button" onclick="switchDirectoryTab('excursoes')" data-dir-tab="excursoes" class="dir-tab-btn px-3.5 py-2 rounded-xl bg-sand-100 text-charcoal-800">Viagens & Excursões</button>
             <button type="button" onclick="switchDirectoryTab('turismo')" data-dir-tab="turismo" class="dir-tab-btn px-3.5 py-2 rounded-xl bg-sand-100 text-charcoal-800">Turismo Regional</button>
           </div>
+        </div>
+        <!-- SERVICOS-EMPRESAS-19-12 -->
+        <div id="company-toolbar" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <input type="text" id="company-filter-search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="renderDirectorySection()" placeholder="Buscar empresa, serviço ou profissional..." class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+          <select autocomplete="off" id="company-filter-category" onchange="renderDirectorySection()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold" aria-label="Categoria de serviço ou empresa"><option value="ALL">Categoria: todas</option></select>
+          <button type="button" onclick="portalOpenCompanyForm()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold transition shadow">Cadastrar minha empresa ou serviço</button>
         </div>
         <div id="directory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
@@ -4029,6 +4060,109 @@
   </div>
 
   <!-- ==================== MODAL: PUBLICAÇÃO UNIVERSAL ==================== -->
+
+  <!-- ALUGAR-IMOVEL-19-12: formulario proprio do aluguel -->
+  <div id="rental-modal" class="fixed inset-0 z-50 hidden bg-charcoal-900/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-2xl rounded-3xl border border-sand-300 shadow-2xl overflow-hidden my-auto">
+      <div class="bg-terracotta-600 text-white p-5 flex items-center justify-between">
+        <div>
+          <h3 id="rental-modal-title" class="font-display font-extrabold text-lg">Anunciar imóvel para alugar</h3>
+          <p class="text-[11px] text-sand-100">Grátis, vale 30 dias e a renovação é grátis.</p>
+        </div>
+        <button type="button" onclick="closeModal('rental-modal')" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form autocomplete="off" id="rental-form" onsubmit="portalSubmitRental(event)" class="p-5 sm:p-6 space-y-3 text-xs max-h-[82vh] overflow-y-auto">
+        <input autocomplete="off" type="hidden" id="rent-edit-id" value="" />
+        <p class="font-extrabold text-charcoal-900 text-sm">1. Informações do imóvel</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="font-bold text-charcoal-800 block mb-1">Tipo de imóvel *</label><select autocomplete="off" id="rent-type"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="Casa">Casa</option><option value="Apartamento">Apartamento</option><option value="Kitnet">Kitnet</option><option value="Sítio">Sítio</option><option value="Outro">Outro</option></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Valor mensal do aluguel (R$) *</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" id="rent-price" placeholder="0,00" step="0.01" min="0" inputmode="decimal" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Título do anúncio *</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="rent-title" placeholder="Ex: Casa com 3 quartos no Centro"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Data em que estará disponível</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="date" id="rent-available" placeholder=""  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+        </div>
+        <div><label class="font-bold text-charcoal-800 block mb-1">Descrição do imóvel *</label><textarea data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" id="rent-description" rows="3" placeholder="Conte como é o imóvel: cômodos, rua tranquila, perto de quê..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></textarea></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="font-bold text-charcoal-800 block mb-1">Exige caução? *</label><select autocomplete="off" id="rent-deposit-mode" onchange="portalRentalDepositSync()" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="Não">Não</option><option value="Sim">Sim</option><option value="A combinar">A combinar</option></select></div>
+            <div id="rent-deposit-wrap" class="hidden"><label class="font-bold text-charcoal-800 block mb-1">Valor da caução (R$, opcional)</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" id="rent-deposit" placeholder="0,00" step="0.01" min="0" inputmode="decimal" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Quantidade de quartos</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" id="rent-bedrooms" placeholder="Ex: 3" min="0" inputmode="numeric" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Quantidade de banheiros</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" id="rent-bathrooms" placeholder="Ex: 2" min="0" inputmode="numeric" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Possui garagem?</label><select autocomplete="off" id="rent-garage"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="Não">Não</option><option value="Sim">Sim</option></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Possui quintal?</label><select autocomplete="off" id="rent-yard"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="Não">Não</option><option value="Sim">Sim</option></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">É mobiliado?</label><select autocomplete="off" id="rent-furnished"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="Não">Não</option><option value="Sim">Sim</option></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Aceita animais?</label><select autocomplete="off" id="rent-pets"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="Não">Não</option><option value="Sim">Sim</option></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Água e luz estão incluídas?</label><select autocomplete="off" id="rent-bills"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="Não">Não</option><option value="Sim">Sim</option></select></div>
+        </div>
+        <p class="font-extrabold text-charcoal-900 text-sm">2. Localização</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div><label class="font-bold text-charcoal-800 block mb-1">Estado *</label><select autocomplete="off" id="rent-state"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="MG">MG</option></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Cidade *</label><select autocomplete="off" id="rent-city" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Bairro ou comunidade *</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="rent-neighborhood" placeholder="Ex: Centro, Pau D'Óleo..."  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+        </div>
+        <p class="text-[11px] text-charcoal-800/70">Não coloque o endereço completo: no anúncio aparece só a cidade e o bairro.</p>
+        <p class="font-extrabold text-charcoal-900 text-sm">3. Fotos do imóvel</p>
+        <div><label class="font-bold text-charcoal-800 block mb-1">Fotos (pode várias, pelo menos 1) *</label><input autocomplete="off" type="file" id="rent-photos" accept="image/*" multiple onchange="portalRentalPhotoPreview(this)" class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" /><p class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900 mt-2">🚫 Proibido foto de rosto/selfie na postagem. Aqui só foto do imóvel. Foto da pessoa é só no perfil.</p><div id="rent-photo-preview" class="hidden flex flex-wrap gap-2 mt-2"></div></div>
+        <p class="font-extrabold text-charcoal-900 text-sm">4. Contato do responsável</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="font-bold text-charcoal-800 block mb-1">Nome do proprietário ou responsável *</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="rent-owner" placeholder="Quem cuida do aluguel"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">WhatsApp *</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="tel" id="rent-whatsapp" placeholder="(38) 99999-9999" inputmode="tel" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+        </div>
+        <div><span class="font-bold text-charcoal-800 block mb-1">Autoriza exibir o contato no anúncio? *</span><label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="rent-show-contact" value="sim" /> Sim, pode mostrar meu WhatsApp</label><label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="radio" name="rent-show-contact" value="nao" checked /> Não, só pelo botão do Portal</label></div>
+        <button type="submit" id="rent-submit-btn" class="w-full py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold shadow-md transition">Publicar aluguel grátis</button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- SERVICOS-EMPRESAS-19-12: cadastro de servico/empresa e perfil proprio -->
+  <div id="company-modal" class="fixed inset-0 z-50 hidden bg-charcoal-900/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-2xl rounded-3xl border border-sand-300 shadow-2xl overflow-hidden my-auto">
+      <div class="bg-terracotta-600 text-white p-5 flex items-center justify-between">
+        <div>
+          <h3 id="company-modal-title" class="font-display font-extrabold text-lg">Cadastrar empresa ou serviço</h3>
+          <p class="text-[11px] text-sand-100">Um perfil por conta, sem duplicar. Só empresa de verdade, nada fictício.</p>
+        </div>
+        <button type="button" onclick="closeModal('company-modal')" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form autocomplete="off" id="company-form" onsubmit="portalSubmitCompany(event)" class="p-5 sm:p-6 space-y-3 text-xs max-h-[82vh] overflow-y-auto">
+        <input autocomplete="off" type="hidden" id="comp-target-id" value="" />
+        <p class="font-extrabold text-charcoal-900 text-sm">1. Tipo de cadastro e dados</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="font-bold text-charcoal-800 block mb-1">Tipo de cadastro *</label><select autocomplete="off" id="comp-type" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="Empresa">Empresa</option><option value="Loja ou comércio">Loja ou comércio</option><option value="Profissional autônomo">Profissional autônomo</option><option value="Prestador de serviços">Prestador de serviços</option><option value="Artista ou banda">Artista ou banda</option><option value="Outro">Outro</option></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Categoria *</label><select autocomplete="off" id="comp-category" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Nome da empresa ou do profissional *</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="comp-name" placeholder="Ex: Mercado Silva, Maria Cabeleireira"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Horário de funcionamento</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="comp-hours" placeholder="Ex: seg a sex, 8h às 18h"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+        </div>
+        <div><label class="font-bold text-charcoal-800 block mb-1">Descrição *</label><textarea data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" id="comp-description" rows="3" placeholder="Conte o que você faz, para quem e o que tem de bom..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></textarea></div>
+        <div><label class="font-bold text-charcoal-800 block mb-1">Serviços e preços (um por linha)</label><textarea data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" id="comp-services" rows="4" placeholder="Corte de cabelo - R$ 30&#10;Barba - R$ 20&#10;Combo - a combinar" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></textarea><p class="text-[11px] text-charcoal-800/70 mt-1">Escreva o serviço e o preço na mesma linha. Sem preço, escreva "a combinar".</p></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="font-bold text-charcoal-800 block mb-1">WhatsApp *</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="tel" id="comp-whatsapp" placeholder="(38) 99999-9999" inputmode="tel" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Instagram (opcional)</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="comp-instagram" placeholder="@suaempresa"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Endereço</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="comp-address" placeholder="Rua, número, ponto de referência"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Bairro ou comunidade</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="comp-neighborhood" placeholder="Ex: Centro"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Cidade de origem *</label><select autocomplete="off" id="comp-city" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select></div>
+        </div>
+        <label class="flex items-start gap-2.5 cursor-pointer"><input autocomplete="off" type="checkbox" id="comp-show-whatsapp" class="mt-0.5" /><span class="text-[11px] text-charcoal-800 leading-snug">Autorizo mostrar meu WhatsApp no perfil, para o cliente chamar direto.</span></label>
+        <p class="font-extrabold text-charcoal-900 text-sm">2. Área de atendimento</p>
+        <div><span class="font-bold text-charcoal-800 block mb-1">Autoriza aparecer em outras cidades onde atende? *</span><label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="comp-reach" value="sim" onchange="portalCompanyReachSync()" /> Sim</label><label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="radio" name="comp-reach" value="nao" checked onchange="portalCompanyReachSync()" /> Não, só na minha cidade</label></div>
+        <div id="comp-cities-wrap" class="hidden space-y-2"><label class="font-bold text-charcoal-800 block">Cidades onde atende (pode marcar várias)</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="comp-cities-search" placeholder="Buscar cidade..." oninput="portalCompanyCitiesFilter(this.value)" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /><div id="comp-cities" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-48 overflow-y-auto bg-sand-50 border border-sand-300 rounded-xl p-3"></div></div>
+        <p class="font-extrabold text-charcoal-900 text-sm">3. Logo, capa e galeria</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="font-bold text-charcoal-800 block mb-1">Logo ou foto do perfil</label><input autocomplete="off" type="file" id="comp-logo" accept="image/*" onchange="portalCompanyPhotoPreview(this,'comp-logo-preview')" class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" /><div id="comp-logo-preview" class="hidden flex flex-wrap gap-2 mt-2"></div></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Foto de capa</label><input autocomplete="off" type="file" id="comp-cover" accept="image/*" onchange="portalCompanyPhotoPreview(this,'comp-cover-preview')" class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" /><div id="comp-cover-preview" class="hidden flex flex-wrap gap-2 mt-2"></div></div>
+        </div>
+        <div><label class="font-bold text-charcoal-800 block mb-1">Galeria de fotos (pode várias)</label><input autocomplete="off" type="file" id="comp-gallery" accept="image/*" multiple onchange="portalCompanyPhotoPreview(this,'comp-gallery-preview')" class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" /><div id="comp-gallery-preview" class="hidden flex flex-wrap gap-2 mt-2"></div></div>
+        <p class="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800">Aparecer no guia de empresas segue o plano do Portal: sem plano pago, o perfil fica guardado e só entra no guia depois da aprovação/pagamento. Crédito é só pra evento.</p>
+        <button type="submit" id="comp-submit-btn" class="w-full py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold shadow-md transition">Salvar minha empresa ou serviço</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="company-profile-modal" class="fixed inset-0 z-50 hidden bg-charcoal-900/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-2xl rounded-3xl border border-sand-300 shadow-2xl overflow-hidden my-auto max-h-[92vh] overflow-y-auto">
+      <div id="company-profile-body"></div>
+    </div>
+  </div>
+
   <div id="publish-modal" class="fixed inset-0 z-50 hidden bg-charcoal-900/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white w-full max-w-2xl rounded-3xl border border-sand-300 shadow-2xl overflow-hidden my-auto">
       <div class="bg-terracotta-600 text-white p-5 flex items-center justify-between">
@@ -4085,13 +4219,13 @@
           <div id="pub-price-row" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Opção de Preço</label>
-              <select autocomplete="off" id="pub-price-mode" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl">
+              <select autocomplete="off" id="pub-price-mode" onchange="portalSyncPriceValueField()" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"> <!-- VALOR-SOME-19-12 -->
                 <option value="Preço fixo">Preço fixo</option>
                 <option value="Aceita negociação">Aceita negociação</option>
                 <option value="A combinar">A combinar</option>
               </select>
             </div>
-            <div>
+            <div id="pub-price-wrap">
               <label class="font-bold text-charcoal-800 block mb-1">Preço (R$)</label>
               <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" step="0.01" id="pub-price" placeholder="0,00" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
             </div>
@@ -5716,7 +5850,7 @@ window.syncMonumentPhoto = function(r) {
 window.portalCompanyProfiles = [];
 window.syncCompanyProfile = function(p) {
   if (!p || p.isCEO || p.role === "ceo_equipe" || !p.commercialName || window.portalDeletedIds.has("company-" + p.id)) return;
-  supabaseAds("POST", { id: "company-" + p.id, data: { _type: "company_profile", id: "company-" + p.id, participantId: p.id, title: p.commercialName, category: p.category || "", description: p.bio || "", avatarUrl: p.avatarUrl || "", coverUrl: p.coverUrl || "", city: p.city || "", originCity: window.portalOriginCity ? window.portalOriginCity(p) : p.city || "", serviceCities: p.serviceCities || [], reachAuthorized: !!p.reachAuthorized, companyAddress: p.companyAddress || "", username: p.username || "", neighborhood: p.neighborhood || "", whatsapp: p.publicWhatsapp ? p.phoneDigits || "" : "", status: p.deactivated ? "desativado" : (p.plan && p.plan !== "Gratuito" || state.isAdmin ? "aprovado" : "pendente"), updatedAt: Date.now() } });
+  supabaseAds("POST", { id: "company-" + p.id, data: { _type: "company_profile", id: "company-" + p.id, participantId: p.id, title: p.commercialName, category: p.category || "", description: p.bio || "", avatarUrl: p.avatarUrl || "", coverUrl: p.coverUrl || "", city: p.city || "", originCity: window.portalOriginCity ? window.portalOriginCity(p) : p.city || "", serviceCities: p.serviceCities || [], reachAuthorized: !!p.reachAuthorized, companyAddress: p.companyAddress || "", username: p.username || "", neighborhood: p.neighborhood || "", whatsapp: p.publicWhatsapp ? p.phoneDigits || "" : "", companyProfile: p.companyProfile || {}, likes: (p.companyProfile && p.companyProfile.likes) || [], views: (p.companyProfile && p.companyProfile.views) || 0, status: /* SERVICOS-EMPRESAS-19-12 */ p.deactivated ? "desativado" : (p.plan && p.plan !== "Gratuito" || state.isAdmin ? "aprovado" : "pendente"), updatedAt: Date.now() } });
 };
 const PORTAL_SYNC_KINDS = { evento: "portal_event", gastronomia: "portal_food", mobilidade: "portal_mobility", socorro: "portal_emergency", chamado: "portal_ticket", denuncia: "portal_report", trilha: "portal_admin_audit", notificacao: "portal_notification", pagamento: "portal_payment", credito: "portal_credit_ledger", cidade: "portal_city_override" };
 window.syncPortalItem = function(kind, item) {
@@ -7244,7 +7378,7 @@ window.handleQuickSellingPublish = function() {
   if (!charge.ok) { window.__portalQuickPosting = false; window.portalOpenBuyCredits(); return; }
   const category = state.selectedCategory !== "ALL" ? state.selectedCategory : state.settings.categories[0];
   const priceMode = ((_b = document.getElementById("quick-selling-price-mode")) == null ? void 0 : _b.value) || "Pre\xE7o fixo";
-  const price = Number(((_c = document.getElementById("quick-selling-price")) == null ? void 0 : _c.value) || 0);
+  const price = priceMode === "Preço fixo" ? Number(((_c = document.getElementById("quick-selling-price")) == null ? void 0 : _c.value) || 0) : 0; /* VALOR-SOME-19-12 */
   const authorId = ((_d = state.currentParticipant) == null ? void 0 : _d.id) || "admin";
   const authorName = state.currentParticipant ? state.currentParticipant.commercialName || `${state.currentParticipant.firstName} ${state.currentParticipant.lastName}` : "Administra\xE7\xE3o PORTAL BR-367";
   const protectedPhone = ((_e = state.currentParticipant) == null ? void 0 : _e.whatsapp) || "";
@@ -7361,7 +7495,7 @@ function renderCategoriesAndAds() {
   renderQuickSellingSuggestions();
   const pillsBox = document.getElementById("categories-pills-container");
   if (pillsBox) {
-    const cityAds = state.ads.filter((a) => a.status === "aprovado" && !window.portalIsOwnSectionCategory(a.category) && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a));
+    const cityAds = state.ads.filter((a) => a.status === "aprovado" && a.category !== "Alugar imóvel" && !window.portalIsOwnSectionCategory(a.category) && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a)); /* ALUGAR-IMOVEL-19-12 */
     const groups = portalCategoryGroupsWithAll();
     const subcatBtn = (cat) => {
       const count = cityAds.filter((a) => a.category === cat).length;
@@ -7554,7 +7688,7 @@ function renderAdsSection() {
   let list = state.ads.filter(
     /* TESTAR-DENUNCIA-19-12: vendido continua aparecendo com
        VENDIDO em cima ate completar os 30 dias (vence e sai). */
-    (a) => a.status === "aprovado" && !window.portalIsOwnSectionCategory(a.category) && (!a.concludedStatus || a.concludedStatus === "Vendido") && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a)
+    (a) => a.status === "aprovado" && a.category !== "Alugar imóvel" && !window.portalIsOwnSectionCategory(a.category) && (!a.concludedStatus || a.concludedStatus === "Vendido") && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a) /* ALUGAR-IMOVEL-19-12: aluguel no lugar dele */
   );
   if (state.selectedCategory !== "ALL") list = list.filter((a) => a.category === state.selectedCategory);
   if (priceMode !== "ALL") list = list.filter((a) => a.priceMode === priceMode);
@@ -9254,7 +9388,7 @@ window.__portalUniversalPublishInner = async function(e) {
     const _isJobPub = window.portalIsJobCategory(chosenCat);
     const _salaryText = _isJobPub ? (specificFields["Sal\xE1rio (opcional)"] || specificFields["Sal\xE1rio que procura (opcional)"] || "") : "";
     const _pubPriceMode = _isJobPub ? (_salaryText ? "Sal\xE1rio" : "Sal\xE1rio a combinar") : document.getElementById("pub-price-mode").value;
-    const _pubPrice = _isJobPub ? window.portalJobSalaryNumber(_salaryText) : Number(document.getElementById("pub-price").value || 0);
+    const _pubPrice = _isJobPub ? window.portalJobSalaryNumber(_salaryText) : (_pubPriceMode === "Preço fixo" ? Number(document.getElementById("pub-price").value || 0) : 0); /* VALOR-SOME-19-12 */
     const _pubCondition = _isJobPub ? "N\xE3o aplic\xE1vel" : document.getElementById("pub-condition").value;
     const specificExtra = document.getElementById("pub-specific-info").value.trim();
     const durationDays = 30; /* CREDITO-SO-EVENTO-19-12: validade 30 dias */
@@ -9993,9 +10127,12 @@ function renderAdminCentralModule() {
                 <p class="text-[11px] text-charcoal-800/75">${escapeHTML(c.description || "")}</p>
               </div>
               <div class="flex gap-1.5">
+                <button type="button" onclick="portalOpenCompanyProfile('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-sand-100 border border-sand-300 font-bold">Ver perfil</button>
+                <button type="button" onclick="portalAdminEditCompany('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-sand-100 border border-sand-300 font-bold">Editar</button>
                 <button type="button" onclick="adminSetCompanyStatus('${c.id}', 'aprovado')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Aprovar</button>
+                <button type="button" onclick="adminSetCompanyStatus('${c.id}', 'pausado')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 font-bold">Pausar</button>
                 <button type="button" onclick="adminSetCompanyStatus('${c.id}', 'rejeitado')" class="px-2.5 py-1.5 rounded-lg bg-amber-600 text-white font-bold">Recusar</button>
-                <button type="button" onclick="adminDeleteCompany('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-600 text-white font-bold">Excluir</button>
+                <button type="button" onclick="adminDeleteCompany('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-600 text-white font-bold">Excluir</button> <!-- SERVICOS-EMPRESAS-19-12 -->
               </div>
             </div>
           `).join("") || `<p class="text-charcoal-800/70">Nenhum perfil de empresa cadastrado ainda.</p>`}</div>
@@ -14424,5 +14561,785 @@ window.addEventListener("DOMContentLoaded", () => {
       try { renderStoriesBar(); } catch (e) {}
     })();
   </script>
+
+  <script>
+    /* ALUGAR-IMOVEL-19-12: lugar proprio do aluguel, separado
+       do anuncio comum e da venda. Gratis, 30 dias, renovacao
+       gratis. VALOR-SOME-19-12: "Aceita negociacao" ou
+       "A combinar" esconde o campo Valor. */
+    (function () {
+      var CAT = "Alugar imóvel";
+      function $(id) { return document.getElementById(id); }
+      function esc(v) { return typeof escapeHTML === "function" ? escapeHTML(v) : String(v == null ? "" : v); }
+      function money(n) {
+        return "R$ " + Number(n || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+      }
+      function isRental(ad) { return !!ad && ad.category === CAT; }
+      window.portalIsRentalAd = isRental;
+
+      /* ---------- VALOR-SOME-19-12 ---------- */
+      window.portalSyncPriceValueField = function () {
+        var qMode = $("quick-selling-price-mode"), qWrap = $("quick-price-wrap");
+        if (qMode && qWrap) {
+          var job = window.portalIsJobCategory && window.portalIsJobCategory(state.selectedCategory);
+          qWrap.classList.toggle("hidden", !!job || qMode.value !== "Preço fixo");
+        }
+        var pMode = $("pub-price-mode"), pWrap = $("pub-price-wrap");
+        if (pMode && pWrap) pWrap.classList.toggle("hidden", pMode.value !== "Preço fixo");
+      };
+      var prevQuickSync = window.portalSyncQuickJobPanel;
+      if (prevQuickSync) window.portalSyncQuickJobPanel = function () {
+        prevQuickSync(); window.portalSyncPriceValueField();
+      };
+      var prevOpenPublish = window.openPublishModal;
+      if (prevOpenPublish) window.openPublishModal = function (type) {
+        var r = prevOpenPublish(type); window.portalSyncPriceValueField(); return r;
+      };
+      var prevEditAd = window.editMyAd;
+      if (prevEditAd) window.editMyAd = function (id) {
+        var ad = (state.ads || []).find(function (a) { return a.id === id; });
+        if (isRental(ad)) { window.portalOpenRentalForm(id); return; }
+        var r = prevEditAd(id); window.portalSyncPriceValueField(); return r;
+      };
+
+      /* ---------- Alugar Imovel ---------- */
+      function fillCitySelect(sel, comAtual) {
+        if (!sel) return;
+        var cidades = (state.settings && state.settings.cities) || [];
+        var atual = sel.value;
+        sel.innerHTML = (comAtual ? '<option value="ATUAL">Cidade: a selecionada</option>' : "")
+          + cidades.slice().sort(function (a, b) { return a.localeCompare(b, "pt-BR"); })
+            .map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("");
+        if (atual && (atual === "ATUAL" || cidades.indexOf(atual) >= 0)) sel.value = atual;
+        else sel.value = comAtual ? "ATUAL" : state.selectedCity;
+      }
+      window.portalRentalDepositSync = function () {
+        var mode = $("rent-deposit-mode"), wrap = $("rent-deposit-wrap");
+        if (mode && wrap) wrap.classList.toggle("hidden", mode.value !== "Sim");
+      };
+      var previewPhotos = [];
+      function showPreview(urls) {
+        var box = $("rent-photo-preview");
+        if (!box) return;
+        box.innerHTML = (urls || []).map(function (u) {
+          return '<img loading="lazy" decoding="async" src="' + esc(u) + '" alt="Foto do imóvel" class="w-20 h-20 rounded-xl object-cover border border-sand-300" />';
+        }).join("");
+        box.classList.toggle("hidden", !(urls && urls.length));
+      }
+      window.portalRentalPhotoPreview = async function (input) {
+        var files = input && input.files;
+        if (!files || !files.length) { previewPhotos = []; showPreview([]); return; }
+        var data = await readFilesAsCompressedDataURLs(files, 8);
+        previewPhotos = data.map(function (p) { return p.url; });
+        showPreview(previewPhotos);
+        if (previewPhotos.length) showToast(previewPhotos.length + " foto(s) pronta(s) para o anúncio.");
+      };
+      function val(id) { var el = $(id); return el ? String(el.value || "").trim() : ""; }
+      function setVal(id, v) { var el = $(id); if (el) el.value = v == null ? "" : v; }
+
+      window.portalOpenRentalForm = function (editId) {
+        if (!state.currentParticipant && !state.isAdmin) {
+          showToast("Faça seu cadastro ou login para anunciar o aluguel.", "error");
+          if (typeof openParticipantGate === "function") openParticipantGate();
+          return;
+        }
+        var ad = editId ? (state.ads || []).find(function (a) { return a.id === editId; }) : null;
+        if (ad && ad.concludedStatus) {
+          showToast("Imóvel já alugado não edita mais. Se quiser, apague a publicação.", "error");
+          return;
+        }
+        if (ad && !(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId))) {
+          showToast("Só o dono do anúncio ou a administração pode editar.", "error");
+          return;
+        }
+        var r = (ad && ad.rental) || {};
+        fillCitySelect($("rent-city"), false);
+        setVal("rent-edit-id", ad ? ad.id : "");
+        $("rental-modal-title").textContent = ad ? "Editar imóvel para alugar" : "Anunciar imóvel para alugar";
+        $("rent-submit-btn").textContent = ad ? "Salvar alterações" : "Publicar aluguel grátis";
+        setVal("rent-type", r.type || "Casa");
+        setVal("rent-price", ad ? ad.price : "");
+        setVal("rent-title", ad ? ad.title : "");
+        setVal("rent-description", ad ? ad.description : "");
+        setVal("rent-available", r.availableDate || "");
+        setVal("rent-deposit-mode", r.depositMode || "Não");
+        setVal("rent-deposit", r.depositValue || "");
+        setVal("rent-bedrooms", r.bedrooms == null ? "" : r.bedrooms);
+        setVal("rent-bathrooms", r.bathrooms == null ? "" : r.bathrooms);
+        setVal("rent-garage", r.garage || "Não");
+        setVal("rent-yard", r.yard || "Não");
+        setVal("rent-furnished", r.furnished || "Não");
+        setVal("rent-pets", r.pets || "Não");
+        setVal("rent-bills", r.billsIncluded || "Não");
+        setVal("rent-state", r.state || "MG");
+        setVal("rent-city", (ad && ad.city) || state.selectedCity);
+        setVal("rent-neighborhood", r.neighborhood || "");
+        var p = state.currentParticipant;
+        setVal("rent-owner", r.ownerName || (p ? (p.commercialName || ((p.firstName || "") + " " + (p.lastName || "")).trim()) : ""));
+        setVal("rent-whatsapp", (ad && ad.protectedPhone) || (p ? p.whatsapp || "" : ""));
+        document.querySelectorAll('input[name="rent-show-contact"]').forEach(function (el) {
+          el.checked = el.value === (r.showContact ? "sim" : "nao");
+        });
+        var photos = $("rent-photos"); if (photos) photos.value = "";
+        previewPhotos = [];
+        showPreview(ad ? (ad.photos || []) : []);
+        window.portalRentalDepositSync();
+        openModal("rental-modal");
+      };
+
+      window.portalSubmitRental = async function (e) {
+        e.preventDefault();
+        if (e.target.dataset.portalPosting) return;
+        e.target.dataset.portalPosting = "1";
+        try { await submitRental(); } finally { delete e.target.dataset.portalPosting; }
+      };
+      async function submitRental() {
+        var p = state.currentParticipant;
+        if (!p && !state.isAdmin) {
+          showToast("Faça seu cadastro ou login para anunciar o aluguel.", "error");
+          if (typeof openParticipantGate === "function") openParticipantGate();
+          return;
+        }
+        var editId = val("rent-edit-id");
+        var existing = editId ? (state.ads || []).find(function (a) { return a.id === editId; }) : null;
+        if (existing && existing.concludedStatus) {
+          showToast("Imóvel já alugado não edita mais.", "error"); return;
+        }
+        var title = val("rent-title"), description = val("rent-description");
+        var rent = Number(val("rent-price") || 0);
+        var neighborhood = val("rent-neighborhood"), owner = val("rent-owner");
+        var whatsapp = val("rent-whatsapp"), city = val("rent-city") || state.selectedCity;
+        if (!title) { showToast("Coloque o título do anúncio.", "error"); $("rent-title").focus(); return; }
+        if (!description) { showToast("Conte como é o imóvel na descrição.", "error"); $("rent-description").focus(); return; }
+        if (!(rent > 0)) { showToast("Informe o valor mensal do aluguel.", "error"); $("rent-price").focus(); return; }
+        if (!neighborhood) { showToast("Informe o bairro ou comunidade (sem endereço completo).", "error"); $("rent-neighborhood").focus(); return; }
+        if (!owner) { showToast("Informe o nome do proprietário ou responsável.", "error"); $("rent-owner").focus(); return; }
+        if (!window.portalValidWhatsApp(whatsapp)) {
+          showToast("Informe o WhatsApp para contato, com DDD, ex.: (38) 99999-9999.", "error");
+          $("rent-whatsapp").focus(); return;
+        }
+        var isCompany = window.portalIsCompanyAccount && window.portalIsCompanyAccount(p);
+        if (p && !p.isCEO && !isCompany && !state.isAdmin &&
+            normalizeCity(city) !== normalizeCity(state.selectedCity)) {
+          showToast("Você quer anunciar em outra cidade? Entre na cidade desejada para anunciar.", "error");
+          return;
+        }
+        var photos = previewPhotos.slice();
+        if (!photos.length) {
+          var input = $("rent-photos");
+          if (input && input.files && input.files.length) {
+            var data = await readFilesAsCompressedDataURLs(input.files, 8);
+            photos = data.map(function (x) { return x.url; });
+          }
+        }
+        if (!photos.length && existing && existing.photos && existing.photos.length)
+          photos = existing.photos.slice();
+        if (!photos.length) {
+          showToast("Coloque pelo menos uma foto do imóvel.", "error");
+          if ($("rent-photos")) $("rent-photos").click();
+          return;
+        }
+        var authorId = p ? p.id : "admin";
+        if (!existing) {
+          var dup = (state.ads || []).find(function (a) {
+            return a.authorId === authorId && isRental(a) && !a.concludedStatus &&
+              !(typeof isAdExpired === "function" && isAdExpired(a)) &&
+              normalizeSearchText(a.title) === normalizeSearchText(title);
+          });
+          if (dup) {
+            showToast("Você já tem um imóvel ativo com esse título. Edite o que já existe.", "error");
+            return;
+          }
+        }
+        var depositMode = val("rent-deposit-mode") || "Não";
+        var rental = {
+          type: val("rent-type") || "Casa",
+          depositMode: depositMode,
+          depositValue: depositMode === "Sim" ? Number(val("rent-deposit") || 0) : 0,
+          bedrooms: val("rent-bedrooms") === "" ? null : Number(val("rent-bedrooms")),
+          bathrooms: val("rent-bathrooms") === "" ? null : Number(val("rent-bathrooms")),
+          garage: val("rent-garage") || "Não",
+          yard: val("rent-yard") || "Não",
+          furnished: val("rent-furnished") || "Não",
+          pets: val("rent-pets") || "Não",
+          billsIncluded: val("rent-bills") || "Não",
+          availableDate: val("rent-available"),
+          state: val("rent-state") || "MG",
+          neighborhood: neighborhood,
+          ownerName: owner,
+          showContact: (document.querySelector('input[name="rent-show-contact"]:checked') || {}).value === "sim"
+        };
+        var specific = {};
+        specific["Tipo"] = rental.type;
+        if (rental.bedrooms != null) specific["Quartos"] = String(rental.bedrooms);
+        if (rental.bathrooms != null) specific["Banheiros"] = String(rental.bathrooms);
+        specific["Bairro"] = neighborhood;
+        var authorName = owner;
+        if (existing) {
+          if (!(state.isAdmin || existing.authorId === authorId)) {
+            showToast("Só o dono do anúncio ou a administração pode editar.", "error"); return;
+          }
+          Object.assign(existing, {
+            title: title, description: description, price: rent,
+            priceMode: "Aluguel mensal", condition: "Não aplicável",
+            city: city, authorName: authorName, authorNeighborhood: neighborhood,
+            protectedPhone: whatsapp, rental: rental, specificFields: specific,
+            specificInfo: composeSpecificInfo(specific, ""), photos: photos,
+            updatedAt: Date.now()
+          });
+          if (window.portalAdHistory) window.portalAdHistory(existing, "Editado");
+          if (typeof syncAdToSupabase === "function") syncAdToSupabase(existing);
+          saveState();
+          closeModal("rental-modal");
+          window.portalRenderRentals();
+          showToast("Imóvel atualizado!");
+          return;
+        }
+        var ad = {
+          id: "ad-" + Date.now(),
+          authorId: authorId,
+          authorName: authorName,
+          authorNeighborhood: neighborhood,
+          authorAvatarUrl: p ? p.avatarUrl || "" : "",
+          protectedPhone: whatsapp,
+          city: city,
+          originCity: p && window.portalOriginCity ? window.portalOriginCity(p) : city,
+          serviceCities: [], reachAuthorized: false,
+          category: CAT,
+          title: title, description: description,
+          priceMode: "Aluguel mensal", price: rent,
+          condition: "Não aplicável",
+          specificFields: specific,
+          specificInfo: composeSpecificInfo(specific, ""),
+          rental: rental,
+          duration: "30", expiresAt: Date.now() + 30 * 864e5,
+          videoUrl: "", photos: photos,
+          views: 0, likes: [], comments: [],
+          status: "aprovado", creditsPaid: 0, paymentStatus: "isento",
+          history: [{ at: Date.now(), action: "Publicado", by: authorName }],
+          createdAt: Date.now()
+        };
+        state.ads.unshift(ad);
+        if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+        if (p && typeof awardLegitimateXP === "function")
+          awardLegitimateXP(p, state.settings.xpRules.approvedAd, "Publicação aprovada");
+        saveState();
+        if (p && window.syncParticipantRecord) syncParticipantRecord(p);
+        closeModal("rental-modal");
+        window.portalRenderRentals();
+        showToast("Imóvel para alugar publicado grátis em " + city + "!");
+      }
+
+      window.portalRentalContact = function (id) {
+        if (!state.currentParticipant) {
+          showToast("Faça seu cadastro ou login antes de chamar o responsável.", "error");
+          if (typeof openParticipantGate === "function") openParticipantGate();
+          return;
+        }
+        var ad = (state.ads || []).find(function (a) { return a.id === id; });
+        if (!ad) return;
+        var owner = (state.participants || []).find(function (x) { return x.id === ad.authorId; });
+        var phone = String((owner && owner.whatsapp) || ad.protectedPhone || "").replace(/\D/g, "");
+        if (!phone) { showToast("Contato indisponível no momento.", "error"); return; }
+        if (!phone.startsWith("55")) phone = "55" + phone;
+        var r = ad.rental || {};
+        var msg = "Olá! Vim pelo Portal BR-367. Vi seu imóvel para alugar \"" + ad.title +
+          "\" (" + (r.neighborhood ? r.neighborhood + ", " : "") + (ad.city || "") +
+          "). Ainda está disponível?";
+        try { pushNotification("Novo interessado", "Interesse em \"" + ad.title + "\"",
+          state.currentParticipant.firstName + " chamou no WhatsApp.", ad.authorId); } catch (e) {}
+        window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+      };
+      window.portalRentalShowPhoto = function (id, idx) {
+        var ad = (state.ads || []).find(function (a) { return a.id === id; });
+        var img = $("rent-main-photo-" + id);
+        if (ad && img && ad.photos && ad.photos[idx]) img.src = ad.photos[idx];
+      };
+
+      function chips(r) {
+        var out = [];
+        if (r.type) out.push("🏠 " + r.type);
+        if (r.bedrooms != null && r.bedrooms !== "") out.push(r.bedrooms + " quarto(s)");
+        if (r.bathrooms != null && r.bathrooms !== "") out.push(r.bathrooms + " banheiro(s)");
+        if (r.garage === "Sim") out.push("Garagem");
+        if (r.yard === "Sim") out.push("Quintal");
+        if (r.furnished === "Sim") out.push("Mobiliado");
+        if (r.pets === "Sim") out.push("Aceita animais");
+        if (r.billsIncluded === "Sim") out.push("Água e luz incluídas");
+        return out;
+      }
+      function fmtDate(iso) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+        return m ? m[3] + "/" + m[2] + "/" + m[1] : "";
+      }
+      window.portalRenderRentals = function () {
+        var grid = $("rentals-grid");
+        if (!grid) return;
+        fillCitySelect($("rent-filter-city"), true);
+        var citySel = $("rent-filter-city") ? $("rent-filter-city").value : "ATUAL";
+        var bairro = normalizeSearchText(val("rent-filter-neighborhood"));
+        var busca = normalizeSearchText(val("rent-filter-search"));
+        var tipo = $("rent-filter-type") ? $("rent-filter-type").value : "ALL";
+        var list = (state.ads || []).filter(function (a) {
+          if (!isRental(a) || a.status !== "aprovado" || a.paused) return false;
+          if (a.concludedStatus && a.concludedStatus !== "Alugado") return false;
+          if (typeof isAdExpired === "function" && isAdExpired(a)) return false;
+          if (citySel === "ATUAL") {
+            if (!(window.portalItemInSelectedCity && window.portalItemInSelectedCity(a))) return false;
+          } else if (normalizeCity(a.city) !== normalizeCity(citySel)) return false;
+          var r = a.rental || {};
+          if (tipo !== "ALL" && r.type !== tipo) return false;
+          if (bairro && !normalizeSearchText(r.neighborhood || a.authorNeighborhood || "").includes(bairro)) return false;
+          if (busca && !normalizeSearchText([a.title, a.description, a.city, r.neighborhood, r.type, a.authorName].join(" ")).includes(busca)) return false;
+          return true;
+        });
+        list.sort(function (a, b) {
+          return (a.concludedStatus ? 1 : 0) - (b.concludedStatus ? 1 : 0) ||
+            Number(b.createdAt || 0) - Number(a.createdAt || 0);
+        });
+        if (!list.length) {
+          grid.innerHTML = '<div class="col-span-full bg-sand-50 border border-sand-200 rounded-3xl p-8 text-center text-xs text-charcoal-800/75">Nenhum imóvel para alugar neste filtro em <strong>' +
+            esc(citySel === "ATUAL" ? state.selectedCity : citySel) + "</strong> ainda.</div>";
+          return;
+        }
+        grid.innerHTML = list.map(function (ad) {
+          var r = ad.rental || {};
+          var mine = state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId);
+          var fotos = ad.photos || [];
+          var caucao = r.depositMode === "Sim"
+            ? (r.depositValue > 0 ? "Caução: " + money(r.depositValue) : "Exige caução (valor a combinar)")
+            : r.depositMode === "A combinar" ? "Caução a combinar" : "Sem caução";
+          var publicado = ad.createdAt ? new Date(Number(ad.createdAt)).toLocaleDateString("pt-BR") : "";
+          return '<article id="rent-card-' + ad.id + '" class="bg-white border border-sand-300 rounded-3xl overflow-hidden shadow-sm flex flex-col justify-between">'
+            + "<div>"
+            + '<div class="relative h-48 bg-sand-200">'
+            + (fotos[0] ? '<img loading="lazy" decoding="async" id="rent-main-photo-' + ad.id + '" src="' + esc(fotos[0]) + '" alt="' + esc(ad.title) + '" class="w-full h-full object-cover" />'
+                        : '<div class="w-full h-full flex items-center justify-center text-charcoal-800/40 text-xs font-bold">Sem foto</div>')
+            + '<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-charcoal-900/85 text-white text-[10px] font-bold">Alugar imóvel</span>'
+            + (fotos.length > 1 ? '<span class="absolute bottom-3 right-3 px-2 py-0.5 rounded-full bg-charcoal-900/85 text-white text-[10px] font-bold">' + fotos.length + " fotos</span>" : "")
+            + (ad.concludedStatus === "Alugado" ? '<span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold tracking-wide shadow">ALUGADO</span>' : "")
+            + "</div>"
+            + (fotos.length > 1 ? '<div class="flex gap-1.5 px-4 pt-3">' + fotos.map(function (f, i) {
+                return '<button type="button" onclick="portalRentalShowPhoto(\'' + ad.id + "'," + i + ')" class="shrink-0"><img loading="lazy" decoding="async" src="' + esc(f) + '" alt="Foto ' + (i + 1) + ' do imóvel" class="w-12 h-12 rounded-lg object-cover border border-sand-300" /></button>';
+              }).join("") + "</div>" : "")
+            + '<div class="p-4 space-y-2">'
+            + '<div class="flex items-center justify-between gap-2"><span class="font-display font-extrabold text-lg text-terracotta-600">' + esc(money(ad.price)) + '/mês</span>'
+            + '<span class="px-2 py-0.5 rounded-md bg-sand-100 text-charcoal-800 text-[10px] font-bold">Grátis</span></div>'
+            + '<p class="text-[11px] font-bold text-charcoal-800">' + esc(caucao) + "</p>"
+            + '<h3 class="font-display font-bold text-base text-charcoal-900 break-words leading-snug">' + esc(ad.title) + "</h3>"
+            + '<p class="text-xs text-charcoal-800/80 break-words leading-relaxed">' + esc(ad.description) + "</p>"
+            + '<div class="flex flex-wrap gap-1.5 text-[10px] font-bold">'
+            + chips(r).map(function (c) { return '<span class="px-2 py-0.5 rounded bg-sand-100">' + esc(c) + "</span>"; }).join("")
+            + (typeof adExpiryLabel === "function" && adExpiryLabel(ad) ? '<span class="px-2 py-0.5 rounded bg-sand-100">⏳ ' + esc(adExpiryLabel(ad)) + "</span>" : "")
+            + "</div>"
+            + '<p class="text-[11px] text-charcoal-800/75">📍 ' + esc(ad.city || "") + (r.neighborhood ? " • " + esc(r.neighborhood) : "") + (r.state ? " • " + esc(r.state) : "") + "</p>"
+            + (r.availableDate ? '<p class="text-[11px] text-charcoal-800/75">Disponível a partir de ' + esc(fmtDate(r.availableDate)) + "</p>" : "")
+            + '<p class="text-[11px] text-charcoal-800/75">Responsável: <strong>' + esc(r.ownerName || ad.authorName || "") + "</strong>"
+            + (r.showContact && ad.protectedPhone ? " • WhatsApp: " + esc(ad.protectedPhone) : "") + "</p>"
+            + (publicado ? '<p class="text-[11px] text-charcoal-800/60">Publicado em ' + esc(publicado) + "</p>" : "")
+            + "</div></div>"
+            + '<div class="p-4 pt-0 space-y-3">'
+            + '<button type="button" onclick="portalRentalContact(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"><i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp</button>'
+            + '<div class="flex items-center justify-between gap-2 flex-wrap text-xs pt-1 border-t border-sand-100">'
+            + '<button type="button" onclick="sharePortalAd(\'' + ad.id + '\')" class="font-bold text-charcoal-800 hover:text-terracotta-600"><i class="fa-solid fa-share-nodes mr-1"></i>Compartilhar</button>'
+            + '<button type="button" onclick="reportAdContent(\'' + ad.id + '\')" class="text-[11px] text-red-700 hover:underline font-semibold"><i class="fa-solid fa-flag mr-1"></i>Denunciar publicação</button>'
+            + (mine
+                ? (ad.concludedStatus ? "" : '<button type="button" onclick="portalOpenRentalForm(\'' + ad.id + '\')" class="text-[11px] text-charcoal-900 font-bold hover:underline"><i class="fa-solid fa-pen mr-1"></i>Editar anúncio</button>')
+                + (ad.concludedStatus ? "" : '<button type="button" onclick="renewMyAd(\'' + ad.id + '\')" class="text-[11px] text-terracotta-700 font-bold hover:underline">Renovar grátis</button>')
+                + (ad.concludedStatus ? "" : '<button type="button" onclick="concludeMyAd(\'' + ad.id + '\', \'Alugado\')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>Marcar alugado</button>')
+                + '<button type="button" onclick="deleteMyAd(\'' + ad.id + '\')" class="text-[11px] text-red-700 font-bold hover:underline"><i class="fa-solid fa-trash mr-1"></i>Apagar publicação</button>'
+                : "")
+            + "</div></div></article>";
+        }).join("");
+      };
+
+      /* Marcar alugado: confirmacao e aviso no jeito do vendido */
+      var prevConclude = window.concludeMyAd;
+      if (prevConclude) window.concludeMyAd = function (id, val) {
+        var ad = (state.ads || []).find(function (a) { return a.id === id; });
+        if (val === "Alugado" && isRental(ad)) {
+          if (!(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId))) {
+            showToast("Só o dono do anúncio ou a administração pode fazer isso.", "error"); return;
+          }
+          if (!confirm('Marcar "' + ad.title + '" como alugado? Ele continua aparecendo com ALUGADO em cima até completar os 30 dias. Se quiser, você apaga antes.')) return;
+          ad.concludedStatus = "Alugado";
+          if (window.portalAdHistory) window.portalAdHistory(ad, "Concluído como Alugado");
+          saveState();
+          if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+          window.portalRenderRentals();
+          var dash = $("participant-dashboard-modal");
+          if (dash && !dash.classList.contains("hidden") && typeof switchParticipantTab === "function")
+            switchParticipantTab("anuncios");
+          showToast("Marcado como alugado! Fica com ALUGADO até completar os 30 dias.");
+          return;
+        }
+        return prevConclude(id, val);
+      };
+      /* Renovar/apagar/editar pela lista tambem atualiza o lugar do aluguel */
+      ["renewMyAd", "deleteMyAd"].forEach(function (nome) {
+        var prev = window[nome];
+        if (!prev) return;
+        window[nome] = function (id) {
+          var r = prev(id);
+          window.portalRenderRentals();
+          return r;
+        };
+      });
+      var prevRenderAds = window.renderCategoriesAndAds;
+      if (typeof renderCategoriesAndAds === "function") {
+        var origRender = renderCategoriesAndAds;
+        renderCategoriesAndAds = function () {
+          var r = origRender();
+          window.portalRenderRentals();
+          return r;
+        };
+      }
+      try { window.portalSyncPriceValueField(); } catch (e) {}
+      try { window.portalRenderRentals(); } catch (e) {}
+    })();
+  </script>
+
+<script>
+/* SERVICOS-EMPRESAS-19-12: Servicos e Empresas completo sobre o
+   guia que ja existe (sem duplicar): tipo de cadastro, dados,
+   25 categorias, area de atendimento em varias cidades com
+   autorizacao, perfil proprio com capa/logo/galeria/servicos/
+   horario/precos/WhatsApp/compartilhar/curtidas/visualizacoes/
+   publicacoes e stories, um perfil por conta, admin total
+   (ver/editar/aprovar/pausar/recusar/excluir), nenhuma empresa
+   ficticia. Credito so pra evento; guia segue o plano pago. */
+(function () {
+  var CATS = ["Alimentação e restaurantes", "Beleza e estética", "Saúde", "Construção e reforma", "Elétrica e hidráulica", "Mecânica e veículos", "Transporte e fretes", "Limpeza", "Jardinagem e agro", "Educação e cursos", "Tecnologia e informática", "Fotografia e vídeo", "Eventos e festas", "Música e shows", "Artesanato", "Moda e costura", "Comércio e lojas", "Mercados e mercearias", "Farmácias", "Imobiliária e corretagem", "Advocacia e contabilidade", "Turismo e hospedagem", "Esporte e academia", "Pet shop e veterinária", "Outros serviços"];
+  window.PORTAL_COMPANY_CATEGORIES = CATS;
+  function esc(v) { return escapeHTML(v == null ? "" : v); }
+  function me() { return state.currentParticipant; }
+  function digits(v) { var d = String(v || "").replace(/\D/g, ""); if (d.length >= 12 && d.slice(0, 2) === "55") d = d.slice(2); return d; }
+  function waLink(phone, text) { var d = digits(phone); return "https://wa.me/55" + d + "?text=" + encodeURIComponent(text); }
+  function profilesAll() { return window.portalCompanyProfilesAll || []; }
+  function findProfile(id) {
+    var pid = String(id || "").replace(/^company-/, "");
+    var rec = profilesAll().find(function (c) { return c.id === id || c.participantId === pid; });
+    var p = (state.participants || []).find(function (u) { return u.id === pid; });
+    if (!rec && p && p.commercialName) rec = { id: "company-" + p.id, participantId: p.id, title: p.commercialName, category: p.category || "", description: p.bio || "", avatarUrl: p.avatarUrl || "", coverUrl: p.coverUrl || "", city: p.city || "", originCity: window.portalOriginCity(p), serviceCities: p.serviceCities || [], reachAuthorized: !!p.reachAuthorized, companyAddress: p.companyAddress || "", neighborhood: p.neighborhood || "", whatsapp: p.publicWhatsapp ? p.phoneDigits || "" : "", companyProfile: p.companyProfile || {}, status: "pendente" };
+    if (rec && p && p.companyProfile && (!rec.companyProfile || !Object.keys(rec.companyProfile).length)) rec = Object.assign({}, rec, { companyProfile: p.companyProfile });
+    return rec;
+  }
+  window.portalFindCompanyProfile = findProfile;
+  function cpOf(rec) { return (rec && rec.companyProfile) || {}; }
+  function likesOf(rec) { var cp = cpOf(rec); return Array.isArray(cp.likes) ? cp.likes : (Array.isArray(rec.likes) ? rec.likes : []); }
+  function viewsOf(rec) { var cp = cpOf(rec); return Number(cp.views || rec.views || 0); }
+  function syncRecord(rec) {
+    if (window.portalDeletedIds && window.portalDeletedIds.has(rec.id)) return;
+    rec.updatedAt = Date.now();
+    supabaseAds("POST", { id: rec.id, data: Object.assign({ _type: "company_profile" }, rec) });
+  }
+  function upsertLocal(rec) {
+    var all = profilesAll().filter(function (c) { return c.id !== rec.id; });
+    all.push(rec);
+    window.portalCompanyProfilesAll = all;
+    window.portalCompanyProfiles = all.filter(function (c) { return c.status === "aprovado"; });
+  }
+
+  /* ---------- Guia com busca, categoria e cartao clicavel ---------- */
+  window.renderDirectorySection = function () {
+    var grid = document.getElementById("directory-grid");
+    if (!grid) return;
+    var term = currentSearchTerm();
+    var localTerm = normalizeSearchText((document.getElementById("company-filter-search") || {}).value || "");
+    var cat = (document.getElementById("company-filter-category") || {}).value || "ALL";
+    var toolbar = document.getElementById("company-toolbar");
+    if (toolbar) toolbar.style.display = state.activeDirectoryTab === "guia" ? "" : "none";
+    var items = state.directoryItems.filter(function (i) {
+      return i.status === "aprovado" && window.portalItemInSelectedCity(i) && (term ? normalizeSearchText([i.title, i.description, i.category].join(" ")).includes(term) : i.dirType === state.activeDirectoryTab);
+    });
+    if (state.activeDirectoryTab === "guia" || term) {
+      (window.portalCompanyProfiles || []).filter(function (u) {
+        if (!window.portalItemInSelectedCity(u)) return false;
+        var cp = cpOf(u);
+        var hay = normalizeSearchText([u.title, u.description, u.category, cp.type, (cp.services || []).map(function (x) { return x.name; }).join(" ")].join(" "));
+        if (term && !hay.includes(term)) return false;
+        if (state.activeDirectoryTab === "guia" && localTerm && !hay.includes(localTerm)) return false;
+        if (state.activeDirectoryTab === "guia" && cat !== "ALL" && u.category !== cat) return false;
+        return true;
+      }).forEach(function (u) { items.push(u); });
+    }
+    if (term) {
+      (state.participants || []).filter(function (u) {
+        return !u.isCEO && u.role !== "ceo_equipe" && !u.deactivated && u.plan && u.plan !== "Gratuito" && u.commercialName && window.portalItemInSelectedCity(u) && normalizeSearchText(u.commercialName).includes(term) && !profilesAll().some(function (c) { return c.participantId === u.id; });
+      }).forEach(function (u) { items.push({ id: "company-" + u.id, participantId: u.id, title: u.commercialName, description: u.bio || "", category: u.category || "", avatarUrl: u.avatarUrl || "", coverUrl: u.coverUrl || "", city: u.city, originCity: window.portalOriginCity(u), neighborhood: u.neighborhood || "", companyProfile: u.companyProfile || {}, whatsapp: u.publicWhatsapp ? u.phoneDigits || "" : "" }); });
+    }
+    if (!items.length) {
+      grid.innerHTML = '<div class="col-span-full bg-sand-50 border border-sand-200 rounded-2xl p-6 text-center text-xs text-charcoal-800/75">Nenhuma empresa ou serviço cadastrado ainda em <strong>' + esc(state.selectedCity) + '</strong>. Seja o primeiro: toque em <strong>Cadastrar minha empresa ou serviço</strong>.</div>';
+      return;
+    }
+    grid.innerHTML = items.map(function (i) {
+      var cp = cpOf(i);
+      var isCompany = Boolean(i.participantId || String(i.id || "").indexOf("company-") === 0);
+      return '<div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-1.5">' +
+        (i.coverUrl ? '<img loading="lazy" decoding="async" src="' + esc(i.coverUrl) + '" alt="Foto de capa" class="w-full h-24 object-cover rounded-xl" />' : "") +
+        '<div class="flex items-center gap-2.5">' + window.portalAvatarHTML(i.title, window.portalAvatarUrlFor(i), "w-10 h-10 text-xs") +
+        '<h4 class="font-display font-bold text-sm text-charcoal-900">' + esc(i.title) + "</h4></div>" +
+        (i.category ? '<p class="text-[11px] font-bold text-terracotta-700">' + esc(i.category) + (cp.type ? " • " + esc(cp.type) : "") + (i.neighborhood ? " • " + esc(i.neighborhood) : "") + " • " + esc(window.portalReachLabel(i)) + "</p>" : "") +
+        '<p class="text-xs text-charcoal-800/80">' + esc(i.description || "") + "</p>" +
+        (cp.hours ? '<p class="text-[11px] text-charcoal-800/70">🕐 ' + esc(cp.hours) + "</p>" : "") +
+        (isCompany ? '<p class="text-[11px] font-bold text-charcoal-800/70">❤️ ' + likesOf(i).length + " curtida(s) • 👁️ " + viewsOf(i) + " visualização(ões)</p>" : "") +
+        '<div class="flex flex-wrap gap-2 pt-1">' +
+        (isCompany ? '<button type="button" onclick="portalOpenCompanyProfile(\'' + esc(i.id) + '\')" class="px-3 py-1.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">Ver perfil</button>' : "") +
+        (i.whatsapp ? '<a href="' + waLink(i.whatsapp, "Olá! Vim pelo Portal BR-367. Vi " + i.title + " no guia de " + state.selectedCity + ".") + '" target="_blank" rel="noopener" class="inline-block px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-bold">Chamar no WhatsApp</a>' : "") +
+        "</div></div>";
+    }).join("");
+  };
+
+  /* ---------- Formulario de cadastro ---------- */
+  function fillSelects() {
+    var cat = document.getElementById("comp-category");
+    if (cat && !cat.options.length) cat.innerHTML = CATS.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("");
+    var f = document.getElementById("company-filter-category");
+    if (f && f.options.length < 2) f.innerHTML = '<option value="ALL">Categoria: todas</option>' + CATS.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("");
+    var city = document.getElementById("comp-city");
+    if (city && !city.options.length && (state.settings.cities || [])) city.innerHTML = (state.settings.cities || []).map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("");
+    var wrap = document.getElementById("comp-cities");
+    if (wrap && !wrap.children.length && (state.settings.cities || [])) {
+      wrap.innerHTML = (state.settings.cities || []).map(function (c) {
+        return '<label class="flex items-center gap-2 font-semibold text-charcoal-800" data-comp-city="' + esc(normalizeSearchText(c)) + '"><input autocomplete="off" type="checkbox" class="comp-city-check" value="' + esc(c) + '" /> ' + esc(c) + "</label>";
+      }).join("");
+    }
+  }
+  window.portalCompanyCitiesFilter = function (q) {
+    var t = normalizeSearchText(q || "");
+    document.querySelectorAll("#comp-cities [data-comp-city]").forEach(function (el) {
+      el.style.display = !t || el.getAttribute("data-comp-city").includes(t) ? "" : "none";
+    });
+  };
+  window.portalCompanyReachSync = function () {
+    var sim = document.querySelector('input[name="comp-reach"]:checked');
+    var wrap = document.getElementById("comp-cities-wrap");
+    if (wrap) wrap.classList.toggle("hidden", !(sim && sim.value === "sim"));
+  };
+  window.portalCompanyPhotoPreview = function (input, targetId) {
+    var box = document.getElementById(targetId);
+    if (!box) return;
+    var files = Array.prototype.slice.call(input.files || []);
+    box.innerHTML = "";
+    box.classList.toggle("hidden", !files.length);
+    files.forEach(function (f) {
+      var img = document.createElement("img");
+      img.alt = "Prévia da foto";
+      img.className = "w-20 h-20 object-cover rounded-xl border border-sand-300";
+      try { img.src = URL.createObjectURL(f); } catch (e) { }
+      box.appendChild(img);
+    });
+  };
+  window.portalAdminEditCompany = function (companyId) {
+    var rec = findProfile(companyId);
+    if (!rec) return;
+    var p = (state.participants || []).find(function (u) { return u.id === rec.participantId; });
+    if (!p) { showToast("Esta empresa ainda não carregou a conta neste aparelho. Abra de novo em instantes.", "error"); return; }
+    window.portalOpenCompanyForm(p.id);
+  };
+  window.portalOpenCompanyForm = function (targetId) {
+    fillSelects();
+    var p = targetId ? (state.participants || []).find(function (u) { return u.id === targetId; }) : me();
+    if (!p) { showToast("Entre na sua conta para cadastrar sua empresa ou serviço.", "error"); openModal("participant-auth-modal"); return; }
+    if (targetId && !state.isAdmin && (!me() || me().id !== targetId)) { showToast("Só o dono ou a administração pode editar.", "error"); return; }
+    var cp = p.companyProfile || {};
+    var set = function (id, v) { var el = document.getElementById(id); if (el) el.value = v == null ? "" : v; };
+    set("comp-target-id", p.id);
+    document.getElementById("company-modal-title").textContent = p.commercialName ? "Editar empresa ou serviço" : "Cadastrar empresa ou serviço";
+    set("comp-type", cp.type || "Empresa");
+    set("comp-category", CATS.indexOf(p.category) >= 0 ? p.category : "Outros serviços");
+    set("comp-name", p.commercialName || "");
+    set("comp-hours", cp.hours || "");
+    set("comp-description", p.bio || "");
+    set("comp-services", (cp.services || []).map(function (x) { return x.name + (x.price ? " - " + x.price : ""); }).join("\n"));
+    set("comp-whatsapp", cp.whatsapp || p.phoneDigits || "");
+    set("comp-instagram", cp.instagram || "");
+    set("comp-address", p.companyAddress || cp.address || "");
+    set("comp-neighborhood", p.neighborhood && p.neighborhood !== "Não moro em Turmalina" ? p.neighborhood : "");
+    set("comp-city", window.portalOriginCity(p) || state.selectedCity);
+    document.getElementById("comp-show-whatsapp").checked = Boolean(p.publicWhatsapp);
+    var reach = p.reachAuthorized ? "sim" : "nao";
+    document.querySelectorAll('input[name="comp-reach"]').forEach(function (r) { r.checked = r.value === reach; });
+    var chosen = p.serviceCities || [];
+    document.querySelectorAll(".comp-city-check").forEach(function (c) { c.checked = chosen.indexOf(c.value) >= 0; });
+    window.portalCompanyReachSync();
+    ["comp-logo", "comp-cover", "comp-gallery"].forEach(function (id) { var el = document.getElementById(id); if (el) el.value = ""; });
+    ["comp-logo-preview", "comp-cover-preview", "comp-gallery-preview"].forEach(function (id) { var el = document.getElementById(id); if (el) { el.innerHTML = ""; el.classList.add("hidden"); } });
+    openModal("company-modal");
+  };
+  function parseServices(text) {
+    return String(text || "").split(/\n+/).map(function (line) { return line.trim(); }).filter(Boolean).slice(0, 40).map(function (line) {
+      var m = line.split(/\s+-\s+/);
+      if (m.length >= 2) return { name: m.slice(0, -1).join(" - ").trim(), price: m[m.length - 1].trim() };
+      return { name: line, price: "" };
+    }).filter(function (x) { return x.name; });
+  }
+  window.portalSubmitCompany = async function (e) {
+    e.preventDefault();
+    var targetId = document.getElementById("comp-target-id").value;
+    var p = (state.participants || []).find(function (u) { return u.id === targetId; }) || me();
+    if (!p) { showToast("Entre na sua conta para cadastrar.", "error"); return; }
+    if (!state.isAdmin && (!me() || me().id !== p.id)) { showToast("Só o dono ou a administração pode salvar.", "error"); return; }
+    var name = document.getElementById("comp-name").value.trim();
+    var description = document.getElementById("comp-description").value.trim();
+    var whatsapp = digits(document.getElementById("comp-whatsapp").value);
+    if (!name || !description) { showToast("Preencha nome e descrição.", "error"); return; }
+    if (whatsapp.length < 10) { showToast("Confira o WhatsApp com DDD.", "error"); return; }
+    var dup = profilesAll().some(function (c) {
+      return c.participantId !== p.id && normalizeSearchText(c.title) === normalizeSearchText(name) && digits(cpOf(c).whatsapp || c.whatsapp) === whatsapp;
+    });
+    if (dup) { showToast("Já existe uma empresa com esse nome e WhatsApp. Sem duplicar.", "error"); return; }
+    var btn = document.getElementById("comp-submit-btn");
+    if (btn) { btn.disabled = true; btn.textContent = "Salvando..."; }
+    try {
+      var old = p.companyProfile || {};
+      var logo = await readFilesAsCompressedDataURLs(document.getElementById("comp-logo").files, 1);
+      var cover = await readFilesAsCompressedDataURLs(document.getElementById("comp-cover").files, 1);
+      var gallery = await readFilesAsCompressedDataURLs(document.getElementById("comp-gallery").files, 10);
+      var reachSim = (document.querySelector('input[name="comp-reach"]:checked') || {}).value === "sim";
+      var cities = Array.prototype.slice.call(document.querySelectorAll(".comp-city-check:checked")).map(function (c) { return c.value; });
+      p.commercialName = name;
+      p.category = document.getElementById("comp-category").value;
+      p.bio = description;
+      p.companyAddress = document.getElementById("comp-address").value.trim();
+      p.neighborhood = document.getElementById("comp-neighborhood").value.trim() || p.neighborhood || "";
+      p.originCity = document.getElementById("comp-city").value || window.portalOriginCity(p);
+      p.city = p.originCity;
+      p.serviceCities = reachSim ? cities : [];
+      p.reachAuthorized = reachSim;
+      p.publicWhatsapp = document.getElementById("comp-show-whatsapp").checked;
+      if (logo.length) p.avatarUrl = logo[0];
+      if (cover.length) p.coverUrl = cover[0];
+      p.companyProfile = {
+        type: document.getElementById("comp-type").value,
+        hours: document.getElementById("comp-hours").value.trim(),
+        services: parseServices(document.getElementById("comp-services").value),
+        whatsapp: whatsapp,
+        instagram: document.getElementById("comp-instagram").value.trim().replace(/^@+/, ""),
+        address: p.companyAddress,
+        gallery: gallery.length ? gallery : (old.gallery || []),
+        likes: old.likes || [],
+        views: Number(old.views || 0),
+        updatedAt: Date.now()
+      };
+      p.updatedAt = Date.now();
+      saveState();
+      if (window.syncParticipantRecord) syncParticipantRecord(p);
+      if (window.syncCompanyProfile) syncCompanyProfile(p);
+      var status = p.deactivated ? "desativado" : ((p.plan && p.plan !== "Gratuito") || state.isAdmin ? "aprovado" : "pendente");
+      var existing = profilesAll().find(function (c) { return c.id === "company-" + p.id; });
+      if (existing && existing.status === "pausado" && !state.isAdmin) status = "pausado";
+      upsertLocal({ id: "company-" + p.id, participantId: p.id, title: p.commercialName, category: p.category, description: p.bio, avatarUrl: p.avatarUrl || "", coverUrl: p.coverUrl || "", city: p.city, originCity: p.originCity, serviceCities: p.serviceCities, reachAuthorized: p.reachAuthorized, companyAddress: p.companyAddress, neighborhood: p.neighborhood, whatsapp: p.publicWhatsapp ? whatsapp : "", companyProfile: p.companyProfile, likes: p.companyProfile.likes, views: p.companyProfile.views, status: status, updatedAt: Date.now() });
+      renderDirectorySection();
+      closeModal("company-modal");
+      showToast(status === "aprovado" ? "Empresa ou serviço salvo e no guia!" : "Perfil salvo! Ele entra no guia com o plano pago ou aprovação da administração.");
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "Salvar minha empresa ou serviço"; }
+    }
+  };
+
+  /* ---------- Perfil proprio ---------- */
+  window.portalCompanyLike = function (id) {
+    var p = me();
+    if (!p) { showToast("Entre na sua conta para curtir.", "error"); openModal("participant-auth-modal"); return; }
+    var rec = findProfile(id);
+    if (!rec) return;
+    if (!rec.companyProfile) rec.companyProfile = {};
+    var likes = likesOf(rec).slice();
+    var i = likes.indexOf(p.id);
+    if (i >= 0) likes.splice(i, 1); else likes.push(p.id);
+    rec.companyProfile.likes = likes;
+    rec.likes = likes;
+    var owner = (state.participants || []).find(function (u) { return u.id === rec.participantId; });
+    if (owner) { if (!owner.companyProfile) owner.companyProfile = {}; owner.companyProfile.likes = likes; }
+    upsertLocal(rec);
+    syncRecord(rec);
+    saveState();
+    window.portalOpenCompanyProfile(rec.id, true);
+    renderDirectorySection();
+  };
+  window.portalCompanyShare = function (id) {
+    var rec = findProfile(id);
+    if (!rec) return;
+    var url = location.origin + location.pathname + "?cidade=" + encodeURIComponent(state.selectedCity) + "&empresa=" + encodeURIComponent(rec.participantId || rec.id);
+    var data = { title: rec.title + " — Portal BR-367", text: rec.title + " (" + (rec.category || "empresa") + ") em " + (rec.originCity || rec.city || state.selectedCity) + ", no Portal BR-367.", url: url };
+    if (navigator.share) { navigator.share(data).catch(function () { }); }
+    else if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(function () { showToast("Link da empresa copiado!"); }); }
+    else showToast(url);
+  };
+  window.portalOpenCompanyProfile = function (id, keepView) {
+    var rec = findProfile(id);
+    if (!rec) { showToast("Empresa não encontrada.", "error"); return; }
+    var cp = cpOf(rec);
+    if (!keepView) {
+      var key = "PORTAL_BR367_COMPANY_VIEWED_" + rec.id;
+      var seen = false;
+      try { seen = localStorage.getItem(key) === "1"; } catch (e) { }
+      if (!seen) {
+        if (!rec.companyProfile) rec.companyProfile = {};
+        rec.companyProfile.views = viewsOf(rec) + 1;
+        rec.views = rec.companyProfile.views;
+        try { localStorage.setItem(key, "1"); } catch (e) { }
+        upsertLocal(rec);
+        syncRecord(rec);
+      }
+    }
+    var pid = rec.participantId;
+    var ads = (state.ads || []).filter(function (a) { return a.authorId === pid && a.status === "aprovado" && !a.paused && !isAdExpired(a); });
+    var events = (state.events || []).filter(function (ev) { return ev.authorId === pid && ev.status === "aprovado"; });
+    var stories = (state.stories || []).filter(function (st) { return st.authorId === pid; });
+    var liked = me() && likesOf(rec).indexOf(me().id) >= 0;
+    var owner = me() && me().id === pid;
+    var phone = cp.whatsapp || rec.whatsapp || "";
+    var services = cp.services || [];
+    var gallery = cp.gallery || [];
+    document.getElementById("company-profile-body").innerHTML =
+      '<div class="h-36 bg-gradient-to-r from-charcoal-900 to-terracotta-700 relative">' +
+      (rec.coverUrl ? '<img loading="lazy" decoding="async" src="' + esc(rec.coverUrl) + '" alt="Foto de capa" class="w-full h-full object-cover" />' : "") +
+      '<button type="button" onclick="closeModal(\'company-profile-modal\')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 text-white"><i class="fa-solid fa-xmark"></i></button></div>' +
+      '<div class="p-5 sm:p-6 space-y-3 text-xs">' +
+      '<div class="flex flex-wrap items-center gap-3 -mt-14">' + window.portalAvatarHTML(rec.title, rec.avatarUrl, "w-20 h-20 text-xl ring-4 ring-white bg-white") +
+      '<div class="mt-12"><h3 class="font-display font-extrabold text-lg text-charcoal-900">' + esc(rec.title) + "</h3>" +
+      '<p class="font-bold text-terracotta-700">' + esc(rec.category || "") + (cp.type ? " • " + esc(cp.type) : "") + "</p></div></div>" +
+      '<p class="text-charcoal-800/80">' + esc(rec.description || "") + "</p>" +
+      '<p class="font-bold text-charcoal-800">📍 ' + esc(window.portalReachLabel(rec)) + (rec.neighborhood ? " • " + esc(rec.neighborhood) : "") + (rec.companyAddress || cp.address ? " • " + esc(rec.companyAddress || cp.address) : "") + "</p>" +
+      (cp.hours ? '<p class="font-bold text-charcoal-800">🕐 ' + esc(cp.hours) + "</p>" : "") +
+      (cp.instagram ? '<p class="font-bold text-charcoal-800">📷 @' + esc(cp.instagram) + "</p>" : "") +
+      '<p class="text-[11px] font-bold text-charcoal-800/70">❤️ ' + likesOf(rec).length + " curtida(s) • 👁️ " + viewsOf(rec) + " visualização(ões) • " + ads.length + " publicação(ões) • " + stories.length + " story(ies)</p>" +
+      '<div class="flex flex-wrap gap-2">' +
+      (phone ? '<a href="' + waLink(phone, "Olá! Vim pelo Portal BR-367. Vi " + rec.title + " no guia de " + (rec.originCity || rec.city || state.selectedCity) + " e quero saber mais.") + '" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-emerald-700 text-white font-bold">Chamar no WhatsApp</a>' : "") +
+      '<button type="button" onclick="portalCompanyLike(\'' + esc(rec.id) + '\')" class="px-4 py-2.5 rounded-xl ' + (liked ? "bg-terracotta-500 text-white" : "bg-sand-100 border border-sand-300") + ' font-bold">' + (liked ? "❤️ Curtido" : "🤍 Curtir") + "</button>" +
+      '<button type="button" onclick="portalCompanyShare(\'' + esc(rec.id) + '\')" class="px-4 py-2.5 rounded-xl bg-sand-100 border border-sand-300 font-bold">Compartilhar</button>' +
+      (stories.length ? '<button type="button" onclick="closeModal(\'company-profile-modal\');portalOpenAuthorStories(\'' + esc(pid) + '\')" class="px-4 py-2.5 rounded-xl bg-sand-100 border border-sand-300 font-bold">Ver stories</button>' : "") +
+      (owner || state.isAdmin ? '<button type="button" onclick="closeModal(\'company-profile-modal\');portalOpenCompanyForm(\'' + esc(pid) + '\')" class="px-4 py-2.5 rounded-xl bg-charcoal-900 text-white font-bold">Editar meu perfil</button>' : "") +
+      "</div>" +
+      (services.length ? '<div><h4 class="font-display font-extrabold text-sm text-charcoal-900 mb-2">Serviços e preços</h4><div class="space-y-1.5">' +
+        services.map(function (x) { return '<div class="flex items-center justify-between gap-3 bg-sand-50 border border-sand-200 rounded-xl px-3 py-2"><span class="font-semibold">' + esc(x.name) + '</span><strong class="text-terracotta-700">' + esc(x.price || "a combinar") + "</strong></div>"; }).join("") + "</div></div>" : "") +
+      (gallery.length ? '<div><h4 class="font-display font-extrabold text-sm text-charcoal-900 mb-2">Galeria</h4><div class="grid grid-cols-3 gap-2">' +
+        gallery.map(function (g) { return '<img loading="lazy" decoding="async" src="' + esc(g) + '" alt="Foto da empresa" class="w-full h-24 object-cover rounded-xl cursor-pointer" onclick="portalOpenImageLarge(this.src)" />'; }).join("") + "</div></div>" : "") +
+      '<div><h4 class="font-display font-extrabold text-sm text-charcoal-900 mb-2">Publicações</h4>' +
+      (ads.length || events.length
+        ? '<div class="space-y-1.5">' +
+          ads.map(function (a) { return '<button type="button" onclick="closeModal(\'company-profile-modal\');portalOpenAdFromProfile(\'' + esc(a.id) + '\')" class="w-full text-left bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 font-semibold">📣 ' + esc(a.title) + " • " + esc(a.city || "") + "</button>"; }).join("") +
+          events.map(function (ev) { return '<button type="button" onclick="closeModal(\'company-profile-modal\');portalOpenEventDetail(\'' + esc(ev.id) + '\')" class="w-full text-left bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 font-semibold">📅 ' + esc(ev.title) + " • " + esc(ev.city || "") + "</button>"; }).join("") +
+          "</div>"
+        : '<p class="text-charcoal-800/70">Nenhuma publicação ativa ainda.</p>') +
+      "</div></div>";
+    openModal("company-profile-modal");
+  };
+  function init() {
+    fillSelects();
+    renderDirectorySection();
+    try {
+      var q = new URLSearchParams(location.search);
+      var emp = q.get("empresa");
+      if (emp) setTimeout(function () { window.portalOpenCompanyProfile(emp); }, 600);
+    } catch (e) { }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+
 </body>
 </html>
