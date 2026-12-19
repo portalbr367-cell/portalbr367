@@ -2976,7 +2976,7 @@
         <div class="portal-search-pill bg-sand-50 border border-sand-200 rounded-2xl p-2.5 sm:p-3 flex flex-col md:flex-row items-stretch md:items-center gap-2.5">
           <div class="flex-1 flex items-center gap-2 bg-white border border-sand-300 text-charcoal-900 rounded-xl px-3.5 py-2.5">
             <i class="fa-solid fa-magnifying-glass text-terracotta-500"></i>
-            <input type="text" id="hero-search-input" oninput="syncHeroSearch(this.value)" onkeydown="if(event.key==='Enter')goSearch()" placeholder="Buscar produto, empresa, bairro, festa ou serviço na cidade..." class="w-full text-xs sm:text-sm font-medium bg-transparent focus:outline-none" />
+            <input type="text" id="hero-search-input" name="portal-busca-geral" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="syncHeroSearch(this.value)" onkeydown="if(event.key==='Enter')goSearch()" placeholder="Buscar produto, empresa, bairro, festa ou serviço na cidade..." class="w-full text-xs sm:text-sm font-medium bg-transparent focus:outline-none" />
           </div>
           <button type="button" onclick="goSearch()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-extrabold">Pesquisar</button>
         </div>
@@ -3122,7 +3122,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 text-xs">
               <div class="sm:col-span-4">
-                <input type="text" id="quick-selling-input" oninput="syncQuickSellingToSearch(this.value)" placeholder="Ex: iPhone 13, Honda CG 160, Casa no Centro..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-medium text-charcoal-900 focus:outline-none focus:border-terracotta-500" />
+                <input type="text" id="quick-selling-input" name="portal-busca-venda" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="syncQuickSellingToSearch(this.value)" placeholder="Ex: iPhone 13, Honda CG 160, Casa no Centro..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-medium text-charcoal-900 focus:outline-none focus:border-terracotta-500" />
               </div>
               <div class="sm:col-span-2">
                 <select id="quick-selling-price-mode" class="w-full px-2.5 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold text-charcoal-900">
@@ -3169,7 +3169,7 @@
             <button type="button" onclick="resetCategoryFilters()" class="text-[11px] font-bold text-terracotta-600 hover:underline">Limpar filtros</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
-            <input type="text" id="filter-ad-search" oninput="renderAdsSection()" placeholder="Buscar título ou descrição..." class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+            <input type="text" id="filter-ad-search" name="portal-busca-classificados" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="renderAdsSection()" placeholder="Buscar título ou descrição..." class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
             <select id="filter-ad-price-mode" onchange="renderAdsSection()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
               <option value="ALL">Qualquer Modalidade de Preço</option>
               <option value="Preço fixo">Preço fixo</option>
@@ -4411,7 +4411,7 @@
             </select>
           </div>
           <div>
-            <input type="text" id="admin-global-search" oninput="renderAdminCentralModule()" placeholder="Buscar participante, cidade, WhatsApp..." class="w-full px-3 py-2 rounded-xl bg-charcoal-900 border border-white/15 text-white placeholder:text-sand-400" />
+            <input type="text" id="admin-global-search" name="portal-busca-admin" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="renderAdminCentralModule()" placeholder="Buscar participante, cidade, WhatsApp..." class="w-full px-3 py-2 rounded-xl bg-charcoal-900 border border-white/15 text-white placeholder:text-sand-400" />
           </div>
         </div>
       </div>
@@ -11373,6 +11373,10 @@ window.addEventListener("DOMContentLoaded", () => {
         if (!el || !/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return false;
         var type = String(el.type || "").toLowerCase();
         if (type === "password" || type === "file" || type === "hidden") return false;
+        /* CIDADE-RESTAURADA-SEM-REPETIR-19-12: busca de cidade nao e
+           rascunho: nao salva nem restaura (senao volta preenchida e
+           repete a cidade do seletor ao atualizar a pagina). */
+        if (el.classList && el.classList.contains("portal-city-search")) return false;
         var ident = (el.id || "") + " " + (el.name || "") + " " +
           (el.getAttribute("autocomplete") || "");
         return !SENSITIVE.test(ident);
@@ -11393,6 +11397,13 @@ window.addEventListener("DOMContentLoaded", () => {
           var fields = document.querySelectorAll("input,select,textarea");
           for (var i = 0; i < fields.length; i++) {
             var el = fields[i];
+            if (el.classList && el.classList.contains("portal-city-search")) {
+              /* CIDADE-RESTAURADA-SEM-REPETIR-19-12: apaga rascunho velho
+                 da busca e deixa limpa (sem mexer se esta digitando) */
+              delete d[fieldKey(el)];
+              if (document.activeElement !== el && el.value) el.value = "";
+              continue;
+            }
             if (!draftable(el) || document.activeElement === el) continue;
             var value = d[fieldKey(el)];
             if (value == null || value === "") continue;
@@ -11402,6 +11413,7 @@ window.addEventListener("DOMContentLoaded", () => {
               el.value = value;
             }
           }
+          localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); /* CIDADE-RESTAURADA-SEM-REPETIR-19-12 */
         } catch (e) {}
       }
       document.addEventListener("input", function (e) { saveDraft(e.target); }, true);
@@ -11869,13 +11881,42 @@ window.addEventListener("DOMContentLoaded", () => {
       }
       window.portalCitySearchNormalize = norm;
 
+      var searchSeq = 0;
       function makeSearch(placeholder) {
+        /* BUSCA-SEM-PREENCHER-19-12: o celular preenchia a busca de
+           cidade com o telefone da pessoa. Campo nasce limpo, sem
+           preenchimento automatico: nome sem sentido, autocomplete
+           desligado e travado pra leitura ate a pessoa tocar. */
         var input = document.createElement("input");
         input.type = "search";
         input.className = "portal-city-search";
         input.placeholder = placeholder;
         input.setAttribute("aria-label", placeholder);
-        input.autocomplete = "off";
+        searchSeq++;
+        input.name = "portal-busca-cidade-" + searchSeq + "-" +
+          Math.random().toString(36).slice(2, 8);
+        input.setAttribute("autocomplete", "off");
+        input.setAttribute("autocorrect", "off");
+        input.setAttribute("autocapitalize", "none");
+        input.setAttribute("spellcheck", "false");
+        input.setAttribute("data-lpignore", "true");
+        input.setAttribute("data-1p-ignore", "");
+        input.setAttribute("data-form-type", "other");
+        input.value = "";
+        input.readOnly = true;
+        function unlock() {
+          input.readOnly = false;
+          if (/^[\d\s()+.-]+$/.test(input.value)) input.value = "";
+        }
+        input.addEventListener("touchstart", unlock);
+        input.addEventListener("mousedown", unlock);
+        input.addEventListener("focus", unlock);
+        input.addEventListener("blur", function () { input.readOnly = true; });
+        /* cidade nao tem numero: se entrar so numero (telefone que o
+           celular jogou), limpa na hora */
+        input.addEventListener("input", function () {
+          if (/^[\d\s()+.-]+$/.test(input.value)) input.value = "";
+        });
         return input;
       }
 
