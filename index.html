@@ -3472,7 +3472,7 @@
             <option value="ATUAL">Cidade: a selecionada</option>
           </select>
           <select autocomplete="off" id="event-category-filter" onchange="renderEventsSection()" class="portal-event-filter px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs font-bold text-charcoal-900" aria-label="Categoria do evento">
-            <option value="ALL">Categoria: todas</option><option value="Festa popular">Festa popular</option><option value="Festa junina">Festa junina</option><option value="Festa da comunidade">Festa da comunidade</option><option value="Festa religiosa">Festa religiosa</option><option value="Show / Apresentação musical">Show / Apresentação musical</option><option value="Festival">Festival</option><option value="Rodeio">Rodeio</option><option value="Cavalgada">Cavalgada</option><option value="Campeonato / Torneio esportivo">Campeonato / Torneio esportivo</option><option value="Evento cultural">Evento cultural</option><option value="Evento beneficente">Evento beneficente</option><option value="Feira / Exposição">Feira / Exposição</option><option value="Encontro / Confraternização">Encontro / Confraternização</option><option value="Evento infantil">Evento infantil</option><option value="Curso / Palestra / Workshop">Curso / Palestra / Workshop</option><option value="Outros">Outros</option>
+            <option value="ALL">Categoria: todas</option><option value="Festa popular">Festa popular</option><option value="Festa junina">Festa junina</option><option value="Festa da comunidade">Festa da comunidade</option><option value="Festa religiosa">Festa religiosa</option><option value="Show / Apresentação musical">Show / Apresentação musical</option><option value="Festival">Festival</option><option value="Rodeio">Rodeio</option><option value="Cavalgada">Cavalgada</option><option value="Campeonato / Torneio esportivo">Campeonato / Torneio esportivo</option><option value="Evento cultural">Evento cultural</option><option value="Evento beneficente">Evento beneficente</option><option value="Feira / Exposição">Feira / Exposição</option><option value="Encontro / Confraternização">Encontro / Confraternização</option><option value="Evento infantil">Evento infantil</option><option value="Curso / Palestra / Workshop">Curso / Palestra / Workshop</option><option value="Cinema na praça">Cinema na praça</option><option value="Teatro da escola">Teatro da escola</option><option value="Outros">Outros</option>
           </select>
           <select autocomplete="off" id="event-date-filter" onchange="renderEventsSection()" class="portal-event-filter px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs font-bold text-charcoal-900" aria-label="Data do evento">
             <option value="ALL">Data: todas</option>
@@ -4347,6 +4347,7 @@
         </div>
         <div id="dd-fields-curso" class="hidden space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="font-bold text-charcoal-800 block mb-1">Tipo de curso</label><select autocomplete="off" id="dd-curso-tipo" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="curso">Curso ou aula</option><option value="reforco">Reforço escolar</option><option value="alfabetizacao">Alfabetização de adulto</option></select></div>
             <div><label class="font-bold text-charcoal-800 block mb-1">Quem dá o curso? *</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="dd-curso-quem" placeholder="Nome da pessoa, escola ou projeto" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             <div><label class="font-bold text-charcoal-800 block mb-1">Onde é? *</label><select autocomplete="off" id="dd-curso-onde" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="cidade">Na cidade (bairro abaixo)</option><option value="online">Pela internet</option></select></div>
             <div><label class="font-bold text-charcoal-800 block mb-1">Dia *</label><input autocomplete="off" type="date" id="dd-curso-dia" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
@@ -4638,7 +4639,7 @@
             <div>
               <label for="ev-category" class="font-bold text-charcoal-800 block mb-1">Categoria do evento *</label>
               <select autocomplete="off" id="ev-category" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
-                <option value="">Escolha a categoria</option><option value="Festa popular">Festa popular</option><option value="Festa junina">Festa junina</option><option value="Festa da comunidade">Festa da comunidade</option><option value="Festa religiosa">Festa religiosa</option><option value="Show / Apresentação musical">Show / Apresentação musical</option><option value="Festival">Festival</option><option value="Rodeio">Rodeio</option><option value="Cavalgada">Cavalgada</option><option value="Campeonato / Torneio esportivo">Campeonato / Torneio esportivo</option><option value="Evento cultural">Evento cultural</option><option value="Evento beneficente">Evento beneficente</option><option value="Feira / Exposição">Feira / Exposição</option><option value="Encontro / Confraternização">Encontro / Confraternização</option><option value="Evento infantil">Evento infantil</option><option value="Curso / Palestra / Workshop">Curso / Palestra / Workshop</option><option value="Outros">Outros</option>
+                <option value="">Escolha a categoria</option><option value="Festa popular">Festa popular</option><option value="Festa junina">Festa junina</option><option value="Festa da comunidade">Festa da comunidade</option><option value="Festa religiosa">Festa religiosa</option><option value="Show / Apresentação musical">Show / Apresentação musical</option><option value="Festival">Festival</option><option value="Rodeio">Rodeio</option><option value="Cavalgada">Cavalgada</option><option value="Campeonato / Torneio esportivo">Campeonato / Torneio esportivo</option><option value="Evento cultural">Evento cultural</option><option value="Evento beneficente">Evento beneficente</option><option value="Feira / Exposição">Feira / Exposição</option><option value="Encontro / Confraternização">Encontro / Confraternização</option><option value="Evento infantil">Evento infantil</option><option value="Curso / Palestra / Workshop">Curso / Palestra / Workshop</option><option value="Cinema na praça">Cinema na praça</option><option value="Teatro da escola">Teatro da escola</option><option value="Outros">Outros</option>
               </select>
             </div>
             <div>
@@ -5564,7 +5565,7 @@ function loadState() {
     if (state.legalInfo.brandName === "SENA CONECTA") state.legalInfo.brandName = "PORTAL BR-367";
     if (window.portalNormalizeXpScale) window.portalNormalizeXpScale();
     if (window.portalCreditConfig) window.portalCreditConfig();
-    ["Artesanato de barro do Vale", "Produto da roça"].forEach((c) => {
+    ["Artesanato de barro do Vale", "Produto da roça", "Lenha, carvão e ração", "Tempero, pimenta e conserva caseira", "Terra, lote e casa na roça (confira o documento)", "Pinga artesanal e licor (só maior de idade)", "Rede e tapete", "Gado, cavalo e galinha", "Doce, rapadura e requeijão", "Bicicleta, celular e eletro usado"].forEach((c) => {
       if (!state.settings.categories.includes(c)) state.settings.categories.splice(12, 0, c);
     });
     if (window.portalMigrateEventAds) window.portalMigrateEventAds(false); /* EVENTOS-SEPARADO-17-12 */
@@ -7695,7 +7696,7 @@ function getCategorySellingSuggestions(cat) {
     "Profissionais": ["T\xE9cnico", "Advogado / Contador", "Designer / Fot\xF3grafo", "Instrutor"],
     "Empresas e com\xE9rcios": ["Loja local", "Mercado / Mercearia", "Oficina", "Atendimento delivery"],
     "Alimenta\xE7\xE3o e delivery": ["Marmitex", "Lanches / Hamb\xFArguer", "Salgados / Doces", "Bebidas / Delivery"],
-    "Empregos e vagas": ["Vendedor(a)", "Atendente", "Motorista", "Auxiliar"],
+    "Empregos e vagas": ["Vendedor(a)", "Atendente", "Motorista", "Auxiliar", "Jovem aprendiz", "Primeiro emprego"],
     "Ofertas e promo\xE7\xF5es": ["Queima de estoque", "Promo\xE7\xE3o do dia", "Combo especial", "Desconto \xE0 vista"],
     "Oportunidades": ["Sociedade / Parceria", "Ponto comercial", "Repasse", "Oportunidade regional"],
     "Produtos novos e usados": ["Produto usado", "Item seminovo", "Kit completo", "Peça avulsa"],
@@ -7975,7 +7976,7 @@ const PORTAL_CATEGORY_GROUPS = [
   { id: "veiculos", label: "\u{1F697} Ve\xEDculos", categories: ["Motos", "Pe\xE7as e acess\xF3rios", "Ve\xEDculos"] },
   { id: "empregos", label: "\u{1F4BC} Empregos", categories: ["Empregos e vagas", "Procuro emprego"] },
   { id: "servicos", label: "\u{1F6E0}\uFE0F Servi\xE7os e empresas", categories: ["Alimenta\xE7\xE3o e delivery", "Educa\xE7\xE3o e cursos", "Empresas e com\xE9rcios", "Profissionais", "Restaurantes e lanchonetes", "Sa\xFAde e bem-estar", "Servi\xE7os", "Turismo e hospedagem"] },
-  { id: "mais", label: "\u2728 Mais", categories: ["Agro e animais", "Produto da roça", "Classificados gerais", "Esporte e lazer", "Ofertas e promo\xE7\xF5es", "Oportunidades"] }
+  { id: "mais", label: "\u2728 Mais", categories: ["Agro e animais", "Produto da roça", "Lenha, carvão e ração", "Tempero, pimenta e conserva caseira", "Terra, lote e casa na roça (confira o documento)", "Pinga artesanal e licor (só maior de idade)", "Rede e tapete", "Gado, cavalo e galinha", "Doce, rapadura e requeijão", "Bicicleta, celular e eletro usado", "Classificados gerais", "Esporte e lazer", "Ofertas e promo\xE7\xF5es", "Oportunidades"] }
 ];
 let activeCategoryTab = "produtos";
 let categoryPanelOpen = true; /* ABRE-FECHA-18-12: clica abre, clica de novo fecha */
@@ -8074,7 +8075,7 @@ const CATEGORY_SPECIFIC_FIELDS = {
   "Empresas e com\xE9rcios": ["Ramo", "Hor\xE1rio de funcionamento"],
   "Alimenta\xE7\xE3o e delivery": ["Tipo de comida", "Faz entrega?", "Hor\xE1rio"],
   "Restaurantes e lanchonetes": ["Tipo de comida", "Faz entrega?", "Hor\xE1rio"],
-  "Empregos e vagas": ["Empresa ou pessoa que contrata", "Regime", "Experi\xEAncia exigida", "Sal\xE1rio (opcional)"],
+  "Empregos e vagas": ["Empresa ou pessoa que contrata", "Regime", "Experi\xEAncia exigida", "Sal\xE1rio (opcional)", "Jovem aprendiz ou primeiro emprego?"],
   "Procuro emprego": ["Seu nome", "Experi\xEAncia", "Disponibilidade", "Sal\xE1rio que procura (opcional)"],
   "Agro e animais": ["Tipo/ra\xE7a", "Idade", "Quantidade"],
   "Esporte e lazer": ["Tipo", "Tamanho/medida"],
@@ -10643,7 +10644,7 @@ function renderAdminCentralModule() {
               <div class="flex gap-1.5">
                 <button type="button" onclick="adminResetParticipantPassword('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 font-bold">Recuperar conta</button>
                 <button type="button" onclick="adminToggleParticipantSuspend('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 font-bold">${p.status === "suspenso" ? "Reativar" : "Suspender"}</button>
-                <button type="button" onclick="portalAdminToggleLuto('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-charcoal-900 text-white font-bold">${p.emLuto ? "Tirar luto" : "Marcar em luto"}</button>
+                <button type="button" onclick="portalAdminToggleLuto('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-charcoal-900 text-white font-bold">${p.emLuto ? "Tirar luto" : "Marcar em luto"}</button><button type="button" onclick="portalAdminToggleHelper('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 font-bold">${p.helperCity ? "Ajudante de " + escapeHTML(p.helperCity) : "Nomear ajudante da cidade"}</button>
                 <button type="button" onclick="adminDeleteParticipant('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-800 font-bold">Excluir</button>
               </div>
             </div>
@@ -15665,7 +15666,7 @@ window.addEventListener("DOMContentLoaded", () => {
    (ver/editar/aprovar/pausar/recusar/excluir), nenhuma empresa
    ficticia. Credito so pra evento; guia segue o plano pago. */
 (function () {
-  var CATS = ["Construção e reformas", "Pedreiros e serventes", "Eletricistas", "Encanadores", "Pintores", "Mecânicos", "Funilaria e pintura", "Beleza e estética", "Cabeleireiros e barbeiros", "Manicure e pedicure", "Saúde e bem-estar", "Educação e aulas particulares", "Tecnologia e informática", "Contabilidade", "Advocacia", "Transporte e entregas", "Limpeza e conservação", "Jardinagem", "Fotografia e filmagem", "Festas e eventos", "Alimentação", "Lojas e comércio", "Agropecuária", "Serviços rurais", "Babá e cuidador de idoso", "Entregas e motoboy", "Mudança e frete pequeno", "Conserto de celular", "Conserto de geladeira e fogão", "Conserto de bicicleta", "Bolo, salgado e marmita por encomenda", "Costureira e conserto de roupa", "Som e iluminação pra festa", "Aluguel de mesa, cadeira e pula-pula", "Professor particular e reforço escolar", "Manicure, sobrancelha e maquiagem em casa", "Capina, limpeza de lote e poda de árvore", "Vidraceiro", "Quem compra sucata, ferro velho e garrafa", "Aluguel de vestido de festa e fantasia", "Tatuador e piercing (só maior de idade)", "Academia, dança e luta (aula grátis pra conhecer)", "Cerca, curral e serviço na roça", "Veterinário e banho e tosa", "Papelaria, xerox e impressão", "Muda de planta e horta", "Serenata e carro de som pra homenagem", "Outros serviços"]; /* EVENTOS-LISTA-SERVICOS-VISIVEL-19-12: categorias da lista dela */
+  var CATS = ["Construção e reformas", "Pedreiros e serventes", "Eletricistas", "Encanadores", "Pintores", "Mecânicos", "Funilaria e pintura", "Beleza e estética", "Cabeleireiros e barbeiros", "Manicure e pedicure", "Saúde e bem-estar", "Educação e aulas particulares", "Tecnologia e informática", "Contabilidade", "Advocacia", "Transporte e entregas", "Limpeza e conservação", "Jardinagem", "Fotografia e filmagem", "Festas e eventos", "Alimentação", "Lojas e comércio", "Agropecuária", "Serviços rurais", "Babá e cuidador de idoso", "Entregas e motoboy", "Mudança e frete pequeno", "Conserto de celular", "Conserto de geladeira e fogão", "Conserto de bicicleta", "Bolo, salgado e marmita por encomenda", "Costureira e conserto de roupa", "Som e iluminação pra festa", "Aluguel de mesa, cadeira e pula-pula", "Professor particular e reforço escolar", "Manicure, sobrancelha e maquiagem em casa", "Capina, limpeza de lote e poda de árvore", "Vidraceiro", "Quem compra sucata, ferro velho e garrafa", "Aluguel de vestido de festa e fantasia", "Tatuador e piercing (só maior de idade)", "Academia, dança e luta (aula grátis pra conhecer)", "Cerca, curral e serviço na roça", "Veterinário e banho e tosa", "Papelaria, xerox e impressão", "Muda de planta e horta", "Serenata e carro de som pra homenagem", "Diarista e limpeza", "Ajudante de obra", "Arte pra loja (banner, cardápio e rede social)", "Acompanhante de consulta", "Busca de remédio pra idoso", "Aluguel de tenda e freezer pra festa", "Unha, cabelo e sobrancelha a domicílio", "Conserto de eletrodoméstico e ar-condicionado", "Aula de música, violão e teclado", "Convite, lembrancinha e decoração de festa", "Entrega de encomenda pra outra cidade", "Cuida de casa quando a pessoa viaja", "Aluguel de carro e moto por dia", "Horta, cerca elétrica e poço", "Conserto de máquina de costura e motor", "Aula de capoeira, dança e forró", "Bolo de casamento e bem-casado", "Transporte de animal e mudança pra roça", "Lava carro, moto e sofá a domicílio", "Perfume, maquiagem e cosmético por catálogo", "Aluguel de gerador e betoneira", "Toldo, grade e portão", "Conserto de som, TV e videogame", "Aula de inglês, informática e celular pra idoso", "Cesta de café da manhã e presente", "Entrega de gás e água mineral", "Pintura de casa, muro e portão", "Outros serviços"]; /* EVENTOS-LISTA-SERVICOS-VISIVEL-19-12: categorias da lista dela */
   window.PORTAL_COMPANY_CATEGORIES = CATS;
   function esc(v) { return escapeHTML(v == null ? "" : v); }
   function me() { return state.currentParticipant; }
@@ -16364,6 +16365,7 @@ window.addEventListener("DOMContentLoaded", () => {
     setVal("dd-aviso-validade", d.validade || "");
     setVal("dd-bicho-tipo", d.tipo || "perdi");
     setVal("dd-bicho-quando", d.quando || "");
+    setVal("dd-curso-tipo", d.tipo || "curso");
     setVal("dd-curso-quem", d.quem || "");
     setVal("dd-curso-onde", d.onde || "cidade");
     setVal("dd-curso-dia", d.dia || "");
@@ -16469,6 +16471,7 @@ window.addEventListener("DOMContentLoaded", () => {
       d.quando = val("dd-bicho-quando");
       if (d.tipo !== "adocao" && !d.quando) { showToast("Informe quando perdeu ou achou o bicho.", "error"); return; }
     } else if (kind === "curso") {
+      d.tipo = val("dd-curso-tipo") || "curso";
       d.quem = val("dd-curso-quem"); d.onde = val("dd-curso-onde") || "cidade";
       d.dia = val("dd-curso-dia"); d.hora = val("dd-curso-hora");
       d.vagas = val("dd-curso-vagas") === "" ? null : Number(val("dd-curso-vagas"));
@@ -16624,6 +16627,8 @@ window.addEventListener("DOMContentLoaded", () => {
       if (d.quando) out.push("Quando: " + fmtData(d.quando));
     } else if (kind === "curso") {
       out.push("Grátis");
+      if (d.tipo === "reforco") out.push("Reforço escolar");
+      if (d.tipo === "alfabetizacao") out.push("Alfabetização de adulto");
       out.push("Quem dá: " + d.quem);
       out.push(d.onde === "online" ? "Pela internet" : "Na cidade");
       out.push(fmtData(d.dia) + " às " + d.hora);
@@ -16832,6 +16837,899 @@ window.addEventListener("DOMContentLoaded", () => {
   try { window.portalRenderDiaADia(); } catch (e) {}
   loadBirthdays();
   setInterval(function () { try { window.portalRenderDiaADia(); } catch (e) {} }, 5 * 60 * 1000);
+})();
+</script>
+
+<script>
+/* SONHO-ALTO-19-12: lista aprovada pela Adellia em 19/12 13:33
+   ("Coloca tudo, menos curriculo publico") + categorias das listas
+   de 13:34 e 13:35. Reaproveita o sistema de anuncios que ja
+   existe (state.ads): categoria propria + sonhoAlto.kind, sem
+   _type. Gratis, sem credito. Valores ja decididos intactos:
+   evento R$ 89,90, taxi R$ 59,90/mes, socorro R$ 45,90/mes.
+   Guia de comercios, empresa do mes, cupom, concurso e Premio
+   sem preco/premio inventado: lugar pronto, ela decide. */
+(function () {
+  var KINDS = {
+    aguaLuz:   { cat: "Falta de água e luz", badge: "💧 Falta de água/luz", done: "Voltou", doneBtn: "Marcar que voltou", zapOpt: true, semFoto: true,
+      titulo: "Avisar falta de água ou luz", tLabel: "Título do aviso *", dLabel: "Conte o que está acontecendo *",
+      nota: "Aviso de morador não é aviso oficial. Vale por poucas horas e sai sozinho.",
+      fields: [["tipo", "O que faltou? *", "select", [["agua", "Água"], ["luz", "Luz"], ["ambos", "Água e luz"]]],
+               ["onde", "Onde é? (bairro ou comunidade) *", "text"],
+               ["horas", "Vale por quantas horas? *", "select", [["3", "3 horas"], ["6", "6 horas"], ["12", "12 horas"], ["24", "24 horas"]]]] },
+    lixo:      { cat: "Coleta de lixo", badge: "🗑️ Coleta de lixo", done: "Encerrado", doneBtn: "Encerrar", zapOpt: true, empresaAdmin: true,
+      titulo: "Cadastrar coleta de lixo", tLabel: "Quem faz a coleta? *", dLabel: "Conte como funciona *",
+      nota: "Dia de coleta só aparece se a empresa responsável ou a administração cadastrar. Nada inventado.",
+      fields: [["dias", "Dias da coleta *", "text"], ["bairros", "Bairros de cada dia *", "text"]] },
+    mutirao:   { cat: "Mutirão da cidade", badge: "🧹 Mutirão", done: "Encerrado", doneBtn: "Encerrar",
+      titulo: "Chamar mutirão", tLabel: "Título do mutirão *", dLabel: "Conte como vai ser e o que levar *",
+      nota: "Mutirão de limpeza, plantio e cuidado com a cidade.",
+      fields: [["tipo", "O que é? *", "select", [["limpeza", "Limpeza"], ["plantio", "Plantio"], ["outro", "Outro mutirão"]]],
+               ["lugar", "Lugar *", "text"], ["dia", "Dia *", "date"], ["hora", "Hora *", "time"]] },
+    rua:       { cat: "Rua: buraco e lâmpada", badge: "🕳️ Aviso de rua", done: "Resolvido", doneBtn: "Marcar resolvido", zapOpt: true, semFoto: true, pendente: true,
+      titulo: "Avisar buraco ou lâmpada queimada", tLabel: "Título do aviso *", dLabel: "Conte o problema com palavras simples *",
+      nota: "O aviso cai pra administração encaminhar. O Portal não promete conserto da prefeitura.",
+      fields: [["tipo", "O que é? *", "select", [["buraco", "Buraco na rua"], ["lampada", "Lâmpada queimada"], ["outro", "Outro problema da rua"]]],
+               ["onde", "Onde é? (rua e bairro) *", "text"]] },
+    documento: { cat: "Documento achado ou perdido", badge: "🪪 Documento", done: "Resolvido", doneBtn: "Marcar resolvido", semFoto: true,
+      titulo: "Documento achado ou perdido", tLabel: "Qual documento é? *", dLabel: "Conte só o tipo e onde foi. Não coloque número de documento. *",
+      nota: "Nunca mostre número de documento aqui. Antes de entregar, confira que é mesmo da pessoa.",
+      fields: [["tipo", "O que aconteceu? *", "select", [["achei", "Eu achei"], ["perdi", "Eu perdi"]]],
+               ["docTipo", "Tipo do documento *", "select", [["RG", "RG"], ["CPF", "CPF"], ["CNH", "CNH (carteira de motorista)"], ["Titulo", "Título de eleitor"], ["Outro", "Outro documento"]]],
+               ["onde", "Onde foi? (bairro ou lugar) *", "text"], ["quando", "Quando foi? *", "date"]] },
+    feiraRoca: { cat: "Feira online da roça", badge: "🥬 Colheita de hoje", done: "Acabou", doneBtn: "Marcar que acabou",
+      titulo: "Postar colheita de hoje", tLabel: "O que você colheu hoje? *", dLabel: "Conte quantidade, tamanho e onde retira *",
+      nota: "Produtor posta o que colheu hoje. Quando vencer, sai sozinho.",
+      fields: [["preco", "Preço (R$, se tiver)", "number"], ["validade", "Vale até quando? *", "date"]] },
+    cestaRoca: { cat: "Cesta da roça por semana", badge: "🧺 Cesta da roça", done: "Encerrada", doneBtn: "Encerrar",
+      titulo: "Oferecer cesta da roça", tLabel: "Nome da cesta *", dLabel: "Conte o que vem na cesta *",
+      nota: "Encomenda de cesta da roça por semana, combinando direto com quem produz.",
+      fields: [["preco", "Preço da cesta (R$, se tiver)", "number"], ["diasEntrega", "Dias de entrega *", "text"]] },
+    chegouHoje:{ cat: "Chegou hoje na loja", badge: "🆕 Chegou hoje", done: "Acabou", doneBtn: "Marcar que acabou", empresaAdmin: true,
+      titulo: "Postar chegou hoje", tLabel: "O que chegou na loja? *", dLabel: "Conte o produto e como reservar *",
+      nota: "Loja posta o que chegou e o cliente reserva no WhatsApp.",
+      fields: [["preco", "Preço (R$, se tiver)", "number"], ["validade", "Vale até quando? *", "date"]] },
+    brecho:    { cat: "Brechó da cidade", badge: "👕 Brechó", done: "Vendido", doneBtn: "Marcar vendido",
+      titulo: "Vender no brechó", tLabel: "Qual peça é? *", dLabel: "Conte tamanho, estado da peça e onde retira *",
+      nota: "Roupa usada barata, foto só da peça, sem foto de rosto.",
+      fields: [["preco", "Preço (R$) *", "number"], ["tamanho", "Tamanho", "text"]] },
+    veiculo:   { cat: "Veículo à venda", badge: "🏍️ Veículo", done: "Vendido", doneBtn: "Marcar vendido",
+      titulo: "Vender moto, carro ou bicicleta", tLabel: "Qual veículo é? *", dLabel: "Conte ano, estado e detalhes. Nunca coloque a placa. *",
+      nota: "Placa escondida: nunca mostre a placa no anúncio nem na foto. Confira o documento antes de fechar.",
+      fields: [["tipo", "O que é? *", "select", [["moto", "Moto"], ["carro", "Carro"], ["bicicleta", "Bicicleta"]]],
+               ["ano", "Ano", "text"], ["preco", "Preço (R$) *", "number"]] },
+    remedio:   { cat: "Buscar remédio pra idoso", badge: "💊 Ajuda com remédio", done: "Encerrado", doneBtn: "Encerrar",
+      titulo: "Oferecer busca de remédio", tLabel: "Título do serviço *", dLabel: "Conte onde você busca e entrega *",
+      nota: "Só buscar e entregar. Remédio controlado só com receita e direto na farmácia, do jeito que a farmácia pede.",
+      fields: [["onde", "Onde você atende? (bairros) *", "text"]] },
+    doacaoBebe:{ cat: "Doação de bebê", badge: "👶 Doação de bebê", done: "Já doei", doneBtn: "Já doei",
+      titulo: "Doar item de bebê", tLabel: "O que você quer doar? *", dLabel: "Conte tamanho, estado e onde retira *",
+      nota: "Fralda, leite e roupa de bebê pra doar. Aqui é só doação, sem troca e sem pedir dinheiro.",
+      fields: [["tipo", "O que é? *", "select", [["fralda", "Fralda"], ["leite", "Leite"], ["roupa", "Roupa de bebê"], ["outro", "Outro item de bebê"]]]] },
+    transporteConsulta: { cat: "Transporte pra consulta", badge: "🏥 Ida pra consulta", done: "Lotada", doneBtn: "Marcar lotada", semFoto: true,
+      titulo: "Oferecer ida pra consulta", tLabel: "Título *", dLabel: "Conte o ponto de saída e como combinar *",
+      nota: "Carona solidária grátis, combinando antes. Quem leva pessoa por dinheiro continua na regra do táxi: R$ 59,90 por mês.",
+      fields: [["de", "Sai de onde? *", "city"], ["para", "Vai para onde? *", "city"],
+               ["dia", "Dia *", "date"], ["hora", "Hora que sai *", "time"],
+               ["lugares", "Lugares livres *", "number"]] },
+    concursoFoto: { cat: "Concurso de foto da cidade", badge: "📷 Foto da cidade", done: "Encerrado", doneBtn: "Encerrar", pendente: true, fotoObrigatoria: true,
+      titulo: "Mandar foto da cidade", tLabel: "Nome da foto *", dLabel: "Conte onde tirou a foto *",
+      nota: "Foto de lugar da cidade, sem foto de rosto. Regulamento e prêmio ainda vão ser decididos pela administração.",
+      fields: [["lugar", "Lugar da foto *", "text"]] },
+    receitaVovo: { cat: "Receita da vovó da cidade", badge: "👵 Receita da vovó", done: "Encerrada", doneBtn: "Encerrar", pendente: true, zapOpt: true,
+      titulo: "Mandar receita da vovó", tLabel: "Nome da receita *", dLabel: "Escreva os ingredientes e o modo de fazer *",
+      nota: "Receita da cidade, com o nome de quem mandou. Passa pela aprovação da administração antes de aparecer.",
+      fields: [["quemMandou", "Nome de quem mandou a receita *", "text"]] },
+    empresaMes: { cat: "Empresa do mês", badge: "⭐ Empresa do mês", done: "Encerrado", doneBtn: "Encerrar", zapOpt: true, semFoto: true, adminOnly: true,
+      titulo: "Escolher empresa do mês", tLabel: "Nome da empresa *", dLabel: "Conte por que ela foi escolhida *",
+      nota: "Escolha da administração por enquanto. Valor de destaque ainda não foi decidido.",
+      fields: [["mes", "Mês (ex: dezembro de 2026) *", "text"]] },
+    cupom:     { cat: "Cupom do Portal", badge: "🎟️ Cupom", done: "Encerrado", doneBtn: "Encerrar cupom", empresaAdmin: true, semFoto: true,
+      titulo: "Criar cupom de desconto", tLabel: "Nome da loja *", dLabel: "Conte a condição do cupom *",
+      nota: "Desconto só pra quem viu no Portal: a pessoa fala a palavra do cupom na loja.",
+      fields: [["palavra", "Palavra do cupom *", "text"], ["desconto", "Desconto (ex: 10% ou R$ 5) *", "text"],
+               ["validade", "Vale até quando? *", "date"]] },
+    aniversarioLoja: { cat: "Aniversário da loja", badge: "🎉 Aniversário da loja", done: "Encerrado", doneBtn: "Encerrar", empresaAdmin: true,
+      titulo: "Aniversário da loja com promoção", tLabel: "Nome da loja *", dLabel: "Conte a promoção de aniversário *",
+      nota: "A loja informa a data e a promoção. Quando vencer, sai sozinho.",
+      fields: [["dataLoja", "Data do aniversário da loja *", "text"], ["validade", "Promoção vale até quando? *", "date"]] }
+  };
+  var CATS = Object.keys(KINDS).map(function (k) { return KINDS[k].cat; });
+  var prevDiaCat = window.portalIsDiaADiaCategory;
+  window.portalIsDiaADiaCategory = function (cat) {
+    return CATS.indexOf(cat) >= 0 || (prevDiaCat ? prevDiaCat(cat) : false);
+  };
+  function $(id) { return document.getElementById(id); }
+  function esc(v) { return typeof escapeHTML === "function" ? escapeHTML(v == null ? "" : v) : String(v == null ? "" : v); }
+  function val(id) { var el = $(id); return el ? String(el.value || "").trim() : ""; }
+  function money(n) { return "R$ " + Number(n || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 }); }
+  function hojeSP() {
+    try { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+    catch (e) { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  }
+  function fmtData(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? m[3] + "/" + m[2] + "/" + m[1] : ""; }
+  function fimDoDia(iso) { var t = Date.parse(String(iso || "") + "T23:59:59-03:00"); return isNaN(t) ? 0 : t; }
+  function kindOf(ad) {
+    if (!ad) return "";
+    if (ad.sonhoAlto && KINDS[ad.sonhoAlto.kind]) return ad.sonhoAlto.kind;
+    for (var k in KINDS) if (KINDS[k].cat === ad.category) return k;
+    return "";
+  }
+  window.portalSonhoKindOf = kindOf;
+  function empresaOuAdmin() {
+    return state.isAdmin || (state.currentParticipant &&
+      (state.currentParticipant.isCEO || (window.portalIsCompanyAccount && portalIsCompanyAccount(state.currentParticipant))));
+  }
+  function ehAjudanteDaCidade(cidade) {
+    var p = state.currentParticipant;
+    return !!(p && p.helperCity && normalizeCity(p.helperCity) === normalizeCity(cidade || state.selectedCity));
+  }
+  window.portalEhAjudanteDaCidade = ehAjudanteDaCidade;
+
+  /* ---------- Secao ---------- */
+  var GRUPOS = [
+    ["🏘️ Pra cidade funcionar", ["aguaLuz", "lixo", "mutirao", "rua", "documento"]],
+    ["🌱 Roça, loja e brechó", ["feiraRoca", "cestaRoca", "chegouHoje", "brecho", "veiculo"]],
+    ["❤️ Pra cuidar da família", ["remedio", "doacaoBebe", "transporteConsulta"]],
+    ["🎭 Cultura da cidade", ["concursoFoto", "receitaVovo"]],
+    ["🏪 Pra empresa crescer", ["empresaMes", "cupom", "aniversarioLoja"]]
+  ];
+  var BOTAO = {
+    aguaLuz: "Avisar falta de água ou luz", lixo: "Cadastrar coleta de lixo", mutirao: "Chamar mutirão",
+    rua: "Avisar buraco ou lâmpada", documento: "Publicar documento achado ou perdido",
+    feiraRoca: "Postar colheita de hoje", cestaRoca: "Oferecer cesta da roça",
+    chegouHoje: "Loja: postar chegou hoje", brecho: "Vender no brechó",
+    veiculo: "Vender moto, carro ou bicicleta", remedio: "Oferecer busca de remédio",
+    doacaoBebe: "Doar item de bebê", transporteConsulta: "Oferecer ida pra consulta",
+    concursoFoto: "Mandar foto da cidade", receitaVovo: "Mandar receita da vovó",
+    empresaMes: "Administração: escolher empresa do mês", cupom: "Loja: criar cupom",
+    aniversarioLoja: "Loja: aniversário com promoção"
+  };
+  function blocoKind(kind) {
+    var cfg = KINDS[kind];
+    return '<div class="space-y-3 border-t border-sand-200 pt-6">'
+      + '<div class="flex flex-wrap items-center justify-between gap-2">'
+      + '<h3 class="font-display text-lg font-extrabold text-charcoal-900">' + esc(cfg.badge) + "</h3>"
+      + '<button type="button" onclick="portalOpenSonhoForm(\'' + kind + '\')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">'
+      + esc(BOTAO[kind]) + '<span class="portal-pago-selo">Grátis</span></button></div>'
+      + '<p class="text-xs text-charcoal-800/75">' + esc(cfg.nota) + "</p>"
+      + '<div id="sonho-grid-' + kind + '" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div></div>';
+  }
+  function montarSecao() {
+    if ($("sonho-alto")) return;
+    var ref = $("ofertas-achei-carona");
+    if (!ref || !ref.parentNode) return;
+    var sec = document.createElement("section");
+    sec.id = "sonho-alto";
+    sec.className = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6";
+    var html = '<div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-8">'
+      + '<div><span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Sonho alto</span>'
+      + '<h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">A cidade inteira num lugar só — <span class="city-name-label text-terracotta-600">'
+      + esc(state.selectedCity) + "</span></h2>"
+      + '<p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Publicar aqui é grátis. Currículo continua só direto no WhatsApp da empresa, ninguém mais vê.</p></div>'
+      + '<div id="sonho-ajudante"></div>';
+    GRUPOS.forEach(function (g) {
+      html += '<div class="space-y-2"><h3 class="font-display text-xl font-extrabold text-charcoal-900">' + esc(g[0]) + "</h3>"
+        + g[1].map(blocoKind).join("") + "</div>";
+    });
+    html += '<div class="space-y-3 border-t border-sand-200 pt-6">'
+      + '<h3 class="font-display text-lg font-extrabold text-charcoal-900">🧭 Mapa do Vale e roteiro do turista</h3>'
+      + '<p class="text-xs text-charcoal-800/75">Onde comer, onde dormir e o que passear, só com o que já está cadastrado na cidade. Se ainda não tiver cadastro, aparece escrito aqui, sem inventar lugar.</p>'
+      + '<div id="sonho-roteiro" class="space-y-4"></div>'
+      + '<div id="sonho-mapa" class="flex flex-wrap gap-1.5"></div></div>'
+      + '<div class="space-y-2 border-t border-sand-200 pt-6">'
+      + '<h3 class="font-display text-lg font-extrabold text-charcoal-900">🏆 Prêmio Portal BR-367</h3>'
+      + '<p class="text-xs text-charcoal-800/75">O lugar do prêmio anual do Vale já existe. Regulamento, categorias e prêmio ainda vão ser decididos pela administração, sem promessa antes da hora.</p>'
+      + '<a href="#premio-br367" class="inline-block px-4 py-2 rounded-xl bg-charcoal-900 text-white text-xs font-bold">Ver o lugar do Prêmio</a></div>'
+      + "</div>";
+    sec.innerHTML = html;
+    ref.parentNode.insertBefore(sec, ref.nextSibling);
+  }
+
+  /* ---------- Formulario ---------- */
+  var previewPhoto = "";
+  function fillCities(sel, selected) {
+    if (!sel) return;
+    var cidades = ((state.settings && state.settings.cities) || []).slice().sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
+    sel.innerHTML = cidades.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("");
+    sel.value = selected && cidades.indexOf(selected) >= 0 ? selected : state.selectedCity;
+  }
+  function montarModal() {
+    if ($("sonho-modal")) return;
+    var m = document.createElement("div");
+    m.id = "sonho-modal";
+    m.className = "fixed inset-0 z-50 hidden bg-charcoal-900/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto";
+    m.innerHTML = '<div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden my-auto">'
+      + '<div class="flex items-center justify-between px-5 py-4 border-b border-sand-200">'
+      + '<h3 id="sonho-modal-title" class="font-display font-extrabold text-lg">Publicar</h3>'
+      + '<button type="button" onclick="closeModal(\'sonho-modal\')" class="text-charcoal-800 font-bold px-2" aria-label="Fechar">✕</button></div>'
+      + '<form autocomplete="off" id="sonho-form" onsubmit="portalSubmitSonho(event)" class="p-5 sm:p-6 space-y-3 text-xs max-h-[82vh] overflow-y-auto">'
+      + '<input type="hidden" id="sa-edit-id" value="" /><input type="hidden" id="sa-kind" value="" />'
+      + '<p id="sa-nota" class="text-[11px] font-bold text-charcoal-800/80"></p>'
+      + '<div><label class="font-bold text-charcoal-800 block mb-1" id="sa-title-label">Título *</label>'
+      + '<input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="sa-title" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>'
+      + '<div><label class="font-bold text-charcoal-800 block mb-1" id="sa-desc-label">Conte mais *</label>'
+      + '<textarea data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" id="sa-description" rows="3" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></textarea></div>'
+      + '<div id="sa-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>'
+      + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">'
+      + '<div><label class="font-bold text-charcoal-800 block mb-1">Bairro ou comunidade</label>'
+      + '<input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="sa-bairro" placeholder="Ex: Centro" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>'
+      + '<div><label class="font-bold text-charcoal-800 block mb-1" id="sa-whatsapp-label">Seu WhatsApp para contato *</label>'
+      + '<input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="tel" id="sa-whatsapp" placeholder="(38) 99999-9999" inputmode="tel" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div></div>'
+      + '<div id="sa-photo-wrap"><label class="font-bold text-charcoal-800 block mb-1">Foto (só do produto, item, bicho ou lugar. Foto de rosto é proibida)</label>'
+      + '<input autocomplete="off" type="file" id="sa-photo" accept="image/*" onchange="portalSonhoPhotoPreview(this)" class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" />'
+      + '<div id="sa-photo-preview" class="hidden mt-2"></div></div>'
+      + '<button type="submit" id="sa-submit-btn" class="w-full py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold shadow-md transition">Publicar grátis</button>'
+      + "</form></div>";
+    document.body.appendChild(m);
+  }
+  window.portalSonhoPhotoPreview = async function (input) {
+    var files = input && input.files;
+    previewPhoto = "";
+    var box = $("sa-photo-preview");
+    if (!files || !files.length) { if (box) { box.innerHTML = ""; box.classList.add("hidden"); } return; }
+    var data = await readFilesAsCompressedDataURLs(files, 1);
+    if (data[0] && data[0].url) {
+      previewPhoto = data[0].url;
+      if (box) { box.innerHTML = '<img loading="lazy" decoding="async" src="' + esc(previewPhoto) + '" alt="Foto escolhida" class="w-20 h-20 rounded-xl object-cover border border-sand-300" />'; box.classList.remove("hidden"); }
+    }
+  };
+  window.portalOpenSonhoForm = function (kind, editId) {
+    montarSecao(); montarModal();
+    if (!state.currentParticipant && !state.isAdmin) {
+      showToast("Faça seu cadastro ou login para publicar.", "error");
+      if (typeof openParticipantGate === "function") openParticipantGate();
+      return;
+    }
+    var cfg = KINDS[kind];
+    if (!cfg) return;
+    if (cfg.adminOnly && !state.isAdmin) { showToast("Isso só a administração escolhe.", "error"); return; }
+    if (cfg.empresaAdmin && !empresaOuAdmin()) {
+      showToast("Isso só a empresa ou a administração publica. Entre com a conta da empresa.", "error"); return;
+    }
+    var ad = editId ? (state.ads || []).find(function (a) { return a.id === editId; }) : null;
+    if (ad) kind = kindOf(ad) || kind;
+    if (ad && ad.concludedStatus) { showToast("Isso já foi encerrado e não edita mais. Se quiser, apague a publicação.", "error"); return; }
+    if (ad && !(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId))) {
+      showToast("Só quem publicou ou a administração pode editar.", "error"); return;
+    }
+    cfg = KINDS[kind];
+    var d = (ad && ad.sonhoAlto) || {};
+    $("sa-kind").value = kind;
+    $("sa-edit-id").value = ad ? ad.id : "";
+    $("sonho-modal-title").textContent = ad ? "Editar: " + cfg.titulo : cfg.titulo;
+    $("sa-title-label").textContent = cfg.tLabel;
+    $("sa-desc-label").textContent = cfg.dLabel;
+    $("sa-nota").textContent = cfg.nota;
+    $("sa-submit-btn").textContent = ad ? "Salvar alterações" : (cfg.pendente && !state.isAdmin ? "Enviar pra análise" : "Publicar grátis");
+    $("sa-title").value = ad ? ad.title : "";
+    $("sa-description").value = ad ? ad.description : "";
+    $("sa-bairro").value = d.bairro || (ad && ad.authorNeighborhood) || "";
+    var p = state.currentParticipant;
+    $("sa-whatsapp").value = (ad && ad.protectedPhone) || (p ? p.whatsapp || "" : "");
+    $("sa-whatsapp-label").textContent = cfg.zapOpt ? "Seu WhatsApp para contato (se quiser)" : "Seu WhatsApp para contato *";
+    $("sa-fields").innerHTML = cfg.fields.map(function (f) {
+      var id = "sa-f-" + f[0];
+      var input;
+      if (f[2] === "select") {
+        input = '<select autocomplete="off" id="' + id + '" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl">'
+          + f[3].map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + "</option>"; }).join("") + "</select>";
+      } else if (f[2] === "city") {
+        input = '<select autocomplete="off" id="' + id + '" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select>';
+      } else {
+        input = '<input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="' + f[2] + '" id="' + id + '"'
+          + (f[2] === "number" ? ' step="0.01" min="0" inputmode="decimal"' : "")
+          + ' class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />';
+      }
+      return '<div><label class="font-bold text-charcoal-800 block mb-1">' + esc(f[1]) + "</label>" + input + "</div>";
+    }).join("");
+    cfg.fields.forEach(function (f) {
+      var el = $("sa-f-" + f[0]);
+      if (!el) return;
+      if (f[2] === "city") fillCities(el, d[f[0]] || state.selectedCity);
+      else if (d[f[0]] != null && d[f[0]] !== "") el.value = d[f[0]];
+      else if (f[0] === "validade" || f[0] === "dia" || f[0] === "quando") el.value = hojeSP();
+      else if (f[2] !== "select") el.value = "";
+    });
+    $("sa-photo-wrap").classList.toggle("hidden", !!cfg.semFoto);
+    var foto = $("sa-photo"); if (foto) foto.value = "";
+    previewPhoto = "";
+    var box = $("sa-photo-preview");
+    if (box) {
+      box.innerHTML = ad && ad.photos && ad.photos[0]
+        ? '<img loading="lazy" decoding="async" src="' + esc(ad.photos[0]) + '" alt="Foto atual" class="w-20 h-20 rounded-xl object-cover border border-sand-300" />' : "";
+      box.classList.toggle("hidden", !(ad && ad.photos && ad.photos[0]));
+    }
+    closeModal("participant-dashboard-modal");
+    openModal("sonho-modal");
+  };
+  window.portalSubmitSonho = async function (e) {
+    e.preventDefault();
+    if (e.target.dataset.portalPosting) return;
+    e.target.dataset.portalPosting = "1";
+    try { await submitSonho(); } finally { delete e.target.dataset.portalPosting; }
+  };
+  async function submitSonho() {
+    var p = state.currentParticipant;
+    if (!p && !state.isAdmin) { showToast("Faça seu cadastro ou login para publicar.", "error"); return; }
+    var kind = val("sa-kind"), cfg = KINDS[kind];
+    if (!cfg) return;
+    if (cfg.adminOnly && !state.isAdmin) { showToast("Isso só a administração escolhe.", "error"); return; }
+    if (cfg.empresaAdmin && !empresaOuAdmin()) { showToast("Isso só a empresa ou a administração publica.", "error"); return; }
+    var editId = val("sa-edit-id");
+    var existing = editId ? (state.ads || []).find(function (a) { return a.id === editId; }) : null;
+    if (existing && existing.concludedStatus) { showToast("Isso já foi encerrado e não edita mais.", "error"); return; }
+    var title = val("sa-title"), description = val("sa-description");
+    var bairro = val("sa-bairro"), whatsapp = val("sa-whatsapp");
+    if (!title) { showToast("Coloque o título.", "error"); $("sa-title").focus(); return; }
+    if (!description) { showToast("Conte mais na descrição.", "error"); $("sa-description").focus(); return; }
+    if (!cfg.zapOpt && !window.portalValidWhatsApp(whatsapp)) {
+      showToast("Informe o WhatsApp para contato, com DDD, ex.: (38) 99999-9999.", "error"); $("sa-whatsapp").focus(); return;
+    }
+    if (cfg.zapOpt && whatsapp && !window.portalValidWhatsApp(whatsapp)) {
+      showToast("Confira o WhatsApp ou deixe o campo vazio.", "error"); $("sa-whatsapp").focus(); return;
+    }
+    var d = { kind: kind, bairro: bairro };
+    cfg.fields.forEach(function (f) {
+      var v = val("sa-f-" + f[0]);
+      d[f[0]] = f[2] === "number" && v !== "" ? Number(v) : v;
+      if (f[1].indexOf("*") >= 0 && (v === "" || v == null)) d.__falta = f[1].replace(" *", "");
+    });
+    if (d.__falta) { showToast("Informe: " + d.__falta + ".", "error"); delete d.__falta; return; }
+    if (kind === "documento" && /\d{5,}/.test(title + " " + description)) {
+      showToast("Não coloque número de documento aqui. Tire o número e publique só o tipo.", "error"); return;
+    }
+    if (kind === "veiculo" && /[A-Za-z]{3}[-\s]?\d[A-Za-z0-9]\d{2}/.test(title + " " + description)) {
+      showToast("Placa escondida: tire a placa do texto antes de publicar.", "error"); return;
+    }
+    var city = state.selectedCity, serviceCities = [], price = 0, priceMode = "Grátis";
+    var expiresAt = Date.now() + 30 * 864e5;
+    if (d.preco) { price = Number(d.preco); priceMode = "Preço fixo"; }
+    if (kind === "aguaLuz") {
+      d.horas = [3, 6, 12, 24].indexOf(Number(d.horas)) >= 0 ? Number(d.horas) : 3;
+      d.oficial = !!(state.isAdmin || empresaOuAdmin());
+      expiresAt = Date.now() + d.horas * 3600e3;
+    }
+    if (d.validade) {
+      if (d.validade < hojeSP()) { showToast("A validade já passou. Escolha um dia de hoje em diante.", "error"); return; }
+      expiresAt = fimDoDia(d.validade);
+    }
+    if (d.dia) {
+      if (d.dia < hojeSP()) { showToast("O dia já passou. Escolha um dia de hoje em diante.", "error"); return; }
+      expiresAt = fimDoDia(d.dia);
+    }
+    if (kind === "transporteConsulta") {
+      if (d.de === d.para) { showToast("Saída e chegada precisam ser cidades diferentes.", "error"); return; }
+      if (!(Number(d.lugares) >= 1)) { showToast("Informe quantos lugares livres tem.", "error"); return; }
+      d.gratis = true;
+      city = d.de; serviceCities = [d.para];
+    }
+    var photos = previewPhoto ? [previewPhoto] : [];
+    if (!photos.length && existing && existing.photos && existing.photos.length) photos = existing.photos.slice();
+    if (cfg.fotoObrigatoria && !photos.length) { showToast("Coloque a foto do lugar pra participar.", "error"); return; }
+    if (cfg.semFoto) photos = [];
+    var authorId = p ? p.id : "admin";
+    var authorName = p ? (p.commercialName || ((p.firstName || "") + " " + (p.lastName || "")).trim()) : "Administração do Portal";
+    if (!existing) {
+      var dup = (state.ads || []).find(function (a) {
+        return a.authorId === authorId && kindOf(a) === kind && !a.concludedStatus &&
+          !(typeof isAdExpired === "function" && isAdExpired(a)) &&
+          normalizeSearchText(a.title) === normalizeSearchText(title);
+      });
+      if (dup) { showToast("Você já tem uma publicação ativa com esse título aqui. Edite a que já existe.", "error"); return; }
+    }
+    var specific = {};
+    if (bairro) specific["Bairro"] = bairro;
+    var status = cfg.pendente && !state.isAdmin && !(p && p.isCEO) ? "pendente" : "aprovado";
+    if (existing) {
+      if (!(state.isAdmin || existing.authorId === authorId)) { showToast("Só quem publicou ou a administração pode editar.", "error"); return; }
+      Object.assign(existing, {
+        title: title, description: description, price: price, priceMode: priceMode,
+        condition: "Não aplicável", city: city, originCity: city,
+        serviceCities: serviceCities, reachAuthorized: serviceCities.length > 0,
+        authorName: authorName, authorNeighborhood: bairro, protectedPhone: whatsapp,
+        sonhoAlto: d, specificFields: specific,
+        specificInfo: typeof composeSpecificInfo === "function" ? composeSpecificInfo(specific, "") : "",
+        photos: photos, expiresAt: expiresAt, duration: "30",
+        status: cfg.pendente && !state.isAdmin ? "pendente" : existing.status,
+        updatedAt: Date.now()
+      });
+      if (window.portalAdHistory) portalAdHistory(existing, "Editado");
+      if (typeof syncAdToSupabase === "function") syncAdToSupabase(existing);
+      saveState(); closeModal("sonho-modal"); window.portalRenderSonhoAlto();
+      showToast(cfg.pendente && !state.isAdmin ? "Editado e enviado pra análise de novo." : "Publicação atualizada!");
+      return;
+    }
+    var ad = {
+      id: "ad-" + Date.now(), authorId: authorId, authorName: authorName,
+      authorNeighborhood: bairro, authorAvatarUrl: p ? p.avatarUrl || "" : "",
+      protectedPhone: whatsapp, city: city, originCity: city,
+      serviceCities: serviceCities, reachAuthorized: serviceCities.length > 0,
+      category: cfg.cat, title: title, description: description,
+      priceMode: priceMode, price: price, condition: "Não aplicável",
+      specificFields: specific,
+      specificInfo: typeof composeSpecificInfo === "function" ? composeSpecificInfo(specific, "") : "",
+      sonhoAlto: d, duration: "30", expiresAt: expiresAt,
+      videoUrl: "", photos: photos, views: 0, likes: [], comments: [],
+      status: status, creditsPaid: 0, paymentStatus: "isento",
+      history: [{ at: Date.now(), action: status === "pendente" ? "Enviado pra análise" : "Publicado", by: authorName }],
+      createdAt: Date.now()
+    };
+    state.ads.unshift(ad);
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    if (p && status === "aprovado" && typeof awardLegitimateXP === "function" && state.settings.xpRules)
+      awardLegitimateXP(p, state.settings.xpRules.approvedAd, "Publicação aprovada");
+    saveState();
+    if (p && window.syncParticipantRecord) syncParticipantRecord(p);
+    closeModal("sonho-modal"); window.portalRenderSonhoAlto();
+    showToast(status === "pendente"
+      ? "Enviado! Aparece depois que a administração aprovar."
+      : "Publicado grátis em " + city + "!");
+  }
+  window.portalSonhoContact = function (id) {
+    if (!state.currentParticipant) {
+      showToast("Faça seu cadastro ou login antes de chamar no WhatsApp.", "error");
+      if (typeof openParticipantGate === "function") openParticipantGate();
+      return;
+    }
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad) return;
+    var owner = (state.participants || []).find(function (x) { return x.id === ad.authorId; });
+    var phone = String((owner && owner.whatsapp) || ad.protectedPhone || "").replace(/\D/g, "");
+    if (!phone) { showToast("Contato indisponível no momento.", "error"); return; }
+    if (!phone.startsWith("55")) phone = "55" + phone;
+    var kind = kindOf(ad), d = ad.sonhoAlto || {};
+    var msg = "Olá! Vim pelo Portal BR-367. Vi \"" + ad.title + "\" em " + (ad.city || "") + ".";
+    if (kind === "chegouHoje") msg = "Olá! Vim pelo Portal BR-367. Vi que chegou \"" + ad.title + "\" e quero reservar.";
+    if (kind === "cupom") msg = "Olá! Vim pelo Portal BR-367. Quero usar o cupom \"" + (d.palavra || "") + "\".";
+    if (kind === "transporteConsulta") msg = "Olá! Vim pelo Portal BR-367. Vi a ida pra consulta de " + d.de + " para " + d.para + " e quero combinar.";
+    try { pushNotification("Novo interessado", "Interesse em \"" + ad.title + "\"", state.currentParticipant.firstName + " chamou no WhatsApp.", ad.authorId); } catch (e) {}
+    window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  };
+  window.portalSonhoConclude = function (id) {
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad) return;
+    if (!(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId))) {
+      showToast("Só quem publicou ou a administração pode fazer isso.", "error"); return;
+    }
+    var cfg = KINDS[kindOf(ad)];
+    if (!confirm("Marcar \"" + ad.title + "\" como " + cfg.done.toLowerCase() + "?")) return;
+    ad.concludedStatus = cfg.done;
+    if (window.portalAdHistory) portalAdHistory(ad, "Concluído como " + cfg.done);
+    saveState();
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    window.portalRenderSonhoAlto();
+    showToast("Marcado como " + cfg.done.toLowerCase() + ".");
+  };
+
+  /* ---------- Ajudante da cidade: so aprova aviso/foto da cidade dele ---------- */
+  window.portalAdminToggleHelper = function (id) {
+    if (!state.isAdmin) { showToast("Só a administração nomeia ajudante da cidade.", "error"); return; }
+    var p = (state.participants || []).find(function (u) { return u.id === id; });
+    if (!p) return;
+    var nome = ((p.firstName || "") + " " + (p.lastName || "")).trim() || p.commercialName || "esta pessoa";
+    if (p.helperCity) {
+      if (!confirm("Tirar " + nome + " de ajudante de " + p.helperCity + "?")) return;
+      p.helperCity = "";
+    } else {
+      var cidade = prompt("Ajudante de qual cidade? " + nome + " só vai aprovar aviso e foto dessa cidade, sem acesso a dinheiro nem senha.", p.originCity || p.city || state.selectedCity);
+      if (!cidade) return;
+      var cidades = (state.settings && state.settings.cities) || [];
+      var achou = cidades.find(function (c) { return normalizeCity(c) === normalizeCity(cidade); });
+      if (!achou) { showToast("Cidade não encontrada na lista do Portal.", "error"); return; }
+      p.helperCity = achou;
+    }
+    p.updatedAt = Date.now();
+    saveState();
+    if (window.syncParticipantRecord) syncParticipantRecord(p);
+    if (typeof renderAdminCentralModule === "function") renderAdminCentralModule();
+    window.portalRenderSonhoAlto();
+    showToast(p.helperCity ? nome + " agora ajuda em " + p.helperCity + "." : nome + " não é mais ajudante.");
+  };
+  window.portalHelperApprove = function (id, status) {
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad) return;
+    var kind = kindOf(ad) || (window.portalDiaKindOf ? portalDiaKindOf(ad) : "");
+    var permitido = ["aviso", "rua", "concursoFoto", "receitaVovo"].indexOf(kind) >= 0;
+    if (!permitido) { showToast("Ajudante só aprova aviso e foto da cidade dele.", "error"); return; }
+    if (!state.isAdmin && !ehAjudanteDaCidade(ad.city)) {
+      showToast("Você só aprova da sua cidade de ajudante.", "error"); return;
+    }
+    ad.status = status;
+    ad.updatedAt = Date.now();
+    if (window.portalAdHistory) portalAdHistory(ad, status === "aprovado" ? "Aprovado" : "Recusado");
+    saveState();
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    if (window.portalRenderDiaADia) portalRenderDiaADia();
+    window.portalRenderSonhoAlto();
+    showToast(status === "aprovado" ? "Aprovado e no ar." : "Recusado.");
+  };
+  function renderAjudante() {
+    var box = $("sonho-ajudante");
+    if (!box) return;
+    var p = state.currentParticipant;
+    if (!state.isAdmin && !(p && p.helperCity)) { box.innerHTML = ""; return; }
+    var pendentes = (state.ads || []).filter(function (a) {
+      var kind = kindOf(a) || (window.portalDiaKindOf ? portalDiaKindOf(a) : "");
+      return a.status === "pendente" && ["aviso", "rua", "concursoFoto", "receitaVovo"].indexOf(kind) >= 0
+        && (state.isAdmin || normalizeCity(a.city) === normalizeCity(p.helperCity));
+    });
+    box.innerHTML = '<div class="bg-sand-50 border border-sand-200 rounded-3xl p-4 space-y-2">'
+      + '<p class="text-xs font-extrabold text-charcoal-900">🤝 ' + (state.isAdmin
+          ? "Avisos e fotos esperando aprovação"
+          : "Você ajuda em " + esc(p.helperCity) + ": aprova aviso e foto só da sua cidade, sem acesso a dinheiro nem senha.")
+      + " (" + pendentes.length + ")</p>"
+      + (pendentes.length ? pendentes.map(function (a) {
+          return '<div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-sand-200 rounded-2xl p-3">'
+            + '<span class="text-xs"><strong>' + esc(a.title) + "</strong> • " + esc(a.city) + " • " + esc(a.category) + "</span>"
+            + '<span class="flex gap-1.5"><button type="button" onclick="portalHelperApprove(\'' + a.id + '\',\'aprovado\')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Aprovar</button>'
+            + '<button type="button" onclick="portalHelperApprove(\'' + a.id + '\',\'rejeitado\')" class="px-2.5 py-1.5 rounded-lg bg-amber-600 text-white text-[11px] font-bold">Recusar</button></span></div>';
+        }).join("")
+        : '<p class="text-[11px] text-charcoal-800/70">Nada esperando aprovação agora.</p>')
+      + "</div>";
+  }
+
+  /* ---------- Lista ---------- */
+  function detalhes(ad) {
+    var d = ad.sonhoAlto || {}, kind = kindOf(ad), out = [];
+    if (kind === "aguaLuz") {
+      out.push(d.tipo === "agua" ? "Faltou água" : d.tipo === "luz" ? "Faltou luz" : "Faltou água e luz");
+      out.push("Onde: " + d.onde);
+      out.push(d.oficial ? "Aviso da empresa/administração" : "Aviso de morador, não oficial");
+    } else if (kind === "lixo") { out.push("Dias: " + d.dias); out.push("Bairros: " + d.bairros); }
+    else if (kind === "mutirao") {
+      out.push(d.tipo === "limpeza" ? "Limpeza" : d.tipo === "plantio" ? "Plantio" : "Mutirão");
+      out.push("Lugar: " + d.lugar); out.push(fmtData(d.dia) + " às " + d.hora);
+    } else if (kind === "rua") {
+      out.push(d.tipo === "buraco" ? "Buraco na rua" : d.tipo === "lampada" ? "Lâmpada queimada" : "Problema da rua");
+      out.push("Onde: " + d.onde);
+      out.push(ad.status === "aprovado" ? "Encaminhado pela administração, sem promessa de conserto" : "Esperando a administração encaminhar");
+    } else if (kind === "documento") {
+      out.push(d.tipo === "perdi" ? "Perdi" : "Achei"); out.push(d.docTipo);
+      out.push("Onde: " + d.onde); out.push("Quando: " + fmtData(d.quando));
+      out.push("Sem número de documento aqui");
+    } else if (kind === "feiraRoca") out.push(d.validade === hojeSP() ? "Colheita de hoje" : "Vale até " + fmtData(d.validade));
+    else if (kind === "cestaRoca") out.push("Entrega: " + d.diasEntrega);
+    else if (kind === "chegouHoje") out.push("Reserve no WhatsApp", "Vale até " + fmtData(d.validade));
+    else if (kind === "brecho") { if (d.tamanho) out.push("Tamanho: " + d.tamanho); }
+    else if (kind === "veiculo") {
+      out.push(d.tipo === "moto" ? "Moto" : d.tipo === "carro" ? "Carro" : "Bicicleta");
+      if (d.ano) out.push("Ano: " + d.ano);
+      out.push("Placa escondida");
+    } else if (kind === "remedio") out.push("Atende: " + d.onde, "Remédio controlado só com receita, direto na farmácia");
+    else if (kind === "doacaoBebe") out.push({ fralda: "Fralda", leite: "Leite", roupa: "Roupa de bebê", outro: "Item de bebê" }[d.tipo] || "Doação de bebê");
+    else if (kind === "transporteConsulta") {
+      out.push(d.de + " → " + d.para); out.push(fmtData(d.dia) + " às " + d.hora);
+      out.push(d.lugares + " lugar(es) livre(s)"); out.push("Grátis, carona solidária");
+    } else if (kind === "concursoFoto") out.push("Lugar: " + d.lugar, "Regulamento e prêmio ainda vão ser decididos");
+    else if (kind === "receitaVovo") out.push("Mandou: " + d.quemMandou);
+    else if (kind === "empresaMes") out.push("Mês: " + d.mes);
+    else if (kind === "cupom") out.push("Palavra: " + d.palavra, "Desconto: " + d.desconto, "Vale até " + fmtData(d.validade));
+    else if (kind === "aniversarioLoja") out.push("Aniversário: " + d.dataLoja, "Promoção até " + fmtData(d.validade));
+    return out;
+  }
+  function visivel(ad, kind) {
+    var d = ad.sonhoAlto || {};
+    if (ad.paused) return false;
+    if (typeof isAdExpired === "function" && isAdExpired(ad)) return false;
+    var mine = state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId)
+      || ehAjudanteDaCidade(ad.city);
+    if (ad.status !== "aprovado" && !(mine && ad.status === "pendente")) return false;
+    if (ad.concludedStatus && !mine) return false;
+    if (!(window.portalItemInSelectedCity && portalItemInSelectedCity(ad))) return false;
+    if (d.validade && d.validade < hojeSP()) return false;
+    if (d.dia && d.dia < hojeSP()) return false;
+    return true;
+  }
+  function card(ad) {
+    var kind = kindOf(ad), cfg = KINDS[kind], d = ad.sonhoAlto || {};
+    var mine = state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId);
+    var foto = ad.photos && ad.photos[0];
+    var preco = d.preco ? money(d.preco) : (kind === "doacaoBebe" || kind === "transporteConsulta" ? "Grátis" : "");
+    var publicado = ad.createdAt ? new Date(Number(ad.createdAt)).toLocaleDateString("pt-BR") : "";
+    return '<article id="sonho-card-' + ad.id + '" class="bg-white border border-sand-300 rounded-3xl overflow-hidden shadow-sm flex flex-col justify-between">'
+      + "<div>"
+      + (foto ? '<div class="relative h-40 bg-sand-200"><img loading="lazy" decoding="async" src="' + esc(foto) + '" alt="' + esc(ad.title) + '" class="w-full h-full object-cover" />'
+              + '<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-charcoal-900/85 text-white text-[10px] font-bold">' + esc(cfg.badge) + "</span></div>"
+              : '<div class="px-4 pt-4"><span class="px-2.5 py-1 rounded-full bg-charcoal-900 text-white text-[10px] font-bold">' + esc(cfg.badge) + "</span></div>")
+      + '<div class="p-4 space-y-2">'
+      + (preco ? '<p class="font-display font-extrabold text-lg text-terracotta-600">' + esc(preco) + "</p>" : "")
+      + '<h4 class="font-display font-bold text-base text-charcoal-900 break-words leading-snug">' + esc(ad.title) + "</h4>"
+      + (ad.status === "pendente" ? '<p class="text-[11px] font-extrabold text-amber-700">Em análise: só você, a administração e o ajudante da cidade veem por enquanto.</p>' : "")
+      + (ad.concludedStatus ? '<p class="text-[11px] font-extrabold text-red-700">' + esc(ad.concludedStatus.toUpperCase()) + "</p>" : "")
+      + '<p class="text-xs text-charcoal-800/80 break-words leading-relaxed">' + esc(ad.description || "") + "</p>"
+      + '<div class="flex flex-wrap gap-1.5 text-[10px] font-bold">'
+      + detalhes(ad).map(function (x) { return '<span class="px-2 py-0.5 rounded bg-sand-100">' + esc(x) + "</span>"; }).join("")
+      + "</div>"
+      + '<p class="text-[11px] text-charcoal-800/75">📍 ' + esc(ad.city || "") + (d.bairro ? " • " + esc(d.bairro) : "") + "</p>"
+      + '<p class="text-[11px] text-charcoal-800/60">Publicou: ' + esc(ad.authorName || "") + (publicado ? " • " + esc(publicado) : "") + "</p>"
+      + "</div></div>"
+      + '<div class="p-4 pt-0 space-y-3">'
+      + (ad.protectedPhone && !ad.concludedStatus
+          ? '<button type="button" onclick="portalSonhoContact(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"><i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp</button>' : "")
+      + '<div class="flex items-center justify-between gap-2 flex-wrap text-xs pt-1 border-t border-sand-100">'
+      + '<button type="button" onclick="sharePortalAd(\'' + ad.id + '\')" class="font-bold text-charcoal-800 hover:text-terracotta-600"><i class="fa-solid fa-share-nodes mr-1"></i>Compartilhar</button>'
+      + '<button type="button" onclick="reportAdContent(\'' + ad.id + '\')" class="text-[11px] text-red-700 hover:underline font-semibold"><i class="fa-solid fa-flag mr-1"></i>Denunciar publicação</button>'
+      + (mine
+          ? (ad.concludedStatus ? "" : '<button type="button" onclick="portalOpenSonhoForm(\'' + kind + '\',\'' + ad.id + '\')" class="text-[11px] text-charcoal-900 font-bold hover:underline"><i class="fa-solid fa-pen mr-1"></i>Editar</button>')
+          + (ad.concludedStatus ? "" : '<button type="button" onclick="portalSonhoConclude(\'' + ad.id + '\')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>' + esc(cfg.doneBtn) + "</button>")
+          + '<button type="button" onclick="deleteMyAd(\'' + ad.id + '\')" class="text-[11px] text-red-700 font-bold hover:underline"><i class="fa-solid fa-trash mr-1"></i>Apagar publicação</button>'
+          : "")
+      + "</div></div></article>";
+  }
+  var VAZIO = {
+    aguaLuz: "Nenhum aviso de falta de água ou luz em <strong>{cidade}</strong> agora.",
+    lixo: "A coleta de lixo de <strong>{cidade}</strong> ainda não foi cadastrada aqui.",
+    mutirao: "Nenhum mutirão marcado em <strong>{cidade}</strong> agora.",
+    rua: "Nenhum aviso de rua encaminhado em <strong>{cidade}</strong> agora.",
+    documento: "Nenhum documento achado ou perdido em <strong>{cidade}</strong> agora.",
+    feiraRoca: "Ninguém postou colheita de hoje em <strong>{cidade}</strong> ainda.",
+    cestaRoca: "Nenhuma cesta da roça em <strong>{cidade}</strong> agora.",
+    chegouHoje: "Nenhuma loja postou chegou hoje em <strong>{cidade}</strong> agora.",
+    brecho: "Nenhuma peça de brechó em <strong>{cidade}</strong> agora.",
+    veiculo: "Nenhum veículo à venda em <strong>{cidade}</strong> agora.",
+    remedio: "Ninguém ofereceu busca de remédio em <strong>{cidade}</strong> ainda.",
+    doacaoBebe: "Nenhuma doação de bebê em <strong>{cidade}</strong> agora.",
+    transporteConsulta: "Nenhuma ida pra consulta saindo ou chegando em <strong>{cidade}</strong> agora.",
+    concursoFoto: "Nenhuma foto aprovada de <strong>{cidade}</strong> ainda. Mande a sua, foto de lugar sem rosto.",
+    receitaVovo: "Nenhuma receita da vovó aprovada em <strong>{cidade}</strong> ainda.",
+    empresaMes: "A empresa do mês de <strong>{cidade}</strong> ainda não foi escolhida.",
+    cupom: "Nenhum cupom valendo em <strong>{cidade}</strong> agora.",
+    aniversarioLoja: "Nenhum aniversário de loja em <strong>{cidade}</strong> agora."
+  };
+
+  /* ---------- Mapa do Vale + roteiro do turista ---------- */
+  function rotaLink(nome, cidade) {
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(nome + ", " + cidade + ", MG");
+  }
+  function itemRoteiro(nome, detalhe, cidade) {
+    return '<div class="flex flex-wrap items-center justify-between gap-2 bg-sand-50 border border-sand-200 rounded-2xl p-3">'
+      + '<span class="text-xs"><strong>' + esc(nome) + "</strong>"
+      + (detalhe ? '<span class="block text-[11px] text-charcoal-800/70">' + esc(detalhe) + "</span>" : "") + "</span>"
+      + '<a href="' + rotaLink(nome, cidade) + '" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-charcoal-900 text-white text-[11px] font-bold">Traçar rota</a></div>';
+  }
+  function renderRoteiro() {
+    var box = $("sonho-roteiro"), mapa = $("sonho-mapa");
+    if (!box) return;
+    var cidade = state.selectedCity;
+    var comer = (state.foodPlaces || []).filter(function (f) {
+      return f.status === "aprovado" && !f.paused && normalizeCity(f.city) === normalizeCity(cidade);
+    }).slice(0, 6);
+    var dormir = (window.portalCompanyProfiles || []).filter(function (c) {
+      return normalizeCity(c.city || c.originCity) === normalizeCity(cidade)
+        && /turismo|hospedagem|pousada|hotel/i.test((c.category || "") + " " + (c.title || ""));
+    }).slice(0, 6);
+    var passear = (state.events || []).filter(function (e) {
+      return e.status === "aprovado" && !e.paused && normalizeCity(e.city || e.originCity) === normalizeCity(cidade)
+        && (!e.date || String(e.date).slice(0, 10) >= hojeSP());
+    }).slice(0, 6);
+    var lugares = (state.reports || []).filter(function (r) {
+      return r.kind === "lugar" && r.status === "aprovado" && normalizeCity(r.city) === normalizeCity(cidade);
+    }).slice(0, 6);
+    function parte(titulo, itens, vazio) {
+      return '<div class="space-y-2"><h4 class="font-display font-extrabold text-sm text-charcoal-900">' + titulo + " em " + esc(cidade) + "</h4>"
+        + (itens.length ? itens.join("") : '<p class="text-[11px] text-charcoal-800/70">' + vazio + "</p>") + "</div>";
+    }
+    box.innerHTML =
+      parte("🍽️ Onde comer", comer.map(function (f) { return itemRoteiro(f.title, f.category || f.address || "", cidade); }),
+        "Ainda não tem lugar de comer cadastrado aqui. Quem tem restaurante ou lanchonete pode cadastrar grátis na parte Onde Comer.")
+      + parte("🛏️ Onde dormir", dormir.map(function (c) { return itemRoteiro(c.title, c.category || "", cidade); }),
+        "Ainda não tem pousada ou hospedagem cadastrada aqui. Quem recebe turista pode cadastrar grátis em Serviços e Empresas.")
+      + parte("🌄 O que passear", passear.map(function (e) { return itemRoteiro(e.title, (e.date ? fmtData(String(e.date).slice(0, 10)) : "") + (e.place ? " • " + e.place : ""), cidade); })
+          .concat(lugares.map(function (r) { return itemRoteiro(r.placeName || r.title, r.placeText || "", cidade); })),
+        "Ainda não tem festa nem lugar cadastrado aqui. Morador pode mandar foto e texto do lugar na parte da cidade.");
+    if (mapa) {
+      var cidades = ((state.settings && state.settings.cities) || []).slice().sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
+      mapa.innerHTML = '<span class="w-full text-[11px] font-bold text-charcoal-800/70">Mapa do Vale: toque numa cidade pra ver o que tem cadastrado nela.</span>'
+        + cidades.map(function (c) {
+            var n = (state.events || []).filter(function (e) { return e.status === "aprovado" && normalizeCity(e.city || e.originCity) === normalizeCity(c); }).length
+              + (state.foodPlaces || []).filter(function (f) { return f.status === "aprovado" && normalizeCity(f.city) === normalizeCity(c); }).length
+              + (window.portalCompanyProfiles || []).filter(function (x) { return normalizeCity(x.city || x.originCity) === normalizeCity(c); }).length;
+            var atual = normalizeCity(c) === normalizeCity(cidade);
+            return '<button type="button" onclick="portalSonhoIrCidade(\'' + esc(c) + '\')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold '
+              + (atual ? "bg-terracotta-500 text-white" : "bg-white border border-sand-300 text-charcoal-800") + '">'
+              + esc(c.replace(/-MG$/, "")) + (n ? " (" + n + ")" : "") + "</button>";
+          }).join("");
+    }
+  }
+  window.portalSonhoIrCidade = function (cidade) {
+    if (window.changeSelectedCity) changeSelectedCity(cidade);
+    window.portalRenderSonhoAlto();
+    if (window.portalRenderDiaADia) portalRenderDiaADia();
+    var sec = $("sonho-alto");
+    if (sec) sec.scrollIntoView({ behavior: "smooth" });
+  };
+
+  window.portalRenderSonhoAlto = function () {
+    montarSecao(); montarModal();
+    Object.keys(KINDS).forEach(function (kind) {
+      var grid = $("sonho-grid-" + kind);
+      if (!grid) return;
+      var list = (state.ads || []).filter(function (a) { return kindOf(a) === kind && visivel(a, kind); });
+      list.sort(function (a, b) { return Number(b.createdAt || 0) - Number(a.createdAt || 0); });
+      grid.innerHTML = list.length ? list.map(card).join("")
+        : '<div class="col-span-full bg-sand-50 border border-sand-200 rounded-3xl p-6 text-center text-xs text-charcoal-800/75">'
+          + VAZIO[kind].replace("{cidade}", esc(state.selectedCity)) + "</div>";
+    });
+    renderAjudante();
+    renderRoteiro();
+  };
+
+  /* ---------- Avaliacao com estrela, sem xingamento ---------- */
+  window.portalRatings = window.portalRatings || [];
+  function ratingsDaEmpresa(companyId) {
+    return (window.portalRatings || []).filter(function (r) { return r.companyId === companyId && r.stars > 0; });
+  }
+  window.portalRatingHTML = function (rec) {
+    if (!rec) return "";
+    var list = ratingsDaEmpresa(rec.id);
+    var media = list.length ? (list.reduce(function (s, r) { return s + Number(r.stars); }, 0) / list.length) : 0;
+    var me = state.currentParticipant;
+    var minha = me ? list.find(function (r) { return r.userId === me.id; }) : null;
+    var ehMinha = me && rec.participantId === me.id;
+    var comentarios = list.filter(function (r) { return r.comment && r.commentStatus === "aprovado"; });
+    var html = '<div class="border-t border-sand-200 pt-4 space-y-2" data-sonho-rating="' + esc(rec.id) + '">'
+      + '<h4 class="font-display font-extrabold text-sm text-charcoal-900">⭐ Avaliação de quem já foi atendido</h4>'
+      + '<p class="text-xs text-charcoal-800/80">' + (list.length
+          ? "Nota " + media.toFixed(1).replace(".", ",") + " de 5 • " + list.length + (list.length === 1 ? " avaliação" : " avaliações")
+          : "Ainda sem avaliação. Quem já foi atendido pode dar a primeira estrela.") + "</p>"
+      + comentarios.map(function (r) {
+          return '<p class="text-[11px] bg-sand-50 border border-sand-200 rounded-2xl p-2.5">'
+            + "⭐".repeat(Math.max(1, Math.min(5, Number(r.stars)))) + " " + esc(r.comment)
+            + '<span class="block text-charcoal-800/60">— ' + esc(r.userName || "Cliente") + "</span></p>";
+        }).join("");
+    if (ehMinha) {
+      html += '<p class="text-[11px] font-bold text-charcoal-800/70">Você não avalia a sua própria empresa, e funcionário também não.</p>';
+    } else if (!me) {
+      html += '<p class="text-[11px] text-charcoal-800/70">Entre na sua conta pra avaliar com estrela.</p>';
+    } else {
+      html += '<div class="flex flex-wrap items-center gap-1.5">'
+        + [1, 2, 3, 4, 5].map(function (n) {
+            var on = minha && Number(minha.stars) >= n;
+            return '<button type="button" onclick="portalRateCompany(\'' + esc(rec.id) + '\',' + n + ')" aria-label="' + n + ' estrela(s)" class="text-2xl leading-none ' + (on ? "" : "opacity-30") + '">⭐</button>';
+          }).join("")
+        + '<span class="text-[11px] text-charcoal-800/70">' + (minha ? "Sua nota: " + minha.stars + ". Toque pra mudar." : "Toque nas estrelas pra avaliar.") + "</span></div>"
+        + '<div class="flex flex-wrap gap-2"><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="sonho-rating-comment" maxlength="180" placeholder="Comentário curto, sem xingamento (passa por análise)" class="flex-1 min-w-52 px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl text-xs" />'
+        + '<button type="button" onclick="portalRateComment(\'' + esc(rec.id) + '\')" class="px-3 py-2.5 rounded-xl bg-charcoal-900 text-white text-xs font-bold">Enviar comentário</button></div>';
+    }
+    return html + "</div>";
+  };
+  function salvarRating(r) {
+    var i = window.portalRatings.findIndex(function (x) { return x.id === r.id; });
+    if (i >= 0) window.portalRatings[i] = r; else window.portalRatings.push(r);
+    if (typeof supabaseAds === "function")
+      supabaseAds("POST", { id: r.id, data: Object.assign({ _type: "portal_rating" }, r) });
+  }
+  window.portalRateCompany = function (companyId, stars) {
+    var me = state.currentParticipant;
+    if (!me) { showToast("Entre na sua conta pra avaliar.", "error"); if (typeof openParticipantGate === "function") openParticipantGate(); return; }
+    var rec = window.portalFindCompanyProfile ? portalFindCompanyProfile(companyId) : null;
+    if (rec && rec.participantId === me.id) { showToast("Você não avalia a sua própria empresa.", "error"); return; }
+    var id = "rating-" + companyId + "-" + me.id;
+    var old = window.portalRatings.find(function (r) { return r.id === id; }) || {};
+    salvarRating(Object.assign({}, old, {
+      id: id, companyId: companyId, userId: me.id,
+      userName: ((me.firstName || "") + " " + (me.lastName || "")).trim(),
+      stars: stars, comment: old.comment || "", commentStatus: old.commentStatus || "",
+      updatedAt: Date.now()
+    }));
+    showToast("Obrigado pela avaliação!");
+    if (window.portalOpenCompanyProfile) portalOpenCompanyProfile(companyId, true);
+  };
+  window.portalRateComment = function (companyId) {
+    var me = state.currentParticipant;
+    if (!me) { showToast("Entre na sua conta pra comentar.", "error"); return; }
+    var rec = window.portalFindCompanyProfile ? portalFindCompanyProfile(companyId) : null;
+    if (rec && rec.participantId === me.id) { showToast("Você não avalia a sua própria empresa.", "error"); return; }
+    var texto = val("sonho-rating-comment");
+    if (!texto) { showToast("Escreva o comentário primeiro.", "error"); return; }
+    var id = "rating-" + companyId + "-" + me.id;
+    var old = window.portalRatings.find(function (r) { return r.id === id; });
+    if (!old || !old.stars) { showToast("Primeiro toque nas estrelas pra dar a nota.", "error"); return; }
+    salvarRating(Object.assign({}, old, { comment: texto, commentStatus: "pendente", updatedAt: Date.now() }));
+    showToast("Comentário enviado pra análise. Sem xingamento, ele aparece aqui.");
+    if (window.portalOpenCompanyProfile) portalOpenCompanyProfile(companyId, true);
+  };
+  window.portalAdminRatingComment = function (id, status) {
+    if (!state.isAdmin) { showToast("Só a administração aprova comentário.", "error"); return; }
+    var r = window.portalRatings.find(function (x) { return x.id === id; });
+    if (!r) return;
+    salvarRating(Object.assign({}, r, { commentStatus: status, updatedAt: Date.now() }));
+    window.portalRenderSonhoAlto();
+    showToast(status === "aprovado" ? "Comentário aprovado." : "Comentário recusado.");
+  };
+  function loadRatings() {
+    if (typeof supabaseAds !== "function") return;
+    supabaseAds("GET", null, "?select=*&order=created_at.desc&limit=1000").then(function (rows) {
+      (rows || []).forEach(function (row) {
+        var r = row && row.data ? row.data : row;
+        if (r && r._type === "portal_rating" && r.id
+            && !window.portalRatings.some(function (x) { return x.id === r.id; }))
+          window.portalRatings.push(r);
+      });
+    }).catch(function () {});
+  }
+  var prevCompany = window.portalOpenCompanyProfile;
+  if (prevCompany) window.portalOpenCompanyProfile = function (id, keep) {
+    var r = prevCompany(id, keep);
+    var rec = window.portalFindCompanyProfile ? portalFindCompanyProfile(id) : null;
+    var box = $("company-profile-body");
+    if (rec && box && !box.querySelector("[data-sonho-rating]")) {
+      var div = document.createElement("div");
+      div.innerHTML = window.portalRatingHTML(rec);
+      box.appendChild(div.firstChild);
+    }
+    return r;
+  };
+
+  /* ---------- Aviso no celular: escolha por tipo, fila pro WhatsApp ---------- */
+  window.portalSaveAlertTypes = function () {
+    var p = state.currentParticipant;
+    if (!p) return;
+    var tipos = ["oferta", "vaga", "festa"].filter(function (t) {
+      var el = $("sonho-alert-" + t);
+      return el && el.checked;
+    });
+    p.alertTypes = tipos;
+    p.updatedAt = Date.now();
+    saveState();
+    if (window.syncParticipantRecord) syncParticipantRecord(p);
+    if (typeof supabaseAds === "function" && window.portalFollowKey && portalFollowKey()) {
+      supabaseAds("POST", { id: "alert-" + portalFollowKey(), data: {
+        _type: "portal_whatsapp_alert", id: "alert-" + portalFollowKey(),
+        followerKey: portalFollowKey(), city: p.city || state.selectedCity,
+        active: tipos.length > 0, alertTypes: tipos, updatedAt: Date.now() } });
+    }
+    showToast(tipos.length ? "Escolha guardada. O envio automático está em preparação." : "Avisos desligados.");
+  };
+  var prevTab = window.switchParticipantTab;
+  if (typeof prevTab === "function") window.switchParticipantTab = function (tab) {
+    var r = prevTab(tab);
+    var body = $("participant-dashboard-body"), p = state.currentParticipant;
+    if (body && p && (tab === "resumo" || tab === "perfil") && !body.querySelector("[data-sonho-alerts]")) {
+      var tipos = p.alertTypes || [];
+      var div = document.createElement("div");
+      div.setAttribute("data-sonho-alerts", "1");
+      div.className = "p-4 rounded-2xl bg-sand-50 border border-sand-200 space-y-2 mt-4";
+      div.innerHTML = '<p class="font-display font-extrabold text-sm text-charcoal-900">🔔 Aviso no celular da sua cidade</p>'
+        + '<p class="text-[11px] text-charcoal-800/75">Escolha o que você quer receber no WhatsApp. O envio automático está em preparação, sua escolha já fica guardada na fila.</p>'
+        + [["oferta", "Oferta do dia"], ["vaga", "Vaga de emprego nova"], ["festa", "Festa e evento da cidade"]].map(function (t) {
+            return '<label class="flex items-center gap-2.5 cursor-pointer text-xs font-bold">'
+              + '<input autocomplete="off" type="checkbox" id="sonho-alert-' + t[0] + '" ' + (tipos.indexOf(t[0]) >= 0 ? "checked" : "")
+              + ' onchange="portalSaveAlertTypes()" class="w-5 h-5" />' + t[1] + "</label>";
+          }).join("");
+      body.appendChild(div);
+    }
+    return r;
+  };
+
+  /* ---------- Ligacoes com o que ja existe ---------- */
+  var prevEdit = window.editMyAd;
+  if (prevEdit) window.editMyAd = function (id) {
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    var kind = kindOf(ad);
+    if (kind) { window.portalOpenSonhoForm(kind, id); return; }
+    return prevEdit(id);
+  };
+  ["deleteMyAd", "renewMyAd"].forEach(function (nome) {
+    var prev = window[nome];
+    if (!prev) return;
+    window[nome] = function (id) { var r = prev(id); window.portalRenderSonhoAlto(); return r; };
+  });
+  var prevRenderAds = window.renderAdsSection;
+  if (typeof prevRenderAds === "function") window.renderAdsSection = function () {
+    var r = prevRenderAds(); window.portalRenderSonhoAlto(); return r;
+  };
+  var prevChangeCity = window.changeSelectedCity;
+  if (typeof prevChangeCity === "function") window.changeSelectedCity = function (cidade) {
+    var r = prevChangeCity(cidade);
+    try { window.portalRenderSonhoAlto(); } catch (e) {}
+    return r;
+  };
+  try { window.portalRenderSonhoAlto(); } catch (e) {}
+  setTimeout(function () { try { window.portalRenderSonhoAlto(); } catch (e) {} }, 900);
+  loadRatings();
+  setInterval(function () { try { window.portalRenderSonhoAlto(); } catch (e) {} }, 5 * 60 * 1000);
 })();
 </script>
 
