@@ -3766,6 +3766,26 @@ html.portal-dark body header.portal-main-header #portal-weather {
       }
     }
   </style>
+
+  <style id="portal-natal-leve-19-12">
+    /* NATAL-LEVE-19-12: discreto. Sem luzinha piscando, sem
+       neve, sem enfeite nos titulos nem nos cartoes. */
+    html.portal-natal header.portal-main-header::before,
+    html.portal-natal header.portal-main-header::after {
+      content: none !important; background: none !important;
+      animation: none !important;
+    }
+    html.portal-natal main h2 { color: revert !important; }
+    html.portal-natal main section h2::before { content: none !important; }
+    html.portal-natal main section > div { border-image: none !important; }
+    html.portal-natal #portal-natal-neve { display: none !important; }
+    html.portal-natal footer {
+      background: revert !important; border-top: 2px solid #C9A227 !important;
+    }
+    html.portal-natal header.portal-main-header {
+      border-bottom: 2px solid #C9A227 !important;
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
@@ -4170,23 +4190,6 @@ html.portal-dark body header.portal-main-header #portal-weather {
       </div>
     </section>
 
-    <section id="receita-versiculo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
-      <div class="clay-card border border-sand-300 rounded-3xl p-4 sm:p-6 shadow-sm">
-        <img id="receita-dia-foto" class="portal-recipe-photo" alt="Foto da receita do dia" loading="lazy" />
-        <p id="receita-dia-credito" class="text-[10px] text-charcoal-800/60 -mt-1 mb-2"></p>
-        <h2 id="receita-dia-cabecalho" class="font-display font-extrabold text-lg sm:text-xl text-charcoal-900">🍲 Receita do dia</h2><p id="receita-dia-origem" class="text-[11px] font-bold text-terracotta-700 mt-1"></p><!-- RECEITA-CIDADE-19-12 -->
-        <h3 id="receita-dia-titulo" class="font-bold text-terracotta-700 mt-2 text-sm sm:text-base"></h3>
-        <p id="receita-dia-texto" class="text-xs sm:text-sm text-charcoal-800/85 mt-1.5"></p>
-        <!-- RECEITA-ADORO-19-12: Eu adoro / Eu nao gosto -->
-        <div id="receita-dia-voto" class="portal-receita-voto" role="group" aria-label="Você gosta dessa receita?">
-          <span class="portal-receita-voto-pergunta">Você gosta dessa receita?</span>
-          <button type="button" id="receita-voto-adoro" class="portal-receita-voto-btn" aria-pressed="false" onmousedown="event.preventDefault()" onclick="portalVotarReceita('adoro',event)">😍 Eu adoro <small id="receita-voto-adoro-n">0</small></button>
-          <button type="button" id="receita-voto-nao-gosto" class="portal-receita-voto-btn" aria-pressed="false" onmousedown="event.preventDefault()" onclick="portalVotarReceita('nao-gosto',event)">👎 Eu não gosto <small id="receita-voto-nao-gosto-n">0</small></button>
-        </div>
-        <div id="receitas-comunidade" class="hidden"></div>
-      </div>
-    </section>
-
     <!-- ==================== STORIES FUNCIONAIS EM TELA CHEIA ==================== -->
     <section id="stories-bar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-3">
       <div class="bg-white rounded-3xl border border-sand-300 p-4 sm:p-5 shadow-sm">
@@ -4219,6 +4222,24 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <div id="dia-grid-aviso" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
     </section>
+
+    <section id="receita-versiculo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+      <div class="clay-card border border-sand-300 rounded-3xl p-4 sm:p-6 shadow-sm">
+        <img id="receita-dia-foto" class="portal-recipe-photo" alt="Foto da receita do dia" loading="lazy" />
+        <p id="receita-dia-credito" class="text-[10px] text-charcoal-800/60 -mt-1 mb-2"></p>
+        <h2 id="receita-dia-cabecalho" class="font-display font-extrabold text-lg sm:text-xl text-charcoal-900">🍲 Receita do dia</h2><p id="receita-dia-origem" class="text-[11px] font-bold text-terracotta-700 mt-1"></p><!-- RECEITA-CIDADE-19-12 -->
+        <h3 id="receita-dia-titulo" class="font-bold text-terracotta-700 mt-2 text-sm sm:text-base"></h3>
+        <p id="receita-dia-texto" class="text-xs sm:text-sm text-charcoal-800/85 mt-1.5"></p>
+        <!-- RECEITA-ADORO-19-12: Eu adoro / Eu nao gosto -->
+        <div id="receita-dia-voto" class="portal-receita-voto" role="group" aria-label="Você gosta dessa receita?">
+          <span class="portal-receita-voto-pergunta">Você gosta dessa receita?</span>
+          <button type="button" id="receita-voto-adoro" class="portal-receita-voto-btn" aria-pressed="false" onmousedown="event.preventDefault()" onclick="portalVotarReceita('adoro',event)">😍 Eu adoro <small id="receita-voto-adoro-n">0</small></button>
+          <button type="button" id="receita-voto-nao-gosto" class="portal-receita-voto-btn" aria-pressed="false" onmousedown="event.preventDefault()" onclick="portalVotarReceita('nao-gosto',event)">👎 Eu não gosto <small id="receita-voto-nao-gosto-n">0</small></button>
+        </div>
+        <div id="receitas-comunidade" class="hidden"></div>
+      </div>
+    </section>
+
 
     <!-- ==================== CARTÃO DA CIDADE: MONUMENTO HISTÓRICO + CÓDIGO POSTAL (CEP) ==================== -->
     <!-- IGREJA-MATRIZ-DESTAQUE-16-12: cartao da cidade/igreja em destaque,
@@ -7662,7 +7683,13 @@ function applyPortalFollowers(rows) {
     if (!prev || (d.updatedAt || 0) >= (prev.updatedAt || 0)) alerts.set(key, d);
   });
   const myAlert = alerts.get(window.portalFollowKey());
-  if (myAlert) localStorage.setItem("PORTAL_BR367_WHATSAPP_ALERT", myAlert.active ? "1" : "0");
+  /* SININHO-FICA-19-12: so aplica o registro do servidor se
+     ele for mais novo que a escolha guardada neste aparelho;
+     registro velho/inativo nao volta o sininho pro silencioso. */
+  if (myAlert && Number(myAlert.updatedAt || 0) >= Number(localStorage.getItem("PORTAL_BR367_WHATSAPP_ALERT_AT") || 0)) {
+    localStorage.setItem("PORTAL_BR367_WHATSAPP_ALERT", myAlert.active ? "1" : "0");
+    localStorage.setItem("PORTAL_BR367_WHATSAPP_ALERT_AT", String(Number(myAlert.updatedAt || 0)));
+  }
   window.portalFollowersByCity = by;
   window.portalFollowersTotal = total;
   window.updatePortalTopFollowers();
@@ -23897,56 +23924,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   else iniciar();
 })();
 </script>
-
-
-
-  <style id="portal-natal-reforcado-19-12">
-    /* NATAL-REFORCADO-19-12: Adellia pediu mais natalino.
-       Guirlanda de luzinhas no topo e no rodape, enfeite nos
-       titulos, cartoes com filete verde/vermelho/dourado e
-       neve um pouco maior. Tudo leve, sem cobrir conteudo,
-       sem travar toque; botao Tirar Natal continua tirando. */
-    html.portal-natal header.portal-main-header::before {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 0;
-      height: 14px; pointer-events: none; z-index: 6;
-      background-image:
-        radial-gradient(circle at 10px 7px,#FFD166 3.5px,transparent 4.5px),
-        radial-gradient(circle at 34px 7px,#EF476F 3.5px,transparent 4.5px),
-        radial-gradient(circle at 58px 7px,#06D6A0 3.5px,transparent 4.5px),
-        radial-gradient(circle at 82px 7px,#FFF3B0 3.5px,transparent 4.5px),
-        linear-gradient(180deg,transparent 0 9px,rgba(20,83,45,.85) 9px 14px);
-      background-size: 96px 14px; background-repeat: repeat-x;
-      animation: portalNatalPisca 1.4s ease-in-out infinite alternate;
-    }
-    html.portal-natal main section h2::before {
-      content: "🎄 "; font-size: .82em;
-    }
-    html.portal-natal main section > div {
-      border-top: 4px solid transparent !important;
-      border-image: linear-gradient(90deg,#14532D,#C9A227,#B91C1C,#C9A227,#14532D) 1 !important;
-    }
-    html.portal-natal #portal-mini-bar {
-      background: linear-gradient(90deg,#0B3D24,#14532D 55%,#7F1D1D 135%) !important;
-      color: #FFF7EA !important;
-      border-bottom: 3px solid #C9A227 !important;
-    }
-    html.portal-natal #portal-mini-bar .portal-mini-city { color: #FFE9A8 !important; }
-    html.portal-natal footer {
-      border-top: 4px solid #C9A227 !important;
-      background-image:
-        radial-gradient(circle at 12px 10px,#FFD166 3px,transparent 4px),
-        radial-gradient(circle at 36px 10px,#EF476F 3px,transparent 4px),
-        radial-gradient(circle at 60px 10px,#06D6A0 3px,transparent 4px),
-        radial-gradient(circle at 84px 10px,#FFF3B0 3px,transparent 4px),
-        linear-gradient(180deg,#14532D,#0B3D24) !important;
-      background-size: 96px 20px,96px 20px,96px 20px,96px 20px,100% 100% !important;
-      background-repeat: repeat-x,repeat-x,repeat-x,repeat-x,no-repeat !important;
-    }
-    html.portal-natal .portal-natal-msg { font-size: 1.02em; letter-spacing: .01em; }
-    @media (prefers-reduced-motion: reduce) {
-      html.portal-natal header.portal-main-header::before { animation: none !important; }
-    }
-  </style>
+  <!-- NATAL-LEVE-19-12: reforco natalino removido -->
 <script>
 /* NATAL-19-12 + NATAL-REFORCADO-19-12: tema de Natal no
    site todo, com botao pra tirar. Neve leve (36 floquinhos
@@ -23965,7 +23943,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     var caixa = document.createElement("div");
     caixa.id = "portal-natal-neve";
     caixa.setAttribute("aria-hidden", "true");
-    for (var i = 0; i < 36; i++) {
+    for (var i = 0; i < 0; i++) { /* NATAL-LEVE-19-12 sem neve */
       var f = document.createElement("span");
       f.textContent = i % 5 === 4 ? "✦" : "❄";
       f.style.left = ((i * 41) % 100) + "vw";
@@ -24679,6 +24657,337 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
         return r;
       };
     }
+  })();
+  </script>
+
+
+  <script>
+  /* SININHO-FICA-19-12
+     Sininho marcado fica marcado depois de atualizar, fechar
+     e abrir, e sincroniza com a conta. Desmarcar tambem fica.
+     Copia por conta com data no aparelho + envio em fila pro
+     servidor + o mais novo vence na abertura. Vale pra conta
+     comum e pra CEO/Equipe (que nao sincroniza pelo cadastro,
+     entao o registro de alerta carrega o sininho dela). */
+  (function () {
+    if (window.__portalSininhoFica) return;
+    window.__portalSininhoFica = true;
+    var PREFIXO = "PORTAL_BR367_SININHO_";
+    var ultimaData = 0;
+    var fila = Promise.resolve();
+
+    function pessoa() {
+      return (typeof state !== "undefined") ? state.currentParticipant : null;
+    }
+    function agora() {
+      var n = Date.now();
+      if (n <= ultimaData) n = ultimaData + 1;
+      ultimaData = n;
+      return n;
+    }
+    function clonar(x) {
+      try { return JSON.parse(JSON.stringify(x || [])); } catch (e) { return []; }
+    }
+    function algumSino(p) {
+      return !!(p && Array.isArray(p.notificationFollows)
+        && p.notificationFollows.some(function (f) { return f && f.bell === true; }));
+    }
+    function lerCopia(id) {
+      if (!id) return null;
+      try {
+        var c = JSON.parse(localStorage.getItem(PREFIXO + id) || "null");
+        return (c && c.accountId === id) ? c : null;
+      } catch (e) { return null; }
+    }
+    function escreverCopia(copia) {
+      try {
+        localStorage.setItem(PREFIXO + copia.accountId, JSON.stringify(copia));
+        localStorage.setItem("PORTAL_BR367_WHATSAPP_ALERT", copia.ativo ? "1" : "0");
+        localStorage.setItem("PORTAL_BR367_WHATSAPP_ALERT_AT", String(copia.updatedAt || 0));
+        localStorage.setItem("PORTAL_BR367_WHATSAPP_ALERT_ACCOUNT", copia.accountId);
+      } catch (e) {}
+      if (copia.updatedAt > ultimaData) ultimaData = copia.updatedAt;
+    }
+    function fotoDaEscolha(p, data) {
+      return {
+        accountId: p.id,
+        notificationFollows: clonar(p.notificationFollows || []),
+        alertTypes: clonar(p.alertTypes || []),
+        ativo: algumSino(p)
+          || localStorage.getItem("PORTAL_BR367_WHATSAPP_ALERT") === "1"
+            && localStorage.getItem("PORTAL_BR367_WHATSAPP_ALERT_ACCOUNT") === p.id,
+        seguindoPortal: localStorage.getItem("PORTAL_BR367_FOLLOWING") === "1",
+        updatedAt: data
+      };
+    }
+    var supabaseOriginal = (typeof supabaseAds === "function") ? supabaseAds : null;
+    function enviar(copia) {
+      if (!supabaseOriginal || !copia) return fila;
+      var registro = {
+        id: "alert-conta-" + copia.accountId,
+        data: {
+          _type: "portal_whatsapp_alert",
+          id: "alert-conta-" + copia.accountId,
+          followerKey: "conta-" + copia.accountId,
+          city: (pessoa() && pessoa().city)
+            || (typeof state !== "undefined" ? state.selectedCity : ""),
+          active: !!copia.ativo,
+          alertTypes: copia.alertTypes,
+          notificationFollows: copia.notificationFollows,
+          updatedAt: copia.updatedAt
+        }
+      };
+      /* Fila: um envio de cada vez, na ordem. O envio velho
+         (desmarcado) nunca chega depois do novo (marcado). */
+      fila = fila.then(function () {
+        return supabaseOriginal("POST", registro);
+      }).catch(function () {});
+      return fila;
+    }
+    /* Grava a escolha de agora na copia da conta e manda pro
+       servidor. Chamado depois de marcar/desmarcar qualquer
+       sininho, tipo de aviso ou seguir. */
+    window.portalSininhoGuardar = function () {
+      var p = pessoa(); if (!p) return null;
+      var copia = fotoDaEscolha(p, agora());
+      escreverCopia(copia);
+      enviar(copia);
+      if (window.renderWhatsAppAlertButton) {
+        try { renderWhatsAppAlertButton(); } catch (e) {}
+      }
+      return copia;
+    };
+    function aplicarCopia(copia) {
+      var p = pessoa();
+      if (!p || !copia || copia.accountId !== p.id) return false;
+      p.notificationFollows = clonar(copia.notificationFollows || []);
+      if (Array.isArray(copia.alertTypes)) p.alertTypes = clonar(copia.alertTypes);
+      p.whatsappOptIn = !!copia.ativo;
+      if (copia.updatedAt > Number(p.updatedAt || 0)) p.updatedAt = copia.updatedAt;
+      escreverCopia(copia);
+      if (typeof saveState === "function") saveState();
+      if (window.syncParticipantRecord) {
+        try { syncParticipantRecord(p); } catch (e) {}
+      }
+      if (window.renderWhatsAppAlertButton) {
+        try { renderWhatsAppAlertButton(); } catch (e) {}
+      }
+      if (window.portalRenderEscolhaNotificacao) {
+        try { portalRenderEscolhaNotificacao(); } catch (e) {}
+      }
+      return true;
+    }
+    /* Restaura a copia da conta ao abrir/atualizar. So nao
+       restaura se o cadastro da conta for mais novo que a
+       copia (marcou/desmarcou em outro aparelho e entrou de
+       novo): nesse caso quem manda e o servidor, na mescla. */
+    window.portalSininhoRestaurar = function () {
+      var p = pessoa(); if (!p) return false;
+      var copia = lerCopia(p.id);
+      if (!copia) return false;
+      if (Number(copia.updatedAt || 0) < Number(p.updatedAt || 0)
+          && Array.isArray(p.notificationFollows)) return false;
+      return aplicarCopia(copia);
+    };
+    /* Mescla com o registro do servidor: o mais novo vence.
+       Copia do aparelho mais nova: restaura e reenvia.
+       Servidor mais novo: aplica aqui (inclusive CEO). */
+    window.portalSininhoMesclar = function (linhas) {
+      var p = pessoa(); if (!p || !Array.isArray(linhas)) return;
+      var remoto = null;
+      linhas.forEach(function (r) {
+        var d = (r && r.data && typeof r.data === "object") ? r.data : r;
+        if (!d || d._type !== "portal_whatsapp_alert") return;
+        var chave = d.followerKey || String(d.id || "").replace(/^alert-/, "");
+        if (chave !== "conta-" + p.id) return;
+        if (!remoto || Number(d.updatedAt || 0) >= Number(remoto.updatedAt || 0))
+          remoto = d;
+      });
+      var copia = lerCopia(p.id);
+      if (remoto && Number(remoto.updatedAt || 0) > Number(copia && copia.updatedAt || 0)) {
+        aplicarCopia({
+          accountId: p.id,
+          notificationFollows: Array.isArray(remoto.notificationFollows)
+            ? remoto.notificationFollows : clonar(p.notificationFollows || []),
+          alertTypes: Array.isArray(remoto.alertTypes)
+            ? remoto.alertTypes : clonar(p.alertTypes || []),
+          ativo: !!remoto.active,
+          seguindoPortal: localStorage.getItem("PORTAL_BR367_FOLLOWING") === "1",
+          updatedAt: Number(remoto.updatedAt || 0)
+        });
+      } else if (copia) {
+        aplicarCopia(copia);
+        if (!remoto || Number(copia.updatedAt || 0) > Number(remoto.updatedAt || 0))
+          enviar(copia); /* servidor atrasado: manda a escolha nova */
+      }
+    };
+
+    /* Todo envio do registro de alerta (topo, tipos, escolha)
+       passa pela fila com a escolha mais nova e data
+       crescente, carregando o sininho da conta junto. */
+    if (supabaseOriginal && !window.__portalSininhoSupabase) {
+      window.__portalSininhoSupabase = true;
+      window.supabaseAds = function (method, body, query) {
+        var ehAlerta = method === "POST" && body && body.data
+          && body.data._type === "portal_whatsapp_alert";
+        if (ehAlerta) {
+          var p = pessoa();
+          if (p && String(body.id || "") === "alert-conta-" + p.id) {
+            var copia = fotoDaEscolha(p, agora());
+            /* Desligar de verdade (sem nenhum sininho) continua
+               desligado; com sininho marcado, ativo fica ligado. */
+            copia.ativo = algumSino(p) || !!body.data.active;
+            if (!algumSino(p) && body.data.active === false) copia.ativo = false;
+            escreverCopia(copia);
+            body = {
+              id: body.id,
+              data: Object.assign({}, body.data, {
+                active: copia.ativo,
+                alertTypes: copia.alertTypes,
+                notificationFollows: copia.notificationFollows,
+                updatedAt: copia.updatedAt
+              })
+            };
+          }
+          var envio = fila.then(function () {
+            return supabaseOriginal(method, body, query);
+          }).catch(function () { return null; });
+          fila = envio;
+          return envio;
+        }
+        var resposta = supabaseOriginal(method, body, query);
+        if (method === "GET" && resposta && resposta.then) {
+          resposta.then(function (linhas) {
+            /* Depois que a pagina aplica o que veio do servidor,
+               a mescla garante que o mais novo e que fica. */
+            setTimeout(function () {
+              try { window.portalSininhoMesclar(linhas); } catch (e) {}
+            }, 120);
+          }).catch(function () {});
+        }
+        return resposta;
+      };
+    }
+
+    /* Marcar/desmarcar em qualquer lugar grava a copia. */
+    ["portalToggleFollowBell", "portalUnfollowBell",
+     "portalDesmarcarTodasNotificacoes", "portalSalvarEscopoNotificacao",
+     "portalSaveAlertTypes", "toggleFollowPortal"].forEach(function (nome) {
+      var original = window[nome];
+      if (typeof original !== "function") return;
+      window[nome] = function () {
+        var r = original.apply(this, arguments);
+        try { window.portalSininhoGuardar(); } catch (e) {}
+        return r;
+      };
+    });
+
+    /* Sininho do topo: desligar desmarca os sininhos junto
+       (silencioso de verdade, e fica); ligar pelo modal marca
+       a cidade tambem, pra Minha Conta mostrar o mesmo. */
+    var topoOriginal = window.toggleWhatsAppAlert;
+    if (typeof topoOriginal === "function") {
+      window.toggleWhatsAppAlert = function () {
+        var p = pessoa();
+        if (p && algumSino(p)
+            && localStorage.getItem("PORTAL_BR367_WHATSAPP_ALERT") !== "1") {
+          p.notificationFollows.forEach(function (f) { if (f) f.bell = false; });
+          p.whatsappOptIn = false;
+          try { localStorage.setItem("PORTAL_BR367_WHATSAPP_ALERT", "0"); } catch (e) {}
+          if (typeof saveState === "function") saveState();
+          window.portalSininhoGuardar();
+          if (window.portalRenderEscolhaNotificacao) {
+            try { portalRenderEscolhaNotificacao(); } catch (e) {}
+          }
+          showToast("Aviso no WhatsApp desligado.");
+          return;
+        }
+        var antes = localStorage.getItem("PORTAL_BR367_WHATSAPP_ALERT") === "1";
+        var r = topoOriginal.apply(this, arguments);
+        var depois = localStorage.getItem("PORTAL_BR367_WHATSAPP_ALERT") === "1";
+        if (p && antes && !depois) {
+          (p.notificationFollows || []).forEach(function (f) { if (f) f.bell = false; });
+          p.whatsappOptIn = false;
+          if (typeof saveState === "function") saveState();
+          if (window.portalRenderEscolhaNotificacao) {
+            try { portalRenderEscolhaNotificacao(); } catch (e) {}
+          }
+        }
+        try { window.portalSininhoGuardar(); } catch (e) {}
+        return r;
+      };
+    }
+    var confirmarOriginal = window.confirmWhatsAppAlert;
+    if (typeof confirmarOriginal === "function") {
+      window.confirmWhatsAppAlert = function () {
+        var r = confirmarOriginal.apply(this, arguments);
+        var p = pessoa();
+        if (p && localStorage.getItem("PORTAL_BR367_WHATSAPP_ALERT") === "1"
+            && !algumSino(p)) {
+          var cidade = p.city || (typeof state !== "undefined" ? state.selectedCity : "");
+          p.notificationFollows = Array.isArray(p.notificationFollows)
+            ? p.notificationFollows : [];
+          var existe = p.notificationFollows.find(function (f) {
+            return f && f.kind === "cidade" && f.id === cidade;
+          });
+          if (existe) existe.bell = true;
+          else p.notificationFollows.push({
+            kind: "cidade", id: cidade, name: cidade,
+            bell: true, since: Date.now()
+          });
+          if (typeof saveState === "function") saveState();
+          if (window.portalRenderEscolhaNotificacao) {
+            try { portalRenderEscolhaNotificacao(); } catch (e) {}
+          }
+        }
+        try { window.portalSininhoGuardar(); } catch (e) {}
+        return r;
+      };
+    }
+
+    /* Topo mostra a escolha guardada da conta, nao um valor
+       solto que outra conta ou registro velho deixou. */
+    var renderOriginal = window.renderWhatsAppAlertButton;
+    if (typeof renderOriginal === "function") {
+      window.renderWhatsAppAlertButton = function () {
+        var r = renderOriginal.apply(this, arguments);
+        var btn = document.getElementById("whatsapp-alert-btn");
+        var p = pessoa();
+        if (btn && p) {
+          var copia = lerCopia(p.id);
+          var ativo = algumSino(p) || !!(copia && copia.ativo);
+          btn.textContent = ativo ? "🔔" : "🔕";
+          btn.classList.toggle("is-active", ativo);
+          btn.setAttribute("aria-pressed", ativo ? "true" : "false");
+        }
+        return r;
+      };
+    }
+
+    /* Ao abrir/atualizar: restaura ja, e confere de novo nos
+       primeiros segundos (login troca a copia da conta e o
+       servidor responde depois). Sem loop: so reaplica se a
+       copia for a escolha mais nova conhecida. */
+    try { window.portalSininhoRestaurar(); } catch (e) {}
+    var conferencias = 0;
+    var relogio = setInterval(function () {
+      conferencias++;
+      try {
+        var p = pessoa();
+        if (p) {
+          var copia = lerCopia(p.id);
+          if (copia && Number(copia.updatedAt || 0) >= Number(p.updatedAt || 0)) {
+            var esperado = algumSino(p) || copia.ativo;
+            var noTopo = localStorage.getItem("PORTAL_BR367_WHATSAPP_ALERT") === "1";
+            if (esperado !== noTopo
+                || JSON.stringify(p.notificationFollows || [])
+                   !== JSON.stringify(copia.notificationFollows || []))
+              aplicarCopia(copia);
+          }
+        }
+      } catch (e) {}
+      if (conferencias >= 20) clearInterval(relogio);
+    }, 1000);
   })();
   </script>
 
