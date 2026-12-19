@@ -6731,7 +6731,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <p id="story-viewer-caption" class="text-xs font-medium"></p>
         <div id="story-reaction-bar" class="flex items-center gap-1.5 flex-wrap"></div>
         <div class="grid grid-cols-2 gap-2 portal-order-buttons">
-          <button type="button" onclick="portalOrderStory('pedido')" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold"><i class="fa-brands fa-whatsapp"></i><span>Fazer pedido</span></button>
+          <button type="button" onclick="portalOrderStory('pedido')" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold"><i class="fa-brands fa-whatsapp"></i><span>Fazer pedido no WhatsApp</span></button>
           <button type="button" onclick="portalOrderStory('disponivel')" class="rounded-xl bg-white/15 border border-white/40 text-white text-xs font-extrabold"><span>Esse item está disponível?</span></button>
         </div>
         <div class="flex items-center justify-between text-xs">
@@ -9225,6 +9225,7 @@ function renderEventsSection() {
             <div class="flex flex-wrap gap-1.5 pt-1">
               <button type="button" onclick="openEventDetail('${ev.id}')" class="portal-event-btn px-3 py-2 rounded-lg bg-terracotta-500 text-white text-[11px] font-bold">Ver evento</button>
               <button type="button" onclick="shareEventWhatsApp('${ev.id}')" class="portal-event-btn px-3 py-2 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Compartilhar no WhatsApp</button>
+              ${ev.showContact && (ev.organizerWhatsapp || ev.protectedPhone) ? `<a href="https://wa.me/${String(ev.organizerWhatsapp || ev.protectedPhone).replace(/\D/g, "").replace(/^(?!55)/, "55")}" target="_blank" rel="noopener" class="portal-event-btn px-3 py-2 rounded-lg bg-emerald-700 text-white text-[11px] font-bold">Falar com o organizador no WhatsApp</a>` : ""}
               ${ev.ticketLink ? `<a href="${escapeHTML(ev.ticketLink)}" target="_blank" rel="noopener" class="portal-event-btn px-3 py-2 rounded-lg bg-charcoal-900 text-white text-[11px] font-bold">${ev.needsRegistration ? "Fazer inscrição" : "Comprar ingresso"}</a>` : ""}
               ${ev.mapsLink ? `<a href="${escapeHTML(ev.mapsLink)}" target="_blank" rel="noopener" class="portal-event-btn px-3 py-2 rounded-lg bg-sand-100 border border-sand-300 text-[11px] font-bold">📍 Abrir no mapa</a>` : ""}
             </div>
@@ -10222,7 +10223,7 @@ function renderAdsSection() {
             <div class="p-4 pt-0 space-y-3" onclick="event.stopPropagation()">
               ${ad.concludedStatus ? `<p class="w-full py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-extrabold text-center">${isJobAd ? (ad.category === "Procuro emprego" ? "Já conseguiu — sem contato" : "Vaga preenchida — sem contato") : "Vendido — não está mais disponível"}</p>` /* PRAZOS-19-12 vendido sem contato */ : isJobAd ? `<button type="button" onclick="initiateProtectedAdvertiserContact('${ad.id}')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"><i class="fa-brands fa-whatsapp"></i> ${ad.category === "Procuro emprego" ? "Chamar no WhatsApp" : "Enviar currículo no WhatsApp"}</button>` : `<div class="grid grid-cols-2 gap-2 portal-order-buttons">
                 <button type="button" onclick="portalOrderAd('${ad.id}','pedido')" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">
-                  <i class="fa-brands fa-whatsapp"></i><span>Fazer pedido</span>
+                  <i class="fa-brands fa-whatsapp"></i><span>Fazer pedido no WhatsApp</span>
                 </button>
                 <button type="button" onclick="portalOrderAd('${ad.id}','disponivel')" class="rounded-xl bg-white border-2 border-emerald-600 text-emerald-700 text-xs font-extrabold transition"><span>Esse item está disponível?</span></button>
               </div>`}
@@ -17778,7 +17779,7 @@ window.addEventListener("DOMContentLoaded", () => {
             + '<div class="p-4 pt-0 space-y-3">'
             + (ad.concludedStatus === "Alugado"
                 ? '<p class="w-full py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-extrabold text-center">ALUGADO — não está mais disponível</p>' /* PRAZOS-19-12 */
-                : '<button type="button" onclick="portalRentalContact(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"><i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp</button>')
+                : (r.showContact ? '<button type="button" onclick="portalRentalContact(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"><i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp</button>' : '<p class="w-full py-2.5 rounded-xl bg-sand-100 border border-sand-300 text-charcoal-800 text-xs font-extrabold text-center">Responsável não autorizou mostrar o WhatsApp</p>'))
             + '<div class="flex items-center justify-between gap-2 flex-wrap text-xs pt-1 border-t border-sand-100">'
             + '<button type="button" onclick="sharePortalAd(\'' + ad.id + '\')" class="font-bold text-charcoal-800 hover:text-terracotta-600"><i class="fa-solid fa-share-nodes mr-1"></i>Compartilhar</button>'
             + '<button type="button" onclick="reportAdContent(\'' + ad.id + '\')" class="text-[11px] text-red-700 hover:underline font-semibold"><i class="fa-solid fa-flag mr-1"></i>Denunciar publicação</button>'
@@ -20089,11 +20090,6 @@ window.addEventListener("DOMContentLoaded", () => {
    comercios e selo sem preco inventado. */
 (function () {
   var KINDS = {
-    precoJusto: { cat: "Preço justo da cidade", badge: "🏷️ Preço justo", grupo: "comprar", pendente: true,
-      titulo: "Mostrar quanto você pagou", botao: "Mostrar preço que paguei", done: "Encerrado", doneBtn: "Encerrar",
-      nota: "Morador mostra quanto pagou, com loja e dia. Passa por análise pra não virar briga nem propaganda escondida.",
-      fields: [["produto", "Produto ou serviço *", "text"], ["preco", "Quanto pagou (R$) *", "number"],
-               ["loja", "Onde comprou? (loja ou lugar) *", "text"], ["quando", "Quando comprou? *", "date"]] },
     achadosFeira: { cat: "Achados da feira", badge: "🧺 Achado da feira", grupo: "comprar",
       titulo: "Postar achado da feira", botao: "Postar achado da feira", done: "Acabou", doneBtn: "Marcar que acabou",
       nota: "Sobrou da feira e vai vender barato no fim do dia. Vale só hoje; amanhã sai sozinho.",
@@ -20110,7 +20106,7 @@ window.addEventListener("DOMContentLoaded", () => {
       fields: [["dia", "Data do aniversário da cidade *", "date"]] },
     quemFaz: { cat: "Quem faz por você", badge: "🙋 Quem faz por você", grupo: "servicos", pendente: true,
       titulo: "Pedir uma tarefa", botao: "Pedir uma tarefa", done: "Feito", doneBtn: "Marcar feito",
-      nota: "Você pede, pessoa perto aceita e combina no WhatsApp. Passa por análise. Confira quem é antes de combinar.",
+      nota: "Você pede uma tarefa — buscar remédio, ficar na fila, entregar encomenda — e pessoa perto aceita e combina no WhatsApp. Passa por análise. Confira quem é antes de combinar.",
       fields: [["tarefa", "Qual tarefa? *", "text"], ["quando", "Quando precisa? *", "date"],
                ["valor", "Quanto paga (R$, se tiver)", "number"]] },
     fotoAntigaHoje: { cat: "Foto antiga e foto de hoje", badge: "🖼️ Antes e hoje", grupo: "conheca", pendente: true, fotoObrigatoria: true, segundaFoto: true, zapOpt: true,
@@ -20357,7 +20353,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- Organizacao: poucos grupos, cada coisa num lugar ---------- */
   var GRUPOS = [
-    ["comprar", "🛍️ Comprar e vender", "Anúncio, oferta, aluguel, brechó, doação e preço da cidade."],
+    ["comprar", "🛍️ Comprar e vender", "Anúncio, oferta, aluguel, brechó e doação."],
     ["comer", "🍽️ Comer e sair", "Onde comer, receita do dia e receita com voz."],
     ["servicos", "🛠️ Serviços e empresas", "Empresa, prestador, táxi, socorro e quem faz por você."],
     ["emprego", "💼 Emprego", "Vaga grátis. Currículo só direto no WhatsApp da empresa."],
@@ -20880,7 +20876,7 @@ window.addEventListener("DOMContentLoaded", () => {
       expiresAt = fimDoDia(d.validade);
     }
     if (d.dia && kind !== "aniversarioCidade") {
-      if (d.dia < hojeSP() && kind !== "precoJusto") { showToast("O dia já passou.", "error"); return; }
+      if (d.dia < hojeSP()) { showToast("O dia já passou.", "error"); return; }
       expiresAt = fimDoDia(d.dia);
     }
     if (kind === "caravana") {
@@ -21080,8 +21076,7 @@ window.addEventListener("DOMContentLoaded", () => {
   /* ---------- Lista ---------- */
   function detalhes(ad) {
     var d = ad.bocaAberta || {}, kind = kindOf(ad), out = [];
-    if (kind === "precoJusto") out.push(d.produto, "Loja: " + d.loja, "Comprou em " + fmtData(d.quando));
-    else if (kind === "achadosFeira") out.push("Só hoje", "Retira: " + d.onde);
+    if (kind === "achadosFeira") out.push("Só hoje", "Retira: " + d.onde);
     else if (kind === "caravana") {
       out.push(d.de + " → " + d.para, fmtData(d.dia) + " às " + d.hora);
       out.push((d.passageiros || []).length + " de " + d.lugares + " lugar(es) na lista");
@@ -21197,7 +21192,6 @@ window.addEventListener("DOMContentLoaded", () => {
       + "</div></div></article>";
   }
   var VAZIO = {
-    precoJusto: "Ninguém mostrou preço pago em <strong>{cidade}</strong> ainda.",
     achadosFeira: "Nenhum achado da feira hoje em <strong>{cidade}</strong>.",
     caravana: "Nenhuma caravana saindo ou chegando em <strong>{cidade}</strong> agora.",
     aniversarioCidade: "O aniversário de <strong>{cidade}</strong> ainda não foi cadastrado com data confirmada.",
@@ -27605,6 +27599,357 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     } catch (e) {}
   })();
   </script>
+
+<script>
+/* EXPLICA-TUDO-19-12: cada secao/categoria com uma linha simples
+   do que e e pra que serve (pedido da Adellia: "especifica tudo,
+   porque tem gente que nao sabe essas coisas"). Nao duplica onde
+   ja tem descricao, nao repete o titulo. */
+(function () {
+  var EXPLICA = {
+    "versiculo do dia": "Uma palavra da Bíblia pra começar o dia bem. Muda todo dia.",
+    "stories ao vivo": "Foto e aviso rápido de quem você segue. Some em 24 horas.",
+    "stories": "Foto e aviso rápido de quem você segue. Some em 24 horas.",
+    "quadro de avisos": "Aviso importante da cidade, publicado só pela Adellia. Aqui você só lê.",
+    "receita do dia": "Uma receita pra fazer hoje, com ingredientes e modo de fazer.",
+    "receitas da comunidade": "Receita mandada por morador da cidade, com o nome de quem mandou.",
+    "conheca": "Lugar, igreja e história da cidade pra você conhecer e visitar.",
+    "artesanato de barro": "Peça feita à mão por artesão do Vale. Toque pra ver e comprar de quem faz.",
+    "me indique uma serie": "Morador indica filme e série boa pra assistir. Só indicação, sem vídeo pirata.",
+    "categorias": "Toque numa categoria pra ver só aquilo: venda, serviço, emprego e mais.",
+    "classificados": "Coisa nova e usada pra comprar e vender na cidade.",
+    "ofertas achei perdi e carona": "Oferta de hoje, coisa achada ou perdida e carona pra outra cidade.",
+    "ofertas do dia": "Promoção da loja que vale 24 horas ou até acabar o estoque.",
+    "oferta relampago": "Promoção rápida da loja, por poucos dias.",
+    "achei ou perdi": "Achou ou perdeu alguma coisa? Avise aqui pra o dono aparecer.",
+    "carona entre cidades": "Quem vai pra outra cidade oferece lugar, ou quem precisa pede carona.",
+    "farmacia de plantao": "Farmácia aberta de noite e no fim de semana, quando as outras fecham.",
+    "onibus entre cidades": "Horário de ônibus pra ir de uma cidade pra outra.",
+    "doacao": "Coisa de graça pra quem precisa. Sem vender e sem pedir dinheiro.",
+    "bichos": "Bicho perdido, achado ou pra adoção. Aqui não vende animal.",
+    "cursos e aulas gratis": "Aula de graça pra aprender. Se for pago, não entra aqui.",
+    "escola do vale": "Aula de graça pra aprender. Quem sabe e quer ensinar cadastra o curso.",
+    "igreja e culto": "Horário de missa e culto de quem cadastrou.",
+    "esporte": "Jogo, quadra e campeonato da cidade.",
+    "tempo e estrada": "Como tá o tempo e a estrada: chuva, buraco e trecho fechado.",
+    "aniversariantes do dia": "Quem faz aniversário hoje e escolheu aparecer aqui.",
+    "alugar imovel": "Casa, apartamento e kitnet pra alugar, sem mostrar endereço completo.",
+    "agenda de eventos": "Festa e evento da cidade, com dia, hora e lugar.",
+    "eventos tradicionais": "Festa que acontece todo ano na cidade.",
+    "onde comer": "Lugar pra comer e sair na cidade, com WhatsApp pra pedir.",
+    "chamar uber": "Motorista que leva você pra onde precisa, combinando no WhatsApp.",
+    "mecanicos borracharias": "Socorro pra veículo quebrado: guincho, mecânico, borracheiro e chaveiro.",
+    "servicos e empresas": "Loja e profissional da cidade pra você achar e chamar no WhatsApp.",
+    "guia da cidade": "Loja e serviço da cidade pra você achar fácil.",
+    "guia de empresas": "Loja e serviço da cidade pra você achar fácil.",
+    "rankings oficiais": "Quem mais participou no Portal no mês. A equipe do Portal fica fora.",
+    "vencedores": "Quem ganhou na edição atual.",
+    "premio portal br 367": "Prêmio pra quem mais ajuda a cidade pelo Portal.",
+    "gratis pra anunciar": "O que é de graça e o que paga, com valor certo, sem surpresa.",
+    "central de ajuda": "Problema ou dúvida? Fale com a administração por aqui.",
+    "abrir chamado": "Conte seu problema pra administração resolver.",
+    "acompanhamento": "Veja a resposta dos chamados que você abriu.",
+    "institucional": "Regras do Portal, privacidade e perguntas frequentes, em palavra simples.",
+    "o que voce achou do portal": "Conte se gostou do Portal. Sua opinião ajuda a melhorar.",
+    "destaque do momento": "Evento ou aviso importante aparecendo na entrada do Portal.",
+    "a cidade inteira num lugar so": "Tudo da cidade num lugar só: aviso, ajuda, roça, loja e cultura.",
+    "pra cidade funcionar": "Aviso de água, luz, lixo, rua e documento da cidade.",
+    "roca e loja": "Colheita da roça e novidade que chegou na loja.",
+    "pra cuidar da familia": "Ajuda com remédio, doação de bebê e ida pra consulta.",
+    "cultura da cidade": "Foto, receita e história contada por morador.",
+    "pra empresa crescer": "Empresa do mês, cupom de desconto e aniversário da loja.",
+    "mapa do vale": "Veja as 55 cidades do Vale e como chegar em cada lugar.",
+    "a cidade acorda": "Resumo do dia: tempo, oferta, vaga, festa e aviso.",
+    "foto do dia": "Foto bonita da cidade escolhida pra hoje.",
+    "mora longe": "Quem mora fora segue a cidade e recebe aviso no sininho.",
+    "festa chegando": "Festa que tá perto, com a contagem dos dias.",
+    "minhas listas": "Suas listas guardadas: compra, casa nova, festa e bebê. Só você vê.",
+    "meu dia": "Suas coisas do dia a dia guardadas num lugar só. Só você vê.",
+    "lista de compra": "Anote o que falta em casa e marque quando comprar.",
+    "conta vencendo": "Lembrete privado das suas contas pra não atrasar.",
+    "favoritos guardados": "Loja, oferta e vaga que você guardou pra ver depois.",
+    "onibus e carona salvos": "Horário de ônibus e carona que você usa sempre.",
+    "calculadora de troco": "Conta o troco e o desconto rapidinho, sem errar.",
+    "consulta e compromisso": "Anote dia e hora pra não esquecer. Só você vê.",
+    "receitas guardadas": "Receita que você gostou, guardada pra fazer depois.",
+    "o que comprei pelo portal": "Histórico do que você comprou pelo Portal.",
+    "encomendas da loja": "Anote encomenda da loja e avise quando ficar pronta.",
+    "pausa para o cafe": "Todo dia às 15h: curiosidade, receita, pergunta e surpresa do Vale.",
+    "programacao do dia": "O que tem no Portal em cada hora do dia.",
+    "vitrine do vale": "Tudo que tá no ar agora, do mais novo pro mais antigo.",
+    "quanto tempo cada coisa fica": "Quanto tempo cada publicação fica no ar antes de sair.",
+    "vagas de emprego": "Trabalho oferecido na cidade. Currículo só no WhatsApp da empresa.",
+    "emprego": "Vaga de trabalho grátis na cidade.",
+    "fim de semana em casa": "Ideia pra curtir em casa sem gastar muito.",
+    "quiz do vale": "Pergunta pra testar o que você sabe do Vale e ganhar XP.",
+    "batalha das cidades": "Cidade que mais participa ganha. É brincadeira, sem prêmio inventado.",
+    "alerta de oportunidades": "Aviso no celular quando sai oferta, vaga ou festa. Só pra quem marcou o sininho.",
+    "quem faz por voce": "Você pede uma tarefa — buscar remédio, ficar na fila, entregar encomenda — e pessoa perto aceita.",
+    "ajuda com comercio": "Loja pede ajuda com arte, foto e divulgação pra vender mais.",
+    "arte pra loja": "Pessoa faz banner, cardápio e arte pra rede social da loja.",
+    "sino da cidade": "Aviso importante no celular: falta de água e luz, estrada e festa. Só recebe quem marcou o sininho.",
+    "banco de horas": "Você ajuda 1 hora e ganha 1 hora de ajuda de volta, sem dinheiro.",
+    "achados da feira": "Sobrou da feira e vai vender barato no fim do dia.",
+    "caravana do vale": "Ônibus pra festa em outra cidade, com lista de quem vai.",
+    "aniversario da cidade": "Dia do aniversário da cidade, com contagem pra festa.",
+    "foto antiga e foto de hoje": "Foto antiga do lugar do lado da foto de hoje, pra ver como mudou.",
+    "antes e hoje": "Foto antiga do lugar do lado da foto de hoje, pra ver como mudou.",
+    "jogo da cidade": "Jogo da cidade com placar atualizado por quem cadastrou.",
+    "receita com voz": "Receita contada pela voz de quem faz, com o nome de quem mandou.",
+    "mural da saudade": "Recado de quem mora longe pra cidade onde nasceu ou morou.",
+    "memoria da cidade": "Foto antiga e história da cidade guardadas pra não se perder.",
+    "atendimento da cidade": "Lista de interesse de atendimento. Não é senha oficial de posto nem banco.",
+    "falta de agua e luz": "Morador avisa que faltou água ou luz no bairro dele.",
+    "coleta de lixo": "Dia e bairro da coleta de lixo, cadastrado por quem faz a coleta.",
+    "mutirao": "Pessoal se junta pra limpar, plantar e cuidar da cidade.",
+    "aviso de rua": "Buraco, lâmpada queimada ou entulho na rua, avisado por morador.",
+    "documento": "Documento achado ou perdido, sem mostrar número nenhum.",
+    "colheita de hoje": "Produto da roça colhido hoje, com preço de hoje.",
+    "feira online da roca": "Produto da roça vendido direto por quem plantou.",
+    "cesta da roca": "Cesta de produto da roça por semana, combinando com quem produz.",
+    "chegou hoje": "Novidade que chegou na loja hoje. Vale só hoje.",
+    "brecho": "Roupa usada barata, com foto só da peça.",
+    "veiculo": "Moto, carro e bicicleta à venda, com a placa escondida.",
+    "ajuda com remedio": "Pessoa busca o remédio e entrega pra quem não pode sair.",
+    "doacao de bebe": "Fralda, leite e roupa de bebê pra doar, sem troca e sem dinheiro.",
+    "ida pra consulta": "Carona solidária grátis pra ir à consulta, combinando antes.",
+    "concurso de foto": "Foto bonita da cidade mandada por morador.",
+    "receita da vovo": "Receita antiga da cidade, com o nome de quem mandou.",
+    "empresa do mes": "Loja escolhida pela administração como destaque do mês.",
+    "cupom": "Desconto pra quem viu no Portal: fala a palavra do cupom na loja.",
+    "aniversario da loja": "Promoção de aniversário da loja, com data pra acabar.",
+    "comprar e vender": "Anúncio, oferta, aluguel, brechó e doação.",
+    "comer e sair": "Onde comer, receita do dia e receita com voz.",
+    "servicos e empresas grupo": "Empresa, prestador, táxi, socorro e quem faz por você.",
+    "cidade e avisos": "Aviso da cidade, ônibus, tempo e ajuda entre vizinhos.",
+    "festas e esporte": "Agenda de festa, jogo da cidade e caravana.",
+    "conheca sua cidade": "Lugar, foto antiga, memória e mapa do Vale.",
+    "minha conta": "Seus dados, suas publicações e suas escolhas de aviso."
+  };
+  function normalizar(t) {
+    return String(t || "").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  var CHAVES = Object.keys(EXPLICA).sort(function (a, b) { return b.length - a.length; });
+  function explicacaoDe(titulo) {
+    var t = normalizar(titulo);
+    for (var i = 0; i < CHAVES.length; i++) {
+      if (t === CHAVES[i] || t.indexOf(CHAVES[i] + " ") === 0) return EXPLICA[CHAVES[i]];
+    }
+    return "";
+  }
+  function jaExplicado(h) {
+    var irmao = h.nextElementSibling;
+    if (irmao && irmao.classList && irmao.classList.contains("portal-explica")) return true;
+    if (irmao && irmao.tagName === "P" && /\/7[05]|\/80/.test(irmao.className || "")) return true;
+    var pai = h.parentElement;
+    if (pai) {
+      var depois = pai.nextElementSibling;
+      if (depois && depois.classList && depois.classList.contains("portal-explica")) return true;
+      if (depois && depois.tagName === "P" && /\/7[05]|\/80/.test(depois.className || "")) return true;
+    }
+    return false;
+  }
+  var aplicando = false;
+  function explicar() {
+    if (aplicando) return;
+    aplicando = true;
+    try {
+      var titulos = document.querySelectorAll("main h2, main h3");
+      titulos.forEach(function (h) {
+        if (h.closest("[id*='modal'], [id*='admin'], dialog")) return;
+        var texto = explicacaoDe(h.textContent);
+        if (!texto || jaExplicado(h)) return;
+        var p = document.createElement("p");
+        p.className = "portal-explica text-xs sm:text-sm text-charcoal-800/80 mt-1";
+        p.textContent = texto;
+        /* titulo dentro de faixa flex: explicacao entra depois da faixa */
+        var pai = h.parentElement;
+        if (pai && /flex/.test(pai.className || "") && pai.parentElement) {
+          pai.parentElement.insertBefore(p, pai.nextSibling);
+        } else {
+          h.parentElement.insertBefore(p, h.nextSibling);
+        }
+      });
+    } catch (e) {}
+    aplicando = false;
+  }
+  window.portalExplicarTudo = explicar;
+  explicar();
+  setTimeout(explicar, 900);
+  setTimeout(explicar, 2600);
+  try {
+    var alvo = document.querySelector("main");
+    if (alvo && window.MutationObserver) {
+      var espera = null;
+      new MutationObserver(function () {
+        if (aplicando) return;
+        clearTimeout(espera);
+        espera = setTimeout(explicar, 350);
+      }).observe(alvo, { childList: true, subtree: true });
+    }
+  } catch (e) {}
+})();
+</script>
+
+<style>
+/* FOTO-DESLIZA-19-12: foto postada passa pro lado */
+.portal-foto-desliza{display:flex!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y}
+.portal-foto-desliza::-webkit-scrollbar{display:none}
+.portal-foto-desliza>img{flex:0 0 100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.portal-foto-conta{position:absolute;bottom:8px;right:8px;z-index:5;background:rgba(32,58,85,.85);color:#F5F4EF;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;pointer-events:none}
+#portal-foto-grande .portal-foto-seta{top:50%;transform:translateY(-50%);width:48px;height:48px;font-size:26px;background:rgba(32,58,85,.85)}
+#portal-foto-grande .portal-foto-anterior{left:10px;right:auto}
+#portal-foto-grande .portal-foto-proxima{right:10px}
+#portal-foto-grande .portal-foto-conta{bottom:16px;right:16px}
+</style>
+<script>
+/* FOTO-DESLIZA-19-12: anuncio, story e galeria passam pro lado
+   com o dedo (pedido da Adellia). */
+(function () {
+  function fotosDoAnuncio(id) {
+    try {
+      var ad = ((typeof state !== "undefined" && state.ads) || []).find(function (a) { return String(a.id) === String(id); });
+      return ad && Array.isArray(ad.photos) ? ad.photos.filter(Boolean) : [];
+    } catch (e) { return []; }
+  }
+  function faixa(imgs, alt, classeImg) {
+    var faixaEl = document.createElement("div");
+    faixaEl.className = "portal-foto-desliza w-full h-full";
+    imgs.forEach(function (src) {
+      var im = document.createElement("img");
+      im.loading = "lazy"; im.decoding = "async"; im.src = src;
+      im.alt = alt || "Foto"; im.className = classeImg || "w-full h-full object-cover";
+      faixaEl.appendChild(im);
+    });
+    return faixaEl;
+  }
+  function contador(pai, faixaEl, total) {
+    if (total < 2 || pai.querySelector(".portal-foto-conta")) return;
+    var c = document.createElement("span");
+    c.className = "portal-foto-conta";
+    c.textContent = "1/" + total + " · deslize →";
+    pai.appendChild(c);
+    faixaEl.addEventListener("scroll", function () {
+      var i = Math.round(faixaEl.scrollLeft / Math.max(1, faixaEl.clientWidth)) + 1;
+      c.textContent = Math.min(total, Math.max(1, i)) + "/" + total + " · deslize →";
+    }, { passive: true });
+  }
+  var aplicando = false;
+  function melhorar() {
+    if (aplicando) return;
+    aplicando = true;
+    try {
+      /* anuncio: todas as fotos do cartao passam pro lado */
+      document.querySelectorAll("article[id^='ad-card-']").forEach(function (cartao) {
+        if (cartao.dataset.fotoDesliza) return;
+        var fotos = fotosDoAnuncio(cartao.id.replace("ad-card-", ""));
+        var img = cartao.querySelector("img");
+        if (!img || fotos.length < 2) { cartao.dataset.fotoDesliza = "1"; return; }
+        var pai = img.parentElement;
+        var faixaEl = faixa(fotos, img.alt, img.className);
+        pai.replaceChild(faixaEl, img);
+        contador(pai, faixaEl, fotos.length);
+        cartao.dataset.fotoDesliza = "1";
+      });
+      /* galerias em grade (empresa, cafezinho): viram faixa lateral */
+      document.querySelectorAll("main .grid, [id*='modal'] .grid").forEach(function (grade) {
+        if (grade.dataset.fotoDesliza) return;
+        var imgs = Array.prototype.filter.call(grade.children, function (el) { return el.tagName === "IMG"; });
+        if (imgs.length < 2 || imgs.length !== grade.children.length) return;
+        grade.dataset.fotoDesliza = "1";
+        grade.classList.add("portal-foto-desliza");
+        grade.classList.remove("grid", "grid-cols-3", "grid-cols-2");
+        imgs.forEach(function (im) { im.style.flex = "0 0 82%"; im.style.scrollSnapAlign = "start"; });
+      });
+    } catch (e) {}
+    aplicando = false;
+  }
+  window.portalFotoDesliza = melhorar;
+
+  /* foto grande: deslizar pro lado troca de foto, com setas */
+  var caixa = document.getElementById("portal-foto-grande");
+  if (caixa) {
+    var imgGrande = caixa.querySelector("img");
+    var lista = [], atual = 0;
+    var conta = document.createElement("span");
+    conta.className = "portal-foto-conta"; conta.style.display = "none";
+    caixa.appendChild(conta);
+    function mostrar(i) {
+      if (!lista.length) return;
+      atual = (i + lista.length) % lista.length;
+      imgGrande.src = lista[atual];
+      conta.textContent = (atual + 1) + "/" + lista.length;
+      conta.style.display = lista.length > 1 ? "" : "none";
+    }
+    ["anterior", "proxima"].forEach(function (lado) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "portal-foto-seta portal-foto-" + lado;
+      b.setAttribute("aria-label", lado === "anterior" ? "Foto anterior" : "Próxima foto");
+      b.textContent = lado === "anterior" ? "‹" : "›";
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        mostrar(atual + (lado === "anterior" ? -1 : 1));
+      });
+      caixa.appendChild(b);
+    });
+    document.addEventListener("click", function (e) {
+      var alvo = e.target;
+      if (!alvo || alvo.tagName !== "IMG") return;
+      var faixaEl = alvo.closest ? alvo.closest(".portal-foto-desliza") : null;
+      var cartao = alvo.closest ? alvo.closest("article[id^='ad-card-']") : null;
+      if (faixaEl) {
+        lista = Array.prototype.map.call(faixaEl.querySelectorAll("img"), function (im) { return im.currentSrc || im.src; });
+        atual = Array.prototype.indexOf.call(faixaEl.querySelectorAll("img"), alvo);
+      } else if (cartao) {
+        lista = fotosDoAnuncio(cartao.id.replace("ad-card-", ""));
+        atual = 0;
+      } else { lista = [alvo.currentSrc || alvo.src]; atual = 0; }
+      if (lista.length > 1 && caixa.classList.contains("aberta")) mostrar(atual);
+    }, true);
+    var toqueX = null;
+    caixa.addEventListener("touchstart", function (e) { toqueX = e.touches[0].clientX; }, { passive: true });
+    caixa.addEventListener("touchend", function (e) {
+      if (toqueX == null) return;
+      var dx = e.changedTouches[0].clientX - toqueX;
+      toqueX = null;
+      if (Math.abs(dx) > 40) mostrar(atual + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+
+  /* story: deslizar pro lado avanca ou volta */
+  var storyModal = document.getElementById("story-viewer-modal");
+  if (storyModal) {
+    var sx = null;
+    storyModal.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    storyModal.addEventListener("touchend", function (e) {
+      if (sx == null) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      sx = null;
+      if (Math.abs(dx) <= 45) return;
+      if (dx < 0 && window.nextStory) nextStory();
+      else if (dx > 0 && window.prevStory) prevStory();
+    }, { passive: true });
+  }
+
+  melhorar();
+  setTimeout(melhorar, 900);
+  setTimeout(melhorar, 2600);
+  try {
+    var alvo = document.querySelector("main");
+    if (alvo && window.MutationObserver) {
+      var espera = null;
+      new MutationObserver(function () {
+        if (aplicando) return;
+        clearTimeout(espera);
+        espera = setTimeout(melhorar, 350);
+      }).observe(alvo, { childList: true, subtree: true });
+    }
+  } catch (e) {}
+})();
+</script>
 
 </body>
 </html>
