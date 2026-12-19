@@ -4454,15 +4454,14 @@ html.portal-dark body header.portal-main-header #portal-weather {
 
 
 
-    <!-- IDEIAS-19-12: ofertas do dia, achei/perdi e carona entre
-         cidades no sistema de anuncios que ja existe (gratis, 30
-         dias, renovacao gratis), cada um no seu lugar. -->
+    <!-- OFERTA-DIA-24H-19-12: oferta do dia vale 24 horas da
+         publicacao ou ate acabar o estoque; relampago e 5 dias. -->
     <section id="ofertas-achei-carona" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-8">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Do dia a dia da cidade</span>
           <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">Ofertas, achei/perdi e carona — <span class="city-name-label text-terracotta-600">Turmalina-MG</span></h2>
-          <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Publicar aqui é grátis, vale 30 dias e a renovação é grátis.</p>
+          <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Publicar aqui é grátis. Oferta do dia vale 24 horas da publicação ou até acabar o estoque.</p>
         </div>
 
         <div class="space-y-3">
@@ -4470,7 +4469,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <h3 class="font-display text-lg font-extrabold text-charcoal-900">🏷️ Ofertas do dia</h3>
             <button type="button" onclick="portalOpenDiaForm('oferta')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Supermercado ou loja: publicar oferta<span class="portal-pago-selo">Grátis</span></button>
           </div>
-          <p class="text-xs text-charcoal-800/75">Oferta de supermercado, mercado e loja, com preço e validade. Quando vencer, sai sozinha daqui.</p>
+          <p class="text-xs text-charcoal-800/75">Oferta de supermercado, mercado e loja, com preço. Vale 24 horas da publicação ou até acabar o estoque: o dono marca que acabou e ela sai na hora.</p>
           <input type="text" id="dia-search-oferta" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar oferta, produto ou mercado..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
           <div id="dia-grid-oferta" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </div>
@@ -5523,7 +5522,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
       <div class="bg-terracotta-600 text-white p-5 flex items-center justify-between">
         <div>
           <h3 id="dia-modal-title" class="font-display font-extrabold text-lg">Publicar</h3>
-          <p class="text-[11px] text-sand-100">Grátis, vale 30 dias e a renovação é grátis.</p>
+          <p id="dia-modal-subtitle" class="text-[11px] text-sand-100">Grátis.</p>
         </div>
         <button type="button" onclick="closeModal('dia-modal')" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
@@ -5544,7 +5543,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         </div>
         <div id="dd-fields-oferta" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label class="font-bold text-charcoal-800 block mb-1">Preço da oferta (R$, se tiver)</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="number" id="dd-oferta-preco" step="0.01" min="0" inputmode="decimal" placeholder="Sem preço, deixe vazio" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
-          <div><label class="font-bold text-charcoal-800 block mb-1">Oferta vale só hoje</label><input autocomplete="off" type="date" id="dd-oferta-dia" disabled class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+          <div><label class="font-bold text-charcoal-800 block mb-1">Quanto tempo vale</label><p class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold">24 horas da publicação ou até acabar o estoque. Acabou, marque no cartão e ela sai na hora.</p></div>
         </div>
         <div id="dd-fields-achei2" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label class="font-bold text-charcoal-800 block mb-1">Onde foi? (bairro ou lugar) *</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="dd-achei-onde" placeholder="Ex: perto da praça, no Centro" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
@@ -9500,8 +9499,11 @@ function adExpiresAt(ad) {
   const kind = (ad.diaADia && ad.diaADia.kind) || (ad.sonhoAlto && ad.sonhoAlto.kind)
     || (ad.bocaAberta && ad.bocaAberta.kind) || "";
   const texto = String((ad.title || "") + " " + (ad.description || "")).toLowerCase();
-  const doDia = ["oferta", "feiraRoca", "chegouHoje", "achadosFeira"].includes(kind)
-    || /oferta do dia|colheita de hoje|chegou hoje na loja|achados da feira/i.test(ad.category || "")
+  /* OFERTA-DIA-24H-19-12: 24h da publicacao, mesmo virando o dia;
+     validade salva antiga nao encurta nem estica. */
+  if (kind === "oferta" || /ofertas? do dia/i.test(ad.category || "")) return created + 864e5;
+  const doDia = ["feiraRoca", "chegouHoje", "achadosFeira"].includes(kind)
+    || /colheita de hoje|chegou hoje na loja|achados da feira/i.test(ad.category || "")
     || (kind === "aviso" && /rio hoje|fila do caixa|fila caixa/.test(texto));
   if (doDia) {
     let dia = "";
@@ -9512,6 +9514,11 @@ function adExpiresAt(ad) {
   }
   return exp;
 }
+window.portalAdEhOfertaDia = function (ad) {
+  if (!ad) return false;
+  const kind = (ad.diaADia && ad.diaADia.kind) || "";
+  return kind === "oferta" || /ofertas? do dia/i.test(ad.category || "");
+};
 window.portalAdEhDoDia = function (ad) {
   if (!ad) return false;
   const kind = (ad.diaADia && ad.diaADia.kind) || (ad.sonhoAlto && ad.sonhoAlto.kind)
@@ -10721,11 +10728,12 @@ window.switchParticipantTab = function(tab) {
                 <div class="flex flex-wrap gap-1.5">
                   <button type="button" onclick="editMyAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-sand-300 font-bold">Editar</button>
                   <button type="button" onclick="togglePauseMyAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-sand-300 font-bold">${ad.paused ? "Reativar" : "Pausar"}</button>
-                  <button type="button" onclick="renewMyAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-terracotta-500 text-white font-bold">Renovar grátis (+30 dias)</button>
+                  ${window.portalAdEhOfertaDia && window.portalAdEhOfertaDia(ad) ? "" : `<button type="button" onclick="renewMyAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-terracotta-500 text-white font-bold">Renovar grátis (+30 dias)</button>`}
                   <button type="button" onclick="boostMyAdWithCredits('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-ochre-500/20 text-ochre-600 font-bold">Impulsionar gr\xE1tis</button>
                   <select autocomplete="off" onchange="concludeMyAd('${ad.id}', this.value)" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">
                     <option value="">Concluir como...</option>
                     <option value="Vendido">Vendido</option>
+                    <option value="Acabou">Acabou o estoque</option>
                     <option value="Alugado">Alugado</option>
                     <option value="Negociado">Negociado</option>
                     <option value="Servi\xE7o conclu\xEDdo">Servi\xE7o conclu\xEDdo</option>
@@ -10774,7 +10782,7 @@ window.switchParticipantTab = function(tab) {
               ${historyAds.map((ad) => `
                 <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex justify-between mb-1.5">
                   <strong>${escapeHTML(ad.title)}</strong>
-                  <span class="flex items-center gap-2"><span class="font-bold text-emerald-800">${escapeHTML(ad.concludedStatus || "Vencido")}</span>${ad.concludedStatus ? "" : `<button type="button" onclick="renewMyAd('${ad.id}')" class="px-2.5 py-1 rounded-lg bg-terracotta-500 text-white font-bold">Renovar grátis (+30 dias)</button>`}<button type="button" onclick="deleteMyAd('${ad.id}')" class="portal-apagar-btn">🗑️ Apagar publicação</button></span>
+                  <span class="flex items-center gap-2"><span class="font-bold text-emerald-800">${escapeHTML(ad.concludedStatus || "Vencido")}</span>${ad.concludedStatus || (window.portalAdEhOfertaDia && window.portalAdEhOfertaDia(ad)) ? "" : `<button type="button" onclick="renewMyAd('${ad.id}')" class="px-2.5 py-1 rounded-lg bg-terracotta-500 text-white font-bold">Renovar grátis (+30 dias)</button>`}<button type="button" onclick="deleteMyAd('${ad.id}')" class="portal-apagar-btn">🗑️ Apagar publicação</button></span>
                 </div>
               `).join("") || `<p class="text-charcoal-800/60">Sem hist\xF3rico de conclu\xEDdos.</p>`}
             </div>
@@ -16447,7 +16455,7 @@ window.addEventListener("DOMContentLoaded", () => {
         }
         /* PRAZOS-19-12: coisa do dia nao renova por 30 dias */
         if (window.portalAdEhDoDia && window.portalAdEhDoDia(ad)) {
-          showToast("Isso é coisa do dia e acaba hoje. Amanhã publique de novo, grátis.", "error"); return;
+          showToast(window.portalAdEhOfertaDia && window.portalAdEhOfertaDia(ad) ? "Oferta do dia vale 24 horas ou até acabar o estoque e não renova. Publique de novo, grátis." : "Isso é coisa do dia e acaba hoje. Amanhã publique de novo, grátis.", "error"); return;
         }
         if (!confirm('Renovar "' + ad.title + '" por mais 30 dias? É grátis.')) return;
         var base = Math.max(Date.now(), Number(ad.expiresAt) || 0);
@@ -17728,7 +17736,7 @@ window.addEventListener("DOMContentLoaded", () => {
    Gratis, 30 dias, renovacao gratis, sem credito. */
 (function () {
   var KINDS = {
-    oferta:   { cat: "Ofertas do dia",        badge: "🏷️ Oferta",        done: "Encerrada",  doneBtn: "Encerrar oferta" },
+    oferta:   { cat: "Ofertas do dia",        badge: "🏷️ Oferta",        done: "Acabou",     doneBtn: "Acabou o estoque" },
     achei:    { cat: "Achei ou perdi",        badge: "🔎 Achei ou perdi", done: "Resolvido",  doneBtn: "Marcar resolvido" },
     carona:   { cat: "Carona entre cidades",  badge: "🚗 Carona",        done: "Lotada",     doneBtn: "Marcar lotada" },
     farmacia: { cat: "Farmácia de plantão",   badge: "💊 De plantão",    done: "Encerrado",  doneBtn: "Encerrar plantão" },
@@ -18017,6 +18025,8 @@ window.addEventListener("DOMContentLoaded", () => {
     setVal("dd-kind", kind);
     setVal("dd-edit-id", ad ? ad.id : "");
     $("dia-modal-title").textContent = ad ? "Editar: " + t[0] : t[0];
+    var subtituloDia = $("dia-modal-subtitle");
+    if (subtituloDia) subtituloDia.textContent = kind === "oferta" ? "Grátis. Vale 24 horas da publicação ou até acabar o estoque." : "Grátis.";
     $("dd-title-label").textContent = t[1];
     $("dd-desc-label").textContent = t[2];
     $("dd-submit-btn").textContent = ad ? "Salvar alterações" : (kind === "aviso" ? "Publicar aviso no quadro" : kind === "indicacao" && !ehAdminOuCeo() ? "Enviar indicação pra aprovação" : "Publicar grátis");
@@ -18031,7 +18041,6 @@ window.addEventListener("DOMContentLoaded", () => {
     var p = state.currentParticipant;
     setVal("dd-whatsapp", (ad && ad.protectedPhone) || (p ? p.whatsapp || "" : ""));
     setVal("dd-oferta-preco", d.preco != null ? d.preco : (ad && ad.price ? ad.price : ""));
-    setVal("dd-oferta-dia", d.validade || hojeSP());
     setVal("dd-achei-tipo", d.tipo || "achei");
     setVal("dd-achei-onde", d.onde || "");
     setVal("dd-achei-quando", d.quando || hojeSP());
@@ -18119,9 +18128,11 @@ window.addEventListener("DOMContentLoaded", () => {
     var expiresAt = Date.now() + 30 * 864e5;
     if (kind === "oferta") {
       d.preco = val("dd-oferta-preco") === "" ? null : Number(val("dd-oferta-preco"));
-      d.validade = hojeSP(); /* PRAZOS-19-12: oferta do dia acaba hoje */
+      /* OFERTA-DIA-24H-19-12: 24h da publicacao; editar nao renova. */
+      var inicioOferta = existing && Number(existing.createdAt) ? Number(existing.createdAt) : Date.now();
+      d.valeAte = inicioOferta + 864e5;
       price = d.preco || 0; priceMode = d.preco ? "Preço fixo" : "A combinar";
-      expiresAt = fimDoDia(d.validade);
+      expiresAt = d.valeAte;
     } else if (kind === "achei") {
       d.tipo = val("dd-achei-tipo") || "achei";
       d.onde = val("dd-achei-onde"); d.quando = val("dd-achei-quando");
@@ -18308,20 +18319,26 @@ window.addEventListener("DOMContentLoaded", () => {
       showToast("Só quem publicou ou a administração pode fazer isso.", "error"); return;
     }
     var cfg = KINDS[kindOf(ad)];
-    if (!confirm("Marcar \"" + ad.title + "\" como " + cfg.done.toLowerCase() + "?")) return;
+    var ehOferta = kindOf(ad) === "oferta";
+    if (!confirm(ehOferta
+      ? "Acabou o estoque de \"" + ad.title + "\"? A oferta sai da área pública na hora."
+      : "Marcar \"" + ad.title + "\" como " + cfg.done.toLowerCase() + "?")) return;
     ad.concludedStatus = cfg.done;
+    if (ehOferta) { ad.expiresAt = Date.now(); ad.updatedAt = Date.now(); }
     if (window.portalAdHistory) portalAdHistory(ad, "Concluído como " + cfg.done);
     saveState();
     if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
     window.portalRenderDiaADia();
-    showToast("Marcado como " + cfg.done.toLowerCase() + ".");
+    if (typeof renderCategoriesAndAds === "function") renderCategoriesAndAds();
+    if (window.portalRenderVitrine) window.portalRenderVitrine();
+    showToast(ehOferta ? "Acabou o estoque: oferta fora do ar." : "Marcado como " + cfg.done.toLowerCase() + ".");
   };
 
   /* ---------- Lista ---------- */
   function detalhes(ad) {
     var d = ad.diaADia || {}, kind = kindOf(ad), out = [];
     if (kind === "oferta") {
-      out.push(d.validade === hojeSP() ? "Só hoje" : "Vale até " + fmtData(d.validade));
+      out.push("Vale 24h ou até acabar o estoque");
     } else if (kind === "achei") {
       out.push(d.tipo === "perdi" ? "Perdi" : "Achei");
       if (d.onde) out.push("Onde: " + d.onde);
@@ -18389,11 +18406,11 @@ window.addEventListener("DOMContentLoaded", () => {
       if (ad.status !== "aprovado" && !ehAdminOuCeo()) return false;
     } else if (ad.status !== "aprovado" && !(kind === "indicacao" && mine && ad.status === "pendente")) return false;
     if (ad.concludedStatus) {
-      if (kind === "doacao" || kind === "bicho") return false;
-      if (!mine && kind !== "oferta") return false;
+      /* OFERTA-DIA-24H-19-12: acabou o estoque, sai na hora. */
+      if (kind === "doacao" || kind === "bicho" || kind === "oferta") return false;
+      if (!mine) return false;
     }
     if (!(window.portalItemInSelectedCity && portalItemInSelectedCity(ad))) return false;
-    if (kind === "oferta" && d.validade && d.validade < hojeSP()) return false;
     if (kind === "carona" && d.dia && d.dia < hojeSP()) return false;
     if (kind === "curso" && d.dia && d.dia < hojeSP()) return false;
     if (kind === "esporte" && d.dia && d.dia < hojeSP()) return false;
@@ -18438,14 +18455,14 @@ window.addEventListener("DOMContentLoaded", () => {
       + '<button type="button" onclick="reportAdContent(\'' + ad.id + '\')" class="text-[11px] text-red-700 hover:underline font-semibold"><i class="fa-solid fa-flag mr-1"></i>Denunciar publicação</button>'
       + (mine
           ? (ad.concludedStatus ? "" : '<button type="button" onclick="portalOpenDiaForm(\'' + kind + '\',\'' + ad.id + '\')" class="text-[11px] text-charcoal-900 font-bold hover:underline"><i class="fa-solid fa-pen mr-1"></i>Editar</button>')
-          + (ad.concludedStatus ? "" : '<button type="button" onclick="renewMyAd(\'' + ad.id + '\')" class="text-[11px] text-terracotta-700 font-bold hover:underline">Renovar grátis</button>')
+          + (ad.concludedStatus || kind === "oferta" ? "" : '<button type="button" onclick="renewMyAd(\'' + ad.id + '\')" class="text-[11px] text-terracotta-700 font-bold hover:underline">Renovar grátis</button>')
           + (ad.concludedStatus ? "" : '<button type="button" onclick="portalDiaConclude(\'' + ad.id + '\')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>' + esc(cfg.doneBtn) + "</button>")
           + '<button type="button" onclick="deleteMyAd(\'' + ad.id + '\')" class="portal-apagar-btn"><i class="fa-solid fa-trash mr-1"></i>Apagar publicação</button>'
           : "")
       + "</div></div></article>";
   }
   var VAZIO = {
-    oferta: "Nenhuma oferta valendo em <strong>{cidade}</strong> agora. Supermercado, mercado e loja podem publicar a oferta de hoje aqui, grátis. Amanhã sai sozinha. <!-- PRAZOS-19-12 -->",
+    oferta: "Nenhuma oferta valendo em <strong>{cidade}</strong> agora. Supermercado, mercado e loja podem publicar aqui, grátis: vale 24 horas ou até acabar o estoque.",
     achei: "Ninguém publicou achei ou perdi em <strong>{cidade}</strong> ainda.",
     carona: "Nenhuma carona saindo ou chegando em <strong>{cidade}</strong> agora.",
     farmacia: "Nenhuma farmácia informou plantão agora em <strong>{cidade}</strong>. Se precisar, ligue pra farmácia antes de sair de casa.",
@@ -22739,17 +22756,14 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
   function ofertas() { return (state.ads || []).filter(function (a) { return ativo(a) && ehOferta(a) && naCidade(a); }); }
   function vagas() { return (state.ads || []).filter(function (a) { return ativo(a) && ehVaga(a) && naCidade(a); }); }
   function relampago() {
-    /* DURACAO-VITRINE-19-12: relampago vale 5 dias; oferta do
-       dia continua so hoje e entra enquanto nao acabou. */
+    /* OFERTA-DIA-24H-19-12: relampago vale 5 dias e e separado;
+       oferta do dia (24h ou ate acabar) nao entra aqui. */
     return (state.ads || []).filter(function (a) {
       if (!ativo(a) || !naCidade(a)) return false;
       var texto = ((a.category || "") + " " + (a.title || "")).toLowerCase();
       var ehRelampago = /relâmpago|relampago|promoção da loja|promocao da loja|achadinho/.test(texto)
         || (a.sonhoAlto && (a.sonhoAlto.kind === "cupom" || a.sonhoAlto.kind === "aniversarioLoja"));
-      if (ehRelampago) return true;
-      if (!ehOferta(a)) return false;
-      var fim = typeof adExpiresAt === "function" ? adExpiresAt(a) : Number(a.expiresAt || 0);
-      return fim > Date.now() && fim - Date.now() <= 12 * 3600e3;
+      return ehRelampago && !ehOferta(a);
     }).sort(function (x, y) { return Number(y.createdAt || 0) - Number(x.createdAt || 0); });
   }
   function almocos() {
@@ -22929,7 +22943,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
   function relampagoHTML() {
     return texto("Só oferta de verdade, com hora de acabar, da sua cidade. Sem inventar desconto nem urgência falsa.")
       + listaItens(relampago(),
-          "Nenhuma oferta relâmpago agora em " + state.selectedCity + ". Oferta relâmpago e promoção de loja valem 5 dias; oferta do dia vale só hoje.",
+          "Nenhuma oferta relâmpago agora em " + state.selectedCity + ". Oferta relâmpago e promoção de loja valem 5 dias; oferta do dia vale 24 horas ou até acabar o estoque.",
           function (a) {
             return '<span class="block text-[11px] font-extrabold text-terracotta-700">⚡ '
               + (window.portalRelogioVencimento ? window.portalRelogioVencimento(a) : horaSP(a.expiresAt)) + "</span>";
@@ -23414,8 +23428,10 @@ section.py-6:has(> div > div.grid > div.col-span-full:only-child){padding-top:10
       "muralSaudade", "receitaVovo", "receitaVoz", "lixo", "onibus", "bancoHoras"].indexOf(kind) >= 0
       || /história da cidade|historia da cidade|ponto turístico|ponto turistico|cachoeira|telefone de emergência|telefone de emergencia|memória antiga|memoria antiga|institucional|mapa do vale|igreja|escola|hospital/.test(cat);
     if (permanente) return { tipo: "permanente", dias: 0, rotulo: "Permanente" };
-    if (["oferta", "feiraRoca", "chegouHoje", "achadosFeira"].indexOf(kind) >= 0
-      || /oferta do dia|colheita de hoje|preço da feira|preco da feira|achado da feira|chegou hoje/.test(cat))
+    if (kind === "oferta" || /ofertas? do dia/.test(cat))
+      return { tipo: "24h", dias: 1, rotulo: "24 horas ou até acabar o estoque" };
+    if (["feiraRoca", "chegouHoje", "achadosFeira"].indexOf(kind) >= 0
+      || /colheita de hoje|preço da feira|preco da feira|achado da feira|chegou hoje/.test(cat))
       return { tipo: "diario", dias: 0, rotulo: "Só hoje" };
     if (kind === "estrada" || kind === "aguaLuz" || kind === "sinoCidade"
       || (kind === "aviso" && /chuva|estrada|falta de água|falta de agua|falta de luz|energia|fila|rio hoje|aviso rápido|aviso rapido|livre hoje/.test(texto)))
@@ -23442,7 +23458,8 @@ section.py-6:has(> div > div.grid > div.col-span-full:only-child){padding-top:10
     if (!created) return salvo;
     if (dur.tipo === "diario") return fimDoDiaDe(created);
     if (dur.tipo === "24h") {
-      var horas = Number(d.horas) > 0 ? Math.min(24, Number(d.horas)) : 24;
+      var ehOferta = kindDe(ad) === "oferta" || /ofertas? do dia/i.test(ad.category || "");
+      var horas = ehOferta ? 24 : (Number(d.horas) > 0 ? Math.min(24, Number(d.horas)) : 24);
       return created + horas * HORA;
     }
     if (dur.tipo === "data") {
@@ -23489,7 +23506,10 @@ section.py-6:has(> div > div.grid > div.col-span-full:only-child){padding-top:10
     var dur = window.portalDuracaoDe(ad);
     if (dur.tipo === "permanente") { showToast("Isso é permanente, não vence e não precisa renovar."); return; }
     if (dur.tipo === "diario" || dur.tipo === "24h" || dur.tipo === "data") {
-      showToast("Isso é do dia ou tem data marcada: amanhã publique de novo, grátis.", "error"); return;
+      var ehOferta = kindDe(ad) === "oferta" || /ofertas? do dia/i.test(ad.category || "");
+      showToast(ehOferta
+        ? "Oferta do dia vale 24 horas ou até acabar o estoque e não renova. Publique de novo, grátis."
+        : "Isso é do dia ou tem data marcada: amanhã publique de novo, grátis.", "error"); return;
     }
     var p = state.currentParticipant;
     if (!state.isAdmin && !(p && p.id === ad.authorId)) return;
@@ -23545,7 +23565,7 @@ section.py-6:has(> div > div.grid > div.col-span-full:only-child){padding-top:10
   function naCidade(a) { return !window.portalItemInSelectedCity || window.portalItemInSelectedCity(a); }
   function vitrineItens() {
     return (state.ads || []).filter(function (a) {
-      return a.status === "aprovado" && !a.paused && naCidade(a)
+      return a.status === "aprovado" && !a.paused && !a.concludedStatus && naCidade(a)
         && !(typeof isAdExpired === "function" && isAdExpired(a));
     }).sort(function (x, y) { return Number(y.createdAt || 0) - Number(x.createdAt || 0); });
   }
@@ -23558,7 +23578,7 @@ section.py-6:has(> div > div.grid > div.col-span-full:only-child){padding-top:10
   function regrasHTML() {
     var linhas = [
       ["Todo dia", "Bom dia, Vale! • versículo do dia • receita • curiosidade • Pausa pro Café 15h • quiz • pergunta do dia • onde almoçar • colheita, preço e achado da feira até o fim do dia • foto do dia troca todo dia"],
-      ["24 horas", "Stories • aviso rápido • chuva e estrada • falta de água/luz • fila • rio hoje • livre hoje"],
+      ["24 horas", "Oferta do dia (ou até acabar o estoque) • stories • aviso rápido • chuva e estrada • falta de água/luz • fila • rio hoje • livre hoje"],
       ["5 dias", "Oferta relâmpago • promoção de loja • produto em destaque • achadinhos • pequeno evento e campanha rápida"],
       ["7 dias", "Vaga temporária • serviço da semana • cesta da roça • encomenda semanal • carona programada até a viagem • campanha de doação • promoção da semana"],
       ["30 dias", "Anúncio • casa pra alugar • imóvel à venda • veículo • serviço temporário • vaga de emprego • classificados • oportunidade"],
@@ -23570,7 +23590,7 @@ section.py-6:has(> div > div.grid > div.col-span-full:only-child){padding-top:10
           return '<p class="text-xs sm:text-sm text-charcoal-800/85 border-t border-sand-200 pt-1.5"><strong>'
             + esc(l[0]) + ":</strong> " + esc(l[1]) + "</p>";
         }).join("")
-      + '<p class="text-xs sm:text-sm text-charcoal-800/85 border-t border-sand-200 pt-1.5">Venceu, o Portal pergunta se quer renovar. Se não renovar, sai da área pública. Vendeu ou alugou, marca antes do vencimento. Oferta do dia vale só hoje; oferta relâmpago vale 5 dias.</p></div>';
+      + '<p class="text-xs sm:text-sm text-charcoal-800/85 border-t border-sand-200 pt-1.5">Venceu, o Portal pergunta se quer renovar. Se não renovar, sai da área pública. Vendeu ou alugou, marca antes do vencimento. Oferta do dia vale 24 horas da publicação ou até acabar o estoque e não renova; oferta relâmpago vale 5 dias.</p></div>';
   }
   function vitrineHTML() {
     var itens = vitrineItens();
