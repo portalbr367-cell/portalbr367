@@ -3781,6 +3781,16 @@
             <p id="reg-neighborhood-help" class="text-[11px] text-charcoal-800/70 mt-1"></p>
           </div>
 
+          <div id="reg-gender-wrap"> <!-- GENERO-CADASTRO-19-12 -->
+            <label class="font-bold text-charcoal-800 block mb-1">Gênero</label>
+            <select id="reg-gender" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold">
+              <option value="feminino">Feminino</option>
+              <option value="masculino">Masculino</option>
+              <option value="nao_dizer">Prefiro não dizer</option>
+            </select>
+            <p class="text-[11px] text-charcoal-800/70 mt-1">Pra gente saber qual é o maior público do Portal. Não aparece publicamente.</p>
+          </div>
+
           <div class="space-y-2.5 rounded-2xl bg-sand-50 border border-sand-200 p-3">
             <p class="font-bold text-charcoal-800">Se for empresa ou profissional</p>
             <div><label class="font-bold text-charcoal-800 block mb-1">Endereço da empresa</label>
@@ -7836,6 +7846,8 @@ window.handleParticipantRegister = async function(e) {
   const role = document.getElementById("reg-role").value;
   const password = document.getElementById("reg-password").value;
   const neighborhood = window.portalRegistrationNeighborhood ? window.portalRegistrationNeighborhood() : document.getElementById("reg-neighborhood").value.trim();
+  const genderRaw = (document.getElementById("reg-gender") || {}).value || ""; /* GENERO-CADASTRO-19-12 */
+  const gender = ["feminino", "masculino", "nao_dizer"].includes(genderRaw) ? genderRaw : "";
   const referralCode = document.getElementById("reg-referral-code").value.trim();
   const username = window.portalNormalizeUsername(document.getElementById("reg-username").value);
   const cpfRaw = document.getElementById("reg-cpf").value.trim();
@@ -7883,6 +7895,7 @@ window.handleParticipantRegister = async function(e) {
     phoneDigits,
     city,
     neighborhood,
+    gender, /* GENERO-CADASTRO-19-12 */
     role,
     passwordHash: await portalHashPassword(password),
     whatsappOptIn,
@@ -8170,6 +8183,7 @@ window.switchParticipantTab = function(tab) {
             </div>
             <div><label class="font-bold block mb-1">CPF (opcional, nunca público)</label><input type="text" id="cfg-cpf" inputmode="numeric" placeholder="${p.cpfHash ? "Já informado — deixe vazio pra manter" : "Só se quiser informar"}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             <div id="cfg-neighborhood-wrap"><label id="cfg-neighborhood-label" class="font-bold block mb-1">Bairro, comunidade ou distrito (opcional)</label><select id="cfg-neighborhood" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select><input type="text" id="cfg-neighborhood-other" maxlength="80" list="cfg-neighborhood-suggestions" value="${escapeHTML(p.neighborhood || "")}" placeholder="Escreva seu bairro, comunidade rural, distrito ou povoado" class="hidden w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /><datalist id="cfg-neighborhood-suggestions"></datalist><p id="cfg-neighborhood-help" class="text-[11px] text-charcoal-800/70 mt-1"></p></div>
+            <div><label class="font-bold block mb-1">Gênero</label><select id="cfg-gender" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl font-semibold"><option value="feminino" ${p.gender === "feminino" ? "selected" : ""}>Feminino</option><option value="masculino" ${p.gender === "masculino" ? "selected" : ""}>Masculino</option><option value="nao_dizer" ${p.gender !== "feminino" && p.gender !== "masculino" ? "selected" : ""}>Prefiro não dizer</option></select><p class="text-[11px] text-charcoal-800/70 mt-1">Não aparece publicamente.</p></div> <!-- GENERO-CADASTRO-19-12 -->
             <div><label class="font-bold block mb-1">Endereço da empresa</label><input type="text" id="cfg-company-address" value="${escapeHTML(p.companyAddress || "")}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             <div><label class="font-bold block mb-1">Cidades onde atende (empresa, várias)</label>
               <select id="cfg-service-cities" multiple size="4" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">${state.settings.cities.map((c) => `<option value="${escapeHTML(c)}" ${(p.serviceCities || []).includes(c) ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}</select>
@@ -8255,6 +8269,8 @@ window.saveParticipantAccountConfig = async function(e) {
   p.firstName = document.getElementById("cfg-first-name").value.trim() || p.firstName;
   p.lastName = document.getElementById("cfg-last-name").value.trim() || p.lastName;
   p.neighborhood = window.portalConfigNeighborhood ? window.portalConfigNeighborhood() : document.getElementById("cfg-neighborhood").value.trim();
+  const cfgGender = (document.getElementById("cfg-gender") || {}).value || ""; /* GENERO-CADASTRO-19-12 */
+  p.gender = ["feminino", "masculino", "nao_dizer"].includes(cfgGender) ? cfgGender : (p.gender || "");
   (state.ads || []).forEach((a) => { if (a.authorId === p.id) { a.authorNeighborhood = p.neighborhood; if (window.syncAdToSupabase) syncAdToSupabase(a); } });
   p.companyAddress = document.getElementById("cfg-company-address").value.trim();
   p.serviceCities = window.portalSelectedCities("cfg-service-cities");
@@ -9077,7 +9093,7 @@ function renderInstitutionalSection() {
     ]) + H("Pol\xEDtica de remo\xE7\xE3o de conte\xFAdo") + P("Conte\xFAdo denunciado ou que quebre estas regras pode ser pausado, removido ou ter a conta suspensa, com registro do motivo na modera\xE7\xE3o. Em caso grave ou ilegal, a remo\xE7\xE3o pode ser imediata, sem aviso pr\xE9vio. Quem teve conte\xFAdo removido pode contestar pela Central de Ajuda, assunto Den\xFAncia ou modera\xE7\xE3o, explicando o caso. Conte\xFAdo removido por decis\xE3o final n\xE3o volta automaticamente; uma nova publica\xE7\xE3o precisa seguir as regras e a regra de pagamento vigente.") + H("4. Responsabilidades") + P("O Portal trabalha para manter o site no ar e as informa\xE7\xF5es organizadas, mas n\xE3o garante venda, entrega, qualidade de produto ou servi\xE7o de terceiros, nem disponibilidade sem interrup\xE7\xE3o. Negocie com seguran\xE7a, como explicado na aba Sobre.") + H("5. Mudan\xE7as nestes Termos") + P("Estes Termos podem ser atualizados. A vers\xE3o vigente fica nesta aba, e o aceite no cadastro registra vers\xE3o e data. Mudan\xE7a importante ser\xE1 avisada no site.");
   } else if (t === "privacidade") {
     body.innerHTML = H("Pol\xEDtica de Privacidade e LGPD") + P(`<strong>Controladora:</strong> Adellia Pinheiro Sena, respons\xE1vel pelo Portal BR-367. CNPJ, endere\xE7o e encarregado de privacidade: <em>em aberto, a preencher</em>. Enquanto isso, o canal para falar de privacidade \xE9 a <strong>Central de Ajuda</strong> do site, assunto <strong>Privacidade e LGPD</strong>, ou o WhatsApp oficial do Portal.`) + H("Quais dados coletamos") + UL([
-      "Cadastro: nome, WhatsApp, cidade, bairro, tipo de conta e senha guardada com prote\xE7\xE3o (nunca do jeito que voc\xEA digitou).",
+      "Cadastro: nome, WhatsApp, cidade, bairro, gênero (pra saber qual é o maior público, nunca público), tipo de conta e senha guardada com prote\xE7\xE3o (nunca do jeito que voc\xEA digitou).",
       "Perfil e publica\xE7\xF5es: nome comercial, categoria, descri\xE7\xE3o, fotos e o conte\xFAdo que voc\xEA publica.",
       "Uso do site: cidade escolhida, curtidas, seguidores, chamados de ajuda, den\xFAncias e registros de pagamento necess\xE1rios para liberar o que foi contratado.",
       "N\xE3o pedimos CPF nem data de nascimento no cadastro principal. N\xE3o envie esses dados sem necessidade."
@@ -9217,6 +9233,9 @@ function renderAdminCentralModule() {
   const f = getAdminFilters();
   const mod = state.activeAdminModule;
   if (mod === "relatorios") {
+    const publicoGenero = { feminino: 0, masculino: 0, naoInformado: 0 }; /* GENERO-CADASTRO-19-12 */
+    state.participants.forEach((pp) => { if (window.portalIsCeo && window.portalIsCeo(pp)) return; if (pp.gender === "feminino") publicoGenero.feminino++; else if (pp.gender === "masculino") publicoGenero.masculino++; else publicoGenero.naoInformado++; });
+    const maiorPublico = publicoGenero.feminino === 0 && publicoGenero.masculino === 0 ? "Ainda ninguém informou o gênero." : publicoGenero.feminino === publicoGenero.masculino ? "Empate: feminino e masculino têm o mesmo tanto." : "Maior público: " + (publicoGenero.feminino > publicoGenero.masculino ? "feminino" : "masculino") + ".";
     ws.innerHTML = `
           <h3 class="font-display font-extrabold text-lg text-charcoal-900">Vis\xE3o Geral \u2014 55 Cidades do Vale</h3>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -9225,6 +9244,11 @@ function renderAdminCentralModule() {
             <div class="p-4 rounded-2xl bg-white border border-sand-300"><span class="text-[10px] uppercase text-charcoal-800/60">Stories</span><p class="font-display font-extrabold text-2xl mt-1">${state.stories.length}</p></div>
             <div class="p-4 rounded-2xl bg-white border border-sand-300"><span class="text-[10px] uppercase text-charcoal-800/60">Chamados</span><p class="font-display font-extrabold text-2xl mt-1">${state.tickets.length}</p></div>
             <div class="p-4 rounded-2xl bg-white border border-sand-300"><span class="text-[10px] uppercase text-charcoal-800/60">\u{1F4F2} Aplicativo instalado</span><p class="font-display font-extrabold text-2xl mt-1">${(window.portalInstallsTotal || 0).toLocaleString("pt-BR")} <span class="text-sm">${(window.portalInstallsTotal || 0) === 1 ? "pessoa" : "pessoas"}</span></p></div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-sand-300 mt-3"> <!-- GENERO-CADASTRO-19-12 -->
+            <span class="text-[10px] uppercase text-charcoal-800/60">Público por gênero</span>
+            <p class="font-bold mt-1">Feminino: ${publicoGenero.feminino} \u2022 Masculino: ${publicoGenero.masculino} \u2022 Não informado: ${publicoGenero.naoInformado}</p>
+            <p class="text-[11px] text-charcoal-800/70 mt-1">${maiorPublico} Sem contar a conta CEO/Equipe. Conta antiga e quem preferiu não dizer entram em "Não informado".</p>
           </div>
           <p class="text-[11px] text-charcoal-800/70 mt-2">Aplicativo instalado: contando a partir de 17/12/2026, uma vez por pessoa/aparelho. Quem instalou antes disso entra na conta quando abrir o aplicativo de novo.</p>
         `;
