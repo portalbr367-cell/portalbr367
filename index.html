@@ -4748,6 +4748,15 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">📌 Quadro de Avisos — <span class="city-name-label text-terracotta-600">Turmalina-MG</span></h2>
             <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Aviso oficial do Portal, publicado só pela Adellia. Aqui você só lê: ninguém mais publica no quadro.</p>
           </div>
+        <!-- COPASA-CEMIG-19-12: faltou agua/luz, liga direto -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" aria-label="Faltou água ou luz? Ligue">
+          <a href="tel:115" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-white text-sm font-bold shadow transition" style="background:#203A55">
+            <span aria-hidden="true">💧</span> Faltou água? Copasa 115 — Ligar agora
+          </a>
+          <a href="tel:116" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-sm font-bold shadow transition" style="background:#D9A13A;color:#203A55">
+            <span aria-hidden="true">💡</span> Faltou luz? Cemig 116 — Ligar agora
+          </a>
+        </div>
           <button type="button" id="quadro-publicar-btn" onclick="portalOpenDiaForm('aviso')" class="hidden px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow shrink-0">Publicar aviso</button>
         </div>
         <input type="text" id="dia-search-aviso" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar aviso..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
@@ -19150,7 +19159,7 @@ window.addEventListener("DOMContentLoaded", () => {
   var KINDS = {
     aguaLuz:   { cat: "Falta de água e luz", badge: "💧 Falta de água/luz", done: "Voltou", doneBtn: "Marcar que voltou", zapOpt: true, semFoto: true,
       titulo: "Avisar falta de água ou luz", tLabel: "Título do aviso *", dLabel: "Conte o que está acontecendo *",
-      nota: "Aviso de morador não é aviso oficial. Vale por poucas horas e sai sozinho.",
+      nota: "Aviso de morador não é aviso oficial. Vale por poucas horas e sai sozinho. Faltou água? Liga 115, Copasa. Faltou luz? Liga 116, Cemig.",
       fields: [["tipo", "O que faltou? *", "select", [["agua", "Água"], ["luz", "Luz"], ["ambos", "Água e luz"]]],
                ["onde", "Onde é? (bairro ou comunidade) *", "text"],
                ["horas", "Vale por quantas horas? *", "select", [["3", "3 horas"], ["6", "6 horas"], ["12", "12 horas"], ["24", "24 horas"]]]] },
@@ -20135,7 +20144,7 @@ window.addEventListener("DOMContentLoaded", () => {
                ["lugar", "Lugar da foto ou da história", "text"]] },
     sinoCidade: { cat: "Sino da cidade", badge: "🔔 Sino da cidade", grupo: "cidade", sino: true, semFoto: true, zapOpt: true,
       titulo: "Tocar o sino da cidade", botao: "Administração/guardião: tocar o sino", done: "Encerrado", doneBtn: "Encerrar aviso",
-      nota: "O sino da cidade é o aviso importante da cidade: falta de água, falta de luz, estrada fechada ou festa chegando. Só recebe quem segue esta cidade e marcou o sininho. Quem não segue ou não marcou não recebe nada.",
+      nota: "O sino da cidade é o aviso importante da cidade: falta de água, falta de luz, estrada fechada ou festa chegando. Só recebe quem segue esta cidade e marcou o sininho. Quem não segue ou não marcou não recebe nada. Faltou água? Liga 115, Copasa. Faltou luz? Liga 116, Cemig.",
       fields: [["validade", "Vale até quando? *", "date"]] },
     filaCidade: { cat: "Fila e atendimento da cidade", badge: "🎫 Atendimento da cidade", grupo: "cidade", empresaAdmin: true, semFoto: true,
       titulo: "Cadastrar atendimento", botao: "Responsável: cadastrar atendimento", done: "Encerrado", doneBtn: "Encerrar",
