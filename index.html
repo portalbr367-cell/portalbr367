@@ -21842,12 +21842,18 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
   function ofertas() { return (state.ads || []).filter(function (a) { return ativo(a) && ehOferta(a) && naCidade(a); }); }
   function vagas() { return (state.ads || []).filter(function (a) { return ativo(a) && ehVaga(a) && naCidade(a); }); }
   function relampago() {
-    return ofertas().filter(function (a) {
-      var fim = Number(a.expiresAt || 0);
-      var validade = a.diaADia && a.diaADia.validade;
-      return fim > Date.now() && fim - Date.now() <= 12 * 3600e3
-        && (!validade || validade === hojeSP());
-    }).sort(function (x, y) { return Number(x.expiresAt) - Number(y.expiresAt); });
+    /* DURACAO-VITRINE-19-12: relampago vale 5 dias; oferta do
+       dia continua so hoje e entra enquanto nao acabou. */
+    return (state.ads || []).filter(function (a) {
+      if (!ativo(a) || !naCidade(a)) return false;
+      var texto = ((a.category || "") + " " + (a.title || "")).toLowerCase();
+      var ehRelampago = /relâmpago|relampago|promoção da loja|promocao da loja|achadinho/.test(texto)
+        || (a.sonhoAlto && (a.sonhoAlto.kind === "cupom" || a.sonhoAlto.kind === "aniversarioLoja"));
+      if (ehRelampago) return true;
+      if (!ehOferta(a)) return false;
+      var fim = typeof adExpiresAt === "function" ? adExpiresAt(a) : Number(a.expiresAt || 0);
+      return fim > Date.now() && fim - Date.now() <= 12 * 3600e3;
+    }).sort(function (x, y) { return Number(y.createdAt || 0) - Number(x.createdAt || 0); });
   }
   function almocos() {
     var lugares = (state.foodPlaces || []).filter(function (f) {
@@ -22026,10 +22032,10 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
   function relampagoHTML() {
     return texto("Só oferta de verdade, com hora de acabar, da sua cidade. Sem inventar desconto nem urgência falsa.")
       + listaItens(relampago(),
-          "Nenhuma oferta relâmpago agora em " + state.selectedCity + ". Quando uma loja postar oferta que acaba hoje, ela aparece aqui com a hora que acaba.",
+          "Nenhuma oferta relâmpago agora em " + state.selectedCity + ". Oferta relâmpago e promoção de loja valem 5 dias; oferta do dia vale só hoje.",
           function (a) {
-            return '<span class="block text-[11px] font-extrabold text-terracotta-700">⚡ Acaba hoje às '
-              + horaSP(a.expiresAt) + "</span>";
+            return '<span class="block text-[11px] font-extrabold text-terracotta-700">⚡ '
+              + (window.portalRelogioVencimento ? window.portalRelogioVencimento(a) : horaSP(a.expiresAt)) + "</span>";
           });
   }
   function alertaHTML() {
@@ -22488,5 +22494,274 @@ section.py-6:has(> div > div.grid > div.col-span-full:only-child){padding-top:10
   }
 })();
 </script>
+
+<script>
+/* DURACAO-VITRINE-19-12: duracao organizada + Vitrine do Vale.
+   Diario todo dia; 24h; 5 dias; 7 dias; 30 dias; permanente;
+   data marcada some/muda depois da data. Venceu e nao renovou:
+   sai da area publica. Vitrine: recentes primeiro + relogio. */
+(function () {
+  var DIA = 864e5, HORA = 3600e3;
+  function $(id) { return document.getElementById(id); }
+  function esc(v) { return typeof escapeHTML === "function" ? escapeHTML(v == null ? "" : v) : String(v == null ? "" : v).replace(/</g, "&lt;"); }
+  function kindDe(ad) {
+    return (ad && ad.diaADia && ad.diaADia.kind) || (ad && ad.sonhoAlto && ad.sonhoAlto.kind)
+      || (ad && ad.bocaAberta && ad.bocaAberta.kind) || "";
+  }
+  function dadosDe(ad) { return (ad && (ad.diaADia || ad.sonhoAlto || ad.bocaAberta)) || {}; }
+  function textoDe(ad) {
+    return String((ad && ad.category || "") + " " + (ad && ad.title || "") + " " + (ad && ad.description || "")).toLowerCase();
+  }
+  function fimDoDiaDe(ts) {
+    var dia = "";
+    try { dia = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(ts)); }
+    catch (e) { dia = new Date(ts).toISOString().slice(0, 10); }
+    return Date.parse(dia + "T23:59:59-03:00");
+  }
+  function fimDoDiaISO(iso) { var t = Date.parse(String(iso || "") + "T23:59:59-03:00"); return isNaN(t) ? 0 : t; }
+
+  /* Classificacao: {tipo, dias} tipo = diario|24h|5d|7d|30d|
+     permanente|data. Oferta do dia = diario; relampago = 5d. */
+  window.portalDuracaoDe = function (ad) {
+    if (!ad) return { tipo: "30d", dias: 30, rotulo: "30 dias" };
+    var kind = kindDe(ad), d = dadosDe(ad), texto = textoDe(ad), cat = String(ad.category || "").toLowerCase();
+    var permanente = ["igreja", "memoriaCidade", "aniversarioCidade", "fotoAntigaHoje",
+      "muralSaudade", "receitaVovo", "receitaVoz", "lixo", "onibus", "bancoHoras"].indexOf(kind) >= 0
+      || /história da cidade|historia da cidade|ponto turístico|ponto turistico|cachoeira|telefone de emergência|telefone de emergencia|memória antiga|memoria antiga|institucional|mapa do vale|igreja|escola|hospital/.test(cat);
+    if (permanente) return { tipo: "permanente", dias: 0, rotulo: "Permanente" };
+    if (["oferta", "feiraRoca", "chegouHoje", "achadosFeira"].indexOf(kind) >= 0
+      || /oferta do dia|colheita de hoje|preço da feira|preco da feira|achado da feira|chegou hoje/.test(cat))
+      return { tipo: "diario", dias: 0, rotulo: "Só hoje" };
+    if (kind === "estrada" || kind === "aguaLuz" || kind === "sinoCidade"
+      || (kind === "aviso" && /chuva|estrada|falta de água|falta de agua|falta de luz|energia|fila|rio hoje|aviso rápido|aviso rapido|livre hoje/.test(texto)))
+      return { tipo: "24h", dias: 1, rotulo: "24 horas" };
+    if (kind === "cupom" || kind === "aniversarioLoja" || kind === "empresaMes"
+      || /relâmpago|relampago|promoção da loja|promocao da loja|produto em destaque|achadinho|oportunidade especial|campanha rápida|campanha rapida|pequeno evento/.test(texto))
+      return { tipo: "5d", dias: 5, rotulo: "5 dias" };
+    if (kind === "cestaRoca"
+      || /vaga temporária|vaga temporaria|serviço da semana|servico da semana|disponibilidade na semana|cesta da roça|cesta da roca|encomenda semanal|promoção da semana|promocao da semana|campanha de doação|campanha de doacao/.test(texto))
+      return { tipo: "7d", dias: 7, rotulo: "7 dias" };
+    if (["carona", "curso", "esporte", "mutirao", "caravana", "transporteConsulta", "jogoCidade", "filaCidade"].indexOf(kind) >= 0
+      || (d && (d.dia || d.validade) && ["aviso"].indexOf(kind) >= 0))
+      return { tipo: "data", dias: 0, rotulo: "Até a data marcada" };
+    return { tipo: "30d", dias: 30, rotulo: "30 dias" };
+  };
+
+  var expOriginal = typeof adExpiresAt === "function" ? adExpiresAt : null;
+  function vencimento(ad) {
+    if (!ad) return 0;
+    var created = Number(ad.createdAt) || 0;
+    var salvo = Number(ad.expiresAt) || 0;
+    var dur = window.portalDuracaoDe(ad), d = dadosDe(ad);
+    if (dur.tipo === "permanente") return 0;
+    if (!created) return salvo;
+    if (dur.tipo === "diario") return fimDoDiaDe(created);
+    if (dur.tipo === "24h") {
+      var horas = Number(d.horas) > 0 ? Math.min(24, Number(d.horas)) : 24;
+      return created + horas * HORA;
+    }
+    if (dur.tipo === "data") {
+      var fim = fimDoDiaISO(d.dia || d.validade || "");
+      if (fim) return fim;
+      return salvo || created + 30 * DIA;
+    }
+    /* 5d/7d/30d: teto a partir da publicacao; renovacao empurra
+       a partir do dia em que renovou, sem passar do tamanho. */
+    var teto = created + dur.dias * DIA;
+    var renovado = Number(ad.renewedAt) || 0;
+    if (renovado) teto = Math.max(teto, renovado + dur.dias * DIA);
+    if (salvo > 0) return Math.min(salvo, Math.max(teto, renovado ? salvo : 0)) || teto;
+    return teto;
+  }
+  window.portalVencimento = vencimento;
+  try {
+    adExpiresAt = vencimento;
+    isAdExpired = function (ad) { var exp = vencimento(ad); return exp > 0 && Date.now() > exp; };
+    adExpiryLabel = function (ad) { return window.portalRelogioVencimento(ad); };
+  } catch (e) { /* sem travar a pagina */ }
+
+  window.portalRelogioVencimento = function (ad) {
+    var dur = window.portalDuracaoDe(ad);
+    if (dur.tipo === "permanente") return "⏳ Permanente";
+    var exp = vencimento(ad);
+    if (!exp) return "";
+    var falta = exp - Date.now();
+    if (falta <= 0) return "⏳ Vencido";
+    var dias = Math.floor(falta / DIA), horas = Math.floor((falta % DIA) / HORA);
+    var min = Math.floor((falta % HORA) / 60000);
+    if (dias >= 1) return "⏳ Faltam " + dias + (dias === 1 ? " dia" : " dias") + (horas ? " e " + horas + "h" : "") + " pra vencer";
+    if (horas >= 1) return "⏳ Faltam " + horas + "h" + (min ? " " + min + "min" : "") + " pra vencer";
+    return "⏳ Faltam " + Math.max(1, min) + " min pra vencer";
+  };
+
+  /* Renovar: pergunta antes; nao renovou, sai da area publica
+     (vencido ja nao aparece). Vendido/alugado nao renova. */
+  var renovarOriginal = window.renewMyAd;
+  window.renewMyAd = function (id) {
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad) return;
+    if (ad.concludedStatus) { showToast("Já foi marcado " + ad.concludedStatus + ": não renova. Crie uma publicação nova.", "error"); return; }
+    var dur = window.portalDuracaoDe(ad);
+    if (dur.tipo === "permanente") { showToast("Isso é permanente, não vence e não precisa renovar."); return; }
+    if (dur.tipo === "diario" || dur.tipo === "24h" || dur.tipo === "data") {
+      showToast("Isso é do dia ou tem data marcada: amanhã publique de novo, grátis.", "error"); return;
+    }
+    var p = state.currentParticipant;
+    if (!state.isAdmin && !(p && p.id === ad.authorId)) return;
+    if (!confirm("Quer renovar \"" + ad.title + "\" por mais " + dur.dias + " dias? É grátis. Se não renovar, sai da área pública quando vencer.")) return;
+    ad.renewedAt = Date.now();
+    ad.expiresAt = Date.now() + dur.dias * DIA;
+    ad.duration = String(dur.dias);
+    ad.paused = false;
+    if (window.portalAdHistory) portalAdHistory(ad, "Renovado por mais " + dur.dias + " dias");
+    saveState();
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    if (typeof renderCategoriesAndAds === "function") renderCategoriesAndAds();
+    if (window.portalRenderVitrine) window.portalRenderVitrine();
+    showToast("Renovado por mais " + dur.dias + " dias!");
+  };
+
+  /* Pergunta de vencimento: uma vez por dia por anuncio, so do
+     dono, perto de vencer ou ja vencido. */
+  window.portalPerguntarRenovacao = function (forcar) {
+    try {
+      var p = state.currentParticipant;
+      if (!p) return false;
+      var hoje = new Date().toISOString().slice(0, 10);
+      var meu = (state.ads || []).find(function (a) {
+        if (a.authorId !== p.id || a.concludedStatus || a.paused || a.status !== "aprovado") return false;
+        var dur = window.portalDuracaoDe(a);
+        if (["permanente", "diario", "24h", "data"].indexOf(dur.tipo) >= 0) return false;
+        var exp = vencimento(a);
+        if (!exp || exp - Date.now() > 3 * DIA) return false;
+        if (!forcar) {
+          try { if (localStorage.getItem("PORTAL_RENOVAR_" + a.id + "_" + hoje)) return false; } catch (e) {}
+        }
+        return true;
+      });
+      if (!meu) return false;
+      try { localStorage.setItem("PORTAL_RENOVAR_" + meu.id + "_" + hoje, "1"); } catch (e) {}
+      var vencido = vencimento(meu) <= Date.now();
+      if (confirm((vencido ? "Seu anúncio \"" + meu.title + "\" venceu e saiu da área pública. " : "Seu anúncio \"" + meu.title + "\" está perto de vencer. ")
+        + "Quer renovar grátis? Se não renovar, ele sai da área pública.")) {
+        meu.renewedAt = Date.now();
+        meu.expiresAt = Date.now() + window.portalDuracaoDe(meu).dias * DIA;
+        saveState();
+        if (typeof syncAdToSupabase === "function") syncAdToSupabase(meu);
+        if (typeof renderCategoriesAndAds === "function") renderCategoriesAndAds();
+        showToast("Renovado! Já voltou pra área pública.");
+      }
+      return true;
+    } catch (e) { return false; }
+  };
+  setTimeout(function () { window.portalPerguntarRenovacao(false); }, 6000);
+
+  /* ---------- Vitrine do Vale ---------- */
+  function naCidade(a) { return !window.portalItemInSelectedCity || window.portalItemInSelectedCity(a); }
+  function vitrineItens() {
+    return (state.ads || []).filter(function (a) {
+      return a.status === "aprovado" && !a.paused && naCidade(a)
+        && !(typeof isAdExpired === "function" && isAdExpired(a));
+    }).sort(function (x, y) { return Number(y.createdAt || 0) - Number(x.createdAt || 0); });
+  }
+  window.portalVitrineItens = vitrineItens;
+  function precoDe(a) {
+    if (a.concludedStatus) return a.concludedStatus;
+    if (Number(a.price) > 0) return "R$ " + Number(a.price).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+    return a.priceMode || "Grátis";
+  }
+  function regrasHTML() {
+    var linhas = [
+      ["Todo dia", "Bom dia, Vale! • versículo (só quem quer) • receita • curiosidade • Pausa pro Café 15h • quiz • pergunta do dia • onde almoçar • colheita, preço e achado da feira até o fim do dia • foto do dia troca todo dia"],
+      ["24 horas", "Stories • aviso rápido • chuva e estrada • falta de água/luz • fila • rio hoje • livre hoje"],
+      ["5 dias", "Oferta relâmpago • promoção de loja • produto em destaque • achadinhos • pequeno evento e campanha rápida"],
+      ["7 dias", "Vaga temporária • serviço da semana • cesta da roça • encomenda semanal • carona programada até a viagem • campanha de doação • promoção da semana"],
+      ["30 dias", "Anúncio • casa pra alugar • imóvel à venda • veículo • serviço temporário • vaga de emprego • classificados • oportunidade"],
+      ["Permanente", "História das cidades • bairros e comunidades • ponto turístico • cachoeira e rio • escola e hospital • telefone de emergência • igreja • memória antiga • institucional • mapa do Vale"],
+      ["Data marcada", "Festa • show • campeonato • evento religioso • caravana • reunião • curso • inscrição: passou a data, some ou muda de situação"]];
+    return '<div class="clay-card border border-sand-300 rounded-3xl p-4 sm:p-5 shadow-sm space-y-2">'
+      + '<h3 class="font-display font-extrabold text-base sm:text-lg text-charcoal-900">⏳ Quanto tempo cada coisa fica</h3>'
+      + linhas.map(function (l) {
+          return '<p class="text-xs sm:text-sm text-charcoal-800/85 border-t border-sand-200 pt-1.5"><strong>'
+            + esc(l[0]) + ":</strong> " + esc(l[1]) + "</p>";
+        }).join("")
+      + '<p class="text-xs sm:text-sm text-charcoal-800/85 border-t border-sand-200 pt-1.5">Venceu, o Portal pergunta se quer renovar. Se não renovar, sai da área pública. Vendeu ou alugou, marca antes do vencimento. Oferta do dia vale só hoje; oferta relâmpago vale 5 dias.</p></div>';
+  }
+  function vitrineHTML() {
+    var itens = vitrineItens();
+    var busca = ($("portal-vitrine-busca") && $("portal-vitrine-busca").value || "").toLowerCase();
+    if (busca) itens = itens.filter(function (a) {
+      return ((a.title || "") + " " + (a.category || "") + " " + (a.description || "")).toLowerCase().indexOf(busca) >= 0;
+    });
+    var lista = itens.length ? itens.slice(0, 60).map(function (a) {
+      var foto = a.photos && a.photos[0]
+        ? '<img loading="lazy" decoding="async" src="' + esc(a.photos[0]) + '" alt="" class="w-full h-36 object-cover rounded-2xl border border-sand-200" />' : "";
+      return '<article class="clay-card border border-sand-300 rounded-3xl p-4 shadow-sm space-y-2">' + foto
+        + '<p class="text-[11px] font-extrabold text-terracotta-700">' + esc(a.category || "Publicação") + " • " + esc(window.portalDuracaoDe(a).rotulo) + "</p>"
+        + '<h3 class="font-display font-extrabold text-base text-charcoal-900">' + esc(a.title) + "</h3>"
+        + (a.description ? '<p class="text-xs sm:text-sm text-charcoal-800/85">' + esc(String(a.description).slice(0, 160)) + "</p>" : "")
+        + '<p class="text-sm font-extrabold text-charcoal-900">' + esc(precoDe(a)) + "</p>"
+        + '<p class="text-[11px] font-extrabold text-terracotta-700">' + esc(window.portalRelogioVencimento(a)) + "</p>"
+        + '<p class="text-[11px] text-charcoal-800/70">' + esc(a.authorName || "") + " • " + esc(a.city || state.selectedCity) + "</p>"
+        + "</article>";
+    }).join("")
+      : '<p class="text-xs sm:text-sm text-charcoal-800/85">Nada na vitrine de ' + esc(state.selectedCity) + " agora. Quando alguém publicar, aparece aqui, o mais novo primeiro.</p>";
+    return '<p class="text-xs sm:text-sm text-charcoal-800/85">Publicações mais recentes primeiro em <strong>'
+      + esc(state.selectedCity) + '</strong>, cada uma com o relógio de quanto falta pra vencer. É a mesma publicação dos classificados, sem duplicar.</p>'
+      + '<input id="portal-vitrine-busca" type="search" placeholder="Procurar na vitrine..." value="' + esc(busca) + '" oninput="portalRenderVitrine(true)" class="w-full px-4 py-3 bg-white border border-sand-300 rounded-2xl text-sm" />'
+      + '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">' + lista + "</div>"
+      + regrasHTML();
+  }
+  window.portalRenderVitrine = function (manterBusca) {
+    var corpo = $("portal-tela-vitrine-corpo");
+    if (!corpo || $("portal-tela-vitrine").classList.contains("hidden")) return;
+    var foco = manterBusca && document.activeElement && document.activeElement.id === "portal-vitrine-busca";
+    var pos = foco ? document.activeElement.selectionStart : 0;
+    corpo.innerHTML = vitrineHTML();
+    if (foco) { var el = $("portal-vitrine-busca"); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) {} } }
+  };
+  window.portalAbrirVitrine = function () {
+    var el = $("portal-tela-vitrine");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "portal-tela-vitrine";
+      el.className = "fixed inset-0 z-[60] hidden bg-sand-50 overflow-y-auto";
+      el.innerHTML = '<div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-4">'
+        + '<div class="flex flex-wrap items-center gap-3">'
+        + '<button type="button" onclick="portalFecharVitrine()" class="px-4 py-2.5 rounded-xl bg-charcoal-900 text-white text-xs font-extrabold">← Voltar</button>'
+        + '<h2 class="font-display text-xl sm:text-2xl font-extrabold text-charcoal-900">🛍️ Vitrine do Vale</h2></div>'
+        + '<div id="portal-tela-vitrine-corpo" class="space-y-4"></div></div>';
+      document.body.appendChild(el);
+    }
+    el.classList.remove("hidden");
+    el.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+    window.portalRenderVitrine();
+  };
+  window.portalFecharVitrine = function () {
+    var el = $("portal-tela-vitrine");
+    if (el) el.classList.add("hidden");
+    document.body.style.overflow = "";
+  };
+  function montarEntrada() {
+    if ($("vitrine-vale-entrada")) return;
+    var ref = $("programacao-dia-entrada") || $("pausa-cafe-entrada") || $("receita-versiculo");
+    if (!ref || !ref.parentNode) return;
+    var sec = document.createElement("section");
+    sec.id = "vitrine-vale-entrada";
+    sec.className = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5";
+    sec.innerHTML = '<div class="clay-card border border-sand-300 rounded-3xl p-4 sm:p-6 shadow-sm space-y-3">'
+      + '<h2 class="font-display font-extrabold text-lg sm:text-xl text-charcoal-900">🛍️ Vitrine do Vale</h2>'
+      + '<p class="text-xs sm:text-sm text-charcoal-800/85">O mais novo primeiro, com relógio de quanto falta pra vencer. Assim você sabe se a informação ainda está atualizada.</p>'
+      + '<button type="button" onclick="portalAbrirVitrine()" class="px-4 py-2.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-extrabold transition">🛍️ Abrir a Vitrine do Vale</button>'
+      + "</div>";
+    ref.parentNode.insertBefore(sec, ref.nextSibling);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", montarEntrada);
+  else montarEntrada();
+  setTimeout(montarEntrada, 2000);
+})();
+</script>
+
 </body>
 </html>
