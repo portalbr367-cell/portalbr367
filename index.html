@@ -2,6 +2,7 @@
 <html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
+  <meta name="portal-build" content="10" /> <!-- ATUALIZA-NOVO-19-12 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>
     /* SEM-PISCAR-DIA-NOITE-16-12: tema e ceu decididos antes de pintar.
@@ -4753,7 +4754,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <div>
             <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Avisos da cidade</span>
             <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">📌 Quadro de Avisos — <span class="city-name-label text-terracotta-600">Turmalina-MG</span></h2>
-            <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Aviso oficial do Portal, publicado só pela Adellia. Aqui você só lê: ninguém mais publica no quadro.</p>
+            <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Aviso útil da cidade, com origem certa: <strong>Oficial</strong>, <strong>Portal</strong> ou <strong>Comunidade</strong>. Só a Adellia publica direto; aviso de morador só aparece depois que ela aprovar, e nunca como oficial.</p>
           </div>
         <!-- COPASA-CEMIG-19-12: faltou agua/luz, liga direto -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" aria-label="Faltou água ou luz? Ligue">
@@ -4764,7 +4765,31 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <span aria-hidden="true">💡</span> Faltou luz? Cemig 116 — Ligar agora
           </a>
         </div>
-          <button type="button" id="quadro-publicar-btn" onclick="portalOpenDiaForm('aviso')" class="hidden px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow shrink-0">Publicar aviso</button>
+          <button type="button" id="quadro-publicar-btn" onclick="portalOpenDiaForm('aviso')" class="px-4 py-2.5 rounded-xl text-white text-xs font-bold transition shadow shrink-0" style="background:#A94F36">Enviar aviso pra aprovação</button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <select autocomplete="off" id="dia-filter-aviso-categoria" onchange="portalRenderDiaADia()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs font-bold" aria-label="Filtrar por categoria">
+            <option value="ALL">Todas as categorias</option>
+            <option value="agua">💧 Falta de água</option>
+            <option value="luz">💡 Falta de luz</option>
+            <option value="estrada">🛣️ Estrada e interdição</option>
+            <option value="tempo">🌧️ Tempo e chuva</option>
+            <option value="farmacia">💊 Farmácia de plantão</option>
+            <option value="coleta">🗑️ Coleta de lixo</option>
+            <option value="transporte">🚌 Transporte entre cidades</option>
+            <option value="curso">🎓 Curso gratuito</option>
+            <option value="igreja">⛪ Horário de igreja</option>
+            <option value="servico">🏛️ Serviço público</option>
+            <option value="achados">🔎 Achados e perdidos</option>
+            <option value="doacao">🤲 Doação</option>
+            <option value="outro">📌 Outro aviso útil</option>
+          </select>
+          <select autocomplete="off" id="dia-filter-aviso-origem" onchange="portalRenderDiaADia()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs font-bold" aria-label="Filtrar por origem">
+            <option value="ALL">Todas as origens</option>
+            <option value="oficial">🏛️ Oficial</option>
+            <option value="portal">📌 Portal</option>
+            <option value="comunidade">👥 Comunidade</option>
+          </select>
         </div>
         <input type="text" id="dia-search-aviso" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar aviso..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
         <div id="dia-grid-aviso" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -6168,10 +6193,58 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <label class="flex items-start gap-2.5 p-2.5 rounded-2xl cursor-pointer sm:col-span-2" style="background:#F5F4EF;border:1px solid #D9A13A"><input autocomplete="off" type="checkbox" id="dd-bicho-autoriza-whatsapp" class="mt-0.5" checked /><span class="text-[11px] font-bold leading-snug" style="color:#203A55">Autorizo mostrar o botão de WhatsApp no anúncio, pra quem achar meu bicho falar comigo. Desmarque se não quiser mostrar.</span></label>
           <p class="text-[11px] font-bold sm:col-span-2" style="color:#A94F36">🔒 Por segurança: não coloque endereço completo de casa. Só cidade, bairro ou comunidade e local aproximado.</p>
         </div>
-        <div id="dd-fields-aviso" class="hidden">
-          <label class="font-bold text-charcoal-800 block mb-1">Vale até quando? *</label>
-          <input autocomplete="off" type="date" id="dd-aviso-validade" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
-          <p class="text-[11px] text-charcoal-800/70 mt-1">No máximo 30 dias. Quando vencer, o aviso sai sozinho do quadro.</p>
+        <div id="dd-fields-aviso" class="hidden space-y-3">
+          <!-- QUADRO-SPEC-19-12: categorias, origem, cidades e prazos dela -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="font-bold text-charcoal-800 block mb-1">Categoria do aviso *</label>
+              <select autocomplete="off" id="dd-aviso-categoria" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl">
+                <option value="agua">💧 Falta de água</option>
+                <option value="luz">💡 Falta de luz</option>
+                <option value="estrada">🛣️ Estrada e interdição</option>
+                <option value="tempo">🌧️ Tempo e chuva</option>
+                <option value="farmacia">💊 Farmácia de plantão</option>
+                <option value="coleta">🗑️ Coleta de lixo</option>
+                <option value="transporte">🚌 Transporte entre cidades</option>
+                <option value="curso">🎓 Curso gratuito</option>
+                <option value="igreja">⛪ Horário de igreja</option>
+                <option value="servico">🏛️ Serviço público</option>
+                <option value="achados">🔎 Achados e perdidos</option>
+                <option value="doacao">🤲 Doação</option>
+                <option value="outro">📌 Outro aviso útil</option>
+              </select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Origem do aviso *</label>
+              <select autocomplete="off" id="dd-aviso-origem" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl">
+                <option value="comunidade">👥 Comunidade (morador)</option>
+                <option value="portal">📌 Portal BR-367</option>
+                <option value="oficial">🏛️ Oficial (prefeitura/órgão)</option>
+              </select>
+              <p id="dd-aviso-origem-nota" class="text-[11px] font-bold mt-1" style="color:#A94F36">Aviso de morador é sempre Comunidade, nunca oficial, e só aparece depois da aprovação da Adellia.</p></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Quem enviou / fonte *</label>
+              <input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="dd-aviso-fonte" placeholder="Ex: Copasa, Prefeitura, morador do Centro" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Cidade do aviso *</label>
+              <select autocomplete="off" id="dd-aviso-cidade" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Começa quando? *</label>
+              <input autocomplete="off" type="datetime-local" id="dd-aviso-inicio" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Vale por quanto tempo? *</label>
+              <select autocomplete="off" id="dd-aviso-prazo" onchange="portalQuadroPrazoSync()" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl">
+                <option value="24h">24 horas</option>
+                <option value="48h">48 horas</option>
+                <option value="7d">7 dias</option>
+                <option value="15d">15 dias</option>
+                <option value="30d">30 dias</option>
+                <option value="personalizada">Data personalizada</option>
+              </select></div>
+            <div id="dd-aviso-validade-wrap" class="hidden"><label class="font-bold text-charcoal-800 block mb-1">Vale até quando? *</label>
+              <input autocomplete="off" type="date" id="dd-aviso-validade" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+              <p class="text-[11px] text-charcoal-800/70 mt-1">No máximo 30 dias. Quando vencer, o aviso sai sozinho do quadro.</p></div>
+          </div>
+          <details id="dd-aviso-cidades-wrap" class="rounded-2xl p-3" style="background:#F5F4EF;border:1px solid #D9A13A">
+            <summary class="text-[11px] font-extrabold cursor-pointer" style="color:#203A55">Aparecer em outras cidades também (só administração)</summary>
+            <div id="dd-aviso-cidades" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 mt-2 max-h-44 overflow-y-auto"></div>
+          </details>
+          <div class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900">
+            🚫 Não entra no quadro: notícia policial, acidente, morte, violência ou briga, crime ou acusação sem prova, boato ou notícia falsa, exposição de vítima, criança ou adolescente, foto chocante, dado pessoal de outra pessoa, ataque, xingamento ou discriminação, conteúdo sexual, vaquinha ou pedido de dinheiro sem comprovação, e propaganda de venda (venda é nos classificados).
+          </div>
         </div>
         <div id="dd-fields-farmacia" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label class="font-bold text-charcoal-800 block mb-1">Plantão começa *</label><input autocomplete="off" type="datetime-local" id="dd-farmacia-inicio" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
@@ -13853,7 +13926,7 @@ window.addEventListener("DOMContentLoaded", () => {
             window.portalRecarregarNovaVersao();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js?v=9", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=10", { updateViaCache: "none" })
             .then(function (reg) {
               function buscarNova() { reg.update().catch(function () {}); }
               if (reg.waiting && navigator.serviceWorker.controller)
@@ -18373,9 +18446,52 @@ window.addEventListener("DOMContentLoaded", () => {
     return Boolean(autor && (autor.isCEO || autor.role === "ceo_equipe"));
   }
   window.portalAvisoLiberado = avisoLiberado;
+  /* QUADRO-SPEC-19-12: categorias e origem dela */
+  var QUADRO_CATS = {
+    agua: ["💧", "Falta de água"], luz: ["💡", "Falta de luz"],
+    estrada: ["🛣️", "Estrada e interdição"], tempo: ["🌧️", "Tempo e chuva"],
+    farmacia: ["💊", "Farmácia de plantão"], coleta: ["🗑️", "Coleta de lixo"],
+    transporte: ["🚌", "Transporte entre cidades"], curso: ["🎓", "Curso gratuito"],
+    igreja: ["⛪", "Horário de igreja"], servico: ["🏛️", "Serviço público"],
+    achados: ["🔎", "Achados e perdidos"], doacao: ["🤲", "Doação"],
+    outro: ["📌", "Outro aviso útil"]
+  };
+  var QUADRO_ORIGENS = {
+    oficial: ["🏛️ Oficial", "#203A55", "#FFFFFF"],
+    portal: ["📌 Portal", "#315B47", "#FFFFFF"],
+    comunidade: ["👥 Comunidade", "#D9A13A", "#203A55"]
+  };
+  /* morador NUNCA aparece como oficial: origem oficial/portal so
+     vale em aviso publicado/aprovado pela Adellia */
+  function quadroOrigem(ad) {
+    var d = (ad && ad.diaADia) || {};
+    if (!avisoLiberado(ad)) return "comunidade";
+    if (d.origem === "oficial" || d.origem === "portal") return d.origem;
+    if (d.origem === "comunidade") return "comunidade";
+    return "portal";
+  }
+  window.portalQuadroOrigem = quadroOrigem;
+  window.portalQuadroPrazoSync = function () {
+    var wrap = $("dd-aviso-validade-wrap");
+    if (wrap) wrap.classList.toggle("hidden", val("dd-aviso-prazo") !== "personalizada");
+  };
+  window.portalQuadroResolver = function (id) {
+    if (!ehAdminOuCeo()) { showToast("Só a Adellia marca aviso como resolvido.", "error"); return; }
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad || kindOf(ad) !== "aviso") return;
+    if (!confirm("Marcar \"" + ad.title + "\" como resolvido? Ele sai do quadro e fica no histórico.")) return;
+    ad.concludedStatus = "Resolvido";
+    ad.updatedAt = Date.now();
+    if (window.portalAdHistory) portalAdHistory(ad, "Resolvido pela Adellia");
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    saveState(); window.portalRenderDiaADia();
+    showToast("Aviso resolvido e fora do quadro.");
+  };
   function atualizarBotaoQuadro() {
     var btn = $("quadro-publicar-btn");
-    if (btn) btn.classList.toggle("hidden", !ehAdminOuCeo());
+    if (!btn) return;
+    btn.classList.remove("hidden");
+    btn.textContent = ehAdminOuCeo() ? "Publicar aviso" : "Enviar aviso pra aprovação";
   }
   window.portalQuadroAprovar = function (id) {
     if (!ehAdminOuCeo()) { showToast("Só a Adellia aprova aviso do quadro.", "error"); return; }
@@ -18383,6 +18499,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (!ad || kindOf(ad) !== "aviso") return;
     ad.status = "aprovado";
     ad.quadroAprovadoPorAdmin = true;
+    if (ad.diaADia && !ad.diaADia.publicadoPorAdmin) ad.diaADia.origem = "comunidade";
     ad.updatedAt = Date.now();
     if (window.portalAdHistory) portalAdHistory(ad, "Aprovado pela Adellia pro quadro");
     if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
@@ -18587,10 +18704,8 @@ window.addEventListener("DOMContentLoaded", () => {
       (state.currentParticipant.isCEO || (window.portalIsCompanyAccount && portalIsCompanyAccount(state.currentParticipant))));
   }
   window.portalOpenDiaForm = function (kind, editId) {
-    if (kind === "aviso" && !ehAdminOuCeo()) {
-      showToast("O quadro de avisos é só da Adellia. Aqui você só lê os avisos.", "error");
-      return;
-    }
+    /* QUADRO-SPEC-19-12: morador envia, fica pendente; so a
+       Adellia publica direto no quadro. */
     if (!state.currentParticipant && !state.isAdmin) {
       showToast("Faça seu cadastro ou login para publicar.", "error");
       if (typeof openParticipantGate === "function") openParticipantGate();
@@ -18605,8 +18720,9 @@ window.addEventListener("DOMContentLoaded", () => {
     var ad = editId ? (state.ads || []).find(function (a) { return a.id === editId; }) : null;
     if (ad) kind = kindOf(ad) || kind;
     if (ad && ad.concludedStatus) { showToast("Isso já foi encerrado e não edita mais. Se quiser, apague a publicação.", "error"); return; }
-    if (ad && kindOf(ad) === "aviso" && !ehAdminOuCeo()) {
-      showToast("Aviso do quadro só a Adellia edita.", "error"); return;
+    if (ad && kindOf(ad) === "aviso" && !ehAdminOuCeo() &&
+        !(state.currentParticipant && state.currentParticipant.id === ad.authorId)) {
+      showToast("Aviso do quadro só a Adellia ou quem enviou edita.", "error"); return;
     }
     if (ad && !(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId))) {
       showToast("Só quem publicou ou a administração pode editar.", "error"); return;
@@ -18620,7 +18736,13 @@ window.addEventListener("DOMContentLoaded", () => {
     if (subtituloDia) subtituloDia.textContent = kind === "oferta" ? "Grátis. Vale 24 horas da publicação ou até acabar o estoque." : "Grátis.";
     $("dd-title-label").textContent = t[1];
     $("dd-desc-label").textContent = t[2];
-    $("dd-submit-btn").textContent = ad ? "Salvar alterações" : (kind === "aviso" ? "Publicar aviso no quadro" : kind === "indicacao" && !ehAdminOuCeo() ? "Enviar indicação pra aprovação" : "Publicar grátis");
+    $("dd-submit-btn").textContent = ad ? "Salvar alterações" : (kind === "aviso" ? (ehAdminOuCeo() ? "Publicar aviso no quadro" : "Enviar aviso pra aprovação") : kind === "indicacao" && !ehAdminOuCeo() ? "Enviar indicação pra aprovação" : "Publicar grátis");
+    if (kind === "aviso") {
+      var subQ = $("dia-modal-subtitle");
+      if (subQ) subQ.textContent = ehAdminOuCeo()
+        ? "Você publica direto no quadro. Escolha categoria, origem, cidades e prazo."
+        : "Seu aviso vai pra aprovação da Adellia e só aparece depois. Origem: Comunidade, nunca oficial.";
+    }
     if (kind === "bicho") window.portalBichoTipoSync();
     ["oferta", "achei", "carona", "farmacia", "onibus", "aviso", "bicho", "curso", "igreja", "esporte", "estrada", "indicacao"].forEach(function (k) {
       var el = $("dd-fields-" + k); if (el) el.classList.toggle("hidden", k !== kind);
@@ -18651,6 +18773,30 @@ window.addEventListener("DOMContentLoaded", () => {
     setVal("dd-onibus-dias", d.dias || "");
     setVal("dd-onibus-horarios", d.horarios || "");
     setVal("dd-aviso-validade", d.validade || "");
+    /* QUADRO-SPEC-19-12: campos do aviso */
+    setVal("dd-aviso-categoria", d.categoria || "outro");
+    setVal("dd-aviso-origem", ehAdminOuCeo() ? (d.origem || "portal") : "comunidade");
+    var selOrigem = $("dd-aviso-origem");
+    if (selOrigem) selOrigem.disabled = !ehAdminOuCeo();
+    var notaOrigem = $("dd-aviso-origem-nota");
+    if (notaOrigem) notaOrigem.classList.toggle("hidden", ehAdminOuCeo());
+    setVal("dd-aviso-fonte", d.fonte || "");
+    fillCities($("dd-aviso-cidade"), d.cidadeAviso || (ad && ad.city) || state.selectedCity);
+    setVal("dd-aviso-inicio", d.inicio || "");
+    setVal("dd-aviso-prazo", d.prazo || "7d");
+    window.portalQuadroPrazoSync();
+    var wrapCidades = $("dd-aviso-cidades-wrap");
+    if (wrapCidades) wrapCidades.classList.toggle("hidden", !ehAdminOuCeo());
+    var boxCidades = $("dd-aviso-cidades");
+    if (boxCidades) {
+      var extras = (ad && ad.serviceCities) || d.cidades || [];
+      var todasCidades = ((state.settings && state.settings.cities) || []).slice()
+        .sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
+      boxCidades.innerHTML = todasCidades.map(function (c) {
+        return '<label class="flex items-center gap-1.5 text-[11px] font-bold"><input autocomplete="off" type="checkbox" class="dd-aviso-cidade-extra" value="' +
+          esc(c) + '"' + (extras.indexOf(c) >= 0 ? " checked" : "") + " />" + esc(c) + "</label>";
+      }).join("");
+    }
     setVal("dd-indicacao-tipo", d.tipo || "serie");
     setVal("dd-indicacao-para", d.paraQuem || "familia");
     setVal("dd-indicacao-onde-modo", d.ondeModo || "nao-sei");
@@ -18742,9 +18888,7 @@ window.addEventListener("DOMContentLoaded", () => {
     var kind = val("dd-kind") || "oferta";
     var cfg = KINDS[kind];
     if (!cfg) return;
-    if (kind === "aviso" && !ehAdminOuCeo()) {
-      showToast("O quadro de avisos é só da Adellia. Aqui você só lê os avisos.", "error"); return;
-    }
+    /* QUADRO-SPEC-19-12: morador envia pendente, Adellia direto */
     if ((kind === "farmacia" || kind === "onibus") && !empresaOuAdmin()) {
       showToast("Isso só a empresa ou a administração publica.", "error"); return;
     }
@@ -18808,13 +18952,47 @@ window.addEventListener("DOMContentLoaded", () => {
       if (!d.dias || !d.horarios) { showToast("Informe os dias e os horários do ônibus.", "error"); return; }
       city = d.de; serviceCities = [d.para];
     } else if (kind === "aviso") {
-      d.validade = val("dd-aviso-validade");
-      if (!d.validade) { showToast("Informe até quando o aviso vale.", "error"); return; }
-      if (d.validade < hojeSP()) { showToast("A validade já passou. Escolha um dia de hoje em diante.", "error"); return; }
-      if (fimDoDia(d.validade) > Date.now() + 31 * 864e5) { showToast("O aviso vale no máximo 30 dias.", "error"); return; }
-      /* PRAZOS-19-12: rio hoje e fila do caixa sao do dia */
-      if (/rio hoje|fila do caixa|fila caixa/i.test(title + " " + description)) d.validade = hojeSP();
-      expiresAt = fimDoDia(d.validade);
+      /* QUADRO-SPEC-19-12 */
+      d.categoria = val("dd-aviso-categoria") || "outro";
+      if (!QUADRO_CATS[d.categoria]) d.categoria = "outro";
+      d.origem = ehAdminOuCeo() ? (val("dd-aviso-origem") || "portal") : "comunidade";
+      if (["oficial", "portal", "comunidade"].indexOf(d.origem) < 0) d.origem = "comunidade";
+      d.fonte = val("dd-aviso-fonte");
+      if (!d.fonte) { showToast("Informe quem enviou ou a fonte do aviso.", "error"); $("dd-aviso-fonte").focus(); return; }
+      d.cidadeAviso = val("dd-aviso-cidade") || state.selectedCity;
+      city = d.cidadeAviso;
+      d.cidades = ehAdminOuCeo()
+        ? Array.prototype.map.call(
+            document.querySelectorAll(".dd-aviso-cidade-extra:checked"),
+            function (c) { return c.value; }).filter(function (c) { return c !== city; })
+        : [];
+      serviceCities = d.cidades.slice();
+      d.inicio = val("dd-aviso-inicio");
+      if (!d.inicio || isNaN(Date.parse(d.inicio))) {
+        showToast("Informe quando o aviso começa.", "error"); $("dd-aviso-inicio").focus(); return;
+      }
+      d.prazo = val("dd-aviso-prazo") || "7d";
+      var prazosMs = { "24h": 864e5, "48h": 2 * 864e5, "7d": 7 * 864e5, "15d": 15 * 864e5, "30d": 30 * 864e5 };
+      if (d.prazo === "personalizada") {
+        d.validade = val("dd-aviso-validade");
+        if (!d.validade) { showToast("Informe até quando o aviso vale.", "error"); return; }
+        if (d.validade < hojeSP()) { showToast("A validade já passou. Escolha um dia de hoje em diante.", "error"); return; }
+        if (fimDoDia(d.validade) > Date.now() + 31 * 864e5) { showToast("O aviso vale no máximo 30 dias.", "error"); return; }
+        expiresAt = fimDoDia(d.validade);
+      } else {
+        if (!prazosMs[d.prazo]) d.prazo = "7d";
+        expiresAt = Math.max(Date.parse(d.inicio), Date.now()) + prazosMs[d.prazo];
+        d.validade = new Date(expiresAt).toISOString().slice(0, 10);
+      }
+      if (/rio hoje|fila do caixa|fila caixa/i.test(title + " " + description)) {
+        d.validade = hojeSP(); d.prazo = "24h"; expiresAt = fimDoDia(d.validade);
+      }
+      /* proibidos do quadro (lista da Adellia) */
+      if (/pol[ií]cia|policial|acidente|morte|morreu|cad[aá]ver|viol[eê]ncia|agress[aã]o|briga|crime|roubo|assalto|boato|vaquinha|foto chocante|conte[uú]do sexual/i
+          .test(title + " " + description)) {
+        showToast("Isso não entra no quadro de avisos: sem notícia policial, acidente, morte, violência, crime, boato ou vaquinha. O quadro é só aviso útil da cidade.", "error");
+        return;
+      }
     } else if (kind === "indicacao") {
       d.tipo = val("dd-indicacao-tipo") || "serie";
       d.paraQuem = val("dd-indicacao-para") || "familia";
@@ -18892,7 +19070,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
     var specific = {};
     if (bairro) specific["Bairro"] = bairro;
-    if (kind === "aviso") d.publicadoPorAdmin = true;
+    if (kind === "aviso") d.publicadoPorAdmin = ehAdminOuCeo();
     var status = (kind === "aviso" || kind === "indicacao") && !ehAdminOuCeo() ? "pendente" : "aprovado";
     if (existing) {
       if (!(state.isAdmin || existing.authorId === authorId)) { showToast("Só quem publicou ou a administração pode editar.", "error"); return; }
@@ -18910,7 +19088,7 @@ window.addEventListener("DOMContentLoaded", () => {
       if (window.portalAdHistory) portalAdHistory(existing, "Editado");
       if (typeof syncAdToSupabase === "function") syncAdToSupabase(existing);
       saveState(); closeModal("dia-modal"); window.portalRenderDiaADia();
-      if (kind === "aviso") existing.quadroAprovadoPorAdmin = true;
+      if (kind === "aviso") existing.quadroAprovadoPorAdmin = ehAdminOuCeo();
       showToast(kind === "indicacao" && !ehAdminOuCeo() ? "Indicação editada e enviada pra aprovação de novo." : "Publicação atualizada!");
       return;
     }
@@ -18925,7 +19103,7 @@ window.addEventListener("DOMContentLoaded", () => {
       specificInfo: typeof composeSpecificInfo === "function" ? composeSpecificInfo(specific, "") : "",
       diaADia: d, duration: "30", expiresAt: expiresAt,
       videoUrl: "", photos: photos, views: 0, likes: [], comments: [],
-      status: status, quadroAprovadoPorAdmin: kind === "aviso", creditsPaid: 0, paymentStatus: "isento",
+      status: status, quadroAprovadoPorAdmin: kind === "aviso" && ehAdminOuCeo(), creditsPaid: 0, paymentStatus: "isento",
       history: [{ at: Date.now(), action: status === "pendente" ? "Enviado pra análise" : "Publicado", by: authorName }],
       createdAt: Date.now()
     };
@@ -18937,7 +19115,8 @@ window.addEventListener("DOMContentLoaded", () => {
     if (p && window.syncParticipantRecord) syncParticipantRecord(p);
     closeModal("dia-modal"); window.portalRenderDiaADia();
     showToast(status === "pendente"
-      ? "Indicação enviada! Ela aparece depois que a administração aprovar."
+      ? (kind === "aviso" ? "Aviso enviado pra aprovação da Adellia! Ele só aparece no quadro depois que ela aprovar."
+                          : "Indicação enviada! Ela aparece depois que a administração aprovar.")
       : kind === "aviso" ? "Aviso publicado no quadro!"
       : "Publicado grátis em " + city + "!");
   }
@@ -18970,7 +19149,7 @@ window.addEventListener("DOMContentLoaded", () => {
     var ad = (state.ads || []).find(function (a) { return a.id === id; });
     if (!ad) return;
     if (kindOf(ad) === "aviso" && !ehAdminOuCeo()) {
-      showToast("Aviso do quadro só a Adellia encerra.", "error"); return;
+      showToast("Aviso do quadro só a Adellia encerra ou marca resolvido.", "error"); return;
     }
     if (!window.portalPodeApagarAd(ad)) {
       showToast("Só quem publicou ou a administração pode fazer isso.", "error"); return;
@@ -19013,7 +19192,13 @@ window.addEventListener("DOMContentLoaded", () => {
       out.push("Dias: " + d.dias);
       out.push("Horários: " + d.horarios);
     } else if (kind === "aviso") {
+      var catQ = QUADRO_CATS[d.categoria] || QUADRO_CATS.outro;
+      out.push(catQ[0] + " " + catQ[1]);
+      out.push(QUADRO_ORIGENS[quadroOrigem(ad)][0]);
+      if (d.fonte) out.push("Fonte: " + d.fonte);
+      if (d.inicio) out.push("Começa: " + new Date(Date.parse(d.inicio)).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }));
       out.push("Vale até " + fmtData(d.validade));
+      if (d.cidades && d.cidades.length) out.push("Também em: " + d.cidades.join(", "));
     } else if (kind === "bicho") {
       out.push(d.tipo === "perdi" ? "🔴 PERDIDO" : d.tipo === "achei" ? "🟢 ENCONTRADO" : "Adoção, sem venda");
       var espNome = { cachorro: "Cachorro", gato: "Gato", passaro: "Pássaro", outro: "Outro animal" }[d.especie];
@@ -19066,12 +19251,17 @@ window.addEventListener("DOMContentLoaded", () => {
     if (typeof isAdExpired === "function" && isAdExpired(ad)) return false;
     var mine = window.portalPodeApagarAd(ad);
     if (kind === "aviso") {
-      if (!avisoLiberado(ad)) return ehAdminOuCeo();
+      if (!avisoLiberado(ad))
+        return ehAdminOuCeo() ||
+          Boolean(state.currentParticipant && state.currentParticipant.id === ad.authorId);
       if (ad.status !== "aprovado" && !ehAdminOuCeo()) return false;
     } else if (ad.status !== "aprovado" && !(kind === "indicacao" && mine && ad.status === "pendente")) return false;
     if (ad.concludedStatus) {
       /* OFERTA-DIA-24H-19-12: acabou o estoque, sai na hora. */
       if (kind === "doacao" || kind === "bicho" || kind === "oferta") return false;
+      /* QUADRO-SPEC-19-12: resolvido sai do quadro, fica no
+         historico da administracao */
+      if (kind === "aviso") return ehAdminOuCeo();
       if (!mine) return false;
     }
     if (kind !== "bicho" && !(window.portalItemInSelectedCity && portalItemInSelectedCity(ad))) return false;
@@ -19086,8 +19276,18 @@ window.addEventListener("DOMContentLoaded", () => {
   }
   function card(ad) {
     var kind = kindOf(ad), cfg = KINDS[kind], d = ad.diaADia || {};
-    var mine = kind === "aviso" ? ehAdminOuCeo()
+    var mine = kind === "aviso"
+      ? (ehAdminOuCeo() || Boolean(state.currentParticipant &&
+          state.currentParticipant.id === ad.authorId && !avisoLiberado(ad)))
       : window.portalPodeApagarAd(ad);
+    var seloQuadro = "";
+    if (kind === "aviso") {
+      var catQ2 = QUADRO_CATS[d.categoria] || QUADRO_CATS.outro;
+      var orgQ = QUADRO_ORIGENS[quadroOrigem(ad)];
+      seloQuadro = '<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold" style="background:#F5F4EF;color:#203A55;border:1px solid #D9A13A">' +
+        catQ2[0] + " " + esc(catQ2[1]) + '</span> <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold" style="background:' +
+        orgQ[1] + ";color:" + orgQ[2] + '">' + orgQ[0] + "</span>";
+    }
     var foto = ad.photos && ad.photos[0];
     var preco = precoTexto(ad);
     var publicado = ad.createdAt ? new Date(Number(ad.createdAt)).toLocaleDateString("pt-BR") : "";
@@ -19103,13 +19303,16 @@ window.addEventListener("DOMContentLoaded", () => {
       + "<div>"
       + (fotosBicho ? fotosBicho
         : foto ? '<div class="relative h-40 bg-sand-200"><img loading="lazy" decoding="async" src="' + esc(foto) + '" alt="' + esc(ad.title) + '" class="w-full h-full object-cover" />'
-              + '<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-charcoal-900/85 text-white text-[10px] font-bold">' + esc(cfg.badge) + "</span></div>"
-              : '<div class="px-4 pt-4"><span class="px-2.5 py-1 rounded-full bg-charcoal-900 text-white text-[10px] font-bold">' + esc(cfg.badge) + "</span></div>")
+              + '<span class="absolute top-3 left-3 flex flex-wrap gap-1">' + (seloQuadro ||
+                  '<span class="px-2.5 py-1 rounded-full bg-charcoal-900/85 text-white text-[10px] font-bold">' + esc(cfg.badge) + "</span>") + "</span></div>"
+              : '<div class="px-4 pt-4">' + (seloQuadro ||
+                  '<span class="px-2.5 py-1 rounded-full bg-charcoal-900 text-white text-[10px] font-bold">' + esc(cfg.badge) + "</span>") + "</div>")
       + '<div class="p-4 space-y-2">'
       + (preco ? '<p class="font-display font-extrabold text-lg text-terracotta-600">' + esc(preco) + "</p>" : "")
       + '<h4 class="font-display font-bold text-base text-charcoal-900 break-words leading-snug">' + esc(ad.title) + "</h4>"
-      + (kind === "aviso" && !avisoLiberado(ad) ? '<p class="text-[11px] font-extrabold text-amber-700">Esperando sua aprovação: o povo ainda não vê este aviso.</p>'
-        : ad.status === "pendente" ? '<p class="text-[11px] font-extrabold text-amber-700">Em análise: só você e a administração veem por enquanto.</p>' : "")
+      + (kind === "aviso" && !avisoLiberado(ad) ? '<p class="text-[11px] font-extrabold" style="color:#A94F36">' +
+          (ehAdminOuCeo() ? "Esperando sua aprovação: o povo ainda não vê este aviso."
+                          : "Esperando a aprovação da Adellia: ainda não aparece no quadro.") + "</p>" : ad.status === "pendente" ? '<p class="text-[11px] font-extrabold text-amber-700">Em análise: só você e a administração veem por enquanto.</p>' : "")
       + (ad.concludedStatus ? '<p class="text-[11px] font-extrabold text-red-700">' + esc(ad.concludedStatus.toUpperCase()) + "</p>" : "")
       + '<p class="text-xs text-charcoal-800/80 break-words leading-relaxed">' + esc(ad.description || "") + "</p>"
       + '<div class="flex flex-wrap gap-1.5 text-[10px] font-bold">'
@@ -19120,7 +19323,15 @@ window.addEventListener("DOMContentLoaded", () => {
       + "</div></div>"
       + '<div class="p-4 pt-0 space-y-3">'
       + (kind === "aviso" && ehAdminOuCeo() && !avisoLiberado(ad)
-          ? '<button type="button" onclick="portalQuadroAprovar(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">✅ Aprovar aviso pro quadro</button>' : "")
+          ? '<button type="button" onclick="portalQuadroAprovar(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl text-white text-xs font-extrabold transition" style="background:#315B47">✅ Aprovar aviso pro quadro</button>' : "")
+      + (kind === "aviso" && ehAdminOuCeo() && !ad.concludedStatus
+          ? '<button type="button" onclick="portalQuadroResolver(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl text-xs font-extrabold transition" style="background:#D9A13A;color:#203A55">✔️ Marcar resolvido</button>' : "")
+      + (kind === "aviso" && ehAdminOuCeo() && (ad.history || []).length
+          ? '<details class="text-[11px]"><summary class="font-extrabold cursor-pointer" style="color:#203A55">Histórico do aviso</summary><p class="mt-1 text-charcoal-800/75">' +
+            (ad.history || []).map(function (h) {
+              return esc(h.action) + " (" + new Date(h.at).toLocaleDateString("pt-BR") +
+                (h.by ? ", " + esc(h.by) : "") + ")";
+            }).join(" • ") + "</p></details>" : "")
       + (ad.protectedPhone && !ad.concludedStatus && kind !== "aviso" && kind !== "indicacao" && !(kind === "bicho" && d.whatsappAutorizado === false)
           ? '<button type="button" onclick="portalDiaContact(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"><i class="fa-brands fa-whatsapp"></i> ' + (kind === "bicho" ? "Falar no WhatsApp sobre o bicho" : "Chamar no WhatsApp") + "</button>"
           : kind === "bicho" && d.whatsappAutorizado === false && !ad.concludedStatus
@@ -19187,6 +19398,12 @@ window.addEventListener("DOMContentLoaded", () => {
           var fc2 = val("dia-filter-bicho-cidade"); if (fc2 && fc2 !== "ALL" && normalizeCity(a.city) !== normalizeCity(fc2)) return false;
           var fbairro = normalizeSearchText(val("dia-filter-bicho-bairro"));
           if (fbairro && !normalizeSearchText((d.bairro || "") + " " + (a.authorNeighborhood || "")).includes(fbairro)) return false;
+        }
+        if (kind === "aviso") {
+          var fcat = val("dia-filter-aviso-categoria");
+          if (fcat && fcat !== "ALL" && (d.categoria || "outro") !== fcat) return false;
+          var forg = val("dia-filter-aviso-origem");
+          if (forg && forg !== "ALL" && quadroOrigem(a) !== forg) return false;
         }
         if (kind === "esporte") { var fe = val("dia-filter-esporte"); if (fe && fe !== "ALL" && d.tipo !== fe) return false; }
         if (kind === "indicacao") { var fi = val("dia-filter-indicacao"); if (fi && fi !== "ALL" && d.tipo !== fi) return false; }
@@ -19265,7 +19482,9 @@ window.addEventListener("DOMContentLoaded", () => {
     if (!prev) return;
     window[nome] = function (id) {
       var ad = (state.ads || []).find(function (a) { return a.id === id; });
-      if (ad && kindOf(ad) === "aviso" && !ehAdminOuCeo()) {
+      if (ad && kindOf(ad) === "aviso" && !ehAdminOuCeo() &&
+          !(state.currentParticipant && state.currentParticipant.id === ad.authorId &&
+            !avisoLiberado(ad))) {
         showToast("Aviso do quadro só a Adellia apaga ou renova.", "error"); return;
       }
       var r = prev(id); window.portalRenderDiaADia(); return r;
@@ -24137,6 +24356,8 @@ section.py-6:has(> div > div.grid > div.col-span-full:only-child){padding-top:10
     if (["feiraRoca", "chegouHoje", "achadosFeira"].indexOf(kind) >= 0
       || /colheita de hoje|preço da feira|preco da feira|achado da feira|chegou hoje/.test(cat))
       return { tipo: "diario", dias: 0, rotulo: "Só hoje" };
+    if (kind === "aviso" && (d.prazo || d.validade))
+      return { tipo: "data", dias: 0, rotulo: "Até a data marcada" };
     if (kind === "estrada" || kind === "aguaLuz" || kind === "sinoCidade"
       || (kind === "aviso" && /chuva|estrada|falta de água|falta de agua|falta de luz|energia|fila|rio hoje|aviso rápido|aviso rapido|livre hoje/.test(texto)))
       return { tipo: "24h", dias: 1, rotulo: "24 horas" };
@@ -24168,6 +24389,7 @@ section.py-6:has(> div > div.grid > div.col-span-full:only-child){padding-top:10
     }
     if (dur.tipo === "data") {
       var fim = fimDoDiaISO(d.dia || d.validade || "");
+      if (kindDe(ad) === "aviso" && salvo > 0) return fim ? Math.min(salvo, fim) : salvo;
       if (fim) return fim;
       return salvo || created + 30 * DIA;
     }
@@ -27661,7 +27883,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   (function () {
     if (window.__portalAtualizaCerto) return;
     window.__portalAtualizaCerto = true;
-    try { document.documentElement.setAttribute("data-portal-versao", "9"); } catch (e) {}
+    try { document.documentElement.setAttribute("data-portal-versao", "10"); } catch (e) {}
 
     /* seguidores sem zerar */
     var confirmado = false;
@@ -27779,7 +28001,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     "versiculo do dia": "Uma palavra da Bíblia pra começar o dia bem. Muda todo dia.",
     "stories ao vivo": "Foto e aviso rápido de quem você segue. Some em 24 horas.",
     "stories": "Foto e aviso rápido de quem você segue. Some em 24 horas.",
-    "quadro de avisos": "Aviso importante da cidade, publicado só pela Adellia. Aqui você só lê.",
+    "quadro de avisos": "Aviso útil da cidade com origem certa. Só a Adellia publica direto; morador envia e ela aprova.",
     "receita do dia": "Uma receita pra fazer hoje, com ingredientes e modo de fazer.",
     "receitas da comunidade": "Receita mandada por morador da cidade, com o nome de quem mandou.",
     "conheca": "Lugar, igreja e história da cidade pra você conhecer e visitar.",
@@ -28331,6 +28553,132 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
         attributeFilter: ["data-sky", "data-weather", "data-tempo-realista"]
       });
     } catch (e) {}
+  })();
+  </script>
+
+  <script id="portal-atualiza-novo-19-12-js">
+  /* ATUALIZA-NOVO-19-12: atualizar sempre traz a versao nova,
+     sem trem antigo. Nao mexe no ceu/tempo. Confere no servidor
+     (sem cache) ao abrir, voltar pra aba, voltar a internet,
+     voltar do historico e a cada 5 min; se la tiver build/etag
+     diferente do que esta aberto, recarrega UMA vez com
+     fura-cache, sem atropelar digitacao e sem apagar conta
+     nem cidade salvas no aparelho. */
+  (function () {
+    if (window.__portalAtualizaNovo) return;
+    window.__portalAtualizaNovo = true;
+    var BUILD = "10";
+    var CACHE_ATUAL = "portal-br367-v10";
+    try { document.documentElement.setAttribute("data-portal-versao", BUILD); } catch (e) {}
+
+    /* apaga cache de versao velha que tenha ficado no aparelho */
+    try {
+      if (window.caches && caches.keys) {
+        caches.keys().then(function (keys) {
+          keys.forEach(function (k) {
+            if (k !== CACHE_ATUAL) caches.delete(k).catch(function () {});
+          });
+        }).catch(function () {});
+      }
+    } catch (e) {}
+
+    /* garante o sw v10 registrado e procurando atualizacao */
+    try {
+      if ("serviceWorker" in navigator) {
+        var registrar = function () {
+          navigator.serviceWorker.register("/sw.js?v=10", { updateViaCache: "none" })
+            .then(function (reg) {
+              if (reg.waiting && navigator.serviceWorker.controller)
+                reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
+              return reg.update();
+            }).catch(function () {});
+        };
+        if (document.readyState === "complete") registrar();
+        else window.addEventListener("load", registrar);
+      }
+    } catch (e) {}
+
+    function digitando() {
+      var el = document.activeElement;
+      return !!(el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" ||
+        el.tagName === "SELECT" || el.isContentEditable));
+    }
+
+    function recarregarNovo() {
+      if (digitando()) {
+        setTimeout(recarregarNovo, 4000);
+        return false;
+      }
+      try {
+        var ultimo = Number(sessionStorage.getItem("PORTAL_BR367_AUTO_RELOAD_AT") || 0);
+        if (ultimo && Date.now() - ultimo < 15000) {
+          setTimeout(recarregarNovo, 16000);
+          return false;
+        }
+        sessionStorage.setItem("PORTAL_BR367_AUTO_RELOAD_AT", String(Date.now()));
+      } catch (e) {}
+      try {
+        var u = new URL(window.location.href);
+        u.searchParams.set("portal-novo", String(Date.now()));
+        window.location.replace(u.toString());
+      } catch (e) {
+        try { window.location.reload(); } catch (e2) {}
+      }
+      return true;
+    }
+    window.portalRecarregarVersaoNova = recarregarNovo;
+
+    var conferindo = false;
+    var primeiraConferencia = true;
+    function conferirNova() {
+      if (conferindo || !navigator.onLine || !window.fetch) return;
+      conferindo = true;
+      fetch("/?portal-check=" + Date.now(), { cache: "no-store", credentials: "same-origin" })
+        .then(function (res) {
+          if (!res || !res.ok) return null;
+          var etag = "";
+          try { etag = res.headers.get("etag") || ""; } catch (e) {}
+          return res.text().then(function (texto) {
+            return { etag: etag, texto: texto || "" };
+          });
+        })
+        .then(function (r) {
+          conferindo = false;
+          if (!r) return;
+          var m = r.texto.match(/name="portal-build" content="([^"]+)"/);
+          if (m && m[1] !== BUILD) { recarregarNovo(); return; }
+          if (r.etag) {
+            var guardado = "";
+            try { guardado = localStorage.getItem("PORTAL_BR367_ETAG") || ""; } catch (e) {}
+            /* primeira conferencia desta abertura so guarda o etag:
+               a pagina acabou de vir da rede pelo sw v10, nao
+               recarrega a toa. Nas proximas, etag diferente =
+               publicaram versao nova com a pagina aberta. */
+            if (!primeiraConferencia && guardado && guardado !== r.etag &&
+                m && m[1] === BUILD) {
+              /* mesmo build, arquivo novo no servidor: guarda e
+                 recarrega uma vez pra pegar o novo */
+              try { localStorage.setItem("PORTAL_BR367_ETAG", r.etag); } catch (e) {}
+              recarregarNovo();
+              return;
+            }
+            try { localStorage.setItem("PORTAL_BR367_ETAG", r.etag); } catch (e) {}
+          }
+          primeiraConferencia = false;
+        })
+        .catch(function () { conferindo = false; });
+    }
+    window.portalConferirVersaoNova = conferirNova;
+
+    setTimeout(conferirNova, 2500);
+    setInterval(function () { if (!document.hidden) conferirNova(); }, 300000);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) conferirNova();
+    });
+    window.addEventListener("online", conferirNova);
+    window.addEventListener("pageshow", function (ev) {
+      if (ev && ev.persisted) conferirNova();
+    });
   })();
   </script>
 
