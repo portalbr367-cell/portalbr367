@@ -6572,7 +6572,7 @@ function renderCityMonumentCard() {
   const cityInfo = getCityFullData(state.selectedCity);
   const cityPage = getCityPage(state.selectedCity);
   const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(cityInfo.monument + ", " + cityInfo.name.replace(/-MG$/, " MG"))}`;
-  const lugarConfirmado = !/^Ainda estamos pesquisando/.test(cityInfo.monument);
+  const lugarConfirmado = !/^Ainda estamos pesquisando/.test(cityInfo.monument) && !/\b(rios?|barragens?|ribeir[aã]o)\b/i.test(cityInfo.monument); // SEM-COMO-CHEGAR-RIOS-19-12
   const fallbackSVG = `
         <svg viewBox="0 0 400 220" role="img" aria-label="Ilustra\xE7\xE3o de igreja" class="w-full h-full object-cover bg-gradient-to-br from-sand-200 via-sand-100 to-terracotta-500/20">
           <rect width="400" height="220" fill="#F5EFE6"/>
@@ -6675,7 +6675,7 @@ function placePhotoCardHtml(r) {
       <p class="text-[11px] font-bold text-terracotta-700">\u{1F4CD} ${escapeHTML(r.city || "")}</p>
       ${r.placeText ? `<p class="text-[11px] text-charcoal-800/85">${escapeHTML(r.placeText)}</p>` : ""}
       ${r.senderName ? `<p class="text-[11px] text-charcoal-800/70">Foto e texto de <strong>${escapeHTML(r.senderName)}</strong></p>` : ""}
-      ${r.placeName ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(r.placeName + ", " + String(r.city || "").replace(/-MG$/, " MG"))}" target="_blank" rel="noopener" class="portal-como-chegar inline-block mt-1 px-3 py-1.5 rounded-xl bg-charcoal-900 text-white text-[11px] font-extrabold">\u{1F9ED} Como chegar</a>` : ""}
+      ${r.placeName && !/\b(rios?|barragens?|ribeir[aã]o)\b/i.test(r.placeName) ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(r.placeName + ", " + String(r.city || "").replace(/-MG$/, " MG"))}" target="_blank" rel="noopener" class="portal-como-chegar inline-block mt-1 px-3 py-1.5 rounded-xl bg-charcoal-900 text-white text-[11px] font-extrabold">\u{1F9ED} Como chegar</a>` : ""}
     </figcaption>
   </figure>`;
 }
@@ -19475,7 +19475,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
 <!-- MONUMENTOS-55-19-12: como chegar nos lugares -->
 <script>
-(function(){function portalComoChegarLugares(){document.querySelectorAll("#conheca-turmalina [data-place]").forEach(function(card){if(card.tagName==="BUTTON"||card.querySelector(".portal-como-chegar"))return;var nome=card.getAttribute("data-place");if(!nome)return;var a=document.createElement("a");a.className="portal-como-chegar inline-block mt-1 px-3 py-1.5 rounded-xl bg-charcoal-900 text-white text-[11px] font-extrabold";a.target="_blank";a.rel="noopener";a.href="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(nome+", Turmalina MG");a.textContent="🧭 Como chegar";var alvo=card.querySelector("div:last-child")||card;alvo.appendChild(a);});}
+(function(){function portalComoChegarLugares(){document.querySelectorAll("#conheca-turmalina [data-place]").forEach(function(card){if(card.tagName==="BUTTON"||card.querySelector(".portal-como-chegar"))return;var nome=card.getAttribute("data-place");if(!nome||/\b(rios?|barragens?|ribeir[aã]o)\b/i.test(nome))return;/*SEM-COMO-CHEGAR-RIOS-19-12*/var a=document.createElement("a");a.className="portal-como-chegar inline-block mt-1 px-3 py-1.5 rounded-xl bg-charcoal-900 text-white text-[11px] font-extrabold";a.target="_blank";a.rel="noopener";a.href="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(nome+", Turmalina MG");a.textContent="🧭 Como chegar";var alvo=card.querySelector("div:last-child")||card;alvo.appendChild(a);});}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",portalComoChegarLugares);else portalComoChegarLugares();
 setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500);})();
 </script>
