@@ -13703,6 +13703,190 @@ window.addEventListener("DOMContentLoaded", () => {
           "Córrego do Cuba", "Córrego de Santa Rita", "Faceira",
           "Córrego das Almas", "Curralinho", "Córrego Maria Pinto"]]
       ];
+      /* COMUNIDADES-IBGE-19-12: distritos fora da sede, fonte IBGE
+         (servicodados.ibge.gov.br/api/v1/localidades/estados/31/distritos).
+         Cidade que nao esta aqui so tem o distrito-sede no IBGE:
+         fica o campo livre pra escrever qualquer comunidade. */
+      var DISTRITOS_IBGE = {
+        "Diamantina-MG": [
+                "Conselheiro Mata",
+                "Desembargador Otoni",
+                "Extração",
+                "Guinda",
+                "Inhaí",
+                "Mendanha",
+                "Planalto de Minas",
+                "São João da Chapada",
+                "Senador Mourão",
+                "Sopa"
+        ],
+        "Capelinha-MG": [
+                "Bom Jesus do Galego",
+                "Chapadinha do Ipê",
+                "Ponte Nova de Capelinha",
+                "São Caetano da Serra"
+        ],
+        "Araçuaí-MG": [
+                "Engenheiro Schnoor",
+                "Itira"
+        ],
+        "Almenara-MG": [
+                "Pedra Grande"
+        ],
+        "Jequitinhonha-MG": [
+                "Guaranilândia",
+                "São Pedro do Jequitinhonha"
+        ],
+        "Pedra Azul-MG": [
+                "Araçaji de Minas"
+        ],
+        "Medina-MG": [
+                "Tuparecê"
+        ],
+        "Minas Novas-MG": [
+                "Baixa Quente",
+                "Cruzinha",
+                "Lagoa Grande de Minas Novas",
+                "Ribeirão da Folha"
+        ],
+        "Itamarandiba-MG": [
+                "Contrato",
+                "Dom Serafim",
+                "Padre João Afonso",
+                "Penha de França",
+                "Santa Joana",
+                "Santa Luzia de Minas",
+                "Várzea de Santo Antônio"
+        ],
+        "Serro-MG": [
+                "Deputado Augusto Clementino",
+                "Milho Verde",
+                "Pedro Lessa",
+                "São Gonçalo do Rio das Pedras",
+                "Três Barras da Estrada Real"
+        ],
+        "Virgem da Lapa-MG": [
+                "São João do Vacaria"
+        ],
+        "Berilo-MG": [
+                "Lelivéldia"
+        ],
+        "Chapada do Norte-MG": [
+                "Cachoeira do Norte",
+                "Granjas do Norte",
+                "Santa Rita do Araçuaí",
+                "São Sebastião da Boa Vista"
+        ],
+        "Francisco Badaró-MG": [
+                "Tocoiós de Minas"
+        ],
+        "Leme do Prado-MG": [
+                "Acauã de Minas",
+                "Posses"
+        ],
+        "Veredinha-MG": [
+                "Mendonça"
+        ],
+        "Carbonita-MG": [
+                "Abadia de Carbonita",
+                "Santana de Carbonita",
+                "Monte Belo de Carbonita",
+                "Mercadinho"
+        ],
+        "Água Boa-MG": [
+                "Palmeira de Resplendor",
+                "Novo Bonfim",
+                "Catequeses"
+        ],
+        "Setubinha-MG": [
+                "Palmeiras do Vale"
+        ],
+        "Malacacheta-MG": [
+                "Jaguaritira",
+                "Junco de Minas",
+                "Santo Antônio do Mucuri"
+        ],
+        "Novo Cruzeiro-MG": [
+                "Lufa",
+                "Novilhona",
+                "Queixada"
+        ],
+        "Caraí-MG": [
+                "Marambainha",
+                "Maranhão",
+                "Ponto do Marambaia",
+                "Queixadinha",
+                "Santa Luiza dos Corujas",
+                "Ribeirão de Santana"
+        ],
+        "Ladainha-MG": [
+                "Concórdia do Mucuri"
+        ],
+        "Poté-MG": [
+                "Sucanga",
+                "Valão"
+        ],
+        "Coronel Murta-MG": [
+                "Barra do Salinas",
+                "Freire Cardoso"
+        ],
+        "Rubelita-MG": [
+                "Amparo do Sítio",
+                "Lagoa de Baixo"
+        ],
+        "Salinas-MG": [
+                "Ferreirópolis",
+                "Nova Matrona",
+                "Nova Fátima de Salinas"
+        ],
+        "Taiobeiras-MG": [
+                "Mirandópolis"
+        ],
+        "Grão Mogol-MG": [
+                "Barrocão",
+                "Vale das Cancelas",
+                "Vila Sítio"
+        ],
+        "Botumirim-MG": [
+                "Adão Colares",
+                "Santa Cruz de Botumirim",
+                "Canta Galo de Botumirim"
+        ],
+        "Itacambira-MG": [
+                "São José do Rio Preto de Minas"
+        ],
+        "Jacinto-MG": [
+                "Avaí do Jacinto",
+                "Jaguarão"
+        ],
+        "Jordânia-MG": [
+                "Estrela de Jordânia"
+        ],
+        "Santo Antônio do Jacinto-MG": [
+                "Catajás"
+        ],
+        "Rubim-MG": [
+                "Itapiru"
+        ],
+        "Palmópolis-MG": [
+                "Dois de Abril"
+        ],
+        "Rio do Prado-MG": [
+                "Vila Formosa de Minas"
+        ],
+        "Joaíma-MG": [
+                "Giru"
+        ],
+        "Cachoeira de Pajeú-MG": [
+                "Águas Altas",
+                "Tancredo Neves",
+                "Cateriangongo"
+        ],
+        "Comercinho-MG": [
+                "Água Branca de Minas",
+                "Taboa"
+        ]
+};
       function clean(v) {
         v = String(v || "").replace(/\s+/g, " ").trim().slice(0, 80);
         return v === "Não moro em Turmalina" ? "" : v;
@@ -13712,6 +13896,7 @@ window.addEventListener("DOMContentLoaded", () => {
         if (city === "Turmalina-MG") {
           return TURMALINA.reduce(function (a, g) { return a.concat(g[1]); }, []);
         }
+        if (DISTRITOS_IBGE[city]) return DISTRITOS_IBGE[city].slice(); /* COMUNIDADES-IBGE-19-12 */
         try {
           var page = (typeof CITY_PAGES_DATA !== "undefined" && CITY_PAGES_DATA[city]) || null;
           var blocks = (page && page.blocks) || {};
@@ -13756,13 +13941,17 @@ window.addEventListener("DOMContentLoaded", () => {
         e.wrap.dataset.city = city;
         var confirmed = confirmedList(city);
         fillSuggestions(e, confirmed);
-        if (city === "Turmalina-MG") {
+        var grupos = city === "Turmalina-MG" ? TURMALINA
+          : (DISTRITOS_IBGE[city]
+              ? [["Distritos de " + city.replace(/-MG$/, "") + " (IBGE)", DISTRITOS_IBGE[city]]]
+              : null); /* COMUNIDADES-IBGE-19-12 */
+        if (grupos) {
           e.sel.innerHTML = "";
           var first = document.createElement("option");
           first.value = "";
           first.textContent = "Escolha seu bairro, distrito ou comunidade (opcional)";
           e.sel.appendChild(first);
-          TURMALINA.forEach(function (g) {
+          grupos.forEach(function (g) {
             var og = document.createElement("optgroup");
             og.label = g[0];
             g[1].forEach(function (n) {
@@ -13774,7 +13963,7 @@ window.addEventListener("DOMContentLoaded", () => {
           });
           var outro = document.createElement("option");
           outro.value = "__outro__";
-          outro.textContent = "Outro (escrever o meu)";
+          outro.textContent = "Outra comunidade (escrever a minha)"; /* COMUNIDADES-IBGE-19-12 */
           e.sel.appendChild(outro);
           e.sel.classList.remove("hidden");
           if (current && confirmed.indexOf(current) >= 0) {
@@ -13790,7 +13979,9 @@ window.addEventListener("DOMContentLoaded", () => {
             e.other.value = "";
             e.other.classList.add("hidden");
           }
-          if (e.help) e.help.textContent = "Escolha na lista de Turmalina. Se o seu não estiver aí, escolha Outro e escreva.";
+          if (e.help) e.help.textContent = city === "Turmalina-MG"
+            ? "Escolha na lista de Turmalina. Se a sua comunidade não estiver aí, escolha Outra comunidade e escreva o nome dela."
+            : "Distritos confirmados pelo IBGE. Seu bairro ou comunidade não está aí? Escolha Outra comunidade e escreva o nome dela — aceita qualquer comunidade."; /* COMUNIDADES-IBGE-19-12 */
         } else {
           e.sel.innerHTML = "";
           e.sel.classList.add("hidden");
@@ -13798,7 +13989,7 @@ window.addEventListener("DOMContentLoaded", () => {
           e.other.value = current;
           e.other.placeholder = "Ex.: Centro, comunidade rural, distrito ou povoado";
           if (e.help) e.help.textContent = city
-            ? "Escreva seu bairro, comunidade rural, distrito ou povoado em " + city + ". Ainda não temos lista confirmada dessa cidade, por isso é você quem escreve."
+            ? "Escreva seu bairro ou comunidade em " + city + ". Aceita qualquer comunidade: é só escrever o nome dela do seu jeito." /* COMUNIDADES-IBGE-19-12 */
             : "Escolha primeiro a cidade onde você mora.";
         }
       }
