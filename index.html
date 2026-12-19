@@ -27283,5 +27283,136 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   })();
   </script>
 
+
+  <style id="portal-topo-organizado-19-12">
+    /* TOPO-ORGANIZADO-19-12: tudo cabe no celular, sem cortar.
+       Marca, slogan, cidade com localizador, saudacao/data/hora
+       inteiras, clima, seguidores na mesma linha, seguir e sino. */
+    html body header.portal-main-header.portal-main-header {
+      overflow: hidden !important;
+      max-width: 100vw !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-header-text {
+      min-width: 0 !important; max-width: 100% !important;
+      flex: 1 1 auto !important;
+    }
+    /* hora inteira: quebra bonito, nunca corta nem poe reticencias */
+    html body header.portal-main-header.portal-main-header .portal-header-text #portal-clock {
+      white-space: normal !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      max-width: 100% !important;
+      overflow-wrap: break-word !important;
+      line-height: 1.25 !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name {
+      white-space: normal !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      max-width: 100% !important;
+      line-height: 1.05 !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-header-text #portal-weather {
+      max-width: 100% !important;
+      white-space: normal !important;
+      overflow: visible !important;
+    }
+    /* seguidores um do lado do outro, mesma linha sempre */
+    html body header.portal-main-header.portal-main-header .portal-followers-top {
+      display: flex !important; flex-wrap: wrap !important;
+      align-items: center !important;
+      column-gap: .3rem !important; row-gap: .45rem !important;
+      max-width: 100% !important; overflow: visible !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-followers-top .portal-followers-pill {
+      display: inline-flex !important; align-items: center !important;
+      flex: 0 1 auto !important; min-width: 0 !important;
+      white-space: nowrap !important; word-break: keep-all !important;
+      letter-spacing: -.02em !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-followers-top .portal-followers-pill:nth-of-type(1) { order: 1 !important; }
+    html body header.portal-main-header.portal-main-header .portal-followers-top .portal-followers-pill:nth-of-type(2) { order: 2 !important; }
+    html body header.portal-main-header.portal-main-header .portal-followers-top .portal-follow-top-btn { order: 3 !important; }
+    html body header.portal-main-header.portal-main-header .portal-followers-top .portal-bell-top-btn { order: 4 !important; flex: 0 0 auto !important; }
+
+    /* localizador do lado da cidade transparente */
+    html body header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name::before {
+      content: "" !important; display: inline-block !important;
+      width: .62em !important; height: .78em !important;
+      margin-right: .14em !important; vertical-align: -.06em !important;
+      opacity: .45 !important; filter: none !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath d='M12 29S2 19.6 2 11.5A10 10 0 1 1 22 11.5C22 19.6 12 29 12 29Z' fill='%23F06423' fill-opacity='1' stroke='%23FFFFFF' stroke-opacity='1' stroke-width='1.8'/%3E%3Ccircle cx='12' cy='11.5' r='4.2' fill='%23FFFFFF' fill-opacity='1'/%3E%3C/svg%3E") !important;
+      background-repeat: no-repeat !important;
+      background-position: center !important;
+      background-size: contain !important;
+    }
+    /* sol de verdade sem bolha: sem halo redondo desenhado, sem
+       anel, borda da textura desmanchando no ceu da foto */
+    html body header.portal-main-header.portal-main-header .portal-sky-fx .fx-sun {
+      width: clamp(54px, 14vw, 76px) !important;
+      height: clamp(54px, 14vw, 76px) !important;
+      box-shadow: none !important;
+      mix-blend-mode: normal !important;
+      filter: brightness(1.05) saturate(1.04) !important;
+      -webkit-mask-image: radial-gradient(circle, #000 52%, rgba(0,0,0,.55) 66%, transparent 74%) !important;
+      mask-image: radial-gradient(circle, #000 52%, rgba(0,0,0,.55) 66%, transparent 74%) !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-sky-fx .fx-sun::before,
+    html body header.portal-main-header.portal-main-header .portal-sky-fx .fx-sun::after {
+      content: none !important; display: none !important;
+      background: none !important; filter: none !important;
+    }
+
+    @media (max-width: 640px) {
+      html body header.portal-main-header.portal-main-header > div {
+        padding-left: .75rem !important; padding-right: .75rem !important;
+        max-width: 100% !important; box-sizing: border-box !important;
+      }
+      html body header.portal-main-header.portal-main-header .group {
+        display: flex !important; align-items: flex-start !important;
+        gap: .6rem !important; width: 100% !important;
+        min-width: 0 !important; max-width: 100% !important;
+      }
+      html body header.portal-main-header.portal-main-header .portal-logo-foto {
+        width: 56px !important; height: 56px !important;
+        flex: 0 0 auto !important;
+      }
+      html body header.portal-main-header.portal-main-header .portal-header-text a[href="#hero-portal"] {
+        font-size: clamp(1.15rem, 6vw, 1.45rem) !important;
+        white-space: nowrap !important; line-height: 1.05 !important;
+      }
+      html body header.portal-main-header.portal-main-header .portal-header-text > p:nth-of-type(1) {
+        font-size: .8rem !important; line-height: 1.2 !important;
+        white-space: normal !important;
+      }
+      html body header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name,
+      html body header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name .city-hero-label {
+        font-size: clamp(1.4rem, 7.4vw, 1.9rem) !important;
+      }
+      html body header.portal-main-header.portal-main-header .portal-header-text #portal-clock {
+        font-size: clamp(.86rem, 4vw, 1rem) !important;
+        margin-top: .2rem !important;
+      }
+      html body header.portal-main-header.portal-main-header .portal-header-text #portal-weather {
+        font-size: .86rem !important; line-height: 1.25 !important;
+      }
+      html body header.portal-main-header.portal-main-header .portal-followers-top .portal-followers-pill {
+        font-size: clamp(9px, 2.8vw, 11.5px) !important;
+        line-height: 1.3 !important;
+      }
+      html body header.portal-main-header.portal-main-header .portal-followers-top .city-name-label {
+        overflow: visible !important; text-overflow: clip !important;
+        white-space: nowrap !important;
+      }
+      html body header.portal-main-header.portal-main-header .portal-followers-top .portal-follow-top-btn {
+        min-height: 44px !important; max-width: 100% !important;
+      }
+      html body header.portal-main-header.portal-main-header .portal-followers-top .portal-bell-top-btn {
+        width: 44px !important; height: 44px !important;
+        min-width: 44px !important; min-height: 44px !important;
+      }
+    }
+  </style>
+
 </body>
 </html>
