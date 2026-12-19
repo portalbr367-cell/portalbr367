@@ -2847,11 +2847,13 @@
         <a href="#receita-versiculo" class="px-3 py-1.5 rounded-xl bg-ochre-500/20 border border-ochre-500/40 text-charcoal-800 whitespace-nowrap transition">🍲 Receita do dia</a>
         <a href="#stories-bar" class="px-3 py-1.5 rounded-xl bg-terracotta-500/10 text-terracotta-700 whitespace-nowrap hover:bg-terracotta-500 hover:text-white transition">Stories</a>
         <a href="#categorias-classificados" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Categorias & Classificados</a>
+        <a href="#guia-turismo" class="px-3 py-1.5 rounded-xl bg-terracotta-500 text-white whitespace-nowrap transition">🛠️ Serviços e Empresas</a> <!-- EVENTOS-LISTA-SERVICOS-VISIVEL-19-12 -->
+        <a href="#alugar-imovel" class="px-3 py-1.5 rounded-xl bg-terracotta-500 text-white whitespace-nowrap transition">🏠 Alugar Imóvel</a>
         <a href="#alugar-imovel" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">🏠 Alugar Imóvel</a> <!-- ALUGAR-IMOVEL-19-12 -->
         <a href="#agenda-eventos" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Agenda & Eventos</a>
         <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Onde Comer & Sair</a>
         <a href="#mobilidade-socorro" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Uber/Táxi & Socorro</a>
-        <a href="#guia-turismo" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Empresas, Artistas & Turismo</a>
+        <a href="#guia-turismo" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Serviços e Empresas</a>
         <a href="#rankings-melhor-mes" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Rankings & XP</a>
         <a href="#premio-br367" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Prêmio PORTAL BR-367</a>
         <a href="#anuncie-aqui" class="px-3 py-1.5 rounded-xl bg-ochre-500/20 text-ochre-600 whitespace-nowrap hover:bg-ochre-500 hover:text-white transition">Grátis, Evento & Carteira</a>
@@ -2994,6 +2996,11 @@
             <input type="text" id="hero-search-input" name="portal-busca-geral" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="syncHeroSearch(this.value)" onkeydown="if(event.key==='Enter')goSearch()" placeholder="Buscar produto, empresa, bairro, festa ou serviço na cidade..." class="w-full text-xs sm:text-sm font-medium bg-transparent focus:outline-none" />
           </div>
           <button type="button" onclick="goSearch()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-extrabold">Pesquisar</button>
+        </div>
+        <!-- EVENTOS-LISTA-SERVICOS-VISIVEL-19-12: atalhos grandes -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <a href="#guia-turismo" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-extrabold shadow transition">🛠️ Serviços e Empresas</a>
+          <a href="#alugar-imovel" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-sm font-extrabold shadow transition">🏠 Alugar Imóvel</a>
         </div>
       </div>
     </section>
@@ -3271,6 +3278,7 @@
             <option value="Próximo">Próximo</option>
             <option value="Acontecendo Agora">Acontecendo Agora</option>
             <option value="Encerrado">Encerrado</option>
+            <option value="Cancelado">Cancelado</option>
           </select>
           <select autocomplete="off" id="event-city-filter" onchange="renderEventsSection()" class="portal-event-filter px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs font-bold text-charcoal-900" aria-label="Cidade do evento">
             <option value="ATUAL">Cidade: a selecionada</option>
@@ -3284,6 +3292,8 @@
             <option value="semana">Esta semana</option>
             <option value="mes">Este mês</option>
           </select>
+          <input autocomplete="off" type="date" id="event-calendar-day" onchange="renderEventsSection()" class="portal-event-filter px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs font-bold text-charcoal-900" aria-label="Calendário: escolher o dia do evento" title="Calendário: escolher o dia" />
+          <button type="button" onclick="portalClearEventFilters()" class="px-3 py-2 rounded-xl bg-white border border-sand-300 text-xs font-bold text-charcoal-900">Limpar filtros</button>
           <button type="button" onclick="openPublishModal('evento')" class="px-4 py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-xs font-bold transition">
             <i class="fa-solid fa-calendar-plus mr-1.5"></i>Cadastrar Evento<span class="portal-pago-selo">Pago</span>
           </button>
@@ -3400,13 +3410,14 @@
       <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Empresas da região</span>
-            <h2 class="font-display text-2xl font-extrabold text-charcoal-900">
-              Empresas & Profissionais, Artistas, Esportes, Excursões & Turismo
+            <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">🛠️ Serviços e Empresas</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">
+              🛠️ Serviços e Empresas — <span class="city-name-label text-terracotta-600">Turmalina-MG</span>
             </h2>
+            <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Empresa, comércio, prestador de serviços, autônomo, MEI e profissional liberal da cidade e do Vale. Toque em <strong>Cadastrar minha empresa ou serviço</strong> para entrar.</p>
           </div>
           <div class="flex flex-wrap gap-1.5 text-xs font-bold" id="directory-tabs-bar">
-            <button type="button" onclick="switchDirectoryTab('guia')" data-dir-tab="guia" class="dir-tab-btn px-3.5 py-2 rounded-xl bg-terracotta-500 text-white">Empresas & Profissionais</button>
+            <button type="button" onclick="switchDirectoryTab('guia')" data-dir-tab="guia" class="dir-tab-btn px-3.5 py-2 rounded-xl bg-terracotta-500 text-white">🛠️ Serviços e Empresas</button>
             <button type="button" onclick="switchDirectoryTab('artistas')" data-dir-tab="artistas" class="dir-tab-btn px-3.5 py-2 rounded-xl bg-sand-100 text-charcoal-800">Shows, Artistas & DJs</button>
             <button type="button" onclick="switchDirectoryTab('esportes')" data-dir-tab="esportes" class="dir-tab-btn px-3.5 py-2 rounded-xl bg-sand-100 text-charcoal-800">Esportes</button>
             <button type="button" onclick="switchDirectoryTab('excursoes')" data-dir-tab="excursoes" class="dir-tab-btn px-3.5 py-2 rounded-xl bg-sand-100 text-charcoal-800">Viagens & Excursões</button>
@@ -4111,9 +4122,11 @@
         <input autocomplete="off" type="hidden" id="comp-target-id" value="" />
         <p class="font-extrabold text-charcoal-900 text-sm">1. Tipo de cadastro e dados</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="font-bold text-charcoal-800 block mb-1">Tipo de cadastro *</label><select autocomplete="off" id="comp-type" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="Empresa">Empresa</option><option value="Loja ou comércio">Loja ou comércio</option><option value="Profissional autônomo">Profissional autônomo</option><option value="Prestador de serviços">Prestador de serviços</option><option value="Artista ou banda">Artista ou banda</option><option value="Outro">Outro</option></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Tipo de cadastro *</label><select autocomplete="off" id="comp-type" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="Empresa / Comércio">Empresa / Comércio</option><option value="Prestador de serviços">Prestador de serviços</option><option value="Profissional autônomo">Profissional autônomo</option><option value="MEI">MEI</option><option value="Profissional liberal">Profissional liberal</option></select></div>
             <div><label class="font-bold text-charcoal-800 block mb-1">Categoria *</label><select autocomplete="off" id="comp-category" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></select></div>
             <div><label class="font-bold text-charcoal-800 block mb-1">Nome da empresa ou do profissional *</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="comp-name" placeholder="Ex: Mercado Silva, Maria Cabeleireira"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Nome do responsável *</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="comp-responsible" placeholder="Quem responde pela empresa ou serviço"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Nome de usuário (único, da sua conta)</label><input autocomplete="off" type="text" id="comp-username" readonly class="w-full px-3 py-2.5 bg-sand-100 border border-sand-300 rounded-xl font-bold" /></div>
             <div><label class="font-bold text-charcoal-800 block mb-1">Horário de funcionamento</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="comp-hours" placeholder="Ex: seg a sex, 8h às 18h"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
         </div>
         <div><label class="font-bold text-charcoal-800 block mb-1">Descrição *</label><textarea data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" id="comp-description" rows="3" placeholder="Conte o que você faz, para quem e o que tem de bom..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></textarea></div>
@@ -4128,6 +4141,8 @@
         <label class="flex items-start gap-2.5 cursor-pointer"><input autocomplete="off" type="checkbox" id="comp-show-whatsapp" class="mt-0.5" /><span class="text-[11px] text-charcoal-800 leading-snug">Autorizo mostrar meu WhatsApp no perfil, para o cliente chamar direto.</span></label>
         <p class="font-extrabold text-charcoal-900 text-sm">2. Área de atendimento</p>
         <div><span class="font-bold text-charcoal-800 block mb-1">Autoriza aparecer em outras cidades onde atende? *</span><label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="comp-reach" value="sim" onchange="portalCompanyReachSync()" /> Sim</label><label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="radio" name="comp-reach" value="nao" checked onchange="portalCompanyReachSync()" /> Não, só na minha cidade</label></div>
+        <div><span class="font-bold text-charcoal-800 block mb-1">Como atende? (pode marcar mais de um)</span><label class="inline-flex items-center gap-1.5 mr-3"><input autocomplete="off" type="checkbox" class="comp-attendance" value="presencial" /> Presencial</label><label class="inline-flex items-center gap-1.5 mr-3"><input autocomplete="off" type="checkbox" class="comp-attendance" value="online" /> Online</label><label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="checkbox" class="comp-attendance" value="domicilio" /> Em domicílio</label></div>
+        <div><label class="font-bold text-charcoal-800 block mb-1">Onde atende?</label><select autocomplete="off" id="comp-scope" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="cidade">Somente na minha cidade</option><option value="outras">Em outras cidades (marcar abaixo)</option><option value="vale">Todo o Vale do Jequitinhonha</option><option value="brasil">Todo o Brasil</option></select></div>
         <div id="comp-cities-wrap" class="hidden space-y-2"><label class="font-bold text-charcoal-800 block">Cidades onde atende (pode marcar várias)</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="comp-cities-search" placeholder="Buscar cidade..." oninput="portalCompanyCitiesFilter(this.value)" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /><div id="comp-cities" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-48 overflow-y-auto bg-sand-50 border border-sand-300 rounded-xl p-3"></div></div>
         <p class="font-extrabold text-charcoal-900 text-sm">3. Logo, capa e galeria</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -4354,9 +4369,13 @@
           </label>
           <p class="portal-ev-head">5. Divulgação</p>
           <div><span class="font-bold text-charcoal-800 block mb-1">Autoriza o Portal BR-367 a divulgar este evento nas cidades da região? *</span>
-            <label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="ev-share-cities" value="sim" /> Sim</label>
-            <label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="radio" name="ev-share-cities" value="nao" checked /> Não</label>
-            <p class="text-[11px] text-charcoal-800/70 mt-1">Marcando Sim, o evento aparece também nas outras cidades do Vale. Marcando Não, aparece só na cidade do evento.</p></div>
+            <label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="ev-share-cities" value="sim" onchange="portalEventFormSync()" /> Sim</label>
+            <label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="radio" name="ev-share-cities" value="nao" checked onchange="portalEventFormSync()" /> Não</label>
+            <p class="text-[11px] text-charcoal-800/70 mt-1">Marcando Sim, escolha abaixo as cidades de divulgação. Sem marcar nenhuma cidade, aparece em todas as cidades do Vale. Marcando Não, aparece só na cidade do evento.</p>
+            <div id="ev-share-cities-box" class="hidden mt-2">
+              <label class="font-bold text-charcoal-800 block mb-1">Cidades de divulgação (pode marcar várias)</label>
+              <select autocomplete="off" id="ev-share-city-list" multiple size="4" class="city-dropdown-target w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold"></select>
+            </div></div>
           <div><span class="font-bold text-charcoal-800 block mb-1">Autoriza compartilhar nas redes sociais do Portal? *</span>
             <label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="ev-share-social" value="sim" /> Sim</label>
             <label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="radio" name="ev-share-social" value="nao" checked /> Não</label></div>
@@ -6906,7 +6925,9 @@ window.portalEventMoment = function (ev, nowInput) {
   var startT = timeOf(ev.startTime || ev.horarioInicio || ev.openTime);
   var endT = timeOf(ev.endTime || ev.horarioFim || ev.closeTime || ev.eventEnd);
   if (!y) {
-    if (phase.indexOf("encerrado") >= 0 || phase.indexOf("cancelado") >= 0)
+    if (ev.cancelled || phase.indexOf("cancelado") >= 0)
+      return { key: "cancelado", label: "Cancelado", rank: 2, hasDate: false };
+    if (phase.indexOf("encerrado") >= 0)
       return { key: "encerrado", label: "Encerrado", rank: 2, hasDate: false };
     if (phase.indexOf("acontecendo") >= 0)
       return { key: "acontecendo", label: "🔴 Acontecendo agora", rank: 0, hasDate: false };
@@ -6932,7 +6953,9 @@ window.portalEventMoment = function (ev, nowInput) {
     endLabel: endT ? endT.label : "", startsAt: starts, endsAt: ends,
     endDateLabel: endDateLabel,
     isoDate: y + "-" + String(mo).padStart(2, "0") + "-" + String(d).padStart(2, "0") };
-  if (phase.indexOf("cancelado") >= 0 || now > ends)
+  if (ev.cancelled || phase.indexOf("cancelado") >= 0)
+    return Object.assign(base, { key: "cancelado", label: "Cancelado", rank: 2 });
+  if (now > ends)
     return Object.assign(base, { key: "encerrado", label: "Encerrado", rank: 2 });
   if (now >= starts)
     return Object.assign(base, { key: "acontecendo",
@@ -6982,7 +7005,8 @@ function renderEventsSection() {
     return statusFilter === "Acontecendo Agora" ? k === "acontecendo"
       : statusFilter === "Encerrado" ? k === "encerrado"
       : statusFilter === "Próximo" ? k === "em-breve"
-      : k !== "encerrado";
+      : statusFilter === "Cancelado" ? k === "cancelado"
+      : k !== "encerrado" && k !== "cancelado";
   });
   /* CADASTRAR-EVENTO-19-12: filtros por cidade, categoria e data */
   var _evCat = (document.getElementById("event-category-filter") || {}).value || "ALL";
@@ -6993,6 +7017,12 @@ function renderEventsSection() {
     normalizeCity(e.originCity || "") === normalizeCity(_evCity) ||
     !!(e.reachAuthorized && Array.isArray(e.serviceCities) &&
        e.serviceCities.some((c) => normalizeCity(c) === normalizeCity(_evCity))));
+  var _evDay = (document.getElementById("event-calendar-day") || {}).value || "";
+  if (_evDay) {
+    var _d0 = new Date(_evDay + "T00:00:00").getTime();
+    list = list.filter((e) => { const m = window.portalEventMoment(e);
+      return m.hasDate && m.startsAt < _d0 + 864e5 && m.endsAt >= _d0; });
+  }
   var _evDate = (document.getElementById("event-date-filter") || {}).value || "ALL";
   if (_evDate !== "ALL") {
     var _now = new Date(); var _ini = new Date(_now.getFullYear(), _now.getMonth(), _now.getDate()).getTime();
@@ -7032,7 +7062,7 @@ function renderEventsSection() {
               ${ev.mapsLink ? `<a href="${escapeHTML(ev.mapsLink)}" target="_blank" rel="noopener" class="portal-event-btn px-3 py-2 rounded-lg bg-sand-100 border border-sand-300 text-[11px] font-bold">📍 Abrir no mapa</a>` : ""}
             </div>
             ${ev.authorName ? `<p class="text-[11px] text-charcoal-800/60">${escapeHTML(ev.authorName)} • ${escapeHTML(window.portalReachLabel(ev))}</p>` : ""}
-            ${state.isAdmin || ((_b = state.currentParticipant) == null ? void 0 : _b.isCEO) || state.currentParticipant && ev.authorId === state.currentParticipant.id ? `<label class="inline-flex px-3 py-1.5 rounded-lg bg-sand-100 border border-sand-300 text-[11px] font-bold cursor-pointer">\u{1F4F7} ${((_c = ev.photos) == null ? void 0 : _c[0]) ? "Trocar" : "Enviar"} foto do evento<input autocomplete="off" type="file" accept="image/*" class="hidden" onchange="updateEventPhoto('${ev.id}', this)" /></label> <button type="button" onclick="deleteMyEvent('${ev.id}')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-[11px] font-bold">\u{1F5D1}\uFE0F Apagar evento</button>` : ""}
+            ${state.isAdmin || ((_b = state.currentParticipant) == null ? void 0 : _b.isCEO) || state.currentParticipant && ev.authorId === state.currentParticipant.id ? `<label class="inline-flex px-3 py-1.5 rounded-lg bg-sand-100 border border-sand-300 text-[11px] font-bold cursor-pointer">\u{1F4F7} ${((_c = ev.photos) == null ? void 0 : _c[0]) ? "Trocar" : "Enviar"} foto do evento<input autocomplete="off" type="file" accept="image/*" class="hidden" onchange="updateEventPhoto('${ev.id}', this)" /></label> <button type="button" onclick="adminEditEvent('${ev.id}')" class="px-3 py-1.5 rounded-lg bg-sand-100 border border-sand-300 text-[11px] font-bold">✏️ Editar evento</button> ${ev.cancelled ? "" : `<button type="button" onclick="portalCancelEvent('${ev.id}')" class="px-3 py-1.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-bold">Cancelar evento</button>`} <button type="button" onclick="deleteMyEvent('${ev.id}')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-[11px] font-bold">\u{1F5D1}\uFE0F Apagar evento</button>` : ""}
           </div>
         </div>
       `;
@@ -7094,6 +7124,32 @@ window.updateEventPhoto = async function(id, input) {
   saveState();
   renderEventsSection();
   showToast("Foto do evento atualizada!");
+};
+window.portalCancelEvent = function (id) { /* EVENTOS-LISTA-SERVICOS-VISIVEL-19-12 */
+  const ev = state.events.find((e) => e.id === id);
+  if (!ev) return;
+  const eu = state.currentParticipant;
+  if (!(state.isAdmin || (eu && (eu.isCEO || ev.authorId === eu.id)))) {
+    showToast("Só quem publicou ou a administração cancela este evento.", "error"); return;
+  }
+  if (ev.cancelled) { showToast("Este evento já está cancelado."); return; }
+  if (!confirm("Cancelar este evento? Ele continua aparecendo na Agenda como Cancelado, pra ninguém ir à toa. Apagar de vez é no botão Apagar.")) return;
+  ev.cancelled = true; ev.cancelledAt = Date.now(); ev.eventPhase = "Cancelado";
+  ev.updatedAt = Date.now();
+  if (window.syncPortalItem) syncPortalItem("evento", ev);
+  saveState(); renderEventsSection();
+  if (window.openParticipantDashboard && document.getElementById("participant-dashboard-modal") &&
+      !document.getElementById("participant-dashboard-modal").classList.contains("hidden"))
+    openParticipantDashboard("anuncios");
+  showToast("Evento cancelado. Ele aparece na Agenda como Cancelado.");
+};
+window.portalClearEventFilters = function () { /* EVENTOS-LISTA-SERVICOS-VISIVEL-19-12 */
+  ["event-status-filter", "event-category-filter", "event-date-filter"].forEach(function (id) {
+    var el = document.getElementById(id); if (el) el.value = "ALL";
+  });
+  var c = document.getElementById("event-city-filter"); if (c) c.value = "ATUAL";
+  var d = document.getElementById("event-calendar-day"); if (d) d.value = "";
+  renderEventsSection();
 };
 window.deleteMyEvent = function(id) {
   var _a, _b;
@@ -8882,12 +8938,13 @@ window.switchParticipantTab = function(tab) {
                 .flatMap(([rotulo, itens]) => (itens || []).filter((i) => i.authorId === p.id).map((i) => `
                 <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 flex flex-wrap items-center justify-between gap-2 mb-1.5">
                   <div>
-                    <strong>${escapeHTML(i.title || rotulo)}</strong> <span class="text-[10px] uppercase text-terracotta-600 font-bold">[${i.status === "pendente" ? "Em análise — esperando a administração aprovar" : i.status === "rejeitado" ? (i.creditRefundedAt ? "Não aceito — crédito devolvido (estorno)" : "Não aceito") : escapeHTML(i.status || "")}]</span>
+                    <strong>${escapeHTML(i.title || rotulo)}</strong> <span class="text-[10px] uppercase text-terracotta-600 font-bold">[${i.cancelled ? "Cancelado" : i.status === "pendente" ? "Em análise — esperando a administração aprovar" : i.status === "rejeitado" ? (i.creditRefundedAt ? "Não aceito — crédito devolvido (estorno)" : "Não aceito") : escapeHTML(i.status || "")}]</span>
                     <span class="block text-[11px] text-charcoal-800/70">${rotulo} • ${escapeHTML(i.city || "")}${i.openTime ? " • " + escapeHTML(i.openTime) : ""}</span>
                   </div>
                   ${rotulo.includes("Evento") ? `<div class="flex flex-wrap gap-1.5">
                     <button type="button" onclick="openEventDetail('${i.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-sand-300 font-bold">Ver</button>
                     <button type="button" onclick="adminEditEvent('${i.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-sand-300 font-bold">Editar</button>
+                    ${i.cancelled ? "" : `<button type="button" onclick="portalCancelEvent('${i.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-900 font-bold">Cancelar evento</button>`}
                     <button type="button" onclick="deleteMyEvent('${i.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-800 font-bold">Excluir</button>
                   </div>` : ""}
                 </div>`)).join("") || `<p class="text-charcoal-800/70">Nenhuma outra publicação ainda. Evento, gastronomia, mobilidade e socorro que você publicar aparecem aqui.</p>`}
@@ -9475,6 +9532,7 @@ window.__portalUniversalPublishInner = async function(e) {
       showContact: Boolean(document.getElementById("ev-show-contact") && document.getElementById("ev-show-contact").checked),
       shareOtherCities: _evRadio("ev-share-cities") === "sim",
       authorizeRegion: _evRadio("ev-share-cities") === "sim",
+      shareCitiesList: _evRadio("ev-share-cities") === "sim" ? window.portalSelectedCities("ev-share-city-list") : [],
       shareSocial: _evRadio("ev-share-social") === "sim",
       wantStories: _evRadio("ev-stories") === "sim",
       truthConfirmed: Boolean(document.getElementById("ev-confirm-truth") && document.getElementById("ev-confirm-truth").checked),
@@ -9636,7 +9694,7 @@ window.__portalUniversalPublishInner = async function(e) {
       organizerWhatsapp: protectedPhone,
       city,
       originCity,
-      serviceCities: portalEventData && portalEventData.authorizeRegion ? (state.settings.cities || []).slice() : serviceCities,
+      serviceCities: portalEventData && portalEventData.authorizeRegion ? ((portalEventData.shareCitiesList || []).length ? portalEventData.shareCitiesList.slice() : (state.settings.cities || []).slice()) : serviceCities,
       reachAuthorized: portalEventData && portalEventData.authorizeRegion ? true : reachAuthorized,
       title,
       description,
@@ -9657,6 +9715,7 @@ window.__portalUniversalPublishInner = async function(e) {
     if (photos.length) _evData.photos = photos;
     if (editingEvent) {
       Object.assign(editingEvent, _evData);
+      editingEvent.cancelled = false; editingEvent.cancelledAt = null;
       /* EVENTO-ESPERA-APROVACAO-19-12: dono editou, volta pra analise */
       if (!state.isAdmin && !(state.currentParticipant && state.currentParticipant.isCEO))
         editingEvent.status = "pendente";
@@ -11823,7 +11882,7 @@ window.addEventListener("DOMContentLoaded", () => {
           var pinned = c.pinnedEventId ? (state.events || []).find(function (e) {
             return e.id === c.pinnedEventId && e.status === "aprovado"; }) : null;
           var pinnedMoment = pinned ? window.portalEventMoment(pinned) : null;
-          var pinnedEnded = pinnedMoment && pinnedMoment.key === "encerrado";
+          var pinnedEnded = pinnedMoment && ["encerrado", "cancelado"].indexOf(pinnedMoment.key) >= 0;
           if (!pinnedEnded && (pinned || c.title || c.text || c.imageUrl)) {
             return {
               id: "aviso-" + (c.updatedAt || "fixo") + "-" + (c.pinnedEventId || c.title || "admin"),
@@ -11840,7 +11899,7 @@ window.addEventListener("DOMContentLoaded", () => {
         var today = new Date(); today.setHours(0, 0, 0, 0);
         var list = (state.events || []).filter(function (e) {
           if (!e || e.status !== "aprovado" || !window.portalItemInSelectedCity(e)) return false;
-          return window.portalEventMoment(e).key !== "encerrado";
+          return ["encerrado", "cancelado"].indexOf(window.portalEventMoment(e).key) === -1;
         }).sort(function (a, b) {
           var ma = window.portalEventMoment(a), mb = window.portalEventMoment(b);
           if (ma.rank !== mb.rank) return ma.rank - mb.rank;
@@ -12464,7 +12523,8 @@ window.addEventListener("DOMContentLoaded", () => {
             company = !!window.portalIsCompanyAccount(state.currentParticipant);
           }
         } catch (e) {}
-        var title = company ? "Selecione as cidades onde atende" : "Selecione uma cidade";
+        var title = sel.id === "ev-share-city-list" ? "Selecione as cidades de divulgação"
+          : company ? "Selecione as cidades onde atende" : "Selecione uma cidade";
         el.textContent = marked.length
           ? title + " — " + (marked.length === 1 ? "marcada: " : "marcadas: ") + marked.join(", ")
           : title + ". Toque nas caixinhas para marcar.";
@@ -13844,6 +13904,9 @@ window.addEventListener("DOMContentLoaded", () => {
     if (w1) w1.classList.toggle("hidden", !multi);
     if (w2) w2.classList.toggle("hidden", entrada !== "paga" && entrada !== "gratuita-ate");
     if (w3) w3.classList.toggle("hidden", entrada !== "gratuita-ate");
+    var _div = (document.querySelector('input[name="ev-share-cities"]:checked') || {}).value === "sim";
+    var w4 = document.getElementById("ev-share-cities-box");
+    if (w4) w4.classList.toggle("hidden", !_div); /* EVENTOS-LISTA-SERVICOS-VISIVEL-19-12 */
     if (entrada === "gratuita" || entrada === "consultar") {
       var preco = document.getElementById("ev-ticket-price");
       if (preco) preco.value = "";
@@ -13906,6 +13969,7 @@ window.addEventListener("DOMContentLoaded", () => {
       '<span class="inline-block px-2.5 py-0.5 rounded-full ' + (m.key === "acontecendo" ? "bg-red-600" : "bg-terracotta-500") + ' text-white text-[10px] font-bold uppercase">' + escapeHTML(m.label) + "</span>" +
       (ev.eventCategory ? ' <span class="inline-block px-2.5 py-0.5 rounded-full bg-sand-100 border border-sand-300 text-[10px] font-bold">' + escapeHTML(ev.eventCategory) + "</span>" : "") +
       '<h3 class="font-display font-extrabold text-lg text-charcoal-900">' + escapeHTML(ev.title) + "</h3>" +
+      (ev.cancelled ? '<p class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 font-extrabold text-red-800">❌ Evento cancelado pela organização.</p>' : "") +
       '<p class="text-charcoal-800/85">' + escapeHTML(ev.description || "") + "</p>" +
       '<p class="font-bold">🗓️ ' + escapeHTML(m.dateLabel || ev.openTime || "") +
         (m.endDateLabel && m.endDateLabel !== m.dateLabel ? " a " + escapeHTML(m.endDateLabel) : "") +
@@ -13925,13 +13989,13 @@ window.addEventListener("DOMContentLoaded", () => {
         (ev.organizerOrg ? " • " + escapeHTML(ev.organizerOrg) : "") + "</p>" : "") +
       '<div class="flex flex-wrap gap-1.5 pt-1">' +
       '<button type="button" onclick="shareEventWhatsApp(\'' + ev.id + '\')" class="portal-event-btn px-3 py-2 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Compartilhar no WhatsApp</button>' +
-      (ev.ticketLink ? ' <a href="' + escapeHTML(ev.ticketLink) + '" target="_blank" rel="noopener" class="portal-event-btn px-3 py-2 rounded-lg bg-charcoal-900 text-white text-[11px] font-bold">' +
+      (!ev.cancelled && ev.ticketLink ? ' <a href="' + escapeHTML(ev.ticketLink) + '" target="_blank" rel="noopener" class="portal-event-btn px-3 py-2 rounded-lg bg-charcoal-900 text-white text-[11px] font-bold">' +
         (ev.needsRegistration ? "Fazer inscrição" : "Comprar ingresso") + "</a>" : "") +
       (ev.mapsLink ? ' <a href="' + escapeHTML(ev.mapsLink) + '" target="_blank" rel="noopener" class="portal-event-btn px-3 py-2 rounded-lg bg-sand-100 border border-sand-300 text-[11px] font-bold">📍 Abrir no mapa</a>' : "") +
       (contato ? " " + contato : "") + "</div>" +
       (state.isAdmin ? '<div class="rounded-2xl border border-sand-300 bg-sand-50 p-3 space-y-1">' +
         '<p class="font-extrabold">Conferência da administração</p>' +
-        "<p>Divulgar nas cidades da região: <strong>" + (ev.authorizeRegion || ev.shareOtherCities ? "Sim" : "Não") + "</strong></p>" +
+        "<p>Divulgar nas cidades da região: <strong>" + (ev.authorizeRegion || ev.shareOtherCities ? "Sim" : "Não") + "</strong>" + ((ev.shareCitiesList || []).length ? " — " + escapeHTML(ev.shareCitiesList.join(", ")) : (ev.authorizeRegion || ev.shareOtherCities ? " — todas as cidades do Vale" : "")) + "</p>" +
         "<p>Confirmação marcada: <strong>" + (ev.truthConfirmed ? "Sim" : "Não") + "</strong></p>" +
         "<p>Contato: <strong>" + escapeHTML(ev.organizerWhatsapp || ev.protectedPhone || "") + "</strong>" +
         (ev.showContact ? " (aparece no evento)" : " (não aparece pro público)") + "</p>" +
@@ -13980,6 +14044,10 @@ window.addEventListener("DOMContentLoaded", () => {
     var sc = document.getElementById("ev-show-contact");
     if (sc) sc.checked = !!ev.showContact;
     radio("ev-share-cities", ev.shareOtherCities ? "sim" : "nao");
+    window.portalSetSelectedCities("ev-share-city-list",
+      (ev.shareCitiesList && ev.shareCitiesList.length) ? ev.shareCitiesList
+      : (ev.shareOtherCities && (ev.serviceCities || []).length && ev.serviceCities.length < (state.settings.cities || []).length ? ev.serviceCities : []));
+    if (window.portalEventFormSync) window.portalEventFormSync();
     radio("ev-share-social", ev.shareSocial ? "sim" : "nao");
     radio("ev-stories", ev.wantStories ? "sim" : "nao");
     var ct = document.getElementById("ev-confirm-truth"); if (ct) ct.checked = !!ev.truthConfirmed;
@@ -15234,7 +15302,7 @@ window.addEventListener("DOMContentLoaded", () => {
    (ver/editar/aprovar/pausar/recusar/excluir), nenhuma empresa
    ficticia. Credito so pra evento; guia segue o plano pago. */
 (function () {
-  var CATS = ["Alimentação e restaurantes", "Beleza e estética", "Saúde", "Construção e reforma", "Elétrica e hidráulica", "Mecânica e veículos", "Transporte e fretes", "Limpeza", "Jardinagem e agro", "Educação e cursos", "Tecnologia e informática", "Fotografia e vídeo", "Eventos e festas", "Música e shows", "Artesanato", "Moda e costura", "Comércio e lojas", "Mercados e mercearias", "Farmácias", "Imobiliária e corretagem", "Advocacia e contabilidade", "Turismo e hospedagem", "Esporte e academia", "Pet shop e veterinária", "Outros serviços"];
+  var CATS = ["Construção e reformas", "Pedreiros e serventes", "Eletricistas", "Encanadores", "Pintores", "Mecânicos", "Funilaria e pintura", "Beleza e estética", "Cabeleireiros e barbeiros", "Manicure e pedicure", "Saúde e bem-estar", "Educação e aulas particulares", "Tecnologia e informática", "Contabilidade", "Advocacia", "Transporte e entregas", "Limpeza e conservação", "Jardinagem", "Fotografia e filmagem", "Festas e eventos", "Alimentação", "Lojas e comércio", "Agropecuária", "Serviços rurais", "Outros serviços"]; /* EVENTOS-LISTA-SERVICOS-VISIVEL-19-12: categorias da lista dela */
   window.PORTAL_COMPANY_CATEGORIES = CATS;
   function esc(v) { return escapeHTML(v == null ? "" : v); }
   function me() { return state.currentParticipant; }
@@ -15371,7 +15439,12 @@ window.addEventListener("DOMContentLoaded", () => {
     var set = function (id, v) { var el = document.getElementById(id); if (el) el.value = v == null ? "" : v; };
     set("comp-target-id", p.id);
     document.getElementById("company-modal-title").textContent = p.commercialName ? "Editar empresa ou serviço" : "Cadastrar empresa ou serviço";
-    set("comp-type", cp.type || "Empresa");
+    var _tipos = { "Empresa": "Empresa / Comércio", "Loja ou comércio": "Empresa / Comércio", "Artista ou banda": "Prestador de serviços", "Outro": "Prestador de serviços" };
+    set("comp-type", _tipos[cp.type] || cp.type || "Empresa / Comércio");
+    set("comp-responsible", cp.responsible || ((p.firstName || "") + " " + (p.lastName || "")).trim());
+    set("comp-username", p.username ? "@" + p.username : "");
+    document.querySelectorAll(".comp-attendance").forEach(function (c) { c.checked = (cp.attendance || []).indexOf(c.value) >= 0; });
+    set("comp-scope", cp.scope || (p.reachAuthorized ? "outras" : "cidade"));
     set("comp-category", CATS.indexOf(p.category) >= 0 ? p.category : "Outros serviços");
     set("comp-name", p.commercialName || "");
     set("comp-hours", cp.hours || "");
@@ -15409,6 +15482,8 @@ window.addEventListener("DOMContentLoaded", () => {
     var description = document.getElementById("comp-description").value.trim();
     var whatsapp = digits(document.getElementById("comp-whatsapp").value);
     if (!name || !description) { showToast("Preencha nome e descrição.", "error"); return; }
+    var responsible = document.getElementById("comp-responsible").value.trim();
+    if (!responsible) { showToast("Informe o nome do responsável.", "error"); return; }
     if (whatsapp.length < 10) { showToast("Confira o WhatsApp com DDD.", "error"); return; }
     var dup = profilesAll().some(function (c) {
       return c.participantId !== p.id && normalizeSearchText(c.title) === normalizeSearchText(name) && digits(cpOf(c).whatsapp || c.whatsapp) === whatsapp;
@@ -15421,8 +15496,10 @@ window.addEventListener("DOMContentLoaded", () => {
       var logo = await readFilesAsCompressedDataURLs(document.getElementById("comp-logo").files, 1);
       var cover = await readFilesAsCompressedDataURLs(document.getElementById("comp-cover").files, 1);
       var gallery = await readFilesAsCompressedDataURLs(document.getElementById("comp-gallery").files, 10);
-      var reachSim = (document.querySelector('input[name="comp-reach"]:checked') || {}).value === "sim";
+      var scope = document.getElementById("comp-scope").value || "cidade";
+      var reachSim = scope !== "cidade" && (document.querySelector('input[name="comp-reach"]:checked') || {}).value === "sim";
       var cities = Array.prototype.slice.call(document.querySelectorAll(".comp-city-check:checked")).map(function (c) { return c.value; });
+      if (reachSim && (scope === "vale" || scope === "brasil")) cities = (state.settings.cities || []).slice();
       p.commercialName = name;
       p.category = document.getElementById("comp-category").value;
       p.bio = description;
@@ -15437,6 +15514,10 @@ window.addEventListener("DOMContentLoaded", () => {
       if (cover.length) p.coverUrl = cover[0];
       p.companyProfile = {
         type: document.getElementById("comp-type").value,
+        responsible: responsible,
+        username: p.username || "",
+        attendance: Array.prototype.slice.call(document.querySelectorAll(".comp-attendance:checked")).map(function (c) { return c.value; }),
+        scope: scope,
         hours: document.getElementById("comp-hours").value.trim(),
         services: parseServices(document.getElementById("comp-services").value),
         whatsapp: whatsapp,
@@ -15529,6 +15610,8 @@ window.addEventListener("DOMContentLoaded", () => {
       '<p class="text-charcoal-800/80">' + esc(rec.description || "") + "</p>" +
       '<p class="font-bold text-charcoal-800">📍 ' + esc(window.portalReachLabel(rec)) + (rec.neighborhood ? " • " + esc(rec.neighborhood) : "") + (rec.companyAddress || cp.address ? " • " + esc(rec.companyAddress || cp.address) : "") + "</p>" +
       (cp.hours ? '<p class="font-bold text-charcoal-800">🕐 ' + esc(cp.hours) + "</p>" : "") +
+      (cp.responsible ? '<p class="font-bold text-charcoal-800">Responsável: ' + esc(cp.responsible) + (cp.username ? " • @" + esc(cp.username) : "") + "</p>" : "") +
+      ((cp.attendance || []).length ? '<p class="font-bold text-charcoal-800">Atendimento: ' + esc(cp.attendance.map(function (a) { return a === "domicilio" ? "em domicílio" : a; }).join(", ")) + (cp.scope ? " • " + esc({ cidade: "somente na cidade", outras: "outras cidades", vale: "todo o Vale do Jequitinhonha", brasil: "todo o Brasil" }[cp.scope] || cp.scope) : "") + "</p>" : "") +
       (cp.instagram ? '<p class="font-bold text-charcoal-800">📷 @' + esc(cp.instagram) + "</p>" : "") +
       '<p class="text-[11px] font-bold text-charcoal-800/70">❤️ ' + likesOf(rec).length + " curtida(s) • 👁️ " + viewsOf(rec) + " visualização(ões) • " + ads.length + " publicação(ões) • " + stories.length + " story(ies)</p>" +
       '<div class="flex flex-wrap gap-2">' +
