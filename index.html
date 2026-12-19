@@ -4457,6 +4457,7 @@
             <button type="button" onclick="switchInstitutionalTab('sobre')" data-itab="sobre" class="inst-tab-btn px-3 py-2 rounded-xl bg-terracotta-500 text-white">Sobre</button>
             <button type="button" onclick="switchInstitutionalTab('faq')" data-itab="faq" class="inst-tab-btn px-3 py-2 rounded-xl bg-sand-100 text-charcoal-800">Perguntas</button>
             <button type="button" onclick="switchInstitutionalTab('termos')" data-itab="termos" class="inst-tab-btn px-3 py-2 rounded-xl bg-sand-100 text-charcoal-800">Termos</button>
+            <button type="button" onclick="switchInstitutionalTab('regras')" data-itab="regras" class="inst-tab-btn px-3 py-2 rounded-xl bg-sand-100 text-charcoal-800">Regras</button>
             <button type="button" onclick="switchInstitutionalTab('privacidade')" data-itab="privacidade" class="inst-tab-btn px-3 py-2 rounded-xl bg-sand-100 text-charcoal-800">Privacidade</button>
             <button type="button" onclick="switchInstitutionalTab('contrato')" data-itab="contrato" class="inst-tab-btn px-3 py-2 rounded-xl bg-sand-100 text-charcoal-800">Contratos</button>
             <button type="button" onclick="switchInstitutionalTab('tutoriais')" data-itab="tutoriais" class="inst-tab-btn px-3 py-2 rounded-xl bg-sand-100 text-charcoal-800">Tutoriais</button>
@@ -4481,6 +4482,7 @@
         <button type="button" onclick="openWhatsAppMenu()" class="text-emerald-400 hover:underline font-bold">
           <i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp Oficial: (38) 99940-1269
         </button>
+        <button type="button" onclick="portalAbrirRegrasPublicacao()" class="text-sand-200 hover:underline font-bold">Regras de publicação</button>
         <button type="button" onclick="openAdminGate()" class="text-ochre-500 hover:underline font-bold">
           <i class="fa-solid fa-lock mr-1"></i>Administração Central
         </button>
@@ -4693,6 +4695,14 @@
             <input autocomplete="off" type="checkbox" id="reg-terms-accept" required class="mt-0.5 rounded text-terracotta-500" />
             <span class="text-[11px] text-charcoal-800 leading-snug">
               Li e aceito os <strong>Termos de Uso e Política de Privacidade (LGPD)</strong> do PORTAL BR-367 (v1.0).
+            </span>
+          </label>
+
+          <label class="portal-regra-check flex items-start gap-2.5 p-2.5 rounded-2xl bg-sand-50 border border-sand-200 cursor-pointer"> <!-- POLITICA-EDITORIAL-19-12 -->
+            <input autocomplete="off" type="checkbox" id="reg-editorial-accept" required class="mt-0.5 rounded text-terracotta-500" />
+            <span class="text-[11px] text-charcoal-800 leading-snug">
+              Li e concordo com as <strong>regras de publicação do Portal BR-367</strong>. *
+              <button type="button" onclick="portalAbrirRegrasPublicacao()" class="font-extrabold text-terracotta-600 underline">Ler as regras</button>
             </span>
           </label>
 
@@ -22760,6 +22770,282 @@ section.py-6:has(> div > div.grid > div.col-span-full:only-child){padding-top:10
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", montarEntrada);
   else montarEntrada();
   setTimeout(montarEntrada, 2000);
+})();
+</script>
+
+
+<style>
+/* POLITICA-EDITORIAL-19-12 */
+.portal-regra-check { border: 1.5px solid #E3C9A8; }
+.portal-regra-check input[type="checkbox"] { width: 18px; height: 18px; flex: none; accent-color: #C2542B; }
+.portal-regra-erro { outline: 2px solid #C0392B !important; outline-offset: 2px; }
+#portal-regras-modal, #portal-regras-aviso-antigo {
+  position: fixed; inset: 0; z-index: 120; display: flex;
+  align-items: center; justify-content: center; padding: 16px;
+  background: rgba(38, 24, 16, .72); overflow-y: auto;
+}
+#portal-regras-modal.hidden, #portal-regras-aviso-antigo.hidden { display: none; }
+.portal-regras-caixa {
+  background: #FFFDF8; color: #33261C; width: 100%; max-width: 560px;
+  max-height: 88vh; overflow-y: auto; border-radius: 24px;
+  border: 1px solid #E3C9A8; padding: 22px; margin: auto;
+  box-shadow: 0 24px 60px rgba(0,0,0,.35); font-size: 14px; line-height: 1.55;
+}
+.portal-regras-caixa h2 { font-size: 20px; font-weight: 800; margin: 0 0 8px; }
+.portal-regras-caixa h3 { font-size: 15px; font-weight: 800; margin: 16px 0 6px; }
+.portal-regras-caixa ul { list-style: disc; padding-left: 20px; margin: 6px 0; }
+.portal-regras-caixa li { margin: 3px 0; }
+.portal-regras-fechar {
+  display: block; width: 100%; margin-top: 18px; padding: 12px;
+  border: 0; border-radius: 14px; background: #C2542B; color: #fff;
+  font-weight: 800; font-size: 14px; cursor: pointer;
+}
+.portal-regras-fechar:disabled { background: #B9A894; cursor: not-allowed; }
+html[data-theme="dark"] .portal-regras-caixa {
+  background: #2A1D14; color: #F5E9DA; border-color: #5A4030;
+}
+html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
+</style>
+<script>
+/* POLITICA-EDITORIAL-19-12: regras de publicacao da Adellia.
+   Portal nao trabalha com noticia policial/sensacionalista nem
+   expoe sofrimento. Caixa obrigatoria no cadastro e antes de
+   publicar; conta antiga ve o aviso uma vez. */
+(function () {
+  var VERSAO = "2026-12-19";
+  var CHAVE_VISTO = "PORTAL_BR367_REGRAS_VISTO_";
+  var CHAVE_PENDENTE = "PORTAL_BR367_REGRAS_ACEITE_PENDENTE";
+  var HANDLERS_PUBLICAR = [
+    "handleUniversalPublish", "handleCreateStory", "portalSubmitDia",
+    "portalSubmitRental", "portalSubmitCompany", "portalSubmitSonho",
+    "portalSubmitBoca"
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function aviso(msg) {
+    if (typeof showToast === "function") showToast(msg, "error");
+  }
+  function participante() {
+    try { return (typeof state !== "undefined" && state.currentParticipant) || null; }
+    catch (e) { return null; }
+  }
+  function ehEquipe(p) {
+    return !p || p.isCEO || p.isAdmin || p.role === "parceiro" && p.plan === "CEO"
+      || (typeof state !== "undefined" && state.isAdmin);
+  }
+
+  window.portalRegrasHTML = function () {
+    return "<h2>Regras de publicação do Portal BR-367</h2>"
+      + "<p>O Portal BR-367 <strong>não trabalha com notícias policiais ou sensacionalistas</strong> e não expõe o sofrimento das pessoas.</p>"
+      + "<h3>Não é aceito publicar</h3><ul>"
+      + "<li>Acidente de trânsito, de casa ou de trabalho.</li>"
+      + "<li>Morte, corpo, ferimento e cena de tragédia.</li>"
+      + "<li>Briga, agressão e vídeo de violência.</li>"
+      + "<li>Crime, acusação e denúncia sem comprovação.</li>"
+      + "<li>Desaparecimento sem informação que dá pra conferir.</li>"
+      + "<li>Boato, notícia falsa e informação pra assustar.</li>"
+      + "<li>Expor vítima, criança ou adolescente.</li>"
+      + "<li>Foto ou vídeo chocante.</li>"
+      + "<li>Dado pessoal de outra pessoa sem autorização.</li>"
+      + "<li>Ataque, ameaça, difamação e discriminação.</li>"
+      + "<li>Conteúdo sexual ou impróprio.</li>"
+      + "<li>Campanha de arrecadação suspeita ou sem verificação.</li>"
+      + "</ul>"
+      + "<h3>Pra que o Portal existe</h3>"
+      + "<p>Informação útil, oportunidade, comércio, serviço, cultura, turismo, evento e valorização das cidades do Vale do Jequitinhonha.</p>"
+      + "<h3>Moderação</h3>"
+      + "<p>A administração pode <strong>recusar, esconder ou tirar</strong> qualquer publicação que quebre estas regras, coloque alguém em risco ou não combine com o Portal.</p>"
+      + "<p>Aviso de utilidade pública e alerta oficial podem ser avaliados pela administração, quando forem responsáveis, der pra conferir e não expuserem vítima.</p>"
+      + "<p><strong>Publicar não garante aprovação.</strong> Toda publicação passa pelas regras de moderação.</p>";
+  };
+
+  function montarModal() {
+    if ($("portal-regras-modal")) return $("portal-regras-modal");
+    var el = document.createElement("div");
+    el.id = "portal-regras-modal";
+    el.className = "hidden";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
+    el.setAttribute("aria-label", "Regras de publicação do Portal BR-367");
+    el.innerHTML = '<div class="portal-regras-caixa">' + window.portalRegrasHTML()
+      + '<button type="button" class="portal-regras-fechar" onclick="portalFecharRegrasPublicacao()">Entendi, fechar</button></div>';
+    el.addEventListener("click", function (e) {
+      if (e.target === el) window.portalFecharRegrasPublicacao();
+    });
+    document.body.appendChild(el);
+    return el;
+  }
+  window.portalAbrirRegrasPublicacao = function () {
+    montarModal().classList.remove("hidden");
+  };
+  window.portalFecharRegrasPublicacao = function () {
+    var el = $("portal-regras-modal");
+    if (el) el.classList.add("hidden");
+  };
+  /* Link dentro da caixinha nao marca/desmarca sem querer. */
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest
+      ? e.target.closest(".portal-regra-check button") : null;
+    if (b) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+
+  /* Institucional: aba Regras + politica no fim dos Termos. */
+  function ligarInstitucional() {
+    if (window.__portalRegrasInstLigado) return;
+    if (typeof window.renderInstitutionalSection !== "function") return;
+    window.__portalRegrasInstLigado = true;
+    var original = window.renderInstitutionalSection;
+    window.renderInstitutionalSection = function () {
+      var aba = (typeof state !== "undefined" && state.activeInstitutionalTab) || "";
+      var body = $("institutional-tab-body");
+      if (aba === "regras" && window.__portalInstOpen !== false && body) {
+        body.classList.remove("hidden");
+        body.innerHTML = window.portalRegrasHTML();
+        return;
+      }
+      original.apply(this, arguments);
+      if (aba === "termos" && body && !body.querySelector(".portal-regras-termos")) {
+        var div = document.createElement("div");
+        div.className = "portal-regras-termos";
+        div.innerHTML = window.portalRegrasHTML();
+        body.appendChild(div);
+      }
+    };
+  }
+
+  /* Caixa obrigatoria em todo formulario de publicar. */
+  function caixaHTML() {
+    return '<input autocomplete="off" type="checkbox" required class="portal-regra-aceite mt-0.5 rounded text-terracotta-500" />'
+      + '<span class="text-[11px] text-charcoal-800 leading-snug">'
+      + 'Li e concordo com as <strong>regras de publicação do Portal BR-367</strong>. * '
+      + '<button type="button" onclick="portalAbrirRegrasPublicacao()" class="font-extrabold text-terracotta-600 underline">Ler as regras</button>'
+      + "</span>";
+  }
+  function ehFormularioPublicar(form) {
+    if (!form || form.id === "participant-register-form") return false;
+    var handler = form.getAttribute("onsubmit") || "";
+    return HANDLERS_PUBLICAR.some(function (h) { return handler.indexOf(h) >= 0; });
+  }
+  function garantirCaixa(form) {
+    if (!ehFormularioPublicar(form)) return;
+    if (form.querySelector(".portal-regra-aceite")) return;
+    var label = document.createElement("label");
+    label.className = "portal-regra-check flex items-start gap-2.5 p-2.5 rounded-2xl bg-sand-50 border border-sand-200 cursor-pointer";
+    label.innerHTML = caixaHTML();
+    var submit = form.querySelector('button[type="submit"], input[type="submit"]');
+    if (submit && submit.parentNode) submit.parentNode.insertBefore(label, submit);
+    else form.appendChild(label);
+  }
+  function varrerFormularios(raiz) {
+    (raiz || document).querySelectorAll("form").forEach(garantirCaixa);
+  }
+
+  /* Trava de verdade: sem marcar, nao cadastra nem publica. */
+  document.addEventListener("submit", function (e) {
+    var form = e.target;
+    if (!form || form.tagName !== "FORM") return;
+    var ehCadastro = form.id === "participant-register-form";
+    if (!ehCadastro && !ehFormularioPublicar(form)) return;
+    garantirCaixa(form);
+    var caixa = ehCadastro ? $("reg-editorial-accept")
+      : form.querySelector(".portal-regra-aceite");
+    if (caixa && !caixa.checked) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var rotulo = caixa.closest("label") || caixa;
+      rotulo.classList.add("portal-regra-erro");
+      setTimeout(function () { rotulo.classList.remove("portal-regra-erro"); }, 3000);
+      if (rotulo.scrollIntoView) rotulo.scrollIntoView({ block: "center" });
+      caixa.focus();
+      aviso("Marque a caixinha: Li e concordo com as regras de publicação do Portal BR-367.");
+      return;
+    }
+    if (ehCadastro) {
+      try { localStorage.setItem(CHAVE_PENDENTE, String(Date.now())); } catch (err) {}
+    }
+  }, true);
+
+  /* Guarda o aceite na conta nova assim que ela entra. */
+  function gravarAceitePendente() {
+    var pendente = null;
+    try { pendente = localStorage.getItem(CHAVE_PENDENTE); } catch (e) {}
+    if (!pendente) return;
+    var p = participante();
+    if (!p) return;
+    if (!p.editorialAcceptedAt) {
+      p.editorialAcceptedAt = Number(pendente) || Date.now();
+      p.editorialVersion = VERSAO;
+      if (typeof saveState === "function") saveState();
+      if (typeof syncParticipantRecord === "function") syncParticipantRecord(p);
+    }
+    try {
+      localStorage.setItem(CHAVE_VISTO + p.id, VERSAO);
+      localStorage.removeItem(CHAVE_PENDENTE);
+    } catch (e) {}
+  }
+
+  /* Conta antiga: aviso uma vez, com caixa e botao de concordar. */
+  function mostrarAvisoAntigo() {
+    var p = participante();
+    if (!p || ehEquipe(p) || p.editorialAcceptedAt) return;
+    var visto = null;
+    try { visto = localStorage.getItem(CHAVE_VISTO + p.id); } catch (e) {}
+    if (visto) return;
+    if ($("portal-regras-aviso-antigo")) return;
+    var el = document.createElement("div");
+    el.id = "portal-regras-aviso-antigo";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
+    el.setAttribute("aria-label", "Regras de publicação do Portal BR-367");
+    el.innerHTML = '<div class="portal-regras-caixa">'
+      + "<p><strong>Novidade no Portal:</strong> leia as regras de publicação.</p>"
+      + window.portalRegrasHTML()
+      + '<label class="portal-regra-check flex items-start gap-2.5 p-2.5 rounded-2xl cursor-pointer" style="display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:16px;margin-top:14px;">'
+      + '<input type="checkbox" id="portal-regras-antigo-aceite" />'
+      + "<span>Li e concordo com as <strong>regras de publicação do Portal BR-367</strong>. *</span></label>"
+      + '<button type="button" id="portal-regras-antigo-btn" class="portal-regras-fechar" disabled>Entendi e concordo</button>'
+      + "</div>";
+    document.body.appendChild(el);
+    var caixa = $("portal-regras-antigo-aceite");
+    var btn = $("portal-regras-antigo-btn");
+    caixa.addEventListener("change", function () { btn.disabled = !caixa.checked; });
+    btn.addEventListener("click", function () {
+      if (!caixa.checked) return;
+      p.editorialAcceptedAt = Date.now();
+      p.editorialVersion = VERSAO;
+      if (typeof saveState === "function") saveState();
+      if (typeof syncParticipantRecord === "function") syncParticipantRecord(p);
+      try { localStorage.setItem(CHAVE_VISTO + p.id, VERSAO); } catch (e) {}
+      el.remove();
+    });
+  }
+
+  function iniciar() {
+    montarModal();
+    ligarInstitucional();
+    varrerFormularios(document);
+    gravarAceitePendente();
+    setTimeout(mostrarAvisoAntigo, 1200);
+    if (window.MutationObserver) {
+      var obs = new MutationObserver(function (muts) {
+        muts.forEach(function (m) {
+          m.addedNodes.forEach(function (n) {
+            if (n.nodeType !== 1) return;
+            if (n.tagName === "FORM") garantirCaixa(n);
+            else if (n.querySelectorAll) varrerFormularios(n);
+          });
+        });
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+    setInterval(function () {
+      ligarInstitucional();
+      varrerFormularios(document);
+      gravarAceitePendente();
+    }, 3000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
+  else iniciar();
 })();
 </script>
 
