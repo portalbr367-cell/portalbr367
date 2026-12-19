@@ -4706,6 +4706,8 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <button type="button" data-quick="posto" aria-pressed="false" onclick="portalQuickSearch('posto')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">⛽ Posto aberto</button>
           <!-- BUSCA-RAPIDA-URGENTE-19-12 -->
           <button type="button" data-quick="diarista" aria-pressed="false" onclick="portalQuickSearch('diarista')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🧹 Diarista</button>
+          <!-- BUSCA-RAPIDA-BABA-19-12 -->
+          <button type="button" data-quick="baba" aria-pressed="false" onclick="portalQuickSearch('baba')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">👶 Babá</button>
           <button type="button" data-quick="taxi" aria-pressed="false" onclick="portalQuickSearch('taxi')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🚕 Táxi</button>
           <button type="button" data-quick="guincho" aria-pressed="false" onclick="portalQuickSearch('guincho')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🪝 Guincho</button>
           <button type="button" data-quick="borracheiro" aria-pressed="false" onclick="portalQuickSearch('borracheiro')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🛞 Borracheiro</button>
@@ -18431,8 +18433,8 @@ window.addEventListener("DOMContentLoaded", () => {
       scrollToId("guia-turismo");
       return;
     }
-    if (["pizza", "lanche", "farmacia", "diarista", "guincho", "borracheiro", "chaveiro", "marmita", "entrega", "conserto", "bolo", "frete"].indexOf(kind) >= 0) {
-      setSearch({ pizza: "pizza", lanche: "lanche", farmacia: "farmácia", diarista: "diarista", guincho: "guincho", borracheiro: "borracheiro", chaveiro: "chaveiro", marmita: "marmita", entrega: "entrega", conserto: "conserto", bolo: "bolo", frete: "frete" }[kind]);
+    if (["pizza", "lanche", "farmacia", "diarista", "baba", "guincho", "borracheiro", "chaveiro", "marmita", "entrega", "conserto", "bolo", "frete"].indexOf(kind) >= 0) {
+      setSearch({ pizza: "pizza", lanche: "lanche", farmacia: "farmácia", diarista: "diarista", baba: "babá", guincho: "guincho", borracheiro: "borracheiro", chaveiro: "chaveiro", marmita: "marmita", entrega: "entrega", conserto: "conserto", bolo: "bolo", frete: "frete" }[kind]);
       if (typeof renderAdsSection === "function") renderAdsSection();
       if (typeof renderDirectorySection === "function") renderDirectorySection();
       if (typeof renderFoodSection === "function") renderFoodSection();
@@ -28165,6 +28167,174 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
       html body #versiculo-topo { max-width: 820px !important; }
     }
   </style>
+
+  <style id="portal-por-sol-19-12">
+    /* POR-SOL-19-12: sol descendo ate o horizonte na hora real
+       do por do sol da cidade, ceu laranja no entardecer e,
+       depois que ele some, a lua assume o ceu. */
+    html body header.portal-main-header.portal-main-header {
+      --por-sol-laranja: 0;
+    }
+    /* banho laranja do entardecer sobre a foto, mais forte
+       perto do horizonte e na hora do por do sol */
+    html body header.portal-main-header.portal-main-header .portal-sky-shade::after {
+      content: "" !important; position: absolute !important; inset: 0 !important;
+      background: linear-gradient(180deg,
+        rgba(64,52,96,.20) 0%,
+        rgba(217,116,54,.34) 46%,
+        rgba(244,110,40,.62) 78%,
+        rgba(217,84,32,.78) 100%) !important;
+      opacity: var(--por-sol-laranja) !important;
+      mix-blend-mode: soft-light !important;
+      pointer-events: none !important;
+      transition: opacity 2s ease !important;
+    }
+    /* sol descendo devagar, sem pulo, ate encostar no horizonte */
+    html body header.portal-main-header.portal-main-header .portal-sky-fx .fx-sun {
+      transition: opacity 2s ease, left 2s linear, top 2s linear !important;
+    }
+    /* versiculo: caixa largura normal centralizada, sem alargar
+       no tablet; frase nao estica de ponta a ponta */
+    html body #versiculo-topo {
+      width: min(640px, 92vw) !important;
+      max-width: min(640px, 92vw) !important;
+      margin-left: auto !important; margin-right: auto !important;
+      box-sizing: border-box !important;
+    }
+    html body #versiculo-topo .clay-card {
+      width: 100% !important; max-width: 100% !important;
+      margin-left: auto !important; margin-right: auto !important;
+      box-sizing: border-box !important;
+    }
+    html body #versiculo-topo #versiculo-dia-texto {
+      max-width: 52ch !important;
+      margin-left: auto !important; margin-right: auto !important;
+    }
+  </style>
+  <script id="portal-por-sol-19-12-js">
+  /* POR-SOL-19-12: posicao do sol pela hora real da cidade.
+     Nas ultimas 2 horas antes do por do sol ele desce ate o
+     horizonte (y 80%), o ceu fica laranja, ele some logo
+     depois do horario e a lua real assume. */
+  (function () {
+    if (window.__portalPorSol) return;
+    window.__portalPorSol = true;
+    var header = document.querySelector("header.portal-main-header");
+    if (!header) return;
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function numero(v) { var n = Number(v); return v == null || isNaN(n) ? null : n; }
+    function cidadeEscolhida() {
+      try {
+        return (window.state && window.state.selectedCity) ||
+          localStorage.getItem("PORTAL_BR367_SELECTED_CITY") ||
+          window.__portalWeatherCity || "Turmalina-MG";
+      } catch (e) { return window.__portalWeatherCity || "Turmalina-MG"; }
+    }
+    function partesSP() {
+      try {
+        if (window.__portalSaoPauloParts) {
+          return window.__portalSaoPauloParts(new Date());
+        }
+      } catch (e) {}
+      var d = new Date();
+      return { minutes: d.getHours() * 60 + d.getMinutes(), date: "" };
+    }
+    function horarioPor(o, cidade, data) {
+      var por = numero(o.sunsetMin);
+      if (por != null) return por;
+      var salvo = window.__portalSunTimes;
+      if (salvo && salvo.city === cidade && (!data || salvo.date === data)) {
+        por = numero(salvo.sunsetMin);
+        if (por != null) return por;
+      }
+      try {
+        var nome = String(cidade).replace(/-MG$/, "").trim();
+        var c = JSON.parse(localStorage.getItem(
+          "PORTAL_WEATHER_V2_" + nome) || "null");
+        if (c && (!data || c.sunDate === data)) {
+          por = numero(c.sunsetMin);
+          if (por != null) return por;
+        }
+      } catch (e) {}
+      return 1110; /* reserva 18:30, so sem dado da cidade */
+    }
+    var ultimo = {};
+    function aplicarVar(nome, valor) {
+      var texto = String(valor);
+      if (ultimo[nome] === texto) return;
+      ultimo[nome] = texto;
+      header.style.setProperty(nome, texto);
+    }
+    function atualizar(opcoes) {
+      var o = opcoes || {};
+      var partes = partesSP();
+      var minutos = numero(o.minutes);
+      if (minutos == null) minutos = partes.minutes;
+      var cidade = o.city || cidadeEscolhida();
+      var por = horarioPor(o, cidade, o.date || partes.date || "");
+      var kind = o.weather || header.getAttribute("data-tempo-realista") ||
+        header.getAttribute("data-weather") || "sem-dados";
+      var faltam = por - minutos; /* >0 antes, <0 depois do por */
+      var fatorTempo = kind === "tempestade" ? 0 : kind === "chuva" ? .08 :
+        kind === "nublado" ? .28 : kind === "parcialmente-nublado" ? .62 :
+        kind === "sol-nuvens" ? .88 : kind === "limpo" ? 1 : .72;
+      var estado, x, y, opacidade, laranja;
+      if (faltam > 150) {
+        estado = "dia"; x = null; y = null; opacidade = null; laranja = 0;
+      } else if (faltam >= 0) {
+        /* descida das ultimas 2h30 ate o horizonte */
+        var d = clamp(1 - faltam / 150, 0, 1);
+        var suave = d * d * (3 - 2 * d);
+        estado = faltam <= 10 ? "no-horizonte" : "descendo";
+        x = 64 + 24 * suave;
+        y = 30 + 50 * suave; /* termina em 80%: encostado nas serras */
+        opacidade = fatorTempo * (0.55 + 0.45 * suave);
+        laranja = clamp(1 - faltam / 95, 0, 1);
+        laranja = laranja * laranja * (3 - 2 * laranja) * .92 * fatorTempo;
+      } else {
+        /* ja se pos: afunda atras das serras e some; lua assume */
+        var depois = -faltam;
+        estado = depois >= 15 ? "noite-lua" : "se-pondo";
+        x = 88; y = 80 + clamp(depois / 20, 0, 1) * 14;
+        opacidade = fatorTempo * clamp(1 - depois / 18, 0, 1);
+        laranja = .92 * fatorTempo * clamp(1 - depois / 32, 0, 1);
+      }
+      aplicarVar("--por-sol-laranja", laranja.toFixed(3));
+      if (x != null) {
+        aplicarVar("--tr-sun-x", x.toFixed(1) + "%");
+        aplicarVar("--tr-sun-y", y.toFixed(1) + "%");
+        aplicarVar("--tr-sun-opacity", opacidade.toFixed(3));
+        aplicarVar("--tr-sun-core", "255,214,150");
+        aplicarVar("--tr-sun-mid", "244,110,40");
+      }
+      header.setAttribute("data-por-sol", estado);
+      header.setAttribute("data-por-sol-horario",
+        String(Math.floor(por / 60)).padStart(2, "0") + ":" +
+        String(por % 60).padStart(2, "0"));
+      if (estado === "noite-lua" && window.portalLuaReal) {
+        try {
+          window.portalLuaReal.atualizar({ sky: "noite", minutes: minutos });
+        } catch (e) {}
+      }
+      return { city: cidade, minutes: minutos, sunsetMin: por,
+        faltamMin: faltam, estado: estado, sunX: x, sunY: y,
+        sunOpacity: opacidade, laranja: laranja, weather: kind };
+    }
+    window.portalPorSol = { atualizar: atualizar };
+    /* roda depois do tempo realista pra posicao do entardecer valer */
+    setTimeout(atualizar, 400);
+    setInterval(function () { if (!document.hidden) atualizar(); }, 10000);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) atualizar();
+    });
+    try {
+      new MutationObserver(function () { atualizar(); }).observe(header, {
+        attributes: true,
+        attributeFilter: ["data-sky", "data-weather", "data-tempo-realista"]
+      });
+    } catch (e) {}
+  })();
+  </script>
 
 </body>
 </html>
