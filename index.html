@@ -3073,6 +3073,12 @@
         <h2 class="font-display font-extrabold text-lg sm:text-xl text-charcoal-900">🍲 Receita do dia</h2>
         <h3 id="receita-dia-titulo" class="font-bold text-terracotta-700 mt-2 text-sm sm:text-base"></h3>
         <p id="receita-dia-texto" class="text-xs sm:text-sm text-charcoal-800/85 mt-1.5"></p>
+        <!-- RECEITA-ADORO-19-12: Eu adoro / Eu nao gosto -->
+        <div id="receita-dia-voto" class="portal-receita-voto" role="group" aria-label="Você gosta dessa receita?">
+          <span class="portal-receita-voto-pergunta">Você gosta dessa receita?</span>
+          <button type="button" id="receita-voto-adoro" class="portal-receita-voto-btn" aria-pressed="false" onclick="portalVotarReceita('adoro')">😍 Eu adoro <small id="receita-voto-adoro-n">0</small></button>
+          <button type="button" id="receita-voto-nao-gosto" class="portal-receita-voto-btn" aria-pressed="false" onclick="portalVotarReceita('nao-gosto')">👎 Eu não gosto <small id="receita-voto-nao-gosto-n">0</small></button>
+        </div>
         <div id="receitas-comunidade" class="hidden"></div>
       </div>
     </section>
@@ -5742,6 +5748,7 @@ async function loadSupabaseAds() {
   applyPortalInstalls(all);
   window.__portalLastAdsAll = all;
   if (window.applyPortalReactions) window.applyPortalReactions(all);
+  if (window.applyPortalRecipeVotes) window.applyPortalRecipeVotes(all); /* RECEITA-ADORO-19-12 */
   if (window.applyPortalStoryContacts) window.applyPortalStoryContacts(all);
   window.traditionalEventPhotos = {};
   all.filter((a) => a._type === "traditional_event_photo" && a.title && a.url).forEach((a) => {
@@ -12718,6 +12725,104 @@ window.addEventListener("DOMContentLoaded", () => {
         apagarRascunhos();
         setTimeout(apagarRascunhos, 600);
       };
+    })();
+  </script>
+
+  <style>
+    /* RECEITA-ADORO-19-12 */
+    .portal-receita-voto{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .portal-receita-voto-pergunta{font-size:13px;font-weight:800;color:#3D2E24}
+    .portal-receita-voto-btn{min-height:44px;border:2px solid #C2593F;background:#FFF9F0;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:800;color:#3D2E24;cursor:pointer}
+    .portal-receita-voto-btn small{font-size:12px;margin-left:4px;opacity:.85}
+    .portal-receita-voto-btn.mine{background:#9E422B;border-color:#9E422B;color:#fff}
+    html.portal-dark .portal-receita-voto-pergunta{color:#FFF7EA}
+    html.portal-dark .portal-receita-voto-btn{background:#2A1D14;border-color:#E0A458;color:#FFF7EA}
+    html.portal-dark .portal-receita-voto-btn.mine{background:#C2593F;border-color:#E0A458;color:#fff}
+  </style>
+  <script>
+    /* RECEITA-ADORO-19-12: Eu adoro / Eu nao gosto na Receita do dia.
+       Um voto por pessoa por receita, pode trocar; contagem
+       sincronizada (portal_recipe_vote na tabela ads), igual as
+       reacoes. Sem conta, conta pelo aparelho. */
+    (function () {
+      var KEY = "PORTAL_BR367_RECEITA_VOTOS_V1";
+      function uid() {
+        try { if (typeof state !== "undefined" && state.currentParticipant) return state.currentParticipant.id; } catch (e) {}
+        var id = localStorage.getItem("portalbr367_guest_id");
+        if (!id) { id = "guest-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8); localStorage.setItem("portalbr367_guest_id", id); }
+        return id;
+      }
+      function slug() {
+        var t = document.getElementById("receita-dia-titulo");
+        var nome = t ? String(t.textContent || "").trim() : "";
+        if (!nome) return "";
+        return nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      }
+      function load() {
+        try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; }
+      }
+      function save(votos) {
+        try { localStorage.setItem(KEY, JSON.stringify(votos)); } catch (e) {}
+      }
+      function render() {
+        var s = slug(); if (!s) return;
+        var votos = (load()[s] || {}), me = uid();
+        var nAdoro = 0, nNao = 0;
+        Object.keys(votos).forEach(function (u) {
+          if (votos[u] === "adoro") nAdoro++;
+          else if (votos[u] === "nao-gosto") nNao++;
+        });
+        [["adoro", nAdoro], ["nao-gosto", nNao]].forEach(function (par) {
+          var btn = document.getElementById("receita-voto-" + par[0]);
+          var num = document.getElementById("receita-voto-" + par[0] + "-n");
+          if (num) num.textContent = par[1];
+          if (btn) {
+            var mine = votos[me] === par[0];
+            btn.classList.toggle("mine", mine);
+            btn.setAttribute("aria-pressed", mine ? "true" : "false");
+          }
+        });
+      }
+      window.portalVotarReceita = function (voto) {
+        var s = slug(); if (!s) return;
+        var todos = load(), votos = todos[s] || {}, me = uid();
+        if (votos[me] === voto) delete votos[me]; else votos[me] = voto;
+        todos[s] = votos; save(todos); render();
+        try {
+          if (typeof supabaseAds === "function") supabaseAds("POST", {
+            id: "receita-voto-" + s + "-" + me,
+            data: { _type: "portal_recipe_vote", id: "receita-voto-" + s + "-" + me,
+              recipe: s, userId: me, vote: votos[me] || "", updatedAt: Date.now() }
+          });
+        } catch (e) {}
+        try {
+          if (typeof showToast === "function")
+            showToast(votos[me] === "adoro" ? "Você marcou: Eu adoro 😍"
+              : votos[me] === "nao-gosto" ? "Você marcou: Eu não gosto 👎"
+              : "Voto retirado.");
+        } catch (e) {}
+      };
+      window.applyPortalRecipeVotes = function (all) {
+        var todos = load(), mudou = false;
+        (all || []).filter(function (a) { return a && a._type === "portal_recipe_vote" && a.recipe && a.userId; })
+          .sort(function (a, b) { return Number(a.updatedAt || 0) - Number(b.updatedAt || 0); })
+          .forEach(function (a) {
+            if (!todos[a.recipe]) todos[a.recipe] = {};
+            if (a.vote) todos[a.recipe][a.userId] = a.vote;
+            else delete todos[a.recipe][a.userId];
+            mudou = true;
+          });
+        if (mudou) { save(todos); render(); }
+      };
+      if (window.__portalLastAdsAll) window.applyPortalRecipeVotes(window.__portalLastAdsAll);
+      render();
+      /* receita do dia pode ser escrita depois; confere algumas vezes */
+      var tentativas = 0;
+      var timer = setInterval(function () {
+        render();
+        if (++tentativas >= 5) clearInterval(timer);
+      }, 1000);
     })();
   </script>
 </body>
