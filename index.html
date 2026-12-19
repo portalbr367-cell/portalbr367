@@ -24099,5 +24099,360 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     };
   })();
   </script>
+
+  <style id="portal-login-senha-19-12-style">
+    /* LOGIN-SENHA-19-12: entrar/recuperar sempre por cima do aviso
+       de regras; ajuda simples e aviso que nao some rapido. */
+    #participant-auth-modal { z-index: 140 !important; }
+    #portal-login-ajuda {
+      background: #FFF7EA; border: 1px solid #E3C9A8; color: #5B3A24;
+      border-radius: 14px; padding: 10px 12px; line-height: 1.45;
+    }
+    #portal-login-status {
+      display: none; border-radius: 14px; padding: 10px 12px;
+      line-height: 1.45; font-weight: 700;
+    }
+    #portal-login-status.erro { display: block; background: #FDECEA; color: #8A1F16; border: 1px solid #E5A49D; }
+    #portal-login-status.ok { display: block; background: #E8F5E9; color: #1E5B2A; border: 1px solid #9CCC9C; }
+    #portal-login-ver-senha {
+      margin-top: 6px; font-weight: 800; color: #B5542D;
+      text-decoration: underline; background: none; border: 0; cursor: pointer;
+    }
+  </style>
+  <script>
+  /* LOGIN-SENHA-19-12
+     Causa conferida no pacote publicado 9ad0b18:
+     - a politica editorial so trava cadastro/publicar, nao entrar;
+     - o login testava SO a primeira conta que combinava com
+       e-mail/@/WhatsApp. Conta antiga duplicada ou copia velha
+       na frente fazia a senha certa da outra conta ser recusada;
+     - se o cadastro sincronizado perdesse o hash da senha, a
+       senha guardada na coluna do servidor era ignorada;
+     - hash antigo quebrado fazia a conferencia parar sem aviso;
+     - a atualizacao automatica podia recarregar a pagina com a
+       pessoa digitando a senha, e o aviso de regras (z 120)
+       ficava por cima da tela de entrar (z 50).
+     Correcao: testa todas as contas que combinam (servidor e
+     aparelho), usa a senha da coluna do servidor quando falta
+     no cadastro, ignora hash quebrado sem travar, permite conta
+     ja salva no aparelho sem rede, nao recarrega durante o
+     login e explica em palavra simples o que fazer. */
+  (function () {
+    function $(id) { return document.getElementById(id); }
+    function texto(v) { return String(v == null ? "" : v).trim(); }
+    function emailNorm(v) { return texto(v).toLowerCase(); }
+    function userNorm(v) {
+      return window.portalNormalizeUsername
+        ? window.portalNormalizeUsername(v)
+        : texto(v).replace(/^@+/, "").toLowerCase();
+    }
+    function foneNorm(v) {
+      return window.portalNormalizeWhatsApp
+        ? window.portalNormalizeWhatsApp(v)
+        : texto(v).replace(/\D/g, "");
+    }
+    function tipoIdentificador(raw) {
+      var v = texto(raw);
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "email";
+      var digitos = v.replace(/\D/g, "");
+      if (/^[+()\-.\s\d]+$/.test(v) &&
+          (digitos.length === 10 || digitos.length === 11 ||
+           ((digitos.length === 12 || digitos.length === 13) &&
+            digitos.indexOf("55") === 0))) return "whatsapp";
+      return "username";
+    }
+    function combina(p, raw) {
+      if (!p || !p.id) return false;
+      var tipo = tipoIdentificador(raw);
+      if (tipo === "email") return !!emailNorm(p.email) && emailNorm(p.email) === emailNorm(raw);
+      if (tipo === "whatsapp") {
+        var alvo = foneNorm(raw);
+        return !!alvo && foneNorm(p.phoneDigits || p.whatsapp) === alvo;
+      }
+      var alvoUser = userNorm(raw);
+      return !!alvoUser && userNorm(p.username) === alvoUser;
+    }
+    function hashDaColuna(valor) {
+      var partes = String(valor || "").split("$");
+      if (partes.length !== 3 || partes[0] !== "pbkdf2" || !partes[1] || !partes[2]) return null;
+      return { algo: "PBKDF2-SHA256", iterations: 210000, salt: partes[1], hash: partes[2] };
+    }
+
+    /* Servidor: aproveita a senha da coluna quando o cadastro
+       sincronizado veio sem hash, e avisa se a busca falhou pra
+       nao dizer "senha errada" quando foi a internet. */
+    var remoteOriginal = window.portalRemoteParticipants;
+    window.portalRemoteParticipants = async function () {
+      window.__portalRemoteParticipantsOk = false;
+      try {
+        if (typeof supabaseParticipants !== "function") {
+          var reserva = remoteOriginal ? await remoteOriginal() : [];
+          window.__portalRemoteParticipantsOk = Array.isArray(reserva);
+          return Array.isArray(reserva) ? reserva : [];
+        }
+        var rows = await supabaseParticipants("GET", null, "?select=id,whatsapp,password,data,blocked");
+        if (!Array.isArray(rows)) return [];
+        window.__portalRemoteParticipantsOk = true;
+        return rows.map(function (r) {
+          var p = (r && r.data && typeof r.data === "object") ? r.data : {};
+          if (!p.id && r && r.id) p.id = r.id;
+          if ((!p.passwordHash || !p.passwordHash.hash) && r && r.password) {
+            var h = hashDaColuna(r.password);
+            if (h) p.passwordHash = h;
+          }
+          if (r && r.blocked && p.status !== "suspenso") p.__portalBlocked = true;
+          return p;
+        }).filter(function (p) { return p && p.id; });
+      } catch (e) {
+        return [];
+      }
+    };
+
+    function statusLogin(msg, ok) {
+      garantirAjuda();
+      var el = $("portal-login-status");
+      if (el) {
+        el.textContent = msg || "";
+        el.className = msg ? (ok ? "ok" : "erro") : "";
+      }
+      if (msg && typeof showToast === "function") showToast(msg, ok ? undefined : "error");
+    }
+    function garantirAjuda() {
+      var form = $("participant-login-form");
+      if (!form || $("portal-login-ajuda")) return;
+      var ajuda = document.createElement("div");
+      ajuda.id = "portal-login-ajuda";
+      ajuda.innerHTML = "<strong>Não está entrando?</strong> Confira se o e-mail, @ ou WhatsApp é o mesmo do cadastro e se a senha está igual, com letra maiúscula e minúscula. Toque em <strong>Ver a senha</strong> pra conferir. Se mesmo assim não entrar, toque em <strong>Recuperar conta</strong> aqui embaixo.";
+      var status = document.createElement("div");
+      status.id = "portal-login-status";
+      status.setAttribute("role", "alert");
+      status.setAttribute("aria-live", "polite");
+      var botao = form.querySelector('button[type="submit"]');
+      if (botao && botao.parentNode === form) {
+        form.insertBefore(ajuda, botao);
+        form.insertBefore(status, botao);
+      } else {
+        form.appendChild(ajuda);
+        form.appendChild(status);
+      }
+      var senha = $("login-password");
+      if (senha && !$("portal-login-ver-senha")) {
+        var ver = document.createElement("button");
+        ver.type = "button";
+        ver.id = "portal-login-ver-senha";
+        ver.textContent = "Ver a senha";
+        ver.addEventListener("click", function () {
+          var mostrar = senha.type === "password";
+          senha.type = mostrar ? "text" : "password";
+          ver.textContent = mostrar ? "Esconder a senha" : "Ver a senha";
+          senha.focus();
+        });
+        senha.parentNode.appendChild(ver);
+      }
+    }
+
+    async function senhaConfere(senha, p) {
+      var tentativas = [senha];
+      var aparada = String(senha || "").trim();
+      if (aparada && aparada !== senha) tentativas.push(aparada);
+      for (var i = 0; i < tentativas.length; i++) {
+        try {
+          if (typeof portalVerifyPassword === "function" &&
+              await portalVerifyPassword(tentativas[i], p)) return tentativas[i];
+        } catch (e) { /* hash antigo quebrado nao trava o login */ }
+        if (p && p.password && p.password === tentativas[i]) return tentativas[i];
+      }
+      return "";
+    }
+    function travaRestante() {
+      try {
+        var d = JSON.parse(localStorage.getItem("PORTAL_BR367_LOGIN_TRIES_user") || "{}");
+        if (d.until && Date.now() < d.until) return Math.ceil((d.until - Date.now()) / 60000);
+      } catch (e) {}
+      return 0;
+    }
+    function registrarFalha() {
+      try {
+        var k = "PORTAL_BR367_LOGIN_TRIES_user";
+        var d = JSON.parse(localStorage.getItem(k) || "{}");
+        d.n = (d.n || 0) + 1;
+        if (d.n >= 5) { d.until = Date.now() + 15 * 60000; d.n = 0; }
+        localStorage.setItem(k, JSON.stringify(d));
+      } catch (e) {}
+    }
+
+    window.handleParticipantLogin = async function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      garantirAjuda();
+      var raw = texto(($("login-whatsapp") || {}).value);
+      var senha = String(($("login-password") || {}).value || "");
+      var lembrar = !!($("login-remember") && $("login-remember").checked);
+      if (!raw || !senha) {
+        statusLogin("Coloque seu e-mail, @ ou WhatsApp do cadastro e sua senha.");
+        return false;
+      }
+      var espera = travaRestante();
+      if (espera) {
+        statusLogin("Muitas tentativas seguidas. Aguarde " + espera + " min e tente de novo, ou toque em Recuperar conta aqui embaixo.");
+        return false;
+      }
+      var locais = ((typeof state !== "undefined" && state.participants) || [])
+        .filter(function (p) { return combina(p, raw); });
+      var remotos = [];
+      var servidorOk = false;
+      try {
+        remotos = await window.portalRemoteParticipants();
+        servidorOk = !!window.__portalRemoteParticipantsOk;
+      } catch (err) { remotos = []; }
+      remotos = (remotos || []).filter(function (p) { return combina(p, raw); });
+      /* Servidor primeiro (copia mais nova), depois o aparelho.
+         Testa TODAS: conta duplicada/antiga na frente nao barra
+         a conta certa. */
+      var candidatos = remotos.concat(locais);
+      if (!candidatos.length) {
+        if (!servidorOk && !locais.length) {
+          statusLogin("Não consegui conferir sua conta agora porque a internet ou o servidor falhou. Confira sua internet e tente de novo. Sua senha não foi trocada.");
+        } else {
+          statusLogin("Não achei conta com esse e-mail, @ ou WhatsApp. Confira se é o mesmo do cadastro. Se não lembrar, toque em Recuperar conta aqui embaixo.");
+        }
+        return false;
+      }
+      var achou = null, senhaUsada = "";
+      for (var i = 0; i < candidatos.length; i++) {
+        var okSenha = await senhaConfere(senha, candidatos[i]);
+        if (okSenha) { achou = candidatos[i]; senhaUsada = okSenha; break; }
+      }
+      if (!achou) {
+        registrarFalha();
+        statusLogin("Achei sua conta, mas a senha não conferiu. Confira letra maiúscula e minúscula e toque em Ver a senha. Se não lembrar a senha, toque em Recuperar conta aqui embaixo.");
+        var campo = $("login-password");
+        if (campo) { campo.focus(); if (campo.select) campo.select(); }
+        return false;
+      }
+      try { localStorage.removeItem("PORTAL_BR367_LOGIN_TRIES_user"); } catch (err) {}
+      if (achou.__portalBlocked || achou.status === "suspenso") {
+        statusLogin("Sua conta está suspensa pela administração. Fale com o ADM pelo Recuperar conta.");
+        return false;
+      }
+      if (achou.emLuto) {
+        statusLogin("Este perfil está em luto no Portal. Se você é da família, fale com a administração.");
+        return false;
+      }
+      if (achou.deactivated || achou.status === "desativado") {
+        if (!confirm("Sua conta está desativada: seu perfil e suas publicações estão escondidos. Quer reativar sua conta agora e voltar tudo?")) {
+          statusLogin("Sua conta continua desativada. Pra voltar, entre de novo e toque em reativar.", true);
+          return false;
+        }
+        if (window.portalReativarConta) window.portalReativarConta(achou);
+      }
+      /* Guarda a copia que conferiu, no lugar da copia velha. */
+      if (typeof state !== "undefined") {
+        var idx = (state.participants || []).findIndex(function (p) { return p && p.id === achou.id; });
+        if (idx >= 0) state.participants[idx] = achou;
+        else state.participants.push(achou);
+        state.currentParticipant = achou;
+      }
+      try {
+        if (typeof portalUpgradePassword === "function")
+          await portalUpgradePassword(achou, senhaUsada);
+      } catch (err) {}
+      if (window.portalRememberSession) window.portalRememberSession(achou.id, lembrar);
+      if (typeof saveState === "function") saveState();
+      try {
+        if (window.portalEnsureUsername) await window.portalEnsureUsername(achou);
+      } catch (err) {}
+      if (typeof updateParticipantTopbarUI === "function") updateParticipantTopbarUI();
+      statusLogin("", true);
+      if (typeof closeModal === "function") closeModal("participant-auth-modal");
+      if (typeof showToast === "function")
+        showToast("Bem-vindo(a), " + (achou.firstName || achou.commercialName || "") + "!");
+      return true;
+    };
+
+    /* Recuperar conta: explica o passo e abre o WhatsApp do ADM
+       com o dado do cadastro ja escrito. Nao troca senha sozinho. */
+    window.handleParticipantRecover = function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      var raw = texto(($("recover-whatsapp") || {}).value);
+      var valido = tipoIdentificador(raw) === "email" ||
+        tipoIdentificador(raw) === "whatsapp" ||
+        /^[a-z0-9._-]{3,30}$/.test(userNorm(raw));
+      if (!raw || !valido) {
+        if (typeof showToast === "function")
+          showToast("Coloque o e-mail, @ ou WhatsApp que você usou no cadastro.", "error");
+        var campo = $("recover-whatsapp");
+        if (campo) campo.focus();
+        return false;
+      }
+      var numero = (typeof SUPPORT_WHATSAPP !== "undefined" && SUPPORT_WHATSAPP) || "5538999401269";
+      var msg = encodeURIComponent("Olá, ADM! Não consigo entrar na minha conta do PORTAL BR-367, a senha não aceita. Meu e-mail, @ ou WhatsApp do cadastro é " + raw + ". Vocês recuperam minha conta pra mim?");
+      window.open("https://wa.me/" + numero + "?text=" + msg, "_blank", "noopener");
+      if (typeof showToast === "function")
+        showToast("Abri o WhatsApp do ADM com sua mensagem pronta. É só enviar que nós recuperamos sua conta pra você.");
+      return true;
+    };
+
+    /* ADM recuperando: procura tambem no servidor, nao so nas
+       contas ja carregadas neste aparelho. */
+    var resetOriginal = window.adminResetParticipantPassword;
+    window.adminResetParticipantPassword = async function (id) {
+      var existeLocal = typeof state !== "undefined" &&
+        (state.participants || []).some(function (p) { return p && p.id === id; });
+      if (!existeLocal && typeof state !== "undefined") {
+        try {
+          var remotos = await window.portalRemoteParticipants();
+          var achou = (remotos || []).find(function (p) { return p && p.id === id; });
+          if (achou) state.participants.push(achou);
+        } catch (e) {}
+      }
+      if (typeof resetOriginal === "function") return resetOriginal(id);
+      return false;
+    };
+
+    /* Atualizacao automatica nao recarrega com a tela de entrar
+       aberta nem com a pessoa digitando a senha. */
+    var recarregarOriginal = window.portalRecarregarNovaVersao;
+    if (typeof recarregarOriginal === "function" && !recarregarOriginal.__loginSenha) {
+      var recarregarSeguro = function () {
+        var modal = $("participant-auth-modal");
+        var entrando = modal && !modal.classList.contains("hidden");
+        var digitando = document.activeElement &&
+          /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName || "");
+        if (entrando || digitando) {
+          if (!window.__portalReloadDepoisLogin) {
+            window.__portalReloadDepoisLogin = setInterval(function () {
+              var m = $("participant-auth-modal");
+              var aberto = m && !m.classList.contains("hidden");
+              var ativo = document.activeElement &&
+                /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName || "");
+              if (!aberto && !ativo) {
+                clearInterval(window.__portalReloadDepoisLogin);
+                window.__portalReloadDepoisLogin = null;
+                recarregarOriginal();
+              }
+            }, 5000);
+          }
+          return false;
+        }
+        return recarregarOriginal();
+      };
+      recarregarSeguro.__loginSenha = true;
+      window.portalRecarregarNovaVersao = recarregarSeguro;
+    }
+
+    /* Aviso de regras nao cobre a tela de entrar/recuperar. */
+    setInterval(function () {
+      garantirAjuda();
+      var modal = $("participant-auth-modal");
+      var aviso = $("portal-regras-aviso-antigo");
+      if (modal && aviso && !modal.classList.contains("hidden"))
+        aviso.classList.add("hidden");
+    }, 1000);
+    if (document.readyState === "loading")
+      document.addEventListener("DOMContentLoaded", garantirAjuda);
+    else garantirAjuda();
+  })();
+  </script>
+
 </body>
 </html>
