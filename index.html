@@ -4152,6 +4152,24 @@ html.portal-dark body header.portal-main-header #portal-weather {
       </div>
     </section>
 
+    <!-- QUADRO-AVISOS-SO-ADELLIA-19-12: quadro so da Adellia
+         (admin/CEO publica/edita/apaga, comum so le), logo
+         debaixo dos stories na entrada. -->
+    <section id="quadro-avisos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="bg-white rounded-3xl border-2 border-terracotta-500/40 p-5 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Avisos da cidade</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">📌 Quadro de Avisos — <span class="city-name-label text-terracotta-600">Turmalina-MG</span></h2>
+            <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Aviso oficial do Portal, publicado só pela Adellia. Aqui você só lê: ninguém mais publica no quadro.</p>
+          </div>
+          <button type="button" id="quadro-publicar-btn" onclick="portalOpenDiaForm('aviso')" class="hidden px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow shrink-0">Publicar aviso</button>
+        </div>
+        <input type="text" id="dia-search-aviso" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar aviso..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+        <div id="dia-grid-aviso" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
     <!-- ==================== CARTÃO DA CIDADE: MONUMENTO HISTÓRICO + CÓDIGO POSTAL (CEP) ==================== -->
     <!-- IGREJA-MATRIZ-DESTAQUE-16-12: cartao da cidade/igreja em destaque,
          logo antes do Conheca a cidade e de Categorias, sem repetir. -->
@@ -4217,6 +4235,26 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <button type="button" id="receita-voto-nao-gosto" class="portal-receita-voto-btn" aria-pressed="false" onmousedown="event.preventDefault()" onclick="portalVotarReceita('nao-gosto',event)">👎 Eu não gosto <small id="receita-voto-nao-gosto-n">0</small></button>
         </div>
         <div id="receitas-comunidade" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- INDICACAO-FILME-SERIE-19-12: fim de semana em casa,
+         indicacao de morador com aprovacao, sem link pirata. -->
+    <section id="fim-semana-casa" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Fim de semana em casa</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">🎬 Me indique uma série, um filme, tudo</h2>
+            <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Indicação de morador de <span class="city-name-label">Turmalina-MG</span>: série, filme e desenho pra ver em casa. Passa pela aprovação da administração. Sem link pirata: onde assistir só aparece se quem indicou confirmar onde passa oficialmente.</p>
+          </div>
+          <button type="button" onclick="portalOpenDiaForm('indicacao')" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow shrink-0">Indicar série, filme ou desenho<span class="portal-pago-selo">Grátis</span></button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <input type="text" id="dia-search-indicacao" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar série, filme ou desenho..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
+          <select autocomplete="off" id="dia-filter-indicacao" onchange="portalRenderDiaADia()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs font-semibold" aria-label="Tipo de indicação"><option value="ALL">Série, filme e desenho</option><option value="serie">Só série</option><option value="filme">Só filme</option><option value="desenho">Só desenho</option></select>
+        </div>
+        <div id="dia-grid-indicacao" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
     </section>
 
@@ -4360,22 +4398,6 @@ html.portal-dark body header.portal-main-header #portal-weather {
 
 
 
-    <!-- IDEIAS-19-12 item 9: Quadro de Avisos da cidade. Aviso cai
-         pra analise no admin antes de aparecer. -->
-    <section id="quadro-avisos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <div class="bg-white rounded-3xl border-2 border-terracotta-500/40 p-5 sm:p-8 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Avisos da cidade</span>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">📌 Quadro de Avisos — <span class="city-name-label text-terracotta-600">Turmalina-MG</span></h2>
-            <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Aviso da cidade num lugar só. Publicar é grátis e o aviso passa pela análise da administração antes de aparecer. Rio hoje: morador manda foto do dia, vale só hoje, confira a segurança antes de entrar — aviso de morador, não oficial. Fila do caixa: quem tá lá avisa, vale por poucas horas. Aviso de missa ou velório só com autorização da família e análise — sem autorização, não publica. Aviso de golpe na cidade também entra aqui, com análise. Documento, chave ou celular achado: não mostre número nem identificação, confira se é da pessoa antes de entregar. Nunca passe sua senha pra ninguém, nem pra quem ensina a usar o banco no celular. <!-- CEM-IDEIAS-19-12 --></p>
-          </div>
-          <button type="button" onclick="portalOpenDiaForm('aviso')" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow shrink-0">Publicar aviso<span class="portal-pago-selo">Grátis</span></button>
-        </div>
-        <input type="text" id="dia-search-aviso" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar aviso..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs" />
-        <div id="dia-grid-aviso" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-      </div>
-    </section>
 
     <!-- IDEIAS-19-12: ofertas do dia, achei/perdi e carona entre
          cidades no sistema de anuncios que ja existe (gratis, 30
@@ -5530,7 +5552,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <div id="dd-fields-aviso" class="hidden">
           <label class="font-bold text-charcoal-800 block mb-1">Vale até quando? *</label>
           <input autocomplete="off" type="date" id="dd-aviso-validade" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
-          <p class="text-[11px] text-charcoal-800/70 mt-1">No máximo 30 dias. Quando vencer, o aviso sai sozinho. Antes de aparecer, ele passa pela análise da administração.</p>
+          <p class="text-[11px] text-charcoal-800/70 mt-1">No máximo 30 dias. Quando vencer, o aviso sai sozinho do quadro.</p>
         </div>
         <div id="dd-fields-farmacia" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label class="font-bold text-charcoal-800 block mb-1">Plantão começa *</label><input autocomplete="off" type="datetime-local" id="dd-farmacia-inicio" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
@@ -5544,6 +5566,16 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <div><label class="font-bold text-charcoal-800 block mb-1">Horários que sai *</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="dd-onibus-horarios" placeholder="Ex: 6h, 12h30 e 17h" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
           </div>
           <p class="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800">Confira o horário antes de publicar. Quem lê vai confirmar com a empresa.</p>
+        </div>
+        <div id="dd-fields-indicacao" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="font-bold text-charcoal-800 block mb-1">O que é? *</label><select autocomplete="off" id="dd-indicacao-tipo" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="serie">Série</option><option value="filme">Filme</option><option value="desenho">Desenho</option></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Pra quem é? *</label><select autocomplete="off" id="dd-indicacao-para" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="familia">Pra família toda</option><option value="crianca">Pra criança</option><option value="adulto">Pra adulto</option><option value="todo-mundo">Pra todo mundo</option></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Onde assiste?</label><select autocomplete="off" id="dd-indicacao-onde-modo" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="nao-sei">Não sei onde passa</option><option value="tv">TV aberta</option><option value="cinema">Cinema</option><option value="streaming">Aplicativo oficial (streaming)</option><option value="outro">Outro lugar oficial</option></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Nome do canal, cinema ou aplicativo</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="dd-indicacao-onde-nome" placeholder="Ex: TV Globo, Netflix, cinema da cidade" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+          </div>
+          <label class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 cursor-pointer"><input autocomplete="off" type="checkbox" id="dd-indicacao-confirmado" class="mt-0.5" /><span class="text-[11px] font-bold text-charcoal-800 leading-snug">Confirmei onde passa de verdade. Sem confirmar, o Portal não mostra onde assistir.</span></label>
+          <p class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900">🚫 Sem link pirata e sem link nenhum aqui. É só a indicação: nome, por que você gostou e onde passa oficialmente. A indicação passa pela aprovação da administração.</p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label class="font-bold text-charcoal-800 block mb-1">Bairro ou comunidade</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="dd-bairro" placeholder="Ex: Centro" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
@@ -13122,24 +13154,50 @@ window.addEventListener("DOMContentLoaded", () => {
       window.addEventListener("offline", function () { banner(true); });
       window.addEventListener("online", function () { banner(false); if (window.showToast) showToast("Conexão de volta!"); });
       if (!navigator.onLine) banner(true);
+      /* ATUALIZACAO-AUTOMATICA-19-12: quem entra ja esta na
+         versao nova. Busca atualizacao ao abrir, ao voltar pra
+         aba e quando a internet volta; versao nova recarrega
+         UMA vez so (trava na sessao, sem loop) e sem apagar
+         cadastro nem cidade salvos no aparelho. */
+      window.portalRecarregarNovaVersao = function () {
+        try {
+          var ultimo = Number(sessionStorage.getItem("PORTAL_BR367_AUTO_RELOAD_AT") || 0);
+          if (ultimo && Date.now() - ultimo < 60000) return false;
+          sessionStorage.setItem("PORTAL_BR367_AUTO_RELOAD_AT", String(Date.now()));
+        } catch (e) {}
+        try { window.location.reload(); } catch (e) {}
+        return true;
+      };
       if ("serviceWorker" in navigator) {
-        /* APP-SEM-TRAVAR-17-12: aplicativo instalado sempre busca
-           versao nova; quando ela assume, recarrega uma vez so. */
         var hadController = !!navigator.serviceWorker.controller;
-        var reloading = false;
         navigator.serviceWorker.addEventListener("controllerchange", function () {
-          if (!hadController || reloading) return;
-          reloading = true;
-          window.location.reload();
+          if (hadController) window.portalRecarregarNovaVersao();
+        });
+        navigator.serviceWorker.addEventListener("message", function (ev) {
+          if (ev.data && ev.data.type === "PORTAL_NOVA_VERSAO")
+            window.portalRecarregarNovaVersao();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js?v=20261219-clima-sem-caixa") /* CLIMA-SEM-CAIXA-19-12 */.then(function (reg) {
-            reg.update().catch(function () {});
-            setInterval(function () { reg.update().catch(function () {}); }, 3600000);
-            document.addEventListener("visibilitychange", function () {
-              if (!document.hidden) reg.update().catch(function () {});
-            });
-          }).catch(function () {});
+          navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" })
+            .then(function (reg) {
+              function buscarNova() { reg.update().catch(function () {}); }
+              if (reg.waiting && navigator.serviceWorker.controller)
+                reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
+              reg.addEventListener("updatefound", function () {
+                var novo = reg.installing;
+                if (!novo) return;
+                novo.addEventListener("statechange", function () {
+                  if (novo.state === "installed" && navigator.serviceWorker.controller)
+                    novo.postMessage({ type: "PORTAL_SKIP_WAITING" });
+                });
+              });
+              buscarNova();
+              setInterval(buscarNova, 3600000);
+              document.addEventListener("visibilitychange", function () {
+                if (!document.hidden) buscarNova();
+              });
+              window.addEventListener("online", buscarNova);
+            }).catch(function () {});
         });
       }
     })();
@@ -17166,7 +17224,7 @@ window.addEventListener("DOMContentLoaded", () => {
    (ver/editar/aprovar/pausar/recusar/excluir), nenhuma empresa
    ficticia. Credito so pra evento; guia segue o plano pago. */
 (function () {
-  var CATS = ["Construção e reformas", "Pedreiros e serventes", "Eletricistas", "Encanadores", "Pintores", "Mecânicos", "Funilaria e pintura", "Beleza e estética", "Cabeleireiros e barbeiros", "Manicure e pedicure", "Saúde e bem-estar", "Educação e aulas particulares", "Tecnologia e informática", "Contabilidade", "Advocacia", "Transporte e entregas", "Limpeza e conservação", "Jardinagem", "Fotografia e filmagem", "Festas e eventos", "Alimentação", "Lojas e comércio", "Agropecuária", "Serviços rurais", "Babá e cuidador de idoso", "Entregas e motoboy", "Mudança e frete pequeno", "Conserto de celular", "Conserto de geladeira e fogão", "Conserto de bicicleta", "Bolo, salgado e marmita por encomenda", "Costureira e conserto de roupa", "Som e iluminação pra festa", "Aluguel de mesa, cadeira e pula-pula", "Professor particular e reforço escolar", "Manicure, sobrancelha e maquiagem em casa", "Capina, limpeza de lote e poda de árvore", "Vidraceiro", "Quem compra sucata, ferro velho e garrafa", "Aluguel de vestido de festa e fantasia", "Tatuador e piercing (só maior de idade)", "Academia, dança e luta (aula grátis pra conhecer)", "Cerca, curral e serviço na roça", "Veterinário e banho e tosa", "Papelaria, xerox e impressão", "Muda de planta e horta", "Serenata e carro de som pra homenagem", "Diarista e limpeza", "Ajudante de obra", "Arte pra loja (banner, cardápio e rede social)", "Acompanhante de consulta", "Busca de remédio pra idoso", "Aluguel de tenda e freezer pra festa", "Unha, cabelo e sobrancelha a domicílio", "Conserto de eletrodoméstico e ar-condicionado", "Aula de música, violão e teclado", "Convite, lembrancinha e decoração de festa", "Entrega de encomenda pra outra cidade", "Cuida de casa quando a pessoa viaja", "Aluguel de carro e moto por dia", "Horta, cerca elétrica e poço", "Conserto de máquina de costura e motor", "Aula de capoeira, dança e forró", "Bolo de casamento e bem-casado", "Transporte de animal e mudança pra roça", "Lava carro, moto e sofá a domicílio", "Perfume, maquiagem e cosmético por catálogo", "Aluguel de gerador e betoneira", "Toldo, grade e portão", "Conserto de som, TV e videogame", "Aula de inglês, informática e celular pra idoso", "Cesta de café da manhã e presente", "Entrega de gás e água mineral", "Pintura de casa, muro e portão", "Posto de gasolina", "Aula de reforço antes da prova", "Conserto de telhado e calha", "Marmita fitness e caseira por bairro", "Aluguel de salão de festa", "Mudança com ajudante", "Dança e academia — primeira aula grátis", "Planta, muda e vaso", "Sombra e água fresca — lugar pra descansar", "Conta história da cidade em áudio", "Ensina celular pra idoso em casa", "Artesanato direto de quem faz", "Almoço pra obra com entrega", "Empresta ferramenta do bairro", "Marmita no domingo", "Cuidador de idoso à noite", "Babá por hora", "Busca criança na escola (só com autorização da família)", "Reforço de matemática", "Currículo bonito (manda só pra empresa, não fica público)", "Foto pra documento", "Impressão de foto", "Banho e tosa em casa", "Vacina de cachorro — só veterinário", "Aluguel de som pra igreja", "Decoração de casamento", "Bolo de aniversário infantil", "Transporte pra hemodiálise, combinando antes", "Cesta básica montada", "Muda de café", "Horta comunitária", "Compostagem e adubo orgânico", "Coleta de óleo usado", "Quem compra alumínio", "Enxoval bordado", "Aula de crochê", "Tapete de retalho", "Artesanato de palha", "Boneca de barro", "Feira de artesanato online", "Bodas e homenagem de aniversário de casamento", "Cesta romântica", "Floricultura que entrega hoje", "Cabelo pra formatura", "Aluguel de vestido de formatura", "Organiza chá de bebê", "Algodão doce pra festa", "Pipoca pra festa", "Espetinho por encomenda", "Feijoada no sábado", "Galinhada beneficente (só com autorização e análise)", "Bingo da comunidade (só com autorização e análise)", "Leilão beneficente (só com autorização e análise)", "Doação de livro usado", "Biblioteca da comunidade", "Aula de leitura pra adulto", "Ensina banco no celular — nunca peça senha", "Conserto de tela de celular hoje", "Internet e antena na roça", "Instalação de câmera", "Portão eletrônico", "Receita fácil de sábado (receitas da comunidade)", "Filme e desenho pra criança indicado por mãe (só indicação, sem vídeo pirata)", "Almoço de domingo por bairro", "Jogo e brincadeira em família sem gastar", "Foto do fim de semana da cidade (morador manda, com aprovação)", "Outros serviços"] /* CEM-IDEIAS-19-12 */; /* EVENTOS-LISTA-SERVICOS-VISIVEL-19-12: categorias da lista dela */
+  var CATS = ["Construção e reformas", "Pedreiros e serventes", "Eletricistas", "Encanadores", "Pintores", "Mecânicos", "Funilaria e pintura", "Beleza e estética", "Cabeleireiros e barbeiros", "Manicure e pedicure", "Saúde e bem-estar", "Educação e aulas particulares", "Tecnologia e informática", "Contabilidade", "Advocacia", "Transporte e entregas", "Limpeza e conservação", "Jardinagem", "Fotografia e filmagem", "Festas e eventos", "Alimentação", "Lojas e comércio", "Agropecuária", "Serviços rurais", "Babá e cuidador de idoso", "Entregas e motoboy", "Mudança e frete pequeno", "Conserto de celular", "Conserto de geladeira e fogão", "Conserto de bicicleta", "Bolo, salgado e marmita por encomenda", "Costureira e conserto de roupa", "Som e iluminação pra festa", "Aluguel de mesa, cadeira e pula-pula", "Professor particular e reforço escolar", "Manicure, sobrancelha e maquiagem em casa", "Capina, limpeza de lote e poda de árvore", "Vidraceiro", "Quem compra sucata, ferro velho e garrafa", "Aluguel de vestido de festa e fantasia", "Tatuador e piercing (só maior de idade)", "Academia, dança e luta (aula grátis pra conhecer)", "Cerca, curral e serviço na roça", "Veterinário e banho e tosa", "Papelaria, xerox e impressão", "Muda de planta e horta", "Serenata e carro de som pra homenagem", "Diarista e limpeza", "Ajudante de obra", "Arte pra loja (banner, cardápio e rede social)", "Acompanhante de consulta", "Busca de remédio pra idoso", "Aluguel de tenda e freezer pra festa", "Unha, cabelo e sobrancelha a domicílio", "Conserto de eletrodoméstico e ar-condicionado", "Aula de música, violão e teclado", "Convite, lembrancinha e decoração de festa", "Entrega de encomenda pra outra cidade", "Cuida de casa quando a pessoa viaja", "Aluguel de carro e moto por dia", "Horta, cerca elétrica e poço", "Conserto de máquina de costura e motor", "Aula de capoeira, dança e forró", "Bolo de casamento e bem-casado", "Transporte de animal e mudança pra roça", "Lava carro, moto e sofá a domicílio", "Perfume, maquiagem e cosmético por catálogo", "Aluguel de gerador e betoneira", "Toldo, grade e portão", "Conserto de som, TV e videogame", "Aula de inglês, informática e celular pra idoso", "Cesta de café da manhã e presente", "Entrega de gás e água mineral", "Pintura de casa, muro e portão", "Posto de gasolina", "Aula de reforço antes da prova", "Conserto de telhado e calha", "Marmita fitness e caseira por bairro", "Aluguel de salão de festa", "Mudança com ajudante", "Dança e academia — primeira aula grátis", "Planta, muda e vaso", "Sombra e água fresca — lugar pra descansar", "Conta história da cidade em áudio", "Ensina celular pra idoso em casa", "Artesanato direto de quem faz", "Almoço pra obra com entrega", "Empresta ferramenta do bairro", "Marmita no domingo", "Cuidador de idoso à noite", "Babá por hora", "Busca criança na escola (só com autorização da família)", "Reforço de matemática", "Currículo bonito (manda só pra empresa, não fica público)", "Foto pra documento", "Impressão de foto", "Banho e tosa em casa", "Vacina de cachorro — só veterinário", "Aluguel de som pra igreja", "Decoração de casamento", "Bolo de aniversário infantil", "Transporte pra hemodiálise, combinando antes", "Cesta básica montada", "Muda de café", "Horta comunitária", "Compostagem e adubo orgânico", "Coleta de óleo usado", "Quem compra alumínio", "Enxoval bordado", "Aula de crochê", "Tapete de retalho", "Artesanato de palha", "Boneca de barro", "Feira de artesanato online", "Bodas e homenagem de aniversário de casamento", "Cesta romântica", "Floricultura que entrega hoje", "Cabelo pra formatura", "Aluguel de vestido de formatura", "Organiza chá de bebê", "Algodão doce pra festa", "Pipoca pra festa", "Espetinho por encomenda", "Feijoada no sábado", "Galinhada beneficente (só com autorização e análise)", "Bingo da comunidade (só com autorização e análise)", "Leilão beneficente (só com autorização e análise)", "Doação de livro usado", "Biblioteca da comunidade", "Aula de leitura pra adulto", "Ensina banco no celular — nunca peça senha", "Conserto de tela de celular hoje", "Internet e antena na roça", "Instalação de câmera", "Portão eletrônico", "Receita fácil de sábado (receitas da comunidade)", "Filme, série e desenho indicado por morador (só indicação, sem vídeo pirata)", "Almoço de domingo por bairro", "Jogo e brincadeira em família sem gastar", "Foto do fim de semana da cidade (morador manda, com aprovação)", "Outros serviços"] /* CEM-IDEIAS-19-12 */; /* EVENTOS-LISTA-SERVICOS-VISIVEL-19-12: categorias da lista dela */
   window.PORTAL_COMPANY_CATEGORIES = CATS;
   function esc(v) { return escapeHTML(v == null ? "" : v); }
   function me() { return state.currentParticipant; }
@@ -17608,7 +17666,8 @@ window.addEventListener("DOMContentLoaded", () => {
     curso:    { cat: "Cursos e aulas grátis", badge: "🎓 Curso grátis",  done: "Encerrado",  doneBtn: "Encerrar curso" },
     igreja:   { cat: "Igreja e culto",        badge: "⛪ Igreja",        done: "Encerrado",  doneBtn: "Encerrar cadastro" },
     esporte:  { cat: "Esporte",               badge: "⚽ Esporte",       done: "Encerrado",  doneBtn: "Encerrar" },
-    estrada:  { cat: "Tempo e estrada",       badge: "🌧️ Aviso de morador", done: "Encerrado", doneBtn: "Encerrar aviso" }
+    estrada:  { cat: "Tempo e estrada",       badge: "🌧️ Aviso de morador", done: "Encerrado", doneBtn: "Encerrar aviso" },
+    indicacao:{ cat: "Indicação de filme, série e desenho", badge: "🎬 Indicação", done: "Encerrada", doneBtn: "Encerrar indicação" } /* INDICACAO-FILME-SERIE-19-12 */
   };
   var CATS = Object.keys(KINDS).map(function (k) { return KINDS[k].cat; });
   window.portalIsDiaADiaCategory = function (cat) { return CATS.indexOf(cat) >= 0; };
@@ -17630,6 +17689,37 @@ window.addEventListener("DOMContentLoaded", () => {
     return "";
   }
   window.portalDiaKindOf = kindOf;
+  /* QUADRO-AVISOS-SO-ADELLIA-19-12 + INDICACAO-FILME-SERIE-19-12 */
+  function ehAdminOuCeo() {
+    var p = state.currentParticipant;
+    return Boolean(state.isAdmin || (p && (p.isCEO || p.role === "ceo_equipe")));
+  }
+  window.portalEhAdminOuCeo = ehAdminOuCeo;
+  function avisoLiberado(ad) {
+    if (!ad) return false;
+    if (ad.quadroAprovadoPorAdmin) return true;
+    if (ad.diaADia && ad.diaADia.publicadoPorAdmin) return true;
+    if (ad.authorId === "admin" || ad.authorId === "ceo-adellia") return true;
+    var autor = (state.participants || []).find(function (x) { return x.id === ad.authorId; });
+    return Boolean(autor && (autor.isCEO || autor.role === "ceo_equipe"));
+  }
+  window.portalAvisoLiberado = avisoLiberado;
+  function atualizarBotaoQuadro() {
+    var btn = $("quadro-publicar-btn");
+    if (btn) btn.classList.toggle("hidden", !ehAdminOuCeo());
+  }
+  window.portalQuadroAprovar = function (id) {
+    if (!ehAdminOuCeo()) { showToast("Só a Adellia aprova aviso do quadro.", "error"); return; }
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad || kindOf(ad) !== "aviso") return;
+    ad.status = "aprovado";
+    ad.quadroAprovadoPorAdmin = true;
+    ad.updatedAt = Date.now();
+    if (window.portalAdHistory) portalAdHistory(ad, "Aprovado pela Adellia pro quadro");
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    saveState(); window.portalRenderDiaADia();
+    showToast("Aviso aprovado e no quadro!");
+  };
 
   /* ---------- Aniversario: so dia e mes, ano nunca guardado ---------- */
   window.portalBirthdayFromDate = function (raw) {
@@ -17795,7 +17885,8 @@ window.addEventListener("DOMContentLoaded", () => {
     curso:    ["Curso ou aula grátis", "Nome do curso ou da aula *", "Conte o que vai aprender e pra quem é. *"],
     igreja:   ["Cadastrar igreja", "Nome da igreja *", "Endereço e qualquer aviso para quem vai pela primeira vez."],
     esporte:  ["Jogo, campeonato ou quadra", "Título *", "Conte como vai ser e quem pode participar. *"],
-    estrada:  ["Avisar tempo e estrada", "Título do aviso *", "Conte o que você viu, com palavras simples. É aviso de morador, não oficial. *"]
+    estrada:  ["Avisar tempo e estrada", "Título do aviso *", "Conte o que você viu, com palavras simples. É aviso de morador, não oficial. *"],
+    indicacao:["Me indique uma série, um filme, tudo", "Nome do filme, da série ou do desenho *", "Por que você indica? Conte sem contar o final. Não coloque link. *"]
   };
   var previewPhoto = "";
   function fillCities(sel, selected) {
@@ -17824,6 +17915,10 @@ window.addEventListener("DOMContentLoaded", () => {
       (state.currentParticipant.isCEO || (window.portalIsCompanyAccount && portalIsCompanyAccount(state.currentParticipant))));
   }
   window.portalOpenDiaForm = function (kind, editId) {
+    if (kind === "aviso" && !ehAdminOuCeo()) {
+      showToast("O quadro de avisos é só da Adellia. Aqui você só lê os avisos.", "error");
+      return;
+    }
     if (!state.currentParticipant && !state.isAdmin) {
       showToast("Faça seu cadastro ou login para publicar.", "error");
       if (typeof openParticipantGate === "function") openParticipantGate();
@@ -17838,6 +17933,9 @@ window.addEventListener("DOMContentLoaded", () => {
     var ad = editId ? (state.ads || []).find(function (a) { return a.id === editId; }) : null;
     if (ad) kind = kindOf(ad) || kind;
     if (ad && ad.concludedStatus) { showToast("Isso já foi encerrado e não edita mais. Se quiser, apague a publicação.", "error"); return; }
+    if (ad && kindOf(ad) === "aviso" && !ehAdminOuCeo()) {
+      showToast("Aviso do quadro só a Adellia edita.", "error"); return;
+    }
     if (ad && !(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId))) {
       showToast("Só quem publicou ou a administração pode editar.", "error"); return;
     }
@@ -17848,12 +17946,12 @@ window.addEventListener("DOMContentLoaded", () => {
     $("dia-modal-title").textContent = ad ? "Editar: " + t[0] : t[0];
     $("dd-title-label").textContent = t[1];
     $("dd-desc-label").textContent = t[2];
-    $("dd-submit-btn").textContent = ad ? "Salvar alterações" : (kind === "aviso" ? "Enviar aviso pra análise" : "Publicar grátis");
-    ["oferta", "achei", "carona", "farmacia", "onibus", "aviso", "bicho", "curso", "igreja", "esporte", "estrada"].forEach(function (k) {
+    $("dd-submit-btn").textContent = ad ? "Salvar alterações" : (kind === "aviso" ? "Publicar aviso no quadro" : kind === "indicacao" && !ehAdminOuCeo() ? "Enviar indicação pra aprovação" : "Publicar grátis");
+    ["oferta", "achei", "carona", "farmacia", "onibus", "aviso", "bicho", "curso", "igreja", "esporte", "estrada", "indicacao"].forEach(function (k) {
       var el = $("dd-fields-" + k); if (el) el.classList.toggle("hidden", k !== kind);
     });
     var achei2 = $("dd-fields-achei2"); if (achei2) achei2.classList.toggle("hidden", kind !== "achei");
-    var photoWrap = $("dd-photo-wrap"); if (photoWrap) photoWrap.classList.toggle("hidden", kind === "carona");
+    var photoWrap = $("dd-photo-wrap"); if (photoWrap) photoWrap.classList.toggle("hidden", kind === "carona" || kind === "indicacao");
     setVal("dd-title", ad ? ad.title : "");
     setVal("dd-description", ad ? ad.description : "");
     setVal("dd-bairro", d.bairro || (ad && ad.authorNeighborhood) || "");
@@ -17879,6 +17977,11 @@ window.addEventListener("DOMContentLoaded", () => {
     setVal("dd-onibus-dias", d.dias || "");
     setVal("dd-onibus-horarios", d.horarios || "");
     setVal("dd-aviso-validade", d.validade || "");
+    setVal("dd-indicacao-tipo", d.tipo || "serie");
+    setVal("dd-indicacao-para", d.paraQuem || "familia");
+    setVal("dd-indicacao-onde-modo", d.ondeModo || "nao-sei");
+    setVal("dd-indicacao-onde-nome", d.ondeNome || "");
+    var confInd = $("dd-indicacao-confirmado"); if (confInd) confInd.checked = Boolean(d.ondeConfirmado);
     setVal("dd-bicho-tipo", d.tipo || "perdi");
     setVal("dd-bicho-quando", d.quando || "");
     setVal("dd-curso-tipo", d.tipo || "curso");
@@ -17918,6 +18021,9 @@ window.addEventListener("DOMContentLoaded", () => {
     var kind = val("dd-kind") || "oferta";
     var cfg = KINDS[kind];
     if (!cfg) return;
+    if (kind === "aviso" && !ehAdminOuCeo()) {
+      showToast("O quadro de avisos é só da Adellia. Aqui você só lê os avisos.", "error"); return;
+    }
     if ((kind === "farmacia" || kind === "onibus") && !empresaOuAdmin()) {
       showToast("Isso só a empresa ou a administração publica.", "error"); return;
     }
@@ -17928,7 +18034,7 @@ window.addEventListener("DOMContentLoaded", () => {
     var bairro = val("dd-bairro"), whatsapp = val("dd-whatsapp");
     if (!title) { showToast("Coloque o título.", "error"); $("dd-title").focus(); return; }
     if (!description && kind !== "igreja") { showToast("Conte mais na descrição.", "error"); $("dd-description").focus(); return; }
-    var zapOpcional = kind === "aviso" || kind === "igreja" || kind === "estrada";
+    var zapOpcional = kind === "aviso" || kind === "igreja" || kind === "estrada" || kind === "indicacao";
     if (!zapOpcional && !window.portalValidWhatsApp(whatsapp)) {
       showToast("Informe o WhatsApp para contato, com DDD, ex.: (38) 99999-9999.", "error"); $("dd-whatsapp").focus(); return;
     }
@@ -17982,6 +18088,23 @@ window.addEventListener("DOMContentLoaded", () => {
       /* PRAZOS-19-12: rio hoje e fila do caixa sao do dia */
       if (/rio hoje|fila do caixa|fila caixa/i.test(title + " " + description)) d.validade = hojeSP();
       expiresAt = fimDoDia(d.validade);
+    } else if (kind === "indicacao") {
+      d.tipo = val("dd-indicacao-tipo") || "serie";
+      d.paraQuem = val("dd-indicacao-para") || "familia";
+      d.ondeModo = val("dd-indicacao-onde-modo") || "nao-sei";
+      d.ondeNome = val("dd-indicacao-onde-nome");
+      d.ondeConfirmado = Boolean($("dd-indicacao-confirmado") && $("dd-indicacao-confirmado").checked);
+      if (["serie", "filme", "desenho"].indexOf(d.tipo) < 0) d.tipo = "serie";
+      if (/https?:\/\/|www\.|\.com\b|\.net\b|\.org\b|t\.me\/|wa\.me\/|bit\.ly|link/i.test(title + " " + description + " " + d.ondeNome)) {
+        showToast("Sem link aqui, tá? Indicação é só o nome e onde passa oficialmente, nada de link pirata.", "error"); return;
+      }
+      if (d.ondeModo !== "nao-sei" && !d.ondeNome) {
+        showToast("Escreva o nome do canal, cinema ou aplicativo, ou escolha Não sei onde passa.", "error"); return;
+      }
+      if (d.ondeModo !== "nao-sei" && !d.ondeConfirmado) {
+        showToast("Marque a caixinha confirmando onde passa, ou escolha Não sei onde passa.", "error"); return;
+      }
+      if (!d.ondeConfirmado) { d.ondeModo = "nao-sei"; d.ondeNome = ""; }
     } else if (kind === "bicho") {
       d.tipo = val("dd-bicho-tipo") || "perdi";
       d.quando = val("dd-bicho-quando");
@@ -18032,7 +18155,8 @@ window.addEventListener("DOMContentLoaded", () => {
     }
     var specific = {};
     if (bairro) specific["Bairro"] = bairro;
-    var status = kind === "aviso" && !state.isAdmin && !(p && p.isCEO) ? "pendente" : "aprovado";
+    if (kind === "aviso") d.publicadoPorAdmin = true;
+    var status = (kind === "aviso" || kind === "indicacao") && !ehAdminOuCeo() ? "pendente" : "aprovado";
     if (existing) {
       if (!(state.isAdmin || existing.authorId === authorId)) { showToast("Só quem publicou ou a administração pode editar.", "error"); return; }
       Object.assign(existing, {
@@ -18043,13 +18167,14 @@ window.addEventListener("DOMContentLoaded", () => {
         diaADia: d, specificFields: specific,
         specificInfo: typeof composeSpecificInfo === "function" ? composeSpecificInfo(specific, "") : "",
         photos: photos, expiresAt: expiresAt, duration: "30",
-        status: kind === "aviso" && !state.isAdmin ? "pendente" : existing.status,
+        status: (kind === "aviso" || kind === "indicacao") && !ehAdminOuCeo() ? "pendente" : (kind === "aviso" || kind === "indicacao" ? "aprovado" : existing.status),
         updatedAt: Date.now()
       });
       if (window.portalAdHistory) portalAdHistory(existing, "Editado");
       if (typeof syncAdToSupabase === "function") syncAdToSupabase(existing);
       saveState(); closeModal("dia-modal"); window.portalRenderDiaADia();
-      showToast(kind === "aviso" && !state.isAdmin ? "Aviso editado e enviado pra análise de novo." : "Publicação atualizada!");
+      if (kind === "aviso") existing.quadroAprovadoPorAdmin = true;
+      showToast(kind === "indicacao" && !ehAdminOuCeo() ? "Indicação editada e enviada pra aprovação de novo." : "Publicação atualizada!");
       return;
     }
     var ad = {
@@ -18063,7 +18188,7 @@ window.addEventListener("DOMContentLoaded", () => {
       specificInfo: typeof composeSpecificInfo === "function" ? composeSpecificInfo(specific, "") : "",
       diaADia: d, duration: "30", expiresAt: expiresAt,
       videoUrl: "", photos: photos, views: 0, likes: [], comments: [],
-      status: status, creditsPaid: 0, paymentStatus: "isento",
+      status: status, quadroAprovadoPorAdmin: kind === "aviso", creditsPaid: 0, paymentStatus: "isento",
       history: [{ at: Date.now(), action: status === "pendente" ? "Enviado pra análise" : "Publicado", by: authorName }],
       createdAt: Date.now()
     };
@@ -18075,7 +18200,8 @@ window.addEventListener("DOMContentLoaded", () => {
     if (p && window.syncParticipantRecord) syncParticipantRecord(p);
     closeModal("dia-modal"); window.portalRenderDiaADia();
     showToast(status === "pendente"
-      ? "Aviso enviado! Ele aparece no Quadro depois que a administração aprovar."
+      ? "Indicação enviada! Ela aparece depois que a administração aprovar."
+      : kind === "aviso" ? "Aviso publicado no quadro!"
       : "Publicado grátis em " + city + "!");
   }
 
@@ -18102,6 +18228,9 @@ window.addEventListener("DOMContentLoaded", () => {
   window.portalDiaConclude = function (id) {
     var ad = (state.ads || []).find(function (a) { return a.id === id; });
     if (!ad) return;
+    if (kindOf(ad) === "aviso" && !ehAdminOuCeo()) {
+      showToast("Aviso do quadro só a Adellia encerra.", "error"); return;
+    }
     if (!(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId))) {
       showToast("Só quem publicou ou a administração pode fazer isso.", "error"); return;
     }
@@ -18151,6 +18280,13 @@ window.addEventListener("DOMContentLoaded", () => {
       if (d.vagas) out.push(d.vagas + " vaga(s)");
     } else if (kind === "igreja") {
       out.push(d.horarios);
+    } else if (kind === "indicacao") {
+      out.push(d.tipo === "filme" ? "🎬 Filme" : d.tipo === "desenho" ? "🧸 Desenho" : "📺 Série");
+      out.push(d.paraQuem === "crianca" ? "Pra criança" : d.paraQuem === "adulto" ? "Pra adulto"
+        : d.paraQuem === "todo-mundo" ? "Pra todo mundo" : "Pra família toda");
+      out.push(d.ondeConfirmado && d.ondeNome
+        ? "Onde assistir: " + d.ondeNome + " (confirmado por quem indicou)"
+        : "Onde assistir: ainda não confirmado");
     } else if (kind === "estrada") {
       out.push(d.tipo === "chuva" ? "Chuva forte" : d.tipo === "rio" ? "Rio cheio" : d.tipo === "estrada" ? "Estrada ruim ou interditada" : "Aviso do tempo");
       out.push("Onde: " + d.onde);
@@ -18175,7 +18311,10 @@ window.addEventListener("DOMContentLoaded", () => {
     if (ad.paused) return false;
     if (typeof isAdExpired === "function" && isAdExpired(ad)) return false;
     var mine = state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId);
-    if (ad.status !== "aprovado" && !(kind === "aviso" && mine && ad.status === "pendente")) return false;
+    if (kind === "aviso") {
+      if (!avisoLiberado(ad)) return ehAdminOuCeo();
+      if (ad.status !== "aprovado" && !ehAdminOuCeo()) return false;
+    } else if (ad.status !== "aprovado" && !(kind === "indicacao" && mine && ad.status === "pendente")) return false;
     if (ad.concludedStatus) {
       if (kind === "doacao" || kind === "bicho") return false;
       if (!mine && kind !== "oferta") return false;
@@ -18193,7 +18332,8 @@ window.addEventListener("DOMContentLoaded", () => {
   }
   function card(ad) {
     var kind = kindOf(ad), cfg = KINDS[kind], d = ad.diaADia || {};
-    var mine = state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId);
+    var mine = kind === "aviso" ? ehAdminOuCeo()
+      : state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId);
     var foto = ad.photos && ad.photos[0];
     var preco = precoTexto(ad);
     var publicado = ad.createdAt ? new Date(Number(ad.createdAt)).toLocaleDateString("pt-BR") : "";
@@ -18205,7 +18345,8 @@ window.addEventListener("DOMContentLoaded", () => {
       + '<div class="p-4 space-y-2">'
       + (preco ? '<p class="font-display font-extrabold text-lg text-terracotta-600">' + esc(preco) + "</p>" : "")
       + '<h4 class="font-display font-bold text-base text-charcoal-900 break-words leading-snug">' + esc(ad.title) + "</h4>"
-      + (ad.status === "pendente" ? '<p class="text-[11px] font-extrabold text-amber-700">Em análise: só você e a administração veem por enquanto.</p>' : "")
+      + (kind === "aviso" && !avisoLiberado(ad) ? '<p class="text-[11px] font-extrabold text-amber-700">Esperando sua aprovação: o povo ainda não vê este aviso.</p>'
+        : ad.status === "pendente" ? '<p class="text-[11px] font-extrabold text-amber-700">Em análise: só você e a administração veem por enquanto.</p>' : "")
       + (ad.concludedStatus ? '<p class="text-[11px] font-extrabold text-red-700">' + esc(ad.concludedStatus.toUpperCase()) + "</p>" : "")
       + '<p class="text-xs text-charcoal-800/80 break-words leading-relaxed">' + esc(ad.description || "") + "</p>"
       + '<div class="flex flex-wrap gap-1.5 text-[10px] font-bold">'
@@ -18215,7 +18356,9 @@ window.addEventListener("DOMContentLoaded", () => {
       + '<p class="text-[11px] text-charcoal-800/60">Publicou: ' + esc(ad.authorName || "") + (publicado ? " • " + esc(publicado) : "") + "</p>"
       + "</div></div>"
       + '<div class="p-4 pt-0 space-y-3">'
-      + (ad.protectedPhone && !ad.concludedStatus
+      + (kind === "aviso" && ehAdminOuCeo() && !avisoLiberado(ad)
+          ? '<button type="button" onclick="portalQuadroAprovar(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">✅ Aprovar aviso pro quadro</button>' : "")
+      + (ad.protectedPhone && !ad.concludedStatus && kind !== "aviso" && kind !== "indicacao"
           ? '<button type="button" onclick="portalDiaContact(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition"><i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp</button>' : "")
       + '<div class="flex items-center justify-between gap-2 flex-wrap text-xs pt-1 border-t border-sand-100">'
       + '<button type="button" onclick="sharePortalAd(\'' + ad.id + '\')" class="font-bold text-charcoal-800 hover:text-terracotta-600"><i class="fa-solid fa-share-nodes mr-1"></i>Compartilhar</button>'
@@ -18240,7 +18383,8 @@ window.addEventListener("DOMContentLoaded", () => {
     curso: "Nenhum curso grátis em <strong>{cidade}</strong> agora.",
     igreja: "Nenhuma igreja cadastrada em <strong>{cidade}</strong> ainda. A própria igreja pode cadastrar os horários aqui, grátis.",
     esporte: "Nenhum jogo, campeonato ou quadra livre em <strong>{cidade}</strong> agora.",
-    estrada: "Nenhum aviso de tempo e estrada em <strong>{cidade}</strong> agora."
+    estrada: "Nenhum aviso de tempo e estrada em <strong>{cidade}</strong> agora.",
+    indicacao: "Nenhuma indicação aprovada em <strong>{cidade}</strong> ainda. Indique uma série, um filme, um desenho, tudo!"
   };
   function fillDestino(id) {
     var sel = $(id);
@@ -18250,6 +18394,7 @@ window.addEventListener("DOMContentLoaded", () => {
       cidades.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("");
   }
   window.portalRenderDiaADia = function () {
+    atualizarBotaoQuadro();
     fillDestino("dia-filter-carona-destino");
     fillDestino("dia-filter-onibus-destino");
     Object.keys(KINDS).forEach(function (kind) {
@@ -18262,6 +18407,7 @@ window.addEventListener("DOMContentLoaded", () => {
         if (kind === "achei") { var f = val("dia-filter-achei"); if (f && f !== "ALL" && d.tipo !== f) return false; }
         if (kind === "bicho") { var fb = val("dia-filter-bicho"); if (fb && fb !== "ALL" && d.tipo !== fb) return false; }
         if (kind === "esporte") { var fe = val("dia-filter-esporte"); if (fe && fe !== "ALL" && d.tipo !== fe) return false; }
+        if (kind === "indicacao") { var fi = val("dia-filter-indicacao"); if (fi && fi !== "ALL" && d.tipo !== fi) return false; }
         if (kind === "carona") { var fc = val("dia-filter-carona-destino"); if (fc && fc !== "ALL" && d.para !== fc) return false; }
         if (kind === "onibus") { var fo = val("dia-filter-onibus-destino"); if (fo && fo !== "ALL" && d.para !== fo) return false; }
         if (busca && !normalizeSearchText([a.title, a.description, a.city, a.authorName,
@@ -18335,7 +18481,13 @@ window.addEventListener("DOMContentLoaded", () => {
   ["deleteMyAd", "renewMyAd"].forEach(function (nome) {
     var prev = window[nome];
     if (!prev) return;
-    window[nome] = function (id) { var r = prev(id); window.portalRenderDiaADia(); return r; };
+    window[nome] = function (id) {
+      var ad = (state.ads || []).find(function (a) { return a.id === id; });
+      if (ad && kindOf(ad) === "aviso" && !ehAdminOuCeo()) {
+        showToast("Aviso do quadro só a Adellia apaga ou renova.", "error"); return;
+      }
+      var r = prev(id); window.portalRenderDiaADia(); return r;
+    };
   });
   var prevRenderAds = window.renderAdsSection;
   if (typeof prevRenderAds === "function") window.renderAdsSection = function () {
@@ -18348,7 +18500,14 @@ window.addEventListener("DOMContentLoaded", () => {
   }
   var prevAdminStatus = window.adminSetAdStatus;
   if (prevAdminStatus) window.adminSetAdStatus = function (id, status) {
-    var r = prevAdminStatus(id, status); window.portalRenderDiaADia(); return r;
+    var r = prevAdminStatus(id, status);
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (ad && kindOf(ad) === "aviso" && status === "aprovado") {
+      ad.quadroAprovadoPorAdmin = true;
+      if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+      saveState();
+    }
+    window.portalRenderDiaADia(); return r;
   };
   try { window.portalRenderDiaADia(); } catch (e) {}
   loadBirthdays();
@@ -19572,7 +19731,7 @@ window.addEventListener("DOMContentLoaded", () => {
     ["comer", "🍽️ Comer e sair", "Onde comer, receita do dia e receita com voz."],
     ["servicos", "🛠️ Serviços e empresas", "Empresa, prestador, táxi, socorro e quem faz por você."],
     ["emprego", "💼 Emprego", "Vaga grátis. Currículo só direto no WhatsApp da empresa."],
-    ["cidade", "🏘️ Cidade e avisos", "Quadro de avisos, sino da cidade, ônibus, tempo e banco de horas."],
+    ["cidade", "🏘️ Cidade e avisos", "Sino da cidade, ônibus, tempo e banco de horas."],
     ["festas", "🎉 Festas e esporte", "Agenda, jogo da cidade, caravana e contagem pra festa."],
     ["conheca", "📍 Conheça sua cidade", "Lugares, foto antiga, memória, mural da saudade e mapa do Vale."],
     ["conta", "👤 Minha conta", "Ranking, prêmio, valores, ajuda e suas escolhas."]
@@ -19630,7 +19789,7 @@ window.addEventListener("DOMContentLoaded", () => {
       + '<button type="button" onclick="portalQuickSearch(\'emprego\')" class="px-4 py-2.5 rounded-xl bg-white border border-sand-300 text-xs font-bold">Publicar vaga grátis</button></div>';
     grupoBox("emprego").appendChild(emprego);
     /* Cidade e avisos */
-    moverSecao("quadro-avisos", "cidade");
+    /* QUADRO-AVISOS-SO-ADELLIA-19-12: quadro fica na entrada, debaixo dos stories */
     ["dia-grid-achei", "dia-grid-carona", "dia-grid-farmacia", "dia-grid-onibus", "dia-grid-estrada", "dia-grid-aniversario"]
       .forEach(function (id) { moverBloco(id, "cidade"); });
     ["aguaLuz", "lixo", "mutirao", "rua", "documento", "transporteConsulta"]
@@ -19639,6 +19798,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (ajudante) mover(ajudante, "cidade");
     /* Festas e esporte */
     moverSecao("agenda-eventos", "festas");
+    moverSecao("fim-semana-casa", "festas"); /* INDICACAO-FILME-SERIE-19-12 */
     moverBloco("dia-grid-esporte", "festas");
     /* Conheca sua cidade */
     moverSecao("conheca-turmalina", "conheca");
@@ -19706,7 +19866,7 @@ window.addEventListener("DOMContentLoaded", () => {
     var tempo = tempoEl ? tempoEl.textContent.trim() : "";
     var oferta = ads.find(function (a) { return (a.diaADia && a.diaADia.kind === "oferta") || a.category === "Ofertas do dia"; });
     var vaga = ads.find(function (a) { return /emprego|vaga/i.test(a.category || ""); });
-    var aviso = ads.find(function (a) { return a.diaADia && a.diaADia.kind === "aviso"; });
+    var aviso = ads.find(function (a) { return a.diaADia && a.diaADia.kind === "aviso" && (a.quadroAprovadoPorAdmin || a.diaADia.publicadoPorAdmin || a.authorId === "admin" || a.authorId === "ceo-adellia"); });
     var festa = (state.events || []).filter(function (e) {
       return e.status === "aprovado" && !e.paused && normalizeCity(e.city || e.originCity) === normalizeCity(cidade)
         && String(e.startDate || e.eventDate || e.date || "").slice(0, 10) >= hoje;
@@ -23621,9 +23781,58 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
 </script>
 
 
+
+  <style id="portal-natal-reforcado-19-12">
+    /* NATAL-REFORCADO-19-12: Adellia pediu mais natalino.
+       Guirlanda de luzinhas no topo e no rodape, enfeite nos
+       titulos, cartoes com filete verde/vermelho/dourado e
+       neve um pouco maior. Tudo leve, sem cobrir conteudo,
+       sem travar toque; botao Tirar Natal continua tirando. */
+    html.portal-natal header.portal-main-header::before {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+      height: 14px; pointer-events: none; z-index: 6;
+      background-image:
+        radial-gradient(circle at 10px 7px,#FFD166 3.5px,transparent 4.5px),
+        radial-gradient(circle at 34px 7px,#EF476F 3.5px,transparent 4.5px),
+        radial-gradient(circle at 58px 7px,#06D6A0 3.5px,transparent 4.5px),
+        radial-gradient(circle at 82px 7px,#FFF3B0 3.5px,transparent 4.5px),
+        linear-gradient(180deg,transparent 0 9px,rgba(20,83,45,.85) 9px 14px);
+      background-size: 96px 14px; background-repeat: repeat-x;
+      animation: portalNatalPisca 1.4s ease-in-out infinite alternate;
+    }
+    html.portal-natal main section h2::before {
+      content: "🎄 "; font-size: .82em;
+    }
+    html.portal-natal main section > div {
+      border-top: 4px solid transparent !important;
+      border-image: linear-gradient(90deg,#14532D,#C9A227,#B91C1C,#C9A227,#14532D) 1 !important;
+    }
+    html.portal-natal #portal-mini-bar {
+      background: linear-gradient(90deg,#0B3D24,#14532D 55%,#7F1D1D 135%) !important;
+      color: #FFF7EA !important;
+      border-bottom: 3px solid #C9A227 !important;
+    }
+    html.portal-natal #portal-mini-bar .portal-mini-city { color: #FFE9A8 !important; }
+    html.portal-natal footer {
+      border-top: 4px solid #C9A227 !important;
+      background-image:
+        radial-gradient(circle at 12px 10px,#FFD166 3px,transparent 4px),
+        radial-gradient(circle at 36px 10px,#EF476F 3px,transparent 4px),
+        radial-gradient(circle at 60px 10px,#06D6A0 3px,transparent 4px),
+        radial-gradient(circle at 84px 10px,#FFF3B0 3px,transparent 4px),
+        linear-gradient(180deg,#14532D,#0B3D24) !important;
+      background-size: 96px 20px,96px 20px,96px 20px,96px 20px,100% 100% !important;
+      background-repeat: repeat-x,repeat-x,repeat-x,repeat-x,no-repeat !important;
+    }
+    html.portal-natal .portal-natal-msg { font-size: 1.02em; letter-spacing: .01em; }
+    @media (prefers-reduced-motion: reduce) {
+      html.portal-natal header.portal-main-header::before { animation: none !important; }
+    }
+  </style>
 <script>
-/* NATAL-19-12: tema de Natal no site todo, com botao pra tirar.
-   Neve leve (24 floquinhos), sem cobrir conteudo nem travar
+/* NATAL-19-12 + NATAL-REFORCADO-19-12: tema de Natal no
+   site todo, com botao pra tirar. Neve leve (36 floquinhos
+   e estrelinhas), sem cobrir conteudo nem travar
    toque; escolha guardada no aparelho. */
 (function () {
   var CHAVE = "PORTAL_BR367_NATAL";
@@ -23638,11 +23847,11 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     var caixa = document.createElement("div");
     caixa.id = "portal-natal-neve";
     caixa.setAttribute("aria-hidden", "true");
-    for (var i = 0; i < 24; i++) {
+    for (var i = 0; i < 36; i++) {
       var f = document.createElement("span");
-      f.textContent = "❄";
+      f.textContent = i % 5 === 4 ? "✦" : "❄";
       f.style.left = ((i * 41) % 100) + "vw";
-      f.style.fontSize = (9 + (i % 4) * 3) + "px";
+      f.style.fontSize = (10 + (i % 5) * 3) + "px";
       f.style.animationDuration = (11 + (i % 7) * 2) + "s";
       f.style.animationDelay = (-(i * 1.7) % 14) + "s";
       caixa.appendChild(f);

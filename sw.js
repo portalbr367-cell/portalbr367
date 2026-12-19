@@ -1,22 +1,28 @@
-/* Portal BR-367 - service worker v5 (CLIMA-SEM-CAIXA-19-12).
-   App instalado abre sem internet com a ultima versao guardada.
-   Navegacao: rede com prazo curto; passou dele, abre a copia salva
-   (nunca tela congelada) e atualiza atras. Conteudo ja carregado
-   fica no aparelho pela pagina. Login, dados e pagamento: sempre
-   rede, nunca cache. */
-const CACHE = "portal-br367-v5";
+/* Portal BR-367 - service worker v6
+   ATUALIZACAO-AUTOMATICA-19-12: quem entra ja esta na versao
+   nova. Navegacao busca a pagina nova sem cache; se a rede
+   demorar e abrir a copia salva, quando a nova chegar e for
+   diferente, avisa a pagina pra recarregar uma vez so.
+   Sem internet abre a ultima copia salva. Login, dados e
+   pagamento: sempre rede, nunca cache. Cadastro e cidade
+   ficam no aparelho (aqui so cache de pagina e apagado). */
+const CACHE = "portal-br367-v6";
 const CORE = ["/", "/og-image.jpg", "/apple-touch-icon.png", "/bolo-fuba.jpg",
   "/receita-mandioca.jpg", "/receita-angu.jpg", "/receita-feijao-tropeiro.jpg",
   "/receita-canjiquinha.jpg", "/receita-biscoito.jpg", "/receita-frango-quiabo.jpg"];
-const NAV_TIMEOUT_MS = 2500;
+const NAV_TIMEOUT_MS = 4000;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((c) => Promise.all(CORE.map((u) => c.add(u).catch(() => {}))))
+      .then((c) => Promise.all(CORE.map((u) => c.add(new Request(u, { cache: "reload" })).catch(() => {}))))
       .catch(() => {})
       .then(() => self.skipWaiting())
   );
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "PORTAL_SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
@@ -49,6 +55,11 @@ function neverCache(url) {
     /auth|token|password|senha|checkout|payment|pagamento/i.test(url.pathname + url.search);
 }
 
+async function avisarNovaVersao() {
+  const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+  clients.forEach((c) => c.postMessage({ type: "PORTAL_NOVA_VERSAO" }));
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -56,18 +67,33 @@ self.addEventListener("fetch", (event) => {
   if (neverCache(url)) return;
 
   if (req.mode === "navigate") {
-    const network = fetch(req).then((res) => {
-      if (res && res.ok) {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put("/", copy)).catch(() => {});
-      }
-      return res;
-    });
+    let serviuCache = false;
+    const network = fetch(req.url, { cache: "no-store", credentials: "same-origin" })
+      .then(async (res) => {
+        if (res && res.ok) {
+          const cache = await caches.open(CACHE);
+          const antiga = await cache.match("/");
+          let mudou = !antiga;
+          if (antiga) {
+            const etagNovo = res.headers.get("etag");
+            const etagVelho = antiga.headers.get("etag");
+            if (etagNovo && etagVelho) mudou = etagNovo !== etagVelho;
+            else {
+              const textoNovo = await res.clone().text().catch(() => "");
+              const textoVelho = await antiga.clone().text().catch(() => "");
+              mudou = !!textoNovo && textoNovo !== textoVelho;
+            }
+          }
+          await cache.put("/", res.clone()).catch(() => {});
+          if (serviuCache && mudou) await avisarNovaVersao();
+        }
+        return res;
+      });
     const timed = new Promise((resolve) => {
       let done = false;
       const fromCache = () =>
         caches.match("/").then((hit) => hit || caches.match("/index.html"))
-          .then((hit) => resolve(hit || fallbackPage()));
+          .then((hit) => { serviuCache = !!hit; resolve(hit || fallbackPage()); });
       const timer = setTimeout(() => {
         if (done) return;
         done = true;
