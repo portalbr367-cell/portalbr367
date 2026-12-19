@@ -2798,7 +2798,7 @@
           <i class="fa-solid fa-location-dot text-terracotta-500 text-sm"></i>
           <div class="w-full">
             <label for="global-city-selector" class="block text-[9px] font-bold uppercase tracking-wider text-charcoal-800/60">Cidade selecionada (55 cidades)</label>
-            <select id="global-city-selector" onchange="changeSelectedCity(this.value)" class="w-full text-xs sm:text-sm font-bold text-charcoal-900 bg-transparent focus:outline-none cursor-pointer"></select>
+            <select autocomplete="off" id="global-city-selector" onchange="changeSelectedCity(this.value)" class="w-full text-xs sm:text-sm font-bold text-charcoal-900 bg-transparent focus:outline-none cursor-pointer"></select>
           </div>
         </div>
 
@@ -3145,20 +3145,20 @@
                 <input type="text" id="quick-selling-input" name="portal-busca-venda" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="syncQuickSellingToSearch(this.value)" placeholder="Ex: iPhone 13, Honda CG 160, Casa no Centro..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-medium text-charcoal-900 focus:outline-none focus:border-terracotta-500" />
               </div>
               <div class="sm:col-span-2">
-                <select id="quick-selling-price-mode" class="w-full px-2.5 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold text-charcoal-900">
+                <select autocomplete="off" id="quick-selling-price-mode" class="w-full px-2.5 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold text-charcoal-900">
                   <option value="Preço fixo">Preço fixo</option>
                   <option value="Aceita negociação">Aceita negociação</option>
                   <option value="A combinar">A combinar</option>
                 </select>
               </div>
               <div class="sm:col-span-2">
-                <input type="number" step="0.01" id="quick-selling-price" placeholder="Valor (R$)" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-medium text-charcoal-900" />
+                <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" step="0.01" id="quick-selling-price" placeholder="Valor (R$)" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-medium text-charcoal-900" />
               </div>
               <div class="sm:col-span-2">
                 <label class="w-full py-2.5 px-2.5 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300 text-charcoal-900 font-bold cursor-pointer flex items-center justify-center gap-1.5 transition">
                   <i class="fa-solid fa-camera text-terracotta-500"></i>
                   <span id="quick-photo-btn-label">Colocar foto *</span>
-                  <input type="file" id="quick-selling-photo" accept="image/*" capture="environment" onchange="handleQuickSellingPhotoChange(this)" class="hidden" /><p class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900">🚫 Proibido foto de rosto/selfie na postagem. Aqui só foto do produto, do serviço ou do negócio. Foto da pessoa é só no perfil.</p>
+                  <input autocomplete="off" type="file" id="quick-selling-photo" accept="image/*" capture="environment" onchange="handleQuickSellingPhotoChange(this)" class="hidden" /><p class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900">🚫 Proibido foto de rosto/selfie na postagem. Aqui só foto do produto, do serviço ou do negócio. Foto da pessoa é só no perfil.</p>
                 </label>
               </div>
               <div class="sm:col-span-2">
@@ -3190,20 +3190,20 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
             <input type="text" id="filter-ad-search" name="portal-busca-classificados" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="renderAdsSection()" placeholder="Buscar título ou descrição..." class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
-            <select id="filter-ad-price-mode" onchange="renderAdsSection()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
+            <select autocomplete="off" id="filter-ad-price-mode" onchange="renderAdsSection()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
               <option value="ALL">Qualquer Modalidade de Preço</option>
               <option value="Preço fixo">Preço fixo</option>
               <option value="Aceita negociação">Aceita negociação</option>
               <option value="A combinar">A combinar</option>
             </select>
-            <select id="filter-ad-condition" onchange="renderAdsSection()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
+            <select autocomplete="off" id="filter-ad-condition" onchange="renderAdsSection()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
               <option value="ALL">Estado de Conservação (Todos)</option>
               <option value="Novo">Novo</option>
               <option value="Seminovo">Seminovo</option>
               <option value="Usado">Usado</option>
             </select>
-            <input type="number" id="filter-ad-max-price" oninput="renderAdsSection()" placeholder="Preço máximo (R$)" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
-            <input type="text" id="filter-ad-specific" oninput="renderAdsSection()" placeholder="Detalhe específico (Tam, Ano, Quartos...)" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" id="filter-ad-max-price" oninput="renderAdsSection()" placeholder="Preço máximo (R$)" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="filter-ad-specific" oninput="renderAdsSection()" placeholder="Detalhe específico (Tam, Ano, Quartos...)" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
           </div>
         </div>
 
@@ -3225,20 +3225,20 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <select id="event-status-filter" onchange="renderEventsSection()" class="portal-event-filter px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs font-bold text-charcoal-900" aria-label="Situação do evento">
+          <select autocomplete="off" id="event-status-filter" onchange="renderEventsSection()" class="portal-event-filter px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs font-bold text-charcoal-900" aria-label="Situação do evento">
             <option value="ALL">Situação: todas</option>
             <option value="Anunciado">Anunciado</option>
             <option value="Próximo">Próximo</option>
             <option value="Acontecendo Agora">Acontecendo Agora</option>
             <option value="Encerrado">Encerrado</option>
           </select>
-          <select id="event-city-filter" onchange="renderEventsSection()" class="portal-event-filter px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs font-bold text-charcoal-900" aria-label="Cidade do evento">
+          <select autocomplete="off" id="event-city-filter" onchange="renderEventsSection()" class="portal-event-filter px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs font-bold text-charcoal-900" aria-label="Cidade do evento">
             <option value="ATUAL">Cidade: a selecionada</option>
           </select>
-          <select id="event-category-filter" onchange="renderEventsSection()" class="portal-event-filter px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs font-bold text-charcoal-900" aria-label="Categoria do evento">
+          <select autocomplete="off" id="event-category-filter" onchange="renderEventsSection()" class="portal-event-filter px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs font-bold text-charcoal-900" aria-label="Categoria do evento">
             <option value="ALL">Categoria: todas</option><option value="Festas e shows">Festas e shows</option><option value="Eventos religiosos">Eventos religiosos</option><option value="Eventos culturais">Eventos culturais</option><option value="Esportes e campeonatos">Esportes e campeonatos</option><option value="Cavalgadas e encontros rurais">Cavalgadas e encontros rurais</option><option value="Feiras e exposições">Feiras e exposições</option><option value="Festivais">Festivais</option><option value="Eventos gastronômicos">Eventos gastronômicos</option><option value="Cursos e palestras">Cursos e palestras</option><option value="Eventos escolares">Eventos escolares</option><option value="Eventos beneficentes">Eventos beneficentes</option><option value="Eventos públicos">Eventos públicos</option><option value="Eventos particulares">Eventos particulares</option><option value="Outros">Outros</option>
           </select>
-          <select id="event-date-filter" onchange="renderEventsSection()" class="portal-event-filter px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs font-bold text-charcoal-900" aria-label="Data do evento">
+          <select autocomplete="off" id="event-date-filter" onchange="renderEventsSection()" class="portal-event-filter px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs font-bold text-charcoal-900" aria-label="Data do evento">
             <option value="ALL">Data: todas</option>
             <option value="hoje">Hoje</option>
             <option value="semana">Esta semana</option>
@@ -3287,7 +3287,7 @@
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold cursor-pointer">
-              <input type="checkbox" id="food-open-now-only" onchange="renderFoodSection()" class="rounded text-emerald-600" />
+              <input autocomplete="off" type="checkbox" id="food-open-now-only" onchange="renderFoodSection()" class="rounded text-emerald-600" />
               <span>Aberto agora</span>
             </label>
             <button type="button" onclick="openPublishModal('gastronomia')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition">
@@ -3407,22 +3407,22 @@
           <div class="bg-sand-50 p-4 rounded-2xl border border-sand-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Abrangência</label>
-              <select id="rk-filter-scope" onchange="renderPublicRankings()" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold">
+              <select autocomplete="off" id="rk-filter-scope" onchange="renderPublicRankings()" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold">
                 <option value="city">Por Cidade</option>
                 <option value="national">Nacional (Todos)</option>
               </select>
             </div>
             <div id="rk-filter-city-wrapper">
               <label class="font-bold text-charcoal-800 block mb-1">Cidade</label>
-              <select id="rk-filter-city" onchange="renderPublicRankings()" class="city-dropdown-target w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold"></select>
+              <select autocomplete="off" id="rk-filter-city" onchange="renderPublicRankings()" class="city-dropdown-target w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold"></select>
             </div>
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Categoria</label>
-              <select id="rk-filter-category" onchange="renderPublicRankings()" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl"></select>
+              <select autocomplete="off" id="rk-filter-category" onchange="renderPublicRankings()" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl"></select>
             </div>
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Período</label>
-              <select id="rk-filter-period" onchange="renderPublicRankings()" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold">
+              <select autocomplete="off" id="rk-filter-period" onchange="renderPublicRankings()" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold">
                 <option value="geral">Geral</option>
                 <option value="mensal">Mensal</option>
                 <option value="trimestral">Trimestral</option>
@@ -3431,7 +3431,7 @@
             </div>
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Tipo de Participante</label>
-              <select id="rk-filter-role" onchange="renderPublicRankings()" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
+              <select autocomplete="off" id="rk-filter-role" onchange="renderPublicRankings()" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
                 <option value="ALL">Todos os Tipos</option>
                 <option value="usuario_comum">Usuário comum / comprador</option>
                 <option value="vendedor_pf">Vendedor pessoa física</option>
@@ -3601,11 +3601,11 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <form onsubmit="submitSupportTicket(event)" class="lg:col-span-5 bg-sand-50 border border-sand-200 rounded-2xl p-4 sm:p-5 space-y-3 text-xs">
+          <form autocomplete="off" onsubmit="submitSupportTicket(event)" class="lg:col-span-5 bg-sand-50 border border-sand-200 rounded-2xl p-4 sm:p-5 space-y-3 text-xs">
             <h3 class="font-display font-bold text-sm text-charcoal-900">Abrir Chamado</h3>
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Assunto *</label>
-              <select id="ticket-subject" required class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
+              <select autocomplete="off" id="ticket-subject" required class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
                 <option value="Dúvida sobre anúncio">Dúvida sobre anúncio</option>
                 <option value="Pagamentos, planos ou créditos">Pagamentos, planos ou créditos</option>
                 <option value="Problema técnico">Problema técnico</option>
@@ -3617,7 +3617,7 @@
             </div>
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Prioridade</label>
-              <select id="ticket-priority" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
+              <select autocomplete="off" id="ticket-priority" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
                 <option value="Baixa">Baixa</option>
                 <option value="Normal" selected>Normal</option>
                 <option value="Alta">Alta</option>
@@ -3626,15 +3626,15 @@
             </div>
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Seu Nome / WhatsApp *</label>
-              <input type="text" id="ticket-requester" required placeholder="Nome ou WhatsApp" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="ticket-requester" required placeholder="Nome ou WhatsApp" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
             </div>
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Descrição do Problema *</label>
-              <textarea id="ticket-description" required rows="3" placeholder="Descreva o ocorrido..." class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl"></textarea>
+              <textarea data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" id="ticket-description" required rows="3" placeholder="Descreva o ocorrido..." class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl"></textarea>
             </div>
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Anexar Imagem (Opcional)</label>
-              <input type="file" id="ticket-image-file" accept="image/*" class="w-full text-[11px] bg-white border border-sand-300 rounded-xl p-2" />
+              <input autocomplete="off" type="file" id="ticket-image-file" accept="image/*" class="w-full text-[11px] bg-white border border-sand-300 rounded-xl p-2" />
             </div>
             <button type="submit" class="w-full py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold transition">
               Enviar Chamado
@@ -3753,11 +3753,11 @@
           <div class="grid grid-cols-2 gap-2.5">
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Nome *</label>
-              <input type="text" id="reg-first-name" required class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="reg-first-name" required class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
             </div>
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Sobrenome *</label>
-              <input type="text" id="reg-last-name" required class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="reg-last-name" required class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
             </div>
           </div>
 
@@ -3770,7 +3770,7 @@
             </div>
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">CPF (opcional)</label>
-              <input type="text" id="reg-cpf" inputmode="numeric" autocomplete="off" placeholder="Só se quiser informar" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" type="text" id="reg-cpf" inputmode="numeric" autocomplete="off" placeholder="Só se quiser informar" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
               <p class="text-[11px] text-charcoal-800/70 mt-1">Opcional, só pra impedir conta duplicada. Nunca aparece publicamente.</p>
             </div>
           </div>
@@ -3778,11 +3778,11 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Número de WhatsApp *</label>
-              <input type="tel" id="reg-whatsapp" required placeholder="(38) 99999-9999" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" inputmode="tel" autocomplete="off" type="tel" id="reg-whatsapp" required placeholder="(38) 99999-9999" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
             </div>
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Cidade onde você mora (origem) *</label>
-              <select id="reg-city" required class="city-dropdown-target w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select>
+              <select autocomplete="off" id="reg-city" required class="city-dropdown-target w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select>
             </div>
           </div>
 
@@ -3795,7 +3795,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Tipo de Participante *</label>
-              <select id="reg-role" required class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold">
+              <select autocomplete="off" id="reg-role" required class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold">
                 <option value="usuario_comum">Usuário comum / comprador</option>
                 <option value="vendedor_pf">Vendedor pessoa física</option>
                 <option value="loja_empresa">Loja ou empresa</option>
@@ -3815,21 +3815,21 @@
 
           <div id="reg-partnership-wrap" class="hidden"> <!-- NUMERO-PARCERIA-19-12 -->
             <label class="font-bold text-charcoal-800 block mb-1">Parceria</label>
-            <input type="text" id="reg-partnership-number" autocomplete="off" placeholder="Coloque aqui seu número de parceria" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold" />
+            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" type="text" id="reg-partnership-number" autocomplete="off" placeholder="Coloque aqui seu número de parceria" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold" />
             <p class="text-[11px] text-charcoal-800/70 mt-1">Parceiro só entra com o número de parceria que a administração do Portal fornece. Sem o número certo, escolha outro tipo de conta.</p>
           </div>
 
           <div id="reg-neighborhood-wrap">
             <label id="reg-neighborhood-label" class="font-bold text-charcoal-800 block mb-1">Bairro, comunidade ou distrito (opcional)</label>
-            <select id="reg-neighborhood" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select>
-            <input type="text" id="reg-neighborhood-other" maxlength="80" list="reg-neighborhood-suggestions" placeholder="Escreva seu bairro, comunidade rural, distrito ou povoado" class="hidden w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+            <select autocomplete="off" id="reg-neighborhood" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select>
+            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="reg-neighborhood-other" maxlength="80" list="reg-neighborhood-suggestions" placeholder="Escreva seu bairro, comunidade rural, distrito ou povoado" class="hidden w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
             <datalist id="reg-neighborhood-suggestions"></datalist>
             <p id="reg-neighborhood-help" class="text-[11px] text-charcoal-800/70 mt-1"></p>
           </div>
 
           <div id="reg-gender-wrap"> <!-- GENERO-CADASTRO-19-12 -->
             <label class="font-bold text-charcoal-800 block mb-1">Gênero</label>
-            <select id="reg-gender" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold">
+            <select autocomplete="off" id="reg-gender" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold">
               <option value="feminino">Feminino</option>
               <option value="masculino">Masculino</option>
               <option value="nao_dizer">Prefiro não dizer</option>
@@ -3841,31 +3841,31 @@
             <p class="font-bold text-charcoal-800">Se for empresa ou profissional</p>
             <div id="reg-company-name-wrap" class="hidden"> <!-- EMPRESA-SEM-ARROBA-19-12 -->
               <label class="font-bold text-charcoal-800 block mb-1">Nome da empresa *</label>
-              <input type="text" id="reg-company-name" maxlength="80" placeholder="Ex.: Padaria do Zé" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="reg-company-name" maxlength="80" placeholder="Ex.: Padaria do Zé" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
               <p class="text-[11px] text-charcoal-800/70 mt-1">Empresa não precisa de nome de usuário (@): o nome da empresa é o nome que aparece no Portal, e você entra pelo WhatsApp.</p>
             </div>
             <div><label class="font-bold text-charcoal-800 block mb-1">Endereço da empresa</label>
-            <input type="text" id="reg-company-address" placeholder="Rua, número, bairro" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
+            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="reg-company-address" placeholder="Rua, número, bairro" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
             <div><label id="reg-service-cities-label" class="font-bold text-charcoal-800 block mb-1">Cidades onde atende</label>
-            <select id="reg-service-cities" multiple size="4" class="city-dropdown-target w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold"></select>
+            <select autocomplete="off" id="reg-service-cities" multiple size="4" class="city-dropdown-target w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold"></select>
             <p id="reg-service-cities-help" class="text-[11px] text-charcoal-800/70 mt-1">Pessoa comum marca só uma cidade, a sua. Empresa/comércio pode marcar 2 ou mais cidades onde atende.</p></div>
           </div>
 
           <div>
             <label class="font-bold text-charcoal-800 block mb-1">Quem te indicou? (@ da pessoa, opcional)</label>
-            <input type="text" id="reg-referral-code" placeholder="Ex: @maria.loja" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" />
+            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="reg-referral-code" placeholder="Ex: @maria.loja" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" />
             <p class="text-[11px] text-charcoal-800/70 mt-1">Se você entrou pelo link de alguém, já vem preenchido. Quem te indicou ganha 150 XP pelo seu cadastro.</p>
           </div>
 
           <label class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-sand-50 border border-sand-200 cursor-pointer">
-            <input type="checkbox" id="reg-terms-accept" required class="mt-0.5 rounded text-terracotta-500" />
+            <input autocomplete="off" type="checkbox" id="reg-terms-accept" required class="mt-0.5 rounded text-terracotta-500" />
             <span class="text-[11px] text-charcoal-800 leading-snug">
               Li e aceito os <strong>Termos de Uso e Política de Privacidade (LGPD)</strong> do PORTAL BR-367 (v1.0).
             </span>
           </label>
 
           <label class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-sand-50 border border-sand-200 cursor-pointer">
-            <input type="checkbox" id="reg-whatsapp-optin" class="mt-0.5 rounded text-terracotta-500" />
+            <input autocomplete="off" type="checkbox" id="reg-whatsapp-optin" class="mt-0.5 rounded text-terracotta-500" />
             <span class="text-[11px] text-charcoal-800 leading-snug">
               Consentimento separado (opcional): receber novidades e resumos diários relevantes pelo WhatsApp do <strong>PORTAL BR-367</strong>.
             </span>
@@ -3883,10 +3883,10 @@
           </div>
           <div>
             <label class="font-bold text-charcoal-800 block mb-1">Senha *</label>
-            <input type="password" id="login-password" required class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+            <input autocomplete="current-password" type="password" id="login-password" required class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
           </div>
           <label class="flex items-start gap-2.5 cursor-pointer">
-            <input type="checkbox" id="login-remember" checked class="mt-0.5 rounded text-terracotta-500" />
+            <input autocomplete="off" type="checkbox" id="login-remember" checked class="mt-0.5 rounded text-terracotta-500" />
             <span>Lembrar minha senha neste aparelho (manter conectada). Sua senha nunca fica guardada em texto puro aqui.</span>
           </label>
           <button type="submit" class="w-full py-3 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white font-bold transition">
@@ -3895,11 +3895,11 @@
           <p class="text-center font-bold">Perdeu sua conta? Fale com o ADM que nós recuperamos sua conta pra você. <button type="button" onclick="switchAuthMode('recover')" class="text-terracotta-600 underline">Recuperar conta</button></p>
         </form>
 
-        <form id="participant-recover-form" onsubmit="handleParticipantRecover(event)" class="hidden space-y-3 text-xs">
+        <form autocomplete="off" id="participant-recover-form" onsubmit="handleParticipantRecover(event)" class="hidden space-y-3 text-xs">
           <p class="text-charcoal-800/80"><strong>Perdeu sua conta?</strong> Coloque seu nome de usuário ou WhatsApp cadastrado. Se lembrar da senha, toque em Entrar. Se não lembrar, toque em Recuperar conta que nós recuperamos sua conta pra você.</p>
           <div>
             <label class="font-bold text-charcoal-800 block mb-1">E-mail, nome de usuário ou WhatsApp cadastrado *</label>
-            <input type="text" id="recover-whatsapp" required placeholder="seuemail@exemplo.com, seunome ou (38) 99999-9999" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="recover-whatsapp" required placeholder="seuemail@exemplo.com, seunome ou (38) 99999-9999" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
           </div>
           <button type="button" onclick="portalRecoverGoLogin()" class="w-full py-3 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white font-bold transition">
             Entrar
@@ -3967,9 +3967,9 @@
       <p class="text-charcoal-800/80 leading-relaxed">Ative pra receber aviso do Portal BR-367 no seu WhatsApp. O envio automático ainda está em preparação: ao ativar, seu cadastro de aviso fica pronto e você recebe quando o serviço começar. Pra desligar, toque no sino de novo.</p>
       <div class="space-y-2">
         <label class="font-bold block" for="whatsapp-alert-number">Seu WhatsApp com DDD</label>
-        <input id="whatsapp-alert-number" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex.: (38) 99999-9999" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-bold" />
+        <input data-lpignore="true" data-1p-ignore="" data-form-type="other" id="whatsapp-alert-number" type="tel" inputmode="tel" autocomplete="off" placeholder="Ex.: (38) 99999-9999" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-bold" />
         <label class="flex items-start gap-2 leading-relaxed">
-          <input type="checkbox" id="whatsapp-alert-consent" class="mt-0.5 rounded text-terracotta-500" />
+          <input autocomplete="off" type="checkbox" id="whatsapp-alert-consent" class="mt-0.5 rounded text-terracotta-500" />
           <span>Autorizo o Portal BR-367 a me enviar avisos neste WhatsApp. Posso desligar quando quiser tocando no sino.</span>
         </label>
       </div>
@@ -4001,7 +4001,7 @@
       <p class="text-charcoal-800/80 leading-relaxed">Pague com Pix ou cartão pela InfinitePay. Depois de pagar, envie o comprovante no WhatsApp do Portal para liberar seu serviço. A confirmação automática ainda está sendo preparada — por enquanto, quem libera é a administração depois de conferir o comprovante.</p>
       <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 space-y-2">
         <label class="font-bold block">O que você vai pagar</label>
-        <select id="mp-test-mode" class="w-full px-3 py-2 bg-white border border-sand-300 rounded-xl font-bold">
+        <select autocomplete="off" id="mp-test-mode" class="w-full px-3 py-2 bg-white border border-sand-300 rounded-xl font-bold">
           <option value="avulso">Anúncio Avulso</option>
           <option value="plano">Plano Comercial / Pacote Anual</option>
           <option value="creditos">Pacote de Créditos</option>
@@ -4023,54 +4023,54 @@
         </div>
         <button type="button" onclick="closeModal('publish-modal')" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <form id="universal-publish-form" onsubmit="handleUniversalPublish(event)" class="p-5 sm:p-6 space-y-3 text-xs max-h-[82vh] overflow-y-auto">
+      <form autocomplete="off" id="universal-publish-form" onsubmit="handleUniversalPublish(event)" class="p-5 sm:p-6 space-y-3 text-xs max-h-[82vh] overflow-y-auto">
         <p class="rounded-2xl border border-emerald-600/40 bg-emerald-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800"><span class="portal-pago-selo">Grátis</span> Anúncio de produto e vaga de emprego são grátis, valem 30 dias e a renovação é grátis. Crédito é só pra evento.</p>
-        <input type="hidden" id="pub-type" value="anuncio" />
-        <input type="hidden" id="pub-edit-id" value="" />
+        <input autocomplete="off" type="hidden" id="pub-type" value="anuncio" />
+        <input autocomplete="off" type="hidden" id="pub-edit-id" value="" />
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="font-bold text-charcoal-800 block mb-1">Cidade *</label>
-            <select id="pub-city" required class="city-dropdown-target w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select>
+            <select autocomplete="off" id="pub-city" required class="city-dropdown-target w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select>
           </div>
           <div id="pub-category-wrapper">
             <label class="font-bold text-charcoal-800 block mb-1">Categoria *</label>
-            <select id="pub-category" onchange="renderPubSpecificFields();renderQuickSellingSuggestions()" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></select>
+            <select autocomplete="off" id="pub-category" onchange="renderPubSpecificFields();renderQuickSellingSuggestions()" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></select>
           </div>
         </div>
 
         <div id="pub-reach-box" class="space-y-2 rounded-2xl bg-sand-50 border border-sand-200 p-3">
           <p class="font-bold text-charcoal-800">Origem e alcance</p>
           <p id="pub-reach-origin" class="text-[11px] text-charcoal-800/75"></p>
-          <label class="flex items-start gap-2 cursor-pointer"><input type="radio" name="pub-reach" value="autorizado" class="mt-0.5" /><span>Autorizo aparecer nas cidades selecionadas onde atendo, sem anúncio duplicado.</span></label>
-          <label class="flex items-start gap-2 cursor-pointer"><input type="radio" name="pub-reach" value="origem" checked class="mt-0.5" /><span>Mostrar só na minha cidade de origem.</span></label>
+          <label class="flex items-start gap-2 cursor-pointer"><input autocomplete="off" type="radio" name="pub-reach" value="autorizado" class="mt-0.5" /><span>Autorizo aparecer nas cidades selecionadas onde atendo, sem anúncio duplicado.</span></label>
+          <label class="flex items-start gap-2 cursor-pointer"><input autocomplete="off" type="radio" name="pub-reach" value="origem" checked class="mt-0.5" /><span>Mostrar só na minha cidade de origem.</span></label>
           <label id="pub-service-cities-label" class="font-bold text-charcoal-800 block">Cidades onde atende (empresa/comércio: pode marcar 2 ou mais)</label>
-          <select id="pub-service-cities" multiple size="4" class="city-dropdown-target w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold"></select>
+          <select autocomplete="off" id="pub-service-cities" multiple size="4" class="city-dropdown-target w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold"></select>
           <p class="text-[11px] text-charcoal-800/70">Pessoa comum publica só na cidade selecionada. Você quer publicar em outra cidade? Entre na cidade desejada para anunciar.</p>
         </div>
 
         <div>
           <label for="pub-whatsapp" id="pub-whatsapp-label" class="font-bold text-charcoal-800 block mb-1">Seu WhatsApp para pedidos *</label>
-          <input type="tel" id="pub-whatsapp" required placeholder="(38) 99999-9999" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+          <input data-lpignore="true" data-1p-ignore="" data-form-type="other" inputmode="tel" autocomplete="off" type="tel" id="pub-whatsapp" required placeholder="(38) 99999-9999" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
           <p class="text-[11px] text-charcoal-800/70 mt-1">É para esse número que o cliente chama ao clicar em Fazer pedido. Não aparece escrito no anúncio.</p>
         </div>
 
         <div>
           <label for="pub-title" id="pub-title-label" class="font-bold text-charcoal-800 block mb-1">O que você está vendendo / anunciando? (Título) *</label>
-          <input type="text" id="pub-title" required placeholder="Ex: Moto Honda CG 160, Casa com 3 quartos, Celular Samsung..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+          <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="pub-title" required placeholder="Ex: Moto Honda CG 160, Casa com 3 quartos, Celular Samsung..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
           <div id="modal-selling-suggestions" class="flex flex-wrap gap-1.5 mt-1.5"></div>
         </div>
 
         <div>
           <label id="pub-description-label" class="font-bold text-charcoal-800 block mb-1">Descrição Completa *</label>
-          <textarea id="pub-description" required rows="3" placeholder="Detalhes completos..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></textarea>
+          <textarea data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" id="pub-description" required rows="3" placeholder="Detalhes completos..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></textarea>
         </div>
 
         <div id="pub-ad-fields" class="space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Opção de Preço</label>
-              <select id="pub-price-mode" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl">
+              <select autocomplete="off" id="pub-price-mode" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl">
                 <option value="Preço fixo">Preço fixo</option>
                 <option value="Aceita negociação">Aceita negociação</option>
                 <option value="A combinar">A combinar</option>
@@ -4078,11 +4078,11 @@
             </div>
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Preço (R$)</label>
-              <input type="number" step="0.01" id="pub-price" placeholder="0,00" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" step="0.01" id="pub-price" placeholder="0,00" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
             </div>
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Estado de Conservação</label>
-              <select id="pub-condition" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl">
+              <select autocomplete="off" id="pub-condition" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl">
                 <option value="Não aplicável">Não aplicável</option>
                 <option value="Novo">Novo</option>
                 <option value="Seminovo">Seminovo</option>
@@ -4096,11 +4096,11 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Outro detalhe (opcional)</label>
-              <input type="text" id="pub-specific-info" placeholder="Ex: aceito troca, entrego no centro..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="pub-specific-info" placeholder="Ex: aceito troca, entrego no centro..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
             </div>
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Prazo de Permanência</label>
-              <select id="pub-duration" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold">
+              <select autocomplete="off" id="pub-duration" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold">
                 <option value="30" selected>30 dias (grátis, renovação grátis)</option>
               </select>
             </div>
@@ -4110,34 +4110,34 @@
         <div id="pub-place-fields" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div>
             <label id="pub-address-label" class="font-bold text-charcoal-800 block mb-1">Endereço / Local</label>
-            <input type="text" id="pub-address" placeholder="Rua, Bairro ou Praça" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="pub-address" placeholder="Rua, Bairro ou Praça" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
           </div>
           <div id="pub-open-time-wrap">
             <label id="pub-open-time-label" class="font-bold text-charcoal-800 block mb-1">Abre às / Data</label>
-            <input type="text" id="pub-open-time" placeholder="Ex: 18:00 ou 20/01/2027" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="pub-open-time" placeholder="Ex: 18:00 ou 20/01/2027" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
           </div>
           <div id="pub-close-time-wrap">
             <label id="pub-close-time-label" class="font-bold text-charcoal-800 block mb-1">Fecha às / Status</label>
-            <input type="text" id="pub-close-time" placeholder="Ex: 23:30 ou Anunciado" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="pub-close-time" placeholder="Ex: 23:30 ou Anunciado" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label id="pub-photos-label" class="font-bold text-charcoal-800 block mb-1">Fotos da Galeria (até 4 imagens)</label>
-            <input type="file" id="pub-photos" accept="image/*" multiple class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" /><p class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900">🚫 Proibido foto de rosto/selfie na postagem. Aqui só foto do produto, do serviço ou do negócio. Foto da pessoa é só no perfil.</p>
+            <input autocomplete="off" type="file" id="pub-photos" accept="image/*" multiple class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" /><p class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900">🚫 Proibido foto de rosto/selfie na postagem. Aqui só foto do produto, do serviço ou do negócio. Foto da pessoa é só no perfil.</p>
           </div>
           <div id="pub-photo-credit-wrapper" class="hidden sm:col-span-2">
             <label for="pub-photo-credit" class="font-bold text-charcoal-800 block mb-1">Crédito da foto do evento (quem tirou / fonte) *</label>
-            <input type="text" id="pub-photo-credit" placeholder="Ex: Foto de Maria Silva, autorizada pela organização" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="pub-photo-credit" placeholder="Ex: Foto de Maria Silva, autorizada pela organização" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
             <label class="flex items-start gap-2 mt-2 font-semibold text-charcoal-800 cursor-pointer">
-              <input type="checkbox" id="pub-photo-authorized" class="mt-0.5" />
+              <input autocomplete="off" type="checkbox" id="pub-photo-authorized" class="mt-0.5" />
               <span>Confirmo que a foto é minha ou autorizada para publicar no Portal. <!-- TOPO-SEGUIDORES-STORIES-16-12 --></span>
             </label>
           </div>
           <div>
             <label class="font-bold text-charcoal-800 block mb-1">Vídeo (URL)</label>
-            <input type="url" id="pub-video-url" placeholder="https://..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="url" id="pub-video-url" placeholder="https://..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
           </div>
         </div>
 
@@ -4149,82 +4149,82 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label for="ev-category" class="font-bold text-charcoal-800 block mb-1">Categoria do evento *</label>
-              <select id="ev-category" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
+              <select autocomplete="off" id="ev-category" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
                 <option value="">Escolha a categoria</option><option value="Festas e shows">Festas e shows</option><option value="Eventos religiosos">Eventos religiosos</option><option value="Eventos culturais">Eventos culturais</option><option value="Esportes e campeonatos">Esportes e campeonatos</option><option value="Cavalgadas e encontros rurais">Cavalgadas e encontros rurais</option><option value="Feiras e exposições">Feiras e exposições</option><option value="Festivais">Festivais</option><option value="Eventos gastronômicos">Eventos gastronômicos</option><option value="Cursos e palestras">Cursos e palestras</option><option value="Eventos escolares">Eventos escolares</option><option value="Eventos beneficentes">Eventos beneficentes</option><option value="Eventos públicos">Eventos públicos</option><option value="Eventos particulares">Eventos particulares</option><option value="Outros">Outros</option>
               </select>
             </div>
             <div>
               <label for="ev-neighborhood" class="font-bold text-charcoal-800 block mb-1">Bairro ou comunidade *</label>
-              <input type="text" id="ev-neighborhood" placeholder="Ex: Centro, Pau D'Óleo..." class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="ev-neighborhood" placeholder="Ex: Centro, Pau D'Óleo..." class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
             </div>
           </div>
           <p class="portal-ev-head">2. Data e horário</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div><label for="ev-start-date" class="font-bold text-charcoal-800 block mb-1">Data de início *</label>
-              <input type="date" id="ev-start-date" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
+              <input autocomplete="off" type="date" id="ev-start-date" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
             <div><label for="ev-start-time" class="font-bold text-charcoal-800 block mb-1">Horário de início *</label>
-              <input type="time" id="ev-start-time" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
+              <input autocomplete="off" type="time" id="ev-start-time" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
           </div>
           <div><span class="font-bold text-charcoal-800 block mb-1">Acontece em mais de um dia? *</span>
-            <label class="inline-flex items-center gap-1.5 mr-4"><input type="radio" name="ev-multi" value="sim" onchange="portalEventFormSync()" /> Sim</label>
-            <label class="inline-flex items-center gap-1.5"><input type="radio" name="ev-multi" value="nao" checked onchange="portalEventFormSync()" /> Não</label></div>
+            <label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="ev-multi" value="sim" onchange="portalEventFormSync()" /> Sim</label>
+            <label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="radio" name="ev-multi" value="nao" checked onchange="portalEventFormSync()" /> Não</label></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div id="ev-end-date-wrap" class="hidden"><label for="ev-end-date" class="font-bold text-charcoal-800 block mb-1">Data de encerramento *</label>
-              <input type="date" id="ev-end-date" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
+              <input autocomplete="off" type="date" id="ev-end-date" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
             <div><label for="ev-end-time" class="font-bold text-charcoal-800 block mb-1">Horário de encerramento *</label>
-              <input type="time" id="ev-end-time" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
+              <input autocomplete="off" type="time" id="ev-end-time" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
           </div>
           <p class="portal-ev-head">3. Entrada e participação</p>
           <div><span class="font-bold text-charcoal-800 block mb-1">Entrada *</span>
-            <label class="inline-flex items-center gap-1.5 mr-4"><input type="radio" name="ev-entry" value="gratuita" checked onchange="portalEventFormSync()" /> Entrada gratuita</label>
-            <label class="inline-flex items-center gap-1.5"><input type="radio" name="ev-entry" value="paga" onchange="portalEventFormSync()" /> Entrada paga</label></div>
+            <label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="ev-entry" value="gratuita" checked onchange="portalEventFormSync()" /> Entrada gratuita</label>
+            <label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="radio" name="ev-entry" value="paga" onchange="portalEventFormSync()" /> Entrada paga</label></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div id="ev-ticket-price-wrap" class="hidden"><label for="ev-ticket-price" class="font-bold text-charcoal-800 block mb-1">Valor do ingresso (R$) *</label>
-              <input type="number" step="0.01" min="0" id="ev-ticket-price" placeholder="0,00" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" step="0.01" min="0" id="ev-ticket-price" placeholder="0,00" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
             <div><label for="ev-age" class="font-bold text-charcoal-800 block mb-1">Classificação indicativa *</label>
-              <select id="ev-age" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
+              <select autocomplete="off" id="ev-age" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
                 <option value="Livre">Livre para todos</option><option value="10 anos">10 anos</option>
                 <option value="12 anos">12 anos</option><option value="14 anos">14 anos</option>
                 <option value="16 anos">16 anos</option><option value="18 anos">18 anos</option>
               </select></div>
           </div>
           <div><span class="font-bold text-charcoal-800 block mb-1">Precisa de inscrição? *</span>
-            <label class="inline-flex items-center gap-1.5 mr-4"><input type="radio" name="ev-registration" value="sim" /> Sim</label>
-            <label class="inline-flex items-center gap-1.5"><input type="radio" name="ev-registration" value="nao" checked /> Não</label></div>
+            <label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="ev-registration" value="sim" /> Sim</label>
+            <label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="radio" name="ev-registration" value="nao" checked /> Não</label></div>
           <div><label for="ev-ticket-link" class="font-bold text-charcoal-800 block mb-1">Link para comprar ingresso ou fazer inscrição</label>
-            <input type="url" id="ev-ticket-link" placeholder="https://..." class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
+            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="url" id="ev-ticket-link" placeholder="https://..." class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
           <p class="portal-ev-head">4. Responsável pelo evento</p>
           <p class="text-[11px] text-charcoal-800/75">O WhatsApp para contato é o campo acima. Ele só aparece no evento se você autorizar aqui embaixo.</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div><label for="ev-organizer" class="font-bold text-charcoal-800 block mb-1">Nome do organizador *</label>
-              <input type="text" id="ev-organizer" placeholder="Quem organiza o evento" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="ev-organizer" placeholder="Quem organiza o evento" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
             <div><label for="ev-org" class="font-bold text-charcoal-800 block mb-1">Empresa ou instituição (opcional)</label>
-              <input type="text" id="ev-org" placeholder="Ex: Prefeitura, associação, loja..." class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="ev-org" placeholder="Ex: Prefeitura, associação, loja..." class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
             <div><label for="ev-instagram" class="font-bold text-charcoal-800 block mb-1">Instagram (opcional)</label>
-              <input type="text" id="ev-instagram" placeholder="@doevento" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="ev-instagram" placeholder="@doevento" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" /></div>
           </div>
           <label class="flex items-start gap-2.5 cursor-pointer">
-            <input type="checkbox" id="ev-show-contact" class="mt-0.5 rounded text-terracotta-500" />
+            <input autocomplete="off" type="checkbox" id="ev-show-contact" class="mt-0.5 rounded text-terracotta-500" />
             <span class="text-[11px] text-charcoal-800 leading-snug">Autorizo mostrar meu WhatsApp e Instagram no evento, para o público chamar direto. Sem marcar, o contato não aparece.</span>
           </label>
           <p class="portal-ev-head">5. Divulgação</p>
           <div><span class="font-bold text-charcoal-800 block mb-1">Divulgar em outras cidades do Portal BR-367? *</span>
-            <label class="inline-flex items-center gap-1.5 mr-4"><input type="radio" name="ev-share-cities" value="sim" /> Sim</label>
-            <label class="inline-flex items-center gap-1.5"><input type="radio" name="ev-share-cities" value="nao" checked /> Não, só na minha cidade</label>
+            <label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="ev-share-cities" value="sim" /> Sim</label>
+            <label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="radio" name="ev-share-cities" value="nao" checked /> Não, só na minha cidade</label>
             <p class="text-[11px] text-charcoal-800/70 mt-1">Pessoa comum divulga só na sua cidade. Empresa/comércio marca as cidades onde atende, no quadro Origem e alcance acima.</p></div>
           <div><span class="font-bold text-charcoal-800 block mb-1">Autoriza compartilhar nas redes sociais do Portal? *</span>
-            <label class="inline-flex items-center gap-1.5 mr-4"><input type="radio" name="ev-share-social" value="sim" /> Sim</label>
-            <label class="inline-flex items-center gap-1.5"><input type="radio" name="ev-share-social" value="nao" checked /> Não</label></div>
+            <label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="ev-share-social" value="sim" /> Sim</label>
+            <label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="radio" name="ev-share-social" value="nao" checked /> Não</label></div>
           <div><span class="font-bold text-charcoal-800 block mb-1">Quer aparecer nos Stories do Portal? *</span>
-            <label class="inline-flex items-center gap-1.5 mr-4"><input type="radio" name="ev-stories" value="sim" /> Sim</label>
-            <label class="inline-flex items-center gap-1.5"><input type="radio" name="ev-stories" value="nao" checked /> Não</label></div>
+            <label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="ev-stories" value="sim" /> Sim</label>
+            <label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="radio" name="ev-stories" value="nao" checked /> Não</label></div>
           <p class="portal-ev-head">6. Autorização</p>
           <label class="flex items-start gap-2.5 cursor-pointer">
-            <input type="checkbox" id="ev-confirm-truth" class="mt-0.5 rounded text-terracotta-500" />
+            <input autocomplete="off" type="checkbox" id="ev-confirm-truth" class="mt-0.5 rounded text-terracotta-500" />
             <span class="text-[11px] text-charcoal-800 leading-snug">Confirmo que as informações enviadas são verdadeiras. *</span>
           </label>
           <label class="flex items-start gap-2.5 cursor-pointer">
-            <input type="checkbox" id="ev-confirm-auth" class="mt-0.5 rounded text-terracotta-500" />
+            <input autocomplete="off" type="checkbox" id="ev-confirm-auth" class="mt-0.5 rounded text-terracotta-500" />
             <span class="text-[11px] text-charcoal-800 leading-snug">Autorizo a divulgação das informações e imagens enviadas. *</span>
           </label>
           <p class="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800">Seu evento fica em análise: a administração do Portal confere antes de ele aparecer na Agenda. Se o evento não for aceito, o crédito que você gastou volta pra você (estorno).</p>
@@ -4236,7 +4236,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Tipo de veículo *</label>
-              <select id="pub-vehicle-type" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
+              <select autocomplete="off" id="pub-vehicle-type" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl">
                 <option value="">Escolha</option>
                 <option value="Carro">Carro</option>
                 <option value="Moto">Moto</option>
@@ -4249,23 +4249,23 @@
             </div>
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Marca e modelo *</label>
-              <input type="text" id="pub-vehicle-model" placeholder="Ex: Fiat Uno, Honda CG 160..." class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="pub-vehicle-model" placeholder="Ex: Fiat Uno, Honda CG 160..." class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
             </div>
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Placa *</label>
-              <input type="text" id="pub-vehicle-plate" placeholder="Ex: ABC-1234" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="pub-vehicle-plate" placeholder="Ex: ABC-1234" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
               <p class="text-[10px] text-charcoal-800/70 mt-1">A placa fica guardada no cadastro e não aparece completa no cartão público.</p>
             </div>
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Quantidade de passageiros (quando aplicável)</label>
-              <input type="number" id="pub-passengers" min="0" placeholder="Ex: 4" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" id="pub-passengers" min="0" placeholder="Ex: 4" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
             </div>
           </div>
           <p class="text-[11px] text-charcoal-800/80">📷 A foto do veículo é opcional e entra no campo <strong>Fotos</strong>, logo abaixo.</p>
           <div>
             <span class="font-bold text-charcoal-800 block mb-1">Possui CNH? *</span>
-            <label class="inline-flex items-center gap-1.5 mr-4"><input type="radio" name="pub-has-cnh" value="Sim" /> Sim</label>
-            <label class="inline-flex items-center gap-1.5"><input type="radio" name="pub-has-cnh" value="Não" /> Não</label>
+            <label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="pub-has-cnh" value="Sim" /> Sim</label>
+            <label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="radio" name="pub-has-cnh" value="Não" /> Não</label>
           </div>
           <div>
             <span id="pub-service-types-label" class="font-bold text-charcoal-800 block mb-1">Tipo de transporte (pode marcar mais de um) *</span>
@@ -4273,40 +4273,40 @@
           </div>
           <div class="space-y-2.5">
             <p class="font-extrabold text-charcoal-900">Área de atendimento</p>
-            <input type="text" id="pub-area-cities" placeholder="Cidades atendidas" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
-            <input type="text" id="pub-area-neighborhoods" placeholder="Bairros atendidos" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
-            <input type="text" id="pub-area-communities" placeholder="Comunidades rurais atendidas" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="pub-area-cities" placeholder="Cidades atendidas" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="pub-area-neighborhoods" placeholder="Bairros atendidos" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="pub-area-communities" placeholder="Comunidades rurais atendidas" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
           </div>
           <div class="space-y-2.5">
             <p class="font-extrabold text-charcoal-900">Disponibilidade</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <input type="text" id="pub-avail-days" placeholder="Dias (ex: segunda a sábado)" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
-              <input type="text" id="pub-avail-hours" placeholder="Horários (ex: 6h às 22h)" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="pub-avail-days" placeholder="Dias (ex: segunda a sábado)" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="pub-avail-hours" placeholder="Horários (ex: 6h às 22h)" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
             </div>
             <div>
               <span class="font-bold text-charcoal-800 block mb-1">Atende viagens para outras cidades?</span>
-              <label class="inline-flex items-center gap-1.5 mr-4"><input type="radio" name="pub-other-cities" value="Sim" /> Sim</label>
-              <label class="inline-flex items-center gap-1.5"><input type="radio" name="pub-other-cities" value="Não" /> Não</label>
+              <label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="pub-other-cities" value="Sim" /> Sim</label>
+              <label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="radio" name="pub-other-cities" value="Não" /> Não</label>
             </div>
           </div>
           <div>
             <label class="font-bold text-charcoal-800 block mb-1">Endereço ou base de atendimento (opcional, para o botão de rota)</label>
-            <input type="text" id="pub-provider-address" placeholder="Ex: Rua das Flores, 123, Centro" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
+            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="pub-provider-address" placeholder="Ex: Rua das Flores, 123, Centro" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
           </div>
           <div>
             <label class="font-bold text-charcoal-800 block mb-1">Observações</label>
-            <textarea id="pub-observations" rows="2" placeholder="Informações adicionais..." class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl"></textarea>
+            <textarea data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" id="pub-observations" rows="2" placeholder="Informações adicionais..." class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl"></textarea>
           </div>
           <label class="flex items-start gap-2.5 cursor-pointer">
-            <input type="checkbox" id="pub-show-phone" class="mt-0.5 rounded text-terracotta-500" />
+            <input autocomplete="off" type="checkbox" id="pub-show-phone" class="mt-0.5 rounded text-terracotta-500" />
             <span class="text-[11px] text-charcoal-800 leading-snug">Autorizo mostrar meu telefone/WhatsApp no cartão público, para o cliente ligar ou chamar direto. Sem marcar, o contato continua protegido pelo botão do Portal.</span>
           </label>
           <label class="flex items-start gap-2.5 cursor-pointer">
-            <input type="checkbox" id="pub-accept-terms" class="mt-0.5 rounded text-terracotta-500" />
+            <input autocomplete="off" type="checkbox" id="pub-accept-terms" class="mt-0.5 rounded text-terracotta-500" />
             <span class="text-[11px] text-charcoal-800 leading-snug">Aceito os <strong>Termos de Uso</strong> do PORTAL BR-367. *</span>
           </label>
           <label class="flex items-start gap-2.5 cursor-pointer">
-            <input type="checkbox" id="pub-accept-privacy" class="mt-0.5 rounded text-terracotta-500" />
+            <input autocomplete="off" type="checkbox" id="pub-accept-privacy" class="mt-0.5 rounded text-terracotta-500" />
             <span class="text-[11px] text-charcoal-800 leading-snug">Aceito a <strong>Política de Privacidade</strong> do PORTAL BR-367. *</span>
           </label>
         </div>
@@ -4364,7 +4364,7 @@
         <button type="button" onclick="sendVoluntaryContribution(50)" class="py-2.5 rounded-xl bg-sand-100 hover:bg-terracotta-500 hover:text-white border border-sand-300 transition">R$ 50</button>
       </div>
       <div class="flex gap-2">
-        <input type="number" id="custom-tip-value" min="1" placeholder="Outro valor (R$)" class="flex-1 px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl text-xs" />
+        <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" id="custom-tip-value" min="1" placeholder="Outro valor (R$)" class="flex-1 px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl text-xs" />
         <button type="button" onclick="sendVoluntaryContribution(Number(document.getElementById('custom-tip-value').value || 0))" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">
           Contribuir
         </button>
@@ -4382,23 +4382,23 @@
         <h3 class="font-display font-bold text-base">Publicar Novo Story</h3>
         <button type="button" onclick="closeModal('create-story-modal')"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <form onsubmit="handleCreateStory(event)" class="p-5 space-y-3 text-xs">
+      <form autocomplete="off" onsubmit="handleCreateStory(event)" class="p-5 space-y-3 text-xs">
         <p class="rounded-2xl border border-emerald-600/40 bg-emerald-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800"><span class="portal-pago-selo">Grátis</span> Postar story é grátis. Crédito é só pra evento.</p>
         <div>
           <label class="font-bold text-charcoal-800 block mb-1">Foto ou Vídeo da Galeria *</label>
-          <input type="file" id="story-media-file" accept="image/*,video/*" required class="w-full bg-sand-50 border border-sand-300 rounded-xl p-2" /><p class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900">🚫 Proibido foto de rosto/selfie na postagem. Aqui só foto do produto, do serviço ou do negócio. Foto da pessoa é só no perfil.</p>
+          <input autocomplete="off" type="file" id="story-media-file" accept="image/*,video/*" required class="w-full bg-sand-50 border border-sand-300 rounded-xl p-2" /><p class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900">🚫 Proibido foto de rosto/selfie na postagem. Aqui só foto do produto, do serviço ou do negócio. Foto da pessoa é só no perfil.</p>
         </div>
         <div>
           <label class="font-bold text-charcoal-800 block mb-1">Legenda *</label>
-          <input type="text" id="story-caption" required maxlength="120" placeholder="Novidade, oferta, agenda..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+          <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="story-caption" required maxlength="120" placeholder="Novidade, oferta, agenda..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
         </div>
         <div>
           <label class="font-bold text-charcoal-800 block mb-1">Cidade</label>
-          <select id="story-city" class="city-dropdown-target w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select>
+          <select autocomplete="off" id="story-city" class="city-dropdown-target w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select>
         </div>
         <div>
           <label class="font-bold text-charcoal-800 block mb-1">Seu WhatsApp para pedidos *</label>
-          <input type="tel" id="story-whatsapp" required placeholder="(38) 99999-9999" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+          <input data-lpignore="true" data-1p-ignore="" data-form-type="other" inputmode="tel" autocomplete="off" type="tel" id="story-whatsapp" required placeholder="(38) 99999-9999" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
           <p class="text-[11px] text-charcoal-800/70 mt-1">É para esse número que o cliente chama ao clicar em Fazer pedido no seu story.</p>
         </div>
         <button type="submit" class="w-full py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold">
@@ -4486,11 +4486,11 @@
       <form onsubmit="handleAdminLogin(event)" class="space-y-3 text-xs">
         <div>
           <label class="font-bold text-charcoal-800 block mb-1">E-mail da Administradora *</label>
-          <input type="email" id="admin-email-input" required value="Senaadellia0@gmail.com" class="w-full px-3.5 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold" />
+          <input autocomplete="username" type="email" id="admin-email-input" required value="Senaadellia0@gmail.com" class="w-full px-3.5 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold" />
         </div>
         <div>
           <label class="font-bold text-charcoal-800 block mb-1">Senha *</label>
-          <input type="password" id="admin-pass-input" required placeholder="Digite sua senha" class="w-full px-3.5 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+          <input autocomplete="current-password" type="password" id="admin-pass-input" required placeholder="Digite sua senha" class="w-full px-3.5 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
         </div>
         <button type="submit" class="w-full py-3 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white font-bold transition">
           Entrar no Controle Central
@@ -4532,12 +4532,12 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs bg-charcoal-800/80 p-2.5 rounded-2xl">
           <div>
-            <select id="admin-global-city-filter" onchange="renderAdminCentralModule()" class="w-full px-3 py-2 rounded-xl bg-charcoal-900 border border-white/15 text-white font-semibold">
+            <select autocomplete="off" id="admin-global-city-filter" onchange="renderAdminCentralModule()" class="w-full px-3 py-2 rounded-xl bg-charcoal-900 border border-white/15 text-white font-semibold">
               <option value="ALL">Todas as 55 Cidades</option>
             </select>
           </div>
           <div>
-            <select id="admin-global-role-filter" onchange="renderAdminCentralModule()" class="w-full px-3 py-2 rounded-xl bg-charcoal-900 border border-white/15 text-white font-semibold">
+            <select autocomplete="off" id="admin-global-role-filter" onchange="renderAdminCentralModule()" class="w-full px-3 py-2 rounded-xl bg-charcoal-900 border border-white/15 text-white font-semibold">
               <option value="ALL">Todos os Tipos de Participantes</option>
               <option value="usuario_comum">Usuário comum / comprador</option>
               <option value="vendedor_pf">Vendedor pessoa física</option>
@@ -4550,7 +4550,7 @@
             </select>
           </div>
           <div>
-            <select id="admin-global-status-filter" onchange="renderAdminCentralModule()" class="w-full px-3 py-2 rounded-xl bg-charcoal-900 border border-white/15 text-white font-semibold">
+            <select autocomplete="off" id="admin-global-status-filter" onchange="renderAdminCentralModule()" class="w-full px-3 py-2 rounded-xl bg-charcoal-900 border border-white/15 text-white font-semibold">
               <option value="ALL">Todos os Status</option>
               <option value="ativo">Ativo / Aprovado / Resolvido</option>
               <option value="pendente">Pendente / Em andamento</option>
@@ -5605,7 +5605,7 @@ function renderCityMonumentCard() {
               <button type="button" onclick="copyTextToClipboard(location.origin + location.pathname + '?cidade=' + encodeURIComponent(state.selectedCity), 'Link de ' + state.selectedCity)" class="px-3.5 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300 text-charcoal-900 text-xs font-bold transition">\u{1F517} Link desta cidade</button>
               <label class="px-3.5 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300 text-charcoal-900 text-xs font-bold cursor-pointer transition">
                 <i class="fa-solid fa-camera mr-1.5 text-terracotta-500"></i>Enviar Foto do Monumento
-                <input type="file" accept="image/*" onchange="handleResidentMonumentUpload(event)" class="hidden" />
+                <input autocomplete="off" type="file" accept="image/*" onchange="handleResidentMonumentUpload(event)" class="hidden" />
               </label>
             </div>
           </div>
@@ -6692,7 +6692,7 @@ function renderEventsSection() {
               ${ev.descricao ? `<p class="text-xs text-charcoal-800/85">${escapeHTML(ev.descricao)}</p>` : ""}
               ${ev.tema ? `<p class="text-xs text-charcoal-800/85"><strong>Tema:</strong> “${escapeHTML(ev.tema)}”</p>` : ""}
               ${ev.destaques && ev.destaques.length ? `<p class="text-[11px] font-extrabold uppercase text-terracotta-700 pt-1">Destaques da programação</p><ul class="text-xs text-charcoal-800/85 space-y-1 list-disc pl-4">${ev.destaques.map((d) => `<li>${escapeHTML(d)}</li>`).join("")}</ul>` : ""}
-              ${state.isAdmin ? `<label class="inline-flex px-3 py-1.5 rounded-lg bg-sand-100 border border-sand-300 text-[11px] font-bold cursor-pointer">\u{1F4F7} ${foto ? "Trocar" : "Enviar"} foto autorizada<input type="file" accept="image/*" class="hidden" onchange="uploadTraditionalEventPhoto('${escapeHTML(ev.title)}', this)" /></label>${up.url ? `<button type="button" onclick="removeTraditionalEventPhoto('${escapeHTML(ev.title)}')" class="ml-1.5 px-3 py-1.5 rounded-lg bg-red-600 text-white text-[11px] font-bold">Remover foto</button>` : ""}` : ""}
+              ${state.isAdmin ? `<label class="inline-flex px-3 py-1.5 rounded-lg bg-sand-100 border border-sand-300 text-[11px] font-bold cursor-pointer">\u{1F4F7} ${foto ? "Trocar" : "Enviar"} foto autorizada<input autocomplete="off" type="file" accept="image/*" class="hidden" onchange="uploadTraditionalEventPhoto('${escapeHTML(ev.title)}', this)" /></label>${up.url ? `<button type="button" onclick="removeTraditionalEventPhoto('${escapeHTML(ev.title)}')" class="ml-1.5 px-3 py-1.5 rounded-lg bg-red-600 text-white text-[11px] font-bold">Remover foto</button>` : ""}` : ""}
             </div>
           </div>`;
     }).join("");
@@ -6757,7 +6757,7 @@ function renderEventsSection() {
               ${ev.ticketLink ? `<a href="${escapeHTML(ev.ticketLink)}" target="_blank" rel="noopener" class="portal-event-btn px-3 py-2 rounded-lg bg-charcoal-900 text-white text-[11px] font-bold">${ev.needsRegistration ? "Fazer inscrição" : "Comprar ingresso"}</a>` : ""}
             </div>
             ${ev.authorName ? `<p class="text-[11px] text-charcoal-800/60">${escapeHTML(ev.authorName)} • ${escapeHTML(window.portalReachLabel(ev))}</p>` : ""}
-            ${state.isAdmin || ((_b = state.currentParticipant) == null ? void 0 : _b.isCEO) || state.currentParticipant && ev.authorId === state.currentParticipant.id ? `<label class="inline-flex px-3 py-1.5 rounded-lg bg-sand-100 border border-sand-300 text-[11px] font-bold cursor-pointer">\u{1F4F7} ${((_c = ev.photos) == null ? void 0 : _c[0]) ? "Trocar" : "Enviar"} foto do evento<input type="file" accept="image/*" class="hidden" onchange="updateEventPhoto('${ev.id}', this)" /></label> <button type="button" onclick="deleteMyEvent('${ev.id}')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-[11px] font-bold">\u{1F5D1}\uFE0F Apagar evento</button>` : ""}
+            ${state.isAdmin || ((_b = state.currentParticipant) == null ? void 0 : _b.isCEO) || state.currentParticipant && ev.authorId === state.currentParticipant.id ? `<label class="inline-flex px-3 py-1.5 rounded-lg bg-sand-100 border border-sand-300 text-[11px] font-bold cursor-pointer">\u{1F4F7} ${((_c = ev.photos) == null ? void 0 : _c[0]) ? "Trocar" : "Enviar"} foto do evento<input autocomplete="off" type="file" accept="image/*" class="hidden" onchange="updateEventPhoto('${ev.id}', this)" /></label> <button type="button" onclick="deleteMyEvent('${ev.id}')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-[11px] font-bold">\u{1F5D1}\uFE0F Apagar evento</button>` : ""}
           </div>
         </div>
       `;
@@ -7245,7 +7245,7 @@ window.renderPubSpecificFields = function(values) {
   const cat = ((_a = document.getElementById("pub-category")) == null ? void 0 : _a.value) || "";
   const fields = CATEGORY_SPECIFIC_FIELDS[cat] || ["Bairro/local de retirada"];
   box.innerHTML = fields.map(
-    (label) => `<div><label class="font-bold text-charcoal-800 block mb-1">${escapeHTML(label)}</label><input type="text" data-specific-label="${escapeHTML(label)}" value="${escapeHTML(values && values[label] || "")}" placeholder="${escapeHTML(label)}" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>`
+    (label) => `<div><label class="font-bold text-charcoal-800 block mb-1">${escapeHTML(label)}</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" data-specific-label="${escapeHTML(label)}" value="${escapeHTML(values && values[label] || "")}" placeholder="${escapeHTML(label)}" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>`
   ).join("");
 };
 function collectPubSpecificFields() {
@@ -7447,8 +7447,8 @@ function renderAdsSection() {
                   `;
     }).join("")}
                 </div>
-                <form onsubmit="submitAdComment(event, '${ad.id}')" class="flex gap-1.5">
-                  <input type="text" name="commentText" placeholder="Comentar (requer cadastro)..." class="flex-1 px-2.5 py-1.5 bg-white border border-sand-300 rounded-lg text-[11px]" />
+                <form autocomplete="off" onsubmit="submitAdComment(event, '${ad.id}')" class="flex gap-1.5">
+                  <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" name="commentText" placeholder="Comentar (requer cadastro)..." class="flex-1 px-2.5 py-1.5 bg-white border border-sand-300 rounded-lg text-[11px]" />
                   <button type="submit" class="px-2.5 py-1.5 rounded-lg bg-charcoal-900 text-white font-bold">Enviar</button>
                 </form>
               </div>
@@ -8373,7 +8373,7 @@ window.switchParticipantTab = function(tab) {
                   <button type="button" onclick="togglePauseMyAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-sand-300 font-bold">${ad.paused ? "Reativar" : "Pausar"}</button>
                   <button type="button" onclick="renewMyAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-terracotta-500 text-white font-bold">Renovar grátis (+30 dias)</button>
                   <button type="button" onclick="boostMyAdWithCredits('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-ochre-500/20 text-ochre-600 font-bold">Impulsionar gr\xE1tis</button>
-                  <select onchange="concludeMyAd('${ad.id}', this.value)" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">
+                  <select autocomplete="off" onchange="concludeMyAd('${ad.id}', this.value)" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">
                     <option value="">Concluir como...</option>
                     <option value="Vendido">Vendido</option>
                     <option value="Alugado">Alugado</option>
@@ -8435,22 +8435,22 @@ window.switchParticipantTab = function(tab) {
             <div class="flex flex-wrap items-center gap-2"><strong class="font-display text-base">${escapeHTML(p.commercialName || `${p.firstName} ${p.lastName}`)}</strong>${window.portalCreditXpBadgeHTML(p)}</div>
             ${window.portalXpScaleHTML(p)}
           </div>
-          <form onsubmit="saveParticipantProfileEdits(event)" class="space-y-3 max-w-2xl">
+          <form autocomplete="off" onsubmit="saveParticipantProfileEdits(event)" class="space-y-3 max-w-2xl">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div><label class="font-bold block mb-1">Nome Comercial</label><input type="text" id="edit-prof-comm" value="${escapeHTML(p.commercialName || "")}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
-              <div><label class="font-bold block mb-1">Categoria</label><select id="edit-prof-cat" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">${state.settings.categories.map((c) => `<option value="${escapeHTML(c)}" ${c === p.category ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}</select></div>
+              <div><label class="font-bold block mb-1">Nome Comercial</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="edit-prof-comm" value="${escapeHTML(p.commercialName || "")}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+              <div><label class="font-bold block mb-1">Categoria</label><select autocomplete="off" id="edit-prof-cat" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">${state.settings.categories.map((c) => `<option value="${escapeHTML(c)}" ${c === p.category ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}</select></div>
             </div>
-            <div><label class="font-bold block mb-1">Descri\xE7\xE3o</label><textarea id="edit-prof-bio" rows="3" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">${escapeHTML(p.bio || "")}</textarea></div>
+            <div><label class="font-bold block mb-1">Descri\xE7\xE3o</label><textarea data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" id="edit-prof-bio" rows="3" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">${escapeHTML(p.bio || "")}</textarea></div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div><label class="font-bold block mb-1">Foto de Perfil</label>
                 <div class="flex items-center gap-3 mb-2">${p.avatarUrl ? `<img loading="lazy" decoding="async" src="${escapeHTML(p.avatarUrl)}" alt="" class="w-16 h-16 rounded-full object-cover shrink-0 border border-sand-300" onerror="this.remove()" />` : ""}<span class="text-[11px] text-charcoal-800/75">${p.avatarUrl ? "Essa é sua foto atual. Escolha outra pra trocar." : "Sem foto ainda. Escolha uma foto sua ou da empresa."}</span></div>
-                <input type="file" id="edit-prof-avatar" accept="image/jpeg,image/png,image/webp" class="w-full bg-sand-50 border border-sand-300 rounded-xl p-2" />
-                ${p.avatarUrl ? `<label class="flex items-center gap-2 mt-2 cursor-pointer"><input type="checkbox" id="edit-prof-avatar-remove" /> <span class="text-xs font-bold text-red-800">Remover minha foto de perfil</span></label>` : ""}
+                <input autocomplete="off" type="file" id="edit-prof-avatar" accept="image/jpeg,image/png,image/webp" class="w-full bg-sand-50 border border-sand-300 rounded-xl p-2" />
+                ${p.avatarUrl ? `<label class="flex items-center gap-2 mt-2 cursor-pointer"><input autocomplete="off" type="checkbox" id="edit-prof-avatar-remove" /> <span class="text-xs font-bold text-red-800">Remover minha foto de perfil</span></label>` : ""}
               </div>
-              <div><label class="font-bold block mb-1">Foto de Capa</label><input type="file" id="edit-prof-cover" accept="image/*" class="w-full bg-sand-50 border border-sand-300 rounded-xl p-2" /></div>
+              <div><label class="font-bold block mb-1">Foto de Capa</label><input autocomplete="off" type="file" id="edit-prof-cover" accept="image/*" class="w-full bg-sand-50 border border-sand-300 rounded-xl p-2" /></div>
             </div>
             <label class="flex items-start gap-2.5 cursor-pointer">
-              <input type="checkbox" id="edit-prof-public-whatsapp" ${p.publicWhatsapp ? "checked" : ""} class="mt-0.5" />
+              <input autocomplete="off" type="checkbox" id="edit-prof-public-whatsapp" ${p.publicWhatsapp ? "checked" : ""} class="mt-0.5" />
               <span class="text-xs">Mostrar meu WhatsApp no perfil p\xFAblico da empresa (pra cliente chamar direto)</span>
             </label>
             <p class="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800"><span class="portal-pago-selo">Pago</span> Aparecer no guia de empresas \xE9 pago. Sem plano pago, seu perfil fica guardado e s\xF3 entra no guia depois do pagamento.</p>
@@ -8488,33 +8488,33 @@ window.switchParticipantTab = function(tab) {
         `;
   } else if (tab === "config") {
     body.innerHTML = `
-          <form onsubmit="saveParticipantAccountConfig(event)" class="space-y-4 max-w-xl">
+          <form autocomplete="off" onsubmit="saveParticipantAccountConfig(event)" class="space-y-4 max-w-xl">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div><label class="font-bold block mb-1">Nome</label><input type="text" id="cfg-first-name" value="${escapeHTML(p.firstName || "")}" required class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
-              <div><label class="font-bold block mb-1">Sobrenome</label><input type="text" id="cfg-last-name" value="${escapeHTML(p.lastName || "")}" required class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+              <div><label class="font-bold block mb-1">Nome</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="cfg-first-name" value="${escapeHTML(p.firstName || "")}" required class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+              <div><label class="font-bold block mb-1">Sobrenome</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="cfg-last-name" value="${escapeHTML(p.lastName || "")}" required class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             </div>
             ${(!p.username && window.portalIsCompanyAccount && window.portalIsCompanyAccount(p)) ? "" : `<div><label class="font-bold block mb-1">Nome de usuário (@)</label>
-              ${p.username ? `<input type="text" value="@${escapeHTML(p.username)}" disabled class="w-full px-3 py-2 bg-sand-100 border border-sand-300 rounded-xl font-bold" /><p class="text-[11px] text-charcoal-800/70 mt-1">Vinculado permanentemente à sua conta.</p>` : `<input type="text" id="cfg-username" placeholder="@seunome" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /><p class="text-[11px] text-charcoal-800/70 mt-1">Escolha seu @ exclusivo.</p>`}
+              ${p.username ? `<input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" value="@${escapeHTML(p.username)}" disabled class="w-full px-3 py-2 bg-sand-100 border border-sand-300 rounded-xl font-bold" /><p class="text-[11px] text-charcoal-800/70 mt-1">Vinculado permanentemente à sua conta.</p>` : `<input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="cfg-username" placeholder="@seunome" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /><p class="text-[11px] text-charcoal-800/70 mt-1">Escolha seu @ exclusivo.</p>`}
             </div>`} <!-- EMPRESA-SEM-ARROBA-19-12 -->
-            <div><label class="font-bold block mb-1">CPF (opcional, nunca público)</label><input type="text" id="cfg-cpf" inputmode="numeric" placeholder="${p.cpfHash ? "Já informado — deixe vazio pra manter" : "Só se quiser informar"}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
-            <div id="cfg-neighborhood-wrap"><label id="cfg-neighborhood-label" class="font-bold block mb-1">Bairro, comunidade ou distrito (opcional)</label><select id="cfg-neighborhood" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select><input type="text" id="cfg-neighborhood-other" maxlength="80" list="cfg-neighborhood-suggestions" value="${escapeHTML(p.neighborhood || "")}" placeholder="Escreva seu bairro, comunidade rural, distrito ou povoado" class="hidden w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /><datalist id="cfg-neighborhood-suggestions"></datalist><p id="cfg-neighborhood-help" class="text-[11px] text-charcoal-800/70 mt-1"></p></div>
-            <div><label class="font-bold block mb-1">Gênero</label><select id="cfg-gender" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl font-semibold"><option value="feminino" ${p.gender === "feminino" ? "selected" : ""}>Feminino</option><option value="masculino" ${p.gender === "masculino" ? "selected" : ""}>Masculino</option><option value="nao_dizer" ${p.gender !== "feminino" && p.gender !== "masculino" ? "selected" : ""}>Prefiro não dizer</option></select><p class="text-[11px] text-charcoal-800/70 mt-1">Não aparece publicamente.</p></div> <!-- GENERO-CADASTRO-19-12 -->
-            <div><label class="font-bold block mb-1">Endereço da empresa</label><input type="text" id="cfg-company-address" value="${escapeHTML(p.companyAddress || "")}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold block mb-1">CPF (opcional, nunca público)</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="cfg-cpf" inputmode="numeric" placeholder="${p.cpfHash ? "Já informado — deixe vazio pra manter" : "Só se quiser informar"}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div id="cfg-neighborhood-wrap"><label id="cfg-neighborhood-label" class="font-bold block mb-1">Bairro, comunidade ou distrito (opcional)</label><select autocomplete="off" id="cfg-neighborhood" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></select><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="cfg-neighborhood-other" maxlength="80" list="cfg-neighborhood-suggestions" value="${escapeHTML(p.neighborhood || "")}" placeholder="Escreva seu bairro, comunidade rural, distrito ou povoado" class="hidden w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /><datalist id="cfg-neighborhood-suggestions"></datalist><p id="cfg-neighborhood-help" class="text-[11px] text-charcoal-800/70 mt-1"></p></div>
+            <div><label class="font-bold block mb-1">Gênero</label><select autocomplete="off" id="cfg-gender" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl font-semibold"><option value="feminino" ${p.gender === "feminino" ? "selected" : ""}>Feminino</option><option value="masculino" ${p.gender === "masculino" ? "selected" : ""}>Masculino</option><option value="nao_dizer" ${p.gender !== "feminino" && p.gender !== "masculino" ? "selected" : ""}>Prefiro não dizer</option></select><p class="text-[11px] text-charcoal-800/70 mt-1">Não aparece publicamente.</p></div> <!-- GENERO-CADASTRO-19-12 -->
+            <div><label class="font-bold block mb-1">Endereço da empresa</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="cfg-company-address" value="${escapeHTML(p.companyAddress || "")}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             <div><label id="cfg-service-cities-label" class="font-bold block mb-1">Cidades onde atende</label>
-              <select id="cfg-service-cities" multiple size="4" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">${state.settings.cities.map((c) => `<option value="${escapeHTML(c)}" ${(p.serviceCities || []).includes(c) ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}</select>
+              <select autocomplete="off" id="cfg-service-cities" multiple size="4" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">${state.settings.cities.map((c) => `<option value="${escapeHTML(c)}" ${(p.serviceCities || []).includes(c) ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}</select>
               <p id="cfg-service-cities-help" class="text-[11px] text-charcoal-800/70 mt-1">Pessoa comum marca só uma cidade, a sua. Empresa/comércio pode marcar 2 ou mais cidades onde atende.</p>
             </div>
-            <label class="flex items-start gap-2.5 cursor-pointer"><input type="checkbox" id="cfg-reach-authorized" ${p.reachAuthorized ? "checked" : ""} class="mt-0.5" /><span>Autorizo minha empresa aparecer nas cidades selecionadas onde atendo, sem anúncio duplicado. Desmarcado: só na cidade de origem.</span></label>
-            <div><label class="font-bold block mb-1">WhatsApp</label><input type="tel" id="cfg-whatsapp" value="${escapeHTML(p.whatsapp)}" required class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
-            <div><label class="font-bold block mb-1">E-mail</label><input type="email" id="cfg-email" value="${escapeHTML(p.email || "")}" placeholder="seuemail@exemplo.com" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /><p class="text-[11px] text-charcoal-800/70 mt-1">Serve pra entrar na conta. Não aparece publicamente.</p></div> <!-- CADASTRO-EMAIL-19-12 -->
+            <label class="flex items-start gap-2.5 cursor-pointer"><input autocomplete="off" type="checkbox" id="cfg-reach-authorized" ${p.reachAuthorized ? "checked" : ""} class="mt-0.5" /><span>Autorizo minha empresa aparecer nas cidades selecionadas onde atendo, sem anúncio duplicado. Desmarcado: só na cidade de origem.</span></label>
+            <div><label class="font-bold block mb-1">WhatsApp</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" inputmode="tel" autocomplete="off" type="tel" id="cfg-whatsapp" value="${escapeHTML(p.whatsapp)}" required class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold block mb-1">E-mail</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="email" id="cfg-email" value="${escapeHTML(p.email || "")}" placeholder="seuemail@exemplo.com" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /><p class="text-[11px] text-charcoal-800/70 mt-1">Serve pra entrar na conta. Não aparece publicamente.</p></div> <!-- CADASTRO-EMAIL-19-12 -->
             <div>
               <label class="font-bold block mb-1">Cidade onde mora (origem) ${cityLock.locked ? `(Bloqueada por ${cityLock.daysLeft}d)` : ""}</label>
-              <select id="cfg-city" ${cityLock.locked ? "disabled" : ""} class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">
+              <select autocomplete="off" id="cfg-city" ${cityLock.locked ? "disabled" : ""} class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">
                 ${state.settings.cities.map((c) => `<option value="${escapeHTML(c)}" ${c === p.city ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}
               </select>
             </div>
             <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-sand-50 border border-sand-200 cursor-pointer">
-              <input type="checkbox" id="cfg-optin" ${p.whatsappOptIn ? "checked" : ""} class="mt-0.5" />
+              <input autocomplete="off" type="checkbox" id="cfg-optin" ${p.whatsappOptIn ? "checked" : ""} class="mt-0.5" />
               <span>Receber novidades e resumos di\xE1rios relevantes pelo WhatsApp do <strong>PORTAL BR-367</strong> (opcional).</span>
             </label>
             <button type="submit" class="px-5 py-2.5 rounded-xl bg-terracotta-500 text-white font-bold">Salvar Prefer\xEAncias</button>
@@ -8844,7 +8844,7 @@ window.openPublishModal = function(type = "anuncio") {
     document.getElementById("pub-service-types-label").textContent = (type === "mobilidade" ? "Tipo de transporte" : "Tipo de servi\xE7o de socorro") + " (pode marcar mais de um) *";
     const serviceOptions = type === "mobilidade" ? ["T\xE1xi", "Uber/Aplicativo", "Moto t\xE1xi"] : ["Mec\xE2nico", "Borracharia", "Guincho", "Chaveiro", "Eletricista de autos", "Socorro 24 horas"];
     document.getElementById("pub-service-types").innerHTML = serviceOptions.map(
-      (opt) => `<label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white border border-sand-300 font-bold cursor-pointer"><input type="checkbox" name="pub-service-type" value="${opt}" /> ${opt}</label>`
+      (opt) => `<label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white border border-sand-300 font-bold cursor-pointer"><input autocomplete="off" type="checkbox" name="pub-service-type" value="${opt}" /> ${opt}</label>`
     ).join("");
   }
   const pubCat = document.getElementById("pub-category");
@@ -9334,13 +9334,13 @@ function renderAwardSection() {
         `;
   } else if (state.activeAwardTab === "inscricoes") {
     box.innerHTML = `
-          <form onsubmit="submitAwardInscription(event)" class="max-w-xl space-y-3 text-xs">
+          <form autocomplete="off" onsubmit="submitAwardInscription(event)" class="max-w-xl space-y-3 text-xs">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <input type="text" id="aw-ins-name" required placeholder="Nome ou Empresa *" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
-              <select id="aw-ins-city" class="city-dropdown-target px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold">${state.settings.cities.map((c) => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("")}</select>
+              <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="aw-ins-name" required placeholder="Nome ou Empresa *" class="px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" />
+              <select autocomplete="off" id="aw-ins-city" class="city-dropdown-target px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold">${state.settings.cities.map((c) => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("")}</select>
             </div>
-            <select id="aw-ins-cat" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl">${aw.categories.map((c) => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("")}</select>
-            <textarea id="aw-ins-case" required rows="3" placeholder="Justificativa / hist\xF3rico..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></textarea>
+            <select autocomplete="off" id="aw-ins-cat" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl">${aw.categories.map((c) => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("")}</select>
+            <textarea data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" id="aw-ins-case" required rows="3" placeholder="Justificativa / hist\xF3rico..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></textarea>
             <button type="submit" class="px-5 py-2.5 rounded-xl bg-terracotta-500 text-white font-bold">Enviar Inscri\xE7\xE3o</button>
           </form>
         `;
@@ -9824,8 +9824,8 @@ function renderAdminCentralModule() {
     ws.innerHTML = `
           <h3 class="font-display font-extrabold text-lg">An\xFAncios (${_adsAdm.length} de ${state.ads.length})</h3><p class="text-[11px] font-bold text-red-800">Motivo de recusa: foto de rosto/selfie na postagem — só produto, serviço ou negócio. Foto da pessoa é só no perfil.</p>
           <div class="flex flex-wrap gap-2 my-3">
-            <input type="text" id="adm-ad-busca" value="${escapeHTML(window.__admAdQ || "")}" placeholder="Buscar por cidade, categoria, título ou anunciante" class="flex-1 min-w-[200px] px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs" />
-            <select id="adm-ad-sit" class="px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs font-bold">
+            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="adm-ad-busca" value="${escapeHTML(window.__admAdQ || "")}" placeholder="Buscar por cidade, categoria, título ou anunciante" class="flex-1 min-w-[200px] px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs" />
+            <select autocomplete="off" id="adm-ad-sit" class="px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs font-bold">
               ${[["todos", "Todos"], ["ativos", "Ativos"], ["vencidos", "Vencidos/encerrados"], ["pendentes", "Pendentes"], ["pagos", "Pagos"]].map(([v, l]) => `<option value="${v}"${_sit === v ? " selected" : ""}>${l}</option>`).join("")}
             </select>
             <button type="button" onclick="window.__admAdQ=document.getElementById('adm-ad-busca').value;window.__admAdSit=document.getElementById('adm-ad-sit').value;renderAdminCentralModule()" class="px-3.5 py-2 rounded-xl bg-terracotta-500 text-white text-xs font-bold">Buscar</button>
@@ -9858,11 +9858,11 @@ function renderAdminCentralModule() {
         `;
   } else if (mod === "planos") {
     ws.innerHTML = `
-          <form onsubmit="adminSavePricingConfig(event)" class="bg-white border border-sand-300 rounded-2xl p-4 space-y-3 max-w-2xl">
+          <form autocomplete="off" onsubmit="adminSavePricingConfig(event)" class="bg-white border border-sand-300 rounded-2xl p-4 space-y-3 max-w-2xl">
             <h3 class="font-display font-bold text-sm">Configurar Pacotes Anuais</h3>
             <div class="grid grid-cols-2 gap-3">
-              <div><label class="font-bold block mb-1">Pacote Anual 1 (R$) — pausado, fora da vitrine</label><input type="number" id="adm-pack-500" value="${state.settings.annualPack500.price}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
-              <div><label class="font-bold block mb-1">Pacote Anual 2 (R$)</label><input type="number" id="adm-pack-700" value="${state.settings.annualPack700.price}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+              <div><label class="font-bold block mb-1">Pacote Anual 1 (R$) — pausado, fora da vitrine</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" id="adm-pack-500" value="${state.settings.annualPack500.price}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+              <div><label class="font-bold block mb-1">Pacote Anual 2 (R$)</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" id="adm-pack-700" value="${state.settings.annualPack700.price}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             </div>
             <button type="submit" class="px-4 py-2 rounded-xl bg-terracotta-500 text-white font-bold">Salvar Tabela</button>
           </form>
@@ -9883,11 +9883,11 @@ function renderAdminCentralModule() {
   } else if (mod === "carteira_recarga") {
     const ccfg = window.portalCreditConfig();
     ws.innerHTML = `
-          <form onsubmit="adminSaveCreditConfig(event)" class="bg-white border border-sand-300 rounded-2xl p-4 space-y-3 max-w-2xl mb-4">
+          <form autocomplete="off" onsubmit="adminSaveCreditConfig(event)" class="bg-white border border-sand-300 rounded-2xl p-4 space-y-3 max-w-2xl mb-4">
             <h3 class="font-display font-bold text-sm">Créditos de boas-vindas e custo de postar</h3>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div><label class="font-bold block mb-1">Boas-vindas (conta nova)</label><input type="number" min="0" step="1" id="adm-welcome-credits" value="${Number(ccfg.welcomeCredits || 0)}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
-              ${[["anuncio","Anúncio"],["evento","Evento"],["gastronomia","Gastronomia"],["mobilidade","Mobilidade"],["socorro","Socorro"],["story","Story"],["quick","Venda rápida"],["boost","Impulsionar"]].map(([k,label]) => `<div><label class="font-bold block mb-1">${label}</label><input type="number" min="0" step="1" id="adm-cost-${k}" value="${Number(ccfg.publicationCreditCosts[k] || 0)}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>`).join("")}
+              <div><label class="font-bold block mb-1">Boas-vindas (conta nova)</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" min="0" step="1" id="adm-welcome-credits" value="${Number(ccfg.welcomeCredits || 0)}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+              ${[["anuncio","Anúncio"],["evento","Evento"],["gastronomia","Gastronomia"],["mobilidade","Mobilidade"],["socorro","Socorro"],["story","Story"],["quick","Venda rápida"],["boost","Impulsionar"]].map(([k,label]) => `<div><label class="font-bold block mb-1">${label}</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" min="0" step="1" id="adm-cost-${k}" value="${Number(ccfg.publicationCreditCosts[k] || 0)}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>`).join("")}
             </div>
             <p class="text-[11px] text-charcoal-800/70">Boas-vindas entram uma única vez na conta nova. Mudar aqui vale para as próximas contas e publicações.</p>
             <button type="submit" class="px-4 py-2 rounded-xl bg-terracotta-500 text-white font-bold">Salvar créditos</button>
@@ -9895,7 +9895,7 @@ function renderAdminCentralModule() {
           <div class="bg-white border border-sand-300 rounded-2xl p-4 space-y-3 max-w-xl">
             <h3 class="font-display font-bold text-sm">Recarga de Celular \u2014 Trava de Seguran\xE7a</h3>
             <label class="flex items-center gap-2 font-bold">
-              <input type="checkbox" id="adm-recharge-enabled" ${state.settings.rechargeConfig.enabled ? "checked" : ""} />
+              <input autocomplete="off" type="checkbox" id="adm-recharge-enabled" ${state.settings.rechargeConfig.enabled ? "checked" : ""} />
               <span>Habilitar recarga real (somente ap\xF3s integra\xE7\xE3o e testes com fornecedor real)</span>
             </label>
             <button type="button" onclick="adminSaveRechargeConfig()" class="px-4 py-2 rounded-xl bg-charcoal-900 text-white font-bold">Salvar Estado da Recarga</button>
@@ -9905,7 +9905,7 @@ function renderAdminCentralModule() {
     ws.innerHTML = `
           <div class="bg-white border border-sand-300 rounded-2xl p-4 space-y-3 max-w-2xl">
             <h3 class="font-display font-bold text-sm">Melhor do M\xEAs</h3>
-            <input type="text" id="adm-bm-ref" value="${escapeHTML(state.bestOfMonth.referenceMonth)}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" />
+            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="adm-bm-ref" value="${escapeHTML(state.bestOfMonth.referenceMonth)}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" />
             <button type="button" onclick="adminSaveBestOfMonthRef()" class="px-4 py-2 rounded-xl bg-terracotta-500 text-white font-bold">Atualizar M\xEAs de Refer\xEAncia</button>
           </div>
           <div class="mt-4">${window.portalXpScaleHTML(null)}</div>
@@ -9914,9 +9914,9 @@ function renderAdminCentralModule() {
     ws.innerHTML = `
           <div class="bg-white border border-sand-300 rounded-2xl p-4 space-y-3 max-w-2xl">
             <h3 class="font-display font-bold text-sm">Pr\xEAmio PORTAL BR-367 \u2014 Regulamento</h3>
-            <textarea id="adm-award-reg" rows="4" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">${escapeHTML(state.awardData.regulations)}</textarea>
+            <textarea data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" id="adm-award-reg" rows="4" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">${escapeHTML(state.awardData.regulations)}</textarea>
             <label class="flex items-start gap-2 font-bold cursor-pointer">
-              <input type="checkbox" id="adm-award-open" ${state.awardData.inscriptionsOpen ? "checked" : ""} class="mt-0.5" />
+              <input autocomplete="off" type="checkbox" id="adm-award-open" ${state.awardData.inscriptionsOpen ? "checked" : ""} class="mt-0.5" />
               <span>Abrir inscri\xE7\xF5es (s\xF3 marque depois que o regulamento final estiver publicado acima)</span>
             </label>
             <button type="button" onclick="adminSaveAwardReg()" class="px-4 py-2 rounded-xl bg-terracotta-500 text-white font-bold">Salvar Regulamento</button>
@@ -9930,13 +9930,13 @@ function renderAdminCentralModule() {
   } else if (mod === "institucional_legal") {
     const li = state.legalInfo;
     ws.innerHTML = `
-          <form onsubmit="adminSaveLegalInfo(event)" class="bg-white border border-sand-300 rounded-2xl p-4 space-y-3 max-w-2xl">
+          <form autocomplete="off" onsubmit="adminSaveLegalInfo(event)" class="bg-white border border-sand-300 rounded-2xl p-4 space-y-3 max-w-2xl">
             <h3 class="font-display font-bold text-sm">Dados Legais & Contratos (Marca: PORTAL BR-367)</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div><label class="font-bold block mb-1">Raz\xE3o social</label><input type="text" id="adm-leg-corp" value="${escapeHTML(li.corporateName)}" placeholder="Em aberto" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
-              <div><label class="font-bold block mb-1">CNPJ</label><input type="text" id="adm-leg-cnpj" value="${escapeHTML(li.cnpj)}" placeholder="Em aberto" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
-              <div><label class="font-bold block mb-1">Endere\xE7o</label><input type="text" id="adm-leg-addr" value="${escapeHTML(li.address)}" placeholder="Em aberto" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
-              <div><label class="font-bold block mb-1">Representante legal</label><input type="text" id="adm-leg-rep" value="${escapeHTML(li.legalRepresentative)}" placeholder="Em aberto" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+              <div><label class="font-bold block mb-1">Raz\xE3o social</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="adm-leg-corp" value="${escapeHTML(li.corporateName)}" placeholder="Em aberto" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+              <div><label class="font-bold block mb-1">CNPJ</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="adm-leg-cnpj" value="${escapeHTML(li.cnpj)}" placeholder="Em aberto" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+              <div><label class="font-bold block mb-1">Endere\xE7o</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="adm-leg-addr" value="${escapeHTML(li.address)}" placeholder="Em aberto" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+              <div><label class="font-bold block mb-1">Representante legal</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="adm-leg-rep" value="${escapeHTML(li.legalRepresentative)}" placeholder="Em aberto" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             </div>
             <button type="submit" class="px-4 py-2 rounded-xl bg-terracotta-500 text-white font-bold">Salvar Dados Legais</button>
           </form>
@@ -9945,7 +9945,7 @@ function renderAdminCentralModule() {
     ws.innerHTML = `
           <div class="bg-white border border-sand-300 rounded-2xl p-4 space-y-3 max-w-xl">
             <h3 class="font-display font-bold text-sm">Configura\xE7\xF5es Globais</h3>
-            <div><label class="font-bold block mb-1">Expira\xE7\xE3o dos Stories (horas)</label><input type="number" id="adm-story-exp" value="${state.settings.storyExpirationHours}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
+            <div><label class="font-bold block mb-1">Expira\xE7\xE3o dos Stories (horas)</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" id="adm-story-exp" value="${state.settings.storyExpirationHours}" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             <button type="button" onclick="adminSaveGlobalSettings()" class="px-4 py-2 rounded-xl bg-charcoal-900 text-white font-bold">Salvar Configura\xE7\xF5es</button>
           </div>
         `;
@@ -10554,19 +10554,19 @@ function ticketCardHTML(t, isAdminView) {
           ${t.rating ? `<p class="text-[11px] font-bold text-ochre-600">Avalia\xE7\xE3o do atendimento: ${"\u2605".repeat(Number(t.rating))}${"\u2606".repeat(5 - Number(t.rating))}</p>` : ""}
           ${isAdminView ? `
             <div class="flex flex-wrap items-center gap-2 pt-1">
-              <select onchange="adminUpdateTicketStatus('${t.id}', this.value)" class="px-2.5 py-1.5 bg-sand-50 border border-sand-300 rounded-lg font-bold">
+              <select autocomplete="off" onchange="adminUpdateTicketStatus('${t.id}', this.value)" class="px-2.5 py-1.5 bg-sand-50 border border-sand-300 rounded-lg font-bold">
                 ${["Recebido", "Em andamento", "Aguardando usu\xE1rio", "Resolvido", "Encerrado"].map((s) => `<option value="${s}" ${t.status === s ? "selected" : ""}>${s}</option>`).join("")}
               </select>
             </div>` : ""}
           <div class="flex gap-2 pt-1">
-            <input type="text" id="${replyId}" placeholder="${isAdminView ? "Responder ao usu\xE1rio..." : "Responder / complementar..."}" class="flex-1 px-3 py-2 bg-white border border-sand-300 rounded-xl" />
+            <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="${replyId}" placeholder="${isAdminView ? "Responder ao usu\xE1rio..." : "Responder / complementar..."}" class="flex-1 px-3 py-2 bg-white border border-sand-300 rounded-xl" />
             <button type="button" onclick="replyTicket('${t.id}', ${isAdminView ? "true" : "false"})" class="px-3.5 py-2 rounded-xl bg-terracotta-500 text-white font-bold">Enviar</button>
           </div>
           ${!isAdminView ? `
             <div class="flex flex-wrap items-center gap-2">
               ${closed ? `<button type="button" onclick="reopenTicket('${t.id}')" class="px-3 py-1.5 rounded-lg bg-white border border-sand-300 font-bold">Reabrir chamado</button>` : `<button type="button" onclick="closeTicket('${t.id}')" class="px-3 py-1.5 rounded-lg bg-white border border-sand-300 font-bold">Encerrar chamado</button>`}
               ${closed && !t.rating ? `
-                <select id="ticket-rating-${escapeHTML(t.id)}" class="px-2.5 py-1.5 bg-white border border-sand-300 rounded-lg font-bold">
+                <select autocomplete="off" id="ticket-rating-${escapeHTML(t.id)}" class="px-2.5 py-1.5 bg-white border border-sand-300 rounded-lg font-bold">
                   <option value="5">\u2605\u2605\u2605\u2605\u2605 \xD3timo</option><option value="4">\u2605\u2605\u2605\u2605 Bom</option><option value="3">\u2605\u2605\u2605 Regular</option><option value="2">\u2605\u2605 Ruim</option><option value="1">\u2605 P\xE9ssimo</option>
                 </select>
                 <button type="button" onclick="rateTicket('${t.id}')" class="px-3 py-1.5 rounded-lg bg-ochre-500/20 text-ochre-600 font-bold">Avaliar atendimento</button>` : ""}
@@ -11476,17 +11476,17 @@ window.addEventListener("DOMContentLoaded", () => {
         div.innerHTML =
           '<h3 class="font-display font-bold text-sm">🎉 Aviso de entrada — destaque da cidade</h3>' +
           '<p class="text-[11px] text-charcoal-800/70">Aviso pago fixado aparece em toda entrada, até a data final acabar ou você desligar. Aparece ao abrir o Portal e fica fixo na seção Destaque do momento. Sem aviso fixado, entra sozinho o próximo evento aprovado da cidade. Sem evento real, o espaço mostra o convite “Adicione aqui o seu evento”.</p>' +
-          '<label class="flex items-center gap-2 font-bold"><input type="checkbox" id="adm-entry-enabled" ' +
+          '<label class="flex items-center gap-2 font-bold"><input autocomplete="off" type="checkbox" id="adm-entry-enabled" ' +
             (c.enabled === false ? "" : "checked") + '><span>Aviso de entrada ligado</span></label>' +
           '<div><label class="font-bold block mb-1">Cidade do aviso fixado</label>' +
-          '<select id="adm-entry-city" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">' +
+          '<select autocomplete="off" id="adm-entry-city" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">' +
           '<option value="ALL">Todas as cidades</option>' +
           ALL_55_CITY_NAMES.map(function (n) {
             return '<option value="' + escapeHTML(n) + '"' +
               (c.city === n ? " selected" : "") + '>' + escapeHTML(n) + '</option>'; }).join("") +
           '</select></div>' +
           '<div><label class="font-bold block mb-1">Evento fixado (opcional)</label>' +
-          '<select id="adm-entry-event" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">' +
+          '<select autocomplete="off" id="adm-entry-event" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">' +
           '<option value="">Automático: próximo evento aprovado da cidade</option>' +
           events.map(function (e) {
             return '<option value="' + escapeHTML(e.id) + '"' +
@@ -11494,21 +11494,21 @@ window.addEventListener("DOMContentLoaded", () => {
               escapeHTML(e.title) + ' — ' + escapeHTML(e.city || "") + '</option>'; }).join("") +
           '</select></div>' +
           '<div><label class="font-bold block mb-1">Título (opcional, troca o do evento)</label>' +
-          '<input type="text" id="adm-entry-title" value="' + escapeHTML(c.title || "") +
+          '<input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="adm-entry-title" value="' + escapeHTML(c.title || "") +
           '" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl"></div>' +
           '<div><label class="font-bold block mb-1">Texto (opcional)</label>' +
-          '<textarea id="adm-entry-text" rows="3" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">' +
+          '<textarea data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" id="adm-entry-text" rows="3" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">' +
           escapeHTML(c.text || "") + '</textarea></div>' +
           '<div><label class="font-bold block mb-1">Panfleto/foto (opcional)</label>' +
-          '<input type="file" accept="image/*" id="adm-entry-image" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">' +
+          '<input autocomplete="off" type="file" accept="image/*" id="adm-entry-image" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">' +
           (c.imageUrl ? '<img src="' + escapeHTML(c.imageUrl) + '" alt="Panfleto atual" class="mt-2 w-32 rounded-xl border border-sand-300">' : "") +
           '</div>' +
           '<div><label class="font-bold block mb-1">Mostrar até (data final do aviso pago)</label>' +
-          '<input type="date" id="adm-entry-ends" value="' +
+          '<input autocomplete="off" type="date" id="adm-entry-ends" value="' +
           (c.endsAt ? new Date(Number(c.endsAt)).toISOString().slice(0,10) : "") +
           '" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl"></div>' +
           '<div><label class="font-bold block mb-1">Link para comprar ingressos (opcional)</label>' +
-          '<input type="url" id="adm-entry-ticket" value="' + escapeHTML(c.ticketUrl || "") +
+          '<input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="url" id="adm-entry-ticket" value="' + escapeHTML(c.ticketUrl || "") +
           '" placeholder="https://..." class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl"></div>' +
           '<div class="flex flex-wrap gap-2">' +
           '<button type="button" onclick="adminSaveEntryNotice()" class="px-4 py-2 rounded-xl bg-terracotta-500 text-white font-bold">Salvar aviso</button>' +
@@ -11788,6 +11788,10 @@ window.addEventListener("DOMContentLoaded", () => {
            rascunho: nao salva nem restaura (senao volta preenchida e
            repete a cidade do seletor ao atualizar a pagina). */
         if (el.classList && el.classList.contains("portal-city-search")) return false;
+        /* SEM-HISTORICO-CAMPOS-19-12: story nao guarda rascunho:
+           o que a pessoa escreveu no story nao fica salvo no
+           aparelho nem volta preenchido. */
+        if (/^story-/.test(el.id || "")) return false;
         var ident = (el.id || "") + " " + (el.name || "") + " " +
           (el.getAttribute("autocomplete") || "");
         return !SENSITIVE.test(ident);
@@ -11805,6 +11809,10 @@ window.addEventListener("DOMContentLoaded", () => {
       function restoreDrafts() {
         try {
           var d = drafts();
+          /* SEM-HISTORICO-CAMPOS-19-12: apaga rascunho velho do story */
+          Object.keys(d).forEach(function (k) {
+            if (k.indexOf("id:story-") === 0) delete d[k];
+          });
           var fields = document.querySelectorAll("input,select,textarea");
           for (var i = 0; i < fields.length; i++) {
             var el = fields[i];
@@ -11949,6 +11957,7 @@ window.addEventListener("DOMContentLoaded", () => {
           var label = document.createElement("label");
           var cb = document.createElement("input");
           cb.type = "checkbox"; cb.value = opt.value; cb.checked = !!opt.selected;
+          cb.setAttribute("autocomplete", "off"); /* SEM-HISTORICO-CAMPOS-19-12 */
           cb.addEventListener("change", function () {
             opt.selected = cb.checked;
             summary(box, sel);
@@ -12372,46 +12381,85 @@ window.addEventListener("DOMContentLoaded", () => {
         if (!sel || sel.dataset.portalCitySearch || sel.multiple) return;
         if (SINGLE_IDS.indexOf(sel.id) === -1) return;
         sel.dataset.portalCitySearch = "1";
+        /* BUSCAR-CIDADE-DENTRO-19-12: a cidade escolhida fica
+           dentro do proprio Buscar cidade, sem campo de cidade
+           repetido embaixo. O select original fica escondido e
+           sincronizado (o resto do Portal le dele). Tocou no
+           buscar: aparecem todas as cidades; digitou, filtra
+           pesquisando; tocou na cidade, ela fica no buscar. */
         var input = makeSearch("🔎 Buscar cidade");
+        input.dataset.portalCityFor = sel.id;
         var sugg = document.createElement("div");
         sugg.className = "portal-city-suggestions";
+        sugg.style.cssText = "max-height:240px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;";
         sel.parentNode.insertBefore(input, sel);
         sel.parentNode.insertBefore(sugg, sel);
-        function show() {
-          var q = norm(input.value);
+        if (sel.required) { input.required = true; sel.required = false; }
+        sel.style.display = "none";
+        sel.setAttribute("aria-hidden", "true");
+        function cidadeAtual() {
+          var opt = sel.options[sel.selectedIndex];
+          return opt && opt.value ? (opt.textContent || opt.value) : "";
+        }
+        function sync() {
+          if (document.activeElement !== input) {
+            var atual = cidadeAtual();
+            if (input.value !== atual) input.value = atual;
+          }
+          if (input.disabled !== !!sel.disabled) input.disabled = !!sel.disabled;
+        }
+        sel._portalCitySync = sync;
+        function hide() { sugg.innerHTML = ""; sugg.style.display = "none"; }
+        function show(todas) {
+          var q = todas ? "" : norm(input.value);
+          if (!todas && q && norm(cidadeAtual()) === q) q = "";
           sugg.innerHTML = "";
-          if (!q) { sugg.style.display = "none"; return; }
           var hits = Array.from(sel.options).filter(function (o) {
-            return o.value && norm(o.textContent || o.value).indexOf(q) !== -1;
-          }).slice(0, 8);
+            return o.value && (!q || norm(o.textContent || o.value).indexOf(q) !== -1);
+          });
           if (!hits.length) {
             var span = document.createElement("span");
             span.textContent = "Nenhuma cidade com esse nome.";
-            span.style.cssText = "font-size:12px;font-weight:700;color:#7c3f21;padding:6px 2px;";
+            span.style.cssText = "display:block;font-size:12px;font-weight:700;color:#7c3f21;padding:6px 2px;";
             sugg.appendChild(span);
           }
           hits.forEach(function (opt) {
             var b = document.createElement("button");
             b.type = "button";
             b.textContent = opt.textContent || opt.value;
+            b.style.cssText = "display:block;width:100%;text-align:left;margin:0 0 4px;";
+            if (opt.value === sel.value) b.style.background = "#f7e8dc";
             b.addEventListener("click", function () {
               sel.value = opt.value;
-              input.value = ""; /* CIDADE-SEM-REPETIR-19-12: busca limpa, cidade so no seletor */
-              sugg.innerHTML = "";
-              sugg.style.display = "none";
+              input.value = opt.textContent || opt.value;
+              hide();
               sel.dispatchEvent(new Event("input", { bubbles: true }));
               sel.dispatchEvent(new Event("change", { bubbles: true }));
             });
             sugg.appendChild(b);
           });
-          sugg.style.display = "flex";
+          sugg.style.display = "block";
         }
-        input.addEventListener("input", show);
+        input.addEventListener("focus", function () { show(true); });
+        input.addEventListener("click", function () { show(true); });
+        input.addEventListener("input", function () { show(false); });
+        input.addEventListener("blur", function () {
+          setTimeout(function () { hide(); sync(); }, 180);
+        });
+        input.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") { hide(); sync(); }
+        });
+        sel.addEventListener("change", sync);
+        sync();
       }
 
       function enhanceAll() {
         document.querySelectorAll(".portal-city-picker").forEach(enhancePicker);
-        SINGLE_IDS.forEach(function (id) { enhanceSingle(document.getElementById(id)); });
+        SINGLE_IDS.forEach(function (id) {
+          var sel = document.getElementById(id);
+          enhanceSingle(sel);
+          if (sel && sel._portalCitySync) sel._portalCitySync();
+        });
       }
       function start() {
         enhanceAll();
@@ -12827,7 +12875,7 @@ window.addEventListener("DOMContentLoaded", () => {
             ? "Número de parceria criado" + (c.updatedAt ? " em " + new Date(Number(c.updatedAt)).toLocaleString("pt-BR") : "") + ". Por segurança ele não fica aberto aqui."
             : "Nenhum número de parceria criado ainda. Enquanto não criar, ninguém entra como parceiro.") + '</p>' +
           '<div><label class="font-bold block mb-1">Número de parceria (novo)</label>' +
-          '<input type="text" id="adm-partnership-number" autocomplete="off" placeholder="Gere um número ou escreva o seu (mínimo 6 caracteres)" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></div>' +
+          '<input data-lpignore="true" data-1p-ignore="" data-form-type="other" type="text" id="adm-partnership-number" autocomplete="off" placeholder="Gere um número ou escreva o seu (mínimo 6 caracteres)" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl font-semibold"></div>' +
           '<div class="flex flex-wrap gap-2">' +
           '<button type="button" onclick="adminGeneratePartnershipNumber()" class="px-4 py-2 rounded-xl bg-charcoal-900 text-white font-bold">Gerar número</button>' +
           '<button type="button" onclick="adminSavePartnershipNumber()" class="px-4 py-2 rounded-xl bg-terracotta-500 text-white font-bold">Salvar número de parceria</button>' +
@@ -13964,6 +14012,54 @@ window.addEventListener("DOMContentLoaded", () => {
         if (window.portalRenderCommunityRecipes) window.portalRenderCommunityRecipes();
         showToast("Anúncio apagado.");
       };
+    })();
+  </script>
+  <script>
+    /* SEM-HISTORICO-CAMPOS-19-12: campo criado depois da abertura
+       tambem nasce sem preenchimento automatico/historico do
+       celular. Login, cadastro e admin preservados (lembrar
+       senha continua). Sem observador de pagina: confere ao
+       tocar no campo e uma vez na abertura. */
+    (function () {
+      var PRESERVAR = {
+        "login-whatsapp": "username", "login-password": "current-password",
+        "admin-email-input": "username", "admin-pass-input": "current-password",
+        "reg-username": "username", "reg-email": "email",
+        "reg-password": "new-password"
+      };
+      function aplicar(el) {
+        if (!el || !/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName || "")) return;
+        var token = PRESERVAR[el.id];
+        if (token) {
+          if (el.getAttribute("autocomplete") !== token)
+            el.setAttribute("autocomplete", token);
+          return;
+        }
+        if (el.getAttribute("autocomplete") !== "off")
+          el.setAttribute("autocomplete", "off");
+        var tipo = String(el.type || "").toLowerCase();
+        if (el.tagName === "TEXTAREA" ||
+            ["", "text", "tel", "email", "search", "url", "number"].indexOf(tipo) !== -1) {
+          el.setAttribute("data-lpignore", "true");
+          el.setAttribute("data-1p-ignore", "");
+          el.setAttribute("data-form-type", "other");
+          if (tipo === "tel" && !el.getAttribute("inputmode"))
+            el.setAttribute("inputmode", "tel");
+        }
+        var form = el.form;
+        if (form && form.id !== "participant-login-form" &&
+            form.id !== "participant-register-form" &&
+            String(form.getAttribute("onsubmit") || "").indexOf("handleAdminLogin") === -1 &&
+            form.getAttribute("autocomplete") !== "off")
+          form.setAttribute("autocomplete", "off");
+      }
+      document.addEventListener("focusin", function (e) { aplicar(e.target); }, true);
+      function start() {
+        document.querySelectorAll("input,select,textarea").forEach(aplicar);
+      }
+      if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", start);
+      else start();
     })();
   </script>
 </body>
