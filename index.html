@@ -4712,20 +4712,17 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <button type="button" data-quick="guincho" aria-pressed="false" onclick="portalQuickSearch('guincho')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🪝 Guincho</button>
           <button type="button" data-quick="borracheiro" aria-pressed="false" onclick="portalQuickSearch('borracheiro')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🛞 Borracheiro</button>
           <button type="button" data-quick="chaveiro" aria-pressed="false" onclick="portalQuickSearch('chaveiro')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🔑 Chaveiro</button>
-          <button type="button" data-quick="marmita" aria-pressed="false" onclick="portalQuickSearch('marmita')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🍱 Marmita</button>
           <button type="button" data-quick="livre" aria-pressed="false" onclick="portalQuickSearch('livre')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🟢 Livre agora</button>
           <button type="button" data-quick="emprego" aria-pressed="false" onclick="portalQuickSearch('emprego')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">💼 Emprego</button>
           <button type="button" data-quick="entrega" aria-pressed="false" onclick="portalQuickSearch('entrega')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🛵 Entrega</button>
           <button type="button" data-quick="conserto" aria-pressed="false" onclick="portalQuickSearch('conserto')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🔧 Conserto</button>
           <button type="button" data-quick="salao" aria-pressed="false" onclick="portalQuickSearch('salao')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">💇 Salão livre hoje</button>
+          <!-- BUSCA-BOLO-19-12: bolo e marmita uma vez so, sem marmita duplicada -->
           <button type="button" data-quick="bolo" aria-pressed="false" onclick="portalQuickSearch('bolo')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🎂 Bolo e marmita</button>
           <button type="button" data-quick="frete" aria-pressed="false" onclick="portalQuickSearch('frete')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🚚 Mudança e frete</button>
           <button type="button" data-quick="aluguel" aria-pressed="false" onclick="portalQuickSearch('aluguel')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🏠 Aluguel</button>
         </div>
-        <!-- EVENTOS-LISTA-SERVICOS-VISIVEL-19-12: atalhos grandes -->
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="portalAbrirTelaPropria('classificados')" class="col-span-2 flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-white border-2 border-terracotta-500 text-charcoal-900 text-sm font-extrabold shadow transition">🛍️ Classificados</button>
-        </div>
+        <!-- BUSCA-BOLO-19-12: sem botao Classificados embaixo da busca rapida -->
       </div>
     </section>
 
@@ -9411,12 +9408,9 @@ window.portalSearchGroups = [
   { label: "Lanche", section: "onde-comer",
     query: ["lanche", "hamburguer", "hamburger", "sanduiche", "lanchonete"],
     match: ["lanche", "lanches", "hamburguer", "lanchonete", "sanduiche", "lanche artesanal"] },
-  { label: "Marmita", section: "guia-turismo",
-    query: ["marmita", "almoco por encomenda"],
-    match: ["marmita", "almoco pra obra", "almoco de domingo", "bolo, salgado e marmita"] },
-  { label: "Bolo por encomenda", section: "guia-turismo",
-    query: ["bolo", "boleira", "confeitaria"],
-    match: ["bolo", "boleira", "confeitaria"] },
+  { label: "Bolo e marmita", section: "guia-turismo",
+    query: ["bolo e marmita", "bolo", "boleira", "confeitaria", "marmita", "almoco por encomenda"],
+    match: ["bolo", "boleira", "confeitaria", "marmita", "almoco pra obra", "almoco de domingo", "bolo, salgado e marmita"] },
   { label: "Manicure e pedicure", section: "guia-turismo",
     query: ["unha", "manicure", "pedicure"],
     match: ["unha", "manicure", "pedicure"] },
@@ -18434,7 +18428,7 @@ window.addEventListener("DOMContentLoaded", () => {
       return;
     }
     if (["pizza", "lanche", "farmacia", "diarista", "baba", "guincho", "borracheiro", "chaveiro", "marmita", "entrega", "conserto", "bolo", "frete"].indexOf(kind) >= 0) {
-      setSearch({ pizza: "pizza", lanche: "lanche", farmacia: "farmácia", diarista: "diarista", baba: "babá", guincho: "guincho", borracheiro: "borracheiro", chaveiro: "chaveiro", marmita: "marmita", entrega: "entrega", conserto: "conserto", bolo: "bolo", frete: "frete" }[kind]);
+      setSearch({ pizza: "pizza", lanche: "lanche", farmacia: "farmácia", diarista: "diarista", baba: "babá", guincho: "guincho", borracheiro: "borracheiro", chaveiro: "chaveiro", marmita: "marmita", entrega: "entrega", conserto: "conserto", bolo: "bolo e marmita", frete: "frete" }[kind]);
       if (typeof renderAdsSection === "function") renderAdsSection();
       if (typeof renderDirectorySection === "function") renderDirectorySection();
       if (typeof renderFoodSection === "function") renderFoodSection();
@@ -20510,7 +20504,7 @@ window.addEventListener("DOMContentLoaded", () => {
   /* ---------- Organizacao: poucos grupos, cada coisa num lugar ---------- */
   var GRUPOS = [
     ["comprar", "🛍️ Comprar e vender", "Anúncio, oferta, aluguel, brechó e doação."],
-    ["comer", "🍽️ Comer e sair", "Onde comer, receita do dia e receita com voz."],
+    ["comer", "🧭 Pra onde ir", "Lugar pra ir, onde comer, receita do dia e receita com voz."],
     ["servicos", "🛠️ Serviços e empresas", "Empresa, prestador, táxi, socorro e quem faz por você."],
     ["emprego", "💼 Emprego", "Vaga grátis. Currículo só direto no WhatsApp da empresa."],
     ["cidade", "🏘️ Cidade e avisos", "Sino da cidade (aviso de falta de água/luz, estrada e festa), ônibus, tempo e banco de horas."],
@@ -20625,6 +20619,10 @@ window.addEventListener("DOMContentLoaded", () => {
     if (aberto) nav.appendChild(aberto);
     if (almocar) nav.appendChild(almocar);
     GRUPOS.forEach(function (g) {
+      /* FILA-ABERTO-SEM-DUPLICAR-19-12: Emprego, Servicos e
+         Empresas e Comprar e vender ja tem lugar proprio na
+         pagina, nao repetem na fila do Aberto agora. */
+      if (["comprar", "servicos", "emprego"].indexOf(g[0]) >= 0) return;
       var a = document.createElement("a");
       a.href = "#grupo-" + g[0];
       a.setAttribute("data-grupo-menu", g[0]);
