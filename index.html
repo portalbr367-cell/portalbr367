@@ -3786,6 +3786,302 @@ html.portal-dark body header.portal-main-header #portal-weather {
       border-bottom: 2px solid #C9A227 !important;
     }
   </style>
+
+  <style id="portal-tipografia-19-12">
+    /* TIPOGRAFIA-19-12: leitura profissional sobre a fotografia.
+       Foto intacta e nitida; degrade escuro leve (15% a 25%),
+       sombra suave nas letras, sem caixa solida e sem enfeite
+       passando por cima do texto. Natal continua leve. */
+    html body {
+      font-family: Inter, "Inter Reserva", system-ui, -apple-system,
+        "Segoe UI", Roboto, Arial, sans-serif !important;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    html body main {
+      font-size: clamp(.98rem, .35vw + .92rem, 1.08rem);
+      line-height: 1.55;
+    }
+    html body main h1, html body main h2, html body main h3,
+    html body .font-display {
+      font-family: "Plus Jakarta Sans", "Jakarta Reserva", Inter,
+        system-ui, Arial, sans-serif !important;
+      font-weight: 700 !important;
+      letter-spacing: -.015em;
+      text-wrap: balance;
+    }
+    html body main h2 {
+      font-size: clamp(1.35rem, 2.4vw, 1.9rem) !important;
+      line-height: 1.18 !important;
+    }
+    html body main h3 {
+      font-size: clamp(1.05rem, 1.5vw, 1.25rem) !important;
+      line-height: 1.28 !important;
+    }
+    html body main p { line-height: 1.55; }
+    html body button, html body input, html body select,
+    html body textarea {
+      font-family: Inter, "Inter Reserva", system-ui, Arial, sans-serif !important;
+      font-weight: 600;
+    }
+    html body button { letter-spacing: .005em; }
+
+    /* camadas do cabecalho: foto, degrade/ceu, conteudo */
+    html body header.portal-main-header.portal-main-header {
+      isolation: isolate;
+    }
+    html body header.portal-main-header.portal-main-header .portal-vale-photo {
+      z-index: 0 !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-sky-shade {
+      position: absolute !important; inset: 0 !important;
+      z-index: 1 !important; pointer-events: none !important;
+      box-shadow: none !important;
+      background:
+        linear-gradient(90deg,
+          rgba(35,22,14,.25) 0%,
+          rgba(35,22,14,.19) 46%,
+          rgba(35,22,14,.15) 72%,
+          rgba(35,22,14,0) 100%),
+        linear-gradient(180deg,
+          rgba(35,22,14,.20) 0%,
+          rgba(35,22,14,.15) 42%,
+          rgba(35,22,14,0) 78%) !important;
+      background-image:
+        linear-gradient(90deg,
+          rgba(35,22,14,.25) 0%,
+          rgba(35,22,14,.19) 46%,
+          rgba(35,22,14,.15) 72%,
+          rgba(35,22,14,0) 100%),
+        linear-gradient(180deg,
+          rgba(35,22,14,.20) 0%,
+          rgba(35,22,14,.15) 42%,
+          rgba(35,22,14,0) 78%) !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-sky-fx {
+      z-index: 1 !important; pointer-events: none !important;
+    }
+    html body header.portal-main-header.portal-main-header > div.max-w-7xl {
+      position: relative !important; z-index: 2 !important;
+    }
+    /* neve/enfeite nunca por cima das letras */
+    html body #portal-natal-neve {
+      display: none !important; z-index: 0 !important;
+      pointer-events: none !important;
+    }
+    html.portal-natal body header.portal-main-header::before,
+    html.portal-natal body header.portal-main-header::after {
+      content: none !important; background: none !important;
+      animation: none !important;
+    }
+
+    /* bloco de texto direto na foto, sem painel */
+    html body header.portal-main-header.portal-main-header .portal-header-text {
+      background: transparent !important; box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: 0 !important; border-radius: 0 !important;
+      color: #FFF7EA !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-header-text,
+    html body header.portal-main-header.portal-main-header .portal-header-text p,
+    html body header.portal-main-header.portal-main-header .portal-header-text span {
+      text-shadow: 0 1px 2px rgba(35,22,14,.55),
+                   0 2px 10px rgba(35,22,14,.32) !important;
+    }
+
+    /* marca e slogan em destaque */
+    html body header.portal-main-header.portal-main-header .portal-header-text a[href="#hero-portal"] {
+      font-family: "Plus Jakarta Sans", "Jakarta Reserva", Inter,
+        system-ui, Arial, sans-serif !important;
+      font-size: clamp(1.55rem, 4.6vw, 2.35rem) !important;
+      font-weight: 800 !important; line-height: 1.02 !important;
+      letter-spacing: -.025em !important;
+      color: #FFFFFF !important;
+      text-shadow: 0 1px 2px rgba(35,22,14,.58),
+                   0 3px 14px rgba(35,22,14,.36) !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-header-text > p:nth-of-type(1) {
+      font-size: clamp(.9rem, 2vw, 1.05rem) !important;
+      font-weight: 600 !important; line-height: 1.3 !important;
+      letter-spacing: .01em !important;
+      color: #FFF3D6 !important; margin-top: .18rem !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-header-text .flex > span {
+      background: rgba(255,247,234,.18) !important;
+      border: 1px solid rgba(255,247,234,.34) !important;
+      box-shadow: none !important; backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      color: #FFF7EA !important; font-weight: 700 !important;
+      letter-spacing: .06em !important;
+    }
+
+    /* cidade, saudacao/horario, clima e seguidores */
+    html body header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name,
+    html body header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name .city-hero-label {
+      font-family: "Playfair Display", Georgia, serif !important;
+      font-size: clamp(1.8rem, 6vw, 3.15rem) !important;
+      font-weight: 700 !important; line-height: 1.04 !important;
+      letter-spacing: .015em !important;
+      color: #FFFFFF !important;
+      background: transparent !important; box-shadow: none !important;
+      text-shadow: 0 1px 2px rgba(35,22,14,.55),
+                   0 3px 16px rgba(35,22,14,.38) !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name {
+      margin-top: .3rem !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-header-text #portal-clock {
+      font-family: Inter, "Inter Reserva", system-ui, Arial, sans-serif !important;
+      font-size: clamp(1rem, 2.8vw, 1.3rem) !important;
+      font-weight: 700 !important; line-height: 1.28 !important;
+      letter-spacing: -.005em !important;
+      color: #FFFFFF !important; margin-top: .28rem !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-header-text #portal-weather,
+    html body header.portal-main-header.portal-main-header .portal-followers-top,
+    html body header.portal-main-header.portal-main-header .portal-followers-pill,
+    html body header.portal-main-header.portal-main-header .portal-followers-pill strong {
+      font-family: Inter, "Inter Reserva", system-ui, Arial, sans-serif !important;
+      font-weight: 600 !important;
+      color: #FFFFFF !important;
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+      border: 0 !important; border-radius: 0 !important;
+      box-shadow: none !important; outline: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      padding: 0 !important;
+      text-shadow: 0 1px 2px rgba(35,22,14,.62),
+                   0 2px 9px rgba(35,22,14,.36) !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-header-text #portal-weather {
+      font-size: clamp(.92rem, 2.2vw, 1.02rem) !important;
+      font-weight: 700 !important; line-height: 1.3 !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-followers-top {
+      font-size: clamp(.9rem, 2.2vw, 1rem) !important;
+      font-weight: 600 !important; line-height: 1.35 !important;
+      gap: .4rem .75rem !important; margin-top: .42rem !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-followers-pill strong {
+      font-weight: 800 !important;
+    }
+
+    /* noite/chuva: mesmo degrade leve, letra creme/branca */
+    html body header.portal-main-header.portal-main-header[data-sky="noite"] .portal-sky-shade,
+    html body header.portal-main-header.portal-main-header[data-sky="madrugada"] .portal-sky-shade,
+    html body header.portal-main-header.portal-main-header[data-weather="chuva"] .portal-sky-shade,
+    html body header.portal-main-header.portal-main-header[data-weather="tempestade"] .portal-sky-shade {
+      background:
+        linear-gradient(90deg,
+          rgba(18,13,10,.25) 0%,
+          rgba(18,13,10,.19) 52%,
+          rgba(18,13,10,.15) 78%,
+          rgba(18,13,10,0) 100%),
+        linear-gradient(180deg,
+          rgba(18,13,10,.20) 0%,
+          rgba(18,13,10,.15) 48%,
+          rgba(18,13,10,0) 82%) !important;
+      background-image:
+        linear-gradient(90deg,
+          rgba(18,13,10,.25) 0%,
+          rgba(18,13,10,.19) 52%,
+          rgba(18,13,10,.15) 78%,
+          rgba(18,13,10,0) 100%),
+        linear-gradient(180deg,
+          rgba(18,13,10,.20) 0%,
+          rgba(18,13,10,.15) 48%,
+          rgba(18,13,10,0) 82%) !important;
+    }
+
+    /* controles: fundo translucido discreto, cores originais */
+    html body header.portal-main-header.portal-main-header .portal-city-pill,
+    html body header.portal-main-header.portal-main-header #topbar-participant-btn {
+      background: rgba(255,255,255,.9) !important;
+      background-color: rgba(255,255,255,.9) !important;
+      border: 1px solid rgba(231,216,196,.9) !important;
+      box-shadow: 0 4px 16px rgba(35,22,14,.14) !important;
+      backdrop-filter: blur(3px) !important;
+      -webkit-backdrop-filter: blur(3px) !important;
+      color: #2B1B12 !important; text-shadow: none !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-city-pill label {
+      color: #6B5A4A !important; font-size: .68rem !important;
+      font-weight: 700 !important; letter-spacing: .07em !important;
+      text-shadow: none !important;
+    }
+    html body header.portal-main-header.portal-main-header .portal-city-pill select,
+    html body header.portal-main-header.portal-main-header #global-city-selector {
+      background: transparent !important;
+      background-color: transparent !important;
+      color: #241611 !important; font-size: 1rem !important;
+      font-weight: 700 !important; text-shadow: none !important;
+    }
+    html body header.portal-main-header.portal-main-header #topbar-participant-btn,
+    html body header.portal-main-header.portal-main-header button[onclick^="openPublishModal"],
+    html body header.portal-main-header.portal-main-header .portal-follow-top-btn,
+    html body header.portal-main-header.portal-main-header .portal-bell-top-btn {
+      font-size: .95rem !important; font-weight: 700 !important;
+      line-height: 1.2 !important; text-shadow: none !important;
+    }
+    html body header.portal-main-header.portal-main-header nav > a {
+      background: rgba(255,247,234,.92) !important;
+      color: #2B1B12 !important;
+      border: 1px solid rgba(231,216,196,.92) !important;
+      box-shadow: 0 3px 12px rgba(35,22,14,.12) !important;
+      font-size: .92rem !important; font-weight: 700 !important;
+      line-height: 1.2 !important; text-shadow: none !important;
+    }
+    html body header.portal-main-header.portal-main-header nav > a:nth-of-type(2),
+    html body header.portal-main-header.portal-main-header nav a.portal-horario-destaque {
+      background: linear-gradient(90deg,#9E422B 0%,#B04A30 100%) !important;
+      color: #FFFFFF !important;
+    }
+
+    /* celular: hierarquia clara sem apertar o topo */
+    @media (max-width: 640px) {
+      html body header.portal-main-header.portal-main-header .portal-header-text a[href="#hero-portal"] {
+        font-size: clamp(1.45rem, 7vw, 1.8rem) !important;
+      }
+      html body header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name,
+      html body header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name .city-hero-label {
+        font-size: clamp(1.7rem, 8.4vw, 2.25rem) !important;
+      }
+      html body header.portal-main-header.portal-main-header .portal-header-text #portal-clock {
+        font-size: 1rem !important;
+      }
+      html body main h2 { font-size: 1.45rem !important; }
+    }
+    /* tablet */
+    @media (min-width: 641px) and (max-width: 1024px) {
+      html body header.portal-main-header.portal-main-header .portal-header-text a[href="#hero-portal"] {
+        font-size: 2rem !important;
+      }
+      html body header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name,
+      html body header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name .city-hero-label {
+        font-size: 2.65rem !important;
+      }
+    }
+    /* computador */
+    @media (min-width: 1025px) {
+      html body header.portal-main-header.portal-main-header .portal-header-text a[href="#hero-portal"] {
+        font-size: 2.35rem !important;
+      }
+      html body header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name,
+      html body header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name .city-hero-label {
+        font-size: 3.15rem !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html body header.portal-main-header.portal-main-header .portal-sky-fx *,
+      html body #portal-natal-neve * {
+        animation: none !important; transition: none !important;
+      }
+    }
+  </style>
+
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
