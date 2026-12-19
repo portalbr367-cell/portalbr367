@@ -24454,5 +24454,179 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   })();
   </script>
 
+
+  <script>
+  /* SEGUIR-NOTIFICACAO-19-12
+     Pedido dela: na hora que a pessoa seguir o Portal, ela tem
+     que ativar a notificacao. Vale pra Portal, cidade e perfil:
+     abre "Ativa as notificacoes pra voce ficar por dentro" com
+     sino; ativar marca o sininho E pede a permissao do aparelho.
+     So quem tem cadastro; visitante cadastra primeiro. Negar a
+     permissao nao desfaz o seguir: lembra depois (7 dias). */
+  (function () {
+    if (window.__portalSeguirNotificacao) return;
+    window.__portalSeguirNotificacao = true;
+    var CHAVE_DEPOIS = "PORTAL_BR367_CONVITE_SINO_DEPOIS";
+
+    function pessoa() {
+      return (typeof state !== "undefined") ? state.currentParticipant : null;
+    }
+    function permissaoAtual() {
+      return ("Notification" in window) ? Notification.permission : "unsupported";
+    }
+    function normalizar(s) {
+      return String(s || "").normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    }
+    function lembrarDepois(tipo, id) {
+      var p = pessoa(); if (!p) return;
+      var guardado = {};
+      try { guardado = JSON.parse(localStorage.getItem(CHAVE_DEPOIS) || "{}") || {}; }
+      catch (e) { guardado = {}; }
+      guardado[p.id + "|" + tipo + "|" + id] = Date.now() + 7 * 24 * 60 * 60 * 1000;
+      try { localStorage.setItem(CHAVE_DEPOIS, JSON.stringify(guardado)); } catch (e) {}
+    }
+
+    /* Pede a permissao do aparelho. Negar nao trava nada: o
+       seguir fica, o sininho fica marcado e lembra depois. */
+    window.portalPedirPermissaoNotificacao = async function (tipo, id, nome, silenciosoSucesso) {
+      if (!pessoa()) return "sem-cadastro";
+      if (!("Notification" in window)) {
+        lembrarDepois(tipo, id);
+        showToast("Você segue " + (nome || id) + ", mas este navegador não mostra aviso na tela do aparelho. O aviso dentro do Portal continua valendo.");
+        return "unsupported";
+      }
+      var perm = Notification.permission;
+      if (perm === "default") {
+        try { perm = await Notification.requestPermission(); }
+        catch (e) { perm = "denied"; }
+      }
+      if (perm === "granted") {
+        if (!silenciosoSucesso)
+          showToast("Notificações ativadas! Você fica por dentro de " + (nome || id) + ".");
+      } else {
+        lembrarDepois(tipo, id);
+        showToast("Você segue " + (nome || id) + ", mas o aparelho não permitiu o aviso. Sem problema: lembramos depois. Pra ativar, permita notificações do Portal nas configurações do navegador.");
+      }
+      return perm;
+    };
+
+    /* Marca o sininho daquele seguir (sem desligar se ja estava
+       marcado, ex.: convite so pra permissao do aparelho). */
+    function marcarSininho(tipo, id, nome) {
+      var p = pessoa(); if (!p) return;
+      if (window.portalSegueComSininho && portalSegueComSininho(p, tipo, id)) return;
+      p.notificationFollows = Array.isArray(p.notificationFollows) ? p.notificationFollows : [];
+      var existe = p.notificationFollows.some(function (f) {
+        return f && f.kind === tipo && (tipo === "cidade"
+          ? normalizar(f.id) === normalizar(id)
+          : String(f.id) === String(id));
+      });
+      if (!existe)
+        p.notificationFollows.push({ kind: tipo, id: id, name: nome || id, bell: false, since: Date.now() });
+      window.__portalAtivandoSino = true;
+      try { window.portalToggleFollowBell(tipo, id, nome); }
+      finally { window.__portalAtivandoSino = false; }
+    }
+
+    /* Convite ao seguir: ativar agora marca o sininho e pede a
+       permissao do aparelho (antes caia no modal do WhatsApp
+       sem marcar sininho nenhum seguindo o Portal). */
+    var conviteOriginal = window.portalMostrarConviteNotificacao;
+    if (typeof conviteOriginal === "function") {
+      window.portalMostrarConviteNotificacao = function (tipo, id, nome, acao) {
+        if (!pessoa()) return; /* so cadastro; visitante cadastra primeiro */
+        conviteOriginal(tipo, id, nome, acao);
+        var caixa = document.getElementById("portal-convite-sino");
+        if (!caixa) return; /* lembrete adiado: respeita, lembra depois */
+        var texto = caixa.querySelector(".convite-texto");
+        if (texto) texto.textContent = "Toque em ativar pra receber aviso de "
+          + (nome || id) + " neste aparelho. Só quem segue e ativa recebe. "
+          + "Dá pra desligar quando quiser em Minha Conta. "
+          + "O aviso automático no WhatsApp ainda está em preparação.";
+        var ativar = document.getElementById("portal-convite-ativar");
+        if (ativar) ativar.onclick = async function () {
+          if (!pessoa()) {
+            if (window.portalRequireAccount) portalRequireAccount("ativar as notificações");
+            return;
+          }
+          window.portalFecharConviteSino(false);
+          await window.portalPedirPermissaoNotificacao(tipo, id, nome, true);
+          marcarSininho(tipo, id, nome);
+        };
+      };
+    }
+
+    /* Seguir cidade/perfil e marcar o sininho direto no botao
+       tambem pede a permissao do aparelho. */
+    var sinoOriginal = window.portalToggleFollowBell;
+    if (typeof sinoOriginal === "function") {
+      window.portalToggleFollowBell = function (tipo, id, nome) {
+        var p = pessoa();
+        var antes = !!(p && window.portalSegueComSininho
+          && portalSegueComSininho(p, tipo, id));
+        var r = sinoOriginal(tipo, id, nome);
+        var depois = !!(p && window.portalSegueComSininho
+          && portalSegueComSininho(p, tipo, id));
+        if (!antes && depois && !window.__portalAtivandoSino)
+          window.portalPedirPermissaoNotificacao(tipo, id, nome, true);
+        return r;
+      };
+    }
+
+    /* Seguir o Portal: convite sempre que o sininho da cidade
+       nao estiver marcado ou o aparelho ainda nao permitiu
+       (antes so aparecia se o aviso do WhatsApp estivesse
+       desligado). Agora nao = lembra depois, sem travar. */
+    var seguirOriginal = window.toggleFollowPortal;
+    if (typeof seguirOriginal === "function") {
+      window.toggleFollowPortal = function () {
+        var antes = localStorage.getItem("PORTAL_BR367_FOLLOWING") === "1";
+        var r = seguirOriginal();
+        var depois = localStorage.getItem("PORTAL_BR367_FOLLOWING") === "1";
+        if (!antes && depois && pessoa()) {
+          setTimeout(function () {
+            var p = pessoa(); if (!p) return;
+            var cidade = p.city || state.selectedCity;
+            var sino = !!(window.portalSegueComSininho
+              && portalSegueComSininho(p, "cidade", cidade));
+            if ((!sino || permissaoAtual() !== "granted")
+                && window.portalMostrarConviteNotificacao)
+              portalMostrarConviteNotificacao("cidade", cidade, cidade, "sino");
+          }, 650);
+        }
+        return r;
+      };
+    }
+
+    /* Confirmar aviso no WhatsApp e escolher cidades no alcance
+       tambem sao ativar notificacao: pede a permissao junto. */
+    var confirmarOriginal = window.confirmWhatsAppAlert;
+    if (typeof confirmarOriginal === "function") {
+      window.confirmWhatsAppAlert = function () {
+        var antes = localStorage.getItem("PORTAL_BR367_WHATSAPP_ALERT") === "1";
+        var r = confirmarOriginal();
+        var depois = localStorage.getItem("PORTAL_BR367_WHATSAPP_ALERT") === "1";
+        if (!antes && depois && pessoa()) {
+          var cidade = pessoa().city || state.selectedCity;
+          window.portalPedirPermissaoNotificacao("cidade", cidade, cidade, true);
+        }
+        return r;
+      };
+    }
+    var escopoOriginal = window.portalSalvarEscopoNotificacao;
+    if (typeof escopoOriginal === "function") {
+      window.portalSalvarEscopoNotificacao = function (mode) {
+        var r = escopoOriginal(mode);
+        if (mode === "escolher" && pessoa()) {
+          var cidade = pessoa().city || state.selectedCity;
+          window.portalPedirPermissaoNotificacao("cidade", cidade, cidade, true);
+        }
+        return r;
+      };
+    }
+  })();
+  </script>
+
 </body>
 </html>
