@@ -3359,7 +3359,7 @@
               <h3 class="font-display text-xl font-extrabold text-charcoal-900">Chamar Uber, Táxi ou Mototáxi</h3>
             </div>
             <button type="button" onclick="openPublishModal('mobilidade')" class="px-3 py-2 rounded-xl bg-charcoal-900 text-white text-xs font-bold hover:bg-terracotta-600 transition">
-              + Cadastrar Motorista<span class="portal-pago-selo">Grátis</span>
+              + Cadastrar Motorista<span class="portal-pago-selo">R$ 59,90/mês</span>
             </button>
           </div>
           <p class="text-xs text-charcoal-800/75">
@@ -3376,7 +3376,7 @@
               <h3 class="font-display text-xl font-extrabold text-charcoal-900">Mecânicos, Borracharias & Guincho</h3>
             </div>
             <button type="button" onclick="openPublishModal('socorro')" class="px-3 py-2 rounded-xl bg-terracotta-500 text-white text-xs font-bold hover:bg-terracotta-600 transition">
-              + Cadastrar Socorro<span class="portal-pago-selo">Grátis</span>
+              + Cadastrar Socorro<span class="portal-pago-selo">R$ 45,90/mês</span>
             </button>
           </div>
 
@@ -3549,9 +3549,9 @@
       <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-8">
         <div class="bg-gradient-to-r from-terracotta-600 to-charcoal-900 text-white rounded-3xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <h2 class="font-display text-2xl font-extrabold mt-2">Grátis pra anunciar, crédito só pra evento</h2>
+            <h2 class="font-display text-2xl font-extrabold mt-2">Grátis pra anunciar, evento e prestador com valor certo</h2>
             <p class="text-xs sm:text-sm text-sand-200 mt-1">
-              Anúncio de produto, vaga de emprego e story são grátis. Crédito é só pra cadastrar evento.
+              Anúncio de produto, vaga de emprego e story são grátis. Evento é R$ 89,90 por evento, táxi R$ 59,90 por mês e socorro R$ 45,90 por mês. Sem crédito.
             </p>
           </div>
           <button type="button" onclick="openWhatsAppWithSubject('Quero saber do Portal BR-367.')" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-lg transition shrink-0">
@@ -3563,26 +3563,51 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" aria-label="O que é grátis e o que é pago">
           <div class="bg-emerald-50 border border-emerald-600/40 rounded-3xl p-4 space-y-1.5">
             <h3 class="font-display font-extrabold text-base text-charcoal-900">✅ Grátis pra todo mundo</h3>
-            <p class="text-xs sm:text-sm text-charcoal-800 leading-relaxed"><strong>Anúncio de produto, vaga de emprego, story, gastronomia, motorista/socorro, ver, curtir, compartilhar e seguir</strong> — sem pagar nada. Anúncio vale 30 dias e a renovação é grátis.</p>
+            <p class="text-xs sm:text-sm text-charcoal-800 leading-relaxed"><strong>Anúncio de produto, vaga de emprego, story, gastronomia, ver, curtir, compartilhar e seguir</strong> — sem pagar nada. Anúncio vale 30 dias e a renovação é grátis.</p>
           </div>
           <div class="bg-amber-50 border border-amber-300 rounded-3xl p-4 space-y-1.5">
-            <h3 class="font-display font-extrabold text-base text-charcoal-900">💳 Crédito só pra evento</h3>
-            <p class="text-xs sm:text-sm text-charcoal-800 leading-relaxed"><strong>Cadastrar evento usa crédito</strong> e o destaque do evento na entrada é pago. Aparecer no guia de empresas é plano pago à parte.</p>
+            <h3 class="font-display font-extrabold text-base text-charcoal-900">💳 Evento, táxi e socorro</h3>
+            <p class="text-xs sm:text-sm text-charcoal-800 leading-relaxed"><strong>Evento: R$ 89,90 por evento.</strong> <strong>Táxi/motorista: R$ 59,90 por mês.</strong> <strong>Socorro: R$ 45,90 por mês.</strong> Sem crédito. Aparecer no guia de empresas é plano pago à parte.</p>
           </div>
-          <p class="sm:col-span-2 text-[11px] text-charcoal-800/75 leading-snug">Evento cadastrado fica em análise até a administração aprovar; se não for aceito, o crédito volta (estorno). A confirmação automática do pagamento ainda está sendo preparada: por enquanto, pague na InfinitePay e envie o comprovante no WhatsApp do Portal.</p>
+          <p class="sm:col-span-2 text-[11px] text-charcoal-800/75 leading-snug">Evento cadastrado fica em análise até a administração aprovar; se não for aceito, o valor volta (estorno). Pagamento dentro do Portal pela InfinitePay, com confirmação automática.</p>
         </div>
 
-        <!-- Carteira de Créditos, Recarga de Celular & InfinitePay -->
+
+        <!-- MENSALIDADES-19-12: evento por evento, taxi/socorro mensal, sem credito -->
+        <div id="portal-valores-pagos" class="grid grid-cols-1 sm:grid-cols-3 gap-3" aria-label="Valores de evento, táxi e socorro">
+          <div class="bg-amber-50 border border-amber-300 rounded-3xl p-4 space-y-2">
+            <h3 class="font-display font-extrabold text-base text-charcoal-900">🎉 Evento</h3>
+            <p class="text-2xl font-extrabold text-terracotta-700">R$ 89,90 <span class="text-xs">por evento</span></p>
+            <p class="text-xs text-charcoal-800/80">Paga um evento. Fica em análise; se não for aceito, o valor volta (estorno).</p>
+            <p id="portal-status-evento" class="text-xs font-bold text-charcoal-800"></p>
+            <button type="button" onclick="portalPayArea('evento')" class="w-full py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold">Pagar evento R$ 89,90</button>
+          </div>
+          <div class="bg-amber-50 border border-amber-300 rounded-3xl p-4 space-y-2">
+            <h3 class="font-display font-extrabold text-base text-charcoal-900">🚕 Táxi / motorista</h3>
+            <p class="text-2xl font-extrabold text-terracotta-700">R$ 59,90 <span class="text-xs">por mês</span></p>
+            <p class="text-xs text-charcoal-800/80">Valor fixo por mês, libera 30 dias de cadastro de motorista.</p>
+            <p id="portal-status-taxi" class="text-xs font-bold text-charcoal-800"></p>
+            <button type="button" onclick="portalPayArea('taxi')" class="w-full py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold">Pagar táxi R$ 59,90/mês</button>
+          </div>
+          <div class="bg-amber-50 border border-amber-300 rounded-3xl p-4 space-y-2">
+            <h3 class="font-display font-extrabold text-base text-charcoal-900">🆘 Socorro</h3>
+            <p class="text-2xl font-extrabold text-terracotta-700">R$ 45,90 <span class="text-xs">por mês</span></p>
+            <p class="text-xs text-charcoal-800/80">Valor fixo por mês, libera 30 dias de cadastro de socorro.</p>
+            <p id="portal-status-socorro" class="text-xs font-bold text-charcoal-800"></p>
+            <button type="button" onclick="portalPayArea('socorro')" class="w-full py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold">Pagar socorro R$ 45,90/mês</button>
+          </div>
+        </div>
+        <!-- Pagamentos do Portal, Recarga de Celular & InfinitePay -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 pt-4 border-t border-sand-200">
           <div class="bg-sand-50 border border-sand-200 rounded-3xl p-5 space-y-3">
             <div class="flex items-center justify-between">
               <h4 class="font-display font-extrabold text-base text-charcoal-900">
-                <i class="fa-solid fa-wallet text-terracotta-500 mr-1.5"></i>Carteira de Créditos
+                <i class="fa-solid fa-wallet text-terracotta-500 mr-1.5"></i>Pagamentos do Portal
               </h4>
-              <span class="px-2 py-0.5 rounded-full bg-ochre-500/20 text-ochre-600 text-[10px] font-bold">Crédito só pra evento</span>
+              <span class="px-2 py-0.5 rounded-full bg-ochre-500/20 text-ochre-600 text-[10px] font-bold">Sem crédito</span>
             </div>
             <p class="text-xs text-charcoal-800/80">
-              Crédito é só pra cadastrar evento (1 crédito por evento). Evento fica em análise e, se não for aceito, o crédito volta (estorno). Sem saque ou transferência entre usuários.
+              Evento R$ 89,90 por evento, táxi R$ 59,90/mês e socorro R$ 45,90/mês. Sem crédito. Evento fica em análise e, se não for aceito, o valor volta (estorno).
             </p>
             <div id="credit-packages-public-grid" class="grid grid-cols-2 gap-2"></div>
             <button type="button" onclick="openParticipantDashboard('carteira')" class="w-full py-2.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-xs font-bold transition">
@@ -3615,7 +3640,7 @@
               <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">Pagamento confirmado</span>
             </div>
             <p class="text-xs text-charcoal-800/80">
-              O pagamento é confirmado antes de liberar créditos pra evento e o destaque do evento.
+              O pagamento é confirmado automaticamente antes de liberar o evento ou os 30 dias de táxi/socorro.
             </p>
             <button type="button" onclick="openMercadoPagoSandboxModal()" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">
               Pagar agora
@@ -4150,7 +4175,7 @@
             <div><label class="font-bold text-charcoal-800 block mb-1">Foto de capa</label><input autocomplete="off" type="file" id="comp-cover" accept="image/*" onchange="portalCompanyPhotoPreview(this,'comp-cover-preview')" class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" /><div id="comp-cover-preview" class="hidden flex flex-wrap gap-2 mt-2"></div></div>
         </div>
         <div><label class="font-bold text-charcoal-800 block mb-1">Galeria de fotos (pode várias)</label><input autocomplete="off" type="file" id="comp-gallery" accept="image/*" multiple onchange="portalCompanyPhotoPreview(this,'comp-gallery-preview')" class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" /><div id="comp-gallery-preview" class="hidden flex flex-wrap gap-2 mt-2"></div></div>
-        <p class="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800">Aparecer no guia de empresas segue o plano do Portal: sem plano pago, o perfil fica guardado e só entra no guia depois da aprovação/pagamento. Crédito é só pra evento.</p>
+        <p class="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800">Aparecer no guia de empresas segue o plano do Portal: sem plano pago, o perfil fica guardado e só entra no guia depois da aprovação/pagamento. Evento R$ 89,90 por evento, táxi R$ 59,90/mês e socorro R$ 45,90/mês, sem crédito.</p>
         <button type="submit" id="comp-submit-btn" class="w-full py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold shadow-md transition">Salvar minha empresa ou serviço</button>
       </form>
     </div>
@@ -4172,7 +4197,7 @@
         <button type="button" onclick="closeModal('publish-modal')" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form autocomplete="off" id="universal-publish-form" onsubmit="handleUniversalPublish(event)" class="p-5 sm:p-6 space-y-3 text-xs max-h-[82vh] overflow-y-auto">
-        <p class="rounded-2xl border border-emerald-600/40 bg-emerald-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800"><span class="portal-pago-selo">Grátis</span> Anúncio de produto e vaga de emprego são grátis, valem 30 dias e a renovação é grátis. Crédito é só pra evento.</p>
+        <p class="rounded-2xl border border-emerald-600/40 bg-emerald-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800"><span class="portal-pago-selo">Grátis</span> Anúncio de produto e vaga de emprego são grátis, valem 30 dias e a renovação é grátis. Evento R$ 89,90 por evento, táxi R$ 59,90/mês e socorro R$ 45,90/mês, sem crédito.</p>
         <input autocomplete="off" type="hidden" id="pub-type" value="anuncio" />
         <input autocomplete="off" type="hidden" id="pub-edit-id" value="" />
 
@@ -4474,7 +4499,7 @@
         <!-- Quadro de pagamento dentro da publicação (pedido 16/12 tarde) -->
         <div id="pub-payment-box" class="hidden rounded-2xl border border-emerald-600/40 bg-emerald-50 p-3.5 space-y-2">
           <p class="font-extrabold text-charcoal-900 text-sm">💳 Pagamento para publicar</p>
-          <p class="text-[11px] text-charcoal-800 leading-snug">Crédito é só pra evento: cadastrar evento usa 1 crédito e ele fica em análise até a administração aprovar; se não for aceito, o crédito volta (estorno). Anúncio de produto, vaga de emprego, story e o resto são grátis. A confirmação automática do pagamento ainda está sendo preparada: nenhum crédito comprado é liberado sem confirmação real.</p>
+          <p class="text-[11px] text-charcoal-800 leading-snug">Evento é R$ 89,90 por evento e fica em análise até a administração aprovar; se não for aceito, o valor volta (estorno). Táxi é R$ 59,90 por mês e socorro R$ 45,90 por mês. Sem crédito. Anúncio de produto, vaga de emprego e story são grátis.</p>
           <a href="https://link.infinitepay.io/adelliasena" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold">Pagar na InfinitePay</a>
         </div>
 
@@ -4543,7 +4568,7 @@
         <button type="button" onclick="closeModal('create-story-modal')"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form autocomplete="off" onsubmit="handleCreateStory(event)" class="p-5 space-y-3 text-xs">
-        <p class="rounded-2xl border border-emerald-600/40 bg-emerald-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800"><span class="portal-pago-selo">Grátis</span> Postar story é grátis. Crédito é só pra evento.</p>
+        <p class="rounded-2xl border border-emerald-600/40 bg-emerald-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800"><span class="portal-pago-selo">Grátis</span> Postar story é grátis. Evento R$ 89,90 por evento, táxi R$ 59,90/mês e socorro R$ 45,90/mês, sem crédito.</p>
         <div>
           <label class="font-bold text-charcoal-800 block mb-1">Foto ou Vídeo da Galeria *</label>
           <input autocomplete="off" type="file" id="story-media-file" accept="image/*,video/*" required class="w-full bg-sand-50 border border-sand-300 rounded-xl p-2" /><p class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900">🚫 Proibido foto de rosto/selfie na postagem. Aqui só foto do produto, do serviço ou do negócio. Foto da pessoa é só no perfil.</p>
@@ -5473,7 +5498,7 @@ window.portalOpenBuyCredits = function() {
   ["publish-modal", "create-story-modal", "mercadopago-sandbox-modal"].forEach(function(id) { if (typeof closeModal === "function") closeModal(id); });
   if (state.currentParticipant && typeof openParticipantDashboard === "function") openParticipantDashboard("carteira");
   else if (typeof openParticipantGate === "function") openParticipantGate();
-  showToast("Crédito é só pra evento: compre créditos na carteira para cadastrar evento.", "error");
+  showToast("Evento é R$ 89,90 por evento, sem crédito.", "error");
 };
 window.portalChargePublicationCredits = function(type, label, refId) {
   var p = state.currentParticipant;
@@ -6730,7 +6755,7 @@ window.openCreateStoryModal = function() {
   const roleCfg = PARTICIPANT_ROLES_CONFIG[state.currentParticipant.role];
   const isPaid = state.isAdmin || window.portalIsCeo(state.currentParticipant) || window.portalHasPaidPlan(state.currentParticipant) || state.currentParticipant.storyPaid || Number(state.currentParticipant.credits || 0) >= window.portalPublicationCost("story");
   if (!isPaid) {
-    showToast("Story é grátis. Crédito é só pra evento.", "error");
+    showToast("Story é grátis. Evento R$ 89,90 por evento, táxi R$ 59,90/mês e socorro R$ 45,90/mês, sem crédito.", "error");
     window.portalOpenBuyCredits();
     return;
   }
@@ -9004,7 +9029,7 @@ window.switchParticipantTab = function(tab) {
                 </div>
               `).join("")}
             </div>
-            <p class="text-[11px] text-charcoal-800/75">Conta nova ganha <strong>${Number(state.settings.welcomeCredits || 0)} créditos de boas-vindas</strong>, uma única vez. <strong>Crédito é só pra evento</strong> (1 crédito por evento). Anúncio de produto, vaga de emprego, story, gastronomia, mobilidade e socorro são grátis; anúncio vale 30 dias e a renovação é grátis. A confirmação automática do pagamento ainda está sendo preparada: nenhum crédito é liberado sem confirmação real.</p>
+            <p class="text-[11px] text-charcoal-800/75">Conta nova ganha <strong>${Number(state.settings.welcomeCredits || 0)} créditos de boas-vindas</strong>, uma única vez. <strong>Evento é R$ 89,90 por evento; táxi R$ 59,90/mês; socorro R$ 45,90/mês. Sem crédito.</strong> Anúncio de produto, vaga de emprego, story e gastronomia são grátis; anúncio vale 30 dias e a renovação é grátis.</p>
             <p class="text-[11px] text-charcoal-800/75">Impulsionar um an\xFAncio \xE9 <strong>gr\xE1tis</strong>: o an\xFAncio ganha destaque e aparece na frente da lista da cidade/categoria enquanto estiver ativo e aprovado, at\xE9 vencer, pausar ou concluir. Destaque pago \xE9 o do evento, na entrada do Portal.</p>
             ${creditStatementHTML(p)}
             ${myPaymentsHTML(p)}
@@ -9791,7 +9816,7 @@ window.__portalUniversalPublishInner = async function(e) {
   e.target.reset();
   renderAllPortalSections();
   showToast(type === "evento" && !editingEvent && !(state.isAdmin || (state.currentParticipant && state.currentParticipant.isCEO))
-    ? "Evento enviado e está em análise! A administração do Portal vai conferir. Se não for aceito, o crédito volta pra você (estorno)."
+    ? "Evento enviado e está em análise! A administração do Portal vai conferir. Se não for aceito, o valor volta pra você (estorno)."
     : editingEvent ? "Evento atualizado e em análise de novo!" : charge.cost ? `Publicado! ${charge.cost} crédito usado. Saldo: ${Number(state.currentParticipant ? state.currentParticipant.credits || 0 : 0)}.` : "Publicado!");
 };
 function initRankingsAndBestOfMonthUI() {
@@ -10088,7 +10113,7 @@ function renderInstitutionalSection() {
       "Viu algo errado ou golpe? Use o bot\xE3o <strong>Denunciar</strong> ou abra um chamado na Central de Ajuda."
     ]) + H("Contato oficial") + P("Fale com o Portal pelo bot\xE3o de WhatsApp oficial do site ou pela Central de Ajuda. Em emerg\xEAncia, ligue direto para os n\xFAmeros oficiais: 190 (Pol\xEDcia Militar), 192 (SAMU), 193 (Bombeiros) e 199 (Defesa Civil). O Portal n\xE3o \xE9 central de emerg\xEAncia.");
   } else if (t === "faq") {
-    body.innerHTML = H("Perguntas Frequentes") + P("<strong>Compradores pagam?</strong> N\xE3o. Ver an\xFAncios, curtir, compartilhar e seguir s\xE3o gr\xE1tis.") + P("<strong>H\xE1 comiss\xE3o obrigat\xF3ria na venda?</strong> N\xE3o. Contribui\xE7\xF5es volunt\xE1rias s\xE3o opcionais.") + P("<strong>O que \xE9 pago?</strong> Cr\xE9dito \xE9 s\xF3 pra evento. An\xFAncio de produto, vaga de emprego, story, gastronomia, mobilidade e socorro s\xE3o gr\xE1tis; an\xFAncio vale 30 dias e a renova\xE7\xE3o \xE9 gr\xE1tis.") + P("<strong>Posso anunciar em várias cidades?</strong> Pessoa comum publica só na cidade selecionada: você quer publicar em outra cidade? Entre na cidade desejada para anunciar. Empresa cadastra as cidades onde atende e, autorizando, aparece nelas sem anúncio duplicado.") + P("<strong>Como denuncio um an\xFAncio?</strong> Pelo bot\xE3o Denunciar no conte\xFAdo ou pela Central de Ajuda, assunto Den\xFAncia ou modera\xE7\xE3o.") + P("<strong>Como excluo minha conta e meus dados?</strong> Em Minha Conta, bot\xE3o Excluir conta. O pedido cai pra administra\xE7\xE3o do Portal aprovar e a conta s\xF3 \xE9 exclu\xEDda depois da aprova\xE7\xE3o. Tamb\xE9m pode pedir pela Central de Ajuda, assunto Privacidade e LGPD. <strong>Posso desativar minha conta?</strong> Pode: em Minha Conta, botão Desativar conta. Seu perfil some do Portal e suas publicações pausam. Pra voltar, entre de novo com e-mail, usuário ou WhatsApp e senha e reative — volta tudo. <strong>E o evento?</strong> Evento cadastrado fica em análise até a administração aprovar. Se não for aceito, o crédito gasto volta pra você (estorno).");
+    body.innerHTML = H("Perguntas Frequentes") + P("<strong>Compradores pagam?</strong> N\xE3o. Ver an\xFAncios, curtir, compartilhar e seguir s\xE3o gr\xE1tis.") + P("<strong>H\xE1 comiss\xE3o obrigat\xF3ria na venda?</strong> N\xE3o. Contribui\xE7\xF5es volunt\xE1rias s\xE3o opcionais.") + P("<strong>O que \xE9 pago?</strong> Cr\xE9dito \xE9 s\xF3 pra evento. An\xFAncio de produto, vaga de emprego, story, gastronomia, mobilidade e socorro s\xE3o gr\xE1tis; an\xFAncio vale 30 dias e a renova\xE7\xE3o \xE9 gr\xE1tis.") + P("<strong>Posso anunciar em várias cidades?</strong> Pessoa comum publica só na cidade selecionada: você quer publicar em outra cidade? Entre na cidade desejada para anunciar. Empresa cadastra as cidades onde atende e, autorizando, aparece nelas sem anúncio duplicado.") + P("<strong>Como denuncio um an\xFAncio?</strong> Pelo bot\xE3o Denunciar no conte\xFAdo ou pela Central de Ajuda, assunto Den\xFAncia ou modera\xE7\xE3o.") + P("<strong>Como excluo minha conta e meus dados?</strong> Em Minha Conta, bot\xE3o Excluir conta. O pedido cai pra administra\xE7\xE3o do Portal aprovar e a conta s\xF3 \xE9 exclu\xEDda depois da aprova\xE7\xE3o. Tamb\xE9m pode pedir pela Central de Ajuda, assunto Privacidade e LGPD. <strong>Posso desativar minha conta?</strong> Pode: em Minha Conta, botão Desativar conta. Seu perfil some do Portal e suas publicações pausam. Pra voltar, entre de novo com e-mail, usuário ou WhatsApp e senha e reative — volta tudo. <strong>E o evento?</strong> Evento cadastrado fica em análise até a administração aprovar. Se não for aceito, o valor pago volta pra você (estorno).");
   } else if (t === "termos") {
     body.innerHTML = H(`Termos de Uso (${escapeHTML(li.termsVersion || "vers\xE3o atual")})`) + P("Ao criar conta ou publicar no Portal BR-367, voc\xEA aceita estes Termos. Se n\xE3o concordar, n\xE3o use a \xE1rea de publica\xE7\xE3o.") + H("1. O que \xE9 o Portal") + P("O Portal BR-367 \xE9 uma vitrine regional das 55 cidades do Vale do Jequitinhonha. Quem anuncia \xE9 respons\xE1vel pelo que publica, pelo pre\xE7o, pela entrega e pelo atendimento. O Portal n\xE3o \xE9 parte da negocia\xE7\xE3o entre comprador e vendedor.") + H("2. Conta") + UL([
       "Use dados verdadeiros e mantenha sua senha em segredo. A conta \xE9 pessoal.",
@@ -10670,7 +10695,7 @@ window.adminSetPortalItemStatus = async function(kind, id, status) {
           "ledger-refund-event-" + item.id);
       if (window.syncParticipantRecord) syncParticipantRecord(dono);
       pushNotification("Evento não aceito", "Seu evento não foi aceito e o crédito voltou",
-        `\u201C${item.title}\u201D não foi aceito na análise. O crédito que você gastou voltou pra sua conta (estorno). Veja em Minha Conta, Carteira & Créditos.`,
+        `\u201C${item.title}\u201D não foi aceito na análise. O valor pago será estornado. Veja em Minha Conta, Pagamentos.`,
         item.authorId, { dashboardTab: "carteira" });
       showToast("Evento recusado e crédito devolvido pra pessoa (estorno).");
     }
@@ -14108,7 +14133,7 @@ window.addEventListener("DOMContentLoaded", () => {
       (user.email ? "Seu e-mail: <strong>" + escapeHTML(user.email) + "</strong><br>" : "") +
       "Sua cidade: <strong>" + escapeHTML(user.city || "") + "</strong><br>" +
       "Você ganhou <strong>" + Number(user.welcomeCreditsAmount || 0) +
-      " créditos de boas-vindas</strong> pra cadastrar evento (crédito é só pra evento).</p>" +
+      " créditos de boas-vindas</strong> pra cadastrar evento (sem crédito: evento R$ 89,90 por evento).</p>" +
       '<p class="text-charcoal-800/80">Da próxima vez, entre com seu e-mail, ' +
       "nome de usuário ou WhatsApp, junto com sua senha.</p>" +
       '<div class="flex flex-wrap justify-center gap-2 pt-1">' +
@@ -15649,5 +15674,57 @@ window.addEventListener("DOMContentLoaded", () => {
 })();
 </script>
 
+
+<script>
+/* MENSALIDADES-19-12: evento R$89,90 por evento; taxi R$59,90/mes;
+   socorro R$45,90/mes. Sem credito. Preco de verdade fica no servidor. */
+(function(){
+  var AREAS={evento:{label:"Evento",amount:89.90},taxi:{label:"Táxi/motorista",amount:59.90},socorro:{label:"Socorro",amount:45.90}};
+  function me(){return (window.state&&state.currentParticipant)||null;}
+  function pays(){return (window.state&&state.payments)||[];}
+  function confirmed(area){var p=me();if(!p)return[];return pays().filter(function(x){return x.participantId===p.id&&x.area===area&&x.status==="confirmado";});}
+  window.portalPaidUntil=function(area){var list=confirmed(area).map(function(x){return Number(x.paidUntil||0);}).filter(function(x){return x>Date.now();});return list.length?Math.max.apply(null,list):0;};
+  window.portalEventPaymentAvailable=function(){return confirmed("evento").some(function(x){return !x.usedAt&&!x.eventId;});};
+  function fmt(ts){return new Date(ts).toLocaleDateString("pt-BR");}
+  window.portalRenderPaymentStatus=function(){
+    var ev=document.getElementById("portal-status-evento"),tx=document.getElementById("portal-status-taxi"),so=document.getElementById("portal-status-socorro");
+    if(ev)ev.textContent=window.portalEventPaymentAvailable()?"✅ Evento pago esperando cadastro.":(me()?"Nenhum evento pago esperando cadastro.":"Entre na conta pra pagar.");
+    if(tx){var u=window.portalPaidUntil("taxi");tx.textContent=u?"✅ Mensalidade ativa até "+fmt(u)+".":"Mensalidade não ativa.";}
+    if(so){var v=window.portalPaidUntil("socorro");so.textContent=v?"✅ Mensalidade ativa até "+fmt(v)+".":"Mensalidade não ativa.";}
+  };
+  window.portalPayArea=async function(area){
+    var p=me();
+    if(!p){if(window.openParticipantGate)openParticipantGate();showToast("Entre na conta pra pagar.","error");return;}
+    if(window.portalIsCeo&&portalIsCeo(p)){showToast("Conta CEO/Equipe não paga.");return;}
+    try{
+      showToast("Abrindo pagamento seguro da InfinitePay...");
+      var res=await fetch("https://mqiiveyopiljnknikdgn.supabase.co/functions/v1/portal-criar-cobranca",{method:"POST",headers:{"Content-Type":"application/json",apikey:"sb_publishable_deTuYFoZmpxjTC5_OWSslw_OXSCtdMq",Authorization:"Bearer sb_publishable_deTuYFoZmpxjTC5_OWSslw_OXSCtdMq"},body:JSON.stringify({area:area,participantId:p.id,participantName:((p.firstName||"")+" "+(p.lastName||"")).trim(),city:p.city||state.selectedCity,email:p.email||"",phone:p.phoneDigits||""})});
+      var data=await res.json().catch(function(){return{};});
+      if(!res.ok||!data.url)throw new Error(data.error||"sem link");
+      location.href=data.url;
+    }catch(e){showToast("Não consegui abrir o pagamento agora. Tente de novo em instantes.","error");}
+  };
+  var prevCharge=window.portalChargePublicationCredits;
+  window.portalChargePublicationCredits=function(type,label,refId){
+    var p=me();
+    if(state.isAdmin||(window.portalIsCeo&&portalIsCeo(p)))return{ok:true,exempt:true,cost:0};
+    if(type==="evento"){
+      var pay=confirmed("evento").find(function(x){return !x.usedAt&&!x.eventId;});
+      if(!pay){showToast("Evento é R$ 89,90 por evento. Pague na parte de valores e volte pra cadastrar.","error");var el=document.getElementById("portal-valores-pagos");if(el)el.scrollIntoView({behavior:"smooth"});return{ok:false,cost:0,needsPayment:"evento"};}
+      pay.usedAt=Date.now();pay.eventRef=refId||null;pay.updatedAt=Date.now();
+      if(window.syncPaymentRecord)syncPaymentRecord(pay);if(window.saveState)saveState();window.portalRenderPaymentStatus();
+      return{ok:true,cost:0,paymentId:pay.id};
+    }
+    if(type==="mobilidade"||type==="socorro"){
+      var area=type==="mobilidade"?"taxi":"socorro";
+      if(!window.portalPaidUntil(area)){showToast((area==="taxi"?"Táxi é R$ 59,90 por mês.":"Socorro é R$ 45,90 por mês.")+" Pague na parte de valores e volte pra cadastrar.","error");var el2=document.getElementById("portal-valores-pagos");if(el2)el2.scrollIntoView({behavior:"smooth"});return{ok:false,cost:0,needsPayment:area};}
+      return{ok:true,cost:0,paidUntil:window.portalPaidUntil(area)};
+    }
+    return prevCharge?prevCharge(type,label,refId):{ok:true,exempt:true,cost:0};
+  };
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",window.portalRenderPaymentStatus);else window.portalRenderPaymentStatus();
+  setInterval(window.portalRenderPaymentStatus,5000);
+})();
+</script>
 </body>
 </html>
