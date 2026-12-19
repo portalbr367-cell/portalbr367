@@ -3233,7 +3233,7 @@
             </p>
           </div>
           <span class="px-3 py-1 rounded-xl bg-white border border-sand-300 text-[11px] font-bold text-charcoal-800">
-            <i class="fa-solid fa-clock text-ochre-600 mr-1"></i>Confirmação oficial pendente
+            <i class="fa-solid fa-clock text-ochre-600 mr-1"></i>Data de 2027 ainda vai sair
           </span>
         </div>
         <div id="traditional-events-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
@@ -3328,7 +3328,7 @@
       <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Diretório Regional</span>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Empresas da região</span>
             <h2 class="font-display text-2xl font-extrabold text-charcoal-900">
               Empresas & Profissionais, Artistas, Esportes, Excursões & Turismo
             </h2>
@@ -5531,7 +5531,7 @@ window.syncCompanyProfile = function(p) {
   if (!p || p.isCEO || p.role === "ceo_equipe" || !p.commercialName || window.portalDeletedIds.has("company-" + p.id)) return;
   supabaseAds("POST", { id: "company-" + p.id, data: { _type: "company_profile", id: "company-" + p.id, participantId: p.id, title: p.commercialName, category: p.category || "", description: p.bio || "", avatarUrl: p.avatarUrl || "", coverUrl: p.coverUrl || "", city: p.city || "", originCity: window.portalOriginCity ? window.portalOriginCity(p) : p.city || "", serviceCities: p.serviceCities || [], reachAuthorized: !!p.reachAuthorized, companyAddress: p.companyAddress || "", username: p.username || "", neighborhood: p.neighborhood || "", whatsapp: p.publicWhatsapp ? p.phoneDigits || "" : "", status: p.plan && p.plan !== "Gratuito" || state.isAdmin ? "aprovado" : "pendente", updatedAt: Date.now() } });
 };
-const PORTAL_SYNC_KINDS = { evento: "portal_event", gastronomia: "portal_food", mobilidade: "portal_mobility", socorro: "portal_emergency", chamado: "portal_ticket", denuncia: "portal_report", trilha: "portal_admin_audit", notificacao: "portal_notification", pagamento: "portal_payment", credito: "portal_credit_ledger" };
+const PORTAL_SYNC_KINDS = { evento: "portal_event", gastronomia: "portal_food", mobilidade: "portal_mobility", socorro: "portal_emergency", chamado: "portal_ticket", denuncia: "portal_report", trilha: "portal_admin_audit", notificacao: "portal_notification", pagamento: "portal_payment", credito: "portal_credit_ledger", cidade: "portal_city_override" };
 window.syncPortalItem = function(kind, item) {
   const t = PORTAL_SYNC_KINDS[kind];
   if (t && item && !window.portalDeletedIds.has(item.id)) supabaseAds("POST", { id: item.id, data: { _type: t, ...item } });
@@ -5690,6 +5690,24 @@ async function loadSupabaseAds() {
   state.ads = remote.concat((state.ads || []).filter((a) => !ids.has(a.id) && !window.portalDeletedIds.has(a.id)));
   window.portalCompanyProfilesAll = all.filter((a) => a._type === "company_profile");
   window.portalCompanyProfiles = window.portalCompanyProfilesAll.filter((a) => a.status === "aprovado");
+  /* RESOLVER-SITE-18-12: cidade pausada/ativada chega de outro aparelho */
+  if (!state.settings.cityOverrides || typeof state.settings.cityOverrides !== "object") state.settings.cityOverrides = {};
+  const remoteCityOverrides = all.filter((a) => a._type === "portal_city_override" && a.city);
+  const remoteCityNames = new Set(remoteCityOverrides.map((a) => a.city));
+  remoteCityOverrides.forEach((a) => {
+    const local = state.settings.cityOverrides[a.city] || {};
+    if (Number(a.updatedAt || 0) >= Number(local.updatedAt || 0)) {
+      state.settings.cityOverrides[a.city] = { ...local, active: a.active !== false, updatedAt: Number(a.updatedAt || 0) };
+    }
+  });
+  Object.entries(state.settings.cityOverrides).forEach(([city, ov]) => {
+    if (ov && typeof ov.active === "boolean" && !remoteCityNames.has(city) && window.syncPortalItem) {
+      const updatedAt = Number(ov.updatedAt || Date.now());
+      ov.updatedAt = updatedAt;
+      syncPortalItem("cidade", { id: "city-override-" + city, city, active: ov.active, updatedAt });
+    }
+  });
+  if (typeof populateCityDropdowns === "function") populateCityDropdowns();
   const photos = all.filter((a) => a._type === "monument_photo");
   const pids = new Set(photos.map((a) => a.id));
   state.reports = photos.concat((state.reports || []).filter((r) => !pids.has(r.id)));
@@ -9479,7 +9497,10 @@ window.adminDeleteCompany = function(companyId) {
 };
 window.adminToggleCityActive = function(city) {
   const ov = state.settings.cityOverrides[city] || {};
-  state.settings.cityOverrides[city] = { ...ov, active: ov.active === false };
+  const updatedAt = Date.now();
+  state.settings.cityOverrides[city] = { ...ov, active: ov.active === false, updatedAt };
+  /* RESOLVER-SITE-18-12: pausar/ativar vale em todos os aparelhos */
+  if (window.syncPortalItem) syncPortalItem("cidade", { id: "city-override-" + city, city, active: state.settings.cityOverrides[city].active, updatedAt });
   saveState();
   populateCityDropdowns();
   renderAdminCentralModule();
