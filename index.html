@@ -7938,20 +7938,36 @@ function portalConhecaEntrada(cityName, page) {
       <span class="ml-auto text-xl font-extrabold text-terracotta-600">\u203A</span>
     </a>`;
 }
-/* CHAPADA-FOTOS-VISIVEIS-20-12: fotos da cidade visiveis
-   em "Fotos e lugares", sem acordeao: desliza pro lado,
-   legenda e credito em todas. */
+/* FOTOS-LADO-20-12: carrossel proprio (arrasto com o dedo
+   move a trilha), setas e contador; foto seguinte aparece
+   um pedaco. Nao depende da rolagem nativa da faixa. */
 function portalCidadeFotosVisiveis(page) {
   const fotos = page && page.blocks && Array.isArray(page.blocks.galeria)
     ? page.blocks.galeria.filter((f) => f && f.url && f.credito) : [];
   if (!fotos.length) return "";
-  return `<p class="text-[11px] font-bold text-charcoal-800/70">Deslize pro lado pra ver as fotos \u2192</p>`
-    + `<div data-cidade-fotos-visiveis class="portal-cidade-galeria-lado" style="display:flex;gap:12px;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding-bottom:8px;scrollbar-width:none">`
+  const indice = Math.min(fotos.length - 1,
+    Math.max(0, window.__portalCidadeFotoIndice || 0));
+  const seta = "position:absolute;top:38%;z-index:3;width:44px;height:44px;"
+    + "border-radius:999px;border:2px solid #F5F4EF;background:rgba(32,58,85,.88);"
+    + "color:#F5F4EF;font-size:28px;line-height:1;font-weight:900;cursor:pointer;"
+    + "display:flex;align-items:center;justify-content:center;padding:0;"
+    + "touch-action:manipulation;-webkit-tap-highlight-color:transparent";
+  return `<div data-cidade-fotos-visiveis data-foto-lado data-indice="${indice}" data-total="${fotos.length}" style="position:relative;max-width:100%;min-width:0">`
+    + `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">`
+    + `<p class="text-[11px] font-bold text-charcoal-800/70">Deslize pro lado ou toque nas setas \u2192</p>`
+    + `<span data-foto-contador style="flex:0 0 auto;background:#203A55;color:#F5F4EF;font-size:11px;font-weight:900;padding:3px 10px;border-radius:999px">${indice + 1}/${fotos.length}</span></div>`
+    + `<div data-foto-janela style="overflow:hidden;max-width:100%;min-width:0;touch-action:pan-y;overscroll-behavior-x:contain;cursor:grab;border-radius:16px">`
+    + `<div data-foto-trilha style="display:flex;gap:12px;will-change:transform;transition:transform .32s ease">`
     + fotos.map((f, i) => `
-          <figure style="flex:0 0 86%;max-width:420px;scroll-snap-align:start" class="rounded-2xl border border-sand-300 bg-white overflow-hidden">
-            <img draggable="false" loading="${i < 3 ? "eager" : "lazy"}" decoding="async" src="${escapeHTML(f.url)}" alt="${escapeHTML(f.descricao || "Foto da cidade")}" style="touch-action:pan-x pan-y;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none" class="portal-abrir-foto w-full h-48 object-cover" />
+          <figure style="flex:0 0 86%;max-width:420px;margin:0" class="rounded-2xl border border-sand-300 bg-white overflow-hidden">
+            <img draggable="false" loading="${i < 3 ? "eager" : "lazy"}" decoding="async" src="${escapeHTML(f.url)}" alt="${escapeHTML(f.descricao || "Foto da cidade")}" style="-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none" class="portal-abrir-foto w-full h-48 object-cover" />
             <figcaption class="p-2.5 text-[11px] text-charcoal-800/80">${escapeHTML(f.descricao || "")} <span class="font-bold">Foto: ${escapeHTML(f.credito)}</span></figcaption>
           </figure>`).join("")
+    + `</div></div>`
+    + (fotos.length > 1
+      ? `<button type="button" data-foto-seta="-1" aria-label="Foto anterior" onclick="portalCidadeFotoMover(this,-1)"${indice === 0 ? " disabled" : ""} style="${seta};left:6px;opacity:${indice === 0 ? ".35" : "1"}">\u2039</button>`
+        + `<button type="button" data-foto-seta="1" aria-label="Pr\u00f3xima foto" onclick="portalCidadeFotoMover(this,1)"${indice === fotos.length - 1 ? " disabled" : ""} style="${seta};right:6px;opacity:${indice === fotos.length - 1 ? ".35" : "1"}">\u203a</button>`
+      : "")
     + `</div>`;
 }
 function renderCityPage() {
@@ -30897,6 +30913,149 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   [400, 1400, 3200].forEach(function (ms) {
     setTimeout(iniciar, ms);
   });
+})();
+</script>
+
+
+<script>
+/* FOTOS-LADO-20-12: arrasto do dedo/setas do carrossel de
+   fotos da cidade. Horizontal move a trilha; vertical
+   continua rolando a pagina (touch-action:pan-y). */
+(function () {
+  if (window.__portalFotoLado) return;
+  window.__portalFotoLado = true;
+  function passo(raiz) {
+    var janela = raiz.querySelector("[data-foto-janela]");
+    var slide = raiz.querySelector("[data-foto-trilha] > figure");
+    var largura = (janela && janela.clientWidth) ||
+      Math.max(260, Math.min(window.innerWidth || 390, 430) - 48);
+    var slideLargura = (slide && slide.offsetWidth) ||
+      Math.min(420, largura * 0.86);
+    return slideLargura + 12;
+  }
+  function mostrar(raiz, indice, arrasto) {
+    if (!raiz) return 0;
+    var total = parseInt(raiz.getAttribute("data-total"), 10) || 1;
+    indice = Math.max(0, Math.min(total - 1, indice || 0));
+    raiz.setAttribute("data-indice", String(indice));
+    window.__portalCidadeFotoIndice = indice;
+    var trilha = raiz.querySelector("[data-foto-trilha]");
+    if (trilha) {
+      var semMovimento = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      trilha.style.transition = (arrasto || semMovimento)
+        ? "none" : "transform .32s ease";
+      trilha.style.transform = "translate3d(" +
+        (-indice * passo(raiz) + (arrasto || 0)) + "px,0,0)";
+    }
+    var conta = raiz.querySelector("[data-foto-contador]");
+    if (conta) conta.textContent = (indice + 1) + "/" + total;
+    raiz.querySelectorAll("[data-foto-seta]").forEach(function (b) {
+      var delta = parseInt(b.getAttribute("data-foto-seta"), 10);
+      var desligada = (delta < 0 && indice === 0) ||
+        (delta > 0 && indice === total - 1);
+      b.disabled = desligada;
+      b.style.opacity = desligada ? ".35" : "1";
+    });
+    return indice;
+  }
+  window.portalCidadeFotoMostrar = mostrar;
+  window.portalCidadeFotoMover = function (botao, delta) {
+    var raiz = botao && botao.closest
+      ? botao.closest("[data-foto-lado]") : null;
+    if (!raiz) return;
+    mostrar(raiz,
+      (parseInt(raiz.getAttribute("data-indice"), 10) || 0) + delta);
+  };
+  function aplicarTodos() {
+    document.querySelectorAll("[data-foto-lado]").forEach(function (raiz) {
+      mostrar(raiz,
+        parseInt(raiz.getAttribute("data-indice"), 10) || 0);
+    });
+  }
+
+  var gesto = null, suprimirCliqueAte = 0;
+  function comecar(origem, id, x, y, alvo) {
+    if (gesto || !alvo || !alvo.closest) return;
+    if (alvo.closest("[data-foto-seta]")) return;
+    var janela = alvo.closest("[data-foto-janela]");
+    if (!janela) return;
+    var raiz = janela.closest("[data-foto-lado]");
+    if (!raiz) return;
+    gesto = { origem: origem, id: id, x: x, y: y, dx: 0,
+      horizontal: false, raiz: raiz,
+      indice: parseInt(raiz.getAttribute("data-indice"), 10) || 0 };
+  }
+  function mover(origem, id, x, y, ev) {
+    if (!gesto || gesto.origem !== origem || gesto.id !== id) return;
+    var dx = x - gesto.x, dy = y - gesto.y;
+    if (!gesto.horizontal && Math.abs(dx) > 8 &&
+        Math.abs(dx) > Math.abs(dy)) gesto.horizontal = true;
+    if (!gesto.horizontal) return;
+    if (ev && ev.preventDefault) ev.preventDefault();
+    gesto.dx = dx;
+    mostrar(gesto.raiz, gesto.indice, dx);
+  }
+  function terminar(origem, id, x) {
+    if (!gesto || gesto.origem !== origem || gesto.id !== id) return;
+    var g = gesto; gesto = null;
+    if (!g.horizontal) return;
+    var dx = (typeof x === "number" ? x - g.x : g.dx);
+    var limiar = Math.min(70, Math.max(36, passo(g.raiz) * 0.18));
+    var destino = g.indice + (dx <= -limiar ? 1 : dx >= limiar ? -1 : 0);
+    mostrar(g.raiz, destino);
+    if (Math.abs(dx) > 10) suprimirCliqueAte = Date.now() + 450;
+  }
+  document.addEventListener("pointerdown", function (ev) {
+    comecar("pointer", ev.pointerId, ev.clientX, ev.clientY, ev.target);
+  }, { passive: true });
+  document.addEventListener("pointermove", function (ev) {
+    mover("pointer", ev.pointerId, ev.clientX, ev.clientY, ev);
+  }, { passive: false });
+  document.addEventListener("pointerup", function (ev) {
+    terminar("pointer", ev.pointerId, ev.clientX);
+  }, { passive: true });
+  document.addEventListener("pointercancel", function (ev) {
+    terminar("pointer", ev.pointerId);
+  }, { passive: true });
+  /* Toque sem Pointer Events (e simulacao): gesto ja aberto
+     pelo pointer faz o toque ser ignorado, sem passar 2x. */
+  document.addEventListener("touchstart", function (ev) {
+    var t = ev.touches && ev.touches[0];
+    if (t) comecar("touch", t.identifier, t.clientX, t.clientY, ev.target);
+  }, { passive: true });
+  document.addEventListener("touchmove", function (ev) {
+    var t = ev.touches && ev.touches[0];
+    if (t) mover("touch", t.identifier, t.clientX, t.clientY, ev);
+  }, { passive: false });
+  document.addEventListener("touchend", function (ev) {
+    var t = ev.changedTouches && ev.changedTouches[0];
+    if (t) terminar("touch", t.identifier, t.clientX);
+  }, { passive: true });
+  document.addEventListener("touchcancel", function (ev) {
+    var t = ev.changedTouches && ev.changedTouches[0];
+    if (t) terminar("touch", t.identifier);
+  }, { passive: true });
+  /* Arrastar nao abre a foto grande no soltar. */
+  document.addEventListener("click", function (ev) {
+    if (Date.now() < suprimirCliqueAte && ev.target &&
+        ev.target.closest && ev.target.closest("[data-foto-janela]")) {
+      ev.preventDefault(); ev.stopPropagation();
+    }
+  }, true);
+
+  aplicarTodos();
+  [300, 1200, 3000].forEach(function (ms) {
+    setTimeout(aplicarTodos, ms);
+  });
+  window.addEventListener("resize", aplicarTodos);
+  try {
+    var espera = null;
+    new MutationObserver(function () {
+      clearTimeout(espera);
+      espera = setTimeout(aplicarTodos, 120);
+    }).observe(document.body, { childList: true, subtree: true });
+  } catch (e) {}
 })();
 </script>
 
