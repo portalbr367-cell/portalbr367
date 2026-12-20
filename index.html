@@ -4793,9 +4793,30 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <!-- IDEIAS-19-12: busca rapida, um toque filtra na cidade escolhida -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" role="group" aria-label="Busca rápida">
           <span class="text-[11px] font-extrabold text-charcoal-800 whitespace-nowrap">Busca rápida:</span>
-          <button type="button" data-quick="pizza" aria-pressed="false" onclick="portalQuickSearch('pizza')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🍕 Pizza</button>
+          <button type="button" id="quick-comida-1" data-quick="pizza" aria-pressed="false" onclick="portalQuickSearch('pizza')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🍕 Pizza</button>
           <!-- BUSCA-RAPIDA-PIZZA-LANCHE-19-12 -->
-          <button type="button" data-quick="lanche" aria-pressed="false" onclick="portalQuickSearch('lanche')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🍔 Lanche</button>
+          <button type="button" id="quick-comida-2" data-quick="lanche" aria-pressed="false" onclick="portalQuickSearch('lanche')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🍔 Lanche</button>
+          <script>
+            /* BUSCA-RAPIDA-HORARIO-20-12: de dia (manha cedo
+               e tarde) Almoco/Sorvete no lugar de Pizza/
+               Lanche, ja ao nascer, sem piscar errado. */
+            (function () {
+              try {
+                var m = window.__portalSaoPauloParts
+                  ? window.__portalSaoPauloParts(new Date()).minutes
+                  : new Date().getHours() * 60 + new Date().getMinutes();
+                if (m < 300 || m >= 1080) return;
+                var b1 = document.getElementById("quick-comida-1");
+                var b2 = document.getElementById("quick-comida-2");
+                if (b1) { b1.setAttribute("data-quick", "almoco");
+                  b1.setAttribute("onclick", "portalQuickSearch('almoco')");
+                  b1.textContent = "\uD83C\uDF7D\uFE0F Almo\u00E7o"; }
+                if (b2) { b2.setAttribute("data-quick", "sorvete");
+                  b2.setAttribute("onclick", "portalQuickSearch('sorvete')");
+                  b2.textContent = "\uD83C\uDF66 Sorvete"; }
+              } catch (e) {}
+            })();
+          </script>
           <button type="button" data-quick="farmacia" aria-pressed="false" onclick="portalQuickSearch('farmacia')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">💊 Farmácia</button>
           <button type="button" data-quick="posto" aria-pressed="false" onclick="portalQuickSearch('posto')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">⛽ Posto aberto</button>
           <!-- BUSCA-RAPIDA-URGENTE-19-12 -->
@@ -4812,7 +4833,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <button type="button" data-quick="conserto" aria-pressed="false" onclick="portalQuickSearch('conserto')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🔧 Conserto</button>
           <button type="button" data-quick="salao" aria-pressed="false" onclick="portalQuickSearch('salao')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">💇 Salão livre hoje</button>
           <!-- BUSCA-BOLO-19-12: bolo e marmita uma vez so, sem marmita duplicada -->
-          <button type="button" data-quick="bolo" aria-pressed="false" onclick="portalQuickSearch('bolo')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🎂 Bolo e marmita</button>
+          <button type="button" data-quick="bolo" aria-pressed="false" onclick="portalQuickSearch('bolo')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🎂 Bolo</button>
           <button type="button" data-quick="frete" aria-pressed="false" onclick="portalQuickSearch('frete')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🚚 Mudança e frete</button>
           <button type="button" data-quick="aluguel" aria-pressed="false" onclick="portalQuickSearch('aluguel')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🏠 Aluguel</button>
         </div>
@@ -8555,6 +8576,29 @@ window.updateFoodTimeHighlight = function() {
   el.setAttribute("aria-current", "true");
   el.title = "Destaque agora pelo hor\xE1rio";
   el.classList.add("portal-horario-destaque");
+  /* ALMOCAR-PISCANDO-20-12: pisca suave das 10h as 15h
+     (horario do almoco em Minas); pizza da noite igual. */
+  el.classList.toggle("portal-almocar-piscando",
+    isDay && minutosComida >= 600 && minutosComida < 900);
+  /* BUSCA-RAPIDA-HORARIO-20-12: os dois primeiros botoes da
+     busca rapida trocam pelo horario, sem duplicar: de dia
+     (manha cedo e tarde) Almoco/Sorvete, a noite Pizza/
+     Lanche. */
+  var rapidos = isDay
+    ? [["almoco", "\u{1F37D}\uFE0F Almo\xE7o"],
+       ["sorvete", "\u{1F366} Sorvete"]]
+    : [["pizza", "\u{1F355} Pizza"],
+       ["lanche", "\u{1F354} Lanche"]];
+  rapidos.forEach(function (r, i) {
+    var b = document.getElementById("quick-comida-" + (i + 1));
+    if (!b || b.getAttribute("data-quick") === r[0]) return;
+    b.setAttribute("data-quick", r[0]);
+    b.setAttribute("onclick", "portalQuickSearch('" + r[0] + "')");
+    b.setAttribute("aria-pressed", "false");
+    b.classList.remove("bg-terracotta-500", "text-white");
+    b.classList.add("bg-white");
+    b.textContent = r[1];
+  });
 };
 try {
   window.updateFoodTimeHighlight();
@@ -9629,9 +9673,15 @@ window.portalSearchGroups = [
   { label: "Lanche", section: "onde-comer",
     query: ["lanche", "hamburguer", "hamburger", "sanduiche", "lanchonete"],
     match: ["lanche", "lanches", "hamburguer", "lanchonete", "sanduiche", "lanche artesanal"] },
-  { label: "Bolo e marmita", section: "guia-turismo",
-    query: ["bolo e marmita", "bolo", "boleira", "confeitaria", "marmita", "almoco por encomenda"],
-    match: ["bolo", "boleira", "confeitaria", "marmita", "almoco pra obra", "almoco de domingo", "bolo, salgado e marmita"] },
+  { label: "Almoço", section: "onde-comer",
+    query: ["almoco", "almoço", "restaurante", "marmita", "marmitex"],
+    match: ["almoco", "almoco do dia", "restaurante", "marmita", "marmitex", "almoco pra obra", "almoco de domingo", "refeicao"] },
+  { label: "Sorvete", section: "onde-comer",
+    query: ["sorvete", "sorveteria", "acai", "açaí", "picole"],
+    match: ["sorvete", "sorveteria", "acai", "picole", "gelato"] },
+  { label: "Bolo", section: "guia-turismo",
+    query: ["bolo", "boleira", "confeitaria"],
+    match: ["bolo", "boleira", "confeitaria"] },
   { label: "Manicure e pedicure", section: "guia-turismo",
     query: ["unha", "manicure", "pedicure"],
     match: ["unha", "manicure", "pedicure"] },
@@ -18756,12 +18806,12 @@ window.addEventListener("DOMContentLoaded", () => {
       scrollToId("guia-turismo");
       return;
     }
-    if (["pizza", "lanche", "farmacia", "diarista", "baba", "guincho", "borracheiro", "chaveiro", "marmita", "entrega", "conserto", "bolo", "frete"].indexOf(kind) >= 0) {
-      setSearch({ pizza: "pizza", lanche: "lanche", farmacia: "farmácia", diarista: "diarista", baba: "babá", guincho: "guincho", borracheiro: "borracheiro", chaveiro: "chaveiro", marmita: "marmita", entrega: "entrega", conserto: "conserto", bolo: "bolo e marmita", frete: "frete" }[kind]);
+    if (["pizza", "lanche", "almoco", "sorvete", "farmacia", "diarista", "baba", "guincho", "borracheiro", "chaveiro", "marmita", "entrega", "conserto", "bolo", "frete"].indexOf(kind) >= 0) {
+      setSearch({ pizza: "pizza", lanche: "lanche", almoco: "almoço", sorvete: "sorvete", farmacia: "farmácia", diarista: "diarista", baba: "babá", guincho: "guincho", borracheiro: "borracheiro", chaveiro: "chaveiro", marmita: "marmita", entrega: "entrega", conserto: "conserto", bolo: "bolo", frete: "frete" }[kind]);
       if (typeof renderAdsSection === "function") renderAdsSection();
       if (typeof renderDirectorySection === "function") renderDirectorySection();
       if (typeof renderFoodSection === "function") renderFoodSection();
-      scrollToId(["pizza", "lanche", "marmita", "bolo"].indexOf(kind) >= 0 ? "onde-comer" : (["guincho", "borracheiro", "chaveiro"].indexOf(kind) >= 0 ? "mobilidade-socorro" : "guia-turismo"));
+      scrollToId(["pizza", "lanche", "almoco", "sorvete", "marmita", "bolo"].indexOf(kind) >= 0 ? "onde-comer" : (["guincho", "borracheiro", "chaveiro"].indexOf(kind) >= 0 ? "mobilidade-socorro" : "guia-turismo"));
       return;
     }
     setSearch(kind === "taxi" ? "táxi" : "");
@@ -21095,7 +21145,21 @@ window.addEventListener("DOMContentLoaded", () => {
     nav.innerHTML = "";
     if (aberto) nav.appendChild(aberto);
     if (almocar) nav.appendChild(almocar);
-    GRUPOS.forEach(function (g) {
+    /* CONHECA-ANTES-20-12: na barra, Conheca sua cidade vem
+       antes de Pra onde ir. So a barra muda de ordem; as
+       secoes da pagina ficam onde estavam. */
+    var ordemMenu = GRUPOS.slice();
+    var iConheca = ordemMenu.findIndex(function (g) {
+      return g[0] === "conheca";
+    });
+    if (iConheca > 0) {
+      var grupoConheca = ordemMenu.splice(iConheca, 1)[0];
+      var iComer = ordemMenu.findIndex(function (g) {
+        return g[0] === "comer";
+      });
+      ordemMenu.splice(iComer >= 0 ? iComer : 0, 0, grupoConheca);
+    }
+    ordemMenu.forEach(function (g) {
       /* FILA-ABERTO-SEM-DUPLICAR-19-12: Emprego, Servicos e
          Empresas e Comprar e vender ja tem lugar proprio na
          pagina, nao repetem na fila do Aberto agora. */
@@ -29784,5 +29848,42 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   setTimeout(enxugarVazias, 4000);
 })();
 </script>
+<!-- ALMOCAR-CIDADE-20-12: Onde almocar piscando no horario do
+     almoco (10h-15h, Minas) e Conheca sua cidade antes de
+     Pra onde ir na barra do topo. Busca rapida de dia
+     Almoco/Sorvete, a noite Pizza/Lanche; Bolo so bolo.
+     Pizza da noite igual. -->
+<style>
+  @keyframes portalAlmocarPisca {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+      filter: brightness(1) saturate(1);
+      box-shadow: 0 0 0 0 rgba(217,161,58,0),
+                  0 4px 14px rgba(169,79,54,.40);
+    }
+    50% {
+      opacity: .82;
+      transform: scale(1.045);
+      filter: brightness(1.16) saturate(1.12);
+      box-shadow: 0 0 0 5px rgba(217,161,58,.50),
+                  0 0 18px rgba(217,161,58,.60);
+    }
+  }
+  html body header.portal-main-header #nav-almocar-lanche.portal-almocar-piscando {
+    position: relative;
+    z-index: 2;
+    will-change: transform, opacity;
+    animation-name: portalAlmocarPisca !important;
+    animation-duration: 1.6s !important;
+    animation-timing-function: ease-in-out !important;
+    animation-iteration-count: infinite !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html body header.portal-main-header #nav-almocar-lanche.portal-almocar-piscando {
+      animation: none !important;
+    }
+  }
+</style>
 </body>
 </html>
