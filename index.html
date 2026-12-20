@@ -4796,8 +4796,6 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <button type="button" data-quick="pizza" aria-pressed="false" onclick="portalQuickSearch('pizza')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🍕 Pizza</button>
           <!-- BUSCA-RAPIDA-PIZZA-LANCHE-19-12 -->
           <button type="button" data-quick="lanche" aria-pressed="false" onclick="portalQuickSearch('lanche')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🍔 Lanche</button>
-          <!-- BUSCA-LISTA-COMPRAS-19-12: lista de compras depois do lanche -->
-          <button type="button" data-quick="lista-compras" aria-pressed="false" onclick="portalAbrirListas()" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🛒 Lista de compras</button>
           <button type="button" data-quick="farmacia" aria-pressed="false" onclick="portalQuickSearch('farmacia')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">💊 Farmácia</button>
           <button type="button" data-quick="posto" aria-pressed="false" onclick="portalQuickSearch('posto')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">⛽ Posto aberto</button>
           <!-- BUSCA-RAPIDA-URGENTE-19-12 -->
@@ -4922,6 +4920,17 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <button type="button" id="receita-voto-nao-gosto" class="portal-receita-voto-btn" aria-pressed="false" onmousedown="event.preventDefault()" onclick="portalVotarReceita('nao-gosto',event)">👎 Eu não gosto <small id="receita-voto-nao-gosto-n">0</small></button>
         </div>
         <div id="receitas-comunidade" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- LISTA-RECEITA-19-12: lista de compras abaixo das receitas -->
+    <section id="lista-compras-abaixo-receita" aria-label="Lista de compras" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+      <div class="clay-card border border-sand-300 rounded-3xl p-4 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center gap-3">
+        <div class="flex-1 min-w-0">
+          <h2 class="font-display font-extrabold text-lg sm:text-xl text-charcoal-900">🛒 Lista de compras</h2>
+          <p class="text-xs sm:text-sm text-charcoal-800/85 mt-1">Anote o que precisa comprar e marque o que já pegou. Suas listas ficam guardadas e só você vê.</p>
+        </div>
+        <button type="button" onclick="portalAbrirListas()" class="px-5 py-3 rounded-xl text-white text-sm font-extrabold transition shadow shrink-0" style="background:#315B47">Abrir Minhas Listas</button>
       </div>
     </section>
 
@@ -23872,7 +23881,8 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
   /* ---------- Cartao de entrada depois da Receita do dia ---------- */
   function montarEntrada() {
     if ($("pausa-cafe-entrada")) return;
-    var ref = $("receita-versiculo");
+    /* LISTA-RECEITA-19-12: depois da lista de compras */
+    var ref = $("lista-compras-abaixo-receita") || $("receita-versiculo");
     if (!ref || !ref.parentNode) return;
     var sec = document.createElement("section");
     sec.id = "pausa-cafe-entrada";
