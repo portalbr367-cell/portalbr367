@@ -7903,7 +7903,35 @@ function cityPageBlockHtml(key, title, value) {
   } else {
     inner = `<p>${escapeHTML(value)}</p>`;
   }
-  return `<details class="rounded-2xl border border-sand-300 bg-sand-50 p-3"><summary class="text-sm font-extrabold text-charcoal-900 cursor-pointer">${escapeHTML(title)}</summary><div class="mt-2.5 text-xs text-charcoal-800/85 space-y-2">${inner}</div></details>`;
+  const aberto = ["apresentacao", "galeria", "historia"].includes(key) ? " open" : "";
+  return `<details${aberto} class="rounded-2xl border border-sand-300 bg-sand-50 p-3"><summary class="text-sm font-extrabold text-charcoal-900 cursor-pointer">${escapeHTML(title)}</summary><div class="mt-2.5 text-xs text-charcoal-800/85 space-y-2">${inner}</div></details>`;
+}
+/* CHAPADA-VISIVEL-20-12: cartao na entrada com foto da cidade
+   escolhida, so quando a cidade tem galeria. Toque leva pra
+   secao Conheca, onde historia e fotos ja estao abertas. */
+function portalConhecaEntrada(cityName, page) {
+  const galeria = page && page.blocks && Array.isArray(page.blocks.galeria)
+    ? page.blocks.galeria.filter((f) => f && f.url) : [];
+  let cartao = document.getElementById("portal-conheca-entrada");
+  if (!galeria.length) { if (cartao) cartao.remove(); return; }
+  if (!cartao) {
+    cartao = document.createElement("section");
+    cartao.id = "portal-conheca-entrada";
+    cartao.className = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3";
+    const ancora = document.getElementById("cidade-monumento-card");
+    if (ancora && ancora.parentNode) ancora.parentNode.insertBefore(cartao, ancora.nextSibling);
+    else document.querySelector("main").appendChild(cartao);
+  }
+  const nome = cityName.replace(/-MG$/, "");
+  cartao.innerHTML = `<a href="#conheca-cidade" class="flex items-center gap-3 bg-white rounded-3xl border-2 border-terracotta-500/40 p-3 shadow-sm">
+      <img loading="lazy" decoding="async" src="${escapeHTML(galeria[0].url)}" alt="${escapeHTML(galeria[0].descricao || nome)}" class="w-24 h-20 shrink-0 rounded-2xl object-cover" />
+      <span class="min-w-0">
+        <span class="block font-display text-base font-extrabold text-charcoal-900">\u{1F4CD} Conhe\xE7a ${escapeHTML(nome)}</span>
+        <span class="block text-xs font-bold text-charcoal-800/85">Hist\xF3ria e fotos da cidade \u2014 toque pra ver</span>
+        <span class="block text-[10px] text-charcoal-800/70">Foto: ${escapeHTML(galeria[0].credito || "")}</span>
+      </span>
+      <span class="ml-auto text-xl font-extrabold text-terracotta-600">\u203A</span>
+    </a>`;
 }
 function renderCityPage() {
   const cityName = state.selectedCity;
@@ -7917,6 +7945,7 @@ function renderCityPage() {
     nav.setAttribute("href", page.legacySectionId ? "#conheca-turmalina" : "#conheca-cidade");
   }
   if (page.legacySectionId && legacy) {
+    portalConhecaEntrada(cityName, page);
     legacy.classList.remove("hidden");
     if (generic) generic.classList.add("hidden");
     if (window.renderCommunityPlaces) renderCommunityPlaces();
@@ -7925,7 +7954,15 @@ function renderCityPage() {
   if (legacy) legacy.classList.add("hidden");
   if (!generic) return;
   generic.classList.remove("hidden");
-  const blocksHtml = CITY_PAGE_BLOCKS.map(([key, title]) => cityPageBlockHtml(key, title, (page.blocks || {})[key])).join("");
+  /* CHAPADA-VISIVEL-20-12: foto e historia visiveis sem tocar;
+     galeria sobe pra depois da apresentacao. */
+  const ordemVisivel = ["apresentacao", "galeria", "historia", "cultura"];
+  const blocksHtml = CITY_PAGE_BLOCKS
+    .map(([key, title], i) => [key, title, ordemVisivel.includes(key) ? ordemVisivel.indexOf(key) : 10 + i])
+    .sort((a, b) => a[2] - b[2])
+    .map(([key, title]) => cityPageBlockHtml(key, title, (page.blocks || {})[key])).join("");
+  generic.style.scrollMarginTop = "90px";
+  portalConhecaEntrada(cityName, page);
   const box = document.getElementById("conheca-cidade-conteudo");
   if (!box) return;
   box.innerHTML = `
