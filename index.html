@@ -4575,6 +4575,108 @@ html.portal-dark body header.portal-main-header #portal-weather {
       }
     }
   </style>
+  <style id="portal-cidades-lista-20-12">
+    /* CIDADES-LISTA-20-12: lista das 55 cidades com fundo
+       solido, sem transparencia e sem piscar (print 12:06). */
+    html body header.portal-main-header.portal-main-header.portal-main-header .portal-city-pill {
+      cursor: pointer !important;
+    }
+    html body header.portal-main-header.portal-main-header.portal-main-header #global-city-selector {
+      pointer-events: none !important;
+      background: #FFFFFF !important; background-color: #FFFFFF !important;
+      color: #203A55 !important; color-scheme: light !important;
+      opacity: 1 !important;
+    }
+    html body header.portal-main-header.portal-main-header.portal-main-header #global-city-selector option {
+      background: #FFFFFF !important; background-color: #FFFFFF !important;
+      color: #203A55 !important; opacity: 1 !important;
+    }
+    #portal-cidades-lista {
+      position: fixed !important; inset: 0 !important;
+      z-index: 10000 !important;
+      background: rgba(32,58,85,.55) !important;
+      display: none; align-items: flex-end; justify-content: center;
+      opacity: 1 !important; animation: none !important;
+      transition: none !important;
+    }
+    #portal-cidades-lista.aberta { display: flex !important; }
+    #portal-cidades-lista .portal-cidades-painel {
+      background: #F5F4EF !important; background-color: #F5F4EF !important;
+      opacity: 1 !important; animation: none !important;
+      transition: none !important;
+      width: min(94vw, 430px) !important;
+      max-height: 82dvh !important;
+      border-radius: 22px 22px 0 0 !important;
+      border: 1px solid #E7D8C4 !important;
+      box-shadow: 0 -8px 32px rgba(32,58,85,.35) !important;
+      display: flex !important; flex-direction: column !important;
+      overflow: hidden !important;
+      font-family: Inter, system-ui, Arial, sans-serif !important;
+    }
+    @media (min-width: 640px) {
+      #portal-cidades-lista { align-items: center !important; }
+      #portal-cidades-lista .portal-cidades-painel {
+        border-radius: 22px !important;
+      }
+    }
+    #portal-cidades-lista .portal-cidades-cabeca {
+      display: flex !important; align-items: center !important;
+      justify-content: space-between !important; gap: .75rem !important;
+      padding: .9rem 1rem .55rem !important;
+      background: #F5F4EF !important;
+    }
+    #portal-cidades-lista .portal-cidades-titulo {
+      color: #203A55 !important; font-weight: 800 !important;
+      font-size: 1.05rem !important; line-height: 1.2 !important;
+    }
+    #portal-cidades-lista .portal-cidades-sub {
+      color: #6B5A4A !important; font-size: .78rem !important;
+      font-weight: 600 !important; margin-top: .15rem !important;
+    }
+    #portal-cidades-lista .portal-cidades-fechar {
+      flex: 0 0 auto !important; width: 44px !important;
+      height: 44px !important; border-radius: 999px !important;
+      border: 1px solid #E7D8C4 !important; background: #FFFFFF !important;
+      color: #203A55 !important; font-size: 1.15rem !important;
+      font-weight: 800 !important; cursor: pointer !important;
+    }
+    #portal-cidades-lista .portal-cidades-busca {
+      margin: .35rem 1rem .65rem !important;
+      padding: .8rem .95rem !important; border-radius: 14px !important;
+      border: 1px solid #E7D8C4 !important; background: #FFFFFF !important;
+      color: #203A55 !important; font-size: 1rem !important;
+      font-weight: 600 !important; outline: none !important;
+      width: calc(100% - 2rem) !important; box-sizing: border-box !important;
+    }
+    #portal-cidades-lista .portal-cidades-itens {
+      list-style: none !important; margin: 0 !important;
+      padding: 0 .55rem calc(.8rem + env(safe-area-inset-bottom)) !important;
+      overflow-y: auto !important; -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain !important;
+      background: #F5F4EF !important; opacity: 1 !important;
+    }
+    #portal-cidades-lista .portal-cidades-item {
+      display: flex !important; align-items: center !important;
+      justify-content: space-between !important; gap: .75rem !important;
+      width: 100% !important; min-height: 50px !important;
+      padding: .7rem .8rem !important; margin: 0 0 .3rem !important;
+      border: 1px solid #EDE3D2 !important; border-radius: 14px !important;
+      background: #FFFFFF !important; background-color: #FFFFFF !important;
+      color: #203A55 !important; font-size: 1rem !important;
+      font-weight: 700 !important; text-align: left !important;
+      cursor: pointer !important; opacity: 1 !important;
+      animation: none !important; transition: none !important;
+    }
+    #portal-cidades-lista .portal-cidades-item.selecionada {
+      background: #A94F36 !important; background-color: #A94F36 !important;
+      border-color: #A94F36 !important; color: #F5F4EF !important;
+    }
+    #portal-cidades-lista .portal-cidades-vazia {
+      padding: 1rem !important; color: #6B5A4A !important;
+      font-weight: 700 !important; text-align: center !important;
+      background: #F5F4EF !important;
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
@@ -4817,6 +4919,167 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <select autocomplete="off" id="global-city-selector" onchange="changeSelectedCity(this.value)" class="w-full text-xs sm:text-sm font-bold text-charcoal-900 bg-transparent focus:outline-none cursor-pointer"></select>
           </div>
         </div>
+        <script>
+        /* CIDADES-LISTA-20-12: lista das 55 cidades solida, sem
+           o popup nativo transparente do celular (print 12:06).
+           O select continua valendo por baixo; quem recebe o
+           toque e a caixinha da cidade. */
+        (function () {
+          if (window.__portalCidadesLista) return;
+          window.__portalCidadesLista = true;
+          var fundo = null, itensEl = null, buscaEl = null;
+          var rolagemAntes = "";
+          function sel() {
+            return document.getElementById("global-city-selector");
+          }
+          function semAcento(s) {
+            return String(s || "").normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "").toLowerCase();
+          }
+          function montar() {
+            if (fundo) return;
+            fundo = document.createElement("div");
+            fundo.id = "portal-cidades-lista";
+            fundo.setAttribute("role", "dialog");
+            fundo.setAttribute("aria-modal", "true");
+            fundo.setAttribute("aria-label", "Escolha sua cidade");
+            fundo.innerHTML =
+              '<div class="portal-cidades-painel">' +
+                '<div class="portal-cidades-cabeca">' +
+                  '<div><div class="portal-cidades-titulo">' +
+                    "📍 Escolha sua cidade</div>" +
+                  '<div class="portal-cidades-sub">' +
+                    "55 cidades do Vale do Jequitinhonha</div></div>" +
+                  '<button type="button" class="portal-cidades-fechar" ' +
+                    'aria-label="Fechar lista de cidades">✕</button>' +
+                "</div>" +
+                '<input type="search" class="portal-cidades-busca" ' +
+                  'placeholder="Buscar cidade..." autocomplete="off" ' +
+                  'autocorrect="off" autocapitalize="none" ' +
+                  'spellcheck="false" aria-label="Buscar cidade">' +
+                '<ul class="portal-cidades-itens" role="listbox" ' +
+                  'aria-label="Cidades do Vale"></ul>' +
+              "</div>";
+            document.body.appendChild(fundo);
+            itensEl = fundo.querySelector(".portal-cidades-itens");
+            buscaEl = fundo.querySelector(".portal-cidades-busca");
+            fundo.addEventListener("click", function (e) {
+              if (e.target === fundo) fechar();
+            });
+            fundo.querySelector(".portal-cidades-fechar")
+              .addEventListener("click", fechar);
+            buscaEl.addEventListener("input", function () {
+              desenhar(buscaEl.value);
+            });
+            itensEl.addEventListener("click", function (e) {
+              var b = e.target.closest
+                ? e.target.closest(".portal-cidades-item") : null;
+              if (b) escolher(b.getAttribute("data-cidade"));
+            });
+            document.addEventListener("keydown", function (e) {
+              if (!fundo.classList.contains("aberta")) return;
+              if (e.key === "Escape") fechar();
+            });
+          }
+          function desenhar(filtro) {
+            var s = sel(), atual = s ? s.value : "";
+            var termo = semAcento(filtro || "").trim();
+            var cidades = [];
+            if (s) {
+              for (var i = 0; i < s.options.length; i++) {
+                cidades.push(s.options[i].value);
+              }
+            }
+            var visiveis = cidades.filter(function (c) {
+              return !termo || semAcento(c).indexOf(termo) >= 0;
+            });
+            if (!visiveis.length) {
+              itensEl.innerHTML = '<li class="portal-cidades-vazia">' +
+                "Nenhuma cidade com esse nome.</li>";
+              return;
+            }
+            itensEl.innerHTML = visiveis.map(function (c) {
+              var marcada = c === atual;
+              return '<li><button type="button" role="option" ' +
+                'aria-selected="' + (marcada ? "true" : "false") + '" ' +
+                'class="portal-cidades-item' +
+                (marcada ? " selecionada" : "") + '" data-cidade="' +
+                c.replace(/"/g, "&quot;") + '"><span>' + c +
+                "</span>" + (marcada ? "<span>✓</span>" : "") +
+                "</button></li>";
+            }).join("");
+          }
+          function abrir() {
+            montar();
+            if (fundo.classList.contains("aberta")) { fechar(); return; }
+            buscaEl.value = "";
+            desenhar("");
+            rolagemAntes = document.body.style.overflow || "";
+            document.body.style.overflow = "hidden";
+            fundo.classList.add("aberta");
+            var s = sel();
+            var pill = s && s.closest ? s.closest(".portal-city-pill") : null;
+            if (pill) pill.setAttribute("aria-expanded", "true");
+            var marcada = itensEl.querySelector(".selecionada");
+            if (marcada && marcada.scrollIntoView) {
+              try { marcada.scrollIntoView({ block: "center" }); }
+              catch (e) { marcada.scrollIntoView(); }
+            }
+          }
+          function fechar() {
+            if (!fundo || !fundo.classList.contains("aberta")) return;
+            fundo.classList.remove("aberta");
+            document.body.style.overflow = rolagemAntes;
+            var s = sel();
+            var pill = s && s.closest ? s.closest(".portal-city-pill") : null;
+            if (pill) pill.setAttribute("aria-expanded", "false");
+          }
+          function escolher(cidade) {
+            var s = sel();
+            fechar();
+            if (!s || !cidade || s.value === cidade) return;
+            s.value = cidade;
+            var ev;
+            try {
+              ev = new Event("change", { bubbles: true });
+            } catch (e) {
+              ev = document.createEvent("Event");
+              ev.initEvent("change", true, false);
+            }
+            s.dispatchEvent(ev);
+          }
+          function ligar() {
+            var s = sel();
+            if (!s) return false;
+            var pill = s.closest ? s.closest(".portal-city-pill") : null;
+            if (!pill || pill.__portalCidadesLigada) return !!pill;
+            pill.__portalCidadesLigada = true;
+            pill.setAttribute("role", "button");
+            pill.setAttribute("tabindex", "0");
+            pill.setAttribute("aria-haspopup", "listbox");
+            pill.setAttribute("aria-expanded", "false");
+            pill.setAttribute("aria-label",
+              "Cidade selecionada. Toque para escolher outra cidade");
+            pill.addEventListener("click", function (e) {
+              e.preventDefault();
+              abrir();
+            });
+            pill.addEventListener("keydown", function (e) {
+              if (e.key === "Enter" || e.key === " " ||
+                  e.key === "ArrowDown") {
+                e.preventDefault();
+                abrir();
+              }
+            });
+            return true;
+          }
+          if (!ligar()) {
+            document.addEventListener("DOMContentLoaded", ligar);
+          }
+          window.portalAbrirListaCidades = abrir;
+          window.portalFecharListaCidades = fechar;
+        })();
+        </script>
 
         <!-- Ações do Participante, Publicação & Admin -->
         <div class="flex items-center gap-2">
