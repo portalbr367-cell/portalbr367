@@ -7847,8 +7847,25 @@ const CITY_PAGE_BLOCKS = [
 ];
 const CITY_PAGES_DATA = {
   /* Turmalina: conteúdo atual preservado na seção legada. */
-  "Turmalina-MG": { status: "revisao", updatedAt: "16/12/2026", legacySectionId: "conheca-turmalina", blocks: {} }
-  /* As outras 54 cidades: sem entrada de propósito = não iniciada. */
+  "Turmalina-MG": { status: "revisao", updatedAt: "16/12/2026", legacySectionId: "conheca-turmalina", blocks: {} },
+  /* CHAPADA-HISTORIA-20-12: Adellia mandou link Blog Mauricio
+     Costa 20/12. Resumo com credito; fotos sem licenca livre
+     nao copiadas, espaco de envio do morador continua. */
+  "Chapada do Norte-MG": { status: "revisao", updatedAt: "20/12/2026", blocks: {
+    apresentacao: "Chapada do Norte fica no Médio Jequitinhonha. A cidade nasceu do ouro, guarda igrejas e casarões antigos, comunidades quilombolas, artesanato conhecido e a Festa de Nossa Senhora do Rosário dos Homens Pretos.",
+    historia: [
+      { titulo: "Começo em 1728", texto: "Moradores dos povoados de Paiol e Itaipava se mudaram para perto do Rio Capivari depois da descoberta de ouro. Nasceu ali o Arraial de Santa Cruz, começo da Chapada do Norte de hoje." },
+      { titulo: "Tempo do ouro", texto: "Em 1850 o lugar passou a se chamar Santa Cruz da Chapada. Lavras como Morro do Pilão, Córrego da Misericórdia, Gravatá/Quebra Bateia e Batatal tiraram muito ouro da terra." },
+      { titulo: "Distrito de Minas Novas", texto: "Em 1911, Santa Cruz da Chapada virou distrito de Minas Novas. Em 1920 o distrito tinha cerca de 9.187 moradores." },
+      { titulo: "Cidade em 1963", texto: "A emancipação veio pela Lei nº 2.764, de 30 de dezembro de 1962. Chapada do Norte foi instalada em 1º de março de 1963, com Affonso Pimenta Figueiredo como primeiro governante, chamado de intendente." },
+      { titulo: "Fonte", texto: "Resumo feito pelo Portal a partir do texto de Fabiane Cinara Vissotto e Edinaldo Aparecido Soares, publicado no Blog Maurício Costa: mauricioapcosta.blogspot.com/2015/02/chapada-do-norte-52-anos-de-emancipacao.html — as fotos de lá são de Maurício Costa e só entram aqui com autorização dele. Por enquanto, morador pode mandar foto pelo botão Enviar foto e escrever." }
+    ],
+    cultura: [
+      { titulo: "Festa do Rosário dos Homens Pretos", texto: "Festa tradicional da cidade. Em 8 de maio de 2013 recebeu do IEPHA-MG o título de Patrimônio Imaterial Cultural de Minas Gerais, primeira celebração do estado a receber esse título, segundo a fonte." },
+      { titulo: "Igrejas, casarões e artesanato", texto: "A cidade guarda patrimônio antigo nas igrejas e nos casarões, grupos folclóricos, danças e cantorias, comunidades remanescentes de quilombo, comida típica e artesanato reconhecido no Brasil todo." }
+    ]
+  } }
+  /* As outras 53 cidades: sem entrada de propósito = não iniciada. */
 };
 function getCityPage(cityName) {
   return CITY_PAGES_DATA[cityName] || { status: "nao-iniciada", updatedAt: "", blocks: {} };
