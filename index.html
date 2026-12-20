@@ -4346,6 +4346,41 @@ html.portal-dark body header.portal-main-header #portal-weather {
       header.portal-main-header #nav-almocar-lanche { animation: none !important; }
     }
   </style>
+
+  <style id="portal-sol-noite-19-12">
+    /* SOL-NOITE-19-12: primeiro quadro a noite sem sol nenhum.
+       Vale pelo ceu inicial (antes do topo) e pelo data-sky
+       (depois, acompanhando a hora). Visual do tempo igual:
+       de dia nada muda, a noite so some o que ja era pra sumir. */
+    html[data-portal-initial-sky="noite"] body header.portal-main-header.portal-main-header.portal-main-header .portal-sky-fx .fx-sun,
+    html[data-portal-initial-sky="madrugada"] body header.portal-main-header.portal-main-header.portal-main-header .portal-sky-fx .fx-sun,
+    html body header.portal-main-header.portal-main-header.portal-main-header[data-sky="noite"] .portal-sky-fx .fx-sun,
+    html body header.portal-main-header.portal-main-header.portal-main-header[data-sky="madrugada"] .portal-sky-fx .fx-sun,
+    html[data-portal-initial-sky="noite"] body header.portal-main-header.portal-main-header.portal-main-header .portal-sky-scene .sky-sun,
+    html[data-portal-initial-sky="madrugada"] body header.portal-main-header.portal-main-header.portal-main-header .portal-sky-scene .sky-sun,
+    html body header.portal-main-header.portal-main-header.portal-main-header[data-sky="noite"] .portal-sky-scene .sky-sun,
+    html body header.portal-main-header.portal-main-header.portal-main-header[data-sky="madrugada"] .portal-sky-scene .sky-sun {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      animation: none !important;
+      transition: none !important;
+    }
+    html[data-portal-initial-sky="noite"] body header.portal-main-header.portal-main-header.portal-main-header .portal-sky-fx::before,
+    html[data-portal-initial-sky="madrugada"] body header.portal-main-header.portal-main-header.portal-main-header .portal-sky-fx::before,
+    html body header.portal-main-header.portal-main-header.portal-main-header[data-sky="noite"] .portal-sky-fx::before,
+    html body header.portal-main-header.portal-main-header.portal-main-header[data-sky="madrugada"] .portal-sky-fx::before {
+      opacity: 0 !important;
+      transition: none !important;
+    }
+    /* pseudo-elemento nao entra no * do ceu-estavel: sem
+       transition nas camadas ate o ceu assentar */
+    html:not(.portal-ceu-assentado) header.portal-main-header .portal-sky-fx::before,
+    html:not(.portal-ceu-assentado) header.portal-main-header .portal-sky-fx::after,
+    html:not(.portal-ceu-assentado) header.portal-main-header .portal-sky-fx *::before,
+    html:not(.portal-ceu-assentado) header.portal-main-header .portal-sky-fx *::after {
+      transition: none !important;
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
@@ -4405,6 +4440,11 @@ html.portal-dark body header.portal-main-header #portal-weather {
              primeiro desenho, sem sol piscando ao atualizar. */
           header.setAttribute("data-weather",
             window.__portalInitialWeather || "sem-dados");
+          /* SOL-NOITE-19-12: variavel do sol ja zerada a noite,
+             sem desmanchar na tela ao atualizar */
+          if (part === "noite" || part === "madrugada") {
+            header.style.setProperty("--tr-sun-opacity", "0");
+          }
         } catch (e) {}
       })();
     </script>
@@ -28115,6 +28155,36 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     var root = document.documentElement;
     root.classList.add("portal-ceu-pronto");
     setTimeout(function () { root.classList.add("portal-ceu-assentado"); }, 2500);
+    /* SOL-NOITE-19-12: ceu inicial acompanha o topo quando a
+       hora vira (noite -> manha libera o sol, e vice-versa) e
+       icone de sol do clima salvo nao fica a noite. */
+    try {
+      var header = document.querySelector("header.portal-main-header");
+      var clima = document.getElementById("portal-weather");
+      var sincronizar = function () {
+        if (!header) return;
+        var sky = header.getAttribute("data-sky");
+        if (sky && root.getAttribute("data-portal-initial-sky") !== sky) {
+          root.setAttribute("data-portal-initial-sky", sky);
+        }
+        if ((sky === "noite" || sky === "madrugada") && clima &&
+            /^\s*(☀️|🌤️|🌥️)/.test(clima.textContent || "")) {
+          clima.textContent = clima.textContent
+            .replace(/^\s*(☀️|🌤️|🌥️)/, "🌙");
+        }
+      };
+      sincronizar();
+      if (window.MutationObserver && header) {
+        new MutationObserver(sincronizar).observe(header, {
+          attributes: true, attributeFilter: ["data-sky"]
+        });
+        if (clima) {
+          new MutationObserver(sincronizar).observe(clima, {
+            childList: true, characterData: true, subtree: true
+          });
+        }
+      }
+    } catch (e) {}
   })();
   </script>
   <script id="portal-atualiza-certo-19-12-js">
@@ -28820,5 +28890,22 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     }
   </style>
 
+
+  <style id="portal-versiculo-terracota-19-12">
+    /* VERSICULO-TERRACOTA-19-12: cor oficial escolhida pela
+       Adellia, letra off-white forte, claro/escuro igual. */
+    html body #versiculo-topo .clay-card {
+      background: #A94F36 !important;
+      background-color: #A94F36 !important;
+      border: 2px solid #D9A13A !important;
+      opacity: 1 !important;
+    }
+    html body #versiculo-topo h2,
+    html body #versiculo-topo #versiculo-dia-texto,
+    html body #versiculo-topo #versiculo-dia-ref {
+      color: #F5F4EF !important;
+      opacity: 1 !important;
+    }
+  </style>
 </body>
 </html>
