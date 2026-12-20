@@ -145,12 +145,38 @@
         /* Cidade de nome comprido encolhe a letra pra caber numa
            linha so no celular, sem o MG cair sozinho pra baixo. */
         window.__portalFitHeroCity = function () {
+          /* CIDADE-GRANDE-20-12: cidade de nome comprido encolhe
+             a letra e o MG aparece inteiro no celular (print da
+             Chapada do Norte 20/12 12:31). O tamanho vai com
+             !important, senao um estilo do fim do arquivo passava
+             por cima e o MG sumia cortado na borda. Seguidores e
+             seguindo tambem encolhem a letra pra ficarem os dois
+             na mesma linha com cidade comprida. */
           var p = document.getElementById("portal-city-hero-name");
           if (!p) return;
           var n = p.textContent.trim().length;
-          p.style.fontSize = n <= 14 ? ""
-            : "clamp(.85rem, " + (98 / n).toFixed(2) + "vw, "
-              + (60 / n).toFixed(2) + "rem)";
+          var alvo = n <= 14 ? ""
+            : "clamp(.8rem, " + (112 / n).toFixed(2) + "vw, 1.55rem)";
+          var alvos = [p];
+          p.querySelectorAll(".city-hero-label").forEach(function (el) {
+            alvos.push(el);
+          });
+          alvos.forEach(function (el) {
+            if (alvo) el.style.setProperty("font-size", alvo, "important");
+            else el.style.removeProperty("font-size");
+          });
+          var rotuloCidade = document.querySelector(
+            ".portal-followers-top .city-name-label");
+          var nomeCidade = rotuloCidade
+            ? rotuloCidade.textContent.trim() : "";
+          var totalLinha = 30 + nomeCidade.length;
+          var fonteLinha = "clamp(8px, "
+            + (126 / totalLinha).toFixed(2) + "vw, 11.5px)";
+          document.querySelectorAll(
+            ".portal-followers-top .portal-followers-pill")
+            .forEach(function (el) {
+              el.style.setProperty("font-size", fonteLinha, "important");
+            });
         };
         window.__portalApplyHeroCity = function (cidade) {
           var rotulo = window.__portalHeroCityLabel(cidade);
@@ -4676,6 +4702,54 @@ html.portal-dark body header.portal-main-header #portal-weather {
       font-weight: 700 !important; text-align: center !important;
       background: #F5F4EF !important;
     }
+  </style>
+  <style id="portal-cidade-grande-20-12">
+    /* CIDADE-GRANDE-20-12: pedido da Adellia no print das 12:31
+       (Chapada do Norte): tirar as nuvens do topo, nome de cidade
+       grande menor com o MG inteiro e seguindo na mesma linha dos
+       seguidores. Foto do Vale limpa: saem as nuvens desenhadas e
+       o veu cinza de nuvem sobre a foto; sol, lua, estrelas e
+       chuva continuam como estavam. */
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header {
+      --tr-cloud-1: 0 !important; --tr-cloud-2: 0 !important;
+      --tr-cloud-3: 0 !important; --tr-cloud-veil: 0 !important;
+    }
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header .portal-sky-fx .fx-cloud,
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header .sky-clouds {
+      display: none !important; opacity: 0 !important;
+      animation: none !important; background: none !important;
+      box-shadow: none !important;
+    }
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header .portal-sky-fx::after {
+      content: none !important; display: none !important;
+      opacity: 0 !important; background: none !important;
+    }
+    /* cidade grande: uma linha so, sem cortar o MG na borda */
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name,
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name .city-hero-label {
+      white-space: nowrap !important;
+      max-width: 100% !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      line-height: 1.05 !important;
+    }
+    /* seguidores e seguindo: mesma linha, letra que cabe */
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header .portal-followers-top {
+      display: flex !important; flex-wrap: wrap !important;
+      align-items: center !important;
+      column-gap: .25rem !important; row-gap: .5rem !important;
+      max-width: 100% !important;
+    }
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header .portal-header-text .portal-followers-top .portal-followers-pill:nth-of-type(1),
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header .portal-header-text .portal-followers-top .portal-followers-pill:nth-of-type(2) {
+      display: inline-flex !important; align-items: center !important;
+      flex: 0 1 auto !important; min-width: 0 !important;
+      gap: .18rem !important; white-space: nowrap !important;
+      font-size: clamp(8px, 2.6vw, 11.5px) !important;
+      letter-spacing: -.03em !important; line-height: 1.25 !important;
+    }
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header .portal-followers-top .portal-followers-pill:nth-of-type(1) { order: 1 !important; }
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header .portal-followers-top .portal-followers-pill:nth-of-type(2) { order: 2 !important; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
@@ -30475,5 +30549,53 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     }
   }
 </style>
+  <style id="portal-cidade-grande-20-12-fim">
+    /* CIDADE-GRANDE-20-12: pedido da Adellia no print das 12:31
+       (Chapada do Norte): tirar as nuvens do topo, nome de cidade
+       grande menor com o MG inteiro e seguindo na mesma linha dos
+       seguidores. Foto do Vale limpa: saem as nuvens desenhadas e
+       o veu cinza de nuvem sobre a foto; sol, lua, estrelas e
+       chuva continuam como estavam. */
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header {
+      --tr-cloud-1: 0 !important; --tr-cloud-2: 0 !important;
+      --tr-cloud-3: 0 !important; --tr-cloud-veil: 0 !important;
+    }
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header .portal-sky-fx .fx-cloud,
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header .sky-clouds {
+      display: none !important; opacity: 0 !important;
+      animation: none !important; background: none !important;
+      box-shadow: none !important;
+    }
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header .portal-sky-fx::after {
+      content: none !important; display: none !important;
+      opacity: 0 !important; background: none !important;
+    }
+    /* cidade grande: uma linha so, sem cortar o MG na borda */
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name,
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header .portal-header-text #portal-city-hero-name .city-hero-label {
+      white-space: nowrap !important;
+      max-width: 100% !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      line-height: 1.05 !important;
+    }
+    /* seguidores e seguindo: mesma linha, letra que cabe */
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header .portal-followers-top {
+      display: flex !important; flex-wrap: wrap !important;
+      align-items: center !important;
+      column-gap: .25rem !important; row-gap: .5rem !important;
+      max-width: 100% !important;
+    }
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header .portal-header-text .portal-followers-top .portal-followers-pill:nth-of-type(1),
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header .portal-header-text .portal-followers-top .portal-followers-pill:nth-of-type(2) {
+      display: inline-flex !important; align-items: center !important;
+      flex: 0 1 auto !important; min-width: 0 !important;
+      gap: .18rem !important; white-space: nowrap !important;
+      font-size: clamp(8px, 2.6vw, 11.5px) !important;
+      letter-spacing: -.03em !important; line-height: 1.25 !important;
+    }
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header .portal-followers-top .portal-followers-pill:nth-of-type(1) { order: 1 !important; }
+    html body header.portal-main-header.portal-main-header.portal-main-header.portal-main-header .portal-followers-top .portal-followers-pill:nth-of-type(2) { order: 2 !important; }
+  </style>
 </body>
 </html>
