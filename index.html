@@ -5501,11 +5501,12 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <div id="quadro-admin-pendentes"></div>
         </div>
         <!-- COPASA-CEMIG-19-12: faltou agua/luz, liga direto -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" aria-label="Faltou água ou luz? Ligue">
-          <a href="tel:115" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-white text-sm font-bold shadow transition" style="background:#203A55">
+        <!-- COPASA-CEMIG-ALINHADO-20-12: mesma largura, alinhados a esquerda -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" aria-label="Faltou água ou luz? Ligue" style="width:100%;justify-items:stretch">
+          <a href="tel:115" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-white text-sm font-bold shadow transition" style="background:#203A55;width:100%;box-sizing:border-box">
             <span aria-hidden="true">💧</span> Faltou água? Copasa 115 — Ligar agora
           </a>
-          <a href="tel:116" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-sm font-bold shadow transition" style="background:#D9A13A;color:#203A55">
+          <a href="tel:116" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-sm font-bold shadow transition" style="background:#D9A13A;color:#203A55;width:100%;box-sizing:border-box">
             <span aria-hidden="true">💡</span> Faltou luz? Cemig 116 — Ligar agora
           </a>
         </div>
