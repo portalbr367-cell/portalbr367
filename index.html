@@ -18449,7 +18449,7 @@ window.addEventListener("DOMContentLoaded", () => {
       (services.length ? '<div><h4 class="font-display font-extrabold text-sm text-charcoal-900 mb-2">Serviços e preços</h4><div class="space-y-1.5">' +
         services.map(function (x) { return '<div class="flex items-center justify-between gap-3 bg-sand-50 border border-sand-200 rounded-xl px-3 py-2"><span class="font-semibold">' + esc(x.name) + '</span><strong class="text-terracotta-700">' + esc(x.price || "a combinar") + "</strong></div>"; }).join("") + "</div></div>" : "") +
       (gallery.length ? '<div><h4 class="font-display font-extrabold text-sm text-charcoal-900 mb-2">Galeria</h4><div class="grid grid-cols-3 gap-2">' +
-        gallery.map(function (g) { return '<img loading="lazy" decoding="async" src="' + esc(g) + '" alt="Foto da empresa" class="w-full h-24 object-cover rounded-xl cursor-pointer" onclick="portalOpenImageLarge(this.src)" />'; }).join("") + "</div></div>" : "") +
+        gallery.map(function (g) { return '<img loading="lazy" decoding="async" src="' + esc(g) + '" alt="Foto da empresa" class="w-full h-24 object-cover rounded-xl cursor-pointer portal-abrir-foto" title="Toque para abrir a foto" />'; }).join("") + "</div></div>" : "") +
       '<div><h4 class="font-display font-extrabold text-sm text-charcoal-900 mb-2">Publicações</h4>' +
       (ads.length || events.length
         ? '<div class="space-y-1.5">' +
@@ -23243,7 +23243,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
   function cemIdeias() {
     var alvo = new Date("2027-01-05T00:00:00-03:00");
     var hoje = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
-    var dias = Math.ceil((alvo - new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())) / 86400000);
+    var dias = Math.round((Date.UTC(2027, 0, 5) - Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())) / 86400000);
     var el = document.getElementById("portal-contagem-lancamento");
     if (el) el.textContent = dias > 1 ? ("Faltam " + dias + " dias pro lançamento do Portal — 05/01/2027")
       : dias === 1 ? "Falta 1 dia pro lançamento do Portal — 05/01/2027"
@@ -29752,6 +29752,36 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   if (!LEGADO.hasOwnProperty(state.activeAdminModule)) {
     state.activeAdminModule = LEGADO_PARA_AREA[state.activeAdminModule] || "painel";
   }
+})();
+</script>
+<!-- ORGANIZA-TUDO-19-12: auditoria geral, correcoes seguras -->
+<style>
+  /* flutuantes (44px) nao cobrem o fim da pagina nem o rodape */
+  body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  /* ancora nao fica escondida atras do topo */
+  main section[id]{scroll-margin-top:88px}
+  /* secao vazia enxuta: titulo + uma linha, sem espaco enorme */
+  .portal-secao-vazia-enxuta{padding-top:10px!important;padding-bottom:10px!important}
+  .portal-secao-vazia-enxuta .clay-card{padding-top:12px!important;padding-bottom:12px!important}
+</style>
+<script>
+(function () {
+  function enxugarVazias() {
+    try {
+      document.querySelectorAll("main > section").forEach(function (sec) {
+        var txt = (sec.textContent || "").trim();
+        if (txt.length > 0 && txt.length < 260 && !sec.classList.contains("hidden") && ["versiculo-topo","lista-compras-abaixo-receita"].indexOf(sec.id) < 0) {
+          sec.classList.add("portal-secao-vazia-enxuta");
+        } else {
+          sec.classList.remove("portal-secao-vazia-enxuta");
+        }
+      });
+    } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", enxugarVazias);
+  else enxugarVazias();
+  setTimeout(enxugarVazias, 1600);
+  setTimeout(enxugarVazias, 4000);
 })();
 </script>
 </body>
