@@ -4616,9 +4616,9 @@ html.portal-dark body header.portal-main-header #portal-weather {
                 var m = agoraComida.minutes;
                 var isDay = m >= 300 && m < 1080;
                 el.textContent = isDay ? "\uD83C\uDF7D\uFE0F Onde almo\u00E7ar"
-                  : "\uD83C\uDF55 Pedir um lanche/pizza";
+                  : "\uD83C\uDF55 Pedir pizza ou lanche";
                 el.setAttribute("aria-label",
-                  isDay ? "Onde almo\u00E7ar agora" : "Pedir um lanche ou pizza agora");
+                  isDay ? "Onde almo\u00E7ar agora" : "Pedir pizza ou lanche agora");
               } catch (e) {}
             })();
           </script>
@@ -8540,9 +8540,9 @@ window.updateFoodTimeHighlight = function() {
     : new Date().getHours() * 60 + new Date().getMinutes();
   const isDay = window.portalFoodIsDay ? portalFoodIsDay()
     : minutosComida >= 300 && minutosComida < 1080;
-  const label = isDay ? "\u{1F37D}\uFE0F Onde almo\xE7ar" : "\u{1F355} Pedir um lanche/pizza";
+  const label = isDay ? "\u{1F37D}\uFE0F Onde almo\xE7ar" : "\u{1F355} Pedir pizza ou lanche";
   if (el.textContent !== label) el.textContent = label;
-  el.setAttribute("aria-label", isDay ? "Onde almo\xE7ar agora" : "Pedir um lanche ou pizza agora");
+  el.setAttribute("aria-label", isDay ? "Onde almo\xE7ar agora" : "Pedir pizza ou lanche agora");
   el.setAttribute("aria-current", "true");
   el.title = "Destaque agora pelo hor\xE1rio";
   el.classList.add("portal-horario-destaque");
@@ -28905,6 +28905,48 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     html body #versiculo-topo #versiculo-dia-ref {
       color: #F5F4EF !important;
       opacity: 1 !important;
+    }
+  </style>
+
+  <style id="portal-pizza-pisca-19-12">
+    /* PIZZA-PISCA-19-12: "Pedir pizza ou lanche" piscando
+       visivel e suave no horario dele (entardecer/noite/
+       madrugada). Pulsa opacidade/tamanho/brilho sem sair
+       do lugar; de dia o "Onde almocar" nao pisca. */
+    @keyframes portalPizzaOuLanchePisca {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: brightness(1) saturate(1);
+        box-shadow: 0 0 0 0 rgba(217,161,58,0),
+                    0 4px 14px rgba(194,89,63,.45);
+      }
+      50% {
+        opacity: .8;
+        transform: scale(1.045);
+        filter: brightness(1.18) saturate(1.15);
+        box-shadow: 0 0 0 5px rgba(217,161,58,.55),
+                    0 0 18px rgba(217,161,58,.65);
+      }
+    }
+    html[data-portal-initial-sky="entardecer"] body header.portal-main-header #nav-almocar-lanche,
+    html[data-portal-initial-sky="noite"] body header.portal-main-header #nav-almocar-lanche,
+    html[data-portal-initial-sky="madrugada"] body header.portal-main-header #nav-almocar-lanche,
+    html body header.portal-main-header[data-sky="entardecer"] #nav-almocar-lanche,
+    html body header.portal-main-header[data-sky="noite"] #nav-almocar-lanche,
+    html body header.portal-main-header[data-sky="madrugada"] #nav-almocar-lanche {
+      position: relative;
+      z-index: 2;
+      will-change: transform, opacity;
+      animation-name: portalPizzaOuLanchePisca !important;
+      animation-duration: 1.6s !important;
+      animation-timing-function: ease-in-out !important;
+      animation-iteration-count: infinite !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html body header.portal-main-header #nav-almocar-lanche {
+        animation: none !important;
+      }
     }
   </style>
 </body>
