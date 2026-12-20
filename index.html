@@ -7873,7 +7873,11 @@ const CITY_PAGES_DATA = {
       { url: "chapada-praca-verde.jpg", descricao: "Praça verde de Chapada do Norte", credito: "Maurício Costa (uso autorizado)" },
       { url: "chapada-jardim.jpg", descricao: "Jardim e casas de Chapada do Norte", credito: "Maurício Costa (uso autorizado)" },
       { url: "chapada-rua-palmeira.jpg", descricao: "Rua larga com palmeira em Chapada do Norte", credito: "Maurício Costa (uso autorizado)" },
-      { url: "chapada-praca-arvore.jpg", descricao: "Praça com árvore grande em Chapada do Norte", credito: "Maurício Costa (uso autorizado)" }
+      { url: "chapada-praca-arvore.jpg", descricao: "Praça com árvore grande em Chapada do Norte", credito: "Maurício Costa (uso autorizado)" },
+      { url: "chapada-capela-bom-jesus.jpg", descricao: "Capela do Senhor Bom Jesus em Chapada do Norte", credito: "enviada por Adellia Sena" },
+      { url: "chapada-rua-francisco-assis-costa.jpg", descricao: "Rua Francisco de Assis Costa em Chapada do Norte", credito: "enviada por Adellia Sena" },
+      { url: "chapada-biblioteca-corina-badaro.jpg", descricao: "Biblioteca Municipal Mestra Corina Badaró em Chapada do Norte", credito: "enviada por Adellia Sena" },
+      { url: "chapada-capela-saude.jpg", descricao: "Capela da Saúde em Chapada do Norte", credito: "enviada por Adellia Sena" }
     ]
   } }
   /* As outras 53 cidades: sem entrada de propósito = não iniciada. */
@@ -7903,12 +7907,12 @@ function cityPageBlockHtml(key, title, value) {
   } else {
     inner = `<p>${escapeHTML(value)}</p>`;
   }
-  const aberto = ["apresentacao", "galeria", "historia"].includes(key) ? " open" : "";
-  return `<details${aberto} class="rounded-2xl border border-sand-300 bg-sand-50 p-3"><summary class="text-sm font-extrabold text-charcoal-900 cursor-pointer">${escapeHTML(title)}</summary><div class="mt-2.5 text-xs text-charcoal-800/85 space-y-2">${inner}</div></details>`;
+  /* CHAPADA-CLICA-20-12: nasce fechado; so abre clicando. */
+  return `<details data-cidade-bloco="${key}" class="rounded-2xl border border-sand-300 bg-sand-50 p-3"><summary class="text-sm font-extrabold text-charcoal-900 cursor-pointer">${escapeHTML(title)}</summary><div class="mt-2.5 text-xs text-charcoal-800/85 space-y-2">${inner}</div></details>`;
 }
 /* CHAPADA-VISIVEL-20-12: cartao na entrada com foto da cidade
    escolhida, so quando a cidade tem galeria. Toque leva pra
-   secao Conheca, onde historia e fotos ja estao abertas. */
+   secao Conheca, onde historia e fotos abrem no toque. */
 function portalConhecaEntrada(cityName, page) {
   const galeria = page && page.blocks && Array.isArray(page.blocks.galeria)
     ? page.blocks.galeria.filter((f) => f && f.url) : [];
@@ -7965,6 +7969,13 @@ function renderCityPage() {
   portalConhecaEntrada(cityName, page);
   const box = document.getElementById("conheca-cidade-conteudo");
   if (!box) return;
+  /* CHAPADA-CLICA-20-12: sincronizar nao fecha o que a pessoa
+     abriu clicando (mesma cidade); trocar de cidade nasce
+     tudo fechado de novo. */
+  const abertosAntes = box.dataset.cidade === cityName
+    ? [...box.querySelectorAll("details[data-cidade-bloco][open]")].map((d) => d.dataset.cidadeBloco)
+    : [];
+  box.dataset.cidade = cityName;
   box.innerHTML = `
         <div>
           <h2 class="font-display text-2xl font-extrabold text-charcoal-900">\u{1F4CD} Conhe\xE7a ${escapeHTML(cityName)}</h2>
@@ -7997,6 +8008,11 @@ function renderCityPage() {
           <p class="text-xs text-charcoal-800/85">Voc\xEA \xE9 daqui e quer ajudar a contar a hist\xF3ria da sua cidade ou revisar as informa\xE7\xF5es? Fale com a gente na <a class="underline font-bold" href="#central-ajuda">Central de Ajuda</a>. Pra mandar foto de um lugar, use o bot\xE3o \u201CEnviar foto e escrever\u201D aqui em cima.</p>
         </div>`}
       `;
+  if (abertosAntes.length) {
+    box.querySelectorAll("details[data-cidade-bloco]").forEach((d) => {
+      if (abertosAntes.includes(d.dataset.cidadeBloco)) d.open = true;
+    });
+  }
   if (window.renderCommunityPlaces) renderCommunityPlaces();
 }
 window.renderCityPage = renderCityPage;
@@ -14970,7 +14986,11 @@ window.addEventListener("DOMContentLoaded", () => {
         return d.closest("section[id]") || d.parentElement;
       }
       function fecharSecao(sec) {
-        var abertas = sec.querySelectorAll("details[open]");
+        /* CHAPADA-CLICA-20-12: Conheca a cidade so fecha no
+           clique de novo, nunca sozinho ao rolar pra longe. */
+        var abertas = Array.prototype.filter.call(
+          sec.querySelectorAll("details[open]"),
+          function (d) { return !d.closest("#conheca-cidade, #conheca-turmalina"); });
         if (!abertas.length) return;
         var acima = sec.getBoundingClientRect().bottom < 0;
         var antes = sec.offsetHeight;
