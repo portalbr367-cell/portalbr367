@@ -7881,8 +7881,29 @@ const CITY_PAGES_DATA = {
       { url: "chapada-biblioteca-corina-badaro.jpg", descricao: "Biblioteca Municipal Mestra Corina Badaró em Chapada do Norte", credito: "enviada por Adellia Sena" },
       { url: "chapada-capela-saude.jpg", descricao: "Capela da Saúde em Chapada do Norte", credito: "enviada por Adellia Sena" }
     ]
+  } },
+  /* MINAS-NOVAS-SUELEN-20-12: resposta do questionario do Portal,
+     creditos para Suelen A mineira, a pedido da Adellia. */
+  "Minas Novas-MG": { status: "revisao", updatedAt: "20/12/2026", credito: "Suelen A mineira", blocks: {
+    apresentacao: "Minas Novas nasceu no tempo do ouro. A cidade guarda lugares bonitos e festas tradicionais.",
+    historia: [
+      { titulo: "Começo em 1727", texto: "A cidade começou em 1727, quando acharam ouro perto do Rio Fanado. Primeiro era o Arraial de São Pedro do Fanado." },
+      { titulo: "Vila em 1730", texto: "Depois o arraial virou vila, em 1730." },
+      { titulo: "Nome Minas Novas em 1840", texto: "Em 1840 passou a se chamar Minas Novas." }
+    ],
+    cultura: [
+      { titulo: "Festa de Nossa Senhora do Rosário dos Homens Pretos", texto: "Festa tradicional da cidade." },
+      { titulo: "Carnaval bom D+", texto: "Festa da cidade citada por quem respondeu ao questionário do Portal." }
+    ],
+    pontos: [
+      "Barragem das Almas",
+      "Rio Fanado",
+      "Sobradão",
+      "Igreja do Rosário",
+      "Praça da Gruta"
+    ]
   } }
-  /* As outras 53 cidades: sem entrada de propósito = não iniciada. */
+  /* As outras 52 cidades: sem entrada de propósito = não iniciada. */
 };
 function getCityPage(cityName) {
   return CITY_PAGES_DATA[cityName] || { status: "nao-iniciada", updatedAt: "", blocks: {} };
@@ -8015,6 +8036,7 @@ function renderCityPage() {
   box.innerHTML = `
         <div>
           <h2 class="font-display text-2xl font-extrabold text-charcoal-900">\u{1F4CD} Conhe\xE7a ${escapeHTML(cityName)}</h2>
+          ${page.credito ? `<p class="text-xs font-bold text-charcoal-800/80 mt-1">Informações enviadas por ${escapeHTML(page.credito)}</p>` : ""}
         </div>
         ${blocksHtml ? '<p class="portal-toque-abrir text-[11px] font-bold text-charcoal-800/70">\u{1F447} Toque para abrir</p>' : ""}
         ${blocksHtml}
