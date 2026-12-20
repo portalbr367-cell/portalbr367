@@ -57,6 +57,70 @@
         };
         var agoraSP = window.__portalSaoPauloParts(new Date());
         window.__portalInitialMinutes = agoraSP.minutes;
+        /* QUATRO-PERIODOS-20-12: alimentacao por horario de
+           Brasilia, todo dia: cafe da manha 05:00-10:59,
+           almoco 11:00-14:29, cafe da tarde 14:30-18:29,
+           jantar/pizza/lanches 18:30-04:59. */
+        window.__portalFoodPeriods = {
+          "cafe-manha": {
+            key: "cafe-manha",
+            nav: "\u2615 Onde tomar caf\u00E9 da manh\u00E3",
+            titulo: "\u2600\uFE0F Caf\u00E9 da manh\u00E3 \u2014 Bom dia",
+            horario: "05h00 \u00E0s 10h59",
+            descricao: "Padarias, cafeterias, lanchonetes e quem oferece caf\u00E9 da manh\u00E3 na sua cidade.",
+            rapidos: [["cafe-manha", "\u2615 Caf\u00E9 da manh\u00E3"],
+                      ["padaria", "\uD83E\uDD50 Padaria"]],
+            termos: ["cafe da manha", "padaria", "cafeteria",
+                     "lanchonete", "pao de queijo", "bolo caseiro"]
+          },
+          "almoco": {
+            key: "almoco",
+            nav: "\uD83C\uDF7D\uFE0F Onde almo\u00E7ar",
+            titulo: "\uD83C\uDF7D\uFE0F Almo\u00E7o",
+            horario: "11h00 \u00E0s 14h29",
+            descricao: "Restaurantes, churrascarias, marmitarias e quem serve almo\u00E7o na sua cidade.",
+            rapidos: [["almoco", "\uD83C\uDF7D\uFE0F Almo\u00E7o"],
+                      ["sorvete", "\uD83C\uDF66 Sorvete"]],
+            termos: ["almoco", "restaurante", "churrascaria",
+                     "marmita", "marmitex", "refeicao",
+                     "comida caseira"]
+          },
+          "cafe-tarde": {
+            key: "cafe-tarde",
+            nav: "\u2615 Onde tomar caf\u00E9 da tarde",
+            titulo: "\u2615 Caf\u00E9 da tarde \u2014 Boa tarde",
+            horario: "14h30 \u00E0s 18h29",
+            descricao: "Padarias, cafeterias, lanchonetes, salgaderias e quem oferece caf\u00E9 da tarde na sua cidade.",
+            rapidos: [["cafe-tarde", "\u2615 Caf\u00E9 da tarde"],
+                      ["sorvete", "\uD83C\uDF66 Sorvete"]],
+            termos: ["cafe da tarde", "padaria", "cafeteria",
+                     "lanchonete", "salgaderia", "salgado",
+                     "confeitaria", "bolo"]
+          },
+          "jantar": {
+            key: "jantar",
+            nav: "\uD83C\uDF55 Pedir pizza ou lanche",
+            titulo: "\uD83C\uDF19 Jantar, pizza e lanches \u2014 Boa noite",
+            horario: "18h30 \u00E0s 04h59",
+            descricao: "Pizzarias, hamburguerias, lanchonetes, restaurantes noturnos e delivery na sua cidade.",
+            rapidos: [["pizza", "\uD83C\uDF55 Pizza"],
+                      ["lanche", "\uD83C\uDF54 Lanche"]],
+            termos: ["jantar", "pizza", "pizzaria", "hamburguer",
+                     "hamburgueria", "lanche", "lanchonete",
+                     "restaurante", "delivery"]
+          }
+        };
+        window.__portalFoodPeriodForMinutes = function (m) {
+          var P = window.__portalFoodPeriods;
+          if (m >= 300 && m < 660) return P["cafe-manha"];
+          if (m >= 660 && m < 870) return P["almoco"];
+          if (m >= 870 && m < 1110) return P["cafe-tarde"];
+          return P["jantar"];
+        };
+        window.__portalFoodPeriodNow = function () {
+          return window.__portalFoodPeriodForMinutes(
+            window.__portalSaoPauloParts(new Date()).minutes);
+        };
         window.__portalInitialDate = agoraSP.date;
         var part = window.__portalSkyPartForMinutes(agoraSP.minutes, null);
         root.setAttribute("data-portal-initial-sky", part);
@@ -4613,12 +4677,15 @@ html.portal-dark body header.portal-main-header #portal-weather {
                   ? window.__portalSaoPauloParts(new Date())
                   : { minutes: new Date().getHours() * 60 +
                       new Date().getMinutes() };
-                var m = agoraComida.minutes;
-                var isDay = m >= 300 && m < 1080;
-                el.textContent = isDay ? "\uD83C\uDF7D\uFE0F Onde almo\u00E7ar"
-                  : "\uD83C\uDF55 Pedir pizza ou lanche";
-                el.setAttribute("aria-label",
-                  isDay ? "Onde almo\u00E7ar agora" : "Pedir pizza ou lanche agora");
+                var periodoComida = window.__portalFoodPeriodForMinutes
+                  ? window.__portalFoodPeriodForMinutes(agoraComida.minutes)
+                  : null;
+                if (periodoComida) {
+                  el.textContent = periodoComida.nav;
+                  el.setAttribute("aria-label", periodoComida.nav + " agora");
+                  el.setAttribute("data-food-period", periodoComida.key);
+                  el.classList.add("portal-comida-piscando");
+                }
               } catch (e) {}
             })();
           </script>
@@ -4802,18 +4869,16 @@ html.portal-dark body header.portal-main-header #portal-weather {
                Lanche, ja ao nascer, sem piscar errado. */
             (function () {
               try {
-                var m = window.__portalSaoPauloParts
-                  ? window.__portalSaoPauloParts(new Date()).minutes
-                  : new Date().getHours() * 60 + new Date().getMinutes();
-                if (m < 300 || m >= 1080) return;
-                var b1 = document.getElementById("quick-comida-1");
-                var b2 = document.getElementById("quick-comida-2");
-                if (b1) { b1.setAttribute("data-quick", "almoco");
-                  b1.setAttribute("onclick", "portalQuickSearch('almoco')");
-                  b1.textContent = "\uD83C\uDF7D\uFE0F Almo\u00E7o"; }
-                if (b2) { b2.setAttribute("data-quick", "sorvete");
-                  b2.setAttribute("onclick", "portalQuickSearch('sorvete')");
-                  b2.textContent = "\uD83C\uDF66 Sorvete"; }
+                var periodoRapido = window.__portalFoodPeriodNow
+                  ? window.__portalFoodPeriodNow() : null;
+                if (!periodoRapido) return;
+                periodoRapido.rapidos.forEach(function (r, i) {
+                  var b = document.getElementById("quick-comida-" + (i + 1));
+                  if (!b) return;
+                  b.setAttribute("data-quick", r[0]);
+                  b.setAttribute("onclick", "portalQuickSearch('" + r[0] + "')");
+                  b.textContent = r[1];
+                });
               } catch (e) {}
             })();
           </script>
@@ -5437,6 +5502,24 @@ html.portal-dark body header.portal-main-header #portal-weather {
             </button>
           </div>
         </div>
+        <div id="food-period-banner" class="rounded-2xl border border-sand-300 bg-sand-50 p-4">
+          <h3 id="food-period-title" class="font-display font-extrabold text-base text-charcoal-900">Onde comer agora</h3>
+          <p id="food-period-desc" class="text-xs text-charcoal-800/80 mt-0.5"></p>
+          <p class="text-[11px] font-bold text-terracotta-700 mt-1">Agora pelo hor\u00E1rio de Bras\u00EDlia: <span id="food-period-hours"></span> \u00B7 troca sozinho, todo dia</p>
+        </div>
+        <script>
+          /* QUATRO-PERIODOS-20-12: faixa ja nasce no periodo certo */
+          (function () {
+            try {
+              var p = window.__portalFoodPeriodNow();
+              document.getElementById("food-period-title").textContent = p.titulo;
+              document.getElementById("food-period-desc").textContent = p.descricao;
+              document.getElementById("food-period-hours").textContent = p.horario;
+              document.getElementById("food-period-banner")
+                .setAttribute("data-food-period", p.key);
+            } catch (e) {}
+          })();
+        </script>
         <div id="food-places-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
     </section>
@@ -8563,33 +8646,34 @@ window.portalRecordAppInstall = function(source) {
 };
 window.updateFoodTimeHighlight = function() {
   const el = document.getElementById("nav-almocar-lanche");
-  if (!el) return;
-  /* TEMPO-CERTO-18-12: almocar/lanche pelo horario de Minas */
-  const minutosComida = window.__portalSaoPauloParts
-    ? window.__portalSaoPauloParts(new Date()).minutes
-    : new Date().getHours() * 60 + new Date().getMinutes();
-  const isDay = window.portalFoodIsDay ? portalFoodIsDay()
-    : minutosComida >= 300 && minutosComida < 1080;
-  const label = isDay ? "\u{1F37D}\uFE0F Onde almo\xE7ar" : "\u{1F355} Pedir pizza ou lanche";
-  if (el.textContent !== label) el.textContent = label;
-  el.setAttribute("aria-label", isDay ? "Onde almo\xE7ar agora" : "Pedir pizza ou lanche agora");
-  el.setAttribute("aria-current", "true");
-  el.title = "Destaque agora pelo hor\xE1rio";
-  el.classList.add("portal-horario-destaque");
-  /* ALMOCAR-PISCANDO-20-12: pisca suave das 10h as 15h
-     (horario do almoco em Minas); pizza da noite igual. */
-  el.classList.toggle("portal-almocar-piscando",
-    isDay && minutosComida >= 600 && minutosComida < 900);
-  /* BUSCA-RAPIDA-HORARIO-20-12: os dois primeiros botoes da
-     busca rapida trocam pelo horario, sem duplicar: de dia
-     (manha cedo e tarde) Almoco/Sorvete, a noite Pizza/
-     Lanche. */
-  var rapidos = isDay
-    ? [["almoco", "\u{1F37D}\uFE0F Almo\xE7o"],
-       ["sorvete", "\u{1F366} Sorvete"]]
-    : [["pizza", "\u{1F355} Pizza"],
-       ["lanche", "\u{1F354} Lanche"]];
-  rapidos.forEach(function (r, i) {
+  /* QUATRO-PERIODOS-20-12: periodo pelo horario de Brasilia */
+  const periodo = window.__portalFoodPeriodNow
+    ? window.__portalFoodPeriodNow() : null;
+  if (!periodo) return;
+  if (el) {
+    if (el.textContent !== periodo.nav) el.textContent = periodo.nav;
+    el.setAttribute("aria-label", periodo.nav + " agora");
+    el.setAttribute("aria-current", "true");
+    el.setAttribute("data-food-period", periodo.key);
+    el.title = "Destaque agora pelo hor\xE1rio";
+    el.classList.add("portal-horario-destaque");
+    /* Todos os quatro periodos piscando suave no seu horario */
+    el.classList.add("portal-comida-piscando");
+    el.classList.toggle("portal-almocar-piscando",
+      periodo.key === "almoco");
+  }
+  const faixa = document.getElementById("food-period-banner");
+  if (faixa) {
+    faixa.setAttribute("data-food-period", periodo.key);
+    const t = document.getElementById("food-period-title");
+    const d = document.getElementById("food-period-desc");
+    const h = document.getElementById("food-period-hours");
+    if (t && t.textContent !== periodo.titulo) t.textContent = periodo.titulo;
+    if (d && d.textContent !== periodo.descricao) d.textContent = periodo.descricao;
+    if (h && h.textContent !== periodo.horario) h.textContent = periodo.horario;
+  }
+  /* Busca rapida: par do periodo, nos mesmos dois botoes */
+  periodo.rapidos.forEach(function (r, i) {
     var b = document.getElementById("quick-comida-" + (i + 1));
     if (!b || b.getAttribute("data-quick") === r[0]) return;
     b.setAttribute("data-quick", r[0]);
@@ -8599,6 +8683,14 @@ window.updateFoodTimeHighlight = function() {
     b.classList.add("bg-white");
     b.textContent = r[1];
   });
+  /* Virou o periodo com a pagina aberta: locais trocam sozinhos */
+  if (window.__portalFoodPeriodKey !== periodo.key) {
+    const primeira = !window.__portalFoodPeriodKey;
+    window.__portalFoodPeriodKey = periodo.key;
+    if (!primeira && typeof renderFoodSection === "function") {
+      try { renderFoodSection(); } catch (e) {}
+    }
+  }
 };
 try {
   window.updateFoodTimeHighlight();
@@ -9676,6 +9768,15 @@ window.portalSearchGroups = [
   { label: "Almoço", section: "onde-comer",
     query: ["almoco", "almoço", "restaurante", "marmita", "marmitex"],
     match: ["almoco", "almoco do dia", "restaurante", "marmita", "marmitex", "almoco pra obra", "almoco de domingo", "refeicao"] },
+  { label: "Café da manhã", section: "onde-comer",
+    query: ["cafe da manha", "café da manhã", "padaria", "cafeteria"],
+    match: ["cafe da manha", "padaria", "cafeteria", "lanchonete", "pao de queijo"] },
+  { label: "Padaria", section: "onde-comer",
+    query: ["padaria", "pao", "pão"],
+    match: ["padaria", "pao de queijo", "cafeteria"] },
+  { label: "Café da tarde", section: "onde-comer",
+    query: ["cafe da tarde", "café da tarde", "salgaderia", "salgado"],
+    match: ["cafe da tarde", "salgaderia", "salgado", "padaria", "cafeteria", "confeitaria"] },
   { label: "Sorvete", section: "onde-comer",
     query: ["sorvete", "sorveteria", "acai", "açaí", "picole"],
     match: ["sorvete", "sorveteria", "acai", "picole", "gelato"] },
@@ -10756,9 +10857,23 @@ function renderFoodSection() {
   let list = state.foodPlaces.filter((f) => f.status === "aprovado" && !f.paused && normalizeCity(f.city) === normalizeCity(state.selectedCity));
   const _foodTerm = currentSearchTerm(); /* IDEIAS-19-12 */
   if (_foodTerm) list = list.filter((f) => window.portalSearchMatch([f.title, f.description, f.category, f.address].join(" "), _foodTerm));
+  /* QUATRO-PERIODOS-20-12: estabelecimentos do periodo atual.
+     Mesmo local pode entrar em mais de um periodo. Busca com
+     termo e "Aberto agora" seguem independentes, sem esse filtro. */
+  const _periodo = window.__portalFoodPeriodNow
+    ? window.__portalFoodPeriodNow() : null;
+  if (_periodo && !_foodTerm && !onlyOpen) {
+    const norm = (s) => typeof normalizeSearchText === "function"
+      ? normalizeSearchText(s) : String(s || "").toLowerCase();
+    list = list.filter((f) => {
+      const texto = norm([f.title, f.description, f.category,
+        f.subcategory, (f.tags || []).join(" ")].join(" "));
+      return _periodo.termos.some((t) => texto.includes(t));
+    });
+  }
   if (onlyOpen) list = list.filter((f) => isPlaceOpenNow(f.openTime, f.closeTime));
   if (!list.length) {
-    grid.innerHTML = `<div class="col-span-full bg-sand-50 border border-sand-200 rounded-2xl p-6 text-center text-xs text-charcoal-800/75">Nenhum local cadastrado nesta condi\xE7\xE3o em <strong>${escapeHTML(state.selectedCity)}</strong>.</div>`;
+    grid.innerHTML = `<div class="col-span-full bg-sand-50 border border-sand-200 rounded-2xl p-6 text-center text-xs text-charcoal-800/75">${_periodo && !_foodTerm && !onlyOpen ? "Ainda nenhum local de " + escapeHTML(_periodo.titulo.replace(/^\S+\s/, "").toLowerCase()) + " cadastrado" : "Nenhum local cadastrado nesta condi\xE7\xE3o"} em <strong>${escapeHTML(state.selectedCity)}</strong>.</div>`;
     return;
   }
   grid.innerHTML = list.map((f) => {
@@ -18806,12 +18921,12 @@ window.addEventListener("DOMContentLoaded", () => {
       scrollToId("guia-turismo");
       return;
     }
-    if (["pizza", "lanche", "almoco", "sorvete", "farmacia", "diarista", "baba", "guincho", "borracheiro", "chaveiro", "marmita", "entrega", "conserto", "bolo", "frete"].indexOf(kind) >= 0) {
-      setSearch({ pizza: "pizza", lanche: "lanche", almoco: "almoço", sorvete: "sorvete", farmacia: "farmácia", diarista: "diarista", baba: "babá", guincho: "guincho", borracheiro: "borracheiro", chaveiro: "chaveiro", marmita: "marmita", entrega: "entrega", conserto: "conserto", bolo: "bolo", frete: "frete" }[kind]);
+    if (["pizza", "lanche", "almoco", "sorvete", "cafe-manha", "padaria", "cafe-tarde", "farmacia", "diarista", "baba", "guincho", "borracheiro", "chaveiro", "marmita", "entrega", "conserto", "bolo", "frete"].indexOf(kind) >= 0) {
+      setSearch({ pizza: "pizza", lanche: "lanche", almoco: "almoço", sorvete: "sorvete", "cafe-manha": "café da manhã", padaria: "padaria", "cafe-tarde": "café da tarde", farmacia: "farmácia", diarista: "diarista", baba: "babá", guincho: "guincho", borracheiro: "borracheiro", chaveiro: "chaveiro", marmita: "marmita", entrega: "entrega", conserto: "conserto", bolo: "bolo", frete: "frete" }[kind]);
       if (typeof renderAdsSection === "function") renderAdsSection();
       if (typeof renderDirectorySection === "function") renderDirectorySection();
       if (typeof renderFoodSection === "function") renderFoodSection();
-      scrollToId(["pizza", "lanche", "almoco", "sorvete", "marmita", "bolo"].indexOf(kind) >= 0 ? "onde-comer" : (["guincho", "borracheiro", "chaveiro"].indexOf(kind) >= 0 ? "mobilidade-socorro" : "guia-turismo"));
+      scrollToId(["pizza", "lanche", "almoco", "sorvete", "cafe-manha", "padaria", "cafe-tarde", "marmita", "bolo"].indexOf(kind) >= 0 ? "onde-comer" : (["guincho", "borracheiro", "chaveiro"].indexOf(kind) >= 0 ? "mobilidade-socorro" : "guia-turismo"));
       return;
     }
     setSearch(kind === "taxi" ? "táxi" : "");
@@ -29881,6 +29996,43 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   }
   @media (prefers-reduced-motion: reduce) {
     html body header.portal-main-header #nav-almocar-lanche.portal-almocar-piscando {
+      animation: none !important;
+    }
+  }
+</style>
+<!-- QUATRO-PERIODOS-20-12: cafe da manha 05:00-10:59,
+     almoco 11:00-14:29, cafe da tarde 14:30-18:29 e
+     jantar/pizza/lanches 18:30-04:59 (Brasilia, todo dia).
+     Botao do topo piscando suave nos quatro periodos;
+     aparelho com menos movimento nao pisca. -->
+<style>
+  @keyframes portalQuatroPeriodosPisca {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+      filter: brightness(1) saturate(1);
+      box-shadow: 0 0 0 0 rgba(217,161,58,0),
+                  0 4px 14px rgba(169,79,54,.40);
+    }
+    50% {
+      opacity: .82;
+      transform: scale(1.045);
+      filter: brightness(1.16) saturate(1.12);
+      box-shadow: 0 0 0 5px rgba(217,161,58,.50),
+                  0 0 18px rgba(217,161,58,.60);
+    }
+  }
+  html body header.portal-main-header #nav-almocar-lanche.portal-comida-piscando {
+    position: relative;
+    z-index: 2;
+    will-change: transform, opacity;
+    animation-name: portalQuatroPeriodosPisca !important;
+    animation-duration: 1.6s !important;
+    animation-timing-function: ease-in-out !important;
+    animation-iteration-count: infinite !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html body header.portal-main-header #nav-almocar-lanche.portal-comida-piscando {
       animation: none !important;
     }
   }
