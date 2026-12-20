@@ -29095,5 +29095,62 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     }, 1000);
   })();
   </script>
+
+  <style>
+  /* FLUTUANTES-MENORES-19-12: os quatro da direita menores,
+     sem cobrir o texto. Circulos 56 -> 44px, pilula do
+     Voltar ao topo 44 -> 36px de altura, tudo a 14px do
+     canto. Chapeu de Natal mantido, menor junto. */
+  html body .portal-acoes-flutuantes {
+    right: 14px !important;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html body .portal-acoes-flutuantes .portal-link-flutuante,
+  html body .portal-acoes-flutuantes .portal-instagram-flutuante,
+  html body .portal-acoes-flutuantes .portal-whatsapp-flutuante {
+    width: 44px !important; height: 44px !important;
+    min-width: 44px !important; min-height: 44px !important;
+    max-width: 44px !important; max-height: 44px !important;
+    box-shadow: 0 6px 16px rgba(60,30,10,.32) !important;
+  }
+  html body .portal-acoes-flutuantes .portal-link-flutuante,
+  html body .portal-acoes-flutuantes .portal-instagram-flutuante {
+    margin: 0 0 8px auto !important;
+  }
+  html body .portal-acoes-flutuantes .portal-whatsapp-flutuante {
+    margin: 0 0 0 auto !important;
+  }
+  html body .portal-acoes-flutuantes .portal-link-flutuante img {
+    width: 44px !important; height: 44px !important;
+  }
+  html body .portal-acoes-flutuantes .portal-instagram-flutuante svg {
+    width: 22px !important; height: 22px !important;
+  }
+  html body .portal-acoes-flutuantes .portal-whatsapp-flutuante i {
+    font-size: 22px !important; line-height: 1 !important;
+  }
+  /* chapeu mantido nos tres, acompanhando o tamanho novo */
+  html.portal-natal .portal-acoes-flutuantes .portal-chapeu-natal {
+    width: 27px !important; height: 22px !important;
+    top: -11px !important; right: -4px !important;
+  }
+  /* Voltar ao topo: pilula baixa, logo acima da pilha
+     (14 + 44 + 8 + 44 + 8 + 44 = 162; comeca a 170) */
+  html body #portal-voltar-topo {
+    right: 14px !important;
+    bottom: calc(170px + env(safe-area-inset-bottom, 0px)) !important;
+    min-height: 36px !important; height: 36px !important;
+    padding: 7px 10px !important; gap: 4px !important;
+    font-size: 11px !important;
+    box-shadow: 0 6px 16px rgba(60,30,10,.32) !important;
+  }
+  @media (max-width: 640px) {
+    html body #portal-voltar-topo {
+      right: 14px !important;
+      bottom: calc(170px + env(safe-area-inset-bottom, 0px)) !important;
+      padding: 7px 10px !important;
+    }
+  }
+  </style>
 </body>
 </html>
