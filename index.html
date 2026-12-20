@@ -4543,7 +4543,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
               <!-- SEGUIR-NO-TOPO-16-12: seguir bem do lado dos seguidores -->
               <button type="button" id="follow-portal-btn" class="portal-follow-top-btn" aria-pressed="false" onclick="toggleFollowPortal()">+ Seguir o Portal</button>
               <!-- SEGUIR-UMA-VEZ-17-12: sino pra ativar aviso no WhatsApp -->
-              <button type="button" id="whatsapp-alert-btn" class="portal-bell-top-btn" aria-pressed="false" aria-label="Ativar aviso no WhatsApp" title="Ativar aviso no WhatsApp" onclick="toggleWhatsAppAlert()">🔔</button>
+              <button type="button" id="whatsapp-alert-btn" class="portal-bell-top-btn" aria-pressed="false" aria-label="Ligar aviso na tela" title="Ligar aviso na tela" onclick="toggleWhatsAppAlert()">🔔</button>
             </p>
               <!-- ATUALIZA-CERTO-19-12-CEDO -->
               <script>
@@ -5932,7 +5932,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
       <div class="bg-gradient-to-r from-terracotta-600 to-charcoal-900 text-white p-5 flex items-center justify-between">
         <div>
           <h3 class="font-display font-extrabold text-lg">Acesso & Cadastro PORTAL BR-367</h3>
-          <p class="text-[11px] text-sand-200">Seguir o Portal e o aviso no WhatsApp são grátis, só com cadastro • Proteção de dados LGPD</p>
+          <p class="text-[11px] text-sand-200">Seguir o Portal e o aviso na tela são grátis, só com cadastro • Proteção de dados LGPD</p>
         </div>
         <button type="button" onclick="closeModal('participant-auth-modal')" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
@@ -6177,10 +6177,10 @@ html.portal-dark body header.portal-main-header #portal-weather {
   <div id="whatsapp-alert-modal" class="fixed inset-0 z-50 hidden bg-charcoal-900/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-3xl border border-sand-300 p-6 shadow-2xl space-y-4 text-xs">
       <div class="flex items-center justify-between">
-        <h3 class="font-display font-extrabold text-base text-charcoal-900">🔔 Aviso no WhatsApp</h3>
+        <h3 class="font-display font-extrabold text-base text-charcoal-900">🔔 Aviso na tela</h3>
         <button type="button" onclick="closeModal('whatsapp-alert-modal')" class="w-8 h-8 rounded-full bg-sand-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <p class="text-charcoal-800/80 leading-relaxed">Só recebe notificação quem segue o perfil ou a cidade e marcou o sininho. Quem não segue ou não marcou não recebe nada. O envio automático ainda está em preparação. Pra desligar, toque no sino de novo ou desmarque em Minha Conta.</p>
+      <p class="text-charcoal-800/80 leading-relaxed">Só recebe aviso quem segue a cidade ou o perfil e marcou o sininho. Pra desligar, toque no sino de novo.</p>
       <div class="space-y-2">
         <label class="font-bold block" for="whatsapp-alert-number">Seu WhatsApp com DDD</label>
         <input data-lpignore="true" data-1p-ignore="" data-form-type="other" id="whatsapp-alert-number" type="tel" inputmode="tel" autocomplete="off" placeholder="Ex.: (38) 99999-9999" class="w-full px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-bold" />
@@ -9017,8 +9017,8 @@ window.renderWhatsAppAlertButton = function() {
   btn.textContent = active ? "\u{1F514}" : "\u{1F515}";
   btn.classList.toggle("is-active", active);
   btn.setAttribute("aria-pressed", active ? "true" : "false");
-  btn.setAttribute("aria-label", active ? "Aviso no WhatsApp ativado. Toque para desligar" : "Ativar aviso no WhatsApp");
-  btn.title = active ? "Aviso no WhatsApp ativado \u2014 toque para desligar" : "Ativar aviso no WhatsApp";
+  btn.setAttribute("aria-label", active ? "Aviso na tela ligado. Toque para desligar" : "Ligar aviso na tela");
+  btn.title = active ? "Aviso na tela ligado \u2014 toque para desligar" : "Ligar aviso na tela";
 };
 window.portalWhatsAppAlertSave = function(active, digits) {
   var _a;
@@ -9033,7 +9033,7 @@ window.portalWhatsAppAlertSave = function(active, digits) {
 };
 window.toggleWhatsAppAlert = function() {
   var _a;
-  if (!window.portalRequireAccount("ativar o aviso no WhatsApp")) return;
+  if (!window.portalRequireAccount("ligar o aviso na tela")) return;
   if (localStorage.getItem("PORTAL_BR367_WHATSAPP_ALERT") === "1") {
     localStorage.setItem("PORTAL_BR367_WHATSAPP_ALERT", "0");
     window.portalWhatsAppAlertSave(false, localStorage.getItem("PORTAL_BR367_WHATSAPP_ALERT_NUMBER") || "");
@@ -9041,7 +9041,7 @@ window.toggleWhatsAppAlert = function() {
       window.renderWhatsAppAlertButton();
     } catch (e) {
     }
-    showToast("Aviso no WhatsApp desligado.");
+    showToast("Aviso na tela desligado.");
     return;
   }
   const input = document.getElementById("whatsapp-alert-number");
@@ -9052,7 +9052,7 @@ window.toggleWhatsAppAlert = function() {
   openModal("whatsapp-alert-modal");
 };
 window.confirmWhatsAppAlert = function() {
-  if (!window.portalRequireAccount("ativar o aviso no WhatsApp")) return;
+  if (!window.portalRequireAccount("ligar o aviso na tela")) return;
   const input = document.getElementById("whatsapp-alert-number");
   let digits = String(input ? input.value : "").replace(/\D/g, "");
   if ((digits.length === 12 || digits.length === 13) && digits.indexOf("55") === 0) digits = digits.slice(2);
@@ -9071,7 +9071,7 @@ window.confirmWhatsAppAlert = function() {
   window.portalWhatsAppAlertSave(true, digits);
   closeModal("whatsapp-alert-modal");
   window.renderWhatsAppAlertButton();
-  showToast("Aviso no WhatsApp ativado! O envio autom\xE1tico est\xE1 em prepara\xE7\xE3o.");
+  showToast("Aviso na tela ligado.");
 };
 window.renderWhatsAppAlertButton();
 async function supabaseParticipants(method, body, query) {
@@ -26128,7 +26128,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
           if (window.portalRenderEscolhaNotificacao) {
             try { portalRenderEscolhaNotificacao(); } catch (e) {}
           }
-          showToast("Aviso no WhatsApp desligado.");
+          showToast("Aviso na tela desligado.");
           return;
         }
         var antes = localStorage.getItem("PORTAL_BR367_WHATSAPP_ALERT") === "1";
@@ -28959,5 +28959,141 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
       }
     }
   </style>
+
+  <script>
+  /* SININHO-MSG-19-12
+     Sininho do topo so liga/desliga o aviso na tela, com
+     mensagem simples: "Aviso na tela ligado." / "Aviso na
+     tela desligado." Nao abre caixa de WhatsApp nem fala de
+     WhatsApp desligado. Seguir fica; so o sininho marca ou
+     desmarca, e a escolha continua guardada na conta
+     (portalSininhoGuardar). Visitante cadastra primeiro. */
+  (function () {
+    if (window.__portalSininhoMsg) return;
+    window.__portalSininhoMsg = true;
+
+    function pessoa() {
+      return (typeof state !== "undefined")
+        ? state.currentParticipant : null;
+    }
+    function norm(s) {
+      return String(s || "").normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    }
+    function algumSino(p) {
+      return !!(p && Array.isArray(p.notificationFollows)
+        && p.notificationFollows.some(function (f) {
+          return f && f.bell === true;
+        }));
+    }
+    function copiaAtiva(p) {
+      try {
+        var c = JSON.parse(localStorage.getItem(
+          "PORTAL_BR367_SININHO_" + p.id) || "null");
+        return !!(c && c.accountId === p.id && c.ativo);
+      } catch (e) { return false; }
+    }
+    function ativo(p) {
+      if (!p) return false;
+      return algumSino(p) || copiaAtiva(p)
+        || (localStorage.getItem("PORTAL_BR367_WHATSAPP_ALERT") === "1"
+          && localStorage.getItem(
+            "PORTAL_BR367_WHATSAPP_ALERT_ACCOUNT") === p.id);
+    }
+    function desenhar() {
+      var btn = document.getElementById("whatsapp-alert-btn");
+      if (!btn) return;
+      var ligado = ativo(pessoa());
+      btn.textContent = ligado ? "🔔" : "🔕";
+      btn.classList.toggle("is-active", ligado);
+      btn.setAttribute("aria-pressed", ligado ? "true" : "false");
+      btn.setAttribute("aria-label", ligado
+        ? "Aviso na tela ligado. Toque para desligar"
+        : "Ligar aviso na tela");
+      btn.title = ligado
+        ? "Aviso na tela ligado — toque para desligar"
+        : "Ligar aviso na tela";
+    }
+    function guardar(p, ligado) {
+      try {
+        localStorage.setItem("PORTAL_BR367_WHATSAPP_ALERT",
+          ligado ? "1" : "0");
+        localStorage.setItem(
+          "PORTAL_BR367_WHATSAPP_ALERT_ACCOUNT", p.id);
+      } catch (e) {}
+      if (typeof saveState === "function") saveState();
+      if (window.portalSininhoGuardar) {
+        try { portalSininhoGuardar(); } catch (e) {}
+      }
+      if (window.portalRenderEscolhaNotificacao) {
+        try { portalRenderEscolhaNotificacao(); } catch (e) {}
+      }
+      desenhar();
+    }
+
+    window.renderWhatsAppAlertButton = desenhar;
+    window.toggleWhatsAppAlert = function () {
+      var p = pessoa();
+      if (!p) {
+        if (window.portalRequireAccount)
+          portalRequireAccount("ligar o aviso na tela");
+        return;
+      }
+      p.notificationFollows = Array.isArray(p.notificationFollows)
+        ? p.notificationFollows : [];
+      if (ativo(p)) {
+        /* Desliga o aviso; o seguir fica. */
+        p.notificationFollows.forEach(function (f) {
+          if (f) f.bell = false;
+        });
+        p.whatsappOptIn = false;
+        guardar(p, false);
+        showToast("Aviso na tela desligado.");
+        return;
+      }
+      /* Liga o aviso da cidade escolhida, sem pedir numero. */
+      var cidade = (typeof state !== "undefined"
+        && state.selectedCity) || p.city || "";
+      if (cidade) {
+        var existe = null;
+        p.notificationFollows.forEach(function (f) {
+          if (f && f.kind === "cidade"
+              && norm(f.id) === norm(cidade)) existe = f;
+        });
+        if (existe) existe.bell = true;
+        else p.notificationFollows.push({
+          kind: "cidade", id: cidade, name: cidade,
+          bell: true, since: Date.now()
+        });
+        try {
+          localStorage.setItem("PORTAL_BR367_FOLLOWING", "1");
+        } catch (e) {}
+        if (window.renderFollowPortalButton) {
+          try { renderFollowPortalButton(); } catch (e) {}
+        }
+      }
+      guardar(p, true);
+      /* Permissao do aparelho, sem mensagem extra: negar nao
+         desfaz o sininho, o aviso dentro do Portal vale. */
+      try {
+        if ("Notification" in window
+            && Notification.permission === "default") {
+          var pedido = Notification.requestPermission();
+          if (pedido && pedido.catch) pedido.catch(function () {});
+        }
+      } catch (e) {}
+      showToast("Aviso na tela ligado.");
+    };
+
+    desenhar();
+    /* Login pode restaurar depois: redesenha nos primeiros
+       segundos, sem mensagem nenhuma. */
+    var vezes = 0;
+    var relogio = setInterval(function () {
+      desenhar();
+      if (++vezes >= 20) clearInterval(relogio);
+    }, 1000);
+  })();
+  </script>
 </body>
 </html>
