@@ -5170,7 +5170,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
 
       <!-- Navegação Rápida -->
       <nav class="mt-2 pt-2 border-t border-sand-200 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-bold">
-        <a href="#onde-comer" onclick="return portalQuickOpenNow(event)" class="px-3 py-1.5 rounded-xl bg-white border border-emerald-600/40 text-emerald-700 whitespace-nowrap transition"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#22ff66;animation:portalBlink .7s infinite alternate"></span><style>@keyframes portalBlink{from{opacity:1;transform:scale(1)}to{opacity:.25;transform:scale(1.5)}}</style> Aberto agora</a>
+        <a href="#onde-comer" onclick="return portalQuickOpenNow(event)" aria-label="Aberto agora" class="px-3 py-1.5 rounded-xl bg-white border border-emerald-600/40 text-emerald-700 whitespace-nowrap transition"><span aria-hidden="true" style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#22ff66;animation:portalBlink .7s infinite alternate"></span> Aberto agora</a>
         <!-- ALMOCAR-LANCHE-TROCA-16-12: um botao so, trocando pelo horario (dia: almocar / noite: lanche e pizza) -->
         <a href="#onde-comer" id="nav-almocar-lanche" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">🍽️ Onde almoçar</a>
           <script>
@@ -6054,7 +6054,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <div id="food-period-banner" class="rounded-2xl border border-sand-300 bg-sand-50 p-4">
           <h3 id="food-period-title" class="font-display font-extrabold text-base text-charcoal-900">Onde comer agora</h3>
           <p id="food-period-desc" class="text-xs text-charcoal-800/80 mt-0.5"></p>
-          <p class="text-[11px] font-bold text-terracotta-700 mt-1">Agora pelo hor\u00E1rio de Bras\u00EDlia: <span id="food-period-hours"></span> \u00B7 troca sozinho, todo dia</p>
+          <p class="text-[11px] font-bold text-terracotta-700 mt-1">Agora pelo horário de Brasília: <span id="food-period-hours"></span> · troca sozinho, todo dia</p>
         </div>
         <script>
           /* QUATRO-PERIODOS-20-12: faixa ja nasce no periodo certo */
@@ -8352,25 +8352,14 @@ function loadState() {
     }
     const uid = localStorage.getItem("PORTAL_BR367_USER_ID") || sessionStorage.getItem("PORTAL_BR367_USER_ID"); /* USUARIO-UNICO-17-12 */
     if (uid) state.currentParticipant = state.participants.find((p) => p.id === uid) || null;
-    if (localStorage.getItem("PORTAL_BR367_ADMIN_SESSION") === ADMIN_AUTHORIZED_EMAIL) {
-      const sessAt = Number(localStorage.getItem("PORTAL_BR367_ADMIN_SESSION_AT") || 0);
-      if (!sessAt) {
-        localStorage.setItem("PORTAL_BR367_ADMIN_SESSION_AT", String(Date.now()));
-        state.isAdmin = true;
-      } else if (Date.now() - sessAt < 12 * 3600 * 1e3) state.isAdmin = true;
-      else {
-        localStorage.removeItem("PORTAL_BR367_ADMIN_SESSION");
-        localStorage.removeItem("PORTAL_BR367_ADMIN_SESSION_AT");
-      }
-      if (state.isAdmin && !state.currentParticipant) {
-        let ceo = state.participants.find((item) => item.isCEO);
-        if (!ceo) {
-          ceo = { id: "ceo-adellia", firstName: "Adellia", lastName: "Sena", commercialName: "CEO Portal BR-367", city: state.selectedCity, role: "parceiro", plan: "CEO", xp: 0, xpHistory: [], credits: 0, followers: [], verified: true, status: "ativo", isCEO: true, createdAt: Date.now() };
-          state.participants.push(ceo);
-        }
-        state.currentParticipant = ceo;
-      }
-    }
+    /* REVISAO-TEXTOS-20-12: admin nasce trancado a cada
+       abertura; sessao guardada no aparelho nao destranca
+       mais (so a senha certa, na hora). */
+    state.isAdmin = false;
+    try {
+      localStorage.removeItem("PORTAL_BR367_ADMIN_SESSION");
+      localStorage.removeItem("PORTAL_BR367_ADMIN_SESSION_AT");
+    } catch (e) {}
   } catch (e) {
     console.warn("Erro ao carregar estado:", e);
   }
@@ -9620,7 +9609,7 @@ const PORTAL_RECEITAS_DIA = [
   {
     titulo: "Bolo de fub\xE1 da ro\xE7a",
     foto: "bolo-fuba.jpg",
-    credito: "Foto ilustrativa gerada por IA",
+    credito: "Exemplo do Portal · Foto ilustrativa gerada por IA (não é foto de prato da cidade)",
     fonte: "",
     /* BOLO-IA-16-12 */
     texto: "Bata 3 ovos, 1 x\xEDcara de a\xE7\xFAcar, 1/2 x\xEDcara de \xF3leo e 1 x\xEDcara de leite. Misture 2 x\xEDcaras de fub\xE1, 1 x\xEDcara de farinha e 1 colher de fermento. Asse em forma untada a 180\xB0C por uns 35 minutos, at\xE9 dourar."
@@ -9628,7 +9617,7 @@ const PORTAL_RECEITAS_DIA = [
   {
     titulo: "Mandioca cozida com manteiga",
     foto: "receita-mandioca.jpg",
-    credito: "Foto ilustrativa gerada por IA",
+    credito: "Exemplo do Portal · Foto ilustrativa gerada por IA (não é foto de prato da cidade)",
     fonte: "",
     /* RECEITAS-IA-16-12 */
     texto: "Descasque e corte a mandioca, cozinhe em \xE1gua com sal at\xE9 ficar macia. Escorra, passe manteiga por cima e sirva quentinha. Simples e com gosto de casa."
@@ -9636,7 +9625,7 @@ const PORTAL_RECEITAS_DIA = [
   {
     titulo: "Angu com couve refogada",
     foto: "receita-angu.jpg",
-    credito: "Foto ilustrativa gerada por IA",
+    credito: "Exemplo do Portal · Foto ilustrativa gerada por IA (não é foto de prato da cidade)",
     fonte: "",
     /* RECEITAS-IA-16-12 */
     texto: "Dissolva 1 x\xEDcara de fub\xE1 em \xE1gua fria, junte a 4 x\xEDcaras de \xE1gua fervendo com sal e mexa at\xE9 engrossar. Refogue couve fatiada no alho e sirva por cima do angu."
@@ -9644,7 +9633,7 @@ const PORTAL_RECEITAS_DIA = [
   {
     titulo: "Feij\xE3o tropeiro simples",
     foto: "receita-feijao-tropeiro.jpg",
-    credito: "Foto ilustrativa gerada por IA",
+    credito: "Exemplo do Portal · Foto ilustrativa gerada por IA (não é foto de prato da cidade)",
     fonte: "",
     /* RECEITAS-IA-16-12 */
     texto: "Cozinhe o feij\xE3o sem desmanchar e escorra. Frite bacon e lingui\xE7a, junte cebola, alho, o feij\xE3o, farinha de mandioca aos poucos e couve fatiada. Acerte o sal e sirva."
@@ -9652,7 +9641,7 @@ const PORTAL_RECEITAS_DIA = [
   {
     titulo: "Canjiquinha com costelinha",
     foto: "receita-canjiquinha.jpg",
-    credito: "Foto ilustrativa gerada por IA",
+    credito: "Exemplo do Portal · Foto ilustrativa gerada por IA (não é foto de prato da cidade)",
     fonte: "",
     /* RECEITAS-IA-16-12 */
     texto: "Refogue a costelinha at\xE9 dourar, junte cebola, alho e tomate. Acrescente a canjiquinha lavada e \xE1gua quente, cozinhando e mexendo at\xE9 ficar cremosa. Cheiro-verde no final."
@@ -9660,7 +9649,7 @@ const PORTAL_RECEITAS_DIA = [
   {
     titulo: "Biscoito de polvilho assado",
     foto: "receita-biscoito.jpg",
-    credito: "Foto ilustrativa gerada por IA",
+    credito: "Exemplo do Portal · Foto ilustrativa gerada por IA (não é foto de prato da cidade)",
     fonte: "",
     /* RECEITA-DIA-16-12 */
     texto: "Escalde 2 x\xEDcaras de polvilho com 1/2 x\xEDcara de leite quente com \xF3leo e sal. Junte 1 ovo, amasse, modele palitinhos e asse a 200\xB0C at\xE9 crescer e dourar levemente."
@@ -9668,7 +9657,7 @@ const PORTAL_RECEITAS_DIA = [
   {
     titulo: "Frango caipira com quiabo",
     foto: "receita-frango-quiabo.jpg",
-    credito: "Foto ilustrativa gerada por IA",
+    credito: "Exemplo do Portal · Foto ilustrativa gerada por IA (não é foto de prato da cidade)",
     fonte: "",
     /* RECEITA-DIA-16-12 */
     texto: "Doure o frango temperado, junte cebola, alho e tomate e cozinhe com pouca \xE1gua. No final, coloque o quiabo cortado e deixe s\xF3 murchar, pra n\xE3o babar. Sirva com arroz branco."
@@ -10941,7 +10930,7 @@ let activeCategoryTab = "produtos";
 let categoryPanelOpen = true; /* ABRE-FECHA-18-12: clica abre, clica de novo fecha */
 function portalCategoryGroupsWithAll() {
   const known = new Set(PORTAL_CATEGORY_GROUPS.flatMap((g) => g.categories));
-  const extras = state.settings.categories.filter((c) => !known.has(c) && !window.portalIsOwnSectionCategory(c));
+  const extras = state.settings.categories.filter((c) => !known.has(c) && !window.portalIsOwnSectionCategory(c) && !window.portalIsJobCategory(c)); /* REVISAO-TEXTOS-20-12: vaga nao e categoria de venda */
   return PORTAL_CATEGORY_GROUPS.map((g) => {
     const cats = (g.id === "mais" ? g.categories.concat(extras) : g.categories.slice()).filter((c) => state.settings.categories.includes(c)).sort((a, b) => a.localeCompare(b, "pt-BR"));
     return { id: g.id, label: g.label, categories: cats };
@@ -13540,13 +13529,16 @@ window.openAdminGate = function() {
     openModal("admin-central-modal");
     renderAdminCentral();
   } else {
+    closeModal("admin-central-modal");
+    var campoSenha = document.getElementById("admin-pass-input");
+    if (campoSenha) campoSenha.value = "";
     openModal("admin-login-modal");
   }
 };
 window.handleAdminLogin = async function(e) {
   e.preventDefault();
   const email = document.getElementById("admin-email-input").value.trim().toLowerCase();
-  const pass = document.getElementById("admin-pass-input").value.trim();
+  const pass = document.getElementById("admin-pass-input").value; /* REVISAO-TEXTOS-20-12: senha do jeito que foi digitada */
   const adminLockMin = portalLoginLock("admin");
   if (adminLockMin) {
     showToast(`Muitas tentativas. Aguarde ${adminLockMin} min e tente de novo.`, "error");
@@ -13561,9 +13553,11 @@ window.handleAdminLogin = async function(e) {
   const hash = Array.from(new Uint8Array(hashBuf)).map((b) => b.toString(16).padStart(2, "0")).join("");
   if (hash !== "8ab2c69bcb0e77847c9ba741fbcb9b7d4fa0cc4045628ec6c45300b936dea3b6") {
     portalLoginFail("admin");
+    document.getElementById("admin-pass-input").value = "";
     showToast("Senha incorreta.", "error");
     return;
   }
+  document.getElementById("admin-pass-input").value = "";
   state.isAdmin = true;
   let ceo = state.participants.find((item) => item.isCEO);
   if (!ceo) {
@@ -13573,8 +13567,11 @@ window.handleAdminLogin = async function(e) {
   state.currentParticipant = ceo;
   saveState();
   updateParticipantTopbarUI();
-  localStorage.setItem("PORTAL_BR367_ADMIN_SESSION", ADMIN_AUTHORIZED_EMAIL);
-  localStorage.setItem("PORTAL_BR367_ADMIN_SESSION_AT", String(Date.now()));
+  /* REVISAO-TEXTOS-20-12: nao guarda sessao destrancada no aparelho */
+  try {
+    localStorage.removeItem("PORTAL_BR367_ADMIN_SESSION");
+    localStorage.removeItem("PORTAL_BR367_ADMIN_SESSION_AT");
+  } catch (e) {}
   updateAdminHeaderLabels();
   closeModal("admin-login-modal");
   openModal("admin-central-modal");
@@ -13589,6 +13586,10 @@ window.logoutAdmin = function() {
   if (((_a = state.currentParticipant) == null ? void 0 : _a.isCEO) && !localStorage.getItem("PORTAL_BR367_USER_ID")) state.currentParticipant = null;
   updateParticipantTopbarUI();
   updateAdminHeaderLabels();
+  var wsAdmin = document.getElementById("admin-central-workspace");
+  if (wsAdmin) wsAdmin.innerHTML = "";
+  var navAdmin = document.getElementById("admin-sidebar-nav");
+  if (navAdmin) navAdmin.innerHTML = "";
   closeModal("admin-central-modal");
   showToast("Sess\xE3o administrativa encerrada.");
 };
@@ -13599,6 +13600,7 @@ function updateAdminHeaderLabels() {
   if (topLbl) topLbl.textContent = state.isAdmin ? "Painel Admin" : "Admin";
 }
 function renderAdminCentral() {
+  if (!state.isAdmin) { openAdminGate(); return; }
   const nav = document.getElementById("admin-sidebar-nav");
   if (nav) {
     nav.innerHTML = ADMIN_SIDEBAR_MODULES.map((m) => `
@@ -13611,6 +13613,7 @@ function renderAdminCentral() {
   renderAdminCentralModule();
 }
 window.selectAdminModule = function(modId) {
+  if (!state.isAdmin) { openAdminGate(); return; }
   state.activeAdminModule = modId;
   renderAdminCentral();
 };
@@ -20735,7 +20738,7 @@ window.addEventListener("DOMContentLoaded", () => {
     sec.id = "sonho-alto";
     sec.className = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6";
     var html = '<div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-8">'
-      + '<div><span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Sonho alto</span>'
+      + '<div>' /* REVISAO-TEXTOS-20-12: sem rotulo solto */
       + '<h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">A cidade inteira num lugar só — <span class="city-name-label text-terracotta-600">'
       + esc(state.selectedCity) + "</span></h2>"
       + '<p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Publicar aqui é grátis. Currículo continua só direto no WhatsApp da empresa, ninguém mais vê.</p></div>'
@@ -21840,6 +21843,16 @@ window.addEventListener("DOMContentLoaded", () => {
       + '<button type="button" onclick="portalQuickSearch(\'emprego\')" class="px-4 py-2.5 rounded-xl bg-white border border-sand-300 text-xs font-bold">Publicar vaga grátis</button></div>';
     grupoBox("emprego").appendChild(emprego);
     /* Cidade e avisos */
+    /* REVISAO-TEXTOS-20-12: atalho pro quadro, que mora na entrada */
+    if (!$("grupo-cidade-quadro")) {
+      var atalhoQuadro = document.createElement("div");
+      atalhoQuadro.id = "grupo-cidade-quadro";
+      atalhoQuadro.className = "bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-3 my-6";
+      atalhoQuadro.innerHTML = '<h3 class="font-display text-lg font-extrabold text-charcoal-900">📌 Quadro de Avisos</h3>'
+        + '<p class="text-xs text-charcoal-800/80">Aviso da cidade aprovado pela administração: falta de água, falta de luz, estrada, curso e oportunidade.</p>'
+        + '<button type="button" onclick="portalAbrirTelaPropria(\'avisos\')" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">Ver o Quadro de Avisos</button>';
+      grupoBox("cidade").appendChild(atalhoQuadro);
+    }
     /* QUADRO-AVISOS-SO-ADELLIA-19-12: quadro fica na entrada, debaixo dos stories */
     ["dia-grid-achei", "dia-grid-carona", "dia-grid-farmacia", "dia-grid-onibus", "dia-grid-estrada", "dia-grid-aniversario"]
       .forEach(function (id) { moverBloco(id, "cidade"); });
@@ -21858,6 +21871,16 @@ window.addEventListener("DOMContentLoaded", () => {
     var roteiro = $("sonho-roteiro");
     if (roteiro && roteiro.parentNode) mover(roteiro.parentNode, "conheca");
     /* Minha conta */
+    /* REVISAO-TEXTOS-20-12: grupo Minha conta com conta de verdade */
+    if (!$("grupo-conta-atalho")) {
+      var atalhoConta = document.createElement("div");
+      atalhoConta.id = "grupo-conta-atalho";
+      atalhoConta.className = "bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-3 my-6";
+      atalhoConta.innerHTML = '<h3 class="font-display text-lg font-extrabold text-charcoal-900">👤 Entrar / Minha conta</h3>'
+        + '<p class="text-xs text-charcoal-800/80">Sua conta, suas publicações, suas listas e seus avisos. Entrar é grátis.</p>'
+        + '<button type="button" onclick="openParticipantGate()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">Entrar / Minha conta</button>';
+      grupoBox("conta").appendChild(atalhoConta);
+    }
     moverSecao("rankings-melhor-mes", "conta");
     moverSecao("premio-br367", "conta");
     moverSecao("anuncie-aqui", "conta");
@@ -23183,8 +23206,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     "#grupo-emprego": "emprego",
     "#guia-turismo": "servicos",
     "#grupo-servicos": "servicos",
-    "#agenda-eventos": "eventos",
-    "#grupo-festas": "eventos",
+    "#agenda-eventos": "eventos", /* REVISAO-TEXTOS-20-12: #grupo-festas rola pro grupo, agenda e esporte juntos */
     "#ofertas-achei-carona": "ofertas",
     "#quadro-avisos": "avisos",
     "#alugar-imovel": "aluguel",
@@ -30524,6 +30546,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   }
 
   window.renderAdminCentral = function () {
+    if (!state.isAdmin) { openAdminGate(); return; }
     var nav = document.getElementById("admin-sidebar-nav");
     if (nav) {
       nav.innerHTML = AREAS.map(function (a, i) {
@@ -30537,6 +30560,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     renderAdminCentralModule();
   };
   window.selectAdminModule = function (modId) {
+    if (!state.isAdmin) { openAdminGate(); return; }
     state.activeAdminModule = LEGADO_PARA_AREA[modId] || modId;
     renderAdminCentral();
   };
@@ -31056,6 +31080,60 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
       espera = setTimeout(aplicarTodos, 120);
     }).observe(document.body, { childList: true, subtree: true });
   } catch (e) {}
+})();
+</script>
+
+
+<style>
+/* REVISAO-TEXTOS-20-12: animacao do Aberto agora fora do link */
+@keyframes portalBlink{from{opacity:1;transform:scale(1)}to{opacity:.25;transform:scale(1.5)}}
+@media (prefers-reduced-motion: reduce){
+  header nav a[aria-label="Aberto agora"] span{animation:none!important}
+}
+</style>
+<script>
+/* REVISAO-TEXTOS-20-12: painel admin tranca sozinho depois
+   de 30 min sem uso; sessao antiga do aparelho apagada. */
+(function () {
+  if (window.__portalRevisaoAdmin) return;
+  window.__portalRevisaoAdmin = true;
+  try {
+    localStorage.removeItem("PORTAL_BR367_ADMIN_SESSION");
+    localStorage.removeItem("PORTAL_BR367_ADMIN_SESSION_AT");
+  } catch (e) {}
+  var LIMITE = 30 * 60 * 1000;
+  var ultimoUso = 0;
+  function adminAberto() {
+    try { return typeof state !== "undefined" && !!state.isAdmin; }
+    catch (e) { return false; }
+  }
+  ["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
+    document.addEventListener(ev, function () {
+      if (adminAberto()) ultimoUso = Date.now();
+    }, { passive: true });
+  });
+  var entrarAntes = window.handleAdminLogin;
+  if (typeof entrarAntes === "function") {
+    window.handleAdminLogin = async function (e) {
+      var r = await entrarAntes(e);
+      if (adminAberto()) ultimoUso = Date.now();
+      else {
+        var campo = document.getElementById("admin-pass-input");
+        if (campo) campo.value = "";
+      }
+      return r;
+    };
+  }
+  setInterval(function () {
+    if (adminAberto() && ultimoUso &&
+        Date.now() - ultimoUso > LIMITE &&
+        typeof window.logoutAdmin === "function") {
+      ultimoUso = 0;
+      window.logoutAdmin();
+      if (typeof showToast === "function")
+        showToast("Painel trancado por segurança. Entre de novo com a senha.");
+    }
+  }, 30000);
 })();
 </script>
 
