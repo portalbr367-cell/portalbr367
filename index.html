@@ -29152,5 +29152,607 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     }
   }
   </style>
+<!-- ADM-PROFISSIONAL-19-12: painel administrativo reorganizado
+     nas 12 areas pedidas pela Adellia, reaproveitando TODAS as
+     funcoes que ja existiam (nada apagado). Numeros reais dos
+     registros do Portal, sem numero ficticio. Cores oficiais:
+     azul-marinho #203A55, dourado #D9A13A, verde #315B47,
+     terracota #A94F36, off-white #F5F4EF. Credito pausado:
+     sem venda nem pacote, so saldo/historico/ajuste com motivo. -->
+<style id="adm-profissional-css">
+  #admin-central-modal > div { background: #F5F4EF !important; }
+  #admin-central-modal .bg-charcoal-900 { background: #203A55 !important; }
+  #admin-sidebar-nav { display: flex; }
+  #admin-sidebar-nav button {
+    width: auto; flex: 0 0 auto; text-align: left;
+    padding: 10px 12px; border-radius: 14px; border: 1px solid #e3ddcf;
+    background: #fff; color: #203A55; font-weight: 800; font-size: 12px;
+    display: flex; align-items: center; gap: 8px; white-space: nowrap;
+    min-height: 44px; cursor: pointer;
+  }
+  #admin-sidebar-nav button .admpro-num {
+    background: #D9A13A; color: #203A55; border-radius: 999px;
+    min-width: 22px; height: 22px; display: inline-flex;
+    align-items: center; justify-content: center; font-size: 11px;
+  }
+  #admin-sidebar-nav button.admpro-ativa {
+    background: #203A55 !important; color: #F5F4EF !important;
+    border-color: #203A55;
+  }
+  @media (min-width: 1024px) {
+    #admin-sidebar-nav { flex-direction: column; }
+    #admin-sidebar-nav button { width: 100%; white-space: normal; }
+  }
+  .admpro-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 640px) { .admpro-cards { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1100px) { .admpro-cards { grid-template-columns: repeat(4, 1fr); } }
+  .admpro-card {
+    background: #fff; border: 1px solid #e3ddcf; border-top: 4px solid #D9A13A;
+    border-radius: 16px; padding: 12px;
+  }
+  .admpro-card b { display: block; font-size: 22px; color: #203A55; line-height: 1.15; }
+  .admpro-card span { font-size: 10px; font-weight: 800; text-transform: uppercase; color: #6b6252; }
+  .admpro-card.verde { border-top-color: #315B47; }
+  .admpro-card.terra { border-top-color: #A94F36; }
+  .admpro-box {
+    background: #fff; border: 1px solid #e3ddcf; border-radius: 16px;
+    padding: 14px; margin-top: 14px;
+  }
+  .admpro-box h4 { font-weight: 900; color: #203A55; font-size: 14px; margin-bottom: 8px; }
+  .admpro-linha {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; padding: 8px 0; border-bottom: 1px solid #efe9da; font-size: 12px;
+  }
+  .admpro-linha:last-child { border-bottom: 0; }
+  .admpro-btn {
+    padding: 8px 12px; border-radius: 12px; font-weight: 800; font-size: 12px;
+    background: #315B47; color: #fff; border: 0; cursor: pointer; min-height: 40px;
+  }
+  .admpro-btn.terra { background: #A94F36; }
+  .admpro-btn.marinha { background: #203A55; }
+  .admpro-btn.dourada { background: #D9A13A; color: #203A55; }
+  .admpro-input {
+    width: 100%; padding: 10px 12px; border: 1px solid #d8d0bd;
+    border-radius: 12px; background: #F5F4EF; font-size: 13px; min-height: 44px;
+  }
+  .admpro-form { display: grid; gap: 8px; }
+  @media (min-width: 640px) { .admpro-form { grid-template-columns: repeat(2, 1fr); } }
+  .admpro-aviso {
+    background: #fdf6e3; border: 1px solid #D9A13A; border-radius: 14px;
+    padding: 10px 12px; font-size: 12px; font-weight: 700; color: #203A55;
+  }
+  .admpro-titulo { font-size: 18px; font-weight: 900; color: #203A55; }
+  .admpro-sub { font-size: 12px; color: #6b6252; margin-bottom: 10px; }
+</style>
+<script>
+(function () {
+  if (window.__admProfissional) return;
+  window.__admProfissional = true;
+
+  var AREAS = [
+    ["painel", "Painel inicial", "fa-gauge-high"],
+    ["usuarios", "Usuários", "fa-users"],
+    ["publicacoes", "Publicações", "fa-bullhorn"],
+    ["financeiro", "Financeiro", "fa-sack-dollar"],
+    ["creditos", "Créditos e planos", "fa-coins"],
+    ["cidades", "Cidades e categorias", "fa-city"],
+    ["eventos", "Eventos", "fa-calendar-days"],
+    ["stories_quadro", "Stories e quadro de avisos", "fa-clapperboard"],
+    ["denuncias", "Denúncias e atendimento", "fa-headset"],
+    ["relatorios_pro", "Relatórios", "fa-chart-pie"],
+    ["seguranca", "Segurança", "fa-shield-halved"],
+    ["configuracoes", "Configurações gerais", "fa-sliders"]
+  ];
+  /* area nova -> modulos antigos que continuam funcionando dentro dela */
+  var LEGADO = {
+    painel: ["relatorios"],
+    usuarios: ["usuarios"],
+    publicacoes: ["anuncios"],
+    financeiro: ["pagamentos", "carteira_recarga"],
+    creditos: [],
+    cidades: ["cidades"],
+    eventos: [],
+    stories_quadro: ["stories"],
+    denuncias: ["moderacao", "chamados", "feedback"],
+    relatorios_pro: [],
+    seguranca: [],
+    configuracoes: ["configuracoes", "planos", "institucional_legal", "xp_rankings", "premio"]
+  };
+  var LEGADO_PARA_AREA = {
+    relatorios: "painel", usuarios: "usuarios", cidades: "cidades",
+    moderacao: "denuncias", anuncios: "publicacoes", stories: "stories_quadro",
+    planos: "configuracoes", pagamentos: "financeiro",
+    carteira_recarga: "financeiro", xp_rankings: "configuracoes",
+    premio: "configuracoes", chamados: "denuncias", feedback: "denuncias",
+    institucional_legal: "configuracoes", configuracoes: "configuracoes"
+  };
+
+  function esc(v) {
+    return typeof escapeHTML === "function"
+      ? escapeHTML(String(v == null ? "" : v))
+      : String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+  }
+  function lista(k) { return Array.isArray(state[k]) ? state[k] : []; }
+  function dinheiro(v) {
+    return "R$ " + Number(v || 0).toFixed(2).replace(".", ",");
+  }
+  function quando(t) {
+    var n = Number(t || 0);
+    return n ? new Date(n).toLocaleString("pt-BR") : "sem data";
+  }
+  function ehEmpresa(p) {
+    return !!(p && (p.companyProfile || p.commercialName ||
+      /empresa|loja|comercio|comércio/i.test(String(p.role || "") + " " + String(p.accountType || ""))));
+  }
+  function vencido(a) {
+    if (typeof isAdExpired === "function") { try { return isAdExpired(a); } catch (e) {} }
+    var fim = Number(a && (a.expiresAt || a.validUntil) || 0);
+    return !!(fim && fim < Date.now());
+  }
+  function publicacoes() {
+    return lista("ads").concat(lista("events"), lista("stories"),
+      lista("foodPlaces"), lista("mobilityDrivers"), lista("emergencyProviders"));
+  }
+  function pagamentosConfirmados() {
+    return lista("payments").filter(function (p) { return p.status === "confirmado"; });
+  }
+  function somaPagamentos(desde) {
+    return pagamentosConfirmados()
+      .filter(function (p) { return Number(p.confirmedAt || p.createdAt || 0) >= desde; })
+      .reduce(function (s, p) { return s + Number(p.amount || 0); }, 0);
+  }
+  function card(rotulo, valor, classe) {
+    return '<div class="admpro-card ' + (classe || "") + '"><span>' + esc(rotulo) +
+      "</span><b>" + esc(valor) + "</b></div>";
+  }
+  function titulo(n, nome, sub) {
+    return '<h3 class="admpro-titulo">' + n + ". " + esc(nome) + '</h3>' +
+      '<p class="admpro-sub">' + esc(sub) + "</p>";
+  }
+  function registrar(acao, detalhe) {
+    if (typeof logAdminAction === "function") logAdminAction(acao, detalhe);
+  }
+
+  /* ---------- paineis proprios de cada area (numeros reais) ---------- */
+  function painelInicial() {
+    var agora = new Date();
+    var dia = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate()).getTime();
+    var mes = new Date(agora.getFullYear(), agora.getMonth(), 1).getTime();
+    var ano = new Date(agora.getFullYear(), 0, 1).getTime();
+    var pubs = publicacoes();
+    var ativas = pubs.filter(function (a) {
+      return a.status === "aprovado" && !a.concludedStatus && !a.paused && !vencido(a);
+    }).length;
+    var aguardando = pubs.filter(function (a) { return a.status === "pendente"; }).length;
+    var vencidas = pubs.filter(function (a) { return vencido(a); }).length;
+    var recebidos = pagamentosConfirmados();
+    var pendentes = lista("payments").filter(function (p) { return p.status === "pendente"; });
+    var concedidos = lista("creditLedger")
+      .filter(function (e) { return Number(e.amount) > 0; })
+      .reduce(function (s, e) { return s + Number(e.amount); }, 0);
+    return titulo(1, "Painel inicial",
+        "Resumo de verdade, dos registros do Portal. Sem número inventado.") +
+      '<div class="admpro-cards">' +
+      card("Usuários cadastrados", lista("participants").filter(function (p) { return !p.isCEO; }).length) +
+      card("Empresas cadastradas", lista("participants").filter(ehEmpresa).length, "verde") +
+      card("Publicações ativas", ativas, "verde") +
+      card("Aguardando aprovação", aguardando, "terra") +
+      card("Publicações vencidas", vencidas, "terra") +
+      card("Pagamentos recebidos", recebidos.length + " • " + dinheiro(somaPagamentos(0)), "verde") +
+      card("Pagamentos pendentes", pendentes.length, "terra") +
+      card("Créditos (pausado)", concedidos + " concedidos") +
+      card("Faturamento do dia", dinheiro(somaPagamentos(dia)), "verde") +
+      card("Faturamento do mês", dinheiro(somaPagamentos(mes)), "verde") +
+      card("Faturamento do ano", dinheiro(somaPagamentos(ano)), "verde") +
+      card("Denúncias esperando", lista("reports").filter(function (r) { return r.status === "pendente"; }).length, "terra") +
+      "</div>" +
+      '<p class="admpro-aviso" style="margin-top:12px">Crédito está pausado por decisão sua: não vende pacote. ' +
+      "Evento R$ 89,90, táxi R$ 59,90/mês, socorro R$ 45,90/mês. Anúncio, vaga e story grátis.</p>";
+  }
+
+  function painelFinanceiro() {
+    if (!Array.isArray(state.settings.adminFinanceEntries)) state.settings.adminFinanceEntries = [];
+    var entradas = state.settings.adminFinanceEntries;
+    var manualEntra = entradas.filter(function (e) { return e.tipo === "entrada"; })
+      .reduce(function (s, e) { return s + Number(e.valor || 0); }, 0);
+    var manualSai = entradas.filter(function (e) { return e.tipo === "saida"; })
+      .reduce(function (s, e) { return s + Number(e.valor || 0); }, 0);
+    var recebido = somaPagamentos(0);
+    var estornado = lista("payments").filter(function (p) { return p.status === "estornado"; });
+    var agora = Date.now();
+    var html = titulo(4, "Financeiro",
+        "Pagamentos reais do Portal + entradas e saídas que você lançar aqui.") +
+      '<div class="admpro-cards">' +
+      card("Recebido confirmado", dinheiro(recebido), "verde") +
+      card("Outras entradas lançadas", dinheiro(manualEntra), "verde") +
+      card("Despesas lançadas", dinheiro(manualSai), "terra") +
+      card("Lucro líquido", dinheiro(recebido + manualEntra - manualSai -
+        estornado.reduce(function (s, p) { return s + Number(p.amount || 0); }, 0))) +
+      card("Últimos 7 dias", dinheiro(somaPagamentos(agora - 7 * 864e5))) +
+      card("Últimos 30 dias", dinheiro(somaPagamentos(agora - 30 * 864e5))) +
+      card("Reembolsos (estorno)", estornado.length + " • " +
+        dinheiro(estornado.reduce(function (s, p) { return s + Number(p.amount || 0); }, 0)), "terra") +
+      card("Pendentes", lista("payments").filter(function (p) { return p.status === "pendente"; }).length, "terra") +
+      "</div>" +
+      '<div class="admpro-box"><h4>Lançar entrada ou saída</h4>' +
+      '<form class="admpro-form" onsubmit="return admProLancarFinanceiro(event)">' +
+      '<select id="admpro-fin-tipo" class="admpro-input"><option value="entrada">Entrada (entrou dinheiro)</option>' +
+      '<option value="saida">Saída (despesa)</option></select>' +
+      '<input id="admpro-fin-valor" type="number" step="0.01" min="0" required placeholder="Valor em R$" class="admpro-input">' +
+      '<input id="admpro-fin-desc" type="text" required placeholder="O que foi? Ex.: impressão de panfleto" class="admpro-input">' +
+      '<button class="admpro-btn" type="submit">Salvar lançamento</button></form>' +
+      '<p class="admpro-sub">Lançamento manual fica salvo neste aparelho e no backup exportado. ' +
+      "Pagamento do Portal continua vindo do banco de dados.</p>" +
+      entradas.slice().reverse().slice(0, 30).map(function (e) {
+        return '<div class="admpro-linha"><span>' + (e.tipo === "entrada" ? "➕" : "➖") + " " +
+          esc(e.descricao) + "<br><small>" + quando(e.createdAt) + "</small></span><strong>" +
+          dinheiro(e.valor) + "</strong></div>";
+      }).join("") + "</div>";
+    return html;
+  }
+  window.admProLancarFinanceiro = function (ev) {
+    ev.preventDefault();
+    if (!state.isAdmin) return false;
+    var tipo = document.getElementById("admpro-fin-tipo").value;
+    var valor = Number(document.getElementById("admpro-fin-valor").value || 0);
+    var desc = document.getElementById("admpro-fin-desc").value.trim();
+    if (!valor || !desc) return false;
+    if (!Array.isArray(state.settings.adminFinanceEntries)) state.settings.adminFinanceEntries = [];
+    state.settings.adminFinanceEntries.push({
+      id: "fin-" + Date.now(), tipo: tipo, valor: valor, descricao: desc, createdAt: Date.now()
+    });
+    registrar("Financeiro", (tipo === "entrada" ? "Entrada " : "Saída ") + dinheiro(valor) + " — " + desc);
+    saveState(); renderAdminCentralModule();
+    if (typeof showToast === "function") showToast("Lançamento salvo.");
+    return false;
+  };
+
+  function painelCreditos() {
+    var comSaldo = lista("participants").filter(function (p) { return Number(p.credits || 0) !== 0; });
+    return titulo(5, "Créditos e planos",
+        "Crédito pausado: sem venda e sem pacote. Aqui é só saldo, histórico e ajuste com motivo.") +
+      '<p class="admpro-aviso">Sem crédito por enquanto (decisão sua). Nada aqui vende crédito.</p>' +
+      '<div class="admpro-box"><h4>Saldo de cada usuário (' + comSaldo.length + " com saldo)</h4>" +
+      (comSaldo.map(function (p) {
+        return '<div class="admpro-linha"><span><strong>' +
+          esc(p.commercialName || ((p.firstName || "") + " " + (p.lastName || "")).trim() || p.username || p.id) +
+          "</strong> • " + esc(p.city || "") + "</span><strong>" + Number(p.credits || 0) + " créditos</strong></div>";
+      }).join("") || '<p class="admpro-sub">Ninguém com saldo agora.</p>') + "</div>" +
+      '<div class="admpro-box"><h4>Adicionar ou retirar crédito (com motivo)</h4>' +
+      '<form class="admpro-form" onsubmit="return admProAjustarCredito(event)">' +
+      '<select id="admpro-cred-user" class="admpro-input" required>' +
+      lista("participants").filter(function (p) { return !p.isCEO; }).map(function (p) {
+        return '<option value="' + esc(p.id) + '">' +
+          esc(p.commercialName || ((p.firstName || "") + " " + (p.lastName || "")).trim() || p.username || p.id) +
+          " (" + Number(p.credits || 0) + ")</option>";
+      }).join("") + "</select>" +
+      '<input id="admpro-cred-qtd" type="number" step="1" required placeholder="Quantidade: positivo soma, negativo tira" class="admpro-input">' +
+      '<input id="admpro-cred-motivo" type="text" required placeholder="Motivo do ajuste (obrigatório)" class="admpro-input">' +
+      '<button class="admpro-btn marinha" type="submit">Salvar ajuste</button></form></div>' +
+      '<div class="admpro-box"><h4>Histórico de movimentações (' + lista("creditLedger").length + ")</h4>" +
+      (lista("creditLedger").slice().reverse().slice(0, 40).map(function (e) {
+        return '<div class="admpro-linha"><span>' + esc(e.reason || e.type || "Movimentação") +
+          "<br><small>" + quando(e.createdAt) + "</small></span><strong>" +
+          (Number(e.amount) > 0 ? "+" : "") + Number(e.amount || 0) + "</strong></div>";
+      }).join("") || '<p class="admpro-sub">Nenhuma movimentação registrada.</p>') + "</div>";
+  }
+  window.admProAjustarCredito = function (ev) {
+    ev.preventDefault();
+    if (!state.isAdmin) return false;
+    var id = document.getElementById("admpro-cred-user").value;
+    var qtd = Number(document.getElementById("admpro-cred-qtd").value || 0);
+    var motivo = document.getElementById("admpro-cred-motivo").value.trim();
+    var p = lista("participants").find(function (x) { return x.id === id; });
+    if (!p || !qtd || !motivo) return false;
+    p.credits = Number(p.credits || 0) + qtd;
+    if (!Array.isArray(state.creditLedger)) state.creditLedger = [];
+    state.creditLedger.push({
+      id: "cred-" + Date.now(), participantId: id, amount: qtd,
+      reason: "Ajuste da administração: " + motivo, createdAt: Date.now()
+    });
+    registrar("Créditos", (qtd > 0 ? "+" : "") + qtd + " para " + (p.username || p.id) + " — " + motivo);
+    if (typeof syncParticipantRecord === "function") { try { syncParticipantRecord(p); } catch (e) {} }
+    saveState(); renderAdminCentralModule();
+    if (typeof showToast === "function") showToast("Crédito ajustado com motivo registrado.");
+    return false;
+  };
+
+  function painelCategorias() {
+    var cats = (state.settings && state.settings.categories) || [];
+    return '<div class="admpro-box"><h4>Categorias de anúncio (' + cats.length + ")</h4>" +
+      '<p class="admpro-sub">Anúncio em mais de uma cidade só com autorização de quem anuncia (já funciona no cadastro da empresa).</p>' +
+      cats.map(function (c) {
+        var n = lista("ads").filter(function (a) { return a.category === c; }).length;
+        return '<div class="admpro-linha"><span><strong>' + esc(c) + "</strong> • " + n +
+          ' anúncio(s)</span><button type="button" class="admpro-btn terra" ' +
+          'onclick="admProRemoverCategoria(\'' + esc(c).replace(/'/g, "\\'") + '\')">Desativar</button></div>';
+      }).join("") +
+      '<form class="admpro-form" style="margin-top:10px" onsubmit="return admProAdicionarCategoria(event)">' +
+      '<input id="admpro-cat-nova" type="text" required placeholder="Nome da categoria nova" class="admpro-input">' +
+      '<button class="admpro-btn" type="submit">Adicionar categoria</button></form></div>';
+  }
+  window.admProAdicionarCategoria = function (ev) {
+    ev.preventDefault();
+    if (!state.isAdmin) return false;
+    var nome = document.getElementById("admpro-cat-nova").value.trim();
+    if (!nome) return false;
+    if (!Array.isArray(state.settings.categories)) state.settings.categories = [];
+    if (state.settings.categories.indexOf(nome) >= 0) {
+      if (typeof showToast === "function") showToast("Essa categoria já existe.", "error");
+      return false;
+    }
+    state.settings.categories.push(nome);
+    registrar("Categorias", "Adicionou " + nome);
+    saveState(); renderAdminCentralModule();
+    return false;
+  };
+  window.admProRemoverCategoria = function (nome) {
+    if (!state.isAdmin) return;
+    if (!confirm('Desativar a categoria "' + nome + '"? Anúncio que já existe continua no ar.')) return;
+    state.settings.categories = (state.settings.categories || []).filter(function (c) { return c !== nome; });
+    registrar("Categorias", "Desativou " + nome);
+    saveState(); renderAdminCentralModule();
+  };
+
+  function painelEventos() {
+    var evs = lista("events");
+    return titulo(7, "Eventos",
+        "Aprovar, editar, ver responsável, data e pagamento de cada evento.") +
+      '<div class="admpro-cards">' +
+      card("Eventos no total", evs.length) +
+      card("Esperando aprovação", evs.filter(function (e) { return e.status === "pendente"; }).length, "terra") +
+      card("Aprovados", evs.filter(function (e) { return e.status === "aprovado"; }).length, "verde") +
+      card("Cancelados", evs.filter(function (e) { return e.cancelled; }).length, "terra") +
+      "</div>" +
+      '<div class="admpro-box"><h4>Todos os eventos</h4>' +
+      (evs.slice().reverse().map(function (e) {
+        var pag = lista("payments").filter(function (p) {
+          return p.eventId === e.id || p.itemId === e.id;
+        });
+        return '<div class="admpro-linha"><span><strong>' + esc(e.title || "Evento") + "</strong> • " +
+          esc(e.city || "") + " • " + esc(e.status || "") + (e.cancelled ? " • Cancelado" : "") +
+          "<br><small>Responsável: " + esc(e.authorName || e.organizerName || "não informado") +
+          " • Data: " + esc(e.date || e.startDate || "não informada") +
+          (pag.length ? " • Pagamento: " + pag.map(function (p) { return p.status; }).join(", ") : "") +
+          '</small></span><span style="display:flex;gap:6px;flex-wrap:wrap">' +
+          '<button type="button" class="admpro-btn" onclick="adminSetPortalItemStatus(\'evento\',\'' + esc(e.id) + '\',\'aprovado\')">Aprovar</button>' +
+          '<button type="button" class="admpro-btn terra" onclick="adminSetPortalItemStatus(\'evento\',\'' + esc(e.id) + '\',\'rejeitado\')">Recusar</button>' +
+          '<button type="button" class="admpro-btn marinha" onclick="adminEditEvent(\'' + esc(e.id) + '\')">Editar</button>' +
+          "</span></div>";
+      }).join("") || '<p class="admpro-sub">Nenhum evento cadastrado ainda.</p>') + "</div>" +
+      '<p class="admpro-aviso">Evento recusado: o valor volta pra pessoa (estorno no aplicativo da InfinitePay, ' +
+      "conferindo lá). Inscrição de evento só aparece aqui quando o organizador cadastrar link de inscrição.</p>";
+  }
+
+  function painelQuadro() {
+    var avisos = lista("ads").filter(function (a) {
+      return a.diaADia || /aviso/i.test(String(a.category || ""));
+    });
+    return '<div class="admpro-box"><h4>Quadro de avisos (' + avisos.length + ")</h4>" +
+      '<p class="admpro-sub">Aviso de morador só aparece depois da sua aprovação e nunca como oficial.</p>' +
+      (avisos.slice().reverse().slice(0, 40).map(function (a) {
+        return '<div class="admpro-linha"><span><strong>' + esc(a.title) + "</strong> • " +
+          esc(a.city || "") + " • " + esc(a.status || "") +
+          (a.concludedStatus ? " • " + esc(a.concludedStatus) : "") +
+          "<br><small>" + quando(a.createdAt) + '</small></span>' +
+          '<span style="display:flex;gap:6px;flex-wrap:wrap">' +
+          (a.status === "pendente"
+            ? '<button type="button" class="admpro-btn" onclick="portalQuadroAprovar(\'' + esc(a.id) + '\')">Aprovar</button>' +
+              '<button type="button" class="admpro-btn terra" onclick="portalQuadroRecusar(\'' + esc(a.id) + '\')">Recusar</button>'
+            : '<button type="button" class="admpro-btn dourada" onclick="portalQuadroResolver(\'' + esc(a.id) + '\')">Resolvido</button>') +
+          "</span></div>";
+      }).join("") || '<p class="admpro-sub">Nenhum aviso no quadro ainda.</p>') + "</div>";
+  }
+
+  function contarPor(itens, chave) {
+    var mapa = {};
+    itens.forEach(function (i) {
+      var k = String((i && i[chave]) || "Não informado");
+      mapa[k] = (mapa[k] || 0) + 1;
+    });
+    return Object.keys(mapa).map(function (k) { return [k, mapa[k]]; })
+      .sort(function (a, b) { return b[1] - a[1]; });
+  }
+  function painelRelatorios() {
+    var agora = Date.now();
+    var novos = function (dias) {
+      return lista("participants").filter(function (p) {
+        return !p.isCEO && Number(p.createdAt || 0) >= agora - dias * 864e5;
+      }).length;
+    };
+    var maisVistos = lista("ads").slice()
+      .sort(function (a, b) { return Number(b.views || 0) - Number(a.views || 0); }).slice(0, 10);
+    var empresas = lista("participants").filter(ehEmpresa).slice()
+      .sort(function (a, b) {
+        return Number((b.companyProfile || {}).views || 0) - Number((a.companyProfile || {}).views || 0);
+      }).slice(0, 10);
+    var fatCat = {};
+    pagamentosConfirmados().forEach(function (p) {
+      var k = String(p.type || p.service || "Outro");
+      fatCat[k] = (fatCat[k] || 0) + Number(p.amount || 0);
+    });
+    function bloco(tituloBloco, linhas) {
+      return '<div class="admpro-box"><h4>' + esc(tituloBloco) + "</h4>" +
+        (linhas || '<p class="admpro-sub">Sem registro ainda.</p>') + "</div>";
+    }
+    function linhasPar(pares, formatar) {
+      return pares.slice(0, 10).map(function (par) {
+        return '<div class="admpro-linha"><span>' + esc(par[0]) + "</span><strong>" +
+          esc(formatar ? formatar(par[1]) : par[1]) + "</strong></div>";
+      }).join("");
+    }
+    return titulo(10, "Relatórios", "Números reais dos registros. Dá pra baixar em planilha (CSV).") +
+      '<div class="admpro-cards">' +
+      card("Usuários novos (7 dias)", novos(7), "verde") +
+      card("Usuários novos (30 dias)", novos(30), "verde") +
+      card("Usuários no total", lista("participants").filter(function (p) { return !p.isCEO; }).length) +
+      card("Faturamento confirmado", dinheiro(somaPagamentos(0)), "verde") +
+      "</div>" +
+      '<p style="margin-top:12px"><button type="button" class="admpro-btn marinha" ' +
+      'onclick="admProExportarRelatorio()">⬇️ Baixar relatório em planilha (CSV)</button></p>' +
+      bloco("Cidades com mais publicações", linhasPar(contarPor(publicacoes(), "city"))) +
+      '<p class="admpro-aviso">Cidade com mais acesso: o Portal ainda não mede visita por cidade, ' +
+      "então aqui vai publicação por cidade, que é o número de verdade que existe.</p>" +
+      bloco("Categorias mais usadas", linhasPar(contarPor(lista("ads"), "category"))) +
+      bloco("Anúncios mais visualizados", maisVistos.map(function (a) {
+        return '<div class="admpro-linha"><span>' + esc(a.title) + " • " + esc(a.city || "") +
+          "</span><strong>" + Number(a.views || 0) + " vistas</strong></div>";
+      }).join("")) +
+      bloco("Empresas mais acessadas", empresas.map(function (p) {
+        return '<div class="admpro-linha"><span>' +
+          esc(p.commercialName || ((p.firstName || "") + " " + (p.lastName || "")).trim()) +
+          " • " + esc(p.city || "") + "</span><strong>" +
+          Number((p.companyProfile || {}).views || 0) + " acessos</strong></div>";
+      }).join("")) +
+      bloco("Faturamento por serviço", linhasPar(
+        Object.keys(fatCat).map(function (k) { return [k, fatCat[k]]; })
+          .sort(function (a, b) { return b[1] - a[1]; }), dinheiro));
+  }
+  window.admProExportarRelatorio = function () {
+    if (!state.isAdmin) return;
+    var linhas = [["tipo", "nome", "cidade", "categoria_ou_status", "valor_ou_vistas", "data"]];
+    lista("participants").forEach(function (p) {
+      linhas.push(["usuario", p.commercialName || ((p.firstName || "") + " " + (p.lastName || "")).trim(),
+        p.city || "", p.role || "", Number(p.credits || 0),
+        p.createdAt ? new Date(Number(p.createdAt)).toISOString() : ""]);
+    });
+    lista("ads").forEach(function (a) {
+      linhas.push(["anuncio", a.title || "", a.city || "", a.category || "",
+        Number(a.views || 0), a.createdAt ? new Date(Number(a.createdAt)).toISOString() : ""]);
+    });
+    lista("payments").forEach(function (p) {
+      linhas.push(["pagamento", p.participantName || "", p.city || "",
+        (p.type || "") + " / " + (p.status || ""), Number(p.amount || 0),
+        p.createdAt ? new Date(Number(p.createdAt)).toISOString() : ""]);
+    });
+    var csv = linhas.map(function (l) {
+      return l.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(";");
+    }).join("\n");
+    var blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "portal-br367-relatorio.csv"; a.click();
+    URL.revokeObjectURL(url);
+    registrar("Relatórios", "Exportou planilha CSV");
+    saveState();
+  };
+
+  function painelSeguranca() {
+    var log = lista("adminAuditLog");
+    return titulo(11, "Segurança",
+        "Histórico do que foi mexido, backup e permissões preparadas pra equipe.") +
+      '<div class="admpro-cards">' +
+      card("Ações registradas", log.length) +
+      card("Sessão administrativa", state.isAdmin ? "Aberta" : "Fechada", "verde") +
+      "</div>" +
+      '<div class="admpro-box"><h4>Backup</h4>' +
+      '<p class="admpro-sub">Baixa uma cópia dos registros do Portal neste aparelho (sem e-mail).</p>' +
+      '<button type="button" class="admpro-btn marinha" onclick="exportFullPortalReport()">⬇️ Baixar backup</button></div>' +
+      '<div class="admpro-box"><h4>Permissões preparadas (ainda não ligadas)</h4>' +
+      '<div class="admpro-linha"><span><strong>Dona (você)</strong> — tudo: dinheiro, exclusão, configuração</span><strong>Ativa</strong></div>' +
+      '<div class="admpro-linha"><span><strong>Ajudante da cidade</strong> — só aprova aviso e foto da cidade dele</span><strong>Preparada</strong></div>' +
+      '<div class="admpro-linha"><span><strong>Atendimento</strong> — só responde chamado, sem dinheiro e sem excluir</span><strong>Preparada</strong></div>' +
+      '<p class="admpro-sub">Funcionário novo só entra quando a segurança do servidor estiver fechada. ' +
+      "Hoje quem manda é só você.</p></div>" +
+      '<div class="admpro-box"><h4>Histórico de ações (' + log.length + ")</h4>" +
+      (log.slice().reverse().slice(0, 60).map(function (e) {
+        return '<div class="admpro-linha"><span><strong>' + esc(e.action) + "</strong>" +
+          (e.detail ? " • " + esc(String(e.detail).replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/g, "e-mail escondido")) : "") +
+          "<br><small>" + quando(e.createdAt) + "</small></span></div>";
+      }).join("") || '<p class="admpro-sub">Nenhuma ação registrada ainda.</p>') + "</div>" +
+      '<p class="admpro-aviso">Exclusão pede confirmação antes. A senha do painel ainda é conferida ' +
+      "no aparelho: fechar a segurança no servidor continua na lista antes do lançamento.</p>";
+  }
+
+  function painelConfigResumo() {
+    return titulo(12, "Configurações gerais",
+        "Valores, prazos, regras, banners e avisos do Portal.") +
+      '<div class="admpro-cards">' +
+      card("Evento", "R$ 89,90") +
+      card("Táxi / Uber / moto-táxi", "R$ 59,90/mês", "verde") +
+      card("Socorro de veículo", "R$ 45,90/mês", "verde") +
+      card("Anúncio, vaga e story", "Grátis • 30 dias") +
+      card("Story", "24 horas") +
+      card("Banners cadastrados", lista("banners").length) +
+      "</div>" +
+      '<p class="admpro-aviso" style="margin-top:12px">Valor do guia de empresas ainda falta você decidir. ' +
+      "Mensagem automática no WhatsApp ainda em preparação — o aviso que funciona hoje é na tela do celular.</p>";
+  }
+
+  var PROPRIO = {
+    painel: painelInicial,
+    financeiro: painelFinanceiro,
+    creditos: painelCreditos,
+    cidades: painelCategorias,
+    eventos: painelEventos,
+    stories_quadro: painelQuadro,
+    relatorios_pro: painelRelatorios,
+    seguranca: painelSeguranca,
+    configuracoes: painelConfigResumo
+  };
+  var CABECALHO = {
+    usuarios: [2, "Usuários", "Buscar por nome, telefone e cidade; ver perfil, bloquear, excluir com confirmação."],
+    publicacoes: [3, "Publicações", "Aprovar, recusar, editar, excluir, ver vencimento e renovar."],
+    cidades: [6, "Cidades e categorias", "As 55 cidades, fotos esperando aprovação e as categorias."],
+    stories_quadro: [8, "Stories e quadro de avisos", "Moderar story e aviso, controlar validade e histórico."],
+    denuncias: [9, "Denúncias e atendimento", "Denúncia, reclamação, chamado e comentário, com histórico."]
+  };
+
+  var renderOriginal = renderAdminCentralModule;
+  function capturarLegado(modulo) {
+    var ws = document.getElementById("admin-central-workspace");
+    var atual = state.activeAdminModule;
+    state.activeAdminModule = modulo;
+    try { renderOriginal(); } catch (e) { console.warn(e); }
+    var html = ws ? ws.innerHTML : "";
+    state.activeAdminModule = atual;
+    return html;
+  }
+
+  window.renderAdminCentral = function () {
+    var nav = document.getElementById("admin-sidebar-nav");
+    if (nav) {
+      nav.innerHTML = AREAS.map(function (a, i) {
+        return '<button type="button" data-admpro-area="' + a[0] + '" ' +
+          'onclick="selectAdminModule(\'' + a[0] + '\')" ' +
+          'class="' + (state.activeAdminModule === a[0] ? "admpro-ativa" : "") + '">' +
+          '<span class="admpro-num">' + (i + 1) + '</span><i class="fa-solid ' + a[2] + '"></i>' +
+          "<span>" + esc(a[1]) + "</span></button>";
+      }).join("");
+    }
+    renderAdminCentralModule();
+  };
+  window.selectAdminModule = function (modId) {
+    state.activeAdminModule = LEGADO_PARA_AREA[modId] || modId;
+    renderAdminCentral();
+  };
+  window.renderAdminCentralModule = function () {
+    var ws = document.getElementById("admin-central-workspace");
+    if (!ws || !state.isAdmin) return;
+    var mod = state.activeAdminModule;
+    if (!LEGADO.hasOwnProperty(mod)) { renderOriginal(); return; }
+    var partes = [];
+    if (CABECALHO[mod]) partes.push(titulo.apply(null, CABECALHO[mod]));
+    if (PROPRIO[mod]) { try { partes.push(PROPRIO[mod]()); } catch (e) { console.warn(e); } }
+    LEGADO[mod].forEach(function (legado) {
+      partes.push('<div class="admpro-legado" data-admpro-legado="' + legado + '">' +
+        capturarLegado(legado) + "</div>");
+    });
+    ws.innerHTML = partes.join("");
+    if (typeof applyAdminPagination === "function") {
+      try { applyAdminPagination(); } catch (e) {}
+    }
+  };
+  /* renderAdminCentralModule e declarada com function: a chamada
+     interna antiga continua valendo pelo nome global. */
+  renderAdminCentralModule = window.renderAdminCentralModule;
+
+  if (!LEGADO.hasOwnProperty(state.activeAdminModule)) {
+    state.activeAdminModule = LEGADO_PARA_AREA[state.activeAdminModule] || "painel";
+  }
+})();
+</script>
 </body>
 </html>
