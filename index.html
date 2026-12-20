@@ -7848,9 +7848,9 @@ const CITY_PAGE_BLOCKS = [
 const CITY_PAGES_DATA = {
   /* Turmalina: conteúdo atual preservado na seção legada. */
   "Turmalina-MG": { status: "revisao", updatedAt: "16/12/2026", legacySectionId: "conheca-turmalina", blocks: {} },
-  /* CHAPADA-HISTORIA-20-12: Adellia mandou link Blog Mauricio
-     Costa 20/12. Resumo com credito; fotos sem licenca livre
-     nao copiadas, espaco de envio do morador continua. */
+  /* CHAPADA-HISTORIA-20-12 + CHAPADA-FOTOS-20-12: Adellia
+     mandou link Blog Mauricio Costa e confirmou 20/12 que ele
+     autorizou usar as imagens. Galeria lateral com credito. */
   "Chapada do Norte-MG": { status: "revisao", updatedAt: "20/12/2026", blocks: {
     apresentacao: "Chapada do Norte fica no Médio Jequitinhonha. A cidade nasceu do ouro, guarda igrejas e casarões antigos, comunidades quilombolas, artesanato conhecido e a Festa de Nossa Senhora do Rosário dos Homens Pretos.",
     historia: [
@@ -7858,11 +7858,22 @@ const CITY_PAGES_DATA = {
       { titulo: "Tempo do ouro", texto: "Em 1850 o lugar passou a se chamar Santa Cruz da Chapada. Lavras como Morro do Pilão, Córrego da Misericórdia, Gravatá/Quebra Bateia e Batatal tiraram muito ouro da terra." },
       { titulo: "Distrito de Minas Novas", texto: "Em 1911, Santa Cruz da Chapada virou distrito de Minas Novas. Em 1920 o distrito tinha cerca de 9.187 moradores." },
       { titulo: "Cidade em 1963", texto: "A emancipação veio pela Lei nº 2.764, de 30 de dezembro de 1962. Chapada do Norte foi instalada em 1º de março de 1963, com Affonso Pimenta Figueiredo como primeiro governante, chamado de intendente." },
-      { titulo: "Fonte", texto: "Resumo feito pelo Portal a partir do texto de Fabiane Cinara Vissotto e Edinaldo Aparecido Soares, publicado no Blog Maurício Costa: mauricioapcosta.blogspot.com/2015/02/chapada-do-norte-52-anos-de-emancipacao.html — as fotos de lá são de Maurício Costa e só entram aqui com autorização dele. Por enquanto, morador pode mandar foto pelo botão Enviar foto e escrever." }
+      { titulo: "Fonte", texto: "Resumo feito pelo Portal a partir do texto de Fabiane Cinara Vissotto e Edinaldo Aparecido Soares, publicado no Blog Maurício Costa: mauricioapcosta.blogspot.com/2015/02/chapada-do-norte-52-anos-de-emancipacao.html — as fotos da galeria são de Maurício Costa, com uso autorizado por ele. Morador também pode mandar foto pelo botão Enviar foto e escrever." }
     ],
     cultura: [
       { titulo: "Festa do Rosário dos Homens Pretos", texto: "Festa tradicional da cidade. Em 8 de maio de 2013 recebeu do IEPHA-MG o título de Patrimônio Imaterial Cultural de Minas Gerais, primeira celebração do estado a receber esse título, segundo a fonte." },
       { titulo: "Igrejas, casarões e artesanato", texto: "A cidade guarda patrimônio antigo nas igrejas e nos casarões, grupos folclóricos, danças e cantorias, comunidades remanescentes de quilombo, comida típica e artesanato reconhecido no Brasil todo." }
+    ],
+    galeria: [
+      { url: "chapada-igreja-avenida.jpg", descricao: "Igreja e avenida de Chapada do Norte", credito: "Maurício Costa (uso autorizado)" },
+      { url: "chapada-vista-cidade.jpg", descricao: "Vista de Chapada do Norte entre os morros", credito: "Maurício Costa (uso autorizado)" },
+      { url: "chapada-prefeitura.jpg", descricao: "Prefeitura Municipal de Chapada do Norte", credito: "Maurício Costa (uso autorizado)" },
+      { url: "chapada-casaroes-rua.jpg", descricao: "Casarões antigos numa rua de Chapada do Norte", credito: "Maurício Costa (uso autorizado)" },
+      { url: "chapada-rua-antiga.jpg", descricao: "Rua de pedra e casas antigas de Chapada do Norte", credito: "Maurício Costa (uso autorizado)" },
+      { url: "chapada-praca-verde.jpg", descricao: "Praça verde de Chapada do Norte", credito: "Maurício Costa (uso autorizado)" },
+      { url: "chapada-jardim.jpg", descricao: "Jardim e casas de Chapada do Norte", credito: "Maurício Costa (uso autorizado)" },
+      { url: "chapada-rua-palmeira.jpg", descricao: "Rua larga com palmeira em Chapada do Norte", credito: "Maurício Costa (uso autorizado)" },
+      { url: "chapada-praca-arvore.jpg", descricao: "Praça com árvore grande em Chapada do Norte", credito: "Maurício Costa (uso autorizado)" }
     ]
   } }
   /* As outras 53 cidades: sem entrada de propósito = não iniciada. */
@@ -7875,9 +7886,9 @@ function cityPageBlockHtml(key, title, value) {
   if (!has) return "";
   let inner = "";
   if (key === "galeria" && Array.isArray(value)) {
-    inner = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">` + value.filter((f) => f && f.url && f.credito).map((f) => `
-          <figure class="rounded-2xl border border-sand-300 bg-white overflow-hidden">
-            <img loading="lazy" decoding="async" src="${escapeHTML(f.url)}" alt="${escapeHTML(f.descricao || title)}" class="w-full h-36 object-cover" />
+    inner = `<p class="text-[11px] font-bold text-charcoal-800/70">Deslize pro lado pra ver as fotos →</p><div class="portal-cidade-galeria-lado flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2">` + value.filter((f) => f && f.url && f.credito).map((f) => `
+          <figure class="shrink-0 basis-[86%] sm:basis-[46%] snap-start rounded-2xl border border-sand-300 bg-white overflow-hidden">
+            <img loading="lazy" decoding="async" src="${escapeHTML(f.url)}" alt="${escapeHTML(f.descricao || title)}" class="portal-abrir-foto w-full h-48 object-cover" />
             <figcaption class="p-2.5 text-[11px] text-charcoal-800/80">${escapeHTML(f.descricao || "")} <span class="font-bold">Foto: ${escapeHTML(f.credito)}</span></figcaption>
           </figure>`).join("") + `</div>`;
     if (!inner.includes("<figure")) return "";
@@ -7927,7 +7938,7 @@ function renderCityPage() {
           <p class="text-sm font-extrabold text-charcoal-900">\u{1F4F7} Fotos e lugares de ${escapeHTML(cityName)}</p>
           <div id="cidade-lugares-comunidade" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
           <div class="rounded-2xl border-2 border-dashed border-sand-300 bg-white p-4 text-center space-y-2">
-            <p class="text-xs font-bold text-charcoal-800/80">\u{1F4F7} Ainda falta foto dos lugares de ${escapeHTML(cityName)}. Conhece um lugar bonito daqui? Manda a foto e escreve sobre ele.</p>
+            <p class="text-xs font-bold text-charcoal-800/80">\u{1F4F7} ${(page.blocks && page.blocks.galeria && page.blocks.galeria.length) ? "Conhece outro lugar bonito daqui? Manda a foto e escreve sobre ele." : "Ainda falta foto dos lugares de " + escapeHTML(cityName) + ". Conhece um lugar bonito daqui? Manda a foto e escreve sobre ele."}</p>
             <button type="button" onclick="openPlacePhotoForm('')" class="px-3.5 py-2 rounded-xl bg-terracotta-500 text-white text-xs font-extrabold">Enviar foto e escrever</button>
           </div>
           <p class="text-[11px] text-charcoal-800/70">A foto e o texto s\xF3 aparecem aqui depois que a Adellia aprovar.</p>
