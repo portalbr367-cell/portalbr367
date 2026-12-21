@@ -31346,5 +31346,177 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     opacity: 1 !important;
   }
 </style>
+
+<!-- REORGANIZACAO-21-12: pagina inicial nos 14 blocos do prompt,
+     menu das 5 areas, atalhos urgentes e cores do prompt.
+     Ordem visual por flex order: nenhum modulo apagado, nenhum
+     id trocado. -->
+<style id="reorganizacao-21-12-css">
+  :root {
+    --oficial-marinho: #172B45;
+    --oficial-dourado: #C5A45B;
+    --oficial-verde: #526B50;
+    --oficial-terracota: #C2593F;
+    --oficial-offwhite: #F5EFE6;
+    --portal-marinho: #172B45;
+    --portal-creme: #F5EFE6;
+    --portal-verde: #526B50;
+    --portal-sol: #C5A45B;
+    --portal-terracota: #C2593F;
+  }
+  html body main { display: flex; flex-direction: column; }
+  /* 1 cabecalho (fora do main) + versiculo menor */
+  html body main #versiculo-topo { order: 10; }
+  /* 2 busca principal */
+  html body main #hero-portal { order: 20; }
+  html body main #reorg-menu-areas { order: 25; }
+  /* 3 utilidade urgente */
+  html body main #reorg-urgentes { order: 30; }
+  html body main #contagem-lancamento { order: 35; }
+  /* 4 empregos e oportunidades */
+  html body main #atalhos-acima-comprar { order: 40; }
+  html body main #grupo-emprego { order: 41; }
+  /* 5 comprar e vender */
+  html body main #vitrine-vale-entrada { order: 50; }
+  html body main #grupo-comprar { order: 51; }
+  html body main #ofertas-achei-carona { order: 52; }
+  html body main #portal-banners-slot { order: 53; }
+  /* 6 servicos e empresas */
+  html body main #grupo-servicos { order: 60; }
+  /* 7 gastronomia: onde comer, receita e lista logo abaixo */
+  html body main #grupo-comer { order: 70; }
+  html body main #receita-versiculo { order: 71; }
+  html body main #lista-compras-abaixo-receita { order: 72; }
+  /* 8 cidade e comunidade */
+  html body main #stories-bar { order: 80; }
+  html body main #quadro-avisos { order: 81; }
+  html body main #cidade-acorda { order: 82; }
+  html body main #grupo-cidade { order: 83; }
+  /* 9 festas, eventos e esporte */
+  html body main #grupo-festas { order: 90; }
+  /* 10 conheca sua cidade */
+  html body main #cidade-monumento-card { order: 100; }
+  html body main #portal-conheca-entrada { order: 101; }
+  html body main #grupo-conheca { order: 102; }
+  /* 11 conteudo e entretenimento */
+  html body main #programacao-dia-entrada { order: 110; }
+  html body main #pausa-cafe-entrada { order: 111; }
+  html body main #fim-semana-casa { order: 112; }
+  html body main #sonho-alto { order: 113; }
+  /* 12 rankings e XP / 13 premio */
+  html body main #rankings-melhor-mes { order: 120; }
+  html body main #premio-br367 { order: 121; }
+  /* 14 minha conta, ajuda e institucional (rodape depois) */
+  html body main #grupo-conta { order: 130; }
+  /* secao vazia encolhe, sem ocupar espaco */
+  html body main #portal-banners-slot:empty {
+    padding: 0 !important; margin: 0 !important; min-height: 0 !important;
+  }
+  /* menu das 5 areas e atalhos urgentes, celular primeiro */
+  #reorg-menu-areas, #reorg-urgentes {
+    max-width: 80rem; margin: 0 auto; width: 100%;
+    padding: 0.75rem 1rem 0; box-sizing: border-box;
+  }
+  #reorg-menu-areas .reorg-linha, #reorg-urgentes .reorg-linha {
+    display: flex; gap: 0.5rem; overflow-x: auto;
+    padding-bottom: 0.25rem; scrollbar-width: none;
+  }
+  #reorg-menu-areas .reorg-linha::-webkit-scrollbar,
+  #reorg-urgentes .reorg-linha::-webkit-scrollbar { display: none; }
+  #reorg-menu-areas button, #reorg-urgentes button,
+  #reorg-urgentes a {
+    flex: 0 0 auto; min-height: 44px; border-radius: 999px;
+    padding: 0.55rem 0.95rem; font-size: 0.78rem; font-weight: 800;
+    cursor: pointer; text-decoration: none; white-space: nowrap;
+    display: inline-flex; align-items: center;
+  }
+  #reorg-menu-areas button {
+    background: #172B45; color: #F5EFE6; border: 2px solid #C5A45B;
+  }
+  #reorg-urgentes h2 {
+    font-size: 0.95rem; font-weight: 800; color: #172B45;
+    margin: 0 0 0.15rem;
+  }
+  #reorg-urgentes p {
+    font-size: 0.78rem; color: #526B50; margin: 0 0 0.5rem;
+  }
+  #reorg-urgentes button, #reorg-urgentes a {
+    background: #FFFFFF; color: #172B45; border: 2px solid #C2593F;
+  }
+  html.portal-dark #reorg-urgentes h2 { color: #F5EFE6; }
+  html.portal-dark #reorg-urgentes p { color: #C5A45B; }
+  html.portal-dark #reorg-urgentes button,
+  html.portal-dark #reorg-urgentes a {
+    background: #172B45; color: #F5EFE6; border-color: #C5A45B;
+  }
+</style>
+<script id="reorganizacao-21-12-js">
+(function () {
+  function montar() {
+    var main = document.querySelector("main");
+    if (!main) return;
+    /* rankings, premio e serie/filme viram filhos do main,
+       mesmos elementos, ids e botoes de sempre */
+    ["rankings-melhor-mes", "premio-br367", "fim-semana-casa"]
+      .forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && el.parentNode !== main) main.appendChild(el);
+      });
+    if (document.getElementById("reorg-menu-areas")) return;
+    var menu = document.createElement("section");
+    menu.id = "reorg-menu-areas";
+    menu.setAttribute("aria-label", "Areas do Portal");
+    menu.innerHTML = '<div class="reorg-linha">'
+      + '<button type="button" data-reorg-alvo="grupo-emprego">TRABALHO E RENDA</button>'
+      + '<button type="button" data-reorg-alvo="reorg-urgentes">UTILIDADE PÚBLICA</button>'
+      + '<button type="button" data-reorg-alvo="stories-bar">AGENDA E COMUNIDADE</button>'
+      + '<button type="button" data-reorg-alvo="grupo-conheca">CONHEÇA O VALE</button>'
+      + '<button type="button" data-reorg-alvo="programacao-dia-entrada">VIVA O PORTAL</button>'
+      + "</div>";
+    main.appendChild(menu);
+    var urg = document.createElement("section");
+    urg.id = "reorg-urgentes";
+    urg.setAttribute("aria-label", "Utilidade urgente");
+    urg.innerHTML = "<h2>Utilidade urgente</h2>"
+      + "<p>Água, luz, farmácia, transporte, estrada, socorro e doação, num toque só.</p>"
+      + '<div class="reorg-linha">'
+      + '<a href="tel:115">💧 Água · Copasa 115</a>'
+      + '<a href="tel:116">💡 Luz · Cemig 116</a>'
+      + '<button type="button" data-reorg-acao="farmacia">💊 Farmácia</button>'
+      + '<button type="button" data-reorg-acao="transporte">🚌 Transporte</button>'
+      + '<button type="button" data-reorg-acao="estrada">🛣️ Estrada</button>'
+      + '<button type="button" data-reorg-acao="socorro">🪝 Socorro</button>'
+      + '<button type="button" data-reorg-acao="doacao">🤲 Doações</button>'
+      + "</div>";
+    main.appendChild(urg);
+    menu.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-reorg-alvo]");
+      if (!b) return;
+      var alvo = document.getElementById(b.getAttribute("data-reorg-alvo"));
+      if (alvo) alvo.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    urg.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-reorg-acao]");
+      if (!b) return;
+      var acao = b.getAttribute("data-reorg-acao");
+      if (acao === "farmacia" && window.portalQuickSearch)
+        window.portalQuickSearch("farmacia");
+      else if (acao === "transporte" && window.portalQuickSearch)
+        window.portalQuickSearch("taxi");
+      else if (acao === "socorro" && window.portalQuickSearch)
+        window.portalQuickSearch("guincho");
+      else if (acao === "estrada" && window.portalOpenDiaForm)
+        window.portalOpenDiaForm("estrada");
+      else if (acao === "doacao" && window.portalOpenDiaForm)
+        window.portalOpenDiaForm("doacao");
+    });
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", montar);
+  else montar();
+  window.addEventListener("load", montar);
+  setTimeout(montar, 1200);
+})();
+</script>
 </body>
 </html>
