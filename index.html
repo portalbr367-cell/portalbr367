@@ -5495,7 +5495,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <div>
             <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Avisos da cidade</span>
             <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">📌 Quadro de Avisos — <span class="city-name-label text-terracotta-600">Turmalina-MG</span></h2>
-            <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Aviso útil da cidade, com origem certa: <strong>Oficial</strong>, <strong>Portal</strong> ou <strong>Comunidade</strong>. Só a Adellia publica direto; aviso de morador só aparece depois que ela aprovar, e nunca como oficial.</p>
+            <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Aviso útil da cidade, com origem certa: <strong>Oficial</strong>, <strong>Portal</strong> ou <strong>Comunidade</strong>. Só a Administradora publica direto; aviso de morador só aparece depois que a Administradora aprovar, e nunca como oficial.</p>
           </div>
         <!-- CADASTRAR-AVISO-19-12: foto, categorias e aprovacao visiveis -->
         <div class="rounded-2xl p-4 space-y-3" style="background:#F5F4EF;border:1px solid #D9A13A">
@@ -5503,7 +5503,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <ol class="text-xs font-bold space-y-1" style="color:#203A55">
             <li>1. Escolha a categoria do aviso aqui embaixo.</li>
             <li>2. Escreva o aviso e envie foto ou documento, se tiver.</li>
-            <li>3. O aviso vai pra análise da Adellia e só aparece no quadro depois que ela aprovar.</li>
+            <li>3. O aviso vai pra análise da Administradora e só aparece no quadro depois que a Administradora aprovar.</li>
           </ol>
           <p class="text-[11px] font-extrabold" style="color:#315B47">Categorias do aviso — toque numa pra começar:</p>
           <div class="flex flex-wrap gap-1.5"><button type="button" onclick="portalOpenAvisoCategoria('agua')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">💧 Falta de água</button><button type="button" onclick="portalOpenAvisoCategoria('luz')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">💡 Falta de luz</button><button type="button" onclick="portalOpenAvisoCategoria('estrada')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🛣️ Estrada e interdição</button><button type="button" onclick="portalOpenAvisoCategoria('tempo')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🌧️ Tempo e chuva</button><button type="button" onclick="portalOpenAvisoCategoria('farmacia')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">💊 Farmácia de plantão</button><button type="button" onclick="portalOpenAvisoCategoria('coleta')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🗑️ Coleta de lixo</button><button type="button" onclick="portalOpenAvisoCategoria('transporte')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🚌 Transporte entre cidades</button><button type="button" onclick="portalOpenAvisoCategoria('curso')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🎓 Curso gratuito</button><button type="button" onclick="portalOpenAvisoCategoria('igreja')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">⛪ Horário de igreja</button><button type="button" onclick="portalOpenAvisoCategoria('servico')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🏛️ Serviço público</button><button type="button" onclick="portalOpenAvisoCategoria('achados')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🔎 Achados e perdidos</button><button type="button" onclick="portalOpenAvisoCategoria('doacao')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🤲 Doação</button><button type="button" onclick="portalOpenAvisoCategoria('outro')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">📌 Outro aviso útil</button></div>
@@ -5511,7 +5511,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <button type="button" onclick="portalOpenAvisoFoto()" class="px-4 py-2.5 rounded-xl text-white text-xs font-extrabold" style="background:#315B47">📷 Enviar foto do aviso</button>
             <button type="button" onclick="portalOpenDiaForm('aviso')" class="px-4 py-2.5 rounded-xl text-white text-xs font-extrabold" style="background:#A94F36">Cadastrar aviso</button>
           </div>
-          <p class="text-[11px] font-bold" style="color:#A94F36">Aprovação da administração: aviso de morador nunca aparece antes da aprovação e nunca como oficial. Só a Adellia publica direto e aprova.</p>
+          <p class="text-[11px] font-bold" style="color:#A94F36">Aprovação da administração: aviso de morador nunca aparece antes da aprovação e nunca como oficial. Só a Administradora publica direto e aprova.</p>
           <div id="quadro-admin-pendentes"></div>
         </div>
         <!-- COPASA-CEMIG-19-12: faltou agua/luz, liga direto -->
@@ -6532,7 +6532,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
     <div class="max-w-7xl mx-auto mt-8" id="portal-feedback-box">
       <div class="rounded-3xl border border-white/15 bg-white/5 p-5 sm:p-6">
         <h2 class="font-display font-extrabold text-lg text-white">💬 O que você achou do Portal?</h2>
-        <p class="text-xs text-sand-300 mt-1">Dá uma nota e escreve seu comentário. Ele vai pra administração e só aparece aqui no site se a Adellia aprovar.</p>
+        <p class="text-xs text-sand-300 mt-1">Dá uma nota e escreve seu comentário. Ele vai pra administração e só aparece aqui no site se a Administradora aprovar.</p>
         <div class="flex items-center gap-1 mt-3" role="group" aria-label="Sua nota de 1 a 5 estrelas">
           <button type="button" class="portal-feedback-star" data-star="1" aria-label="1 estrela" aria-pressed="false" onclick="portalFeedbackStar(1)">★</button>
           <button type="button" class="portal-feedback-star" data-star="2" aria-label="2 estrelas" aria-pressed="false" onclick="portalFeedbackStar(2)">★</button>
@@ -6975,7 +6975,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
                 <option value="portal">📌 Portal BR-367</option>
                 <option value="oficial">🏛️ Oficial (prefeitura/órgão)</option>
               </select>
-              <p id="dd-aviso-origem-nota" class="text-[11px] font-bold mt-1" style="color:#A94F36">Aviso de morador é sempre Comunidade, nunca oficial, e só aparece depois da aprovação da Adellia.</p></div>
+              <p id="dd-aviso-origem-nota" class="text-[11px] font-bold mt-1" style="color:#A94F36">Aviso de morador é sempre Comunidade, nunca oficial, e só aparece depois da aprovação da Administradora.</p></div>
             <div><label class="font-bold text-charcoal-800 block mb-1">Quem enviou / fonte *</label>
               <input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="text" id="dd-aviso-fonte" placeholder="Ex: Copasa, Prefeitura, morador do Centro" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             <div><label class="font-bold text-charcoal-800 block mb-1">Cidade do aviso *</label>
@@ -7652,7 +7652,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
       <div class="flex items-start justify-between gap-3">
         <div>
           <h3 class="font-display font-extrabold text-base text-charcoal-900">📷 Enviar foto de um lugar</h3>
-          <p class="text-[11px] text-charcoal-800/75">A foto e o texto vão pra Adellia conferir. Só aparece na cidade depois que ela aprovar.</p>
+          <p class="text-[11px] text-charcoal-800/75">A foto e o texto vão pra Administradora conferir. Só aparece na cidade depois que a Administradora aprovar.</p>
         </div>
         <button type="button" onclick="closeModal('place-photo-modal')" class="w-8 h-8 shrink-0 rounded-full bg-sand-100 flex items-center justify-center" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
       </div>
@@ -8343,7 +8343,7 @@ function renderCityPage() {
             <p class="text-xs font-bold text-charcoal-800/80">\u{1F4F7} ${(page.blocks && page.blocks.galeria && page.blocks.galeria.length) ? "Conhece outro lugar bonito daqui? Manda a foto e escreve sobre ele." : "Ainda falta foto dos lugares de " + escapeHTML(cityName) + ". Conhece um lugar bonito daqui? Manda a foto e escreve sobre ele."}</p>
             <button type="button" onclick="openPlacePhotoForm('')" class="px-3.5 py-2 rounded-xl bg-terracotta-500 text-white text-xs font-extrabold">Enviar foto e escrever</button>
           </div>
-          <p class="text-[11px] text-charcoal-800/70">A foto e o texto s\xF3 aparecem aqui depois que a Adellia aprovar.</p>
+          <p class="text-[11px] text-charcoal-800/70">A foto e o texto s\xF3 aparecem aqui depois que a Administradora aprovar.</p>
         </div>
         <div class="rounded-2xl border border-red-200 bg-red-50 p-4 space-y-2">
           <p class="text-sm font-extrabold text-red-900">\u{1F6A8} Emerg\xEAncia</p>
@@ -8414,14 +8414,14 @@ const NATIVE_23_CATEGORIES = [
    FOTO-DIVINO-18-12: ela mandou a foto da Festa do Divino, a
    data "10 a 20 de julho de 2026", o tema e os destaques da
    programacao (texto dela); foto festa-divino.jpg na raiz,
-   credito "Foto enviada pela Adellia".
+   credito "Foto enviada pela Administradora".
    FOTO-FESTUR-18-12: ela mandou a arte do 38o FESTUR e a data
    (programacao principal 3 a 6 de setembro de 2026, atividades
    ate o dia 7); arte festa-festur.jpg na raiz, credito "Arte
    enviada pela Adellia (Prefeitura de Turmalina)".
    FOTO-TRILHAO-18-12: ela mandou a foto do 21o Trilhao da Balsa,
    22 e 23 de maio de 2026; foto festa-trilhao.jpg na raiz,
-   credito "Foto enviada pela Adellia". Nome das festas em
+   credito "Foto enviada pela Administradora". Nome das festas em
    destaque mais bonito a pedido dela.
    FOTO-TRABALHADOR-18-12: ela mandou a arte da Festa do
    Trabalhador, 1 de maio na Praca da Matriz, com tema e
@@ -8429,10 +8429,10 @@ const NATIVE_23_CATEGORIES = [
    na raiz, credito "Arte enviada pela Adellia (Prefeitura de
    Turmalina)". */
 const TURMALINA_TRADITIONAL_EVENTS = [
-  { title: "Festa do Trabalhador", period: "1 de maio", statusLabel: "Pendente confirma\xE7\xE3o oficial", foto: "festa-trabalhador.jpg?v=20261218", fotoCredito: "Arte enviada pela Adellia (Prefeitura de Turmalina)", fotoFonte: "", descricao: "1 de maio, na Praça da Matriz.", tema: "O trabalho digno constrói um mundo melhor!", destaques: ["08h — Concentração dos cavaleiros e amazonas na nova sede do Pátio Municipal “Zé da Rita”", "Sorteio de brindes dos cavaleiros e amazonas durante a concentração (08h às 11h)", "11h — Saída da cavalgada do trabalhador em direção à Praça da Matriz", "12h — Chegada da cavalgada, almoço e pronunciamentos", "13h30 — Show com “Mistura Sertaneja”", "Sorteio de brindes ao longo da tarde", "17h — Show com o pagode “Chama Nós”", "20h — Show com “Banda Aliança”", "23h — DJ Castro"] },
-  { title: "Festa do Divino", period: "10 a 20 de julho", statusLabel: "Pendente confirma\xE7\xE3o oficial", foto: "festa-divino.jpg?v=20261218", fotoCredito: "Foto enviada pela Adellia", fotoFonte: "", tema: "Divino Espírito Santo: O amor que tudo suporta e jamais se acaba", destaques: ["Novena do Divino (10/07 a 18/07, na Igreja da Matriz)", "27º Leilão de Bezerros (12/07, no Clube do Galope)", "Pousos do Divino", "Cortejo", "Alvorada", "Caminhada da Paz", "Almoço comunitário na Praça Horácio Viana (Praça da Matriz)"] },
-  { title: "Festur", period: "3 a 7 de setembro", statusLabel: "Pendente confirma\xE7\xE3o oficial", foto: "festa-festur.jpg?v=20261218", fotoCredito: "Arte enviada pela Adellia (Prefeitura de Turmalina)", fotoFonte: "", descricao: "38º Festival da Canção de Turmalina — programação principal de 3 a 6 de setembro, com atividades estendidas até o dia 7." },
-  { title: "Trilh\xE3o", period: "22 e 23 de maio", statusLabel: "Pendente confirma\xE7\xE3o oficial", foto: "festa-trilhao.jpg?v=20261218", fotoCredito: "Foto enviada pela Adellia", fotoFonte: "", descricao: "21º Trilhão da Balsa." }
+  { title: "Festa do Trabalhador", period: "1 de maio", statusLabel: "Pendente confirma\xE7\xE3o oficial", foto: "festa-trabalhador.jpg?v=20261218", fotoCredito: "Arte enviada pela Administradora (Prefeitura de Turmalina)", fotoFonte: "", descricao: "1 de maio, na Praça da Matriz.", tema: "O trabalho digno constrói um mundo melhor!", destaques: ["08h — Concentração dos cavaleiros e amazonas na nova sede do Pátio Municipal “Zé da Rita”", "Sorteio de brindes dos cavaleiros e amazonas durante a concentração (08h às 11h)", "11h — Saída da cavalgada do trabalhador em direção à Praça da Matriz", "12h — Chegada da cavalgada, almoço e pronunciamentos", "13h30 — Show com “Mistura Sertaneja”", "Sorteio de brindes ao longo da tarde", "17h — Show com o pagode “Chama Nós”", "20h — Show com “Banda Aliança”", "23h — DJ Castro"] },
+  { title: "Festa do Divino", period: "10 a 20 de julho", statusLabel: "Pendente confirma\xE7\xE3o oficial", foto: "festa-divino.jpg?v=20261218", fotoCredito: "Foto enviada pela Administradora", fotoFonte: "", tema: "Divino Espírito Santo: O amor que tudo suporta e jamais se acaba", destaques: ["Novena do Divino (10/07 a 18/07, na Igreja da Matriz)", "27º Leilão de Bezerros (12/07, no Clube do Galope)", "Pousos do Divino", "Cortejo", "Alvorada", "Caminhada da Paz", "Almoço comunitário na Praça Horácio Viana (Praça da Matriz)"] },
+  { title: "Festur", period: "3 a 7 de setembro", statusLabel: "Pendente confirma\xE7\xE3o oficial", foto: "festa-festur.jpg?v=20261218", fotoCredito: "Arte enviada pela Administradora (Prefeitura de Turmalina)", fotoFonte: "", descricao: "38º Festival da Canção de Turmalina — programação principal de 3 a 6 de setembro, com atividades estendidas até o dia 7." },
+  { title: "Trilh\xE3o", period: "22 e 23 de maio", statusLabel: "Pendente confirma\xE7\xE3o oficial", foto: "festa-trilhao.jpg?v=20261218", fotoCredito: "Foto enviada pela Administradora", fotoFonte: "", descricao: "21º Trilhão da Balsa." }
 ];
 const PARTICIPANT_ROLES_CONFIG = {
   usuario_comum: { label: "Usu\xE1rio comum / comprador", canPublishStory: true },
@@ -9304,7 +9304,7 @@ window.handleResidentMonumentUpload = async function(event) {
   saveState();
   if (window.syncMonumentPhoto) syncMonumentPhoto(state.reports[0]);
   if (state.isAdmin) renderAdminCentralModule();
-  showToast("Foto enviada! A Adellia vai conferir e aprovar.");
+  showToast("Foto enviada! A Administradora vai conferir e aprovar.");
 };
 /* ESPACO-FOTO-CIDADES-19-12: lugar + texto, mesmo fluxo de aprovacao */
 function portalPlaceKey(value) {
@@ -9383,7 +9383,7 @@ window.submitPlacePhoto = async function() {
   if (window.syncMonumentPhoto) syncMonumentPhoto(state.reports[0]);
   if (state.isAdmin) renderAdminCentralModule();
   closeModal("place-photo-modal");
-  showToast("Foto enviada! A Adellia vai conferir e aprovar.");
+  showToast("Foto enviada! A Administradora vai conferir e aprovar.");
 };
 let activeStoryIndex = 0;
 let storyPaused = false;
@@ -13882,7 +13882,7 @@ window.handleAdminLogin = async function(e) {
   state.isAdmin = true;
   let ceo = state.participants.find((item) => item.isCEO);
   if (!ceo) {
-    ceo = { id: "ceo-adellia", firstName: "Adellia", lastName: "Sena", commercialName: "CEO Portal BR-367", city: state.selectedCity, role: "parceiro", plan: "CEO", xp: 0, xpHistory: [], credits: 0, followers: [], verified: true, status: "ativo", isCEO: true, createdAt: Date.now() };
+    ceo = { id: "ceo-adellia", firstName: "Administradora", lastName: "", commercialName: "Administradora", city: state.selectedCity, role: "parceiro", plan: "CEO", xp: 0, xpHistory: [], credits: 0, followers: [], verified: true, status: "ativo", isCEO: true, createdAt: Date.now() };
     state.participants.push(ceo);
   }
   state.currentParticipant = ceo;
@@ -19739,13 +19739,13 @@ window.addEventListener("DOMContentLoaded", () => {
     if (wrap) wrap.classList.toggle("hidden", val("dd-aviso-prazo") !== "personalizada");
   };
   window.portalQuadroResolver = function (id) {
-    if (!ehAdminOuCeo()) { showToast("Só a Adellia marca aviso como resolvido.", "error"); return; }
+    if (!ehAdminOuCeo()) { showToast("Só a Administradora marca aviso como resolvido.", "error"); return; }
     var ad = (state.ads || []).find(function (a) { return a.id === id; });
     if (!ad || kindOf(ad) !== "aviso") return;
     if (!confirm("Marcar \"" + ad.title + "\" como resolvido? Ele sai do quadro e fica no histórico.")) return;
     ad.concludedStatus = "Resolvido";
     ad.updatedAt = Date.now();
-    if (window.portalAdHistory) portalAdHistory(ad, "Resolvido pela Adellia");
+    if (window.portalAdHistory) portalAdHistory(ad, "Resolvido pela Administradora");
     if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
     saveState(); window.portalRenderDiaADia();
     showToast("Aviso resolvido e fora do quadro.");
@@ -19816,26 +19816,26 @@ window.addEventListener("DOMContentLoaded", () => {
     reader.readAsDataURL(file);
   };
   window.portalQuadroRecusar = function (id) {
-    if (!ehAdminOuCeo()) { showToast("Só a Adellia recusa aviso do quadro.", "error"); return; }
+    if (!ehAdminOuCeo()) { showToast("Só a Administradora recusa aviso do quadro.", "error"); return; }
     var ad = (state.ads || []).find(function (a) { return a.id === id; });
     if (!ad || kindOf(ad) !== "aviso") return;
     if (!confirm("Recusar o aviso \"" + ad.title + "\"? Ele não aparece no quadro.")) return;
     ad.status = "rejeitado"; ad.quadroAprovadoPorAdmin = false;
     ad.updatedAt = Date.now();
-    if (window.portalAdHistory) portalAdHistory(ad, "Recusado pela Adellia");
+    if (window.portalAdHistory) portalAdHistory(ad, "Recusado pela Administradora");
     if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
     saveState(); window.portalRenderDiaADia();
     showToast("Aviso recusado e fora do quadro.");
   };
   window.portalQuadroAprovar = function (id) {
-    if (!ehAdminOuCeo()) { showToast("Só a Adellia aprova aviso do quadro.", "error"); return; }
+    if (!ehAdminOuCeo()) { showToast("Só a Administradora aprova aviso do quadro.", "error"); return; }
     var ad = (state.ads || []).find(function (a) { return a.id === id; });
     if (!ad || kindOf(ad) !== "aviso") return;
     ad.status = "aprovado";
     ad.quadroAprovadoPorAdmin = true;
     if (ad.diaADia && !ad.diaADia.publicadoPorAdmin) ad.diaADia.origem = "comunidade";
     ad.updatedAt = Date.now();
-    if (window.portalAdHistory) portalAdHistory(ad, "Aprovado pela Adellia pro quadro");
+    if (window.portalAdHistory) portalAdHistory(ad, "Aprovado pela Administradora pro quadro");
     if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
     saveState(); window.portalRenderDiaADia();
     showToast("Aviso aprovado e no quadro!");
@@ -20056,7 +20056,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (ad && ad.concludedStatus) { showToast("Isso já foi encerrado e não edita mais. Se quiser, apague a publicação.", "error"); return; }
     if (ad && kindOf(ad) === "aviso" && !ehAdminOuCeo() &&
         !(state.currentParticipant && state.currentParticipant.id === ad.authorId)) {
-      showToast("Aviso do quadro só a Adellia ou quem enviou edita.", "error"); return;
+      showToast("Aviso do quadro só a Administradora ou quem enviou edita.", "error"); return;
     }
     if (ad && !(state.isAdmin || (state.currentParticipant && state.currentParticipant.id === ad.authorId))) {
       showToast("Só quem publicou ou a administração pode editar.", "error"); return;
@@ -20075,7 +20075,7 @@ window.addEventListener("DOMContentLoaded", () => {
       var subQ = $("dia-modal-subtitle");
       if (subQ) subQ.textContent = ehAdminOuCeo()
         ? "Você publica direto no quadro. Escolha categoria, origem, cidades e prazo."
-        : "Seu aviso vai pra aprovação da Adellia e só aparece depois. Origem: Comunidade, nunca oficial.";
+        : "Seu aviso vai pra aprovação da Administradora e só aparece depois. Origem: Comunidade, nunca oficial.";
     }
     if (kind === "bicho") window.portalBichoTipoSync();
     ["oferta", "achei", "carona", "farmacia", "onibus", "aviso", "bicho", "curso", "igreja", "esporte", "estrada", "indicacao"].forEach(function (k) {
@@ -20521,7 +20521,7 @@ window.addEventListener("DOMContentLoaded", () => {
     var ad = (state.ads || []).find(function (a) { return a.id === id; });
     if (!ad) return;
     if (kindOf(ad) === "aviso" && !ehAdminOuCeo()) {
-      showToast("Aviso do quadro só a Adellia encerra ou marca resolvido.", "error"); return;
+      showToast("Aviso do quadro só a Administradora encerra ou marca resolvido.", "error"); return;
     }
     if (!window.portalPodeApagarAd(ad)) {
       showToast("Só quem publicou ou a administração pode fazer isso.", "error"); return;
@@ -20687,7 +20687,7 @@ window.addEventListener("DOMContentLoaded", () => {
       + '<h4 class="font-display font-bold text-base text-charcoal-900 break-words leading-snug">' + esc(ad.title) + "</h4>"
       + (kind === "aviso" && !avisoLiberado(ad) ? '<p class="text-[11px] font-extrabold" style="color:#A94F36">' +
           (ehAdminOuCeo() ? "Esperando sua aprovação: o povo ainda não vê este aviso."
-                          : "Esperando a aprovação da Adellia: ainda não aparece no quadro.") + "</p>" : ad.status === "pendente" ? '<p class="text-[11px] font-extrabold text-amber-700">Em análise: só você e a administração veem por enquanto.</p>' : "")
+                          : "Esperando a aprovação da Administradora: ainda não aparece no quadro.") + "</p>" : ad.status === "pendente" ? '<p class="text-[11px] font-extrabold text-amber-700">Em análise: só você e a administração veem por enquanto.</p>' : "")
       + (ad.concludedStatus ? '<p class="text-[11px] font-extrabold text-red-700">' + esc(ad.concludedStatus.toUpperCase()) + "</p>" : "")
       + '<p class="text-xs text-charcoal-800/80 break-words leading-relaxed">' + esc(ad.description || "") + "</p>"
       + '<div class="flex flex-wrap gap-1.5 text-[10px] font-bold">'
@@ -20865,7 +20865,7 @@ window.addEventListener("DOMContentLoaded", () => {
       if (ad && kindOf(ad) === "aviso" && !ehAdminOuCeo() &&
           !(state.currentParticipant && state.currentParticipant.id === ad.authorId &&
             !avisoLiberado(ad))) {
-        showToast("Aviso do quadro só a Adellia apaga ou renova.", "error"); return;
+        showToast("Aviso do quadro só a Administradora apaga ou renova.", "error"); return;
       }
       var r = prev(id); window.portalRenderDiaADia(); return r;
     };
@@ -24411,7 +24411,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
       if (caixa && foto) {
         caixa.innerHTML = "";
         var img = document.createElement("img");
-        img.src = foto; img.alt = "Adellia Sena, dona do Portal BR-367";
+        img.src = foto; img.alt = "Administradora do Portal BR-367";
         img.className = "w-20 h-20 rounded-full object-cover";
         caixa.appendChild(img); caixa.classList.remove("bg-terracotta-500");
       }
@@ -24623,8 +24623,8 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
   var DESAFIOS = [{"q": "Quantas cidades o Portal BR-367 junta?", "ops": ["10 cidades", "55 cidades", "100 cidades"], "certa": 1}, {"q": "Qual é o nome da rodovia que dá nome ao Portal?", "ops": ["BR-101", "BR-367", "BR-040"], "certa": 1}, {"q": "Em que estado fica o Vale do Jequitinhonha?", "ops": ["Bahia", "Minas Gerais", "Goiás"], "certa": 1}, {"q": "O que vai na receita de broa de fubá?", "ops": ["Fubá", "Arroz cru", "Feijão"], "certa": 0}, {"q": "O desafio da Pausa para o Café vale o quê?", "ops": ["Crédito", "Dinheiro", "XP"], "certa": 2}, {"q": "Que horas é a Pausa para o Café?", "ops": ["7h da manhã", "15h da tarde", "Meia-noite"], "certa": 1}, {"q": "Quem pode mandar receita pra Pausa?", "ops": ["Só a administração", "Morador, com aprovação", "Ninguém"], "certa": 1}, {"q": "Qual rio dá nome ao nosso Vale?", "ops": ["Rio Jequitinhonha", "Rio São Francisco", "Rio Doce"], "certa": 0}, {"q": "O rio Jequitinhonha nasce em qual serra?", "ops": ["Serra do Espinhaço", "Serra da Mantiqueira", "Serra do Mar"], "certa": 0}, {"q": "O rio Jequitinhonha deságua no mar em qual cidade da Bahia?", "ops": ["Salvador", "Belmonte", "Porto Seguro"], "certa": 1}, {"q": "Falta de água: qual número da Copasa?", "ops": ["115", "116", "190"], "certa": 0}, {"q": "Falta de luz: qual número da Cemig?", "ops": ["115", "116", "193"], "certa": 1}, {"q": "Anúncio de produto no Portal vale quantos dias?", "ops": ["7 dias", "30 dias", "90 dias"], "certa": 1}, {"q": "Evento no Portal custa quanto por evento?", "ops": ["R$ 89,90", "R$ 10,00", "Nada, sempre"], "certa": 0}, {"q": "Táxi e moto-táxi no Portal: quanto por mês?", "ops": ["R$ 59,90", "R$ 5,90", "R$ 599,00"], "certa": 0}, {"q": "Socorro de veículo (guincho, mecânico) custa quanto por mês?", "ops": ["R$ 45,90", "R$ 4,59", "R$ 459,00"], "certa": 0}, {"q": "Compartilhar no status do WhatsApp ganha quanto XP?", "ops": ["10 XP", "100 XP", "1.000 XP"], "certa": 1}, {"q": "Ficar 15 dias sem entrar no Portal perde quanto XP?", "ops": ["Nada", "50 XP", "500 XP"], "certa": 2}, {"q": "A Festa do Rosário dos Homens Pretos é de qual cidade?", "ops": ["Chapada do Norte", "Turmalina", "Serro"], "certa": 0}, {"q": "Minas Novas nasceu ligada à descoberta de quê, em 1727?", "ops": ["Ouro", "Petróleo", "Café"], "certa": 0}, {"q": "Turmalina já se chamou como?", "ops": ["Arraial da Piedade", "Arraial do Tijuco", "Vila do Fanado"], "certa": 0}, {"q": "O nome Turmalina veio de quê?", "ops": ["De um rio", "Das pedras turmalina achadas na região", "De um fazendeiro"], "certa": 1}, {"q": "Pão de queijo é feito com qual farinha?", "ops": ["Farinha de trigo", "Polvilho", "Fubá"], "certa": 1}, {"q": "Quem ganha XP no Portal?", "ops": ["Visitante sem cadastro", "Quem tem cadastro", "Só a equipe"], "certa": 1}, {"q": "Curtir publicação ganha XP?", "ops": ["Ganha muito", "Não ganha", "Ganha o dobro"], "certa": 1}, {"q": "O lançamento oficial do Portal é em que dia?", "ops": ["05/01/2027", "25/12/2026", "01/05/2027"], "certa": 0}, {"q": "Foto de rosto pode postar no Portal?", "ops": ["Pode sempre", "Só no perfil; postagem é produto", "Pode com filtro"], "certa": 1}, {"q": "Aviso de morador aparece direto ou passa por análise?", "ops": ["Direto", "Passa pela análise da administração", "Nunca aparece"], "certa": 1}, {"q": "Oferta do dia dura quanto tempo?", "ops": ["24 horas ou até acabar o estoque", "30 dias", "1 ano"], "certa": 0}, {"q": "Qual é o slogan do Portal?", "ops": ["Tudo o que movimenta o Vale!", "Notícia ruim todo dia", "Só Turmalina importa"], "certa": 0}];
   var RECEITAS_TARDE = [["Bolo de fubá", "2 xícaras de fubá, 1 xícara de farinha de trigo, 1 e meia xícara de açúcar, 3 ovos, 1 xícara de leite, meia xícara de óleo e 1 colher de fermento. Bata tudo, ponha na forma untada e asse em forno médio até dourar."], ["Broa de fubá", "2 xícaras de fubá, 1 xícara de farinha de trigo, 1 xícara de açúcar, 2 ovos, meia xícara de leite, 2 colheres de manteiga e 1 colher de fermento. Misture, faça bolinhas com a colher e asse até firmar."], ["Biscoito de queijo", "3 xícaras de polvilho, 2 xícaras de queijo ralado, 2 ovos, meia xícara de leite morno e uma pitada de sal. Amasse, enrole os biscoitos e asse em forno quente até crescer."], ["Pão de queijo", "500 g de polvilho azedo, 1 xícara de leite, meia xícara de óleo, 2 ovos, 2 xícaras de queijo ralado e sal a gosto. Ferva leite com óleo, escalde o polvilho, junte ovos e queijo, enrole e asse até dourar."], ["Bolo de cenoura", "3 cenouras médias, 4 ovos, 1 xícara de óleo, 2 xícaras de açúcar, 2 e meia xícaras de farinha e 1 colher de fermento. Bata cenoura, ovos e óleo; misture o resto e asse em forno médio."], ["Café passado no pano", "Água fervendo, café moído no coador de pano e paciência: despeje a água aos poucos, em círculo, sem mexer. Café bom é o que perfuma a casa inteira."], ["Doce de leite caseiro", "1 litro de leite e 2 xícaras de açúcar. Cozinhe mexendo sempre, em fogo baixo, até engrossar e ficar marrom clarinho. Demora, mas vale."], ["Biscoito de polvilho", "500 g de polvilho azedo, meia xícara de óleo, 1 xícara de água fervendo, 1 ovo e sal. Escalde o polvilho, amasse, faça palitinhos e asse até ficar crocante."], ["Bolo de milho", "2 xícaras de milho verde, 3 ovos, 1 xícara de leite, 1 xícara de açúcar, meia xícara de óleo e 1 colher de fermento. Bata tudo e asse até firmar."], ["Rosquinha de nata", "2 xícaras de nata, 2 xícaras de açúcar, 4 ovos, farinha até dar ponto de enrolar e 1 colher de fermento. Enrole rosquinhas e asse até dourar de leve."]];
   var VERSICULOS = ["“Este é o dia que o Senhor fez; regozijemo-nos e alegremo-nos nele.” (Salmo 118,24)", "“O choro pode durar uma noite, mas a alegria vem pela manhã.” (Salmo 30,5)", "“Sede fortes e corajosos; não temais.” (Josué 1,9)", "“O Senhor é o meu pastor; nada me faltará.” (Salmo 23,1)", "“Tudo posso naquele que me fortalece.” (Filipenses 4,13)", "“Alegrai-vos na esperança, sede pacientes na tribulação.” (Romanos 12,12)", "“O amor é paciente, o amor é bondoso.” (1 Coríntios 13,4)"];
-  var CURIOSIDADES_CONFIRMADAS = [["O rio Jequitinhonha nasce na Serra do Espinhaço, no município de Serro, e deságua no mar em Belmonte, na Bahia.", "Fonte: Arsae-MG / IBGE"], ["A Festa de Nossa Senhora do Rosário dos Homens Pretos, de Chapada do Norte, é patrimônio cultural imaterial de Minas Gerais desde 2013 e acontece no segundo domingo de outubro.", "Fonte: Iepha-MG"], ["Minas Novas começou por volta de 1727, com a descoberta de ouro perto do rio Fanado; virou cidade com o nome Minas Novas em 1840.", "Fonte: IBGE"], ["Turmalina já se chamou Arraial de Nossa Senhora da Piedade; o nome Turmalina veio das pedras achadas na região, em 1923.", "Fonte: Prefeitura de Turmalina / IBGE"], ["O Portal BR-367 junta 55 cidades do Vale do Jequitinhonha, incluindo Turmalina.", "Portal BR-367"], ["Faltou água? Copasa é 115. Faltou luz? Cemig é 116.", "Utilidade pública"], ["O lançamento oficial do Portal BR-367 é dia 05/01/2027.", "Portal BR-367"], ["Anúncio de produto, vaga de emprego e story no Portal valem 30 dias, com renovação.", "Portal BR-367"], ["No Portal, aviso de morador só aparece depois da análise da administração — nada de boato.", "Portal BR-367"], ["Foto no Portal só entra com licença livre, autorização ou envio de morador aprovado.", "Portal BR-367"], ["O desafio da Pausa para o Café e o Quiz do Vale valem XP, uma vez por dia.", "Portal BR-367"], ["Compartilhar o Portal no status do WhatsApp ganha 100 XP, uma vez por dia, pra quem tem cadastro.", "Portal BR-367"]];
-  window.portalCuriosidadeConfirmadaDia = function () { var c = CURIOSIDADES_CONFIRMADAS[diaDoAno() % CURIOSIDADES_CONFIRMADAS.length]; return c[0] + " (" + c[1] + ")"; };
+  var CURIOSIDADES_CONFIRMADAS = [["Minas Gerais tem 306 anos.", "O estado foi criado em 1720."], ["O rio Jequitinhonha dá nome ao nosso Vale.", "Ele nasce na Serra do Espinhaço e deságua no mar em Belmonte, na Bahia."], ["O Vale do Jequitinhonha é famoso pelo artesanato em barro.", "É uma tradição passada de geração em geração nas comunidades do Vale."], ["Turmalina tem nome de pedra preciosa.", "O nome veio das pedras turmalina achadas na região."]];
+  window.portalCuriosidadeConfirmadaDia = function () { var c = CURIOSIDADES_CONFIRMADAS[diaDoAno() % CURIOSIDADES_CONFIRMADAS.length]; return c[0] + (c[1] ? " " + c[1] : ""); };
   function gira(lista) { return lista[diaDoAno() % lista.length]; }
   function aprovados(tipo) {
     return (state.ads || []).filter(function (a) {
@@ -24707,12 +24707,12 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     var html = '<p class="text-xs sm:text-sm text-charcoal-800/85">Seu cafezinho da tarde tem encontro marcado com o Vale: todo dia às <strong>15h</strong>, uma pausa, uma curiosidade, uma brincadeira e um pouquinho de prosa.</p>'
       + cartao("☕ Hoje: " + esc(TEMAS[dia]),
           texto("Frase do dia: " + FRASES[idx30]) + texto("Humor do Vale: " + HUMOR[idx30]))
-      + cartao("🤔 Você sabia?",
+      + cartao("Você sabia?",
           curiosidades.length
             ? curiosidades.slice(0, 3).map(function (a) {
                 return texto(a.description) + '<p class="text-[11px] text-charcoal-800/60">Curiosidade de ' + esc(a.city) + ", mandada por " + esc(a.pausaCafe.nome || a.authorName) + " e aprovada.</p>";
               }).join("")
-            : texto(window.portalCuriosidadeConfirmadaDia()) + texto("Curiosidade confirmada do Vale. A da sua cidade entra com fato confirmado e aprovação — nada inventado. Mande a sua aqui embaixo."))
+            : texto(window.portalCuriosidadeConfirmadaDia()) + texto("A curiosidade da sua cidade entra com fato confirmado e aprovação — nada inventado. Mande a sua aqui embaixo."))
       + cartao("🍰 Receita da tarde — " + esc(receita[0]),
           texto(receita[1])
           + (receitasMorador.length ? receitasMorador.slice(0, 3).map(function (a) {
@@ -25247,7 +25247,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     [7, "🌅 Bom dia, Vale!", "bomdia"],
     [9, "💼 Oportunidade do dia", "oportunidade"],
     [11, "🍽️ Onde almoçar?", "almoco"],
-    [14, "🤔 Curiosidade do Vale", "curiosidade"],
+    [14, "Você sabia?", "curiosidade"],
     [15, "☕ Pausa para o Café", "cafe"],
     [17, "🔄 Giro de oportunidades", "giro"],
     [19, "🧠 Quiz do Vale", "quiz"],
@@ -25271,7 +25271,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
         "Ainda sem lugar de almoço cadastrado em " + cidade + ". Quando restaurante ou marmita cadastrar, aparece aqui.");
     if (chave === "curiosidade")
       return listaItens(curiosidades(),
-        (window.portalCuriosidadeConfirmadaDia ? window.portalCuriosidadeConfirmadaDia() + " " : "") + "Curiosidade da sua cidade entra com fato confirmado e aprovado, nada inventado.");
+        (window.portalCuriosidadeConfirmadaDia ? window.portalCuriosidadeConfirmadaDia() + " " : "") + "A curiosidade da sua cidade entra com fato confirmado e aprovado, nada inventado.");
     if (chave === "cafe")
       return texto("Seu cafezinho da tarde tem encontro marcado com o Vale.")
         + botao("Abrir a Pausa para o Café", "portalFecharProgramacao();portalAbrirPausaCafe()");
@@ -25404,7 +25404,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     sec.className = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5";
     sec.innerHTML = '<div class="clay-card border border-sand-300 rounded-3xl p-4 sm:p-6 shadow-sm space-y-3">'
       + '<h2 class="font-display font-extrabold text-lg sm:text-xl text-charcoal-900">📅 Programação do dia</h2>'
-      + '<p class="text-xs sm:text-sm text-charcoal-800/85">07h Bom dia, Vale! • 09h Oportunidade do dia • 11h Onde almoçar? • 14h Curiosidade do Vale • 15h Pausa para o Café • 17h Giro de oportunidades • 19h Quiz do Vale • 20h Mensagem da noite</p>'
+      + '<p class="text-xs sm:text-sm text-charcoal-800/85">07h Bom dia, Vale! • 09h Oportunidade do dia • 11h Onde almoçar? • 14h Você sabia? • 15h Pausa para o Café • 17h Giro de oportunidades • 19h Quiz do Vale • 20h Mensagem da noite</p>'
       + '<div class="flex flex-wrap gap-2">'
       + botao("📅 Programação do dia", "portalAbrirTelaProgramacao('programacao')")
       + botao("🧠 Quiz do Vale", "portalAbrirTelaProgramacao('quiz')")
@@ -29443,7 +29443,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     "versiculo do dia": "Uma palavra da Bíblia pra começar o dia bem.",
     "stories ao vivo": "Foto e aviso rápido de quem você segue. Some em 24 horas.",
     "stories": "Foto e aviso rápido de quem você segue. Some em 24 horas.",
-    "quadro de avisos": "Aviso útil da cidade com origem certa. Só a Adellia publica direto; morador envia e ela aprova.",
+    "quadro de avisos": "Aviso útil da cidade com origem certa. Só a Administradora publica direto; morador envia e a Administradora aprova.",
     "receita do dia": "Uma receita pra fazer hoje, com ingredientes e modo de fazer.",
     "receitas da comunidade": "Receita mandada por morador da cidade, com o nome de quem mandou.",
     "conheca": "Lugar, igreja e história da cidade pra você conhecer e visitar.",
@@ -30769,7 +30769,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
       '<p class="admpro-sub">Baixa uma cópia dos registros do Portal neste aparelho (sem e-mail).</p>' +
       '<button type="button" class="admpro-btn marinha" onclick="exportFullPortalReport()">⬇️ Baixar backup</button></div>' +
       '<div class="admpro-box"><h4>Permissões preparadas (ainda não ligadas)</h4>' +
-      '<div class="admpro-linha"><span><strong>Dona (você)</strong> — tudo: dinheiro, exclusão, configuração</span><strong>Ativa</strong></div>' +
+      '<div class="admpro-linha"><span><strong>Administradora (você)</strong> — tudo: dinheiro, exclusão, configuração</span><strong>Ativa</strong></div>' +
       '<div class="admpro-linha"><span><strong>Ajudante da cidade</strong> — só aprova aviso e foto da cidade dele</span><strong>Preparada</strong></div>' +
       '<div class="admpro-linha"><span><strong>Atendimento</strong> — só responde chamado, sem dinheiro e sem excluir</span><strong>Preparada</strong></div>' +
       '<p class="admpro-sub">Funcionário novo só entra quando a segurança do servidor estiver fechada. ' +
@@ -31762,7 +31762,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     ["cidade_mes","Cidade do Mês","📍"],["evento_mes","Evento do Mês","🎉"],
     ["foto_mes","Foto do Mês","📷"],["receita_mes","Receita do Mês","🍲"]];
   window.PORTAL_MELHOR_MES_CATEGORIAS=CATS.map(function(c){return{key:c[0],title:c[1],icon:c[2]};});
-  window.PORTAL_XP_REGRAS_21_12={mensagem:5,compra:20,grupo:50,grupoPorDia:5,status:100,statusPorDia:1,cadastroIndicado:100,brincadeira:15,avaliar:25,ajudar:15,publicar:40,inatividadeDias:15,inatividadePerde:500};
+  window.PORTAL_XP_REGRAS_21_12={mensagem:5,compra:20,grupo:50,grupoPorDia:5,status:100,instagram:500,statusPorDia:1,cadastroIndicado:100,brincadeira:15,avaliar:25,ajudar:15,publicar:40,inatividadeDias:15,inatividadePerde:500};
   function esc(v){return typeof escapeHTML==="function"?escapeHTML(v):String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   function hoje(){var d=new Date();d.setHours(0,0,0,0);return d.getTime();}
   function diaChave(ts){var d=new Date(ts||Date.now());return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
@@ -32045,5 +32045,75 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
 })();
 </script>
 
-<script id="figurinhas-tela-21-12">window.portalConquistarFigurinha=function(nome){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(23,43,69,.82);color:#F5EFE6;text-align:center;padding:24px';d.innerHTML='<div style="background:#526B50;border:3px solid #C5A45B;border-radius:24px;padding:28px;max-width:340px"><div style="font-size:54px">🏅</div><h2>Você conquistou!</h2><p>'+nome+'</p><button style="background:#C5A45B;color:#172B45;border:0;border-radius:999px;padding:12px 22px;font-weight:800">Guardar no álbum</button></div>';d.querySelector('button').onclick=function(){d.remove()};document.body.appendChild(d)};</script></body>
+<script id="figurinhas-tela-21-12">window.portalConquistarFigurinha=function(nome){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(23,43,69,.82);color:#F5EFE6;text-align:center;padding:24px';d.innerHTML='<div style="background:#526B50;border:3px solid #C5A45B;border-radius:24px;padding:28px;max-width:340px"><div style="font-size:54px">🏅</div><h2>Você conquistou!</h2><p>'+nome+'</p><button style="background:#C5A45B;color:#172B45;border:0;border-radius:999px;padding:12px 22px;font-weight:800">Guardar no álbum</button></div>';d.querySelector('button').onclick=function(){d.remove()};document.body.appendChild(d)};</script>
+<script id="administradora-nome-21-12">
+/* ADMINISTRADORA-21-12: nome visivel da dona vira Administradora.
+   Nao altera razao social/legal, e-mail, login, senha nem pagamento. */
+(function () {
+  function ajustar(p) {
+    if (!p || !(p.isCEO || p.id === "ceo-adellia")) return;
+    if (/adellia|adéllia/i.test(String(p.firstName || "") + " " + String(p.lastName || ""))) {
+      p.firstName = "Administradora"; p.lastName = "";
+    }
+    if (!p.commercialName || /adellia|adéllia|CEO Portal/i.test(String(p.commercialName))) {
+      p.commercialName = "Administradora";
+    }
+  }
+  function rodar() {
+    try {
+      var lista = (typeof state !== "undefined" && state.participants) || [];
+      lista.forEach(ajustar);
+      if (typeof state !== "undefined") ajustar(state.currentParticipant);
+    } catch (e) {}
+    limparTela(document.body);
+  }
+  /* Nome antigo vindo de anuncio/story/comentario/aviso ja salvo tambem
+     vira Administradora na tela. Fora da parte legal e de campos. */
+  var RE_NOME = /\bAdellia Pinheiro Sena\b|\bAdellia Sena\b|\bAdéllia Sena\b|\bAdéllia\b|\bAdellia\b/g;
+  function foraDaLimpeza(no) {
+    var el = no && (no.nodeType === 1 ? no : no.parentElement);
+    return !el || !!el.closest("#institucional-lgpd, script, style, input, textarea, select, option");
+  }
+  function limparTexto(v) { return String(v).replace(RE_NOME, "Administradora"); }
+  function limparTela(raiz) {
+    if (!raiz || foraDaLimpeza(raiz)) return;
+    try {
+      var walker = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+      var nos = [], no;
+      while ((no = walker.nextNode())) nos.push(no);
+      nos.forEach(function (n) {
+        if (!foraDaLimpeza(n) && /adellia|adéllia/i.test(n.nodeValue)) n.nodeValue = limparTexto(n.nodeValue);
+      });
+      var els = raiz.querySelectorAll ? raiz.querySelectorAll("[alt],[title],[aria-label]") : [];
+      els.forEach(function (el) {
+        if (foraDaLimpeza(el)) return;
+        ["alt", "title", "aria-label"].forEach(function (a) {
+          var v = el.getAttribute(a);
+          if (v && /adellia|adéllia/i.test(v)) el.setAttribute(a, limparTexto(v));
+        });
+      });
+    } catch (e) {}
+  }
+  var observador = null;
+  function observar() {
+    if (observador || !document.body || !window.MutationObserver) return;
+    observador = new MutationObserver(function (muts) {
+      observador.disconnect();
+      muts.forEach(function (m) {
+        if (m.type === "characterData") limparTela(m.target.parentElement || document.body);
+        (m.addedNodes || []).forEach(function (n) {
+          limparTela(n.nodeType === 1 ? n : (n.parentElement || document.body));
+        });
+      });
+      observador.observe(document.body, { childList: true, subtree: true, characterData: true });
+    });
+    observador.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  rodar(); observar();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { rodar(); observar(); });
+  window.addEventListener("load", function () { rodar(); observar(); });
+  setTimeout(rodar, 800); setTimeout(rodar, 2500); setInterval(rodar, 5000);
+})();
+</script>
+</body>
 </html>
