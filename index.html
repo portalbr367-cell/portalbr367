@@ -2257,6 +2257,7 @@ html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal
   #portal-problema-app .fechar{background:#172B45;color:#F5EFE6}
 </style>
 <div id="portal-bemvindo"><div class="cartao"><h2>Seja bem-vindo!</h2><p>Portal BR-367 — tudo o que movimenta o Vale 💛</p></div></div>
+<script id="bemvindo-sessao-21-12">(function(){try{var k="PORTAL_BR367_BEMVINDO_SESSAO";if(sessionStorage.getItem(k)){var b=document.getElementById("portal-bemvindo");if(b)b.remove();}else{sessionStorage.setItem(k,"1");}}catch(e){}})();</script>
 <div id="portal-problema-app" role="dialog" aria-modal="true" aria-labelledby="portal-problema-titulo">
   <div class="folha">
     <h2 id="portal-problema-titulo">Problema no app</h2>
@@ -2279,7 +2280,9 @@ html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal
      rolagem nem toque (pointer-events:none). */
   try{
     var bv=document.getElementById("portal-bemvindo");
-    if(!bv){bv=document.createElement("div");bv.id="portal-bemvindo";bv.innerHTML='<div class="cartao"><h2>Seja bem-vindo!</h2><p>Portal BR-367 — tudo o que movimenta o Vale 💛</p></div>';document.body.appendChild(bv);}
+    var jaViu=false;try{jaViu=!!sessionStorage.getItem("PORTAL_BR367_BEMVINDO_SESSAO");}catch(e){}
+    if(!bv && jaViu){/* bem-vindo ja apareceu nesta sessao */}
+    else if(!bv){bv=document.createElement("div");bv.id="portal-bemvindo";bv.innerHTML='<div class="cartao"><h2>Seja bem-vindo!</h2><p>Portal BR-367 — tudo o que movimenta o Vale 💛</p></div>';document.body.appendChild(bv);}
     setTimeout(function(){bv.classList.add("some");},3200);
     setTimeout(function(){if(bv.parentNode)bv.parentNode.removeChild(bv);},8000);
   }catch(e){}
@@ -5514,7 +5517,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <p id="versiculo-dia-texto" class="text-sm sm:text-base text-charcoal-800 mt-2 italic"></p>
         <p id="versiculo-dia-ref" class="text-xs font-bold text-terracotta-700 mt-2"></p>
       </div>
-    <p>InfinitePay</p></section>
+    </section>
 
     <!-- ==================== HERO DA PÁGINA INICIAL ==================== -->
     <section id="hero-portal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3">
@@ -6457,7 +6460,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           </div>
         </div>
         <!-- Pagamentos do Portal, Recarga de Celular & InfinitePay -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 pt-4 border-t border-sand-200">
+        <div hidden aria-hidden="true" class="grid grid-cols-1 lg:grid-cols-3 gap-5 pt-4 border-t border-sand-200">
           <div class="bg-sand-50 border border-sand-200 rounded-3xl p-5 space-y-3">
             <div class="flex items-center justify-between">
               <h4 class="font-display font-extrabold text-base text-charcoal-900">
@@ -6598,7 +6601,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
       <button type="button" class="contribuir-valor px-4 py-2.5 rounded-full border font-extrabold text-sm" style="background:#F5EFE6;color:#172B45;border-color:#C5A45B" aria-pressed="false" onclick="portalEscolherContribuicao(0,this)">Outro valor</button>
     </div>
     <p id="contribuir-portal-escolha" class="text-sm font-bold mt-3" aria-live="polite">Escolha um valor ou toque em contribuir e digite quanto quiser na próxima tela.</p>
-    <a id="contribuir-portal-botao" href="https://link.infinitepay.io/adelliasena" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-full sm:w-auto px-6 py-3.5 rounded-2xl font-extrabold mt-4" style="background:#C2593F;color:#F5EFE6">💛 Contribuir agora — Pix ou cartão</a>
+    <div id="contribuir-outro-valor" hidden class="mt-3"><label for="contribuir-valor-livre" class="text-sm font-bold">Quanto você quer contribuir? (R$)</label><input id="contribuir-valor-livre" type="number" min="1" max="1000" step="1" inputmode="numeric" placeholder="Ex.: 15" class="mt-1 w-36 px-3 py-2 rounded-xl text-base font-bold" style="background:#F5EFE6;color:#172B45;border:2px solid #C5A45B"></div><button type="button" id="contribuir-portal-botao" onclick="portalContribuirAgora()" class="inline-flex items-center justify-center w-full sm:w-auto px-6 py-3.5 rounded-2xl font-extrabold mt-4" style="background:#C2593F;color:#F5EFE6">💛 Contribuir agora — Pix ou cartão</button><p class="text-xs mt-2"><a href="https://link.infinitepay.io/adelliasena" target="_blank" rel="noopener" class="underline font-bold" style="color:#F5EFE6">Prefere só cartão? Toque aqui</a></p><p class="text-xs mt-1" style="color:#F5EFE6;opacity:.85">InfinitePay</p>
     <p class="text-xs mt-3" style="color:#F5EFE6;opacity:.85">Na próxima tela, confira o valor antes de confirmar. Obrigado por ajudar o Vale! 💛</p>
   </div>
 </section>
@@ -17429,8 +17432,9 @@ window.addEventListener("DOMContentLoaded", () => {
           if (window.switchAuthMode) window.switchAuthMode(data.authMode || "register");
           var m = modal();
           if (m && data.modalScroll) m.scrollTop = data.modalScroll;
-        } else if (data.scrollY) {
-          window.scrollTo(0, data.scrollY);
+        } else if (!location.hash && !/[?&]evento=/.test(location.search)) {
+          /* ABRIR-TOPO-21-12: entrar abre na primeira tela */
+          window.scrollTo(0, 0);
         }
         restoring = false;
         save();
@@ -30581,7 +30585,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
       "</span><b>" + esc(valor) + "</b></div>";
   }
   function titulo(n, nome, sub) {
-    return '<h3 class="admpro-titulo">' + n + ". " + esc(nome) + '</h3>' +
+    return '<h3 class="admpro-titulo">' + esc(nome) + '</h3>' +
       '<p class="admpro-sub">' + esc(sub) + "</p>";
   }
   function registrar(acao, detalhe) {
@@ -30992,7 +30996,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
         return '<button type="button" data-admpro-area="' + a[0] + '" ' +
           'onclick="selectAdminModule(\'' + a[0] + '\')" ' +
           'class="' + (state.activeAdminModule === a[0] ? "admpro-ativa" : "") + '">' +
-          '<span class="admpro-num">' + (i + 1) + '</span><i class="fa-solid ' + a[2] + '"></i>' +
+          '<i class="fa-solid ' + a[2] + '"></i>' +
           "<span>" + esc(a[1]) + "</span></button>";
       }).join("");
     }
@@ -31677,6 +31681,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
         acceptNode: function (node) {
           var p = node.parentElement;
           if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)) return NodeFilter.FILTER_REJECT;
+          if (p.closest && p.closest("#contribuir-portal")) return NodeFilter.FILTER_REJECT;
           return NodeFilter.FILTER_ACCEPT;
         }
       });
@@ -31770,14 +31775,14 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   html body main #receita-versiculo { order: 71; }
   html body main #lista-compras-abaixo-receita { order: 72; }
   /* 8 cidade e comunidade */
-  html body main #stories-bar { order: 80; }
+  html body main #stories-bar { order: 21; }
   html body main #quadro-avisos { order: 81; }
   html body main #cidade-acorda { order: 82; }
   html body main #grupo-cidade { order: 83; }
   /* 9 festas, eventos e esporte */
   html body main #grupo-festas { order: 90; }
   /* 10 conheca sua cidade */
-  html body main #cidade-monumento-card { order: 100; }
+  html body main #cidade-monumento-card { order: 22; }
   html body main #portal-conheca-entrada { order: 101; }
   html body main #grupo-conheca { order: 102; }
   /* 11 conteudo e entretenimento */
@@ -32270,5 +32275,177 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   setTimeout(rodar, 800); setTimeout(rodar, 2500); setInterval(rodar, 5000);
 })();
 </script>
+
+<!-- AUDITORIA-FINAL-21-12 -->
+<script id="auditoria-final-21-12-js">
+(function () {
+  "use strict";
+  /* 1) Abrir sempre na primeira tela. Âncora intencional (#secao
+        que existe) e ?evento= abrem no lugar certo. Se a pessoa
+        já tocou/rolou, não puxa de volta. */
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+  var mexeu = false;
+  ["pointerdown", "touchstart", "wheel", "keydown"].forEach(function (ev) {
+    window.addEventListener(ev, function () { mexeu = true; }, { passive: true, once: true });
+  });
+  function ancoraIntencional() {
+    if (/[?&]evento=/.test(location.search)) return true;
+    if (location.hash && location.hash.length > 1) {
+      try { return !!document.getElementById(decodeURIComponent(location.hash.slice(1))); }
+      catch (e) { return false; }
+    }
+    return false;
+  }
+  function abrirCerto() {
+    if (mexeu) return;
+    var modal = document.getElementById("participant-auth-modal");
+    if (modal && !modal.classList.contains("hidden")) return;
+    if (ancoraIntencional()) {
+      if (location.hash) {
+        var alvo = null;
+        try { alvo = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+        if (alvo && alvo.scrollIntoView) alvo.scrollIntoView();
+      }
+      return;
+    }
+    window.scrollTo(0, 0);
+  }
+  abrirCerto();
+  document.addEventListener("DOMContentLoaded", abrirCerto);
+  [350, 900].forEach(function (ms) { setTimeout(abrirCerto, ms); });
+  /* apaga a rolagem guardada antiga pra não voltar pro fundo */
+  try {
+    var k = "PORTAL_BR367_MANTER_LUGAR_V1";
+    var d = JSON.parse(localStorage.getItem(k) || "null");
+    if (d) { d.scrollY = 0; localStorage.setItem(k, JSON.stringify(d)); }
+  } catch (e) {}
+
+  /* 5) âncoras sem alvo ganham destino nas seções que já existem */
+  [["grupo-cidade", "quadro-avisos"], ["grupo-festas", "agenda-eventos"],
+   ["grupo-conheca", "conheca-cidade"], ["pausa-cafe", "receita-versiculo"]
+  ].forEach(function (par) {
+    if (!document.getElementById(par[0])) {
+      var alvo = document.getElementById(par[1]);
+      if (alvo) { var a = document.createElement("span"); a.id = par[0]; alvo.insertBefore(a, alvo.firstChild); }
+    }
+  });
+  /* 5) botão só de ícone ganha nome */
+  document.querySelectorAll("button").forEach(function (b) {
+    if (b.textContent.trim() || b.getAttribute("aria-label")) return;
+    var ic = b.querySelector("i");
+    var cls = ic ? ic.className : "";
+    b.setAttribute("aria-label",
+      /xmark|times/.test(cls) ? "Fechar" :
+      /chevron-left|arrow-left/.test(cls) ? "Voltar" :
+      /chevron-right|arrow-right/.test(cls) ? "Avançar" :
+      /magnifying|search/.test(cls) ? "Buscar" : "Botão");
+  });
+
+  /* 4) Lista de compras aberta na página */
+  var sec = document.getElementById("lista-compras-abaixo-receita");
+  if (sec && !document.getElementById("lista-aberta-21-12")) {
+    var caixa = document.createElement("div");
+    caixa.id = "lista-aberta-21-12";
+    caixa.className = "clay-card border border-sand-300 rounded-3xl p-4 sm:p-6 shadow-sm mt-3";
+    caixa.innerHTML =
+      '<p class="text-sm font-extrabold">✏️ Sua lista aberta aqui</p>' +
+      '<p class="text-xs mt-1">Escreva, marque o que já pegou. Fica guardada neste aparelho, só você vê.</p>' +
+      '<div class="flex gap-2 mt-3">' +
+      '<input id="lista-aberta-item" type="text" placeholder="Ex.: arroz, feijão, sabão" ' +
+      'class="flex-1 min-w-0 px-3 py-2.5 rounded-xl border border-sand-300 text-sm" autocomplete="off">' +
+      '<button type="button" id="lista-aberta-add" class="px-4 py-2.5 rounded-xl text-white text-sm font-extrabold shrink-0" style="background:#526B50">Adicionar</button></div>' +
+      '<ul id="lista-aberta-itens" class="mt-3 space-y-2 text-sm"></ul>' +
+      '<p id="lista-aberta-vazia" class="text-xs mt-2">Nada anotado ainda. Escreva o primeiro item aqui em cima.</p>';
+    sec.appendChild(caixa);
+    var CHAVE = "PORTAL_BR367_LISTA_ABERTA_V1";
+    var itens = [];
+    try { itens = JSON.parse(localStorage.getItem(CHAVE) || "[]"); } catch (e) {}
+    if (!Array.isArray(itens)) itens = [];
+    function guardar() { try { localStorage.setItem(CHAVE, JSON.stringify(itens)); } catch (e) {} }
+    function desenhar() {
+      var ul = document.getElementById("lista-aberta-itens");
+      var vazia = document.getElementById("lista-aberta-vazia");
+      ul.innerHTML = "";
+      vazia.style.display = itens.length ? "none" : "";
+      itens.forEach(function (it, i) {
+        var li = document.createElement("li");
+        li.className = "flex items-center gap-2";
+        var cb = document.createElement("input");
+        cb.type = "checkbox"; cb.checked = !!it.feito;
+        cb.setAttribute("aria-label", "Marcar " + it.nome);
+        cb.onchange = function () { itens[i].feito = cb.checked; guardar(); desenhar(); };
+        var span = document.createElement("span");
+        span.textContent = it.nome;
+        span.className = "flex-1 min-w-0";
+        if (it.feito) span.style.textDecoration = "line-through";
+        var x = document.createElement("button");
+        x.type = "button"; x.textContent = "Tirar";
+        x.className = "text-xs font-bold underline shrink-0";
+        x.onclick = function () { itens.splice(i, 1); guardar(); desenhar(); };
+        li.appendChild(cb); li.appendChild(span); li.appendChild(x);
+        ul.appendChild(li);
+      });
+    }
+    function adicionar() {
+      var inp = document.getElementById("lista-aberta-item");
+      var nome = (inp.value || "").trim();
+      if (!nome) return;
+      itens.push({ nome: nome.slice(0, 80), feito: false });
+      inp.value = ""; guardar(); desenhar();
+    }
+    document.getElementById("lista-aberta-add").onclick = adicionar;
+    document.getElementById("lista-aberta-item").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); adicionar(); }
+    });
+    desenhar();
+  }
+
+  /* 3) Contribuição Pix ou cartão pela cobrança do Portal */
+  var valorEscolhido = 0;
+  var escolherAntes = window.portalEscolherContribuicao;
+  window.portalEscolherContribuicao = function (valor, botao) {
+    valorEscolhido = valor;
+    var outro = document.getElementById("contribuir-outro-valor");
+    if (outro) outro.hidden = valor !== 0;
+    if (escolherAntes) escolherAntes(valor, botao);
+    var texto = document.getElementById("contribuir-portal-escolha");
+    if (texto && valor === 0) texto.textContent = "Outro valor: escreva quanto quer e toque em Contribuir agora — Pix ou cartão.";
+  };
+  window.portalContribuirAgora = async function () {
+    var valor = valorEscolhido;
+    if (!valor) {
+      var inp = document.getElementById("contribuir-valor-livre");
+      valor = inp ? Number(inp.value || 0) : 0;
+    }
+    if (!valor || valor < 1 || valor > 1000) {
+      if (window.showToast) showToast("Escolha um valor de R$ 1 até R$ 1.000 pra contribuir.", "error");
+      var outro = document.getElementById("contribuir-outro-valor");
+      if (outro) outro.hidden = false;
+      return;
+    }
+    var p = (window.state && state.currentParticipant) || null;
+    try {
+      if (window.showToast) showToast("Abrindo Pix ou cartão pra contribuir...");
+      var res = await fetch("https://mqiiveyopiljnknikdgn.supabase.co/functions/v1/portal-criar-cobranca", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: "sb_publishable_deTuYFoZmpxjTC5_OWSslw_OXSCtdMq", Authorization: "Bearer sb_publishable_deTuYFoZmpxjTC5_OWSslw_OXSCtdMq" },
+        body: JSON.stringify({
+          area: "contribuicao", valor: valor,
+          participantId: p ? p.id : "visitante",
+          participantName: p ? ((p.firstName || "") + " " + (p.lastName || "")).trim() : "",
+          city: (window.state && state.selectedCity) || "",
+          email: p ? (p.email || "") : "", phone: p ? (p.phoneDigits || "") : ""
+        })
+      });
+      var data = await res.json().catch(function () { return {}; });
+      if (!res.ok || !data.url) throw new Error(data.error || "sem link");
+      location.href = data.url;
+    } catch (e) {
+      if (window.showToast) showToast("Pix ainda ligando. Use o link de cartão aqui embaixo ou tente de novo em instantes.", "error");
+    }
+  };
+})();
+</script>
+
 </body>
 </html>
