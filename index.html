@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
+  <!-- LUA-SOL-NUNCA-21-12: lua e sol fora por enquanto, nem no
+       primeiro quadro ao atualizar. CSS inicial, antes de pintar. -->
+  <style id="lua-sol-nunca-21-12-css">
+    html body header.portal-main-header .portal-sky-fx .fx-sun,
+    html body header.portal-main-header .portal-sky-fx .fx-moon,
+    html body header.portal-main-header .portal-sky-scene .sky-sun,
+    html body header.portal-main-header .portal-sky-scene .sky-moon,
+    html body header.portal-main-header .sky-sun-rays {
+      display: none !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+    }
+  </style>
+
   <meta charset="UTF-8" />
   <meta name="portal-build" content="10" /> <!-- ATUALIZA-NOVO-19-12 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -31321,5 +31335,16 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   else ligar();
 })();
 </script>
+
+<!-- RANKINGS-COR-21-12: titulo e textos do cabecalho da secao
+     Rankings em off-white oficial sobre o fundo escuro, claro e
+     escuro. Textos e botoes sem mudanca. -->
+<style id="rankings-cor-21-12-css">
+  html body main #rankings-melhor-mes > div > div:first-child h2,
+  html body main #rankings-melhor-mes > div > div:first-child p {
+    color: #F5F4EF !important;
+    opacity: 1 !important;
+  }
+</style>
 </body>
 </html>
