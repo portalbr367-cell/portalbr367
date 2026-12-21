@@ -6318,6 +6318,9 @@ html.portal-dark body header.portal-main-header #portal-weather {
               <button type="button" id="rm-subtab-bestmonth-btn" onclick="switchRankingsModuleTab('best_month')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 text-white transition">
                 <i class="fa-solid fa-award mr-1.5 text-ochre-500"></i>Melhor do Mês
               </button>
+              <button type="button" id="rm-subtab-regulamento-xp-btn" onclick="switchRankingsModuleTab('regulamento_xp')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 text-white transition">
+                <i class="fa-solid fa-scroll mr-1.5 text-ochre-500"></i>Regulamento XP
+              </button>
             </div>
           </div>
         </div>
@@ -6379,6 +6382,159 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <h4 class="font-display text-base font-extrabold text-charcoal-900 mb-3">Critérios Transparentes por Categoria</h4>
             <div id="best-of-month-criteria-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
           </div>
+        </div>
+
+        <!-- REGULAMENTO-XP-21-12: regulamento oficial adaptado ao XP combinado -->
+        <div id="rm-panel-regulamento-xp" class="hidden p-5 sm:p-8 space-y-6">
+          <article id="regulamento-xp" class="space-y-6 text-sm leading-relaxed text-charcoal-800">
+            <header class="bg-sand-50 border border-sand-200 rounded-3xl p-5 sm:p-7 space-y-2">
+              <p class="text-[11px] font-extrabold uppercase tracking-widest text-terracotta-600">PORTAL BR-367 — Tudo o que movimenta o Vale!</p>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-charcoal-900">Regulamento Oficial do Sistema de XP</h3>
+              <p>Aqui estão as regras dos pontos do Portal, em palavras simples: como ganhar XP, como subir de nível, quando perde ponto e como os rankings funcionam.</p>
+            </header>
+
+            <section class="space-y-2">
+              <h4 class="font-display text-base font-extrabold text-charcoal-900">1. Objetivo do sistema</h4>
+              <p>O sistema de XP foi criado para incentivar a participação, a colaboração, o conhecimento e o envolvimento dos usuários com o PORTAL BR-367.</p>
+              <p>O objetivo é reconhecer quem contribui positivamente com as cidades do Vale do Jequitinhonha e participa das atividades do Portal.</p>
+              <p>Só quem tem cadastro ganha XP. Pessoa e empresa cadastradas podem ganhar. A conta CEO/Equipe fica fora do XP e do ranking, e quem marcar “Não quero ganhar XP” também fica fora. Curtir não dá XP.</p>
+            </section>
+
+            <section class="space-y-3">
+              <h4 class="font-display text-base font-extrabold text-charcoal-900">2. Níveis e evolução</h4>
+              <p>O Portal tem 8 níveis de evolução:</p>
+              <ol class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <li class="bg-sand-50 border border-sand-200 rounded-2xl px-4 py-3"><strong>Bronze</strong> — 0 a 9.999 XP</li>
+                <li class="bg-sand-50 border border-sand-200 rounded-2xl px-4 py-3"><strong>Prata</strong> — 10.000 a 49.999 XP</li>
+                <li class="bg-sand-50 border border-sand-200 rounded-2xl px-4 py-3"><strong>Ouro</strong> — 50.000 a 149.999 XP</li>
+                <li class="bg-sand-50 border border-sand-200 rounded-2xl px-4 py-3"><strong>Platina</strong> — 150.000 a 299.999 XP</li>
+                <li class="bg-sand-50 border border-sand-200 rounded-2xl px-4 py-3"><strong>Esmeralda</strong> — 300.000 a 499.999 XP</li>
+                <li class="bg-sand-50 border border-sand-200 rounded-2xl px-4 py-3"><strong>Rubi</strong> — 500.000 a 749.999 XP</li>
+                <li class="bg-sand-50 border border-sand-200 rounded-2xl px-4 py-3"><strong>Diamante</strong> — 750.000 a 999.999 XP</li>
+                <li class="bg-terracotta-500/10 border border-terracotta-500/40 rounded-2xl px-4 py-3"><strong>Lenda do Vale</strong> — 1.000.000 XP ou mais</li>
+              </ol>
+              <p>O nível máximo é <strong>Lenda do Vale</strong>. Quando a pessoa sobe de nível, o aviso aparece na tela.</p>
+            </section>
+
+            <section class="space-y-3">
+              <h4 class="font-display text-base font-extrabold text-charcoal-900">3. Como ganhar XP</h4>
+              <ul class="space-y-1.5">
+                <li class="flex justify-between gap-3 border-b border-sand-200/80 pb-1.5"><span>Mensagem para anunciante pelo Portal</span> <strong class="text-terracotta-600 whitespace-nowrap">+5 XP</strong></li>
+                <li class="flex justify-between gap-3 border-b border-sand-200/80 pb-1.5"><span>Compra pelo Portal</span> <strong class="text-terracotta-600 whitespace-nowrap">+20 XP</strong></li>
+                <li class="flex justify-between gap-3 border-b border-sand-200/80 pb-1.5"><span>Compartilhar em grupo do WhatsApp, por grupo</span> <strong class="text-terracotta-600 whitespace-nowrap">+50 XP</strong></li>
+                <li class="flex justify-between gap-3 border-b border-sand-200/80 pb-1.5"><span>Compartilhar no status do WhatsApp</span> <strong class="text-terracotta-600 whitespace-nowrap">+100 XP</strong></li>
+                <li class="flex justify-between gap-3 border-b border-sand-200/80 pb-1.5"><span>Pessoa indicada se cadastrou pelo seu link</span> <strong class="text-terracotta-600 whitespace-nowrap">+100 XP</strong></li>
+                <li class="flex justify-between gap-3 border-b border-sand-200/80 pb-1.5"><span>Brincadeira, quiz ou desafio do Portal</span> <strong class="text-terracotta-600 whitespace-nowrap">+15 XP</strong></li>
+                <li class="flex justify-between gap-3 border-b border-sand-200/80 pb-1.5"><span>Publicar anúncio ou evento aprovado</span> <strong class="text-terracotta-600 whitespace-nowrap">+40 XP</strong></li>
+                <li class="flex justify-between gap-3 border-b border-sand-200/80 pb-1.5"><span>Avaliar empresa</span> <strong class="text-terracotta-600 whitespace-nowrap">+25 XP</strong></li>
+                <li class="flex justify-between gap-3 border-b border-sand-200/80 pb-1.5"><span>Ajudar alguém pelo Portal</span> <strong class="text-terracotta-600 whitespace-nowrap">+15 XP</strong></li>
+                <li class="flex justify-between gap-3"><span>Compartilhar no Instagram marcando @portalbr367, depois da conferência da Administradora</span> <strong class="text-terracotta-600 whitespace-nowrap">+500 XP</strong></li>
+              </ul>
+              <p>O Portal não consegue ver grupo nem status do WhatsApp: a pessoa confirma em Minha Conta. No Instagram, a pessoa confirma no Portal e a Administradora confere antes de liberar os 500 XP.</p>
+            </section>
+
+            <section class="space-y-2">
+              <h4 class="font-display text-base font-extrabold text-charcoal-900">4. Limites para não virar bagunça</h4>
+              <p>Para evitar pontuação artificial, valem estes limites:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>Compra pelo Portal: 1 vez por dia, até 20 XP por dia.</li>
+                <li>Grupo do WhatsApp: até 5 grupos por dia, sem repetir o mesmo grupo, até 250 XP por dia.</li>
+                <li>Status do WhatsApp: 1 vez por dia, até 100 XP por dia.</li>
+                <li>Ajudar alguém pelo Portal: 1 vez por dia, até 15 XP por dia.</li>
+                <li>A mesma atividade não pode pontuar duas vezes.</li>
+              </ul>
+              <p>Os limites poderão ser alterados pela administração, com aviso aos usuários.</p>
+            </section>
+
+            <section class="space-y-2">
+              <h4 class="font-display text-base font-extrabold text-charcoal-900">5. Perda de XP e punições</h4>
+              <p>O usuário poderá perder pontos quando:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>Enviar informações falsas comprovadas.</li>
+                <li>Praticar spam para acumular XP.</li>
+                <li>Utilizar contas falsas.</li>
+                <li>Manipular rankings.</li>
+                <li>Comprar ou combinar interações para obter vantagens.</li>
+                <li>Repetir publicações para ganhar pontos indevidamente.</li>
+                <li>Mentir, fazer spam ou fraude no Portal.</li>
+              </ul>
+              <p>A retirada de XP deverá corresponder à pontuação irregular, com registro da justificativa e aviso para a pessoa.</p>
+              <p><strong>Ficar 15 dias sem entrar no Portal perde 500 XP.</strong> Se continuar sem entrar, perde mais 500 XP a cada novo período completo de 15 dias.</p>
+            </section>
+
+            <section class="space-y-2">
+              <h4 class="font-display text-base font-extrabold text-charcoal-900">6. Rankings oficiais</h4>
+              <p>O PORTAL BR-367 terá:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>Ranking geral do Vale.</li>
+                <li>Ranking por cidade.</li>
+                <li>Ranking nacional.</li>
+                <li>Ranking por categoria.</li>
+                <li>Ranking mensal.</li>
+                <li>Ranking trimestral.</li>
+                <li>Ranking anual.</li>
+                <li>Ranking histórico.</li>
+                <li>Ranking por tipo de participante.</li>
+              </ul>
+              <p>O ranking mensal será reiniciado a cada mês, mas o XP histórico dos usuários permanecerá preservado.</p>
+            </section>
+
+            <section class="space-y-2">
+              <h4 class="font-display text-base font-extrabold text-charcoal-900">7. Medalhas e reconhecimentos</h4>
+              <p>Os usuários poderão receber:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>Medalhas digitais.</li>
+                <li>Selos especiais no perfil.</li>
+                <li>Destaques por nível.</li>
+                <li>Reconhecimento de Melhor do Mês.</li>
+                <li>Destaque por cidade.</li>
+                <li>Reconhecimento de contribuições especiais.</li>
+                <li>Participação no Prêmio PORTAL BR-367.</li>
+              </ul>
+              <p>No Melhor do Mês, as categorias são Comerciante, Empresa, Serviço, Pessoa Destaque, Cidade, Evento, Foto e Receita. Quem vence ganha figurinha no perfil e coleciona as figurinhas no álbum da cidade. Completando as 8 figurinhas da cidade, a pessoa vira Destaque do Portal. Toda conquista de figurinha aparece na tela.</p>
+              <p>Prêmios físicos ou financeiros dependerão de regulamento específico.</p>
+            </section>
+
+            <section class="space-y-2">
+              <h4 class="font-display text-base font-extrabold text-charcoal-900">8. Regras gerais</h4>
+              <ol class="list-decimal pl-5 space-y-1">
+                <li>XP não poderá ser comprado.</li>
+                <li>XP não poderá ser transferido entre usuários.</li>
+                <li>XP não é dinheiro e não é crédito de publicação.</li>
+                <li>Todas as movimentações deverão ficar registradas.</li>
+                <li>O usuário poderá consultar seu histórico de XP.</li>
+                <li>A pontuação será liberada depois da validação da atividade.</li>
+                <li>A administração poderá corrigir pontuações indevidas, registrando a justificativa.</li>
+                <li>A troca de cidade terá intervalo mínimo de 30 dias.</li>
+                <li>Não será permitido criar várias contas para manipular rankings.</li>
+                <li>O XP histórico não será apagado na mudança de mês.</li>
+                <li>O sistema deverá impedir pontuação duplicada por uma mesma atividade.</li>
+                <li>A administração poderá atualizar os limites e as atividades, informando as alterações aos usuários.</li>
+                <li>Funcionário não infla a própria empresa: interagir com a própria empresa não conta para subir ela no ranking.</li>
+              </ol>
+            </section>
+
+            <section class="space-y-2">
+              <h4 class="font-display text-base font-extrabold text-charcoal-900">9. Transparência e segurança</h4>
+              <p>O Portal deverá manter um histórico de todas as operações de XP, incluindo:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>Usuário que recebeu os pontos.</li>
+                <li>Atividade realizada.</li>
+                <li>Quantidade de XP.</li>
+                <li>Data e horário.</li>
+                <li>Situação da validação.</li>
+                <li>Motivo de eventual retirada de pontos.</li>
+              </ul>
+            </section>
+
+            <section class="bg-sand-50 border border-sand-200 rounded-3xl p-5 sm:p-7 space-y-2">
+              <h4 class="font-display text-base font-extrabold text-charcoal-900">10. Objetivo final</h4>
+              <p>O XP não deve premiar apenas quem clica mais, mas principalmente quem contribui de verdade.</p>
+              <p>Queremos incentivar a participação, valorizar as cidades, fortalecer a comunidade e reconhecer as pessoas que ajudam a movimentar o Vale do Jequitinhonha.</p>
+              <p class="font-display font-extrabold text-charcoal-900">PORTAL BR-367 — Tudo o que movimenta o Vale!</p>
+              <p class="font-bold text-terracotta-600">O Vale participa. O Vale conquista. O Vale faz história!</p>
+            </section>
+          </article>
         </div>
       </div>
     </section>
@@ -32713,6 +32869,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
       +'<p>Só quem tem cadastro ganha XP. Conta CEO/Equipe e quem marcou “Não quero ganhar XP” ficam fora do ranking. Curtir não dá XP.</p>'
       +'<ul class="space-y-1">'+linhas.map(function(l){return '<li class="flex justify-between gap-2"><span>'+esc(l[0])+'</span><strong class="text-terracotta-600">+'+l[1]+' XP</strong></li>';}).join("")+'</ul>'
       +'<p class="text-[11px] text-charcoal-800/75">O Portal não consegue ver grupo nem status do WhatsApp: a pessoa confirma em Minha Conta. Grupo repetido não conta. Mentira, spam ou fraude perde XP. Ficar 15 dias sem entrar perde 500 XP, e perde de novo a cada novo período de 15 dias sem entrar.</p>'
+      +'<p><button type="button" onclick="switchRankingsModuleTab(\'regulamento_xp\');document.getElementById(\'rankings-melhor-mes\').scrollIntoView({behavior:\'smooth\',block:\'start\'})" class="px-3 py-2 rounded-xl bg-terracotta-500 text-white font-bold">Ler o Regulamento do XP</button></p>'
       +'<p class="text-[11px] text-charcoal-800/75">Melhor do Mês: Comerciante, Empresa, Serviço, Pessoa Destaque, Cidade, Evento, Foto e Receita. Quem vence ganha figurinha no perfil, coleciona no álbum da cidade e, completando o álbum, vira Destaque do Portal.</p></div>';
   };
 
@@ -33054,6 +33211,38 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
       if (window.showToast) showToast("Pix ainda ligando. Use o link de cartão aqui embaixo ou tente de novo em instantes.", "error");
     }
   };
+})();
+</script>
+
+
+<script>
+/* REGULAMENTO-XP-21-12: terceira aba em Rankings, sem mexer no XP combinado */
+(function () {
+  function classeBotao(ativo, corAtiva) {
+    return "px-4 py-2.5 rounded-xl text-xs font-bold " + (ativo ? corAtiva + " text-white" : "bg-white/15 hover:bg-white/25 text-white transition");
+  }
+  window.switchRankingsModuleTab = function (tab) {
+    var paineis = {
+      rankings: document.getElementById("rm-panel-rankings"),
+      best_month: document.getElementById("rm-panel-bestmonth"),
+      regulamento_xp: document.getElementById("rm-panel-regulamento-xp")
+    };
+    var botoes = {
+      rankings: document.getElementById("rm-subtab-rankings-btn"),
+      best_month: document.getElementById("rm-subtab-bestmonth-btn"),
+      regulamento_xp: document.getElementById("rm-subtab-regulamento-xp-btn")
+    };
+    if (!paineis[tab]) tab = "rankings";
+    Object.keys(paineis).forEach(function (chave) {
+      if (paineis[chave]) paineis[chave].classList.toggle("hidden", chave !== tab);
+    });
+    if (botoes.rankings) botoes.rankings.className = classeBotao(tab === "rankings", "bg-terracotta-500");
+    if (botoes.best_month) botoes.best_month.className = classeBotao(tab === "best_month", "bg-ochre-600");
+    if (botoes.regulamento_xp) botoes.regulamento_xp.className = classeBotao(tab === "regulamento_xp", "bg-ochre-600");
+  };
+  if (window.location.hash === "#regulamento-xp") {
+    window.switchRankingsModuleTab("regulamento_xp");
+  }
 })();
 </script>
 
