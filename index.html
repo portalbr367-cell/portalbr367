@@ -6691,7 +6691,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <div>
             <label class="font-bold text-charcoal-800 block mb-1">Quem te indicou? (@ da pessoa, opcional)</label>
             <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="reg-referral-code" placeholder="Ex: @maria.loja" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" />
-            <p class="text-[11px] text-charcoal-800/70 mt-1">Se você entrou pelo link de alguém, já vem preenchido. Quem te indicou ganha 150 XP pelo seu cadastro.</p>
+            <p class="text-[11px] text-charcoal-800/70 mt-1">Se você entrou pelo link de alguém, já vem preenchido. Quem te indicou ganha 100 XP pelo seu cadastro.</p>
           </div>
 
           <label class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-sand-50 border border-sand-200 cursor-pointer">
@@ -8456,11 +8456,14 @@ const XP_LEVELS_DEFAULT = [
   { name: "Lenda do Vale", minXP: 1000000, color: "text-white bg-gradient-to-r from-terracotta-600 to-ochre-600 ring-2 ring-ochre-500" }
 ];
 const BEST_OF_MONTH_CATEGORIES = [
-  { key: "empresa_destaque", title: "Empresa destaque", eligibleRoles: ["loja_empresa", "loja_veiculos", "corretor_imobiliaria"], criteria: ["Perfil completo e ativo", "An\xFAncios leg\xEDtimos sem den\xFAncias procedentes", "Engajamento e avalia\xE7\xF5es reais"] },
-  { key: "profissional_destaque", title: "Profissional destaque", eligibleRoles: ["profissional_autonomo", "prestador_servicos"], criteria: ["Clareza dos servi\xE7os", "Avalia\xE7\xF5es v\xE1lidas recebidas", "Hist\xF3rico de servi\xE7os conclu\xEDdos"] },
-  { key: "vendedor_destaque", title: "Vendedor destaque", eligibleRoles: ["vendedor_pf"], criteria: ["Publica\xE7\xF5es leg\xEDtimas", "Negocia\xE7\xF5es conclu\xEDdas no portal", "Boa reputa\xE7\xE3o"] },
-  { key: "parceiro_destaque", title: "Parceiro destaque", eligibleRoles: ["parceiro"], criteria: ["Apoio a eventos, cultura, turismo ou esportes", "Participa\xE7\xE3o ativa na comunidade", "Transpar\xEAncia"] },
-  { key: "usuario_destaque", title: "Usu\xE1rio destaque", eligibleRoles: ["usuario_comum"], criteria: ["Coment\xE1rios construtivos", "Indica\xE7\xF5es v\xE1lidas de participantes ativos", "Engajamento leg\xEDtimo"] }
+  { key: "comerciante_mes", title: "Comerciante do Mês", criteria: ["Comércio ativo e bem avaliado", "Sem denúncia procedente", "Participação de verdade no Portal"] },
+  { key: "empresa_mes", title: "Empresa do Mês", criteria: ["Perfil completo e ativo", "Avaliações reais", "Sem denúncia procedente"] },
+  { key: "servico_mes", title: "Serviço do Mês", criteria: ["Serviço claro e bem avaliado", "Atendimento de verdade", "Sem denúncia procedente"] },
+  { key: "pessoa_destaque_mes", title: "Pessoa Destaque do Mês", criteria: ["Curte, comenta e participa de verdade", "Ajuda a comunidade", "Sem mentira, spam ou fraude"] },
+  { key: "cidade_mes", title: "Cidade do Mês", criteria: ["Cidade com mais participação de verdade", "Comércio, serviço e moradores ativos", "Conteúdo útil para a cidade"] },
+  { key: "evento_mes", title: "Evento do Mês", criteria: ["Evento aprovado e bem divulgado", "Informação certa de dia, hora e lugar", "Boa participação"] },
+  { key: "foto_mes", title: "Foto do Mês", criteria: ["Foto autorizada de lugar do Vale", "Sem foto de rosto na postagem", "Crédito de quem mandou"] },
+  { key: "receita_mes", title: "Receita do Mês", criteria: ["Receita enviada e aprovada", "Explicação simples", "Boa participação"] }
 ];
 const NOTIFICATION_16_EVENTS = [
   "Novo interessado",
@@ -8578,7 +8581,7 @@ const state = {
       legitimateUpdate: 15,
       validReview: 25,
       campaignJoin: 35,
-      activeReferral: 150
+      activeReferral: 100
     },
     xpLevels: JSON.parse(JSON.stringify(XP_LEVELS_DEFAULT))
   }
@@ -11943,8 +11946,8 @@ function computeLevelFromXP(xp) {
 function awardLegitimateXP(participant, points, reason, meta) {
   if (!participant || points <= 0 || participant.isCEO || participant.emLuto || participant.role === "ceo_equipe" || participant.naoQuerXp) return 0; /* SEM-XP-19-12 */
   if (!Array.isArray(participant.xpHistory)) participant.xpHistory = [];
-  const caps = { "Novo Story": 3, "Perfil completo": 1, "Compartilhou no status do WhatsApp": 1 }; /* STATUS-500XP-19-12 */
-  const cap = caps[reason] || (String(reason).startsWith("Indica\xE7\xE3o") ? 10 : 5); /* INDICACAO-150XP-17-12 */
+  const caps = { "Novo Story": 3, "Perfil completo": 1, "Compartilhou no status do WhatsApp": 1 }; /* STATUS-100XP-21-12 */
+  const cap = caps[reason] || (String(reason).startsWith("Indica\xE7\xE3o") ? 10 : 5); /* INDICACAO-100XP-21-12 */
   const today = /* @__PURE__ */ new Date();
   today.setHours(0, 0, 0, 0);
   if (meta && meta.refId && participant.xpHistory.some((h) => h.refId === meta.refId)) return 0;
@@ -12140,7 +12143,7 @@ window.adminResetParticipantPassword=async function(id){
   showToast("Conta recuperada: senha redefinida. Passe a senha temporária só pelo WhatsApp cadastrado.");
 };
 
-/* INDICACAO-150XP-17-12: compartilhar -> cadastro novo = +150 XP, máx. 10/dia */
+/* INDICACAO-100XP-21-12: compartilhar -> cadastro novo = +100 XP, máx. 10/dia */
 window.portalReferralUsername = function(p) {
   if (!p || p.isCEO || p.role === "ceo_equipe") return "";
   return window.portalNormalizeUsername(p.username || "");
@@ -12165,7 +12168,7 @@ window.portalShareReferral = async function() {
     throw new Error("sem share");
   } catch (e) {
     if (e && e.name === "AbortError") return;
-    try { await navigator.clipboard.writeText(text + "\n" + url); showToast("Link de indicação copiado! Quem se cadastrar por ele te dá 150 XP."); }
+    try { await navigator.clipboard.writeText(text + "\n" + url); showToast("Link de indicação copiado! Quem se cadastrar por ele te dá 100 XP."); }
     catch (_) { copyTextToClipboard(url, "Link de indicação"); }
   }
 };
@@ -12183,8 +12186,8 @@ window.portalReferralBoxHTML = function(p) {
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
   const premiadasHoje = (p.xpHistory || []).filter((h) => Number(h.timestamp) >= hoje.getTime() && String(h.reason || "").startsWith("Indicação")).length;
   return `<div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 space-y-2">
-    <p class="font-display font-extrabold text-sm text-charcoal-900">🎁 Indique e ganhe 150 XP</p>
-    <p class="text-[11px] text-charcoal-800/80">Compartilhe seu link: quando a pessoa entrar e <strong>se cadastrar</strong> por ele, você ganha <strong>150 XP</strong>. Máximo de <strong>10 indicações premiadas por dia</strong> (hoje: ${premiadasHoje}/10). Só compartilhar, sem cadastro, não dá XP.</p>
+    <p class="font-display font-extrabold text-sm text-charcoal-900">🎁 Indique e ganhe 100 XP</p>
+    <p class="text-[11px] text-charcoal-800/80">Compartilhe seu link: quando a pessoa entrar e <strong>se cadastrar</strong> por ele, você ganha <strong>100 XP</strong>. Máximo de <strong>10 indicações premiadas por dia</strong> (hoje: ${premiadasHoje}/10). Só compartilhar, sem cadastro, não dá XP.</p>
     <p class="text-[11px] break-all bg-white border border-amber-200 rounded-xl px-3 py-2 font-semibold text-charcoal-800">${escapeHTML(window.portalReferralLink(p))}</p>
     <div class="flex flex-wrap gap-2">
       <button type="button" onclick="portalShareReferral()" class="px-3.5 py-2 rounded-xl bg-terracotta-500 text-white text-xs font-extrabold">Compartilhar meu link</button>
@@ -12193,7 +12196,7 @@ window.portalReferralBoxHTML = function(p) {
   </div>`;
 };
 
-/* STATUS-500XP-19-12: 500 XP por compartilhar no status do WhatsApp,
+/* STATUS-100XP-21-12: 100 XP por compartilhar no status do WhatsApp,
    1 vez por dia. Sem comprovacao inventada: a pessoa confirma. */
 window.portalStatusXpHoje = function(p) {
   var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
@@ -12206,13 +12209,13 @@ window.portalStatusXpBoxHTML = function(p) {
   if (!p || p.isCEO || p.role === "ceo_equipe" || p.naoQuerXp || p.emLuto) return "";
   var feito = window.portalStatusXpHoje(p);
   return '<div class="bg-emerald-50 border border-emerald-300 rounded-2xl p-4 space-y-2">'
-    + '<p class="font-display font-extrabold text-sm text-charcoal-900">📲 Compartilhe no status e ganhe 500 XP</p>'
-    + '<p class="text-[11px] text-charcoal-800/80">Compartilhe um <strong>anúncio</strong>, um <strong>evento</strong> ou o <strong>Portal</strong> no <strong>status do WhatsApp</strong> e ganhe <strong>500 XP</strong>, <strong>uma vez por dia</strong>. O Portal não consegue comprovar o status: depois de postar, confirme no botão abaixo.</p>'
+    + '<p class="font-display font-extrabold text-sm text-charcoal-900">📲 Compartilhe no status e ganhe 100 XP</p>'
+    + '<p class="text-[11px] text-charcoal-800/80">Compartilhe um <strong>anúncio</strong>, um <strong>evento</strong> ou o <strong>Portal</strong> no <strong>status do WhatsApp</strong> e ganhe <strong>100 XP</strong>, <strong>uma vez por dia</strong>. O Portal não consegue comprovar o status: depois de postar, confirme no botão abaixo.</p>'
     + '<div class="flex flex-wrap gap-2">'
     + '<button type="button" onclick="portalShareForStatus()" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Compartilhar o Portal</button>'
     + '<button type="button" onclick="portalConfirmStatusShare()" ' + (feito ? 'disabled ' : '')
     + 'class="px-3.5 py-2 rounded-xl ' + (feito ? 'bg-sand-200 text-charcoal-800/60' : 'bg-white border border-emerald-600 text-emerald-700') + ' text-xs font-extrabold">'
-    + (feito ? '✅ 500 XP de hoje já ganhos' : 'Compartilhei no status') + '</button>'
+    + (feito ? '✅ 100 XP de hoje já ganhos' : 'Compartilhei no status') + '</button>'
     + '</div></div>';
 };
 window.portalShareForStatus = async function() {
@@ -12224,7 +12227,7 @@ window.portalShareForStatus = async function() {
   try {
     if (navigator.share) {
       await navigator.share({ title: "Portal BR-367", text: text, url: url });
-      showToast("Escolha o WhatsApp e poste no seu status. Depois confirme aqui pra ganhar 500 XP.");
+      showToast("Escolha o WhatsApp e poste no seu status. Depois confirme aqui pra ganhar 100 XP.");
       return;
     }
     throw new Error("sem share");
@@ -12241,17 +12244,17 @@ window.portalConfirmStatusShare = function() {
   if (!p) { openParticipantGate(); return; }
   if (p.isCEO || p.role === "ceo_equipe") { showToast("Conta CEO/Equipe não ganha XP.", "error"); return; }
   if (p.naoQuerXp) { showToast("Você marcou que não quer ganhar XP.", "error"); return; }
-  if (window.portalStatusXpHoje(p)) { showToast("Você já ganhou os 500 XP do status hoje. Amanhã tem de novo!"); return; }
+  if (window.portalStatusXpHoje(p)) { showToast("Você já ganhou os 100 XP do status hoje. Amanhã tem de novo!"); return; }
   if (!confirm("Você compartilhou um anúncio, um evento ou o Portal no seu status do WhatsApp?")) return;
-  var ganhos = awardLegitimateXP(p, 500, "Compartilhou no status do WhatsApp");
-  if (!ganhos) { showToast("Você já ganhou os 500 XP do status hoje. Amanhã tem de novo!"); return; }
+  var ganhos = awardLegitimateXP(p, 100, "Compartilhou no status do WhatsApp");
+  if (!ganhos) { showToast("Você já ganhou os 100 XP do status hoje. Amanhã tem de novo!"); return; }
   var reg = (state.participants || []).find(function(u) { return u.id === p.id; });
   if (reg && reg !== p) { reg.xp = p.xp; reg.xpHistory = p.xpHistory; }
   saveState();
   if (window.syncParticipantRecord) syncParticipantRecord(p);
   if (typeof renderPublicRankings === "function") renderPublicRankings();
   if (typeof openParticipantDashboard === "function") openParticipantDashboard("resumo");
-  showToast("Parabéns! +500 XP por compartilhar no status. 🎉");
+  showToast("Parabéns! +100 XP por compartilhar no status. 🎉");
 };
 window.portalApplyReferralFromUrl = function() {
   let ref = "";
@@ -12285,7 +12288,7 @@ window.portalAwardReferralForNewUser = async function(user, referralRaw) {
   user.referredById = ref.id;
   user.referredByUsername = window.portalNormalizeUsername(ref.username);
   const nome = ((user.firstName || "") + " " + (user.lastName || "")).trim() || ("@" + user.username);
-  const awarded = awardLegitimateXP(ref, 150, "Indicação: " + nome + " se cadastrou pelo seu link", { refId: "referral:" + user.id });
+  const awarded = awardLegitimateXP(ref, 100, "Indicação: " + nome + " se cadastrou pelo seu link", { refId: "referral:" + user.id });
   user.referralXpAwarded = awarded > 0;
   if (awarded > 0 && window.syncParticipantRecord) syncParticipantRecord(ref);
   return awarded;
@@ -12594,7 +12597,7 @@ window.switchParticipantTab = function(tab) {
               <div class="flex justify-between font-bold"><span>Progresso: ${lvl.nextLevel ? lvl.nextLevel.name : "M\xE1ximo"}</span><span>${lvl.progress}%</span></div>
               <div class="w-full h-2.5 bg-sand-200 rounded-full overflow-hidden"><div class="h-full bg-terracotta-500" style="width:${lvl.progress}%"></div></div>
               ${window.portalReferralBoxHTML ? window.portalReferralBoxHTML(p) : ""}
-              ${window.portalStatusXpBoxHTML ? window.portalStatusXpBoxHTML(p) : ""} <!-- STATUS-500XP-19-12 -->
+              ${window.portalStatusXpBoxHTML ? window.portalStatusXpBoxHTML(p) : ""} <!-- STATUS-100XP-21-12 --> ${window.portalXpAcoesBoxHTML ? window.portalXpAcoesBoxHTML(p) : ""} ${window.portalAlbumHTML ? window.portalAlbumHTML(p) : ""}
             </div>`;
   const myAds = state.ads.filter((a) => a.authorId === p.id);
   const cityLock = getCityLockStatus(p);
@@ -13013,7 +13016,7 @@ window.openPublicProfileModal = function(pid) {
             ${p.naoQuerXp ? '<span class="px-3 py-1 rounded-full font-bold bg-sand-100 text-charcoal-800">sem XP</span>' : `<span class="px-3 py-1 rounded-full font-bold ${lvl.color}">${escapeHTML(lvl.name)} (${window.portalFormatXP(p.xp)} XP)</span>`} <!-- SEM-XP-19-12 -->
             <span class="px-3 py-1 rounded-full bg-sand-100 font-bold"><i class="fa-solid fa-lock mr-1 text-terracotta-500"></i>Contato Protegido</span>
           </div>
-          ${window.portalXpScaleHTML(p)}
+          ${window.portalXpScaleHTML(p)} ${window.portalAlbumHTML ? window.portalAlbumHTML(p) : ""}
           <div class="pt-2"><strong>An\xFAncios ativos:</strong> ${userAds.length}</div>
         </div>
       `;
@@ -13693,7 +13696,7 @@ function renderPricingAndCommercialSection() { /* VALORES-XP-19-12 */
   ["pricing-annual-packs-box", "pricing-commercial-tiers-box"].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) el.innerHTML = id === "pricing-commercial-tiers-box"
-      ? '<div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 text-xs space-y-1"><strong>Guia de comércios</strong><p>É pago à parte e o valor ainda vai ser definido. Sem crédito por enquanto: nada se paga com crédito.</p></div>' : "";
+      ? '<div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 text-xs space-y-1"><strong>Guia de comércios</strong><p>Por enquanto fica sem valor definido. Daqui a 3 meses, o serviço pode passar a ser cobrado para ajudar a pagar a hospedagem do site, com aviso antes e valor divulgado pela administração. Sem crédito por enquanto.</p></div>' : "";
   });
   var cp = document.getElementById("credit-packages-public-grid");
   if (cp && !document.getElementById("portal-valores-explicados")) cp.innerHTML = "";
@@ -14622,7 +14625,7 @@ function renderXpHowItWorks() {
   const box = document.getElementById("xp-how-it-works");
   if (!box) return;
   const r = state.settings.xpRules || {};
-  const active = [["Completar o perfil", r.completeProfile], ["Publicar anúncio ou evento aprovado", r.approvedAd], ["Publicar um Story", 15], ["Atualização legítima de anúncio", r.legitimateUpdate], ["Indica\xE7\xE3o: pessoa se cadastrou pelo seu link", 150], ["Compartilhar no status do WhatsApp (1 vez por dia)", 500]]; /* STATUS-500XP-19-12 */
+  const active = [["Completar o perfil", r.completeProfile], ["Publicar anúncio ou evento aprovado", r.approvedAd], ["Publicar um Story", 15], ["Atualização legítima de anúncio", r.legitimateUpdate], ["Indica\xE7\xE3o: pessoa se cadastrou pelo seu link", 150], ["Compartilhar no status do WhatsApp (1 vez por dia)", 500]]; /* STATUS-100XP-21-12 */
   const planned = [["Confirmar o WhatsApp", r.confirmWhatsApp], ["Avalia\xE7\xE3o v\xE1lida", r.validReview], ["Participar de campanha", r.campaignJoin]];
   const levels = window.portalXpScale();
   box.innerHTML = `
@@ -14632,7 +14635,7 @@ function renderXpHowItWorks() {
             <div>
               <p class="font-bold mb-1">A\xE7\xF5es que j\xE1 pontuam hoje</p>
               <ul class="space-y-1">${active.map(([label, pts]) => `<li class="flex justify-between gap-2"><span>${escapeHTML(label)}</span><strong class="text-terracotta-600">+${Number(pts || 0)} XP</strong></li>`).join("")}</ul>
-              <p class="text-[11px] text-charcoal-800/70 mt-2">Vale para usuário comum, vendedor, profissional e empresa. Limite por dia contra repeti\xE7\xE3o: Story at\xE9 3 por dia, publicação at\xE9 5 por dia e indica\xE7\xE3o premiada at\xE9 10 cadastros por dia. Curtir, ver e compartilhar comum n\xE3o d\xE3o XP: a indica\xE7\xE3o só pontua quando a pessoa entra pelo seu link e se cadastra. Exce\xE7\xE3o: compartilhar um an\xFAncio, um evento ou o Portal no status do WhatsApp vale 500 XP, uma vez por dia por pessoa; o Portal n\xE3o consegue comprovar o status, ent\xE3o a pessoa confirma no bot\xE3o \u201CCompartilhei no status\u201D em Minha Conta. Conta CEO/Equipe e quem marcou \u201CN\xE3o quero ganhar XP\u201D n\xE3o ganham e ficam fora do ranking. /* STATUS-500XP-19-12 */</p>
+              <p class="text-[11px] text-charcoal-800/70 mt-2">Vale para usuário comum, vendedor, profissional e empresa. Limite por dia contra repeti\xE7\xE3o: Story at\xE9 3 por dia, publicação at\xE9 5 por dia e indica\xE7\xE3o premiada at\xE9 10 cadastros por dia. Curtir, ver e compartilhar comum n\xE3o d\xE3o XP: a indica\xE7\xE3o só pontua quando a pessoa entra pelo seu link e se cadastra. Exce\xE7\xE3o: compartilhar um an\xFAncio, um evento ou o Portal no status do WhatsApp vale 100 XP, uma vez por dia por pessoa; o Portal n\xE3o consegue comprovar o status, ent\xE3o a pessoa confirma no bot\xE3o \u201CCompartilhei no status\u201D em Minha Conta. Conta CEO/Equipe e quem marcou \u201CN\xE3o quero ganhar XP\u201D n\xE3o ganham e ficam fora do ranking. /* STATUS-100XP-21-12 */</p>
             </div>
             <div>
               <p class="font-bold mb-1">Em breve no Portal</p>
@@ -14657,7 +14660,7 @@ function xpStatementHTML(p) { /* CEO-SEM-XP-19-12 */
           ${hist.length ? hist.map((h) => `
             <div class="flex justify-between gap-2 text-[11px] border-b border-sand-200/70 pb-1.5">
               <span>${escapeHTML(h.reason)}<span class="block text-charcoal-800/60">${new Date(Number(h.timestamp)).toLocaleString("pt-BR")}</span></span>
-              <strong class="text-terracotta-600">+${window.portalFormatXP(h.points)} XP</strong>
+              <strong class="text-terracotta-600">${Number(h.points) >= 0 ? "+" : ""}${window.portalFormatXP(h.points)} XP</strong>
             </div>`).join("") : `<p class="text-[11px] text-charcoal-800/70">Nenhum XP registrado ainda. Complete o perfil, indique amigos ou publique um Story para come\xE7ar.</p>`}
         </div>`;
 }
@@ -14669,7 +14672,7 @@ function renderPricingCompareBox() {
     ["Evento — R$ 89,90", "Você paga R$ 89,90 por evento. Ele fica em análise esperando a administração aprovar. Se não for aceito, o valor volta (estorno)."],
     ["Táxi — R$ 59,90/mês", "Táxi, Uber e moto-táxi que levam pessoa: R$ 59,90 fixo por mês."],
     ["Socorro — R$ 45,90/mês", "Guincho, mecânico, borracheiro e chaveiro: R$ 45,90 fixo por mês."],
-    ["Guia de empresas", "Aparecer no guia de comércios é plano pago à parte. O valor será divulgado pela administração antes de qualquer contratação."]
+    ["Guia de empresas", "Guia de comércios por enquanto sem valor definido. Daqui a 3 meses, o serviço pode passar a ser cobrado para ajudar a pagar a hospedagem do site, com aviso antes e valor divulgado pela administração."]
   ];
   box.innerHTML = `
         <h3 class="font-display text-lg font-extrabold text-charcoal-900">O que é grátis e o que paga</h3>
@@ -14909,7 +14912,7 @@ window.rateTicket = function(id) {
 function visibleNotifications() {
   var _a;
   const pid = (_a = state.currentParticipant) == null ? void 0 : _a.id;
-  return (state.notifications || []).filter((n) => state.isAdmin || !n.targetUserId || pid && n.targetUserId === pid);
+  return (state.notifications || []).filter((n) => state.isAdmin || (n.targetUserId !== "admin" && (!n.targetUserId || pid && n.targetUserId === pid)));
 }
 window.openNotificationItem = function(id) {
   const n = state.notifications.find((x) => x.id === id);
@@ -24561,7 +24564,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     + '<p><strong>Táxi/Uber/moto-táxi: R$ 59,90 por mês.</strong></p>'
     + '<p><strong>Socorro de veículo: R$ 45,90 por mês</strong> (guincho, mecânico, borracheiro, chaveiro).</p>'
     + '<p><strong>Sem crédito por enquanto:</strong> nada aqui se paga com crédito.</p>'
-    + '<p>Guia de comércios é pago à parte e o valor ainda vai ser definido.</p></div>';
+    + '<p>Guia de comércios por enquanto sem valor definido; daqui a 3 meses o serviço pode ser cobrado para ajudar na hospedagem, com aviso antes.</p></div>';
   function por() {
     var g = document.getElementById("credit-packages-public-grid");
     if (g && !document.getElementById("portal-valores-explicados")) g.innerHTML = HTML;
@@ -24612,54 +24615,16 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
   window.portalPausaCafeTema = function (dia) {
     return TEMAS[((Number(dia) % 7) + 7) % 7];
   };
-  var FRASES = [
-    "Quem tem raiz no Vale nunca anda sozinho.",
-    "Comece a semana com café passado e coração leve.",
-    "Cada cidade do Vale guarda uma história esperando pra ser contada.",
-    "Receita de vó é abraço que se come.",
-    "Errar faz parte; tentar de novo é o que conta.",
-    "Sextou no Vale: risada boa também é remédio.",
-    "Memória boa é aquela que a gente conta pros outros."];
-  var HUMOR = [
-    "O café daqui é tão forte que acorda até o vizinho.",
-    "Segunda sem café é igual estrada sem placa: a gente se perde.",
-    "No Vale, visita boa é a que chega na hora do café.",
-    "Bolo de fubá some mais rápido que notícia boa.",
-    "Desafio de verdade é guardar biscoito de queijo pra depois.",
-    "Quem ri na sexta já começou o fim de semana.",
-    "Prosa boa não tem hora pra acabar, só café pra repor."];
-  var PERGUNTAS = [
-    "Pelo que você agradece hoje?",
-    "O que você quer conquistar nesta semana?",
-    "Qual lugar da sua cidade todo mundo devia conhecer?",
-    "Qual receita da sua vó você nunca esquece?",
-    "Qual foi a coisa mais difícil que você já aprendeu?",
-    "Qual é a lembrança mais engraçada da sua cidade?",
-    "Qual história antiga da sua família você guarda com carinho?"];
-  var ENQUETES = [
-    ["Café com leite ou café puro?", "Com leite", "Puro"],
-    ["Café cedo ou café da tarde?", "Cedo", "Da tarde"],
-    ["Biscoito de queijo ou broa?", "Biscoito de queijo", "Broa"],
-    ["Bolo de fubá com ou sem queijo?", "Com queijo", "Sem queijo"],
-    ["Desafio fácil ou difícil?", "Fácil", "Difícil"],
-    ["Prosa na calçada ou na cozinha?", "Na calçada", "Na cozinha"],
-    ["Foto antiga ou foto de hoje?", "Antiga", "De hoje"]];
-  var DESAFIOS = [
-    { q: "Quantas cidades o Portal BR-367 junta?", ops: ["10 cidades", "55 cidades", "100 cidades"], certa: 1 },
-    { q: "Qual é o nome da rodovia que dá nome ao Portal?", ops: ["BR-101", "BR-367", "BR-040"], certa: 1 },
-    { q: "Em que estado fica o Vale do Jequitinhonha?", ops: ["Bahia", "Minas Gerais", "Goiás"], certa: 1 },
-    { q: "O que vai na receita de broa de fubá?", ops: ["Fubá", "Arroz cru", "Feijão"], certa: 0 },
-    { q: "O desafio da Pausa para o Café vale o quê?", ops: ["Crédito", "Dinheiro", "XP"], certa: 2 },
-    { q: "Que horas é a Pausa para o Café?", ops: ["7h da manhã", "15h da tarde", "Meia-noite"], certa: 1 },
-    { q: "Quem pode mandar receita pra Pausa?", ops: ["Só a administração", "Morador, com aprovação", "Ninguém"], certa: 1 }];
-  var RECEITAS_TARDE = [
-    ["Bolo de fubá", "2 xícaras de fubá, 1 xícara de farinha de trigo, 1 e meia xícara de açúcar, 3 ovos, 1 xícara de leite, meia xícara de óleo e 1 colher de fermento. Bata tudo, ponha na forma untada e asse em forno médio até dourar."],
-    ["Broa de fubá", "2 xícaras de fubá, 1 xícara de farinha de trigo, 1 xícara de açúcar, 2 ovos, meia xícara de leite, 2 colheres de manteiga e 1 colher de fermento. Misture, faça bolinhas com a colher e asse até firmar."],
-    ["Biscoito de queijo", "3 xícaras de polvilho, 2 xícaras de queijo ralado, 2 ovos, meia xícara de leite morno e uma pitada de sal. Amasse, enrole os biscoitos e asse em forno quente até crescer."]];
-  var VERSICULOS = [
-    "“Este é o dia que o Senhor fez; regozijemo-nos e alegremo-nos nele.” (Salmo 118,24)",
-    "“O choro pode durar uma noite, mas a alegria vem pela manhã.” (Salmo 30,5)",
-    "“Sede fortes e corajosos; não temais.” (Josué 1,9)"];
+  /* CONTEUDO-DIARIO-30-21-12: banco de 30 dias, giro pelo dia do ano */
+  var FRASES = ["Quem tem raiz no Vale nunca anda sozinho.", "Comece o dia com café passado e coração leve.", "Cada cidade do Vale guarda uma história esperando pra ser contada.", "Receita de vó é abraço que se come.", "Errar faz parte; tentar de novo é o que conta.", "Risada boa também é remédio.", "Memória boa é aquela que a gente conta pros outros.", "Devagar também chega: estrada boa se faz passo a passo.", "Quem ajuda o vizinho colhe amizade.", "Casa simples com prosa boa vale ouro.", "O sol nasce pra todo o Vale, sem escolher cidade.", "Trabalho honesto merece ser visto.", "A feira da cidade é encontro, não só compra.", "Quem planta cuidado colhe respeito.", "Café na mesa e gente boa em volta: tá completo.", "Sonho grande começa em cidade pequena.", "A palavra dada vale mais que papel assinado.", "Quem conhece sua terra não se perde.", "Gratidão transforma pouco em muito.", "A estrada liga cidades; a amizade liga pessoas.", "Bolo no forno e esperança no peito.", "Quem escuta o mais velho aprende duas vezes.", "Dia difícil também passa, igual chuva de verão.", "Orgulho da nossa terra não se compra.", "Um passo hoje vale mais que plano pra amanhã.", "A comunidade forte é feita de gente que se ajuda.", "Quem cuida da água cuida do futuro.", "Prosa boa encurta qualquer distância.", "Fé e trabalho andam de mãos dadas no Vale.", "Amanhã o Vale acorda junto com você."];
+  var HUMOR = ["O café daqui é tão forte que acorda até o vizinho.", "Segunda sem café é igual estrada sem placa: a gente se perde.", "No Vale, visita boa é a que chega na hora do café.", "Bolo de fubá some mais rápido que notícia boa.", "Desafio de verdade é guardar biscoito de queijo pra depois.", "Quem ri na sexta já começou o fim de semana.", "Prosa boa não tem hora pra acabar, só café pra repor.", "Mineiro não diz tchau uma vez só: diz umas cinco.", "Se a broa acabou, a culpa é sempre de quem chegou por último.", "Café fraco aqui é considerado recado, não bebida.", "Quem fala 'já tô indo' ainda toma mais um café.", "Na casa da vó, 'come mais um pouquinho' não é pergunta.", "O queijo some da mesa e ninguém viu nada.", "Visita que não aceita café deixa a casa desconfiada.", "Chuva no telhado é o som mais bonito do interior.", "Quem mora no interior conhece o vizinho pelo barulho da moto.", "Panela de pressão apitando é música de almoço pronto.", "Saco de feira cheio e coração também.", "O galo canta cedo e a gente finge que já ia acordar.", "Café com broa resolve metade dos problemas; a outra metade espera.", "Quem guarda o último pedaço de bolo é estrategista.", "Na roça, 'logo ali' pode ser meia hora de caminhada.", "Domingo sem macarrão parece segunda disfarçado.", "A cadeira na calçada é o jornal da rua.", "Quem chega na hora do almoço já vira família.", "Biscoito de polvilho não dura uma prosa inteira.", "O cachorro da rua conhece todo mundo pelo nome do dono.", "Chinelo na porta é sinal de casa cheia.", "Se tem café passado, tem conversa garantida.", "Amanhã a gente ri de novo: humor também é colheita."];
+  var PERGUNTAS = ["Pelo que você agradece hoje?", "O que você quer conquistar nesta semana?", "Qual lugar da sua cidade todo mundo devia conhecer?", "Qual receita da sua vó você nunca esquece?", "Qual foi a coisa mais difícil que você já aprendeu?", "Qual é a lembrança mais engraçada da sua cidade?", "Qual história antiga da sua família você guarda com carinho?", "Quem é uma pessoa boa da sua cidade que merece homenagem?", "Qual comida tem gosto de infância pra você?", "O que você mais gosta na sua cidade?", "Qual festa da sua cidade você não perde?", "Que conselho você daria pra quem tá começando a trabalhar?", "Qual lugar da sua infância você queria rever?", "O que faz um vizinho ser bom vizinho?", "Qual música lembra a sua terra?", "Se pudesse melhorar uma coisa na cidade, o que seria?", "Qual artesão ou artista da sua cidade você admira?", "Que cheiro lembra a casa da sua mãe ou da vó?", "Qual foi a melhor notícia que você já recebeu?", "Quem te ensinou a cozinhar?", "Qual rio, serra ou estrada marca a sua cidade?", "O que você faz pra descansar de verdade?", "Qual palavra do nosso jeito de falar você mais gosta?", "Que sonho você ainda quer realizar?", "Qual comércio da cidade atende com mais carinho?", "O que você diria pra quem pensa em sair do Vale?", "Qual brincadeira de criança você lembra?", "Quem merece um obrigado seu hoje?", "Qual foto antiga da família você guarda?", "O que o Portal pode fazer pela sua cidade?"];
+  var ENQUETES = [["Café com leite ou café puro?", "Com leite", "Puro"], ["Café cedo ou café da tarde?", "Cedo", "Da tarde"], ["Biscoito de queijo ou broa?", "Biscoito de queijo", "Broa"], ["Bolo de fubá com ou sem queijo?", "Com queijo", "Sem queijo"], ["Desafio fácil ou difícil?", "Fácil", "Difícil"], ["Prosa na calçada ou na cozinha?", "Na calçada", "Na cozinha"], ["Foto antiga ou foto de hoje?", "Antiga", "De hoje"], ["Queijo com goiabada ou queijo puro?", "Com goiabada", "Puro"], ["Feira de manhã ou de tarde?", "Manhã", "Tarde"], ["Chuva boa pra dormir ou sol bom pra trabalhar?", "Chuva", "Sol"], ["Macarrão de domingo ou frango com quiabo?", "Macarrão", "Frango com quiabo"], ["Rede na varanda ou cadeira na calçada?", "Rede", "Cadeira"], ["Café coado no pano ou na cafeteira?", "No pano", "Cafeteira"], ["Broa de fubá ou bolo de cenoura?", "Broa", "Bolo de cenoura"], ["Música antiga ou música nova?", "Antiga", "Nova"], ["Pé na terra ou chinelo no pé?", "Pé na terra", "Chinelo"], ["Doce de leite ou rapadura?", "Doce de leite", "Rapadura"], ["Acordar cedo ou dormir até tarde?", "Cedo", "Tarde"], ["Festa na praça ou festa em casa?", "Na praça", "Em casa"], ["Pão de queijo quentinho ou biscoito de polvilho?", "Pão de queijo", "Biscoito"], ["Rio ou cachoeira?", "Rio", "Cachoeira"], ["História de vó ou causo de estrada?", "História de vó", "Causo"], ["Arroz com pequi ou arroz com feijão?", "Com pequi", "Com feijão"], ["Janela aberta ou ventilador ligado?", "Janela", "Ventilador"], ["Trabalhar na roça ou na cidade?", "Roça", "Cidade"], ["Bolo com café ou bolo com leite?", "Com café", "Com leite"], ["Sino da igreja ou galo cantando?", "Sino", "Galo"], ["Mercado municipal ou feira livre?", "Mercado", "Feira"], ["Foto da cidade ou foto da família?", "Cidade", "Família"], ["Quiz fácil todo dia ou desafio difícil uma vez?", "Quiz fácil", "Desafio"]];
+  var DESAFIOS = [{"q": "Quantas cidades o Portal BR-367 junta?", "ops": ["10 cidades", "55 cidades", "100 cidades"], "certa": 1}, {"q": "Qual é o nome da rodovia que dá nome ao Portal?", "ops": ["BR-101", "BR-367", "BR-040"], "certa": 1}, {"q": "Em que estado fica o Vale do Jequitinhonha?", "ops": ["Bahia", "Minas Gerais", "Goiás"], "certa": 1}, {"q": "O que vai na receita de broa de fubá?", "ops": ["Fubá", "Arroz cru", "Feijão"], "certa": 0}, {"q": "O desafio da Pausa para o Café vale o quê?", "ops": ["Crédito", "Dinheiro", "XP"], "certa": 2}, {"q": "Que horas é a Pausa para o Café?", "ops": ["7h da manhã", "15h da tarde", "Meia-noite"], "certa": 1}, {"q": "Quem pode mandar receita pra Pausa?", "ops": ["Só a administração", "Morador, com aprovação", "Ninguém"], "certa": 1}, {"q": "Qual rio dá nome ao nosso Vale?", "ops": ["Rio Jequitinhonha", "Rio São Francisco", "Rio Doce"], "certa": 0}, {"q": "O rio Jequitinhonha nasce em qual serra?", "ops": ["Serra do Espinhaço", "Serra da Mantiqueira", "Serra do Mar"], "certa": 0}, {"q": "O rio Jequitinhonha deságua no mar em qual cidade da Bahia?", "ops": ["Salvador", "Belmonte", "Porto Seguro"], "certa": 1}, {"q": "Falta de água: qual número da Copasa?", "ops": ["115", "116", "190"], "certa": 0}, {"q": "Falta de luz: qual número da Cemig?", "ops": ["115", "116", "193"], "certa": 1}, {"q": "Anúncio de produto no Portal vale quantos dias?", "ops": ["7 dias", "30 dias", "90 dias"], "certa": 1}, {"q": "Evento no Portal custa quanto por evento?", "ops": ["R$ 89,90", "R$ 10,00", "Nada, sempre"], "certa": 0}, {"q": "Táxi e moto-táxi no Portal: quanto por mês?", "ops": ["R$ 59,90", "R$ 5,90", "R$ 599,00"], "certa": 0}, {"q": "Socorro de veículo (guincho, mecânico) custa quanto por mês?", "ops": ["R$ 45,90", "R$ 4,59", "R$ 459,00"], "certa": 0}, {"q": "Compartilhar no status do WhatsApp ganha quanto XP?", "ops": ["10 XP", "100 XP", "1.000 XP"], "certa": 1}, {"q": "Ficar 15 dias sem entrar no Portal perde quanto XP?", "ops": ["Nada", "50 XP", "500 XP"], "certa": 2}, {"q": "A Festa do Rosário dos Homens Pretos é de qual cidade?", "ops": ["Chapada do Norte", "Turmalina", "Serro"], "certa": 0}, {"q": "Minas Novas nasceu ligada à descoberta de quê, em 1727?", "ops": ["Ouro", "Petróleo", "Café"], "certa": 0}, {"q": "Turmalina já se chamou como?", "ops": ["Arraial da Piedade", "Arraial do Tijuco", "Vila do Fanado"], "certa": 0}, {"q": "O nome Turmalina veio de quê?", "ops": ["De um rio", "Das pedras turmalina achadas na região", "De um fazendeiro"], "certa": 1}, {"q": "Pão de queijo é feito com qual farinha?", "ops": ["Farinha de trigo", "Polvilho", "Fubá"], "certa": 1}, {"q": "Quem ganha XP no Portal?", "ops": ["Visitante sem cadastro", "Quem tem cadastro", "Só a equipe"], "certa": 1}, {"q": "Curtir publicação ganha XP?", "ops": ["Ganha muito", "Não ganha", "Ganha o dobro"], "certa": 1}, {"q": "O lançamento oficial do Portal é em que dia?", "ops": ["05/01/2027", "25/12/2026", "01/05/2027"], "certa": 0}, {"q": "Foto de rosto pode postar no Portal?", "ops": ["Pode sempre", "Só no perfil; postagem é produto", "Pode com filtro"], "certa": 1}, {"q": "Aviso de morador aparece direto ou passa por análise?", "ops": ["Direto", "Passa pela análise da administração", "Nunca aparece"], "certa": 1}, {"q": "Oferta do dia dura quanto tempo?", "ops": ["24 horas ou até acabar o estoque", "30 dias", "1 ano"], "certa": 0}, {"q": "Qual é o slogan do Portal?", "ops": ["Tudo o que movimenta o Vale!", "Notícia ruim todo dia", "Só Turmalina importa"], "certa": 0}];
+  var RECEITAS_TARDE = [["Bolo de fubá", "2 xícaras de fubá, 1 xícara de farinha de trigo, 1 e meia xícara de açúcar, 3 ovos, 1 xícara de leite, meia xícara de óleo e 1 colher de fermento. Bata tudo, ponha na forma untada e asse em forno médio até dourar."], ["Broa de fubá", "2 xícaras de fubá, 1 xícara de farinha de trigo, 1 xícara de açúcar, 2 ovos, meia xícara de leite, 2 colheres de manteiga e 1 colher de fermento. Misture, faça bolinhas com a colher e asse até firmar."], ["Biscoito de queijo", "3 xícaras de polvilho, 2 xícaras de queijo ralado, 2 ovos, meia xícara de leite morno e uma pitada de sal. Amasse, enrole os biscoitos e asse em forno quente até crescer."], ["Pão de queijo", "500 g de polvilho azedo, 1 xícara de leite, meia xícara de óleo, 2 ovos, 2 xícaras de queijo ralado e sal a gosto. Ferva leite com óleo, escalde o polvilho, junte ovos e queijo, enrole e asse até dourar."], ["Bolo de cenoura", "3 cenouras médias, 4 ovos, 1 xícara de óleo, 2 xícaras de açúcar, 2 e meia xícaras de farinha e 1 colher de fermento. Bata cenoura, ovos e óleo; misture o resto e asse em forno médio."], ["Café passado no pano", "Água fervendo, café moído no coador de pano e paciência: despeje a água aos poucos, em círculo, sem mexer. Café bom é o que perfuma a casa inteira."], ["Doce de leite caseiro", "1 litro de leite e 2 xícaras de açúcar. Cozinhe mexendo sempre, em fogo baixo, até engrossar e ficar marrom clarinho. Demora, mas vale."], ["Biscoito de polvilho", "500 g de polvilho azedo, meia xícara de óleo, 1 xícara de água fervendo, 1 ovo e sal. Escalde o polvilho, amasse, faça palitinhos e asse até ficar crocante."], ["Bolo de milho", "2 xícaras de milho verde, 3 ovos, 1 xícara de leite, 1 xícara de açúcar, meia xícara de óleo e 1 colher de fermento. Bata tudo e asse até firmar."], ["Rosquinha de nata", "2 xícaras de nata, 2 xícaras de açúcar, 4 ovos, farinha até dar ponto de enrolar e 1 colher de fermento. Enrole rosquinhas e asse até dourar de leve."]];
+  var VERSICULOS = ["“Este é o dia que o Senhor fez; regozijemo-nos e alegremo-nos nele.” (Salmo 118,24)", "“O choro pode durar uma noite, mas a alegria vem pela manhã.” (Salmo 30,5)", "“Sede fortes e corajosos; não temais.” (Josué 1,9)", "“O Senhor é o meu pastor; nada me faltará.” (Salmo 23,1)", "“Tudo posso naquele que me fortalece.” (Filipenses 4,13)", "“Alegrai-vos na esperança, sede pacientes na tribulação.” (Romanos 12,12)", "“O amor é paciente, o amor é bondoso.” (1 Coríntios 13,4)"];
+  var CURIOSIDADES_CONFIRMADAS = [["O rio Jequitinhonha nasce na Serra do Espinhaço, no município de Serro, e deságua no mar em Belmonte, na Bahia.", "Fonte: Arsae-MG / IBGE"], ["A Festa de Nossa Senhora do Rosário dos Homens Pretos, de Chapada do Norte, é patrimônio cultural imaterial de Minas Gerais desde 2013 e acontece no segundo domingo de outubro.", "Fonte: Iepha-MG"], ["Minas Novas começou por volta de 1727, com a descoberta de ouro perto do rio Fanado; virou cidade com o nome Minas Novas em 1840.", "Fonte: IBGE"], ["Turmalina já se chamou Arraial de Nossa Senhora da Piedade; o nome Turmalina veio das pedras achadas na região, em 1923.", "Fonte: Prefeitura de Turmalina / IBGE"], ["O Portal BR-367 junta 55 cidades do Vale do Jequitinhonha, incluindo Turmalina.", "Portal BR-367"], ["Faltou água? Copasa é 115. Faltou luz? Cemig é 116.", "Utilidade pública"], ["O lançamento oficial do Portal BR-367 é dia 05/01/2027.", "Portal BR-367"], ["Anúncio de produto, vaga de emprego e story no Portal valem 30 dias, com renovação.", "Portal BR-367"], ["No Portal, aviso de morador só aparece depois da análise da administração — nada de boato.", "Portal BR-367"], ["Foto no Portal só entra com licença livre, autorização ou envio de morador aprovado.", "Portal BR-367"], ["O desafio da Pausa para o Café e o Quiz do Vale valem XP, uma vez por dia.", "Portal BR-367"], ["Compartilhar o Portal no status do WhatsApp ganha 100 XP, uma vez por dia, pra quem tem cadastro.", "Portal BR-367"]];
+  window.portalCuriosidadeConfirmadaDia = function () { var c = CURIOSIDADES_CONFIRMADAS[diaDoAno() % CURIOSIDADES_CONFIRMADAS.length]; return c[0] + " (" + c[1] + ")"; };
   function gira(lista) { return lista[diaDoAno() % lista.length]; }
   function aprovados(tipo) {
     return (state.ads || []).filter(function (a) {
@@ -24727,7 +24692,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     if (!corpo) return;
     var dia = diaSimulado == null ? diaSemanaSP() : diaSimulado;
     var p = state.currentParticipant;
-    var enquete = ENQUETES[dia], desafio = DESAFIOS[dia];
+    var idx30 = diaDoAno() % 30; var enquete = ENQUETES[idx30], desafio = DESAFIOS[idx30];
     var meuVoto = p && p.cafeVotos ? p.cafeVotos[hojeSP()] : null;
     var votos = [0, 0];
     (state.participants || []).forEach(function (u) {
@@ -24741,13 +24706,13 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     var historias = aprovados("historia").filter(cidadeOk);
     var html = '<p class="text-xs sm:text-sm text-charcoal-800/85">Seu cafezinho da tarde tem encontro marcado com o Vale: todo dia às <strong>15h</strong>, uma pausa, uma curiosidade, uma brincadeira e um pouquinho de prosa.</p>'
       + cartao("☕ Hoje: " + esc(TEMAS[dia]),
-          texto("Frase do dia: " + FRASES[dia]) + texto("Humor do Vale: " + HUMOR[dia]))
+          texto("Frase do dia: " + FRASES[idx30]) + texto("Humor do Vale: " + HUMOR[idx30]))
       + cartao("🤔 Você sabia?",
           curiosidades.length
             ? curiosidades.slice(0, 3).map(function (a) {
                 return texto(a.description) + '<p class="text-[11px] text-charcoal-800/60">Curiosidade de ' + esc(a.city) + ", mandada por " + esc(a.pausaCafe.nome || a.authorName) + " e aprovada.</p>";
               }).join("")
-            : texto("Ainda sem curiosidade aprovada da sua cidade. Curiosidade aqui só entra com fato confirmado e aprovação — nada inventado. Mande a sua aqui embaixo."))
+            : texto(window.portalCuriosidadeConfirmadaDia()) + texto("Curiosidade confirmada do Vale. A da sua cidade entra com fato confirmado e aprovação — nada inventado. Mande a sua aqui embaixo."))
       + cartao("🍰 Receita da tarde — " + esc(receita[0]),
           texto(receita[1])
           + (receitasMorador.length ? receitasMorador.slice(0, 3).map(function (a) {
@@ -24755,7 +24720,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
             }).join("") : "")
           + '<a href="#receita-versiculo" onclick="portalFecharPausaCafe()" class="inline-block text-xs font-extrabold text-terracotta-700 underline">Ver a Receita do dia do Portal</a>')
       + cartao("💬 Pergunta do dia",
-          texto(PERGUNTAS[dia])
+          texto(PERGUNTAS[idx30])
           + '<textarea id="pausa-cafe-resposta" rows="2" maxlength="300" placeholder="Escreva sua resposta" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl text-xs"></textarea>'
           + botao("Responder", "portalResponderPausaCafe()")
           + '<div id="pausa-cafe-respostas">' + respostasHTML() + "</div>")
@@ -25191,7 +25156,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     { q: "Quantas cidades o Portal junta?", ops: ["55", "20", "200"], certa: 0 },
     { q: "Que horas é a Pausa para o Café?", ops: ["9h", "15h", "20h"], certa: 1 },
     { q: "Anúncio de produto no Portal é...", ops: ["Pago por dia", "Grátis por 30 dias", "Só com crédito"], certa: 1 },
-    { q: "O Quiz do Vale vale o quê?", ops: ["Crédito", "XP", "Dinheiro"], certa: 1 }];
+    { q: "O Quiz do Vale vale o quê?", ops: ["Crédito", "XP", "Dinheiro"], certa: 1 },{"q":"O rio Jequitinhonha nasce em qual município?","ops":["Serro", "Turmalina", "Almenara"],"certa":0},{"q":"A Festa do Rosário dos Homens Pretos acontece em que mês?","ops":["Junho", "Outubro", "Dezembro"],"certa":1},{"q":"Minas Novas virou cidade em que ano?","ops":["1727", "1840", "1949"],"certa":1},{"q":"Turmalina virou município em que ano?","ops":["1840", "1923", "1949"],"certa":2},{"q":"Falta de água, liga pra quem?","ops":["Copasa 115", "Cemig 116", "190"],"certa":0},{"q":"Falta de luz, liga pra quem?","ops":["Copasa 115", "Cemig 116", "193"],"certa":1},{"q":"Compartilhar em grupo do WhatsApp ganha quanto XP por grupo?","ops":["5 XP", "50 XP", "500 XP"],"certa":1},{"q":"Cadastro de pessoa indicada ganha quanto XP?","ops":["10 XP", "100 XP", "1.000 XP"],"certa":1},{"q":"Brincadeira e quiz ganham quanto XP?","ops":["15 XP", "150 XP", "Nada"],"certa":0},{"q":"Mensagem pra anunciante ganha quanto XP?","ops":["5 XP", "50 XP", "500 XP"],"certa":0},{"q":"Compra confirmada ganha quanto XP?","ops":["2 XP", "20 XP", "200 XP"],"certa":1},{"q":"Quem fica fora do ranking de XP?","ops":["Quem tem cadastro", "A equipe do Portal (CEO)", "Empresa cadastrada"],"certa":1},{"q":"Oferta relâmpago vale quantos dias?","ops":["1 dia", "5 dias", "30 dias"],"certa":1},{"q":"O sino do Portal avisa onde?","ops":["No WhatsApp automático", "Na tela do celular", "Por carta"],"certa":1}];
   function quizDoDia() {
     var p = hojeSP().split("-").map(Number);
     var dia = Math.floor((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(p[0], 0, 0)) / 864e5);
@@ -25277,6 +25242,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     } catch (e) { return false; }
   }
   /* ---------- Programacao do dia ---------- */
+  function diaDoAnoProg() { var p = hojeSP().split("-").map(Number); return Math.floor((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(p[0], 0, 0)) / 864e5); }
   var QUADROS = [
     [7, "🌅 Bom dia, Vale!", "bomdia"],
     [9, "💼 Oportunidade do dia", "oportunidade"],
@@ -25293,7 +25259,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     var cidade = state.selectedCity;
     if (chave === "bomdia") {
       var o = recentes(ofertas()).length, v = recentes(vagas()).length;
-      return texto("Bom dia, " + cidade + "! Hoje tem " + o + (o === 1 ? " oferta nova" : " ofertas novas")
+      return texto(["Bom dia, Vale! Café passado e coração leve pra começar.", "Bom dia! Que hoje sua cidade tenha boa notícia e bom trabalho.", "Bom dia, Vale! Quem acorda cedo ajuda o dia a render.", "Bom dia! Veja as vagas e ofertas novas da sua cidade.", "Bom dia! O Vale inteiro acorda junto no Portal.", "Bom dia! Que o trabalho de hoje seja abençoado.", "Bom dia, Vale! Comece o dia valorizando quem é daqui."][diaDoAnoProg() % 7] + " Em " + cidade + " hoje tem " + o + (o === 1 ? " oferta nova" : " ofertas novas")
         + " e " + v + (v === 1 ? " vaga nova" : " vagas novas") + " na sua cidade. "
         + "A cidade acorda com o que é de verdade, sem inventar nada.");
     }
@@ -25305,7 +25271,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
         "Ainda sem lugar de almoço cadastrado em " + cidade + ". Quando restaurante ou marmita cadastrar, aparece aqui.");
     if (chave === "curiosidade")
       return listaItens(curiosidades(),
-        "Ainda sem curiosidade aprovada da sua cidade. Só entra fato confirmado e aprovado, nada inventado.");
+        (window.portalCuriosidadeConfirmadaDia ? window.portalCuriosidadeConfirmadaDia() + " " : "") + "Curiosidade da sua cidade entra com fato confirmado e aprovado, nada inventado.");
     if (chave === "cafe")
       return texto("Seu cafezinho da tarde tem encontro marcado com o Vale.")
         + botao("Abrir a Pausa para o Café", "portalFecharProgramacao();portalAbrirPausaCafe()");
@@ -25313,7 +25279,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
       return listaItens(recentes(ofertas().concat(vagas())),
         "Nada novo no giro de " + cidade + " agora. Volte mais tarde: vaga e oferta nova aparecem aqui.");
     if (chave === "quiz") return quizHTML();
-    return texto("Boa noite, " + cidade + ". Descanse bem: amanhã o Vale acorda junto com você no Portal.");
+    return texto(["Boa noite! Descanse bem: amanhã o Vale acorda junto com você no Portal.", "Boa noite, Vale! Que o descanso de hoje vire força pra amanhã.", "Boa noite! Casa quieta, coração tranquilo e café esperando de manhã.", "Boa noite! Obrigado por movimentar o Vale com a gente hoje.", "Boa noite! Durma bem: amanhã tem Pausa para o Café às 15h.", "Boa noite, Vale! Que a noite seja leve pra você e sua família.", "Boa noite! Amanhã a gente se encontra aqui de novo."][diaDoAnoProg() % 7]);
   }
   function programacaoHTML() {
     var hora = new Date().getHours();
@@ -31779,5 +31745,305 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   setTimeout(montar, 1200);
 })();
 </script>
-</body>
+
+<!-- XP-MELHOR-MES-21-12: regras da Adellia -->
+<style id="xp-melhor-mes-21-12-css">
+  .portal-album-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+  @media(min-width:640px){.portal-album-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .portal-figurinha{border:2px dashed #C5A45B;border-radius:1rem;padding:.65rem;text-align:center;background:#F5EFE6;color:#172B45}
+  .portal-figurinha.tem{border-style:solid;background:#526B50;color:#F5EFE6}
+</style>
+<script id="xp-melhor-mes-21-12-js">
+(function(){
+  "use strict";
+  var CATS=[
+    ["comerciante_mes","Comerciante do Mês","🏪"],["empresa_mes","Empresa do Mês","🏢"],
+    ["servico_mes","Serviço do Mês","🛠️"],["pessoa_destaque_mes","Pessoa Destaque do Mês","⭐"],
+    ["cidade_mes","Cidade do Mês","📍"],["evento_mes","Evento do Mês","🎉"],
+    ["foto_mes","Foto do Mês","📷"],["receita_mes","Receita do Mês","🍲"]];
+  window.PORTAL_MELHOR_MES_CATEGORIAS=CATS.map(function(c){return{key:c[0],title:c[1],icon:c[2]};});
+  window.PORTAL_XP_REGRAS_21_12={mensagem:5,compra:20,grupo:50,grupoPorDia:5,status:100,statusPorDia:1,cadastroIndicado:100,brincadeira:15,avaliar:25,ajudar:15,publicar:40,inatividadeDias:15,inatividadePerde:500};
+  function esc(v){return typeof escapeHTML==="function"?escapeHTML(v):String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function hoje(){var d=new Date();d.setHours(0,0,0,0);return d.getTime();}
+  function diaChave(ts){var d=new Date(ts||Date.now());return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  function elegivel(p){return !!p&&!p.isCEO&&p.role!=="ceo_equipe"&&!p.naoQuerXp&&!p.emLuto&&!p.deactivated&&p.status!=="desativado";}
+  function nome(p){return ((p&&(p.commercialName||(((p.firstName||"")+" "+(p.lastName||"")).trim()||("@"+(p.username||"")))))||"Participante");}
+  function historicoHoje(p,prefixo){return (p&&p.xpHistory||[]).filter(function(h){return Number(h.timestamp)>=hoje()&&String(h.reason||"").indexOf(prefixo)===0;}).length;}
+  function salvar(p){try{if(typeof saveState==="function")saveState();}catch(e){}try{if(p&&window.syncParticipantRecord)syncParticipantRecord(p);}catch(e){}}
+  function avisarAdmin(titulo,detalhe,ref){
+    try{
+      if(typeof state==="undefined"||!Array.isArray(state.notifications))return;
+      if(ref&&state.notifications.some(function(n){return n.adminRef===ref;}))return;
+      var n={id:"admin-"+Date.now()+"-"+Math.floor(Math.random()*99999),eventType:"Aviso para administração",title:titulo,detail:detalhe,targetUserId:"admin",adminRef:ref||"",link:{sectionId:"rankings-melhor-mes"},read:false,createdAt:Date.now(),updatedAt:Date.now()};
+      state.notifications.unshift(n);salvar(null);
+      if(window.syncPortalItem)syncPortalItem("notificacao",n);
+      if(window.updateNotificationBadge)updateNotificationBadge();
+    }catch(e){}
+  }
+  window.portalAdminNotice21=avisarAdmin;
+  function tirarXp(p,pontos,motivo,ref){
+    if(!elegivel(p)||pontos<=0)return 0;
+    if(!Array.isArray(p.xpHistory))p.xpHistory=[];
+    if(ref&&p.xpHistory.some(function(h){return h.refId===ref;}))return 0;
+    var tirar=Math.min(Number(p.xp||0),Number(pontos));
+    p.xp=Math.max(0,Number(p.xp||0)-tirar);
+    p.xpHistory.unshift({points:-tirar,reason:motivo,timestamp:Date.now(),refId:ref||""});
+    try{if(typeof pushNotification==="function")pushNotification("XP retirado","-"+tirar+" XP",motivo,p.id,{sectionId:"rankings-melhor-mes"});}catch(e){}
+    salvar(p);return tirar;
+  }
+  window.portalDeductXp21=tirarXp;
+  function ganhar(p,pontos,motivo,ref){
+    if(!elegivel(p))return 0;
+    var g=0;
+    if(typeof awardLegitimateXP==="function")g=awardLegitimateXP(p,pontos,motivo,ref?{refId:ref}:undefined);
+    if(g)salvar(p);
+    return g;
+  }
+  window.portalAwardXp21=ganhar;
+
+  /* Album de figurinhas por cidade */
+  function figurinhas(p){return Array.isArray(p&&p.portalStickers)?p.portalStickers:[];}
+  function albumCompleto(p){
+    var porCidade={};
+    figurinhas(p).forEach(function(f){if(!porCidade[f.city])porCidade[f.city]={};porCidade[f.city][f.category]=true;});
+    return Object.keys(porCidade).filter(function(cidade){return CATS.every(function(c){return porCidade[cidade][c[0]];});});
+  }
+  window.portalAlbumCompleto21=albumCompleto;
+  window.portalAlbumHTML=function(p){
+    if(!p||p.isCEO||p.role==="ceo_equipe")return "";
+    var cidade=p.originCity||p.city||state.selectedCity||"Turmalina-MG";
+    var minhas=figurinhas(p).filter(function(f){return f.city===cidade;});
+    var completas=albumCompleto(p);
+    return '<div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 space-y-3">'
+      +'<p class="font-display font-extrabold text-sm text-charcoal-900">🏅 Meu álbum de figurinhas — '+esc(cidade)+'</p>'
+      +'<p class="text-[11px] text-charcoal-800/80">Quem vence no Melhor do Mês ganha a figurinha da categoria no perfil e vai colecionando. Completou as 8 figurinhas da cidade, vira Destaque do Portal.</p>'
+      +(completas.length?'<p class="text-xs font-extrabold text-emerald-700">⭐ Destaque do Portal — álbum completo de '+esc(completas.join(", "))+'</p>':"")
+      +'<div class="portal-album-grid">'+CATS.map(function(c){
+          var tem=minhas.find(function(f){return f.category===c[0];});
+          return '<div class="portal-figurinha'+(tem?" tem":"")+'"><span class="block text-2xl">'+c[2]+'</span><strong class="block text-[11px]">'+esc(c[1])+'</strong><span class="block text-[10px]">'+(tem?esc(tem.month||"conquistada"):"ainda falta")+'</span></div>';
+        }).join("")+'</div></div>';
+  };
+
+  /* Acoes de XP em Minha Conta */
+  window.portalXpAcoesBoxHTML=function(p){
+    if(!elegivel(p))return "";
+    var grupos=historicoHoje(p,"Compartilhou em grupo");
+    return '<div class="bg-emerald-50 border border-emerald-300 rounded-2xl p-4 space-y-3">'
+      +'<p class="font-display font-extrabold text-sm text-charcoal-900">⭐ Ganhar XP participando</p>'
+      +'<p class="text-[11px] text-charcoal-800/80">Só quem tem cadastro ganha XP. Mensagem 5 XP, compra 20 XP, grupo 50 XP, status 100 XP, cadastro indicado 100 XP e brincadeira 15 XP. Publicar, avaliar e ajudar também contam. Mentira, spam ou fraude perde XP.</p>'
+      +'<div class="space-y-2"><label class="text-[11px] font-bold block" for="xp-grupo-nome">Compartilhou em grupo do WhatsApp? Escreva o nome do grupo. Vale 50 XP, até 5 grupos por dia, sem repetir grupo. Hoje: '+grupos+'/5.</label>'
+      +'<div class="flex flex-wrap gap-2"><input id="xp-grupo-nome" autocomplete="off" maxlength="80" placeholder="Nome do grupo" class="flex-1 min-w-48 px-3 py-2.5 bg-white border border-emerald-300 rounded-xl text-xs" />'
+      +'<button type="button" onclick="portalConfirmGroupShare21()" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Compartilhei no grupo</button></div>'
+      +'<p class="text-[10px] text-charcoal-800/70">O Portal não consegue ver o WhatsApp: você confirma aqui. Grupo repetido não conta.</p></div>'
+      +'<div class="space-y-2"><label class="text-[11px] font-bold block" for="xp-compra-item">Comprou pelo Portal? Escreva o que comprou. Vale 20 XP, 1 vez por dia.</label>'
+      +'<div class="flex flex-wrap gap-2"><input id="xp-compra-item" autocomplete="off" maxlength="100" placeholder="O que você comprou" class="flex-1 min-w-48 px-3 py-2.5 bg-white border border-emerald-300 rounded-xl text-xs" />'
+      +'<button type="button" onclick="portalConfirmPurchaseXp21()" class="px-3.5 py-2.5 rounded-xl bg-white border border-emerald-600 text-emerald-700 text-xs font-extrabold">Comprei pelo Portal</button></div></div>'
+      +'<div class="space-y-2"><label class="text-[11px] font-bold block" for="xp-ajuda-texto">Ajudou alguém pelo Portal? Conte rapidinho. Vale 15 XP, 1 vez por dia.</label>'
+      +'<div class="flex flex-wrap gap-2"><input id="xp-ajuda-texto" autocomplete="off" maxlength="120" placeholder="Como você ajudou" class="flex-1 min-w-48 px-3 py-2.5 bg-white border border-emerald-300 rounded-xl text-xs" />'
+      +'<button type="button" onclick="portalConfirmHelpXp21()" class="px-3.5 py-2.5 rounded-xl bg-white border border-emerald-600 text-emerald-700 text-xs font-extrabold">Ajudei alguém</button></div></div>'
+      +'<label class="flex items-start gap-2.5 cursor-pointer"><input type="checkbox" id="xp-whatsapp-autorizado" '+(p.whatsappOptIn?"checked":"")+' onchange="portalToggleWhatsAppQueue21(this)" class="mt-0.5 w-5 h-5" />'
+      +'<span class="text-[11px] leading-snug"><strong>Quero receber aviso no WhatsApp quando estiver pronto.</strong><span class="block text-charcoal-800/75">Estamos preparando. Por enquanto, o aviso continua na tela do Portal; não prometemos envio no WhatsApp ainda. Você pode desmarcar quando quiser.</span></span></label>'
+      +'</div>';
+  };
+  function atual(){var p=state.currentParticipant;if(!p){if(window.openParticipantGate)openParticipantGate();return null;}if(!elegivel(p)){showToast("Conta CEO/Equipe ou quem marcou sem XP não ganha XP.","error");return null;}return p;}
+  function reabrir(){if(window.openParticipantDashboard)openParticipantDashboard("resumo");if(window.renderPublicRankings)renderPublicRankings();}
+  window.portalConfirmGroupShare21=function(){
+    var p=atual();if(!p)return;
+    var campo=document.getElementById("xp-grupo-nome"),grupo=String(campo?campo.value:"").trim();
+    if(grupo.length<2){showToast("Escreva o nome do grupo.","error");return;}
+    var chave=grupo.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+    if((p.xpHistory||[]).some(function(h){return h.refId==="grupo:"+chave;})){showToast("Esse grupo já contou. Grupo repetido não dá XP de novo.","error");return;}
+    if(historicoHoje(p,"Compartilhou em grupo")>=5){showToast("Hoje já foram 5 grupos. Amanhã tem de novo!");return;}
+    if(!confirm("Você compartilhou o Portal no grupo “"+grupo+"” do WhatsApp?"))return;
+    if(ganhar(p,50,"Compartilhou em grupo do WhatsApp: "+grupo,"grupo:"+chave)){showToast("Parabéns! +50 XP pelo grupo. 🎉");reabrir();}
+  };
+  window.portalConfirmPurchaseXp21=function(){
+    var p=atual();if(!p)return;
+    var campo=document.getElementById("xp-compra-item"),item=String(campo?campo.value:"").trim();
+    if(item.length<2){showToast("Escreva o que você comprou.","error");return;}
+    if(historicoHoje(p,"Compra pelo Portal")>=1){showToast("A compra de hoje já contou XP.");return;}
+    if(!confirm("Você comprou “"+item+"” pelo Portal?"))return;
+    if(ganhar(p,20,"Compra pelo Portal: "+item,"compra:"+diaChave())){avisarAdmin("Compra confirmada para XP",nome(p)+" confirmou compra pelo Portal: "+item,"compra-xp:"+p.id+":"+diaChave());showToast("Parabéns! +20 XP pela compra. 🎉");reabrir();}
+  };
+  window.portalConfirmHelpXp21=function(){
+    var p=atual();if(!p)return;
+    var campo=document.getElementById("xp-ajuda-texto"),texto=String(campo?campo.value:"").trim();
+    if(texto.length<3){showToast("Conte rapidinho como ajudou.","error");return;}
+    if(historicoHoje(p,"Ajudou alguém")>=1){showToast("A ajuda de hoje já contou XP.");return;}
+    if(!confirm("Você ajudou alguém pelo Portal?"))return;
+    if(ganhar(p,15,"Ajudou alguém pelo Portal: "+texto,"ajuda:"+diaChave())){avisarAdmin("Ajuda confirmada para XP",nome(p)+": "+texto,"ajuda-xp:"+p.id+":"+diaChave());showToast("Obrigado por ajudar! +15 XP. 💛");reabrir();}
+  };
+  window.portalToggleWhatsAppQueue21=function(caixa){
+    var p=state.currentParticipant;if(!p)return;
+    p.whatsappOptIn=!!(caixa&&caixa.checked);p.whatsappOptInAt=p.whatsappOptIn?Date.now():null;salvar(p);
+    try{if(typeof supabaseAds==="function")supabaseAds("POST",{id:"whatsapp-fila-"+p.id,data:{_type:"portal_whatsapp_queue",id:"whatsapp-fila-"+p.id,participantId:p.id,city:p.originCity||p.city||state.selectedCity,authorized:p.whatsappOptIn,status:p.whatsappOptIn?"aguardando_envio_automatico":"cancelado",updatedAt:Date.now()}});}catch(e){}
+    avisarAdmin("WhatsApp autorizado",nome(p)+(p.whatsappOptIn?" autorizou aviso no WhatsApp quando estiver pronto.":" cancelou o aviso no WhatsApp."),"whatsapp-optin:"+p.id+":"+Date.now());
+    showToast(p.whatsappOptIn?"Autorizado. Estamos preparando o aviso no WhatsApp.":"Aviso no WhatsApp desmarcado.");
+  };
+
+  /* Mensagem para anunciante: 5 XP, sem contar a propria publicacao */
+  document.addEventListener("click",function(ev){
+    var b=ev.target&&ev.target.closest?ev.target.closest("button[onclick]"):null;if(!b)return;
+    var oc=b.getAttribute("onclick")||"";
+    if(!/portalOrderAd|portalOrderStory|portalDiaContact|portalRentalContact|portalSonhoContact|portalBocaContact|initiateProtectedAdvertiserContact/.test(oc))return;
+    var p=state.currentParticipant;if(!elegivel(p))return;
+    var m=oc.match(/['"]([^'"]+)['"]/);var adId=m?m[1]:"contato";
+    var ad=(state.ads||[]).find(function(a){return a.id===adId;});
+    if(ad&&ad.authorId===p.id)return;
+    ganhar(p,5,"Mensagem para anunciante"+(ad&&ad.title?": "+ad.title:""),"mensagem:"+adId+":"+diaChave());
+  },true);
+
+  /* Avaliar empresa: 25 XP na primeira avaliacao daquela empresa */
+  function ligarAvaliacao(){
+    if(!window.portalRateCompany||window.portalRateCompany._xp21)return;
+    var original=window.portalRateCompany;
+    window.portalRateCompany=function(companyId,stars){
+      var p=state.currentParticipant;
+      var ja=(window.portalRatings||[]).some(function(r){return r.companyId===companyId&&p&&r.userId===p.id&&r.stars>0;});
+      var r=original.apply(this,arguments);
+      if(p&&!ja&&elegivel(p))ganhar(p,25,"Avaliação válida de empresa","avaliacao:"+companyId);
+      return r;
+    };window.portalRateCompany._xp21=true;
+  }
+
+  /* 15 dias sem logar perde 500 XP por periodo completo */
+  window.portalApplyInactivityXp21=function(p,agora){
+    if(!elegivel(p))return 0;
+    agora=Number(agora||Date.now());
+    var base=Number(p.lastXpInactivityPenaltyAt||p.lastLoginAt||p.createdAt||0);
+    if(!base){p.lastLoginAt=agora;return 0;}
+    var periodos=Math.floor((agora-base)/(15*864e5));
+    if(periodos<1)return 0;
+    var fim=base+periodos*15*864e5;
+    var tirou=tirarXp(p,500*periodos,"15 dias sem entrar no Portal","inatividade:"+fim);
+    p.lastXpInactivityPenaltyAt=fim;salvar(p);
+    avisarAdmin("XP por inatividade",nome(p)+" ficou 15 dias ou mais sem entrar e perdeu "+tirou+" XP.","inatividade:"+p.id+":"+fim);
+    return tirou;
+  };
+  function registrarEntrada(){
+    var p=state.currentParticipant;if(!p)return;
+    window.portalApplyInactivityXp21(p,Date.now());
+    p.lastLoginAt=Date.now();salvar(p);
+  }
+
+  /* Aniversario e tudo que acontece: aviso interno para administracao */
+  function conferirAniversarios(){
+    var hojeMMDD=diaChave().slice(5),ano=new Date().getFullYear();
+    (state.participants||[]).forEach(function(p){
+      if(p.birthdayDayMonth===hojeMMDD&&!p.emLuto)
+        avisarAdmin("Aniversário hoje 🎂",nome(p)+" faz aniversário hoje ("+hojeMMDD.split("-").reverse().join("/")+") — "+(p.originCity||p.city||"")+".","aniversario:"+ano+":"+p.id);
+    });
+  }
+  window.portalCheckBirthdaysAdmin21=conferirAniversarios;
+  function ligarAvisosAdmin(){
+    if(typeof pushNotification!=="function"||pushNotification._admin21)return;
+    var original=pushNotification;
+    window.pushNotification=function(tipo,titulo,detalhe,alvo,link){
+      var r=original.apply(this,arguments);
+      if(alvo!=="admin")avisarAdmin(titulo||tipo||"Aconteceu no Portal",(tipo?tipo+" — ":"")+(detalhe||""),"aconteceu:"+(tipo||"")+":"+(titulo||"")+":"+diaChave()+":"+Math.floor(Date.now()/60000));
+      return r;
+    };window.pushNotification._admin21=true;
+  }
+
+  /* Como funciona o XP, com as regras novas */
+  window.renderXpHowItWorks=function(){
+    var box=document.getElementById("xp-how-it-works");if(!box)return;
+    var linhas=[["Mensagem para anunciante",5],["Compra pelo Portal (1 por dia)",20],["Compartilhar em grupo do WhatsApp (até 5 por dia, sem repetir grupo)",50],["Compartilhar no status do WhatsApp (1 por dia)",100],["Pessoa se cadastrou pelo seu link",100],["Brincadeira, quiz ou desafio",15],["Publicar anúncio ou evento aprovado",40],["Avaliar empresa",25],["Ajudar alguém pelo Portal (1 por dia)",15]];
+    box.innerHTML='<div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-3 text-xs"><h4 class="font-display font-bold text-sm text-charcoal-900">Como funciona o XP</h4>'
+      +'<p>Só quem tem cadastro ganha XP. Conta CEO/Equipe e quem marcou “Não quero ganhar XP” ficam fora do ranking. Curtir não dá XP.</p>'
+      +'<ul class="space-y-1">'+linhas.map(function(l){return '<li class="flex justify-between gap-2"><span>'+esc(l[0])+'</span><strong class="text-terracotta-600">+'+l[1]+' XP</strong></li>';}).join("")+'</ul>'
+      +'<p class="text-[11px] text-charcoal-800/75">O Portal não consegue ver grupo nem status do WhatsApp: a pessoa confirma em Minha Conta. Grupo repetido não conta. Mentira, spam ou fraude perde XP. Ficar 15 dias sem entrar perde 500 XP, e perde de novo a cada novo período de 15 dias sem entrar.</p>'
+      +'<p class="text-[11px] text-charcoal-800/75">Melhor do Mês: Comerciante, Empresa, Serviço, Pessoa Destaque, Cidade, Evento, Foto e Receita. Quem vence ganha figurinha no perfil, coleciona no álbum da cidade e, completando o álbum, vira Destaque do Portal.</p></div>';
+  };
+
+  /* Admin: avisos, aniversario, tirar XP e vencedor/figurinha */
+  function opcoesParticipantes(){
+    return (state.participants||[]).filter(function(p){return !p.isCEO&&p.role!=="ceo_equipe";}).map(function(p){return '<option value="'+esc(p.id)+'">'+esc(nome(p))+' — '+esc(p.originCity||p.city||"")+'</option>';}).join("");
+  }
+  function caixaAdmin(){
+    var avisos=(state.notifications||[]).filter(function(n){return n.targetUserId==="admin";}).slice(0,20);
+    var hojeMMDD=diaChave().slice(5);
+    var aniversariantes=(state.participants||[]).filter(function(p){return p.birthdayDayMonth===hojeMMDD&&!p.emLuto;});
+    return '<div id="xp-admin-21-12" class="bg-white border border-sand-300 rounded-2xl p-4 space-y-4 mt-4">'
+      +'<h3 class="font-display font-bold text-sm">Avisos para você, XP e Melhor do Mês</h3>'
+      +'<p class="text-[11px] text-charcoal-800/75">Aniversário e tudo que acontece no Portal cai aqui para a administração. Aviso no WhatsApp está em preparação e só para quem autorizar; ainda não prometemos envio.</p>'
+      +'<div><strong>🎂 Aniversariantes de hoje ('+aniversariantes.length+')</strong>'+(aniversariantes.length?aniversariantes.map(function(p){return '<p class="text-[11px]">'+esc(nome(p))+' — '+esc(p.originCity||p.city||"")+'</p>';}).join(""):'<p class="text-[11px] text-charcoal-800/70">Nenhum aniversário informado para hoje.</p>')+'</div>'
+      +'<div><strong>🔔 Últimos avisos ('+avisos.length+')</strong>'+(avisos.length?avisos.map(function(n){return '<p class="text-[11px] border-b border-sand-200/70 pb-1"><strong>'+esc(n.title)+'</strong> — '+esc(n.detail)+'<span class="block text-charcoal-800/60">'+new Date(Number(n.createdAt)).toLocaleString("pt-BR")+'</span></p>';}).join(""):'<p class="text-[11px] text-charcoal-800/70">Nenhum aviso novo ainda.</p>')+'</div>'
+      +'<div class="space-y-2"><strong>Tirar XP por mentira, spam ou fraude</strong>'
+      +'<select id="adm-xp-participante" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">'+opcoesParticipantes()+'</select>'
+      +'<div class="grid grid-cols-2 gap-2"><select id="adm-xp-motivo" class="px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl"><option>Mentira</option><option>Spam</option><option>Fraude</option></select>'
+      +'<input id="adm-xp-pontos" type="number" min="1" step="1" value="100" class="px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl" /></div>'
+      +'<button type="button" onclick="portalAdminDeductXp21()" class="px-4 py-2 rounded-xl bg-red-600 text-white font-bold">Tirar XP</button></div>'
+      +'<div class="space-y-2"><strong>Melhor do Mês: escolher vencedor e dar figurinha</strong>'
+      +'<select id="adm-bm-categoria" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">'+CATS.map(function(c){return '<option value="'+c[0]+'">'+c[2]+' '+esc(c[1])+'</option>';}).join("")+'</select>'
+      +'<select id="adm-bm-participante" class="w-full px-3 py-2 bg-sand-50 border border-sand-300 rounded-xl">'+opcoesParticipantes()+'</select>'
+      +'<button type="button" onclick="portalAdminSaveBestWinner21()" class="px-4 py-2 rounded-xl bg-terracotta-500 text-white font-bold">Salvar vencedor e figurinha</button>'
+      +'<p class="text-[11px] text-charcoal-800/70">A figurinha entra no álbum da cidade da pessoa. Completando as 8, ela vira Destaque do Portal.</p></div></div>';
+  }
+  window.portalAdminDeductXp21=function(){
+    if(!state.isAdmin)return;
+    var id=(document.getElementById("adm-xp-participante")||{}).value;
+    var motivo=(document.getElementById("adm-xp-motivo")||{}).value||"Mentira";
+    var pontos=Number((document.getElementById("adm-xp-pontos")||{}).value||0);
+    var p=(state.participants||[]).find(function(u){return u.id===id;});
+    if(!p||pontos<1){showToast("Escolha a pessoa e quantos XP tirar.","error");return;}
+    if(!confirm("Tirar "+pontos+" XP de "+nome(p)+" por "+motivo.toLowerCase()+"?"))return;
+    var tirou=tirarXp(p,pontos,"Perdeu XP: "+motivo.toLowerCase(),"penalidade:"+Date.now());
+    if(window.logAdminAction)logAdminAction("Tirar XP",nome(p)+" perdeu "+tirou+" XP por "+motivo.toLowerCase()+".");
+    avisarAdmin("XP retirado",nome(p)+" perdeu "+tirou+" XP por "+motivo.toLowerCase()+".","penalidade-admin:"+Date.now());
+    showToast("Tirados "+tirou+" XP de "+nome(p)+".");
+    if(window.renderAdminCentralModule)renderAdminCentralModule();
+  };
+  window.portalAdminSaveBestWinner21=function(){
+    if(!state.isAdmin)return;
+    var catKey=(document.getElementById("adm-bm-categoria")||{}).value;
+    var id=(document.getElementById("adm-bm-participante")||{}).value;
+    var cat=CATS.find(function(c){return c[0]===catKey;});
+    var p=(state.participants||[]).find(function(u){return u.id===id;});
+    if(!cat||!p){showToast("Escolha categoria e pessoa.","error");return;}
+    var cidade=p.originCity||p.city||state.selectedCity;
+    var mes=(state.bestOfMonth&&state.bestOfMonth.referenceMonth)||"Mês atual";
+    if(!state.bestOfMonth)state.bestOfMonth={referenceMonth:mes,winners:{}};
+    if(!state.bestOfMonth.winners)state.bestOfMonth.winners={};
+    state.bestOfMonth.winners[catKey]={participantId:p.id,participantName:nome(p),city:cidade,month:mes,category:cat[1]};
+    if(!Array.isArray(p.portalStickers))p.portalStickers=[];
+    if(!p.portalStickers.some(function(f){return f.category===catKey&&f.city===cidade&&f.month===mes;}))
+      p.portalStickers.push({category:catKey,title:cat[1],icon:cat[2],city:cidade,month:mes,createdAt:Date.now()});
+    var completas=albumCompleto(p);
+    if(completas.length){p.portalDestaqueAlbum=completas;avisarAdmin("Álbum completo ⭐",nome(p)+" completou o álbum de "+completas.join(", ")+" e virou Destaque do Portal.","album-completo:"+p.id+":"+completas.join("|"));}
+    salvar(p);
+    if(window.logAdminAction)logAdminAction("Melhor do Mês",cat[1]+": "+nome(p)+" ("+cidade+"), figurinha entregue.");
+    avisarAdmin("Melhor do Mês",cat[1]+" de "+mes+": "+nome(p)+" ("+cidade+").","melhor-mes:"+catKey+":"+mes+":"+p.id);
+    if(window.renderBestOfMonthSection)renderBestOfMonthSection();
+    if(window.renderAdminCentralModule)renderAdminCentralModule();
+    showToast("Vencedor salvo e figurinha entregue para "+nome(p)+".");
+  };
+  function ligarAdmin(){
+    if(typeof renderAdminCentralModule!=="function"||renderAdminCentralModule._xp21)return;
+    var original=renderAdminCentralModule;
+    window.renderAdminCentralModule=function(){
+      var r=original.apply(this,arguments);
+      try{
+        var ws=document.getElementById("admin-central-workspace");
+        if(ws&&state.isAdmin&&!document.getElementById("xp-admin-21-12")){
+          var div=document.createElement("div");div.innerHTML=caixaAdmin();ws.appendChild(div.firstChild);
+        }
+      }catch(e){}
+      return r;
+    };window.renderAdminCentralModule._xp21=true;
+  }
+
+  function iniciar(){
+    ligarAvaliacao();ligarAvisosAdmin();ligarAdmin();registrarEntrada();conferirAniversarios();
+    try{window.renderXpHowItWorks();}catch(e){}
+    try{if(window.renderBestOfMonthSection)renderBestOfMonthSection();}catch(e){}
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",iniciar);else iniciar();
+  window.addEventListener("load",iniciar);
+  setTimeout(iniciar,1500);
+  setInterval(conferirAniversarios,3600000);
+})();
+</script>
+
+<script id="figurinhas-tela-21-12">window.portalConquistarFigurinha=function(nome){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(23,43,69,.82);color:#F5EFE6;text-align:center;padding:24px';d.innerHTML='<div style="background:#526B50;border:3px solid #C5A45B;border-radius:24px;padding:28px;max-width:340px"><div style="font-size:54px">🏅</div><h2>Você conquistou!</h2><p>'+nome+'</p><button style="background:#C5A45B;color:#172B45;border:0;border-radius:999px;padding:12px 22px;font-weight:800">Guardar no álbum</button></div>';d.querySelector('button').onclick=function(){d.remove()};document.body.appendChild(d)};</script></body>
 </html>
