@@ -2234,6 +2234,118 @@ html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal
     html, body { overflow-y: auto !important; touch-action: pan-y; }
     body { position: static !important; }#portal-weather:empty {display: none !important;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
   </style>
+
+<!-- BEMVINDO-PROBLEMA-APP-21-12 -->
+<style id="bemvindo-problema-app-21-12-css">
+  #portal-bemvindo{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;pointer-events:none;background:rgba(23,43,69,.55);opacity:1;transition:opacity .6s ease;animation:portalBemvindoSome 4s ease forwards}
+  @keyframes portalBemvindoSome{0%,80%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+  #portal-bemvindo.some{opacity:0}
+  #portal-bemvindo .cartao{background:#172B45;color:#F5EFE6;border:3px solid #C5A45B;border-radius:24px;padding:26px 30px;text-align:center;max-width:320px;margin:16px}
+  #portal-bemvindo h2{font-size:26px;font-weight:800;margin:0 0 6px}
+  #portal-bemvindo p{font-size:14px;margin:0;color:#F5EFE6}
+  #portal-problema-app{position:fixed;inset:0;z-index:99991;display:none;align-items:flex-end;justify-content:center;background:rgba(23,43,69,.65)}
+  #portal-problema-app.aberto{display:flex}
+  #portal-problema-app .folha{background:#F5EFE6;color:#172B45;border-radius:24px 24px 0 0;padding:20px;width:100%;max-width:480px;max-height:92vh;overflow:auto}
+  #portal-problema-app h2{font-size:19px;font-weight:800;margin:0 0 4px}
+  #portal-problema-app p{font-size:13px;margin:0 0 12px}
+  #portal-problema-app label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+  #portal-problema-app input,#portal-problema-app textarea{width:100%;box-sizing:border-box;border:2px solid #C5A45B;border-radius:12px;padding:11px;font-size:15px;background:#fff;color:#172B45}
+  #portal-problema-app .resposta{background:#fff;border:2px solid #526B50;border-radius:14px;padding:12px;font-size:14px;margin-top:12px;display:none}
+  #portal-problema-app .botoes{display:flex;gap:8px;margin-top:14px}
+  #portal-problema-app button{flex:1;border:0;border-radius:999px;padding:13px 10px;font-weight:800;font-size:14px;cursor:pointer}
+  #portal-problema-app .enviar{background:#526B50;color:#F5EFE6}
+  #portal-problema-app .fechar{background:#172B45;color:#F5EFE6}
+</style>
+<div id="portal-bemvindo"><div class="cartao"><h2>Seja bem-vindo!</h2><p>Portal BR-367 — tudo o que movimenta o Vale 💛</p></div></div>
+<div id="portal-problema-app" role="dialog" aria-modal="true" aria-labelledby="portal-problema-titulo">
+  <div class="folha">
+    <h2 id="portal-problema-titulo">Problema no app</h2>
+    <p>Conta o que aconteceu. O Piqui responde na hora o que é simples. O que for difícil vai para a Administradora resolver.</p>
+    <label for="portal-problema-nome">Seu nome (se quiser)</label>
+    <input id="portal-problema-nome" type="text" autocomplete="name" placeholder="Seu nome">
+    <label for="portal-problema-texto">Qual é o problema?</label>
+    <textarea id="portal-problema-texto" rows="4" placeholder="Ex.: a foto não carrega, não consigo entrar na conta..."></textarea>
+    <div class="resposta" id="portal-problema-resposta" aria-live="polite"></div>
+    <div class="botoes">
+      <button type="button" class="enviar" onclick="portalEnviarProblemaApp()">Enviar</button>
+      <button type="button" class="fechar" onclick="portalFecharProblemaApp()">Fechar</button>
+    </div>
+  </div>
+</div>
+<script id="bemvindo-problema-app-21-12-js">
+(function(){
+  "use strict";
+  /* Seja bem-vindo: aparece na entrada e some sozinho, sem travar
+     rolagem nem toque (pointer-events:none). */
+  try{
+    var bv=document.getElementById("portal-bemvindo");
+    if(!bv){bv=document.createElement("div");bv.id="portal-bemvindo";bv.innerHTML='<div class="cartao"><h2>Seja bem-vindo!</h2><p>Portal BR-367 — tudo o que movimenta o Vale 💛</p></div>';document.body.appendChild(bv);}
+    setTimeout(function(){bv.classList.add("some");},3200);
+    setTimeout(function(){if(bv.parentNode)bv.parentNode.removeChild(bv);},8000);
+  }catch(e){}
+
+  /* Resposta rapida do Piqui: so regra simples do Portal. */
+  var REGRAS=[
+    [/xp|ponto|n[ií]vel/i,"XP é ponto de quem tem cadastro. Grupo do WhatsApp vale 50 XP por grupo (até 5 por dia, sem repetir grupo), status 100 XP (1 por dia) e compartilhar no Instagram marcando @portalbr367 vale 500 XP — depois você confirma no Portal e a Administradora confere."],
+    [/instagram|marcar|marquei/i,"Compartilhou no Instagram marcando @portalbr367? Vale 500 XP. Confirma aqui no Portal que a Administradora confere e libera. Não cai sozinho, tá?"],
+    [/anunci|publicar|vender/i,"Anúncio de produto, vaga de emprego e story não pagam: valem 30 dias e renova sem pagar. Evento é R$ 89,90 por evento e fica em análise esperando a Administradora aprovar."],
+    [/pre[çc]o|quanto custa|pagar|pagamento/i,"Evento R$ 89,90 por evento. Táxi/Uber/moto-táxi R$ 59,90 por mês. Socorro de veículo (guincho, mecânico, borracheiro, chaveiro) R$ 45,90 por mês. Anúncio, vaga e story não pagam."],
+    [/senha|entrar|login|conta|cadastro/i,"Entra com seu @, e-mail ou WhatsApp e a senha. Esqueceu a senha? Pede recuperação na tela de entrar ou manda aqui que a Administradora ajuda."],
+    [/foto|imagem/i,"Foto no Portal é só de produto, serviço ou lugar — foto de rosto só no perfil. Se a foto não carrega, confere a internet e tenta de novo."],
+    [/cidade/i,"São 55 cidades do Vale do Jequitinhonha. Toca no nome da cidade no topo para trocar."],
+    [/sino|notifica|aviso/i,"O sininho avisa na tela do celular, para quem tem cadastro, segue a cidade/perfil e marcou o sino. Mensagem automática no WhatsApp ainda está em preparação."],
+    [/[áa]gua|copasa/i,"Falta de água: Copasa 115."],
+    [/luz|energia|cemig/i,"Falta de luz: Cemig 116."],
+    [/emprego|vaga|trabalho/i,"Vaga de emprego no Portal é só quem oferece a vaga. Currículo vai direto no WhatsApp da empresa."],
+    [/aluguel|alugar|casa/i,"Aluguel de casa fica na parte de aluguel, com a cidade onde a casa está. Vale 30 dias e renova sem pagar."]
+  ];
+  var CIDADES_VALE=["Água Boa","Almenara","Angelândia","Araçuaí","Aricanduva","Berilo","Botumirim","Cachoeira de Pajeú","Capelinha","Caraí","Carbonita","Catuji","Chapada do Norte","Comercinho","Coronel Murta","Cristália","Diamantina","Divisa Alegre","Divisópolis","Felisburgo","Francisco Badaró","Grão Mogol","Itacambira","Itaipé","Itamarandiba","Itaobim","Jacinto","Jenipapo de Minas","Jequitinhonha","Joaíma","Jordânia","José Gonçalves de Minas","Ladainha","Leme do Prado","Malacacheta","Medina","Minas Novas","Novo Cruzeiro","Padre Paraíso","Palmópolis","Pedra Azul","Poté","Rio do Prado","Rubelita","Rubim","Salinas","Salto da Divisa","Santa Maria do Salto","Santo Antônio do Jacinto","Serro","Setubinha","Taiobeiras","Turmalina","Veredinha","Virgem da Lapa"];
+  function semAcento(v){return String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim();}
+  function cidadeVale(texto){var t=" "+semAcento(texto)+" ";for(var i=0;i<CIDADES_VALE.length;i++){if(t.indexOf(" "+semAcento(CIDADES_VALE[i])+" ")>=0)return CIDADES_VALE[i];}return null;}
+  window.portalRespostaRapidaPiqui=function(texto){
+    var t=String(texto||"");
+    if(window.__portalPerguntouCidade){
+      window.__portalPerguntouCidade=false;
+      var cv=cidadeVale(t);
+      if(cv)return cv+" é do Vale do Jequitinhonha 💛 Já avisei a Administradora para colocar/conferir sua cidade no Portal.";
+      return "Ainda não estamos colocando cidades que não sejam do Vale do Jequitinhonha.";
+    }
+    if(/cidade/i.test(t)&&/(n[ãa]o (est[áa]|tem|achei|encontrei|aparece)|falta|fora)/i.test(t)){
+      var direta=cidadeVale(t);
+      if(direta)return direta+" é do Vale do Jequitinhonha 💛 Já avisei a Administradora para colocar/conferir sua cidade no Portal.";
+      window.__portalPerguntouCidade=true;
+      return "Qual é a sua cidade?";
+    }
+    for(var i=0;i<REGRAS.length;i++){if(REGRAS[i][0].test(t))return REGRAS[i][1];}
+    return null;
+  };
+
+  window.portalAbrirProblemaApp=function(){
+    try{if(window.toggleWhatsAppMenu)toggleWhatsAppMenu(false);}catch(e){}
+    var m=document.getElementById("portal-problema-app");if(m)m.classList.add("aberto");
+  };
+  window.portalFecharProblemaApp=function(){
+    var m=document.getElementById("portal-problema-app");if(m)m.classList.remove("aberto");
+  };
+  window.portalEnviarProblemaApp=function(){
+    var nome=(document.getElementById("portal-problema-nome")||{}).value||"";
+    var texto=((document.getElementById("portal-problema-texto")||{}).value||"").trim();
+    var box=document.getElementById("portal-problema-resposta");
+    if(!texto){if(box){box.style.display="block";box.textContent="Escreve o problema pra gente ajudar 💛";}return;}
+    var cidade="";try{cidade=(typeof state!=="undefined"&&state.selectedCity)||localStorage.getItem("PORTAL_BR367_SELECTED_CITY")||"";}catch(e){}
+    var chamado={id:"problema-app-"+Date.now(),kind:"problema_app",name:nome,text:texto,city:cidade,status:"aberto",createdAt:Date.now(),updatedAt:Date.now()};
+    try{
+      if(typeof state!=="undefined"){if(!Array.isArray(state.tickets))state.tickets=[];state.tickets.unshift(chamado);if(window.saveState)saveState();}
+    }catch(e){}
+    try{if(window.syncPortalItem)syncPortalItem("chamado",chamado);}catch(e){}
+    try{if(window.portalAdminNotice21)portalAdminNotice21("Problema no app",(nome?nome+": ":"")+texto+(cidade?" ("+cidade+")":""),chamado.id);}catch(e){}
+    var resp=window.portalRespostaRapidaPiqui(texto);
+    if(box){box.style.display="block";box.textContent=resp?("Piqui: "+resp+" Já avisei a Administradora também."):"Recebido! Isso a Administradora resolve. Já foi para ela, tá? 💛";}
+    var campo=document.getElementById("portal-problema-texto");if(campo)campo.value="";
+  };
+})();
+</script>
+
   <script>
     /* BOTOES-VIVOS-17-12: faxina do estado guardado de versoes
        anteriores, antes de qualquer outro script usar. Estado
@@ -5259,6 +5371,9 @@ html.portal-dark body header.portal-main-header #portal-weather {
         </button>
         <button type="button" onclick="openWhatsAppWithSubject('Quero contratar publicidade.')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-sand-100 text-charcoal-900 transition flex items-center justify-between">
           <span>Quero contratar publicidade.</span><i class="fa-solid fa-chevron-right text-[10px] text-terracotta-500"></i>
+        </button>
+        <button type="button" onclick="portalAbrirProblemaApp()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-sand-100 text-charcoal-900 transition flex items-center justify-between">
+          <span>Problema no app</span><i class="fa-solid fa-chevron-right text-[10px] text-terracotta-500"></i>
         </button>
         <button type="button" onclick="openWhatsAppWithSubject('Outro assunto.')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-sand-100 text-charcoal-900 transition flex items-center justify-between">
           <span>Outro assunto.</span><i class="fa-solid fa-chevron-right text-[10px] text-terracotta-500"></i>
@@ -31948,7 +32063,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   /* Como funciona o XP, com as regras novas */
   window.renderXpHowItWorks=function(){
     var box=document.getElementById("xp-how-it-works");if(!box)return;
-    var linhas=[["Mensagem para anunciante",5],["Compra pelo Portal (1 por dia)",20],["Compartilhar em grupo do WhatsApp (até 5 por dia, sem repetir grupo)",50],["Compartilhar no status do WhatsApp (1 por dia)",100],["Pessoa se cadastrou pelo seu link",100],["Brincadeira, quiz ou desafio",15],["Publicar anúncio ou evento aprovado",40],["Avaliar empresa",25],["Ajudar alguém pelo Portal (1 por dia)",15]];
+    var linhas=[["Mensagem para anunciante",5],["Compra pelo Portal (1 por dia)",20],["Compartilhar em grupo do WhatsApp (até 5 por dia, sem repetir grupo)",50],["Compartilhar no status do WhatsApp (1 por dia)",100],["Compartilhar no Instagram marcando @portalbr367 (confirma no Portal, Administradora confere)",500],["Pessoa se cadastrou pelo seu link",100],["Brincadeira, quiz ou desafio",15],["Publicar anúncio ou evento aprovado",40],["Avaliar empresa",25],["Ajudar alguém pelo Portal (1 por dia)",15]];
     box.innerHTML='<div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-3 text-xs"><h4 class="font-display font-bold text-sm text-charcoal-900">Como funciona o XP</h4>'
       +'<p>Só quem tem cadastro ganha XP. Conta CEO/Equipe e quem marcou “Não quero ganhar XP” ficam fora do ranking. Curtir não dá XP.</p>'
       +'<ul class="space-y-1">'+linhas.map(function(l){return '<li class="flex justify-between gap-2"><span>'+esc(l[0])+'</span><strong class="text-terracotta-600">+'+l[1]+' XP</strong></li>';}).join("")+'</ul>'
