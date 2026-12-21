@@ -20694,10 +20694,10 @@ window.addEventListener("DOMContentLoaded", () => {
       titulo: "Oferecer busca de remédio", tLabel: "Título do serviço *", dLabel: "Conte onde você busca e entrega *",
       nota: "Só buscar e entregar. Remédio controlado só com receita e direto na farmácia, do jeito que a farmácia pede.",
       fields: [["onde", "Onde você atende? (bairros) *", "text"]] },
-    doacaoBebe:{ cat: "Doação de bebê", badge: "👶 Doação de bebê", done: "Já doei", doneBtn: "Já doei",
-      titulo: "Doar item de bebê", tLabel: "O que você quer doar? *", dLabel: "Conte tamanho, estado e onde retira *",
-      nota: "Fralda, leite e roupa de bebê pra doar. Aqui é só doação, sem troca e sem pedir dinheiro.",
-      fields: [["tipo", "O que é? *", "select", [["fralda", "Fralda"], ["leite", "Leite"], ["roupa", "Roupa de bebê"], ["outro", "Outro item de bebê"]]]] },
+    doacaoBebe:{ cat: "Doações de itens de criança", badge: "👶 Doações de itens de criança", done: "Já doei", doneBtn: "Já doei",
+      titulo: "Doar item de criança", tLabel: "O que você quer doar? *", dLabel: "Conte tamanho, estado e onde retira *",
+      nota: "Fralda, leite e roupa de criança pra doar. Aqui é só doação, sem troca e sem pedir dinheiro.",
+      fields: [["tipo", "O que é? *", "select", [["fralda", "Fralda"], ["leite", "Leite"], ["roupa", "Roupa de criança"], ["outro", "Outro item de criança"]]]] },
     transporteConsulta: { cat: "Transporte pra consulta", badge: "🏥 Ida pra consulta", done: "Lotada", doneBtn: "Marcar lotada", semFoto: true,
       titulo: "Oferecer ida pra consulta", tLabel: "Título *", dLabel: "Conte o ponto de saída e como combinar *",
       nota: "Carona solidária grátis, combinando antes. Quem leva pessoa por dinheiro continua na regra do táxi: R$ 59,90 por mês.",
@@ -20772,7 +20772,7 @@ window.addEventListener("DOMContentLoaded", () => {
     feiraRoca: "Postar colheita de hoje", cestaRoca: "Oferecer cesta da roça",
     chegouHoje: "Loja: postar chegou hoje", brecho: "Vender no brechó",
     veiculo: "Vender moto, carro ou bicicleta", remedio: "Oferecer busca de remédio",
-    doacaoBebe: "Doar item de bebê", transporteConsulta: "Oferecer ida pra consulta",
+    doacaoBebe: "Doar item de criança", transporteConsulta: "Oferecer ida pra consulta",
     concursoFoto: "Mandar foto da cidade", receitaVovo: "Mandar receita da vovó",
     empresaMes: "Administração: escolher empresa do mês", cupom: "Loja: criar cupom",
     aniversarioLoja: "Loja: aniversário com promoção"
@@ -21191,7 +21191,7 @@ window.addEventListener("DOMContentLoaded", () => {
       if (d.ano) out.push("Ano: " + d.ano);
       out.push("Placa escondida");
     } else if (kind === "remedio") out.push("Atende: " + d.onde, "Remédio controlado só com receita, direto na farmácia");
-    else if (kind === "doacaoBebe") out.push({ fralda: "Fralda", leite: "Leite", roupa: "Roupa de bebê", outro: "Item de bebê" }[d.tipo] || "Doação de bebê");
+    else if (kind === "doacaoBebe") out.push({ fralda: "Fralda", leite: "Leite", roupa: "Roupa de criança", outro: "Item de criança" }[d.tipo] || "Doações de itens de criança");
     else if (kind === "transporteConsulta") {
       out.push(d.de + " → " + d.para); out.push(fmtData(d.dia) + " às " + d.hora);
       out.push(d.lugares + " lugar(es) livre(s)"); out.push("Grátis, carona solidária");
@@ -21262,7 +21262,7 @@ window.addEventListener("DOMContentLoaded", () => {
     brecho: "Nenhuma peça de brechó em <strong>{cidade}</strong> agora.",
     veiculo: "Nenhum veículo à venda em <strong>{cidade}</strong> agora.",
     remedio: "Ninguém ofereceu busca de remédio em <strong>{cidade}</strong> ainda.",
-    doacaoBebe: "Nenhuma doação de bebê em <strong>{cidade}</strong> agora.",
+    doacaoBebe: "Nenhuma doação de item de criança em <strong>{cidade}</strong> agora.",
     transporteConsulta: "Nenhuma ida pra consulta saindo ou chegando em <strong>{cidade}</strong> agora.",
     concursoFoto: "Nenhuma foto aprovada de <strong>{cidade}</strong> ainda. Mande a sua, foto de lugar sem rosto.",
     receitaVovo: "Nenhuma receita da vovó aprovada em <strong>{cidade}</strong> ainda.",
@@ -29261,7 +29261,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     "a cidade inteira num lugar so": "Tudo da cidade num lugar só: aviso, ajuda, roça, loja e cultura.",
     "pra cidade funcionar": "Aviso de água, luz, lixo, rua e documento da cidade.",
     "roca e loja": "Colheita da roça e novidade que chegou na loja.",
-    "pra cuidar da familia": "Ajuda com remédio, doação de bebê e ida pra consulta.",
+    "pra cuidar da familia": "Ajuda com remédio, doações de itens de criança e ida pra consulta.",
     "cultura da cidade": "Foto, receita e história contada por morador.",
     "pra empresa crescer": "Empresa do mês, cupom de desconto e aniversário da loja.",
     "mapa do vale": "Veja as 55 cidades do Vale e como chegar em cada lugar.",
@@ -29317,7 +29317,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     "brecho": "Roupa usada barata, com foto só da peça.",
     "veiculo": "Moto, carro e bicicleta à venda, com a placa escondida.",
     "ajuda com remedio": "Pessoa busca o remédio e entrega pra quem não pode sair.",
-    "doacao de bebe": "Fralda, leite e roupa de bebê pra doar, sem troca e sem dinheiro.",
+    "doacao de bebe": "Fralda, leite e roupa de criança pra doar, sem troca e sem dinheiro.",
     "ida pra consulta": "Carona solidária grátis pra ir à consulta, combinando antes.",
     "concurso de foto": "Foto bonita da cidade mandada por morador.",
     "receita da vovo": "Receita antiga da cidade, com o nome de quem mandou.",
