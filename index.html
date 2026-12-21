@@ -32424,6 +32424,16 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
       return;
     }
     var p = (window.state && state.currentParticipant) || null;
+    var pid = (p && p.id) ? String(p.id) : "";
+    if (!pid) {
+      try {
+        pid = localStorage.getItem("PORTAL_BR367_CONVIDADO_ID") || "";
+        if (!pid || pid.indexOf("convidado-") !== 0) {
+          pid = "convidado-" + ((window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now() + "-" + Math.random().toString(36).slice(2, 10)));
+          localStorage.setItem("PORTAL_BR367_CONVIDADO_ID", pid);
+        }
+      } catch (e) { pid = "convidado-" + Date.now(); }
+    }
     try {
       if (window.showToast) showToast("Abrindo Pix ou cartão pra contribuir...");
       var res = await fetch("https://mqiiveyopiljnknikdgn.supabase.co/functions/v1/portal-criar-cobranca", {
@@ -32431,10 +32441,10 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
         headers: { "Content-Type": "application/json", apikey: "sb_publishable_deTuYFoZmpxjTC5_OWSslw_OXSCtdMq", Authorization: "Bearer sb_publishable_deTuYFoZmpxjTC5_OWSslw_OXSCtdMq" },
         body: JSON.stringify({
           area: "contribuicao", valor: valor,
-          participantId: p ? p.id : "visitante",
-          participantName: p ? ((p.firstName || "") + " " + (p.lastName || "")).trim() : "",
+          participantId: pid,
+          participantName: (p && p.id) ? ((p.firstName || "") + " " + (p.lastName || "")).trim() : "Visitante",
           city: (window.state && state.selectedCity) || "",
-          email: p ? (p.email || "") : "", phone: p ? (p.phoneDigits || "") : ""
+          email: (p && p.id) ? (p.email || "") : "", phone: (p && p.id) ? (p.phoneDigits || "") : ""
         })
       });
       var data = await res.json().catch(function () { return {}; });
