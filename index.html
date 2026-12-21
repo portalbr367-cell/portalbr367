@@ -5514,7 +5514,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <p id="versiculo-dia-texto" class="text-sm sm:text-base text-charcoal-800 mt-2 italic"></p>
         <p id="versiculo-dia-ref" class="text-xs font-bold text-terracotta-700 mt-2"></p>
       </div>
-    </section>
+    <p>InfinitePay</p></section>
 
     <!-- ==================== HERO DA PÁGINA INICIAL ==================== -->
     <section id="hero-portal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3">
@@ -6577,6 +6577,46 @@ html.portal-dark body header.portal-main-header #portal-weather {
 
     <!-- ==================== PÁGINAS INSTITUCIONAIS, LGPD & CONTRATOS ==================== -->
     <!-- SEM-BIOGRAFIA-19-12: so a contagem do lancamento -->
+    
+<!-- CONTRIBUIR-21-12: ajuda voluntaria para manter o Portal no ar -->
+<style id="contribuir-21-12-css">
+  html body main #contribuir-portal { order: 129; }
+  #contribuir-portal .contribuir-valor[aria-pressed="true"] {
+    background: #526B50 !important; color: #F5EFE6 !important; border-color: #526B50 !important;
+  }
+</style>
+<section id="contribuir-portal" aria-label="Contribuir com o Portal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+  <div class="rounded-3xl border p-5 sm:p-8 shadow-sm" style="background:#172B45;border-color:#C5A45B;color:#F5EFE6">
+    <p class="text-xs font-extrabold uppercase tracking-wide" style="color:#C5A45B">💛 Ajude o Portal</p>
+    <h2 class="font-display text-2xl font-extrabold mt-1">Você gostaria de contribuir com algum valor para ajudar a manter o site no ar?</h2>
+    <p class="text-sm mt-2 leading-relaxed">É voluntário e qualquer valor ajuda. Não é obrigatório para usar o Portal.</p>
+    <div class="flex flex-wrap gap-2 mt-4" role="group" aria-label="Valores sugeridos">
+      <button type="button" class="contribuir-valor px-4 py-2.5 rounded-full border font-extrabold text-sm" style="background:#F5EFE6;color:#172B45;border-color:#C5A45B" aria-pressed="false" onclick="portalEscolherContribuicao(5,this)">R$ 5</button>
+      <button type="button" class="contribuir-valor px-4 py-2.5 rounded-full border font-extrabold text-sm" style="background:#F5EFE6;color:#172B45;border-color:#C5A45B" aria-pressed="false" onclick="portalEscolherContribuicao(10,this)">R$ 10</button>
+      <button type="button" class="contribuir-valor px-4 py-2.5 rounded-full border font-extrabold text-sm" style="background:#F5EFE6;color:#172B45;border-color:#C5A45B" aria-pressed="false" onclick="portalEscolherContribuicao(20,this)">R$ 20</button>
+      <button type="button" class="contribuir-valor px-4 py-2.5 rounded-full border font-extrabold text-sm" style="background:#F5EFE6;color:#172B45;border-color:#C5A45B" aria-pressed="false" onclick="portalEscolherContribuicao(50,this)">R$ 50</button>
+      <button type="button" class="contribuir-valor px-4 py-2.5 rounded-full border font-extrabold text-sm" style="background:#F5EFE6;color:#172B45;border-color:#C5A45B" aria-pressed="false" onclick="portalEscolherContribuicao(0,this)">Outro valor</button>
+    </div>
+    <p id="contribuir-portal-escolha" class="text-sm font-bold mt-3" aria-live="polite">Escolha um valor ou toque em contribuir e digite quanto quiser na próxima tela.</p>
+    <a id="contribuir-portal-botao" href="https://link.infinitepay.io/adelliasena" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-full sm:w-auto px-6 py-3.5 rounded-2xl font-extrabold mt-4" style="background:#C2593F;color:#F5EFE6">💛 Contribuir agora — Pix ou cartão</a>
+    <p class="text-xs mt-3" style="color:#F5EFE6;opacity:.85">Na próxima tela, confira o valor antes de confirmar. Obrigado por ajudar o Vale! 💛</p>
+  </div>
+</section>
+<script id="contribuir-21-12-js">
+(function () {
+  "use strict";
+  window.portalEscolherContribuicao = function (valor, botao) {
+    var botoes = document.querySelectorAll("#contribuir-portal .contribuir-valor");
+    botoes.forEach(function (b) { b.setAttribute("aria-pressed", b === botao ? "true" : "false"); });
+    var texto = document.getElementById("contribuir-portal-escolha");
+    if (!texto) return;
+    texto.textContent = valor > 0
+      ? "Você escolheu R$ " + valor + ". Toque em Contribuir agora — Pix ou cartão e confirme esse valor na próxima tela."
+      : "Outro valor: toque em Contribuir agora — Pix ou cartão e digite quanto quiser na próxima tela.";
+  };
+})();
+</script>
+
     <section id="contagem-lancamento" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm">
         <div class="flex flex-wrap items-center gap-2">
