@@ -2213,11 +2213,26 @@ html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal
       box-shadow: 0 12px 26px rgba(194, 89, 63, .38);
     }
     #hero-portal .portal-search-pill > button:active { transform: scale(.98); }
+    #hero-portal .portal-quick-search-highlight {
+      margin-top: .55rem;
+      padding: .65rem .75rem;
+      border: 2px solid #D9A13A;
+      border-radius: 1rem;
+      background: linear-gradient(110deg, #FFF3D6, #FFF9EF);
+      box-shadow: 0 6px 16px rgba(169, 79, 54, .14);
+    }
+    #hero-portal .portal-quick-search-highlight > span { color: #8D3B29 !important; }
     html.portal-dark #hero-portal .portal-search-pill > div {
       background: #2A1D14 !important;
       border-color: #B86E19 !important;
       box-shadow: 0 10px 24px rgba(0, 0, 0, .45);
     }
+    html.portal-dark #hero-portal .portal-quick-search-highlight {
+      border-color: #A96C27;
+      background: linear-gradient(110deg, #342516, #281E15);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .3);
+    }
+    html.portal-dark #hero-portal .portal-quick-search-highlight > span { color: #F4C36A !important; }
     html.portal-dark #hero-portal .portal-search-pill > div i { color: #FFB25E !important; }
     html.portal-dark #hero-search-input { color: #FFF7EA !important; }
     html.portal-dark #hero-search-input::placeholder { color: #D6C4A5; }
@@ -2235,14 +2250,8 @@ html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal
     body { position: static !important; }#portal-weather:empty {display: none !important;background:transparent !important;background-color:transparent !important;background-image:none !important;border:0 !important;border-width:0 !important;border-style:none !important;border-color:transparent !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
   </style>
 
-<!-- BEMVINDO-PROBLEMA-APP-21-12 -->
-<style id="bemvindo-problema-app-21-12-css">
-  #portal-bemvindo{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;pointer-events:none;background:rgba(23,43,69,.55);opacity:1;transition:opacity .6s ease;animation:portalBemvindoSome 4s ease forwards}
-  @keyframes portalBemvindoSome{0%,80%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
-  #portal-bemvindo.some{opacity:0}
-  #portal-bemvindo .cartao{background:#172B45;color:#F5EFE6;border:3px solid #C5A45B;border-radius:24px;padding:26px 30px;text-align:center;max-width:320px;margin:16px}
-  #portal-bemvindo h2{font-size:26px;font-weight:800;margin:0 0 6px}
-  #portal-bemvindo p{font-size:14px;margin:0;color:#F5EFE6}
+<!-- PROBLEMA-APP-21-12 -->
+<style id="problema-app-21-12-css">
   #portal-problema-app{position:fixed;inset:0;z-index:99991;display:none;align-items:flex-end;justify-content:center;background:rgba(23,43,69,.65)}
   #portal-problema-app.aberto{display:flex}
   #portal-problema-app .folha{background:#F5EFE6;color:#172B45;border-radius:24px 24px 0 0;padding:20px;width:100%;max-width:480px;max-height:92vh;overflow:auto}
@@ -2256,8 +2265,6 @@ html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal
   #portal-problema-app .enviar{background:#526B50;color:#F5EFE6}
   #portal-problema-app .fechar{background:#172B45;color:#F5EFE6}
 </style>
-<div id="portal-bemvindo"><div class="cartao"><h2>Seja bem-vindo!</h2><p>Portal BR-367 — tudo o que movimenta o Vale 💛</p></div></div>
-<script id="bemvindo-sessao-21-12">(function(){try{var k="PORTAL_BR367_BEMVINDO_SESSAO";if(sessionStorage.getItem(k)){var b=document.getElementById("portal-bemvindo");if(b)b.remove();}else{sessionStorage.setItem(k,"1");}}catch(e){}})();</script>
 <div id="portal-problema-app" role="dialog" aria-modal="true" aria-labelledby="portal-problema-titulo">
   <div class="folha">
     <h2 id="portal-problema-titulo">Problema no app</h2>
@@ -2276,17 +2283,6 @@ html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal
 <script id="bemvindo-problema-app-21-12-js">
 (function(){
   "use strict";
-  /* Seja bem-vindo: aparece na entrada e some sozinho, sem travar
-     rolagem nem toque (pointer-events:none). */
-  try{
-    var bv=document.getElementById("portal-bemvindo");
-    var jaViu=false;try{jaViu=!!sessionStorage.getItem("PORTAL_BR367_BEMVINDO_SESSAO");}catch(e){}
-    if(!bv && jaViu){/* bem-vindo ja apareceu nesta sessao */}
-    else if(!bv){bv=document.createElement("div");bv.id="portal-bemvindo";bv.innerHTML='<div class="cartao"><h2>Seja bem-vindo!</h2><p>Portal BR-367 — tudo o que movimenta o Vale 💛</p></div>';document.body.appendChild(bv);}
-    setTimeout(function(){bv.classList.add("some");},3200);
-    setTimeout(function(){if(bv.parentNode)bv.parentNode.removeChild(bv);},8000);
-  }catch(e){}
-
   /* Resposta rapida do Piqui: so regra simples do Portal. */
   var REGRAS=[
     [/xp|ponto|n[ií]vel/i,"XP é ponto de quem tem cadastro. Grupo do WhatsApp vale 50 XP por grupo (até 5 por dia, sem repetir grupo), status 100 XP (1 por dia) e compartilhar no Instagram marcando @portalbr367 vale 500 XP — depois você confirma no Portal e a Administradora confere."],
@@ -4674,9 +4670,11 @@ html.portal-dark body header.portal-main-header #portal-weather {
       color: #F5F4EF !important; opacity: 1 !important;
     }
     html body main #versiculo-topo h2,
-    html body main #versiculo-topo #versiculo-dia-texto,
     html body main #versiculo-topo #versiculo-dia-ref {
       color: #F5F4EF !important; opacity: 1 !important;
+    }
+    html body main #versiculo-topo #versiculo-dia-texto {
+      color: #D9EEFF !important; opacity: 1 !important;
     }
     html body main #versiculo-topo #versiculo-dia-texto {
       min-height: 2.7em !important;
@@ -4899,17 +4897,17 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <button type="button" class="portal-theme-option" data-theme-option="dark" onclick="setPortalTheme('dark')" aria-pressed="false" aria-label="Usar modo escuro" title="Modo escuro">🌙 Escuro</button>
         </div>
         <span class="text-sand-400">|</span>
-        <button type="button" onclick="triggerInstallApp()" class="hover:text-ochre-500 transition font-semibold flex items-center gap-1">
-          <i class="fa-solid fa-download text-ochre-500"></i>
-          <span>Instalar app</span>
-        </button>
+        <div class="portal-install-settings">
+          <button type="button" onclick="triggerInstallApp()" class="hover:text-ochre-500 transition font-semibold flex items-center gap-1">
+            <i class="fa-solid fa-download text-ochre-500"></i>
+            <span>Instalar app</span>
+          </button>
+          <button type="button" id="portal-settings-button" onclick="openAdminSettings()" aria-label="Configurações" title="Configurações" class="hover:text-ochre-500 transition font-semibold flex items-center gap-1">
+            <span id="header-admin-status-label" aria-hidden="true">⚙️</span>
+          </button>
+        </div>
         <span class="text-sand-400">|</span>
         <button type="button" id="portal-natal-btn" onclick="portalAlternarNatal()" aria-pressed="true" title="Tirar o tema de Natal" class="hover:text-ochre-500 transition font-semibold">🎄 Tirar Natal</button>
-        <span class="text-sand-400">|</span>
-        <button type="button" onclick="openAdminGate()" class="hover:text-ochre-500 transition font-semibold flex items-center gap-1">
-          <i class="fa-solid fa-shield-halved text-ochre-500"></i>
-          <span id="header-admin-status-label">Admin</span>
-        </button>
       </div>
     </div>
   </div>
@@ -5054,7 +5052,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
                 } catch (e) {}
               })();
             </script>
-            <p class="mt-1.5"><span id="portal-weather" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold text-charcoal-800" style="background:transparent !important;background-color:transparent !important;border:0 !important;border-style:none !important;border-radius:0 !important;box-shadow:none !important;outline:none !important;padding:0 !important"></span></p>
+            <p class="mt-1.5"><span id="portal-weather" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold" style="background:#203A55 !important;color:#FFF7EA !important;border:1px solid #D9A13A !important;border-radius:999px !important;box-shadow:0 3px 10px rgba(0,0,0,.22) !important;outline:none !important;padding:3px 9px !important;font-size:clamp(11px,2.7vw,13px) !important"></span></p>
             <script>
               /* TOPO-PRINT-20-12: clima salvo fresco ja nasce no
                  topo, sem "Clima..." trocando depois. */
@@ -5383,7 +5381,6 @@ html.portal-dark body header.portal-main-header #portal-weather {
         </button>
       </div>
     </div>
-    <a href="https://portalbr367.vercel.app/" id="portal-link-flutuante" class="portal-link-flutuante" aria-label="Portal BR-367" title="Portal BR-367"><img loading="lazy" decoding="async" src="/logo-portal.webp?v=20261219b" alt="" aria-hidden="true" /></a>
     <a href="https://www.instagram.com/portalbr367/" target="_blank" rel="noopener" id="portal-instagram-flutuante" class="portal-instagram-flutuante" aria-label="Instagram do Portal BR-367: @portalbr367" title="Instagram @portalbr367"><!-- INSTA-WHATSAPP-19-12 --><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="0.6" fill="#fff" stroke="none"/></svg></a>
     <button type="button" onclick="toggleWhatsAppMenu()" class="portal-whatsapp-flutuante ml-auto w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl flex items-center justify-center text-2xl transition hover:scale-105" aria-label="Atendimento WhatsApp">
       <i class="fa-brands fa-whatsapp"></i>
@@ -5538,7 +5535,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <button type="button" onclick="goSearch()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-extrabold">Pesquisar</button>
         </div>
         <!-- IDEIAS-19-12: busca rapida, um toque filtra na cidade escolhida -->
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" role="group" aria-label="Busca rápida">
+        <div class="portal-quick-search-highlight flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" role="group" aria-label="Busca rápida">
           <span class="text-[11px] font-extrabold text-charcoal-800 whitespace-nowrap">Busca rápida:</span>
           <button type="button" id="quick-comida-1" data-quick="pizza" aria-pressed="false" onclick="portalQuickSearch('pizza')" class="px-3 py-1.5 rounded-full bg-white border border-terracotta-500/40 text-charcoal-900 text-xs font-bold whitespace-nowrap transition">🍕 Pizza</button>
           <!-- BUSCA-RAPIDA-PIZZA-LANCHE-19-12 -->
@@ -14617,6 +14614,10 @@ window.openAdminGate = function() {
     openModal("admin-login-modal");
   }
 };
+window.openAdminSettings = function() {
+  state.activeAdminModule = "configuracoes";
+  window.openAdminGate();
+};
 window.handleAdminLogin = async function(e) {
   e.preventDefault();
   const email = document.getElementById("admin-email-input").value.trim().toLowerCase();
@@ -14678,7 +14679,7 @@ window.logoutAdmin = function() {
 function updateAdminHeaderLabels() {
   const lbl = document.getElementById("header-admin-status-label");
   const topLbl = document.getElementById("topbar-admin-quick-label");
-  if (lbl) lbl.textContent = state.isAdmin ? "Admin ativo" : "Admin";
+  if (lbl) lbl.textContent = "⚙️";
   if (topLbl) topLbl.textContent = state.isAdmin ? "Painel Admin" : "Admin";
 }
 function renderAdminCentral() {
@@ -21681,7 +21682,7 @@ window.addEventListener("DOMContentLoaded", () => {
       fields: [["dias", "Dias da coleta *", "text"], ["bairros", "Bairros de cada dia *", "text"]] },
     mutirao:   { cat: "Mutirão da cidade", badge: "🧹 Mutirão", done: "Encerrado", doneBtn: "Encerrar",
       titulo: "Chamar mutirão", tLabel: "Título do mutirão *", dLabel: "Conte como vai ser e o que levar *",
-      nota: "Mutirão de limpeza, plantio e cuidado com a cidade.",
+      nota: "Mutirão é quando moradores se juntam para fazer uma tarefa coletiva: limpar, plantar ou cuidar de um lugar da cidade. Cadastre o que vai acontecer, o lugar, o dia e a hora.",
       fields: [["tipo", "O que é? *", "select", [["limpeza", "Limpeza"], ["plantio", "Plantio"], ["outro", "Outro mutirão"]]],
                ["lugar", "Lugar *", "text"], ["dia", "Dia *", "date"], ["hora", "Hora *", "time"]] },
     rua:       { cat: "Rua: buraco e lâmpada", badge: "🕳️ Aviso de rua", done: "Resolvido", doneBtn: "Marcar resolvido", zapOpt: true, semFoto: true, pendente: true,
@@ -21690,8 +21691,8 @@ window.addEventListener("DOMContentLoaded", () => {
       fields: [["tipo", "O que é? *", "select", [["buraco", "Buraco na rua"], ["lampada", "Lâmpada queimada"], ["entulho", "Entulho na rua ou no lote"], ["outro", "Outro problema da rua"]]],
                ["onde", "Onde é? (rua e bairro) *", "text"]] },
     documento: { cat: "Documento achado ou perdido", badge: "🪪 Documento", done: "Resolvido", doneBtn: "Marcar resolvido", semFoto: true,
-      titulo: "Documento achado ou perdido", tLabel: "Qual documento é? *", dLabel: "Conte só o tipo e onde foi. Não coloque número de documento. *",
-      nota: "Nunca mostre número de documento aqui. Antes de entregar, confira que é mesmo da pessoa.",
+      titulo: "Documento achado ou perdido", tLabel: "Qual documento é? *", dLabel: "Conte só o tipo e onde foi. Não inclua números nem dados pessoais. *",
+      nota: "Não publique dados pessoais: não informe CPF ou número de documento, nem mostre foto ou verso de cartão. Antes de entregar, confira que o documento é mesmo da pessoa.",
       fields: [["tipo", "O que aconteceu? *", "select", [["achei", "Eu achei"], ["perdi", "Eu perdi"]]],
                ["docTipo", "Tipo do documento *", "select", [["RG", "RG"], ["CPF", "CPF"], ["CNH", "CNH (carteira de motorista)"], ["Titulo", "Título de eleitor"], ["Outro", "Outro documento"]]],
                ["onde", "Onde foi? (bairro ou lugar) *", "text"], ["quando", "Quando foi? *", "date"]] },
@@ -21701,7 +21702,7 @@ window.addEventListener("DOMContentLoaded", () => {
       fields: [["preco", "Preço de hoje (R$, se tiver)", "number"]] },
     cestaRoca: { cat: "Cesta da roça por semana", badge: "🧺 Cesta da roça", done: "Encerrada", doneBtn: "Encerrar",
       titulo: "Oferecer cesta da roça", tLabel: "Nome da cesta *", dLabel: "Conte o que vem na cesta *",
-      nota: "Encomenda de cesta da roça por semana, combinando direto com quem produz.",
+      nota: "Cesta da roça é uma encomenda semanal de produtos produzidos na região. Quem oferece informa os itens, o preço, os dias de entrega e combina direto com o cliente pelo WhatsApp.",
       fields: [["preco", "Preço da cesta (R$, se tiver)", "number"], ["diasEntrega", "Dias de entrega *", "text"]] },
     chegouHoje:{ cat: "Chegou hoje na loja", badge: "🆕 Chegou hoje", done: "Acabou", doneBtn: "Marcar que acabou", empresaAdmin: true,
       titulo: "Postar chegou hoje", tLabel: "O que chegou na loja? *", dLabel: "Conte o produto e como reservar *",
@@ -22617,7 +22618,7 @@ window.addEventListener("DOMContentLoaded", () => {
       fields: [["dia", "Data do aniversário da cidade *", "date"]] },
     quemFaz: { cat: "Quem faz por você", badge: "🙋 Quem faz por você", grupo: "servicos", pendente: true,
       titulo: "Pedir uma tarefa", botao: "Pedir uma tarefa", done: "Feito", doneBtn: "Marcar feito",
-      nota: "Você pede uma tarefa — buscar remédio, ficar na fila, entregar encomenda — e pessoa perto aceita e combina no WhatsApp. Passa por análise. Confira quem é antes de combinar.",
+      nota: "Quem faz por você é um pedido de ajuda pontual: buscar remédio, ficar na fila, entregar encomenda ou fazer outra tarefa combinada. Uma pessoa perto pode aceitar e o valor e o encontro são combinados no WhatsApp. O pedido passa por análise; confira quem é antes de combinar.",
       fields: [["tarefa", "Qual tarefa? *", "text"], ["quando", "Quando precisa? *", "date"],
                ["valor", "Quanto paga (R$, se tiver)", "number"]] },
     fotoAntigaHoje: { cat: "Foto antiga e foto de hoje", badge: "🖼️ Antes e hoje", grupo: "conheca", pendente: true, fotoObrigatoria: true, segundaFoto: true, zapOpt: true,
@@ -22641,7 +22642,7 @@ window.addEventListener("DOMContentLoaded", () => {
       fields: [["moraOnde", "Você mora onde agora? *", "text"], ["quemMandou", "Seu nome *", "text"]] },
     bancoHoras: { cat: "Banco de horas da vizinhança", badge: "🤝 Banco de horas", grupo: "cidade", pendente: true,
       titulo: "Oferecer ou pedir ajuda por horas", botao: "Entrar no banco de horas", done: "Encerrado", doneBtn: "Encerrar",
-      nota: "Você ajuda 1 hora e ganha 1 hora de ajuda de volta, sem dinheiro. Combine com cuidado e confira quem é a pessoa.",
+      nota: "É uma troca de tempo entre vizinhos: você pode oferecer ou pedir ajuda. Quem ajuda ganha o mesmo número de horas como crédito para pedir outra ajuda depois (1 hora ajudada = 1 hora de crédito). Não envolve dinheiro. Combine a tarefa, o horário e o local diretamente; quem recebeu a ajuda confirma quando ela acontecer.",
       fields: [["tipo", "Você quer o quê? *", "select", [["oferece", "Ofereço ajuda"], ["precisa", "Preciso de ajuda"]]],
                ["habilidade", "Ajuda com o quê? *", "text"], ["horas", "Quantas horas? *", "number"]] },
     memoriaCidade: { cat: "Memória da cidade", badge: "📜 Memória da cidade", grupo: "conheca", pendente: true, zapOpt: true,
@@ -22655,7 +22656,7 @@ window.addEventListener("DOMContentLoaded", () => {
       fields: [["validade", "Vale até quando? *", "date"]] },
     filaCidade: { cat: "Fila e atendimento da cidade", badge: "🎫 Atendimento da cidade", grupo: "cidade", empresaAdmin: true, semFoto: true,
       titulo: "Cadastrar atendimento", botao: "Responsável: cadastrar atendimento", done: "Encerrado", doneBtn: "Encerrar",
-      nota: "Lista de interesse cadastrada pelo responsável do lugar. Não é senha oficial de posto, banco nem prefeitura.",
+      nota: "Atendimento da cidade mostra listas de interesse cadastradas pelo responsável de um posto, banco, empresa ou outro local. Ela ajuda a organizar a procura antes do atendimento, mas não é senha oficial e não garante atendimento ou prioridade.",
       fields: [["lugar", "Lugar do atendimento *", "text"], ["dia", "Dia *", "date"], ["hora", "Hora *", "time"]] }
   };
   var CATS = Object.keys(KINDS).map(function (k) { return KINDS[k].cat; });
@@ -23779,6 +23780,14 @@ window.addEventListener("DOMContentLoaded", () => {
   }
   function renderBoca() {
     montarGrupos(); montarBlocos(); montarEntrada();
+    var comprar = grupoBox("comprar");
+    var achadoFeira = $("boca-bloco-achadosFeira");
+    var colheitaGrid = $("sonho-grid-feiraRoca");
+    var colheitaFeira = colheitaGrid && colheitaGrid.closest("div.space-y-3");
+    if (comprar && achadoFeira && colheitaFeira &&
+        achadoFeira.parentNode === comprar && colheitaFeira.parentNode === comprar) {
+      comprar.insertBefore(achadoFeira, colheitaFeira);
+    }
     Object.keys(KINDS).forEach(function (kind) {
       var grid = $("boca-grid-" + kind);
       if (!grid) return;
@@ -27157,7 +27166,6 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
         }
         porChapeu(wrap, 'logo');
       }
-      porChapeu(document.querySelector('.portal-acoes-flutuantes .portal-link-flutuante'), 'portal');
       porChapeu(document.querySelector('.portal-acoes-flutuantes .portal-whatsapp-flutuante'), 'whatsapp');
       porChapeu(document.querySelector('.portal-acoes-flutuantes .portal-instagram-flutuante'), 'instagram');
     }
@@ -30279,11 +30287,11 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     "quiz do vale": "Pergunta pra testar o que você sabe do Vale e ganhar XP.",
     "batalha das cidades": "Cidade que mais participa ganha. É brincadeira, sem prêmio inventado.",
     "alerta de oportunidades": "Aviso no celular quando sai oferta, vaga ou festa. Só pra quem marcou o sininho.",
-    "quem faz por voce": "Você pede uma tarefa — buscar remédio, ficar na fila, entregar encomenda — e pessoa perto aceita.",
+    "quem faz por voce": "Somos o time responsável por cuidar de tudo, com agilidade e atenção do início ao fim. Você pede uma tarefa — buscar remédio, ficar na fila, entregar encomenda — e uma pessoa perto aceita.",
     "ajuda com comercio": "Loja pede ajuda com arte, foto e divulgação pra vender mais.",
     "arte pra loja": "Pessoa faz banner, cardápio e arte pra rede social da loja.",
     "sino da cidade": "Aviso importante no celular: falta de água e luz, estrada e festa. Só recebe quem marcou o sininho.",
-    "banco de horas": "Você ajuda 1 hora e ganha 1 hora de ajuda de volta, sem dinheiro.",
+    "banco de horas": "Troca de ajuda entre vizinhos: cada hora ajudada vale 1 hora de crédito para pedir outra ajuda depois. Sem dinheiro; a outra pessoa confirma quando a ajuda acontecer.",
     "achados da feira": "Sobrou da feira e vai vender barato no fim do dia.",
     "caravana do vale": "Ônibus pra festa em outra cidade, com lista de quem vai.",
     "aniversario da cidade": "Dia do aniversário da cidade, com contagem pra festa.",
@@ -30301,7 +30309,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     "documento": "Documento achado ou perdido, sem mostrar número nenhum.",
     "colheita de hoje": "Produto da roça colhido hoje, com preço de hoje.",
     "feira online da roca": "Produto da roça vendido direto por quem plantou.",
-    "cesta da roca": "Cesta de produto da roça por semana, combinando com quem produz.",
+    "cesta da roca": "Cesta semanal de produtos da roça. Quem oferece informa os itens, o preço e os dias de entrega.",
     "chegou hoje": "Novidade que chegou na loja hoje. Vale só hoje.",
     "brecho": "Roupa usada barata, com foto só da peça.",
     "veiculo": "Moto, carro e bicicleta à venda, com a placa escondida.",
@@ -30795,6 +30803,9 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     html body #versiculo-topo #versiculo-dia-ref {
       color: #F5F4EF !important;
       opacity: 1 !important;
+    }
+    html body #versiculo-topo #versiculo-dia-texto {
+      color: #D9EEFF !important;
     }
   </style>
 
@@ -32958,13 +32969,21 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
       'class="flex-1 min-w-0 px-3 py-2.5 rounded-xl border border-sand-300 text-sm" autocomplete="off">' +
       '<button type="button" id="lista-aberta-add" class="px-4 py-2.5 rounded-xl text-white text-sm font-extrabold shrink-0" style="background:#526B50">Adicionar</button></div>' +
       '<ul id="lista-aberta-itens" class="mt-3 space-y-2 text-sm"></ul>' +
-      '<p id="lista-aberta-vazia" class="text-xs mt-2">Nada anotado ainda. Escreva o primeiro item aqui em cima.</p>';
+      '<p id="lista-aberta-vazia" class="text-xs mt-2">Nada anotado ainda. Escreva o primeiro item aqui em cima.</p>' +
+      '<button type="button" id="lista-aberta-salvar" class="mt-3 px-4 py-2.5 rounded-xl text-white text-sm font-extrabold" style="background:#315B47">💾 Salvar minha lista</button>';
     sec.appendChild(caixa);
     var CHAVE = "PORTAL_BR367_LISTA_ABERTA_V1";
     var itens = [];
     try { itens = JSON.parse(localStorage.getItem(CHAVE) || "[]"); } catch (e) {}
     if (!Array.isArray(itens)) itens = [];
-    function guardar() { try { localStorage.setItem(CHAVE, JSON.stringify(itens)); } catch (e) {} }
+    function guardar() {
+      try {
+        localStorage.setItem(CHAVE, JSON.stringify(itens));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
     function desenhar() {
       var ul = document.getElementById("lista-aberta-itens");
       var vazia = document.getElementById("lista-aberta-vazia");
@@ -32997,6 +33016,10 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
       inp.value = ""; guardar(); desenhar();
     }
     document.getElementById("lista-aberta-add").onclick = adicionar;
+    document.getElementById("lista-aberta-salvar").onclick = function () {
+      if (guardar()) showToast("Sua lista foi salva neste aparelho.");
+      else showToast("Não foi possível salvar a lista neste aparelho.", "error");
+    };
     document.getElementById("lista-aberta-item").addEventListener("keydown", function (e) {
       if (e.key === "Enter") { e.preventDefault(); adicionar(); }
     });
@@ -33059,6 +33082,64 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   };
 })();
 </script>
+
+<style id="portal-mobile-action-buttons">
+.portal-install-settings {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  flex: 0 0 auto;
+}
+#portal-settings-button {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  min-width: 40px !important;
+  max-width: 40px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(125, 50, 32, .45) !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, .72) !important;
+}
+#portal-settings-button > span {
+  display: inline-block !important;
+  max-width: none !important;
+  font-size: 19px !important;
+  line-height: 1 !important;
+}
+#portal-settings-button:focus-visible {
+  outline: 3px solid #D9A13A !important;
+  outline-offset: 2px !important;
+}
+@media (max-width: 380px) {
+  #portal-settings-button {
+    flex-basis: 36px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    height: 36px !important;
+  }
+}
+@media (max-width: 640px) {
+  button.text-white:not([aria-label]):not([aria-pressed]):not([role="tab"]):not(.dir-tab-btn):not([data-quick]):not(#lista-aberta-add) {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100%;
+    min-height: 44px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    grid-column: 1 / -1;
+  }
+  .flex:has(> button.text-white:not([aria-label]):not([aria-pressed]):not([role="tab"]):not(.dir-tab-btn):not([data-quick]):not(#lista-aberta-add)) {
+    flex-wrap: wrap;
+  }
+}
+</style>
 
 </body>
 </html>
