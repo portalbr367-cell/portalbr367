@@ -9764,6 +9764,21 @@ function closeModal(id) {
   const el = document.getElementById(id);
   if (el) el.classList.add("hidden");
 }
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "Escape" || e.defaultPrevented) return;
+  const abertos = Array.from(document.querySelectorAll('[id$="-modal"]')).filter(function (m) {
+    const s = getComputedStyle(m);
+    return !m.classList.contains("hidden") && s.display !== "none" && s.position === "fixed";
+  });
+  if (!abertos.length) return;
+  abertos.sort(function (a, b) {
+    return (parseInt(getComputedStyle(a).zIndex, 10) || 0) - (parseInt(getComputedStyle(b).zIndex, 10) || 0);
+  });
+  const topo = abertos[abertos.length - 1];
+  const botao = topo.querySelector('button[aria-label="Fechar"], button[onclick*="closeModal(\'' + topo.id + '\')"]');
+  if (botao) botao.click();
+  else closeModal(topo.id);
+});
 function copyTextToClipboard(text, label = "Texto") {
   const temp = document.createElement("textarea");
   temp.value = text;
