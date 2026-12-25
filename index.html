@@ -10302,22 +10302,64 @@ window.submitPlacePhoto = async function() {
 let activeStoryIndex = 0;
 let storyPaused = false;
 let storyTimer = null;
+
+/* PORTAL-EGRESS-25-12: cache curto + dedupe. Ads/stories ficam 5 min
+   na sessao; participants so na memoria (nunca senha salva no aparelho).
+   Escrita invalida a tabela. */
+window.__portalSupaMem = window.__portalSupaMem || {};
+window.__portalSupaInflight = window.__portalSupaInflight || {};
+window.portalSupaInvalidate = function(table){
+  Object.keys(window.__portalSupaMem).forEach(function(k){ if(k.indexOf(table+'|')===0) delete window.__portalSupaMem[k]; });
+  try{ Object.keys(sessionStorage).forEach(function(k){ if(k.indexOf('PORTAL_SUPA_'+table+'_')===0) sessionStorage.removeItem(k); }); }catch(e){}
+};
+window.portalSupaCached = async function(table, query, loader){
+  var key=table+'|'+(query||''), now=Date.now();
+  var ttl=table==='participants'?60000:300000;
+  var hit=window.__portalSupaMem[key];
+  if(hit && now-hit.t<ttl) return JSON.parse(JSON.stringify(hit.rows));
+  if(table!=='participants'){
+    try{
+      var raw=sessionStorage.getItem('PORTAL_SUPA_'+table+'_'+encodeURIComponent(query||''));
+      var saved=raw?JSON.parse(raw):null;
+      if(saved && now-saved.t<ttl && Array.isArray(saved.rows)){
+        window.__portalSupaMem[key]=saved;
+        return JSON.parse(JSON.stringify(saved.rows));
+      }
+    }catch(e){}
+  }
+  if(window.__portalSupaInflight[key]) return JSON.parse(JSON.stringify(await window.__portalSupaInflight[key]));
+  var p=(async function(){ return await loader(); })();
+  window.__portalSupaInflight[key]=p;
+  try{
+    var rows=await p;
+    if(Array.isArray(rows)){
+      var rec={t:Date.now(),rows:rows};
+      window.__portalSupaMem[key]=rec;
+      if(table!=='participants'){
+        try{ sessionStorage.setItem('PORTAL_SUPA_'+table+'_'+encodeURIComponent(query||''),JSON.stringify(rec)); }catch(e){}
+      }
+    }
+    return rows;
+  } finally { delete window.__portalSupaInflight[key]; }
+};
 const SUPABASE_URL = "https://mqiiveyopiljnknikdgn.supabase.co";
 const SUPABASE_KEY = "sb_publishable_deTuYFoZmpxjTC5_OWSslw_OXSCtdMq";
 async function supabaseStories(method, body, query) {
+  if (method === "GET") return window.portalSupaCached("stories", query, () => supabaseStories("GET_RAW", body, query));
+  if (method !== "GET_RAW") window.portalSupaInvalidate("stories");
   try {
     const res = await fetch(SUPABASE_URL + "/rest/v1/stories" + (query || ""), {
-      method,
+      method: method === "GET_RAW" ? "GET" : method,
       headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
       body: body ? JSON.stringify(body) : void 0
     });
-    if (method === "GET" && res.ok) return await res.json();
+    if ((method === "GET" || method === "GET_RAW") && res.ok) return await res.json();
   } catch (e) {
   }
   return null;
 }
 async function loadSupabaseStories() {
-  const rows = await supabaseStories("GET", null, "?select=*&order=created_at.desc");
+  const rows = await supabaseStories("GET", null, "?select=id,author_name,city,caption,media_type,media_url,views,likes,created_at&order=created_at.desc&limit=100");
   if (!Array.isArray(rows)) return;
   const remote = rows.map((r) => ({ id: r.id, authorName: r.author_name, city: r.city, caption: r.caption, mediaType: r.media_type, mediaUrl: r.media_url, views: r.views || 0, likes: r.likes || [], status: "aprovado", createdAt: new Date(r.created_at).getTime() }));
   const ids = new Set(remote.map((r) => r.id));
@@ -10331,13 +10373,15 @@ try {
 } catch (e) {
 }
 async function supabaseAds(method, body, query) {
+  if (method === "GET") return window.portalSupaCached("ads", query, () => supabaseAds("GET_RAW", body, query));
+  if (method !== "GET_RAW") window.portalSupaInvalidate("ads");
   try {
     const res = await fetch(SUPABASE_URL + "/rest/v1/ads" + (query || ""), {
-      method,
+      method: method === "GET_RAW" ? "GET" : method,
       headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal,resolution=merge-duplicates" },
       body: body ? JSON.stringify(body) : void 0
     });
-    if (method === "GET" && res.ok) return await res.json();
+    if ((method === "GET" || method === "GET_RAW") && res.ok) return await res.json();
   } catch (e) {
   }
   return null;
@@ -10550,7 +10594,7 @@ try {
 }
 async function loadSupabaseAds() {
   var _a;
-  const rows = await supabaseAds("GET", null, "?select=*&order=created_at.desc");
+  const rows = await supabaseAds("GET", null, "?select=id,data&order=created_at.desc&limit=1000");
   if (!Array.isArray(rows)) return;
   const rawAll = rows.map((r) => r.data ? { ...r.data, _rowId: r.id } : null).filter(Boolean);
   rawAll.filter((a) => a._type === "portal_deleted" && a.targetId).forEach((a) => window.portalDeletedIds.add(a.targetId));
@@ -11064,9 +11108,11 @@ window.confirmWhatsAppAlert = function() {
 };
 window.renderWhatsAppAlertButton();
 async function supabaseParticipants(method, body, query) {
+  if (method === "GET") return window.portalSupaCached("participants", query, () => supabaseParticipants("GET_RAW", body, query));
+  if (method !== "GET_RAW") window.portalSupaInvalidate("participants");
   try {
-    const res = await fetch(SUPABASE_URL + "/rest/v1/participants" + (query || ""), { method, headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: body ? JSON.stringify(body) : void 0 });
-    if (method === "GET" && res.ok) return await res.json();
+    const res = await fetch(SUPABASE_URL + "/rest/v1/participants" + (query || ""), { method: method === "GET_RAW" ? "GET" : method, headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: body ? JSON.stringify(body) : void 0 });
+    if ((method === "GET" || method === "GET_RAW") && res.ok) return await res.json();
   } catch (e) {
   }
   return null;
@@ -11078,7 +11124,7 @@ window.syncParticipantRecord = function(p) {
 async function portalFetchParticipantById(id) {
   const local = state.participants.find((u) => u.id === id);
   if (local) return local;
-  const rows = await supabaseParticipants("GET", null, "?id=eq." + encodeURIComponent(id) + "&select=*");
+  const rows = await supabaseParticipants("GET", null, "?id=eq." + encodeURIComponent(id) + "&select=id,whatsapp,password,data,blocked&limit=1");
   if (Array.isArray(rows) && rows.length && rows[0].data) {
     state.participants.push(rows[0].data);
     return rows[0].data;
@@ -12999,7 +13045,7 @@ window.portalItemInSelectedCity=function(item){if(!item)return false;const sel=n
 window.portalReachLabel=function(item){const o=item&&(item.originCity||item.city)||"";const s=item&&item.reachAuthorized&&Array.isArray(item.serviceCities)?item.serviceCities:[];return "Origem: "+o+(s.length?" • Atende: "+s.join(", "):"");};
 window.portalSelectedCities=function(id){const el=document.getElementById(id);return el?Array.from(el.selectedOptions||[]).map(o=>o.value).filter(Boolean):[];};
 window.portalSetSelectedCities=function(id,cities){const el=document.getElementById(id);if(!el)return;const set=new Set(cities||[]);Array.from(el.options).forEach(o=>o.selected=set.has(o.value));};
-window.portalRemoteParticipants=async function(){const rows=await supabaseParticipants("GET",null,"?select=id,whatsapp,data");return Array.isArray(rows)?rows.map(r=>r.data||{}).filter(p=>p&&p.id):[];};
+window.portalRemoteParticipants=async function(){const rows=await supabaseParticipants("GET",null,"?select=id,data&limit=1000");return Array.isArray(rows)?rows.map(r=>r.data||{}).filter(p=>p&&p.id):[];};
 window.portalCheckUsernameLive=function(input){ /* ARROBA-PONTUACAO-19-12 */
   if(!input||input._portalUsernameLive)return;input._portalUsernameLive=true;
   var fb=document.getElementById(input.id+"-feedback");
@@ -21756,8 +21802,12 @@ window.addEventListener("DOMContentLoaded", () => {
         esc(state.selectedCity) + "</strong>. Quem quiser, marca a caixinha no cadastro ou em Minha Conta.</div>";
   }
   function loadBirthdays() {
-    if (!window.portalRemoteParticipants) return;
-    window.portalRemoteParticipants().then(function (rows) {
+    if (typeof supabaseParticipants !== "function") return;
+    supabaseParticipants("GET", null, "?select=id,firstName:data-%3E%3EfirstName,lastName:data-%3E%3ElastName,commercialName:data-%3E%3EcommercialName,username:data-%3E%3Eusername,city:data-%3E%3Ecity,originCity:data-%3E%3EoriginCity,avatarUrl:data-%3E%3EavatarUrl,birthdayDayMonth:data-%3E%3EbirthdayDayMonth,birthdayOptIn:data-%3E%3EbirthdayOptIn,birthdayAdult:data-%3E%3EbirthdayAdult,isCEO:data-%3E%3EisCEO,role:data-%3E%3Erole,emLuto:data-%3E%3EemLuto,deactivated:data-%3E%3Edeactivated,status:data-%3E%3Estatus&data-%3E%3EbirthdayOptIn=eq.true&limit=500").then(function (rows) {
+      rows = (rows || []).map(function (p) {
+        ["birthdayOptIn","birthdayAdult","isCEO","emLuto","deactivated"].forEach(function(k){ p[k] = p[k] === true || p[k] === "true"; });
+        return p;
+      });
       remoteBirthdays = (rows || []).map(function (p) {
         return { id: p.id, firstName: p.firstName, lastName: p.lastName, commercialName: p.commercialName,
           username: p.username, city: p.city, originCity: p.originCity, avatarUrl: p.avatarUrl,
@@ -22653,7 +22703,7 @@ window.addEventListener("DOMContentLoaded", () => {
   };
   function loadRatings() {
     if (typeof supabaseAds !== "function") return;
-    supabaseAds("GET", null, "?select=*&order=created_at.desc&limit=1000").then(function (rows) {
+    supabaseAds("GET", null, "?select=id,data&data-%3E%3E_type=eq.portal_rating&order=created_at.desc&limit=200").then(function (rows) {
       (rows || []).forEach(function (row) {
         var r = row && row.data ? row.data : row;
         if (r && r._type === "portal_rating" && r.id
@@ -27433,7 +27483,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
        sincronizado veio sem hash, e avisa se a busca falhou pra
        nao dizer "senha errada" quando foi a internet. */
     var remoteOriginal = window.portalRemoteParticipants;
-    window.portalRemoteParticipants = async function () {
+    window.portalRemoteParticipants = async function (rawIdentificador) {
       window.__portalRemoteParticipantsOk = false;
       try {
         if (typeof supabaseParticipants !== "function") {
@@ -27441,7 +27491,22 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
           window.__portalRemoteParticipantsOk = Array.isArray(reserva);
           return Array.isArray(reserva) ? reserva : [];
         }
-        var rows = await supabaseParticipants("GET", null, "?select=id,whatsapp,password,data,blocked");
+        var consulta = "?select=id,password,data,blocked&limit=1000";
+        var ident = String(rawIdentificador || "").trim().toLowerCase();
+        if (ident) {
+          var digitos = ident.replace(/\D/g, "");
+          var usuario = ident.replace(/^@/, "");
+          var filtros = ["data-%3E%3Eemail.ilike." + encodeURIComponent(ident),
+            "data-%3E%3Eusername.ilike." + encodeURIComponent(usuario)];
+          if (digitos) {
+            filtros.push("whatsapp.eq." + digitos);
+            filtros.push("data-%3E%3EphoneDigits.eq." + digitos);
+            if (digitos.indexOf("55") === 0) filtros.push("whatsapp.eq." + digitos.slice(2));
+            else filtros.push("whatsapp.eq.55" + digitos);
+          }
+          consulta = "?select=id,password,data,blocked&or=(" + filtros.join(",") + ")&limit=20";
+        }
+        var rows = await supabaseParticipants("GET", null, consulta);
         if (!Array.isArray(rows)) return [];
         window.__portalRemoteParticipantsOk = true;
         return rows.map(function (r) {
@@ -27552,7 +27617,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
       var remotos = [];
       var servidorOk = false;
       try {
-        remotos = await window.portalRemoteParticipants();
+        remotos = await window.portalRemoteParticipants(raw);
         servidorOk = !!window.__portalRemoteParticipantsOk;
       } catch (err) { remotos = []; }
       remotos = (remotos || []).filter(function (p) { return combina(p, raw); });
