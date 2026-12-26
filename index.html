@@ -6028,6 +6028,7 @@ html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-ac
       <!-- Navegação Rápida -->
       <nav class="mt-2 pt-2 border-t border-sand-200 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-bold">
         <a href="#onde-comer" onclick="return portalQuickOpenNow(event)" aria-label="Aberto agora" class="px-3 py-1.5 rounded-xl bg-white border border-emerald-600/40 text-emerald-700 whitespace-nowrap transition"><span aria-hidden="true" style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#22ff66;animation:portalBlink .7s infinite alternate"></span> Aberto agora</a>
+        <a href="#hero-portal" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">Viva o Portal</a>
         <!-- ALMOCAR-LANCHE-TROCA-16-12: um botao so, trocando pelo horario (dia: almocar / noite: lanche e pizza) -->
         <a href="#onde-comer" id="nav-almocar-lanche" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">🍽️ Onde almoçar</a>
           <script>
@@ -11006,21 +11007,23 @@ function renderCityMonumentCard() {
               <p class="text-[11px] font-extrabold uppercase tracking-widest text-terracotta-600">\u26EA Cart\xE3o da cidade</p>
               <div class="flex flex-wrap items-start justify-between gap-2 mt-1">
                 <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight text-charcoal-900">${escapeHTML(cityInfo.monument)}</h2>
-                <button type="button" onclick="copyTextToClipboard('${escapeHTML(cityInfo.cep)}', 'CEP de ${escapeHTML(cityInfo.name)}')" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-terracotta-500 hover:text-white border border-sand-300 text-xs font-extrabold text-charcoal-900 transition flex items-center gap-1.5">
-                  <i class="fa-solid fa-envelopes-bulk text-terracotta-500"></i>
-                  <span>CEP: ${escapeHTML(cityInfo.cep)}</span>
-                  <i class="fa-regular fa-copy text-[11px]"></i>
-                </button>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="copyTextToClipboard('${escapeHTML(cityInfo.cep)}', 'CEP de ${escapeHTML(cityInfo.name)}')" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-terracotta-500 hover:text-white border border-sand-300 text-xs font-extrabold text-charcoal-900 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-envelopes-bulk text-terracotta-500"></i>
+                    <span>CEP: ${escapeHTML(cityInfo.cep)}</span>
+                    <i class="fa-regular fa-copy text-[11px]"></i>
+                  </button>
+                  ${lugarConfirmado ? `<a href="${mapsUrl}" target="_blank" rel="noopener" class="portal-como-chegar px-3.5 py-1.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-xs font-bold transition"><i class="fa-solid fa-route mr-1.5"></i>Como chegar</a>` : ""}
+                </div>
               </div>
               <p class="text-xs sm:text-sm font-bold text-terracotta-700 mt-2">
                 <i class="fa-solid fa-church mr-1.5"></i>${escapeHTML(cityInfo.name)}
               </p>
               <p class="text-xs sm:text-sm text-charcoal-800/85 mt-1.5">${escapeHTML(cityInfo.desc)}</p>${cityInfo.photoCredit ? `<p class="text-[11px] text-charcoal-800/70 mt-1.5">Foto: ${escapeHTML(cityInfo.photoCredit)}${cityInfo.photoSource ? ` • <a href="${escapeHTML(cityInfo.photoSource)}" target="_blank" rel="noopener" class="underline font-bold">ver a foto original</a>` : ""}</p>` : ""}${cityPage.status === "nao-iniciada" || cityPage.status === "pesquisando" ? `<p class="text-[11px] text-charcoal-800/70 mt-1.5">Página de ${escapeHTML(cityInfo.name)} em construção: pesquisando com moradores, sem inventar história nem foto.</p>` : ""}
             </div>
-            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-sand-200">
-              ${lugarConfirmado ? `<a href="${mapsUrl}" target="_blank" rel="noopener" class="portal-como-chegar px-3.5 py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-xs font-bold transition"><i class="fa-solid fa-route mr-1.5"></i>Como chegar</a>` : ""}
+            <div class="flex flex-nowrap items-center gap-2 pt-2 border-t border-sand-200">
               <button type="button" onclick="copyTextToClipboard(location.origin + location.pathname + '?cidade=' + encodeURIComponent(state.selectedCity), 'Link de ' + state.selectedCity)" class="px-3.5 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300 text-charcoal-900 text-xs font-bold transition">\u{1F517} Link desta cidade</button>
-              <label class="px-3.5 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300 text-charcoal-900 text-xs font-bold cursor-pointer transition">
+              <label class="px-3.5 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300 text-charcoal-900 text-xs font-bold cursor-pointer transition whitespace-nowrap">
                 <i class="fa-solid fa-camera mr-1.5 text-terracotta-500"></i>Enviar Foto do Monumento
                 <input autocomplete="off" type="file" accept="image/*" onchange="handleResidentMonumentUpload(event)" class="hidden" />
               </label>
@@ -23989,9 +23992,11 @@ window.addEventListener("DOMContentLoaded", () => {
     var nav = document.querySelector("header nav");
     if (!nav || nav.querySelector("[data-grupo-menu]")) return;
     var aberto = nav.querySelector("a[href='#onde-comer']");
+    var viva = nav.querySelector("a[href='#hero-portal']");
     var almocar = $("nav-almocar-lanche");
     nav.innerHTML = "";
     if (aberto) nav.appendChild(aberto);
+    if (viva) nav.appendChild(viva);
     if (almocar) nav.appendChild(almocar);
     /* CONHECA-ANTES-20-12: na barra, Conheca sua cidade vem
        antes de Pra onde ir. So a barra muda de ordem; as

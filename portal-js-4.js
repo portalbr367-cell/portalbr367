@@ -404,9 +404,11 @@
     var nav = document.querySelector("header nav");
     if (!nav || nav.querySelector("[data-grupo-menu]")) return;
     var aberto = nav.querySelector("a[href='#onde-comer']");
+    var viva = nav.querySelector("a[href='#hero-portal']");
     var almocar = $("nav-almocar-lanche");
     nav.innerHTML = "";
     if (aberto) nav.appendChild(aberto);
+    if (viva) nav.appendChild(viva);
     if (almocar) nav.appendChild(almocar);
     /* CONHECA-ANTES-20-12: na barra, Conheca sua cidade vem
        antes de Pra onde ir. So a barra muda de ordem; as
