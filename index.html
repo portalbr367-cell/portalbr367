@@ -4902,8 +4902,9 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <i class="fa-solid fa-download text-ochre-500"></i>
             <span>Instalar app</span>
           </button>
-          <button type="button" id="portal-settings-button" onclick="openAdminSettings()" aria-label="Configurações" title="Configurações" class="hover:text-ochre-500 transition font-semibold flex items-center gap-1">
-            <span id="header-admin-status-label" aria-hidden="true">⚙️</span>
+          <button type="button" id="portal-adm-button" onclick="openAdminGate()" aria-label="ADM" title="ADM" class="hover:text-ochre-500 transition font-semibold flex items-center gap-1">
+            <i class="fa-solid fa-shield-halved text-ochre-500" aria-hidden="true"></i>
+            <span id="header-admin-status-label">ADM</span>
           </button>
         </div>
         <span class="text-sand-400">|</span>
@@ -14770,10 +14771,6 @@ window.openAdminGate = function() {
     openModal("admin-login-modal");
   }
 };
-window.openAdminSettings = function() {
-  state.activeAdminModule = "configuracoes";
-  window.openAdminGate();
-};
 window.handleAdminLogin = async function(e) {
   e.preventDefault();
   const email = document.getElementById("admin-email-input").value.trim().toLowerCase();
@@ -14835,7 +14832,7 @@ window.logoutAdmin = function() {
 function updateAdminHeaderLabels() {
   const lbl = document.getElementById("header-admin-status-label");
   const topLbl = document.getElementById("topbar-admin-quick-label");
-  if (lbl) lbl.textContent = "⚙️";
+  if (lbl) lbl.textContent = state.isAdmin ? "ADM ativo" : "ADM";
   if (topLbl) topLbl.textContent = state.isAdmin ? "Painel Admin" : "Admin";
 }
 function renderAdminCentral() {
@@ -33247,38 +33244,39 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   gap: .45rem;
   flex: 0 0 auto;
 }
-#portal-settings-button {
+#portal-adm-button {
   box-sizing: border-box !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  flex: 0 0 40px !important;
-  width: 40px !important;
-  min-width: 40px !important;
-  max-width: 40px !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 64px !important;
+  max-width: none !important;
   height: 36px !important;
   min-height: 36px !important;
-  padding: 0 !important;
+  padding: 0 .55rem !important;
   border: 1px solid rgba(125, 50, 32, .45) !important;
   border-radius: 10px !important;
   background: rgba(255, 255, 255, .72) !important;
 }
-#portal-settings-button > span {
+#portal-adm-button > span {
   display: inline-block !important;
   max-width: none !important;
-  font-size: 19px !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
   line-height: 1 !important;
 }
-#portal-settings-button:focus-visible {
+#portal-adm-button:focus-visible {
   outline: 3px solid #D9A13A !important;
   outline-offset: 2px !important;
 }
 @media (max-width: 380px) {
-  #portal-settings-button {
-    flex-basis: 36px !important;
-    width: 36px !important;
-    min-width: 36px !important;
-    max-width: 36px !important;
+  #portal-adm-button {
+    flex-basis: auto !important;
+    width: auto !important;
+    min-width: 58px !important;
+    max-width: none !important;
     height: 36px !important;
   }
 }
