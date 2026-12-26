@@ -64,23 +64,49 @@
       html body header.portal-main-header .portal-header-text{
         min-width:0!important;max-width:100%!important}
     }
-    /* Busca ate a parede do celular 26-12 (full-bleed) */
-    @media (max-width:767px){
-      html body main #hero-portal .portal-search-pill.portal-search-pill{
-        width:100vw!important;max-width:100vw!important;
-        margin-left:calc(50% - 50vw)!important;
-        margin-right:calc(50% - 50vw)!important;
-        padding-left:0!important;padding-right:0!important;
-        box-sizing:border-box!important}
-      html body main #hero-portal .portal-search-pill.portal-search-pill>div,
-      html body main #hero-portal .portal-search-pill.portal-search-pill>button{
-        width:100%!important;max-width:100%!important;
-        margin-left:0!important;margin-right:0!important;
-        box-sizing:border-box!important}
-      html body main #hero-portal .portal-search-pill.portal-search-pill>div{min-width:0!important}
-      html body main #hero-portal #hero-search-input{min-width:0!important;width:100%!important;box-sizing:border-box!important}
-    }
-  </style>
+      </style>
+<style id="portal-busca-padrao-26-12">
+@media(max-width:767px){
+ html body main #hero-portal .portal-search-pill.portal-search-pill,
+ html body main #hero-portal .portal-quick-search-highlight{
+  width:100%!important;max-width:100%!important;
+  margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+ html body main #hero-portal .portal-search-pill.portal-search-pill{padding:.625rem!important}
+ html body main #hero-portal .portal-search-pill>div,
+ html body main #hero-portal .portal-search-pill>button{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+}
+</style>
+<style id="portal-glass-neu-26-12">
+/* Glassmorphism + Neumorphism 3D Premium — só botões/controles.
+   Cores oficiais: #172B45 #C5A45B #526B50 #C2593F #F5EFE6.
+   Sem backdrop-filter em massa (não travar celular): vidro por gradiente translúcido. */
+button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]{
+ border-radius:999px !important;
+ border:1px solid rgba(197,164,91,.55) !important;
+ background-image:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.06) 42%,rgba(23,43,69,.10)) !important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 5px rgba(23,43,69,.14),0 5px 12px rgba(23,43,69,.18),0 1px 3px rgba(197,164,91,.22) !important;
+ transition:transform .16s ease,box-shadow .16s ease,filter .16s ease !important;
+ -webkit-tap-highlight-color:transparent;
+}
+button:active,[role="button"]:active,input[type="button"]:active,input[type="submit"]:active{
+ transform:translateY(1px) scale(.985) !important;
+ box-shadow:inset 0 2px 6px rgba(23,43,69,.22),inset 0 -1px 0 rgba(255,255,255,.35),0 2px 6px rgba(23,43,69,.16) !important;
+ filter:brightness(1.04);
+}
+@media(hover:hover){button:hover,[role="button"]:hover{filter:brightness(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 5px rgba(23,43,69,.12),0 8px 18px rgba(23,43,69,.22),0 2px 5px rgba(197,164,91,.28) !important}}
+input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]),select,textarea{
+ border-radius:18px !important;
+ border:1px solid rgba(197,164,91,.50) !important;
+ background-image:linear-gradient(145deg,rgba(255,255,255,.35),rgba(245,239,230,.08)) !important;
+ box-shadow:inset 0 2px 6px rgba(23,43,69,.10),inset 0 -1px 0 rgba(255,255,255,.55),0 4px 10px rgba(23,43,69,.10) !important;
+ transition:box-shadow .16s ease,border-color .16s ease !important;
+}
+input:focus,select:focus,textarea:focus{border-color:rgba(197,164,91,.9) !important;box-shadow:inset 0 2px 6px rgba(23,43,69,.08),0 0 0 3px rgba(197,164,91,.22),0 6px 14px rgba(23,43,69,.14) !important;outline:none !important}
+button:focus-visible,[role="button"]:focus-visible{outline:2px solid rgba(197,164,91,.85) !important;outline-offset:2px}
+button svg,button i,[role="button"] svg,[role="button"] i{vertical-align:middle}
+@media(prefers-reduced-motion:reduce){button,[role="button"],input,select,textarea{transition:none !important}}
+</style>
+
   <meta charset="UTF-8" />
   <meta name="portal-build" content="10" /> <!-- ATUALIZA-NOVO-19-12 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -4787,13 +4813,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
       min-height: 36px !important; height: 36px !important;
       padding: 7px 10px !important; font-size: 11px !important;
     }
-    /* busca nao fica atras dos flutuantes no celular */
-    @media (max-width: 640px) {
-      html body main #hero-portal .portal-search-pill {
-        margin-right: 44px !important;
-      }
-    }
-  </style>
+      </style>
   <style id="portal-cidades-lista-20-12">
     /* CIDADES-LISTA-20-12: lista das 55 cidades com fundo
        solido, sem transparencia e sem piscar (print 12:06). */
