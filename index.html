@@ -5417,6 +5417,196 @@ html body #stories-bar#stories-bar #stories-carousel > button:focus-visible{
   outline-offset:2px !important;
 }
 </style>
+<style id="portal-versiculo-menor-anel-story-26-12">
+/* Versiculo ainda menor + anel bonito no Adicionar story.
+   So visual: mesmo lugar, texto e funcao. Sem sombra. */
+html body main #versiculo-topo#versiculo-topo{
+  width:min(320px,88vw) !important;
+  max-width:min(320px,88vw) !important;
+  padding-top:.35rem !important;
+  padding-bottom:.1rem !important;
+}
+html body main #versiculo-topo#versiculo-topo .palavra-hoje-card{
+  width:100% !important;
+  max-width:320px !important;
+  border-radius:.7rem !important;
+  box-shadow:none !important;
+}
+html body main #versiculo-topo#versiculo-topo .palavra-hoje-topo{
+  padding:.34rem .55rem .28rem !important;
+}
+html body main #versiculo-topo#versiculo-topo .palavra-hoje-titulo-linha{
+  gap:.4rem !important;
+}
+html body main #versiculo-topo#versiculo-topo .palavra-hoje-icone,
+html body main #versiculo-topo#versiculo-topo .palavra-hoje-icone svg{
+  width:.85rem !important;
+  height:.85rem !important;
+  max-width:.85rem !important;
+  max-height:.85rem !important;
+  flex:0 0 .85rem !important;
+}
+html body main #versiculo-topo#versiculo-topo .palavra-hoje-card h2{
+  font-size:clamp(.66rem,3vw,.84rem) !important;
+  line-height:1.05 !important;
+  white-space:nowrap !important;
+}
+html body main #versiculo-topo#versiculo-topo .palavra-hoje-subtitulo{
+  margin-top:.14rem !important;
+  font-size:clamp(.58rem,2.4vw,.68rem) !important;
+  line-height:1.12 !important;
+}
+html body main #versiculo-topo#versiculo-topo .palavra-hoje-corpo{
+  padding:.4rem .55rem .34rem !important;
+}
+html body main #versiculo-topo#versiculo-topo #versiculo-dia-texto{
+  font-size:clamp(.86rem,3.6vw,1.05rem) !important;
+  line-height:1.1 !important;
+}
+html body main #versiculo-topo#versiculo-topo #versiculo-dia-ref{
+  margin-top:.18rem !important;
+  font-size:.64rem !important;
+  line-height:1.1 !important;
+}
+html body main #versiculo-topo#versiculo-topo .palavra-hoje-rodape{
+  margin-top:.28rem !important;
+  padding-top:.22rem !important;
+  gap:.3rem !important;
+  font-size:clamp(.48rem,1.9vw,.56rem) !important;
+}
+html body main #versiculo-topo#versiculo-topo .palavra-hoje-coracao{
+  min-width:28px !important;
+  min-height:28px !important;
+  width:28px !important;
+  height:28px !important;
+  padding:0 !important;
+  box-shadow:none !important;
+}
+/* Anel dourado/terracota/verde ao redor do + de Adicionar.
+   So o primeiro botao; Pedro e os outros seguem sem sombra. */
+html body #stories-bar#stories-bar #stories-carousel#stories-carousel > button:first-child > div:first-child{
+  border:3px solid transparent !important;
+  outline:2px solid #C5A45B !important;
+  outline-offset:2px !important;
+  border-radius:50% !important;
+  background-color:transparent !important;
+  background-image:
+    linear-gradient(145deg,#FFF7EA 0%,#F7EFE3 100%),
+    conic-gradient(from 210deg,#C5A45B,#C2593F,#526B50,#C5A45B) !important;
+  background-origin:border-box !important;
+  background-clip:padding-box,border-box !important;
+  box-shadow:none !important;
+  text-shadow:none !important;
+  filter:none !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  color:#C2593F !important;
+}
+html body #stories-bar#stories-bar #stories-carousel#stories-carousel > button:first-child > div:first-child i{
+  box-shadow:none !important;
+  text-shadow:none !important;
+  filter:none !important;
+}
+/* Sino: mesma caixa 40x40 nos dois estados, emoji com respiro.
+   Desligado leva corte diagonal; ligado fica sem corte. */
+html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn,
+html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn[aria-pressed="false"],
+html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-active{
+  width:40px !important;
+  min-width:40px !important;
+  max-width:40px !important;
+  height:40px !important;
+  min-height:40px !important;
+  max-height:40px !important;
+  flex:0 0 40px !important;
+  padding:0 !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  overflow:visible !important;
+  font-size:16px !important;
+  line-height:1.25 !important;
+  letter-spacing:0 !important;
+  text-indent:0 !important;
+  white-space:nowrap !important;
+  transform:none !important;
+  filter:none !important;
+  opacity:1 !important;
+  box-sizing:border-box !important;
+  position:relative !important;
+}
+/* Corte diagonal so no sino desligado (aria-pressed=false e sem
+   is-active); ao ligar, o corte some e fica so o pontinho. */
+html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn[aria-pressed="false"]:not(.is-active)::before{
+  content:"" !important;
+  position:absolute !important;
+  left:50% !important;
+  top:50% !important;
+  width:28px !important;
+  height:3px !important;
+  border-radius:999px !important;
+  background:#C2593F !important;
+  box-shadow:0 0 0 1.5px #FFF7EA !important;
+  transform:translate(-50%,-50%) rotate(45deg) !important;
+  pointer-events:none !important;
+  z-index:2 !important;
+}
+html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn[aria-pressed="true"]::before,
+html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-active::before{
+  content:none !important;
+  display:none !important;
+}
+/* Minha Conta no celular: Perfil/Desativar numa linha,
+   Excluir/Sair embaixo, todos visiveis sem sumir na lateral. */
+@media (max-width:767px){
+  html body #participant-dashboard-modal#participant-dashboard-modal > div > div:first-child{
+    position:relative !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    justify-content:flex-start !important;
+    gap:.65rem !important;
+    padding:1rem !important;
+    box-sizing:border-box !important;
+    overflow:visible !important;
+  }
+  html body #participant-dashboard-modal#participant-dashboard-modal > div > div:first-child > div:first-child{
+    padding-right:2.5rem !important;
+    box-sizing:border-box !important;
+  }
+  html body #participant-dashboard-modal#participant-dashboard-modal > div > div:first-child > div:last-child{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+    gap:.45rem !important;
+    width:100% !important;
+    max-width:100% !important;
+    box-sizing:border-box !important;
+    overflow:visible !important;
+  }
+  html body #participant-dashboard-modal#participant-dashboard-modal > div > div:first-child > div:last-child > button{
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    min-height:38px !important;
+    padding:.45rem .35rem !important;
+    box-sizing:border-box !important;
+    white-space:normal !important;
+    overflow:visible !important;
+    text-overflow:clip !important;
+    line-height:1.15 !important;
+  }
+  html body #participant-dashboard-modal#participant-dashboard-modal > div > div:first-child > div:last-child > button:last-child{
+    position:absolute !important;
+    top:1rem !important;
+    right:1rem !important;
+    width:32px !important;
+    min-width:32px !important;
+    max-width:32px !important;
+    height:32px !important;
+    min-height:32px !important;
+    padding:0 !important;
+  }
+}
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
@@ -35011,6 +35201,196 @@ html body #stories-bar#stories-bar #stories-carousel > button .story-ring span{
 html body #stories-bar#stories-bar #stories-carousel > button:focus-visible{
   outline:2px solid #C5A45B !important;
   outline-offset:2px !important;
+}
+</style>
+<style id="portal-versiculo-menor-anel-story-fim-26-12">
+/* Versiculo ainda menor + anel bonito no Adicionar story.
+   So visual: mesmo lugar, texto e funcao. Sem sombra. */
+html body main #versiculo-topo#versiculo-topo{
+  width:min(320px,88vw) !important;
+  max-width:min(320px,88vw) !important;
+  padding-top:.35rem !important;
+  padding-bottom:.1rem !important;
+}
+html body main #versiculo-topo#versiculo-topo .palavra-hoje-card{
+  width:100% !important;
+  max-width:320px !important;
+  border-radius:.7rem !important;
+  box-shadow:none !important;
+}
+html body main #versiculo-topo#versiculo-topo .palavra-hoje-topo{
+  padding:.34rem .55rem .28rem !important;
+}
+html body main #versiculo-topo#versiculo-topo .palavra-hoje-titulo-linha{
+  gap:.4rem !important;
+}
+html body main #versiculo-topo#versiculo-topo .palavra-hoje-icone,
+html body main #versiculo-topo#versiculo-topo .palavra-hoje-icone svg{
+  width:.85rem !important;
+  height:.85rem !important;
+  max-width:.85rem !important;
+  max-height:.85rem !important;
+  flex:0 0 .85rem !important;
+}
+html body main #versiculo-topo#versiculo-topo .palavra-hoje-card h2{
+  font-size:clamp(.66rem,3vw,.84rem) !important;
+  line-height:1.05 !important;
+  white-space:nowrap !important;
+}
+html body main #versiculo-topo#versiculo-topo .palavra-hoje-subtitulo{
+  margin-top:.14rem !important;
+  font-size:clamp(.58rem,2.4vw,.68rem) !important;
+  line-height:1.12 !important;
+}
+html body main #versiculo-topo#versiculo-topo .palavra-hoje-corpo{
+  padding:.4rem .55rem .34rem !important;
+}
+html body main #versiculo-topo#versiculo-topo #versiculo-dia-texto{
+  font-size:clamp(.86rem,3.6vw,1.05rem) !important;
+  line-height:1.1 !important;
+}
+html body main #versiculo-topo#versiculo-topo #versiculo-dia-ref{
+  margin-top:.18rem !important;
+  font-size:.64rem !important;
+  line-height:1.1 !important;
+}
+html body main #versiculo-topo#versiculo-topo .palavra-hoje-rodape{
+  margin-top:.28rem !important;
+  padding-top:.22rem !important;
+  gap:.3rem !important;
+  font-size:clamp(.48rem,1.9vw,.56rem) !important;
+}
+html body main #versiculo-topo#versiculo-topo .palavra-hoje-coracao{
+  min-width:28px !important;
+  min-height:28px !important;
+  width:28px !important;
+  height:28px !important;
+  padding:0 !important;
+  box-shadow:none !important;
+}
+/* Anel dourado/terracota/verde ao redor do + de Adicionar.
+   So o primeiro botao; Pedro e os outros seguem sem sombra. */
+html body #stories-bar#stories-bar #stories-carousel#stories-carousel > button:first-child > div:first-child{
+  border:3px solid transparent !important;
+  outline:2px solid #C5A45B !important;
+  outline-offset:2px !important;
+  border-radius:50% !important;
+  background-color:transparent !important;
+  background-image:
+    linear-gradient(145deg,#FFF7EA 0%,#F7EFE3 100%),
+    conic-gradient(from 210deg,#C5A45B,#C2593F,#526B50,#C5A45B) !important;
+  background-origin:border-box !important;
+  background-clip:padding-box,border-box !important;
+  box-shadow:none !important;
+  text-shadow:none !important;
+  filter:none !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  color:#C2593F !important;
+}
+html body #stories-bar#stories-bar #stories-carousel#stories-carousel > button:first-child > div:first-child i{
+  box-shadow:none !important;
+  text-shadow:none !important;
+  filter:none !important;
+}
+/* Sino: mesma caixa 40x40 nos dois estados, emoji com respiro.
+   Desligado leva corte diagonal; ligado fica sem corte. */
+html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn,
+html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn[aria-pressed="false"],
+html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-active{
+  width:40px !important;
+  min-width:40px !important;
+  max-width:40px !important;
+  height:40px !important;
+  min-height:40px !important;
+  max-height:40px !important;
+  flex:0 0 40px !important;
+  padding:0 !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  overflow:visible !important;
+  font-size:16px !important;
+  line-height:1.25 !important;
+  letter-spacing:0 !important;
+  text-indent:0 !important;
+  white-space:nowrap !important;
+  transform:none !important;
+  filter:none !important;
+  opacity:1 !important;
+  box-sizing:border-box !important;
+  position:relative !important;
+}
+/* Corte diagonal so no sino desligado (aria-pressed=false e sem
+   is-active); ao ligar, o corte some e fica so o pontinho. */
+html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn[aria-pressed="false"]:not(.is-active)::before{
+  content:"" !important;
+  position:absolute !important;
+  left:50% !important;
+  top:50% !important;
+  width:28px !important;
+  height:3px !important;
+  border-radius:999px !important;
+  background:#C2593F !important;
+  box-shadow:0 0 0 1.5px #FFF7EA !important;
+  transform:translate(-50%,-50%) rotate(45deg) !important;
+  pointer-events:none !important;
+  z-index:2 !important;
+}
+html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn[aria-pressed="true"]::before,
+html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-active::before{
+  content:none !important;
+  display:none !important;
+}
+/* Minha Conta no celular: Perfil/Desativar numa linha,
+   Excluir/Sair embaixo, todos visiveis sem sumir na lateral. */
+@media (max-width:767px){
+  html body #participant-dashboard-modal#participant-dashboard-modal > div > div:first-child{
+    position:relative !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    justify-content:flex-start !important;
+    gap:.65rem !important;
+    padding:1rem !important;
+    box-sizing:border-box !important;
+    overflow:visible !important;
+  }
+  html body #participant-dashboard-modal#participant-dashboard-modal > div > div:first-child > div:first-child{
+    padding-right:2.5rem !important;
+    box-sizing:border-box !important;
+  }
+  html body #participant-dashboard-modal#participant-dashboard-modal > div > div:first-child > div:last-child{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+    gap:.45rem !important;
+    width:100% !important;
+    max-width:100% !important;
+    box-sizing:border-box !important;
+    overflow:visible !important;
+  }
+  html body #participant-dashboard-modal#participant-dashboard-modal > div > div:first-child > div:last-child > button{
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    min-height:38px !important;
+    padding:.45rem .35rem !important;
+    box-sizing:border-box !important;
+    white-space:normal !important;
+    overflow:visible !important;
+    text-overflow:clip !important;
+    line-height:1.15 !important;
+  }
+  html body #participant-dashboard-modal#participant-dashboard-modal > div > div:first-child > div:last-child > button:last-child{
+    position:absolute !important;
+    top:1rem !important;
+    right:1rem !important;
+    width:32px !important;
+    min-width:32px !important;
+    max-width:32px !important;
+    height:32px !important;
+    min-height:32px !important;
+    padding:0 !important;
+  }
 }
 </style>
 </body>
