@@ -106,6 +106,106 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid rgba(197,16
 button svg,button i,[role="button"] svg,[role="button"] i{vertical-align:middle}
 @media(prefers-reduced-motion:reduce){button,[role="button"],input,select,textarea{transition:none !important}}
 </style>
+<style id="portal-visual-3pontos-26-12">
+/* Correcao visual 26-12: so estilo, sem estrutura/texto/funcao. */
+/* 1) Rotulo Busca rapida nao some/corta quando a faixa desliza. */
+#hero-portal .portal-quick-search-highlight{
+  scroll-padding-left:.75rem !important;
+  box-sizing:border-box !important;
+}
+#hero-portal .portal-quick-search-highlight > span{
+  position:sticky !important;
+  left:0 !important;
+  z-index:2 !important;
+  flex:0 0 auto !important;
+  padding:.35rem .45rem .35rem 0 !important;
+  background:linear-gradient(90deg,#FFF3D6 82%,rgba(255,243,214,0)) !important;
+}
+html.portal-dark #hero-portal .portal-quick-search-highlight > span{
+  background:linear-gradient(90deg,#342516 82%,rgba(52,37,22,0)) !important;
+}
+/* 2) Aba selecionada legivel: o vidro claro nao apaga o fundo escuro. */
+.portal-tab.is-active{
+  background-color:#172B45 !important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.05) 42%,rgba(23,43,69,.35)),linear-gradient(90deg,#172B45,#2B1B12) !important;
+  color:#FFF7EA !important;
+  border-color:rgba(197,164,91,.75) !important;
+}
+.portal-subcat.is-active{
+  background-color:#C2593F !important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.05) 42%,rgba(23,43,69,.16)),linear-gradient(90deg,#C2593F,#E4572E) !important;
+  color:#FFFFFF !important;
+  border-color:rgba(197,164,91,.75) !important;
+}
+html.portal-dark .portal-tab.is-active{
+  background-color:#C2593F !important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.05) 42%,rgba(23,43,69,.16)),linear-gradient(90deg,#C2593F,#E4572E) !important;
+  color:#FFFFFF !important;
+}
+/* 3) Limpar filtros inteiro, com respiro dentro do botao. */
+html body button[onclick="resetCategoryFilters()"],
+html body button[onclick="portalClearEventFilters()"]{
+  flex:0 0 auto !important;
+  max-width:100% !important;
+  padding-top:7px !important;padding-bottom:7px !important;padding-left:13px !important;padding-right:13px !important;
+  white-space:nowrap !important;
+  box-sizing:border-box !important;
+}
+</style>
+<style id="portal-topo-modelo-26-12">
+/* Topo igual modelo Adellia: pilulas creme/laranja, borda dourada, sombra 3D.
+   So visual: sem mudar funcao, texto ou estrutura. */
+.portal-top-strip .portal-theme-choice,
+.portal-top-strip .portal-install-settings button{
+  background:linear-gradient(180deg,#FFFDF7,#F7EAD2) !important;
+  border:1.5px solid #C5A45B !important;border-radius:999px !important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(197,164,91,.35),0 5px 12px rgba(23,43,69,.22) !important;
+  color:#2B1B12 !important;
+}
+.portal-top-strip .portal-theme-option{border-radius:999px !important;color:#2B1B12 !important}
+.portal-top-strip .portal-theme-option[aria-pressed="true"]{
+  background:linear-gradient(180deg,#F06A2A,#C94A12) !important;color:#fff !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 10px rgba(194,89,63,.45) !important;
+}
+header.portal-main-header #follow-portal-btn,
+header.portal-main-header .portal-city-pill,
+header.portal-main-header #topbar-participant-btn,
+header.portal-main-header nav > a{
+  background:linear-gradient(180deg,#FFFDF7,#F8EBD3) !important;
+  background-color:#F8EBD3 !important;color:#2B1B12 !important;
+  border:1.5px solid #C5A45B !important;border-radius:999px !important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -3px 6px rgba(197,164,91,.35),0 7px 16px rgba(23,43,69,.28) !important;
+  text-shadow:none !important;
+}
+header.portal-main-header #whatsapp-alert-btn{
+  background:linear-gradient(180deg,#FFD968,#E8A812) !important;
+  background-color:#E8A812 !important;color:#5C3A00 !important;
+  border:1.5px solid #C5A45B !important;border-radius:18px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 6px rgba(146,96,0,.35),0 7px 16px rgba(23,43,69,.30) !important;
+}
+header.portal-main-header #topbar-anunciar-btn,
+header.portal-main-header #nav-almocar-lanche,
+#hero-portal .portal-search-pill > button{
+  background:linear-gradient(180deg,#F06A2A,#C94A12) !important;
+  background-color:#C94A12 !important;color:#fff !important;
+  border:1.5px solid #C5A45B !important;border-radius:999px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 6px rgba(120,40,0,.35),0 8px 18px rgba(194,89,63,.45) !important;
+  text-shadow:0 1px 2px rgba(90,30,0,.35) !important;
+}
+header.portal-main-header nav > a:first-of-type{color:#1E6B3A !important}
+#versiculo-topo .palavra-hoje-card{
+  border:2px solid #C5A45B !important;border-radius:22px !important;
+  box-shadow:inset 0 1px 0 #fff,0 12px 28px rgba(23,43,69,.25) !important;
+}
+#portal-search-title{color:#C94A12 !important}
+#hero-portal .portal-search-pill > div{
+  background:linear-gradient(180deg,#FFFDF7,#FFF6E6) !important;
+  border:1.5px solid #C5A45B !important;border-radius:999px !important;
+  box-shadow:inset 0 2px 5px rgba(197,164,91,.25),0 6px 14px rgba(23,43,69,.16) !important;
+}
+</style>
+
+
 
   <meta charset="UTF-8" />
   <meta name="portal-build" content="10" /> <!-- ATUALIZA-NOVO-19-12 -->
