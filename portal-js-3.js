@@ -1048,7 +1048,7 @@
     return prevCharge?prevCharge(type,label,refId):{ok:true,exempt:true,cost:0};
   };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",window.portalRenderPaymentStatus);else window.portalRenderPaymentStatus();
-  setInterval(window.portalRenderPaymentStatus,5000);
+  setInterval(window.portalRenderPaymentStatus,15000);
 })();
 
 ;

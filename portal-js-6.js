@@ -270,7 +270,7 @@
   });
   /* restauracao atrasada do navegador: vigia os primeiros 6s,
      sem apagar o que ela digitar com a pagina aberta */
-  var vigia = setInterval(function () { limparTudo(false); }, 200);
+  var vigia = setInterval(function () { limparTudo(false); }, 1000);
   setTimeout(function () { clearInterval(vigia); }, 6000);
   [0, 60, 250, 700, 1500, 3000].forEach(function (ms) {
     setTimeout(function () { limparTudo(false); }, ms);
@@ -2887,7 +2887,7 @@ window.portalConquistarFigurinha=function(nome){var d=document.createElement('di
   rodar(); observar();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { rodar(); observar(); });
   window.addEventListener("load", function () { rodar(); observar(); });
-  setTimeout(rodar, 800); setTimeout(rodar, 2500); setInterval(rodar, 5000);
+  setTimeout(rodar, 2500); setInterval(rodar, 30000);
 })();
 
 ;

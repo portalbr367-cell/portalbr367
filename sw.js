@@ -1,4 +1,4 @@
-/* Portal BR-367 - service worker 15 (25/12 velocidade) (19/12, logo na notificacao)
+/* Portal BR-367 - service worker 16 minimo (25/12 velocidade) (19/12, logo na notificacao)
    Quem abre ja cai na versao nova: instala e ativa na hora,
    apaga todos os caches velhos e avisa a pagina pra recarregar
    UMA vez. Navegacao busca a pagina nova direto da rede com
@@ -6,7 +6,7 @@
    falhar (offline abre a ultima copia). Login, dados e
    pagamento: sempre rede, nunca cache. Conta e cidade ficam
    no aparelho (localStorage nao e tocado aqui). */
-const CACHE = "portal-br367-15";
+const CACHE = "portal-br367-16";
 const CORE = ["/logo-portal.webp", "/fundo-vale-leve.jpg",
   "/apple-touch-icon.png", "/icon-192.png", "/badge-96.png",
   "/favicon-32.png", "/manifest.webmanifest"];
@@ -72,7 +72,7 @@ function neverCache(url) {
 
 async function avisarNovaVersao() {
   const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-  clients.forEach((c) => c.postMessage({ type: "PORTAL_NOVA_VERSAO", versao: 15 }));
+  clients.forEach((c) => c.postMessage({ type: "PORTAL_NOVA_VERSAO", versao: 16 }));
 }
 
 self.addEventListener("fetch", (event) => {
