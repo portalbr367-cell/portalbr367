@@ -9541,8 +9541,98 @@ const state = {
     xpLevels: JSON.parse(JSON.stringify(XP_LEVELS_DEFAULT))
   }
 };
+
+/* SESSAO-REFRESH-26-12: conta e cidade lembradas em copia leve,
+   separada do estado grande. Atualizar nao pede cadastro/senha
+   de novo nem abre cadastro sozinho. Admin continua trancado. */
+const PORTAL_SESSION_SNAPSHOT_KEY = "PORTAL_BR367_SESSION_SNAPSHOT_V1";
+function portalSessionUid() {
+  try { return localStorage.getItem("PORTAL_BR367_USER_ID") || sessionStorage.getItem("PORTAL_BR367_USER_ID") || ""; }
+  catch (e) { return ""; }
+}
+function portalSessionRemembered() {
+  try { return !!localStorage.getItem("PORTAL_BR367_USER_ID"); } catch (e) { return true; }
+}
+function portalSaveSessionSnapshot(participant, remember) {
+  try {
+    const p = participant || state.currentParticipant;
+    if (!p || !p.id || portalSessionUid() !== p.id) return false;
+    if (remember == null) remember = portalSessionRemembered();
+    const copia = JSON.parse(JSON.stringify(p));
+    ["avatarUrl", "coverUrl"].forEach((k) => {
+      if (typeof copia[k] === "string" && copia[k].length > 120000) copia[k] = "";
+    });
+    if (Array.isArray(copia.xpHistory)) copia.xpHistory = copia.xpHistory.slice(0, 100);
+    const dados = JSON.stringify({ id: p.id, participant: copia,
+      selectedCity: state.selectedCity || copia.city || "", savedAt: Date.now() });
+    const destino = remember ? localStorage : sessionStorage;
+    const outro = remember ? sessionStorage : localStorage;
+    destino.setItem(PORTAL_SESSION_SNAPSHOT_KEY, dados);
+    outro.removeItem(PORTAL_SESSION_SNAPSHOT_KEY);
+    if (ALL_55_CITY_NAMES.includes(state.selectedCity))
+      localStorage.setItem("PORTAL_BR367_SELECTED_CITY", state.selectedCity);
+    return true;
+  } catch (e) { return false; }
+}
+function portalReadSessionSnapshot() {
+  try {
+    const uid = portalSessionUid();
+    if (!uid) {
+      localStorage.removeItem(PORTAL_SESSION_SNAPSHOT_KEY);
+      sessionStorage.removeItem(PORTAL_SESSION_SNAPSHOT_KEY);
+      return null;
+    }
+    const bruto = localStorage.getItem(PORTAL_SESSION_SNAPSHOT_KEY) ||
+      sessionStorage.getItem(PORTAL_SESSION_SNAPSHOT_KEY);
+    const dados = bruto ? JSON.parse(bruto) : null;
+    if (!dados || dados.id !== uid || !dados.participant || dados.participant.id !== uid) return null;
+    return dados;
+  } catch (e) { return null; }
+}
+function portalRestoreSession() {
+  const uid = portalSessionUid();
+  if (!uid) { state.currentParticipant = null; return null; }
+  let p = (state.participants || []).find((x) => x && x.id === uid) || null;
+  const snap = portalReadSessionSnapshot();
+  if (!p && snap) {
+    p = snap.participant;
+    state.participants = Array.isArray(state.participants) ? state.participants : [];
+    state.participants.push(p);
+  }
+  if (p && (p.deactivated || p.status === "desativado" || p.status === "suspenso" || p.emLuto) && !p.isCEO) {
+    state.currentParticipant = null;
+    return null;
+  }
+  state.currentParticipant = p || null;
+  const cidadeUrl = (() => { try { return new URLSearchParams(location.search).get("cidade"); } catch (e) { return ""; } })();
+  if (!ALL_55_CITY_NAMES.includes(cidadeUrl)) {
+    const cidade = (snap && snap.selectedCity) ||
+      (() => { try { return localStorage.getItem("PORTAL_BR367_SELECTED_CITY"); } catch (e) { return ""; } })();
+    if (ALL_55_CITY_NAMES.includes(cidade)) state.selectedCity = cidade;
+  }
+  if (p) portalSaveSessionSnapshot(p);
+  else if (typeof portalFetchParticipantById === "function") {
+    /* Conta antiga sem copia leve e sem participante no estado:
+       busca pelo id guardado, sem pedir senha outra vez. */
+    portalFetchParticipantById(uid).then((achou) => {
+      if (!achou || portalSessionUid() !== uid || state.currentParticipant) return;
+      if ((achou.deactivated || achou.status === "desativado" || achou.status === "suspenso" || achou.emLuto) && !achou.isCEO) return;
+      state.currentParticipant = achou;
+      portalSaveSessionSnapshot(achou);
+      if (typeof updateParticipantTopbarUI === "function") updateParticipantTopbarUI();
+      if (typeof renderAllPortalSections === "function") renderAllPortalSections();
+    }).catch(() => {});
+  }
+  return state.currentParticipant;
+}
+window.portalSaveSessionSnapshot = portalSaveSessionSnapshot;
+window.portalRestoreSession = portalRestoreSession;
+
 function saveState() {
   try {
+    if (ALL_55_CITY_NAMES.includes(state.selectedCity))
+      localStorage.setItem("PORTAL_BR367_SELECTED_CITY", state.selectedCity);
+    portalSaveSessionSnapshot(state.currentParticipant);
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       selectedCity: state.selectedCity,
       /* CIDADE-SEM-PISCAR-17-12 */
@@ -9576,7 +9666,7 @@ function loadState() {
   try {
     if (ALL_55_CITY_NAMES.includes(window.__portalInitialCity)) state.selectedCity = window.__portalInitialCity;
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return;
+    if (!raw) { portalRestoreSession(); state.isAdmin = false; return; }
     let parsed = null;
     try {
       parsed = JSON.parse(raw);
@@ -9588,7 +9678,7 @@ function loadState() {
         localStorage.removeItem(STORAGE_KEY);
       } catch (e) {
       }
-      return;
+      portalRestoreSession(); state.isAdmin = false; return;
     }
     const LISTAS = ["participants", "ads", "events", "stories", "foodPlaces", "mobilityDrivers", "emergencyProviders", "directoryItems", "tickets", "reports", "feedbacks", "payments" /* FEEDBACK-19-12 */, "boosts", "notifications", "banners", "creditLedger", "adminAuditLog"];
     LISTAS.forEach((k) => {
@@ -9628,8 +9718,7 @@ function loadState() {
       const salva = localStorage.getItem("PORTAL_BR367_SELECTED_CITY");
       state.selectedCity = ALL_55_CITY_NAMES.includes(salva) ? salva : "Turmalina-MG";
     }
-    const uid = localStorage.getItem("PORTAL_BR367_USER_ID") || sessionStorage.getItem("PORTAL_BR367_USER_ID"); /* USUARIO-UNICO-17-12 */
-    if (uid) state.currentParticipant = state.participants.find((p) => p.id === uid) || null;
+    portalRestoreSession(); /* SESSAO-REFRESH-26-12 */
     /* REVISAO-TEXTOS-20-12: admin nasce trancado a cada
        abertura; sessao guardada no aparelho nao destranca
        mais (so a senha certa, na hora). */
@@ -13072,7 +13161,7 @@ window.portalDuplicateAccount=async function(username,phoneDigits,cpfHash,exclud
   const emailNorm=String(email||"").trim().toLowerCase(); /* CADASTRO-EMAIL-19-12 */
   return all.find(p=>p.id!==excludeId&&((username&&window.portalNormalizeUsername(p.username)===username)||(phoneDigits&&window.portalNormalizeWhatsApp(p.phoneDigits||p.whatsapp)===phoneDigits)||(cpfHash&&p.cpfHash===cpfHash)||(emailNorm&&String(p.email||"").trim().toLowerCase()===emailNorm)))||null;
 };
-window.portalRememberSession=function(id,remember){try{if(remember){localStorage.setItem("PORTAL_BR367_USER_ID",id);sessionStorage.removeItem("PORTAL_BR367_USER_ID");}else{sessionStorage.setItem("PORTAL_BR367_USER_ID",id);localStorage.removeItem("PORTAL_BR367_USER_ID");}}catch(e){}};
+window.portalRememberSession=function(id,remember){try{if(remember){localStorage.setItem("PORTAL_BR367_USER_ID",id);sessionStorage.removeItem("PORTAL_BR367_USER_ID");}else{sessionStorage.setItem("PORTAL_BR367_USER_ID",id);localStorage.removeItem("PORTAL_BR367_USER_ID");}var p=(typeof state!=="undefined"&&state.currentParticipant&&state.currentParticipant.id===id)?state.currentParticipant:((typeof state!=="undefined"&&state.participants)||[]).find(function(x){return x&&x.id===id;});if(window.portalSaveSessionSnapshot)window.portalSaveSessionSnapshot(p,remember);}catch(e){}};
 window.portalEnsureUsername=async function(p){
   if(!p||p.isCEO||p.role==="ceo_equipe"||window.portalNormalizeUsername(p.username))return true; /* USUARIO-PONTUACAO-19-12: @ antigo continua valendo */
   if(window.portalIsCompanyAccount&&window.portalIsCompanyAccount(p))return true; /* EMPRESA-SEM-ARROBA-19-12: empresa nao precisa de @ */
@@ -13221,10 +13310,8 @@ window.portalApplyReferralFromUrl = function() {
   if (!ref) return;
   const input = document.getElementById("reg-referral-code");
   if (input && !input.value) input.value = ref;
-  if (ref && !state.currentParticipant && new URLSearchParams(location.search).get("indicacao")) {
-    openModal("participant-auth-modal"); switchAuthMode("register");
-    showToast("Você entrou por indicação! Faça seu cadastro no Portal BR-367.");
-  }
+  /* SESSAO-REFRESH-26-12: indicacao so preenche o codigo;
+     cadastro abre apenas quando a pessoa tocar. */
 };
 window.portalAwardReferralForNewUser = async function(user, referralRaw) {
   const raw = String(referralRaw || "").trim();
@@ -13485,6 +13572,7 @@ window.handleParticipantRecover = function(e) {
 window.logoutParticipant = function() {
   state.currentParticipant = null;
   localStorage.removeItem("PORTAL_BR367_USER_ID"); sessionStorage.removeItem("PORTAL_BR367_USER_ID");
+  try { localStorage.removeItem("PORTAL_BR367_SESSION_SNAPSHOT_V1"); sessionStorage.removeItem("PORTAL_BR367_SESSION_SNAPSHOT_V1"); } catch (e) {}
   updateParticipantTopbarUI();
   closeModal("participant-dashboard-modal");
   showToast("Sess\xE3o encerrada.");
@@ -16079,6 +16167,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   };
   passo(loadState);
+  passo(() => { const m = document.getElementById("participant-auth-modal"); if (m) m.classList.add("hidden"); });
   passo(populateCityDropdowns);
   passo(() => {
     if (typeof updatePortalClock === "function") updatePortalClock();
@@ -18184,7 +18273,7 @@ window.addEventListener("DOMContentLoaded", () => {
           var cities = sel ? Array.from(sel.selectedOptions || []).map(function (o) { return o.value; }) : [];
           localStorage.setItem(KEY, JSON.stringify({
             at: Date.now(),
-            authOpen: !!(m && !m.classList.contains("hidden")),
+            authOpen: false, /* SESSAO-REFRESH-26-12: cadastro nao reabre sozinho */
             authMode: mode(),
             fields: fields, checks: checks, cities: cities,
             scrollY: window.scrollY || 0,
@@ -18227,10 +18316,11 @@ window.addEventListener("DOMContentLoaded", () => {
           window.portalSetSelectedCities("reg-service-cities", data.cities);
         }
         if (data.authOpen) {
-          if (typeof openModal === "function") openModal("participant-auth-modal");
-          if (window.switchAuthMode) window.switchAuthMode(data.authMode || "register");
+          /* SESSAO-REFRESH-26-12: rascunho antigo nao reabre cadastro */
+          data.authOpen = false;
           var m = modal();
-          if (m && data.modalScroll) m.scrollTop = data.modalScroll;
+          if (m) m.classList.add("hidden");
+          if (!location.hash && !/[?&]evento=/.test(location.search)) window.scrollTo(0, 0);
         } else if (!location.hash && !/[?&]evento=/.test(location.search)) {
           /* ABRIR-TOPO-21-12: entrar abre na primeira tela */
           window.scrollTo(0, 0);
