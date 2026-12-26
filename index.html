@@ -37290,5 +37290,94 @@ html.portal-dark #artesanato-vale .arte-vazio{background:rgba(255,255,255,.08)}
   setInterval(aplicar, 3000);
 })();
 </script>
+<script id="portal-valores-especificar-26-12-js">
+/* VALORES-ESPECIFICAR-26-12 (pedido Adellia 26/12 19:56):
+   1) Valor visivel no botao: Cadastrar Motorista (taxi que
+      leva pessoa) R$ 59,90/mes; Cadastrar Socorro, na area
+      Emergencias & Socorro (guincho/mecanico/borracheiro/
+      chaveiro), R$ 45,90/mes; Cadastrar Evento R$ 89,90 por
+      evento. Sao os valores que ja existiam, sem inventar.
+   2) Linha simples dizendo o que e: Ajuda com remedio, Quem
+      faz por voce, Receita da vovo e Receita do dia, visivel
+      mesmo com o bloco vazio.
+   Sem modificar o resto do site. */
+(function () {
+  if (window.__portalValoresEspecificar26) return;
+  window.__portalValoresEspecificar26 = true;
+
+  var EXPLICA = {
+    "sonho-grid-remedio": "Ajuda com remédio é quando uma pessoa busca o remédio na farmácia e entrega pra quem não pode sair. Remédio controlado só com receita, direto na farmácia.",
+    "boca-grid-quemFaz": "Quem faz por você é pedir uma tarefa pra uma pessoa perto fazer: buscar remédio, ficar na fila ou entregar encomenda. O valor e o encontro são combinados no WhatsApp, depois da análise do pedido.",
+    "sonho-grid-receitaVovo": "Receita da vovó é a receita antiga da cidade, mandada por morador com o nome de quem mandou. Passa pela aprovação da administração antes de aparecer."
+  };
+  var RECEITA_DIA = "Receita do dia é uma receita pra fazer hoje, com ingredientes e modo de fazer. Quando tem receita aprovada da cidade, ela aparece aqui.";
+
+  function valores() {
+    document.querySelectorAll("button[onclick]").forEach(function (b) {
+      var acao = b.getAttribute("onclick") || "";
+      var texto = (b.textContent || "").replace(/\s+/g, " ").trim();
+      if (acao.indexOf("openPublishModal('mobilidade')") >= 0
+          && /Cadastrar Motorista/.test(texto)) {
+        b.textContent = "+ Cadastrar Motorista — R$ 59,90/mês";
+        b.setAttribute("aria-label",
+          "Cadastrar motorista de táxi, Uber ou moto-táxi: R$ 59,90 por mês");
+      } else if (acao.indexOf("openPublishModal('socorro')") >= 0
+          && /Cadastrar Socorro/.test(texto)) {
+        b.textContent = "+ Cadastrar Socorro — R$ 45,90/mês";
+        b.setAttribute("aria-label",
+          "Cadastrar socorro de veículo, guincho, mecânico, borracheiro ou chaveiro: R$ 45,90 por mês");
+      } else if (acao.indexOf("openPublishModal('evento')") >= 0
+          && /Cadastrar Evento|Anunciar meu evento/.test(texto)) {
+        var rotulo = /Anunciar meu evento/.test(texto)
+          ? "Anunciar meu evento" : "Cadastrar Evento";
+        b.innerHTML = '<i class="fa-solid fa-calendar-plus mr-1.5"></i>'
+          + rotulo + " — R$ 89,90/evento";
+        b.setAttribute("aria-label", "Cadastrar evento: R$ 89,90 por evento");
+      }
+    });
+  }
+
+  function especificar() {
+    Object.keys(EXPLICA).forEach(function (gridId) {
+      var grid = document.getElementById(gridId);
+      if (!grid) return;
+      var bloco = grid.closest ? grid.closest("div.space-y-3") : null;
+      if (!bloco) return;
+      var nota = bloco.querySelector(":scope > p");
+      if (!nota) return;
+      nota.classList.add("portal-explica-especifica");
+      if (nota.textContent !== EXPLICA[gridId]) {
+        nota.textContent = EXPLICA[gridId];
+      }
+    });
+    var cab = document.getElementById("receita-dia-cabecalho");
+    if (cab && cab.parentElement) {
+      var irmao = cab.nextElementSibling;
+      if (!(irmao && irmao.classList
+            && irmao.classList.contains("portal-explica"))) {
+        var p = document.createElement("p");
+        p.className = "portal-explica portal-explica-especifica "
+          + "text-xs sm:text-sm text-charcoal-800/80 mt-1";
+        p.textContent = RECEITA_DIA;
+        cab.parentElement.insertBefore(p, cab.nextSibling);
+      } else if (irmao.textContent !== RECEITA_DIA) {
+        irmao.classList.add("portal-explica-especifica");
+        irmao.textContent = RECEITA_DIA;
+      }
+    }
+  }
+
+  function aplicar() {
+    try { valores(); } catch (e) {}
+    try { especificar(); } catch (e) {}
+  }
+  aplicar();
+  document.addEventListener("DOMContentLoaded", aplicar);
+  window.addEventListener("load", aplicar);
+  setTimeout(aplicar, 700);
+  setTimeout(aplicar, 2000);
+  setTimeout(aplicar, 4500);
+})();
+</script>
 </body>
 </html>
