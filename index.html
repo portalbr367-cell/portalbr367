@@ -15,6 +15,31 @@
     }
   </style>
 
+  <style id="portal-sem-flash-26-12">
+    /* SEM-FLASH-26-12: atualizar entra sem travar e sem mostrar
+       o que a Adellia já mandou tirar. CSS no head, antes de pintar. */
+    [hidden] { display: none !important; }
+    #portal-natal-btn, .portal-natal-msg, .portal-natal-luzes,
+    #portal-natal-neve, .portal-natal-neve, .portal-santa-hat,
+    [class*="santa-hat"], header .fx-sun, header .fx-moon,
+    header .sky-sun, header .sky-moon, header .sky-sun-rays,
+    .portal-pago-selo, #receita-dia-origem, #food-period-hours {
+      display: none !important; opacity: 0 !important; visibility: hidden !important;
+    }
+    /* Versículo nasce menor e certo (não espera CSS do fim da página) */
+    html body main #versiculo-topo{width:min(520px,92vw)!important;max-width:min(520px,92vw)!important;margin-left:auto!important;margin-right:auto!important;padding:.65rem 0 .2rem!important;box-sizing:border-box!important;opacity:1!important}
+    html body main #versiculo-topo .palavra-hoje-card{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;box-sizing:border-box!important;background:#F7EFE3!important;background-color:#F7EFE3!important;background-image:none!important;border:1.5px solid #C5A45B!important;border-radius:1.1rem!important;box-shadow:0 6px 18px rgba(23,43,69,.12)!important;color:#172B45!important;font-family:Georgia,"Times New Roman",Times,serif!important;opacity:1!important}
+    html body main #versiculo-topo .palavra-hoje-topo{background:linear-gradient(180deg,#1D3554 0%,#172B45 58%,#13263E 100%)!important;color:#F5EFE6!important;padding:.8rem 1rem .7rem!important;box-sizing:border-box!important}
+    html body main #versiculo-topo .palavra-hoje-titulo-linha{display:flex!important;align-items:center!important;gap:.55rem!important}
+    html body main #versiculo-topo .palavra-hoje-icone{flex:0 0 auto!important;width:1.65rem!important;height:1.65rem!important;max-width:1.65rem!important;max-height:1.65rem!important;margin-top:0!important;color:#C5A45B!important;line-height:0!important;overflow:hidden!important}
+    html body main #versiculo-topo .palavra-hoje-icone svg{display:block!important;width:1.65rem!important;height:1.65rem!important;max-width:1.65rem!important;max-height:1.65rem!important}
+    html body main #versiculo-topo .palavra-hoje-card h2{margin:0!important;color:#F5EFE6!important;font-family:Georgia,"Times New Roman",Times,serif!important;font-size:clamp(1.25rem,5vw,1.75rem)!important;font-weight:700!important;line-height:1.08!important;letter-spacing:.015em!important;text-transform:uppercase!important;opacity:1!important}
+    html body main #versiculo-topo .palavra-hoje-subtitulo{margin:.45rem 0 0!important;color:#F5EFE6!important;font-family:Georgia,"Times New Roman",Times,serif!important;font-size:clamp(.82rem,3.2vw,.98rem)!important;font-weight:400!important;line-height:1.25!important;opacity:1!important}
+    html body main #versiculo-topo .palavra-hoje-corpo{background:#F7EFE3!important;padding:.95rem 1rem .75rem!important;box-sizing:border-box!important}
+    html body main #versiculo-topo #versiculo-dia-texto{min-height:0!important;max-width:none!important;margin:0!important;color:#172B45!important;font-family:Georgia,"Times New Roman",Times,serif!important;font-size:clamp(1.35rem,5.6vw,2rem)!important;font-style:normal!important;font-weight:500!important;line-height:1.18!important;text-align:left!important;opacity:1!important}
+    html body main #versiculo-topo #versiculo-dia-ref{min-height:0!important;margin:.55rem 0 0!important;color:#526B50!important;font-family:Georgia,"Times New Roman",Times,serif!important;font-size:clamp(.95rem,3.8vw,1.2rem)!important;font-weight:700!important;line-height:1.3!important;text-align:left!important;opacity:1!important}
+    html body main #versiculo-topo .palavra-hoje-rodape{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:.6rem!important;margin-top:.8rem!important;padding-top:.55rem!important;border-top:1.5px solid #C5A45B!important;color:#526B50!important;font-family:Georgia,"Times New Roman",Times,serif!important;font-size:clamp(.65rem,2.6vw,.82rem)!important;font-weight:500!important;letter-spacing:.055em!important;line-height:1.35!important;text-transform:uppercase!important}
+  </style>
   <meta charset="UTF-8" />
   <meta name="portal-build" content="10" /> <!-- ATUALIZA-NOVO-19-12 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -1954,7 +1979,7 @@ html[data-theme="light"] header.portal-main-header[data-sky="madrugada"] .portal
     @media (prefers-reduced-motion: reduce) {
       header.portal-main-header .fx-stars { animation: none !important; }
     }
-      /* GRATIS-PAGO-CLARO-16-12: selo Pago nos botoes de postar */
+      /*-PAGO-CLARO-16-12: selo Pago nos botoes de postar */
     .portal-pago-selo { display:inline-block; margin-left:.35rem; padding:.08rem .45rem; border-radius:999px; background:#F2C14E; color:#3A2410; font-size:10px; font-weight:800; line-height:1.5; vertical-align:middle; white-space:nowrap; }
   </style>
 
@@ -3166,7 +3191,7 @@ html body header.portal-main-header .portal-followers-pill {
     html body header.portal-main-header .portal-city-pill select {
       color: #241611 !important; font-weight: 900 !important; font-size: 1rem !important;
     }
-    /* Minha Conta + Anunciar Grátis */
+    /* Minha Conta + Anunciar */
     html body header.portal-main-header #topbar-participant-btn {
       background: #FFFFFF !important; color: #241611 !important;
       border: 1px solid #E7D8C4 !important; border-radius: 20px !important;
@@ -4885,7 +4910,6 @@ html.portal-dark body header.portal-main-header #portal-weather {
   <div class="portal-top-strip bg-charcoal-900 text-sand-100 text-[11px] sm:text-xs py-2 px-4">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <span class="portal-natal-msg">🎄 Feliz Natal, Vale!</span>
         <span class="hidden md:inline text-sand-200">
           55 cidades do Vale do Jequitinhonha • Zero anúncios fictícios
         </span>
@@ -4907,8 +4931,6 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <span id="header-admin-status-label">ADM</span>
           </button>
         </div>
-        <span class="text-sand-400">|</span>
-        <button type="button" id="portal-natal-btn" onclick="portalAlternarNatal()" aria-pressed="true" title="Tirar o tema de Natal" class="hover:text-ochre-500 transition font-semibold">🎄 Tirar Natal</button>
       </div>
     </div>
   </div>
@@ -5291,7 +5313,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           </button>
           <button type="button" onclick="openPublishModal('anuncio')" id="topbar-anunciar-btn" class="px-3.5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold shadow-md transition flex items-center gap-1.5">
             <i class="fa-solid fa-plus"></i>
-            <span>Anunciar</span><span class="portal-pago-selo">Grátis</span>
+            <span>Anunciar</span>
           </button>
         </div>
       </div>
@@ -5514,7 +5536,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <div class="palavra-hoje-topo">
           <div class="palavra-hoje-titulo-linha">
             <span class="palavra-hoje-icone" aria-hidden="true">
-              <svg viewBox="0 0 48 48" role="presentation" focusable="false">
+              <svg viewBox="0 0 48 48" width="26" height="26" style="width:1.65rem;height:1.65rem;max-width:1.65rem;max-height:1.65rem;display:block" role="presentation" focusable="false">
                 <path d="M24 7v7M12.5 12.5l5 5M35.5 12.5l-5 5M7 27h6M35 27h6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
                 <path d="M14 34a10 10 0 0 1 20 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
                 <path d="M8 39h32M13 44h22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
@@ -5765,7 +5787,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <p class="text-xs sm:text-sm text-charcoal-800/85 mt-2 max-w-3xl">A cerâmica de barro é a cara do nosso Vale: bonecas, panelas, moringas e peças feitas à mão, uma a uma, pelas artesãs e artesãos das nossas cidades. Aqui no Portal, quem faz artesanato pode anunciar suas peças e quem quer comprar encontra direto com quem fez.</p>
         <div class="flex flex-wrap gap-2.5 mt-4">
           <button type="button" onclick="selectCategoryFilter('Artesanato de barro do Vale');document.getElementById('categorias-classificados').scrollIntoView({behavior:'smooth'})" class="px-4 py-2.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-extrabold transition">Ver artesanato anunciado</button>
-          <button type="button" onclick="openPublishModal('anuncio')" class="px-4 py-2.5 rounded-2xl bg-white border border-terracotta-500/40 text-terracotta-700 text-xs font-extrabold transition">Anunciar meu artesanato<span class="portal-pago-selo">Grátis</span></button>
+          <button type="button" onclick="openPublishModal('anuncio')" class="px-4 py-2.5 rounded-2xl bg-white border border-terracotta-500/40 text-terracotta-700 text-xs font-extrabold transition">Anunciar meu artesanato</button>
         </div>
       </div>
     </section>
@@ -5781,7 +5803,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">🎬 Me indique uma série, um filme, tudo</h2>
             <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Indicação de morador de <span class="city-name-label">Turmalina-MG</span>: série, filme e desenho pra ver em casa. Passa pela aprovação da administração. Sem link pirata: onde assistir só aparece se quem indicou confirmar onde passa oficialmente.</p>
           </div>
-          <button type="button" onclick="portalOpenDiaForm('indicacao')" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow shrink-0">Indicar série, filme ou desenho<span class="portal-pago-selo">Grátis</span></button>
+          <button type="button" onclick="portalOpenDiaForm('indicacao')" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow shrink-0">Indicar série, filme ou desenho</button>
         </div>
         <div class="flex flex-wrap gap-2">
           <input type="text" id="dia-search-indicacao" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar série, filme ou desenho..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
@@ -5813,7 +5835,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
               <i class="fa-solid fa-layer-group mr-1.5 text-terracotta-500"></i>Ver todas as categorias
             </button>
             <button type="button" onclick="openPublishModal('anuncio')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">
-              <i class="fa-solid fa-plus mr-1.5"></i>Anunciar Agora<span class="portal-pago-selo">Grátis</span>
+              <i class="fa-solid fa-plus mr-1.5"></i>Anunciar Agora
             </button>
           </div>
         </div>
@@ -5823,7 +5845,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
 
         <!-- Painel de Filtros Próprios da Categoria Ativa + Campo Rápido "O que você está vendendo / anunciando?" -->
         <div id="category-dynamic-filters-box" class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-3">
-          <button type="button" id="quick-job-open-btn" onclick="portalAbrirFormEmprego()" class="hidden w-full py-3 rounded-2xl text-white text-sm font-extrabold shadow" style="background:#315B47">💼 Publicar vaga de emprego (grátis)</button>
+          <button type="button" id="quick-job-open-btn" onclick="portalAbrirFormEmprego()" class="hidden w-full py-3 rounded-2xl text-white text-sm font-extrabold shadow" style="background:#315B47">💼 Publicar vaga de emprego ()</button>
           <div id="quick-selling-box" class="bg-white border border-terracotta-500/30 rounded-2xl p-3.5 shadow-sm space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <label for="quick-selling-input" class="text-xs font-extrabold text-charcoal-900 flex items-center gap-1.5">
@@ -5859,7 +5881,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
               <div class="sm:col-span-2">
                 <button type="button" onclick="handleQuickSellingPublish()" class="w-full py-2.5 px-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-extrabold transition shadow flex items-center justify-center gap-1.5">
                   <i class="fa-solid fa-bolt"></i>
-                  <span>Publicar</span><span class="portal-pago-selo">Grátis</span>
+                  <span>Publicar</span>
                 </button>
               </div>
             </div>
@@ -5882,7 +5904,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
                 <label for="quick-job-whatsapp" class="font-bold text-charcoal-800 block mb-1">WhatsApp para contato *</label>
                 <input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="tel" inputmode="tel" id="quick-job-whatsapp" placeholder="(38) 99999-9999" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-medium text-charcoal-900" />
               </div>
-              <p class="sm:col-span-2 text-[11px] text-charcoal-800/70">Emprego é grátis e não precisa de foto. Vale 30 dias e a renovação não paga.</p>
+              <p class="sm:col-span-2 text-[11px] text-charcoal-800/70">Emprego não paga e não precisa de foto. Vale 30 dias e a renovação não paga.</p>
             </div>
 
             <div id="quick-selling-photo-preview-box" class="hidden flex items-center gap-3 bg-sand-50 border border-sand-200 rounded-xl p-2">
@@ -5940,13 +5962,13 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <div>
           <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Do dia a dia da cidade</span>
           <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">Ofertas, achei/perdi e carona — <span class="city-name-label text-terracotta-600">Turmalina-MG</span></h2>
-          <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Publicar aqui é grátis. Oferta do dia vale 24 horas da publicação ou até acabar o estoque.</p>
+          <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Publicar aqui não paga. Oferta do dia vale 24 horas da publicação ou até acabar o estoque.</p>
         </div>
 
         <div class="space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="font-display text-lg font-extrabold text-charcoal-900">🏷️ Ofertas do dia</h3>
-            <button type="button" onclick="portalOpenDiaForm('oferta')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Supermercado ou loja: publicar oferta<span class="portal-pago-selo">Grátis</span></button>
+            <button type="button" onclick="portalOpenDiaForm('oferta')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Supermercado ou loja: publicar oferta</button>
           </div>
           <p class="text-xs text-charcoal-800/75">Oferta de supermercado, mercado e loja, com preço. Vale 24 horas da publicação ou até acabar o estoque: o dono marca que acabou e ela sai na hora.</p>
           <input type="text" id="dia-search-oferta" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar oferta, produto ou mercado..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
@@ -5956,7 +5978,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <div class="space-y-3 border-t border-sand-200 pt-6">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="font-display text-lg font-extrabold text-charcoal-900">🔎 Achei ou perdi</h3>
-            <button type="button" onclick="portalOpenDiaForm('achei')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Publicar achei ou perdi<span class="portal-pago-selo">Grátis</span></button>
+            <button type="button" onclick="portalOpenDiaForm('achei')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Publicar achei ou perdi</button>
           </div>
           <p class="text-xs text-charcoal-800/75">Achou ou perdeu documento, chave, celular ou animal? Publique aqui. Não entregue nada sem conferir que é mesmo da pessoa.</p>
           <div class="flex flex-wrap gap-2">
@@ -5971,7 +5993,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <div class="space-y-3 border-t border-sand-200 pt-6">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="font-display text-lg font-extrabold text-charcoal-900">🚗 Carona entre cidades</h3>
-            <button type="button" onclick="portalOpenDiaForm('carona')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Oferecer carona<span class="portal-pago-selo">Grátis</span></button>
+            <button type="button" onclick="portalOpenDiaForm('carona')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Oferecer carona</button>
           </div>
           <p class="text-xs text-charcoal-800/75">A carona é combinada direto com a pessoa pelo WhatsApp. Confira quem é, o carro e o valor antes de ir. O Portal só mostra o aviso.</p>
           <div class="flex flex-wrap gap-2">
@@ -5984,7 +6006,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <div class="space-y-3 border-t border-sand-200 pt-6">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="font-display text-lg font-extrabold text-charcoal-900">💊 Farmácia de plantão</h3>
-            <button type="button" onclick="portalOpenDiaForm('farmacia')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Informar plantão da farmácia<span class="portal-pago-selo">Grátis</span></button>
+            <button type="button" onclick="portalOpenDiaForm('farmacia')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Informar plantão da farmácia</button>
           </div>
           <p class="text-xs text-charcoal-800/75">Só aparece aqui a farmácia que informou o plantão e está de plantão agora. Quem informa é a própria farmácia ou a administração.</p>
           <div id="dia-grid-farmacia" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -5993,7 +6015,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <div class="space-y-3 border-t border-sand-200 pt-6">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="font-display text-lg font-extrabold text-charcoal-900">🚌 Ônibus entre cidades</h3>
-            <button type="button" onclick="portalOpenDiaForm('onibus')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Cadastrar linha de ônibus<span class="portal-pago-selo">Grátis</span></button>
+            <button type="button" onclick="portalOpenDiaForm('onibus')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Cadastrar linha de ônibus</button>
           </div>
           <p class="text-xs text-charcoal-800/75">Horário informado pela empresa. Confirme o horário com a empresa antes de ir para o ponto.</p>
           <div class="flex flex-wrap gap-2">
@@ -6007,7 +6029,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <div class="space-y-3 border-t border-sand-200 pt-6">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="font-display text-lg font-extrabold text-charcoal-900">🤲 Doação</h3>
-            <button type="button" onclick="portalOpenDiaForm('doacao')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Quero doar um item<span class="portal-pago-selo">Grátis</span></button>
+            <button type="button" onclick="portalOpenDiaForm('doacao')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Quero doar um item</button>
           </div>
           <p class="text-xs text-charcoal-800/75">Roupa, móvel, comida e outras coisas pra quem precisa. Aqui é só doação de item, sem pedir dinheiro.</p>
           <input type="text" id="dia-search-doacao" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar doação..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
@@ -6018,9 +6040,9 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <div class="space-y-3 border-t border-sand-200 pt-6">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="font-display text-lg font-extrabold" style="color:#203A55">🐾 ACHEI, PERDI MEU BICHO!</h3>
-            <span class="flex flex-wrap gap-2"><button type="button" onclick="portalOpenBichoForm('perdi')" class="px-4 py-2 rounded-xl text-white text-xs font-bold transition shadow" style="background:#A94F36">🐾 PERDI MEU ANIMAL<span class="portal-pago-selo">Grátis</span></button><button type="button" onclick="portalOpenBichoForm('achei')" class="px-4 py-2 rounded-xl text-white text-xs font-bold transition shadow" style="background:#315B47">🐕 ACHEI UM ANIMAL<span class="portal-pago-selo">Grátis</span></button><button type="button" onclick="portalOpenBichoForm('adocao')" class="px-3 py-2 rounded-xl text-xs font-bold transition shadow" style="background:#F5F4EF;color:#203A55;border:1px solid #D9A13A">Adoção (sem venda)</button></span>
+            <span class="flex flex-wrap gap-2"><button type="button" onclick="portalOpenBichoForm('perdi')" class="px-4 py-2 rounded-xl text-white text-xs font-bold transition shadow" style="background:#A94F36">🐾 PERDI MEU ANIMAL</button><button type="button" onclick="portalOpenBichoForm('achei')" class="px-4 py-2 rounded-xl text-white text-xs font-bold transition shadow" style="background:#315B47">🐕 ACHEI UM ANIMAL</button><button type="button" onclick="portalOpenBichoForm('adocao')" class="px-3 py-2 rounded-xl text-xs font-bold transition shadow" style="background:#F5F4EF;color:#203A55;border:1px solid #D9A13A">Adoção (sem venda)</button></span>
           </div>
-          <p class="text-xs" style="color:#203A55">Seu melhor amigo pode estar mais perto do que você imagina. Vamos ajudar a encontrá-lo! Perdeu ou achou um animal nas cidades do Vale? Publique aqui, grátis. Sem endereço completo de casa, por segurança.</p>
+          <p class="text-xs" style="color:#203A55">Seu melhor amigo pode estar mais perto do que você imagina. Vamos ajudar a encontrá-lo! Perdeu ou achou um animal nas cidades do Vale? Publique aqui,. Sem endereço completo de casa, por segurança.</p>
           <div class="flex flex-wrap gap-2">
             <input type="text" id="dia-search-bicho" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar nome, cor, raça..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
             <select autocomplete="off" id="dia-filter-bicho" onchange="portalRenderDiaADia()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs font-semibold" aria-label="Animal perdido ou encontrado">
@@ -6038,10 +6060,10 @@ html.portal-dark body header.portal-main-header #portal-weather {
 
         <div class="space-y-3 border-t border-sand-200 pt-6">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-display text-lg font-extrabold text-charcoal-900">🎓 Cursos e aulas grátis</h3>
-            <button type="button" onclick="portalOpenDiaForm('curso')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Publicar curso grátis<span class="portal-pago-selo">Grátis</span></button>
+            <h3 class="font-display text-lg font-extrabold text-charcoal-900">🎓 Cursos e aulas</h3>
+            <button type="button" onclick="portalOpenDiaForm('curso')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Publicar curso</button>
           </div>
-          <p class="text-xs text-charcoal-800/75">Aula e curso grátis na cidade ou pela internet. Se for pago, não entra aqui.</p>
+          <p class="text-xs text-charcoal-800/75">Aula e curso na cidade ou pela internet. Se for pago, não entra aqui.</p>
           <input type="text" id="dia-search-curso" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar curso ou aula..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
           <div id="dia-grid-curso" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </div>
@@ -6050,7 +6072,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <div class="space-y-3 border-t border-sand-200 pt-6">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="font-display text-lg font-extrabold text-charcoal-900">⛪ Igreja e culto</h3>
-            <button type="button" onclick="portalOpenDiaForm('igreja')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Cadastrar igreja<span class="portal-pago-selo">Grátis</span></button>
+            <button type="button" onclick="portalOpenDiaForm('igreja')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Cadastrar igreja</button>
           </div>
           <p class="text-xs text-charcoal-800/75">Horário de missa e culto informado pela própria igreja. Todas as religiões são bem-vindas aqui.</p>
           <input type="text" id="dia-search-igreja" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderDiaADia()" placeholder="Buscar igreja..." class="w-full sm:w-80 px-3 py-2.5 bg-white border border-sand-300 rounded-xl text-xs"  readonly />
@@ -6061,7 +6083,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <div class="space-y-3 border-t border-sand-200 pt-6">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="font-display text-lg font-extrabold text-charcoal-900">⚽ Esporte</h3>
-            <button type="button" onclick="portalOpenDiaForm('esporte')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Publicar jogo ou quadra<span class="portal-pago-selo">Grátis</span></button>
+            <button type="button" onclick="portalOpenDiaForm('esporte')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Publicar jogo ou quadra</button>
           </div>
           <p class="text-xs text-charcoal-800/75">Jogo do bairro, campeonato e quadra livre na cidade. Depois da data, sai sozinho daqui.</p>
           <div class="flex flex-wrap gap-2">
@@ -6077,7 +6099,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <div class="space-y-3 border-t border-sand-200 pt-6">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="font-display text-lg font-extrabold text-charcoal-900">🌧️ Tempo e estrada</h3>
-            <button type="button" onclick="portalOpenDiaForm('estrada')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Avisar chuva, rio ou estrada<span class="portal-pago-selo">Grátis</span></button>
+            <button type="button" onclick="portalOpenDiaForm('estrada')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">Avisar chuva, rio ou estrada</button>
           </div>
           <p class="text-xs text-charcoal-800/75">Aviso de morador, não é aviso oficial. Vale por poucas horas e sai sozinho. Em emergência, ligue 190, 192, 193 ou 199.</p>
           <div id="dia-grid-estrada" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -6098,9 +6120,9 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <div>
             <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-600">Casa, apartamento, kitnet e sítio para alugar</span>
             <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">🏠 Alugar Imóvel — <span class="city-name-label text-terracotta-600">Turmalina-MG</span></h2>
-            <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Aluguel separado de venda. Anunciar é grátis, vale 30 dias e a renovação não paga. O endereço completo não aparece: só cidade e bairro.</p>
+            <p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Aluguel separado de venda. Anunciar não paga, vale 30 dias e a renovação não paga. O endereço completo não aparece: só cidade e bairro.</p>
           </div>
-          <button type="button" onclick="portalOpenRentalForm()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow shrink-0"><i class="fa-solid fa-plus mr-1.5"></i>Anunciar aluguel<span class="portal-pago-selo">Grátis</span></button>
+          <button type="button" onclick="portalOpenRentalForm()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow shrink-0"><i class="fa-solid fa-plus mr-1.5"></i>Anunciar aluguel</button>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           <input type="text" id="rent-filter-search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderRentals()" placeholder="Buscar imóvel..." class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl"  readonly />
@@ -6150,7 +6172,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <input autocomplete="off" type="date" id="event-calendar-day" onchange="renderEventsSection()" class="portal-event-filter px-3 py-2 bg-white border border-sand-300 rounded-xl text-xs font-bold text-charcoal-900" aria-label="Calendário: escolher o dia do evento" title="Calendário: escolher o dia" />
           <button type="button" onclick="portalClearEventFilters()" class="px-3 py-2 rounded-xl bg-white border border-sand-300 text-xs font-bold text-charcoal-900">Limpar filtros</button>
           <button type="button" onclick="openPublishModal('evento')" class="px-4 py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-xs font-bold transition">
-            <i class="fa-solid fa-calendar-plus mr-1.5"></i>Cadastrar Evento<span class="portal-pago-selo">Pago</span>
+            <i class="fa-solid fa-calendar-plus mr-1.5"></i>Cadastrar Evento
           </button>
         </div>
       </div>
@@ -6196,7 +6218,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
               <span>Aberto agora</span>
             </label>
             <button type="button" onclick="openPublishModal('gastronomia')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition">
-              <i class="fa-solid fa-utensils mr-1.5"></i>Cadastrar Local<span class="portal-pago-selo">Grátis</span>
+              <i class="fa-solid fa-utensils mr-1.5"></i>Cadastrar Local
             </button>
           </div>
         </div>
@@ -6232,7 +6254,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
               <h3 class="font-display text-xl font-extrabold text-charcoal-900">Chamar Uber, Táxi ou Mototáxi</h3>
             </div>
             <button type="button" onclick="openPublishModal('mobilidade')" class="px-3 py-2 rounded-xl bg-charcoal-900 text-white text-xs font-bold hover:bg-terracotta-600 transition">
-              + Cadastrar Motorista<span class="portal-pago-selo">R$ 59,90/mês</span>
+              + Cadastrar Motorista
             </button>
           </div>
           <p class="text-xs text-charcoal-800/75">
@@ -6249,7 +6271,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
               <h3 class="font-display text-xl font-extrabold text-charcoal-900">Mecânicos, Borracharias & Guincho</h3>
             </div>
             <button type="button" onclick="openPublishModal('socorro')" class="px-3 py-2 rounded-xl bg-terracotta-500 text-white text-xs font-bold hover:bg-terracotta-600 transition">
-              + Cadastrar Socorro<span class="portal-pago-selo">R$ 45,90/mês</span>
+              + Cadastrar Socorro
             </button>
           </div>
 
@@ -6578,7 +6600,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
       </div>
     </section>
 
-    <!-- ==================== GRATIS, EVENTO, CARTEIRA, RECARGA & INFINITEPAY (LIMPAR-TEXTOS-VELHOS-19-12) ==================== -->
+    <!-- ====================, EVENTO, CARTEIRA, RECARGA & INFINITEPAY (LIMPAR-TEXTOS-VELHOS-19-12) ==================== -->
     <section id="anuncie-aqui" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-8">
         <div class="bg-gradient-to-r from-terracotta-600 to-charcoal-900 text-white rounded-3xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -6593,7 +6615,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           </button>
         </div>
 
-        <!-- GRATIS-PAGO-CLARO-16-12: quadro Gratis x Pago -->
+        <!---PAGO-CLARO-16-12: quadro x Pago -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" aria-label="O que não paga e o que é pago">
           <div class="bg-emerald-50 border border-emerald-600/40 rounded-3xl p-4 space-y-1.5">
             <h3 class="font-display font-extrabold text-base text-charcoal-900">✅ Sem pagar pra todo mundo</h3>
@@ -6632,7 +6654,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           </div>
         </div>
         <!-- Pagamentos do Portal, Recarga de Celular & InfinitePay -->
-        <div hidden aria-hidden="true" class="grid grid-cols-1 lg:grid-cols-3 gap-5 pt-4 border-t border-sand-200">
+        <div hidden aria-hidden="true" style="display:none!important" class="grid grid-cols-1 lg:grid-cols-3 gap-5 pt-4 border-t border-sand-200">
           <div class="bg-sand-50 border border-sand-200 rounded-3xl p-5 space-y-3">
             <div class="flex items-center justify-between">
               <h4 class="font-display font-extrabold text-base text-charcoal-900">
@@ -6894,7 +6916,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
       <div class="bg-gradient-to-r from-terracotta-600 to-charcoal-900 text-white p-5 flex items-center justify-between">
         <div>
           <h3 class="font-display font-extrabold text-lg">Acesso & Cadastro PORTAL BR-367</h3>
-          <p class="text-[11px] text-sand-200">Seguir o Portal e o aviso na tela são grátis, só com cadastro • Proteção de dados LGPD</p>
+          <p class="text-[11px] text-sand-200">Seguir o Portal e o aviso na tela não pagam, só com cadastro • Proteção de dados LGPD</p>
         </div>
         <button type="button" onclick="closeModal('participant-auth-modal')" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
@@ -7199,7 +7221,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
       <div class="bg-terracotta-600 text-white p-5 flex items-center justify-between">
         <div>
           <h3 id="dia-modal-title" class="font-display font-extrabold text-lg">Publicar</h3>
-          <p id="dia-modal-subtitle" class="text-[11px] text-sand-100">Grátis.</p>
+          <p id="dia-modal-subtitle" class="text-[11px] text-sand-100">.</p>
         </div>
         <button type="button" onclick="closeModal('dia-modal')" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
@@ -7233,7 +7255,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <div><label class="font-bold text-charcoal-800 block mb-1">Dia da viagem *</label><input autocomplete="off" type="date" id="dd-carona-dia" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             <div><label class="font-bold text-charcoal-800 block mb-1">Hora que sai *</label><input autocomplete="off" type="time" id="dd-carona-hora" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             <div><label class="font-bold text-charcoal-800 block mb-1">Lugares livres *</label><input autocomplete="off" type="number" id="dd-carona-lugares" min="1" max="20" inputmode="numeric" placeholder="Ex: 2" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
-            <div><label class="font-bold text-charcoal-800 block mb-1">Valor *</label><select autocomplete="off" id="dd-carona-valor-modo" onchange="portalDiaCaronaValorSync()" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="gratis">Grátis</option><option value="combinar">A combinar</option><option value="valor">Tem valor</option></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Valor *</label><select autocomplete="off" id="dd-carona-valor-modo" onchange="portalDiaCaronaValorSync()" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="">Sem pagar</option><option value="combinar">A combinar</option><option value="valor">Tem valor</option></select></div>
           </div>
           <div id="dd-carona-valor-wrap" class="hidden"><label class="font-bold text-charcoal-800 block mb-1">Valor por pessoa (R$) *</label><input data-lpignore="true" data-1p-ignore data-form-type="other" autocomplete="off" type="number" id="dd-carona-valor" step="0.01" min="0" inputmode="decimal" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
           <p class="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800">A carona é combinada direto com a pessoa. Confira quem é, o carro e o valor antes de ir.</p>
@@ -7265,7 +7287,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <div><label class="font-bold text-charcoal-800 block mb-1">Hora *</label><input autocomplete="off" type="time" id="dd-curso-hora" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             <div><label class="font-bold text-charcoal-800 block mb-1">Vagas (se tiver limite)</label><input autocomplete="off" type="number" id="dd-curso-vagas" min="1" inputmode="numeric" placeholder="Sem limite, deixe vazio" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
           </div>
-          <label class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 cursor-pointer"><input autocomplete="off" type="checkbox" id="dd-curso-gratis" class="mt-0.5" /><span class="text-[11px] font-bold text-charcoal-800 leading-snug">Confirmo que é grátis de verdade, sem cobrar nada de quem participa. *</span></label>
+          <label class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 cursor-pointer"><input autocomplete="off" type="checkbox" id="dd-curso-" class="mt-0.5" /><span class="text-[11px] font-bold text-charcoal-800 leading-snug">Confirmo que não paga de verdade, sem cobrar nada de quem participa. *</span></label>
         </div>
         <div id="dd-fields-bicho" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label class="font-bold text-charcoal-800 block mb-1">O que é? *</label><select autocomplete="off" id="dd-bicho-tipo" onchange="portalBichoTipoSync()" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="perdi">🐾 Perdi meu animal</option><option value="achei">🐕 Achei um animal</option><option value="adocao">Adoção (sem venda)</option></select></div>
@@ -7391,7 +7413,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <p class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900 mt-2">🚫 Proibido foto de rosto na postagem. Aqui só foto do produto ou da coisa achada/perdida. Foto da pessoa é só no perfil.</p>
           <div id="dd-photo-preview" class="hidden mt-2"></div>
         </div>
-        <button type="submit" id="dd-submit-btn" class="w-full py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold shadow-md transition">Publicar grátis</button>
+        <button type="submit" id="dd-submit-btn" class="w-full py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold shadow-md transition">Publicar</button>
       </form>
     </div>
   </div>
@@ -7402,7 +7424,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
       <div class="bg-terracotta-600 text-white p-5 flex items-center justify-between">
         <div>
           <h3 id="rental-modal-title" class="font-display font-extrabold text-lg">Anunciar imóvel para alugar</h3>
-          <p class="text-[11px] text-sand-100">Grátis, vale 30 dias e a renovação não paga.</p>
+          <p class="text-[11px] text-sand-100">, vale 30 dias e a renovação não paga.</p>
         </div>
         <button type="button" onclick="closeModal('rental-modal')" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
@@ -7442,7 +7464,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <div><label class="font-bold text-charcoal-800 block mb-1">WhatsApp *</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="tel" id="rent-whatsapp" placeholder="(38) 99999-9999" inputmode="tel" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
         </div>
         <div><span class="font-bold text-charcoal-800 block mb-1">Autoriza exibir o contato no anúncio? *</span><label class="inline-flex items-center gap-1.5 mr-4"><input autocomplete="off" type="radio" name="rent-show-contact" value="sim" /> Sim, pode mostrar meu WhatsApp</label><label class="inline-flex items-center gap-1.5"><input autocomplete="off" type="radio" name="rent-show-contact" value="nao" checked /> Não, só pelo botão do Portal</label></div>
-        <button type="submit" id="rent-submit-btn" class="w-full py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold shadow-md transition">Publicar aluguel grátis</button>
+        <button type="submit" id="rent-submit-btn" class="w-full py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold shadow-md transition">Publicar aluguel</button>
       </form>
     </div>
   </div>
@@ -7522,7 +7544,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <button type="button" onclick="closeModal('publish-modal')" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form autocomplete="off" id="universal-publish-form" onsubmit="handleUniversalPublish(event)" class="p-5 sm:p-6 space-y-3 text-xs max-h-[82vh] overflow-y-auto">
-        <p class="rounded-2xl border border-emerald-600/40 bg-emerald-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800"><span class="portal-pago-selo">Grátis</span> Anúncio de produto e vaga de emprego são grátis, valem 30 dias e a renovação não paga. Evento R$ 89,90 por evento, táxi R$ 59,90/mês e socorro R$ 45,90/mês, sem crédito.</p>
+        <p class="rounded-2xl border border-emerald-600/40 bg-emerald-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800"> Anúncio de produto e vaga de emprego não pagam, valem 30 dias e a renovação não paga. Evento R$ 89,90 por evento, táxi R$ 59,90/mês e socorro R$ 45,90/mês, sem crédito.</p>
         <input autocomplete="off" type="hidden" id="pub-type" value="anuncio" />
         <input autocomplete="off" type="hidden" id="pub-edit-id" value="" />
 
@@ -7599,7 +7621,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
             <div>
               <label class="font-bold text-charcoal-800 block mb-1">Prazo de Permanência</label>
               <select autocomplete="off" id="pub-duration" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl font-semibold">
-                <option value="30" selected>30 dias (grátis, renovação grátis)</option>
+                <option value="30" selected>30 dias (, renovação)</option>
               </select>
             </div>
           </div>
@@ -7893,7 +7915,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
         <button type="button" onclick="closeModal('create-story-modal')"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form autocomplete="off" onsubmit="handleCreateStory(event)" class="p-5 space-y-3 text-xs">
-        <p class="rounded-2xl border border-emerald-600/40 bg-emerald-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800"><span class="portal-pago-selo">Grátis</span> Postar story é grátis. Evento R$ 89,90 por evento, táxi R$ 59,90/mês e socorro R$ 45,90/mês, sem crédito.</p>
+        <p class="rounded-2xl border border-emerald-600/40 bg-emerald-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800"> Postar story não paga. Evento R$ 89,90 por evento, táxi R$ 59,90/mês e socorro R$ 45,90/mês, sem crédito.</p>
         <div>
           <label class="font-bold text-charcoal-800 block mb-1">Foto ou Vídeo da Galeria *</label>
           <input autocomplete="off" type="file" id="story-media-file" accept="image/*,video/*" required class="w-full bg-sand-50 border border-sand-300 rounded-xl p-2" /><p class="rounded-2xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-[11px] font-bold text-red-900">🚫 Proibido foto de rosto/selfie na postagem. Aqui só foto do produto, do serviço ou do negócio. Foto da pessoa é só no perfil.</p>
@@ -10973,7 +10995,7 @@ const PORTAL_VERSICULOS_DIA = [
 })();
 window.portalRequireAccount = function(acao) {
   if (state.currentParticipant) return true;
-  showToast("Pra " + acao + ", crie sua conta gr\xE1tis ou entre com seu cadastro.");
+  showToast("Pra " + acao + ", crie sua conta sem pagar ou entre com seu cadastro.");
   if (window.switchAuthMode) window.switchAuthMode("register");
   openModal("participant-auth-modal");
   return false;
@@ -10985,7 +11007,7 @@ window.renderFollowPortalButton = function() {
   btn.textContent = following ? "\u2713 Seguindo o Portal" : "+ Seguir o Portal";
   btn.classList.toggle("is-following", following);
   btn.setAttribute("aria-pressed", following ? "true" : "false");
-  btn.title = following ? "Voc\xEA segue o Portal. Toque para deixar de seguir." : state.currentParticipant ? "Seguir o Portal BR-367 \xE9 gr\xE1tis" : "Crie sua conta gr\xE1tis pra seguir o Portal";
+  btn.title = following ? "Voc\xEA segue o Portal. Toque para deixar de seguir." : state.currentParticipant ? "Seguir o Portal BR-367 \xE9 sem pagar" : "Crie sua conta sem pagar pra seguir o Portal";
 };
 window.toggleFollowPortal = function() {
   var _a;
@@ -11120,7 +11142,7 @@ function renderStoriesBar() {
           <div class="w-16 h-16 rounded-full border-2 border-dashed border-terracotta-500 bg-sand-50 group-hover:bg-terracotta-500/10 flex items-center justify-center text-terracotta-600 transition">
             <i class="fa-solid fa-plus text-lg"></i>
           </div>
-          <span class="text-[11px] font-bold text-charcoal-900 max-w-[74px] truncate">Adicionar Story</span><span class="portal-pago-selo">Grátis</span>
+          <span class="text-[11px] font-bold text-charcoal-900 max-w-[74px] truncate">Adicionar Story</span>
         </button>
       `;
   if (!list.length) {
@@ -11154,7 +11176,7 @@ window.openCreateStoryModal = function() {
   const roleCfg = PARTICIPANT_ROLES_CONFIG[state.currentParticipant.role];
   const isPaid = state.isAdmin || window.portalIsCeo(state.currentParticipant) || window.portalHasPaidPlan(state.currentParticipant) || state.currentParticipant.storyPaid || Number(state.currentParticipant.credits || 0) >= window.portalPublicationCost("story");
   if (!isPaid) {
-    showToast("Story é grátis. Evento R$ 89,90 por evento, táxi R$ 59,90/mês e socorro R$ 45,90/mês, sem crédito.", "error");
+    showToast("Story não paga. Evento R$ 89,90 por evento, táxi R$ 59,90/mês e socorro R$ 45,90/mês, sem crédito.", "error");
     window.portalOpenBuyCredits();
     return;
   }
@@ -11705,7 +11727,7 @@ window.portalSearchEmptyHTML = function (query, city) {
     : '<button type="button" onclick="portalOpenCompanyForm()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-extrabold">Cadastrar minha empresa ou serviço</button>';
   return '<div class="col-span-full bg-sand-50 border border-sand-200 rounded-2xl p-6 text-center text-xs text-charcoal-800/80 space-y-3">' +
     "<p>Ainda não tem <strong>" + esc(g.label) + "</strong> cadastrado em <strong>" + esc(city) + "</strong>.</p>" +
-    "<p>Você faz esse serviço? Cadastre grátis e apareça pra quem procurar.</p>" + botao + "</div>";
+    "<p>Você faz esse serviço? Cadastre e apareça pra quem procurar.</p>" + botao + "</div>";
 };
 function currentSearchTerm() {
   var _a, _b;
@@ -11823,7 +11845,7 @@ window.portalSyncQuickJobPanel = function() {
   if (job) show("quick-selling-photo-preview-box", false);
   var label = document.getElementById("quick-selling-title-label");
   if (label) label.textContent = job
-    ? "Qual vaga você está oferecendo? (Grátis, sem foto)"
+    ? "Qual vaga você está oferecendo? (sem foto)"
     : "O que você está vendendo / anunciando? (Foto obrigatória)";
   var compLabel = document.getElementById("quick-job-company-label");
   if (compLabel) compLabel.textContent = "Empresa ou pessoa que contrata *";
@@ -11882,7 +11904,7 @@ window.portalSyncJobForm = function() {
   var btn = document.getElementById("pub-submit-btn");
   var editId = document.getElementById("pub-edit-id");
   if (btn) btn.textContent = editId && editId.value ? "Salvar alterações"
-    : job ? "Publicar vaga grátis" : "Enviar Publicação";
+    : job ? "Publicar vaga" : "Enviar Publicação";
 };
 function getCategorySellingSuggestions(cat) {
   const map = {
@@ -12076,7 +12098,7 @@ window.handleQuickSellingPublish = function() {
     if (state.currentParticipant && window.syncParticipantRecord) syncParticipantRecord(state.currentParticipant);
     renderCategoriesAndAds();
     window.__portalQuickPosting = false;
-    showToast("Vaga publicada grátis em " + _cidade + "!");
+    showToast("Vaga publicada em " + _cidade + "!");
     return;
   }
   if (!quickSellingPhotoDataUrl) {
@@ -12429,7 +12451,7 @@ window.renewMyAd = function(id) {
   }
   const days = Number(ad.duration) > 0 ? Number(ad.duration) : 30;
   const _renCost = window.portalPublicationCost ? window.portalPublicationCost("anuncio") : 1;
-  if (!confirm("Renovar este an\xFAncio por mais " + days + " dias? A renova\xE7\xE3o \xE9 gr\xE1tis.")) return;
+  if (!confirm("Renovar este an\xFAncio por mais " + days + " dias? A renova\xE7\xE3o \xE9 sem pagar.")) return;
   const _renCharge = window.portalChargePublicationCredits("anuncio", "Renova\xE7\xE3o: " + ad.title, "renovar-" + ad.id + "-" + Date.now());
   if (!_renCharge.ok) { if (window.portalOpenBuyCredits) window.portalOpenBuyCredits(); return; }
   ad.expiresAt = Math.max(Date.now(), adExpiresAt(ad)) + days * 864e5;
@@ -12490,7 +12512,7 @@ function renderAdsSection() {
               <div class="p-4 space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-display font-extrabold text-lg text-terracotta-600">${escapeHTML(priceText)}</span>
-                  <span class="portal-ad-preco-modo px-2 py-0.5 rounded-md bg-sand-100 text-charcoal-800 text-[10px] font-bold">${escapeHTML(isJobAd ? "Grátis" : ad.priceMode)}</span>
+                  <span class="portal-ad-preco-modo px-2 py-0.5 rounded-md bg-sand-100 text-charcoal-800 text-[10px] font-bold">${escapeHTML(isJobAd ? "Sem pagar" : ad.priceMode)}</span>
                 </div>
                 <h3 class="font-display font-bold text-base text-charcoal-900 break-words leading-snug">${escapeHTML(ad.title)}</h3>
                 <p class="portal-ad-desc text-xs text-charcoal-800/80 break-words leading-relaxed">${escapeHTML(ad.description)}</p>
@@ -13571,8 +13593,8 @@ window.switchParticipantTab = function(tab) {
                 <div class="flex flex-wrap gap-1.5">
                   <button type="button" onclick="editMyAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-sand-300 font-bold">Editar</button>
                   <button type="button" onclick="togglePauseMyAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-sand-300 font-bold">${ad.paused ? "Reativar" : "Pausar"}</button>
-                  ${window.portalAdEhOfertaDia && window.portalAdEhOfertaDia(ad) ? "" : `<button type="button" onclick="renewMyAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-terracotta-500 text-white font-bold">Renovar grátis (+30 dias)</button>`}
-                  <button type="button" onclick="boostMyAdWithCredits('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-ochre-500/20 text-ochre-600 font-bold">Impulsionar gr\xE1tis</button>
+                  ${window.portalAdEhOfertaDia && window.portalAdEhOfertaDia(ad) ? "" : `<button type="button" onclick="renewMyAd('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-terracotta-500 text-white font-bold">Renovar (+30 dias)</button>`}
+                  <button type="button" onclick="boostMyAdWithCredits('${ad.id}')" class="px-2.5 py-1.5 rounded-lg bg-ochre-500/20 text-ochre-600 font-bold">Impulsionar sem pagar</button>
                   <select autocomplete="off" onchange="concludeMyAd('${ad.id}', this.value)" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">
                     <option value="">Concluir como...</option>
                     <option value="Vendido">Vendido</option>
@@ -13625,7 +13647,7 @@ window.switchParticipantTab = function(tab) {
               ${historyAds.map((ad) => `
                 <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex justify-between mb-1.5">
                   <strong>${escapeHTML(ad.title)}</strong>
-                  <span class="flex items-center gap-2"><span class="font-bold text-emerald-800">${escapeHTML(ad.concludedStatus || "Vencido")}</span>${ad.concludedStatus || (window.portalAdEhOfertaDia && window.portalAdEhOfertaDia(ad)) ? "" : `<button type="button" onclick="renewMyAd('${ad.id}')" class="px-2.5 py-1 rounded-lg bg-terracotta-500 text-white font-bold">Renovar grátis (+30 dias)</button>`}<button type="button" onclick="deleteMyAd('${ad.id}')" class="portal-apagar-btn">🗑️ Apagar publicação</button></span>
+                  <span class="flex items-center gap-2"><span class="font-bold text-emerald-800">${escapeHTML(ad.concludedStatus || "Vencido")}</span>${ad.concludedStatus || (window.portalAdEhOfertaDia && window.portalAdEhOfertaDia(ad)) ? "" : `<button type="button" onclick="renewMyAd('${ad.id}')" class="px-2.5 py-1 rounded-lg bg-terracotta-500 text-white font-bold">Renovar (+30 dias)</button>`}<button type="button" onclick="deleteMyAd('${ad.id}')" class="portal-apagar-btn">🗑️ Apagar publicação</button></span>
                 </div>
               `).join("") || `<p class="text-charcoal-800/60">Sem hist\xF3rico de conclu\xEDdos.</p>`}
             </div>
@@ -13655,7 +13677,7 @@ window.switchParticipantTab = function(tab) {
               <input autocomplete="off" type="checkbox" id="edit-prof-public-whatsapp" ${p.publicWhatsapp ? "checked" : ""} class="mt-0.5" />
               <span class="text-xs">Mostrar meu WhatsApp no perfil p\xFAblico da empresa (pra cliente chamar direto)</span>
             </label>
-            <p class="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800"><span class="portal-pago-selo">Pago</span> Aparecer no guia de empresas \xE9 pago. Sem plano pago, seu perfil fica guardado e s\xF3 entra no guia depois do pagamento.</p>
+            <p class="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-bold text-charcoal-800"> Aparecer no guia de empresas \xE9 pago. Sem plano pago, seu perfil fica guardado e s\xF3 entra no guia depois do pagamento.</p>
             <button type="submit" class="px-5 py-2.5 rounded-xl bg-terracotta-500 text-white font-bold">Salvar Perfil</button>
           </form>
         `;
@@ -13674,8 +13696,8 @@ window.switchParticipantTab = function(tab) {
                 </div>
               `).join("")}
             </div>
-            <p class="text-[11px] text-charcoal-800/75"><strong>Sem crédito por enquanto.</strong> Anúncio de produto, vaga de emprego e story são grátis; anúncio vale 30 dias e a renovação não paga. <strong>Evento é R$ 89,90 por evento; táxi R$ 59,90/mês; socorro R$ 45,90/mês.</strong></p>
-            <p class="text-[11px] text-charcoal-800/75">Impulsionar um an\xFAncio \xE9 <strong>gr\xE1tis</strong>: o an\xFAncio ganha destaque e aparece na frente da lista da cidade/categoria enquanto estiver ativo e aprovado, at\xE9 vencer, pausar ou concluir. Destaque pago \xE9 o do evento, na entrada do Portal.</p>
+            <p class="text-[11px] text-charcoal-800/75"><strong>Sem crédito por enquanto.</strong> Anúncio de produto, vaga de emprego e story não pagam; anúncio vale 30 dias e a renovação não paga. <strong>Evento é R$ 89,90 por evento; táxi R$ 59,90/mês; socorro R$ 45,90/mês.</strong></p>
+            <p class="text-[11px] text-charcoal-800/75">Impulsionar um an\xFAncio \xE9 <strong>sem pagar</strong>: o an\xFAncio ganha destaque e aparece na frente da lista da cidade/categoria enquanto estiver ativo e aprovado, at\xE9 vencer, pausar ou concluir. Destaque pago \xE9 o do evento, na entrada do Portal.</p>
             ${creditStatementHTML(p)}
             ${myPaymentsHTML(p)}
           </div>
@@ -14622,7 +14644,7 @@ window.submitAwardInscription = function(e) {
 };
 function renderPricingAndCommercialSection() { /* VALORES-XP-19-12 */
   var av = document.getElementById("pricing-avulsos-grid");
-  if (av) av.innerHTML = '<div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 text-xs space-y-1"><strong>Grátis</strong><p>Anúncio de produto, vaga de emprego e story não pagam. Anúncio vale 30 dias e renovar é grátis.</p></div>'
+  if (av) av.innerHTML = '<div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 text-xs space-y-1"><strong>Sem pagar</strong><p>Anúncio de produto, vaga de emprego e story não pagam. Anúncio vale 30 dias e renovar não paga.</p></div>'
     + '<div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 text-xs space-y-1"><strong>Evento — R$ 89,90 por evento</strong><p>Fica em análise; se não for aceito, o valor volta (estorno).</p></div>'
     + '<div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 text-xs space-y-1"><strong>Táxi — R$ 59,90/mês</strong><p>Táxi, Uber e moto-táxi que levam pessoa, fixo por mês.</p></div>'
     + '<div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 text-xs space-y-1"><strong>Socorro — R$ 45,90/mês</strong><p>Guincho, mecânico, borracheiro e chaveiro, fixo por mês.</p></div>';
@@ -14703,8 +14725,8 @@ function renderInstitutionalSection() {
   const UL = (items) => `<ul class="list-disc pl-5 space-y-1">${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
   if (t === "sobre") {
     body.innerHTML = H("Sobre o Portal BR-367") + P("O <strong>Portal BR-367</strong> conecta as 55 cidades do Vale do Jequitinhonha: classificados, empregos, empresas, eventos, gastronomia, transporte e socorro, tudo organizado por cidade. Sem an\xFAncios fict\xEDcios: o que aparece aqui foi publicado por pessoas e empresas de verdade, ou \xE9 conte\xFAdo p\xFAblico do Portal.") + H("Como funciona") + UL([
-      "Ver, curtir, compartilhar e seguir \xE9 <strong>gr\xE1tis</strong>.",
-      "Anúncio de produto, vaga de emprego e story são <strong>grátis</strong>; anúncio vale 30 dias e a renovação não paga. <strong>Sem crédito por enquanto.</strong> Evento é <strong>R$ 89,90 por evento</strong> e fica em análise até a administração aprovar; se não for aceito, o valor pago volta (estorno). Táxi/Uber/moto-táxi é <strong>R$ 59,90 por mês</strong> e socorro de veículo é <strong>R$ 45,90 por mês</strong>. A administração intervém em publicação errada, denúncia ou direito autoral.",
+      "Ver, curtir, compartilhar e seguir \xE9 <strong>sem pagar</strong>.",
+      "Anúncio de produto, vaga de emprego e story são <strong></strong>; anúncio vale 30 dias e a renovação não paga. <strong>Sem crédito por enquanto.</strong> Evento é <strong>R$ 89,90 por evento</strong> e fica em análise até a administração aprovar; se não for aceito, o valor pago volta (estorno). Táxi/Uber/moto-táxi é <strong>R$ 59,90 por mês</strong> e socorro de veículo é <strong>R$ 45,90 por mês</strong>. A administração intervém em publicação errada, denúncia ou direito autoral.",
       "Pessoa comum publica na cidade selecionada. Empresa pode, com autorização, aparecer nas cidades onde atende, sem anúncio duplicado.",
       "A conta da CEO/Equipe n\xE3o ganha XP e n\xE3o entra no ranking nem no guia de empresas."
     ]) + H("An\xFAncios s\xE3o de terceiros \u2014 negocie com seguran\xE7a") + P("Os an\xFAncios, produtos, servi\xE7os e pre\xE7os s\xE3o de responsabilidade de quem anuncia. O Portal n\xE3o vende os produtos anunciados, n\xE3o recebe o pagamento da negocia\xE7\xE3o entre comprador e vendedor e n\xE3o garante entrega. Para negociar com seguran\xE7a:") + UL([
@@ -14715,13 +14737,13 @@ function renderInstitutionalSection() {
       "Viu algo errado ou golpe? Use o bot\xE3o <strong>Denunciar</strong> ou abra um chamado na Central de Ajuda."
     ]) + H("Contato oficial") + P("Fale com o Portal pelo bot\xE3o de WhatsApp oficial do site ou pela Central de Ajuda. Em emerg\xEAncia, ligue direto para os n\xFAmeros oficiais: 190 (Pol\xEDcia Militar), 192 (SAMU), 193 (Bombeiros) e 199 (Defesa Civil). O Portal n\xE3o \xE9 central de emerg\xEAncia.");
   } else if (t === "faq") {
-    body.innerHTML = H("Perguntas Frequentes") + P("<strong>Compradores pagam?</strong> N\xE3o. Ver an\xFAncios, curtir, compartilhar e seguir s\xE3o gr\xE1tis.") + P("<strong>H\xE1 comiss\xE3o obrigat\xF3ria na venda?</strong> N\xE3o. Contribui\xE7\xF5es volunt\xE1rias s\xE3o opcionais.") + P("<strong>O que é pago?</strong> Anúncio de produto, vaga de emprego e story são <strong>grátis</strong>; anúncio vale 30 dias e a renovação não paga. <strong>Sem crédito por enquanto.</strong> Evento é <strong>R$ 89,90 por evento</strong> e fica em análise até a administração aprovar; se não for aceito, o valor pago volta (estorno). Táxi/Uber/moto-táxi é <strong>R$ 59,90 por mês</strong> e socorro de veículo é <strong>R$ 45,90 por mês</strong>.") + P("<strong>Posso anunciar em várias cidades?</strong> Pessoa comum publica só na cidade selecionada: você quer publicar em outra cidade? Entre na cidade desejada para anunciar. Empresa cadastra as cidades onde atende e, autorizando, aparece nelas sem anúncio duplicado.") + P("<strong>Como denuncio um an\xFAncio?</strong> Pelo bot\xE3o Denunciar no conte\xFAdo ou pela Central de Ajuda, assunto Den\xFAncia ou modera\xE7\xE3o.") + P("<strong>Como excluo minha conta e meus dados?</strong> Em Minha Conta, bot\xE3o Excluir conta. O pedido cai pra administra\xE7\xE3o do Portal aprovar e a conta s\xF3 \xE9 exclu\xEDda depois da aprova\xE7\xE3o. Tamb\xE9m pode pedir pela Central de Ajuda, assunto Privacidade e LGPD. <strong>Posso desativar minha conta?</strong> Pode: em Minha Conta, botão Desativar conta. Seu perfil some do Portal e suas publicações pausam. Pra voltar, entre de novo com e-mail, usuário ou WhatsApp e senha e reative — volta tudo. <strong>E o evento?</strong> Evento cadastrado fica em análise até a administração aprovar. Se não for aceito, o valor pago volta pra você (estorno).");
+    body.innerHTML = H("Perguntas Frequentes") + P("<strong>Compradores pagam?</strong> N\xE3o. Ver an\xFAncios, curtir, compartilhar e seguir s\xE3o sem pagar.") + P("<strong>H\xE1 comiss\xE3o obrigat\xF3ria na venda?</strong> N\xE3o. Contribui\xE7\xF5es volunt\xE1rias s\xE3o opcionais.") + P("<strong>O que é pago?</strong> Anúncio de produto, vaga de emprego e story são <strong></strong>; anúncio vale 30 dias e a renovação não paga. <strong>Sem crédito por enquanto.</strong> Evento é <strong>R$ 89,90 por evento</strong> e fica em análise até a administração aprovar; se não for aceito, o valor pago volta (estorno). Táxi/Uber/moto-táxi é <strong>R$ 59,90 por mês</strong> e socorro de veículo é <strong>R$ 45,90 por mês</strong>.") + P("<strong>Posso anunciar em várias cidades?</strong> Pessoa comum publica só na cidade selecionada: você quer publicar em outra cidade? Entre na cidade desejada para anunciar. Empresa cadastra as cidades onde atende e, autorizando, aparece nelas sem anúncio duplicado.") + P("<strong>Como denuncio um an\xFAncio?</strong> Pelo bot\xE3o Denunciar no conte\xFAdo ou pela Central de Ajuda, assunto Den\xFAncia ou modera\xE7\xE3o.") + P("<strong>Como excluo minha conta e meus dados?</strong> Em Minha Conta, bot\xE3o Excluir conta. O pedido cai pra administra\xE7\xE3o do Portal aprovar e a conta s\xF3 \xE9 exclu\xEDda depois da aprova\xE7\xE3o. Tamb\xE9m pode pedir pela Central de Ajuda, assunto Privacidade e LGPD. <strong>Posso desativar minha conta?</strong> Pode: em Minha Conta, botão Desativar conta. Seu perfil some do Portal e suas publicações pausam. Pra voltar, entre de novo com e-mail, usuário ou WhatsApp e senha e reative — volta tudo. <strong>E o evento?</strong> Evento cadastrado fica em análise até a administração aprovar. Se não for aceito, o valor pago volta pra você (estorno).");
   } else if (t === "termos") {
     body.innerHTML = H(`Termos de Uso (${escapeHTML(li.termsVersion || "vers\xE3o atual")})`) + P("Ao criar conta ou publicar no Portal BR-367, voc\xEA aceita estes Termos. Se n\xE3o concordar, n\xE3o use a \xE1rea de publica\xE7\xE3o.") + H("1. O que \xE9 o Portal") + P("O Portal BR-367 \xE9 uma vitrine regional das 55 cidades do Vale do Jequitinhonha. Quem anuncia \xE9 respons\xE1vel pelo que publica, pelo pre\xE7o, pela entrega e pelo atendimento. O Portal n\xE3o \xE9 parte da negocia\xE7\xE3o entre comprador e vendedor.") + H("2. Conta") + UL([
       "Use dados verdadeiros e mantenha sua senha em segredo. A conta \xE9 pessoal.",
       "Pessoa comum publica na cidade selecionada; empresa autorizada aparece nas cidades onde atende. Contas falsas, duplicadas para burlar regras ou usadas para golpe podem ser suspensas ou exclu\xEDdas.",
       "Menores de idade s\xF3 devem usar com conhecimento e autoriza\xE7\xE3o do respons\xE1vel."
-    ]) + H("3. O que \xE9 gr\xE1tis e o que \xE9 pago") + P("Ver, curtir, compartilhar e seguir é grátis. Anúncio de produto, vaga de emprego e story são <strong>grátis</strong>; anúncio vale 30 dias e a renovação não paga. <strong>Sem crédito por enquanto.</strong> Evento é <strong>R$ 89,90 por evento</strong> e fica em análise até a administração aprovar; se não for aceito, o valor pago volta (estorno). Táxi/Uber/moto-táxi é <strong>R$ 59,90 por mês</strong> e socorro de veículo é <strong>R$ 45,90 por mês</strong>. Aparecer no guia de empresas é pago à parte. A administração pode intervir em publicação errada, denúncia ou direito autoral.") + H("Regras de Publica\xE7\xE3o") + UL([
+    ]) + H("3. O que \xE9 sem pagar e o que \xE9 pago") + P("Ver, curtir, compartilhar e seguir não paga. Anúncio de produto, vaga de emprego e story são <strong></strong>; anúncio vale 30 dias e a renovação não paga. <strong>Sem crédito por enquanto.</strong> Evento é <strong>R$ 89,90 por evento</strong> e fica em análise até a administração aprovar; se não for aceito, o valor pago volta (estorno). Táxi/Uber/moto-táxi é <strong>R$ 59,90 por mês</strong> e socorro de veículo é <strong>R$ 45,90 por mês</strong>. Aparecer no guia de empresas é pago à parte. A administração pode intervir em publicação errada, denúncia ou direito autoral.") + H("Regras de Publica\xE7\xE3o") + UL([
       "Proibido: conte\xFAdo il\xEDcito, golpe, spam, duplica\xE7\xE3o abusiva, produto proibido por lei, e exposi\xE7\xE3o p\xFAblica indevida de telefone ou dados de terceiros.",
       "Use foto e texto seus ou com autoriza\xE7\xE3o. N\xE3o copie foto, marca ou texto de outra pessoa sem permiss\xE3o.",
       "Nas postagens (an\xFAncio, story, evento, gastronomia e demais) \xE9 proibido foto de rosto/selfie: s\xF3 foto do produto, do servi\xE7o ou do neg\xF3cio. Foto da pessoa \xE9 s\xF3 na foto de perfil. Postagem com foto de rosto pode ser recusada ou removida na modera\xE7\xE3o.",
@@ -14740,9 +14762,9 @@ function renderInstitutionalSection() {
       "Liberar evento pago e cuidar dos pagamentos \u2014 execu\xE7\xE3o de contrato e obriga\xE7\xE3o legal/fiscal quando houver.",
       "Seguran\xE7a, modera\xE7\xE3o, den\xFAncia e preven\xE7\xE3o de golpe \u2014 interesse leg\xEDtimo e cumprimento de obriga\xE7\xE3o legal.",
       "Mensagens promocionais no WhatsApp \u2014 s\xF3 com o seu consentimento, que voc\xEA pode retirar na sua conta."
-    ]) + H("Com quem compartilhamos") + P("Usamos servi\xE7os de terceiros s\xF3 para o Portal funcionar: hospedagem do site (Vercel), banco de dados das publica\xE7\xF5es e contas (Supabase) e meio de pagamento (InfinitePay). Seu WhatsApp s\xF3 aparece publicamente se voc\xEA marcar essa op\xE7\xE3o no perfil, ou quando voc\xEA mesmo inicia contato. N\xE3o vendemos dados pessoais.") + H("Cookies e armazenamento no aparelho") + P("O Portal n\xE3o usa cookie pr\xF3prio de rastreamento. Para funcionar, ele guarda no seu navegador a sua sess\xE3o, a cidade escolhida e prefer\xEAncias (armazenamento local). Apagar os dados do navegador encerra a sess\xE3o neste aparelho. Servi\xE7os externos carregados pela p\xE1gina, como fontes e \xEDcones, podem registrar acesso conforme as pol\xEDticas deles.") + H("Por quanto tempo guardamos (reten\xE7\xE3o e descarte)") + P("Guardamos os dados enquanto a conta estiver ativa e pelo tempo necess\xE1rio para cumprir obriga\xE7\xE3o legal, resolver disputa ou prevenir fraude. Story sai da vitrine ap\xF3s 24 horas e an\xFAncio vale 30 dias, com renova\xE7\xE3o gr\xE1tis \u2014 isso \xE9 vitrine; o registro pode ficar guardado pelo per\xEDodo necess\xE1rio \xE0s finalidades acima. Prazos fechados de reten\xE7\xE3o por tipo de dado ainda est\xE3o em defini\xE7\xE3o pela controladora. Quando o dado n\xE3o for mais necess\xE1rio, ele \xE9 exclu\xEDdo ou anonimizado.") + H("Seus direitos") + P("Pela LGPD, voc\xEA pode pedir: confirma\xE7\xE3o e acesso aos seus dados, corre\xE7\xE3o, exclus\xE3o, anonimiza\xE7\xE3o ou bloqueio de dado desnecess\xE1rio, portabilidade quando aplic\xE1vel, informa\xE7\xE3o sobre compartilhamentos e retirada do consentimento. Para exercer, abra um chamado na Central de Ajuda, assunto Privacidade e LGPD, ou exclua a conta em Minha Conta. Podemos pedir uma confirma\xE7\xE3o simples de identidade para n\xE3o entregar dado \xE0 pessoa errada.") + H("Seguran\xE7a e incidente") + P("Usamos conex\xE3o segura (HTTPS), senha embaralhada e acesso administrativo restrito. Nenhum sistema \xE9 100% seguro: se houver incidente com dados pessoais, a controladora vai identificar, conter, registrar e avaliar o caso, e comunicar as pessoas afetadas e a autoridade quando a lei exigir. Nunca passe senha ou c\xF3digo de confirma\xE7\xE3o para ningu\xE9m \u2014 o Portal n\xE3o pede isso.");
+    ]) + H("Com quem compartilhamos") + P("Usamos servi\xE7os de terceiros s\xF3 para o Portal funcionar: hospedagem do site (Vercel), banco de dados das publica\xE7\xF5es e contas (Supabase) e meio de pagamento (InfinitePay). Seu WhatsApp s\xF3 aparece publicamente se voc\xEA marcar essa op\xE7\xE3o no perfil, ou quando voc\xEA mesmo inicia contato. N\xE3o vendemos dados pessoais.") + H("Cookies e armazenamento no aparelho") + P("O Portal n\xE3o usa cookie pr\xF3prio de rastreamento. Para funcionar, ele guarda no seu navegador a sua sess\xE3o, a cidade escolhida e prefer\xEAncias (armazenamento local). Apagar os dados do navegador encerra a sess\xE3o neste aparelho. Servi\xE7os externos carregados pela p\xE1gina, como fontes e \xEDcones, podem registrar acesso conforme as pol\xEDticas deles.") + H("Por quanto tempo guardamos (reten\xE7\xE3o e descarte)") + P("Guardamos os dados enquanto a conta estiver ativa e pelo tempo necess\xE1rio para cumprir obriga\xE7\xE3o legal, resolver disputa ou prevenir fraude. Story sai da vitrine ap\xF3s 24 horas e an\xFAncio vale 30 dias, com renova\xE7\xE3o sem pagar \u2014 isso \xE9 vitrine; o registro pode ficar guardado pelo per\xEDodo necess\xE1rio \xE0s finalidades acima. Prazos fechados de reten\xE7\xE3o por tipo de dado ainda est\xE3o em defini\xE7\xE3o pela controladora. Quando o dado n\xE3o for mais necess\xE1rio, ele \xE9 exclu\xEDdo ou anonimizado.") + H("Seus direitos") + P("Pela LGPD, voc\xEA pode pedir: confirma\xE7\xE3o e acesso aos seus dados, corre\xE7\xE3o, exclus\xE3o, anonimiza\xE7\xE3o ou bloqueio de dado desnecess\xE1rio, portabilidade quando aplic\xE1vel, informa\xE7\xE3o sobre compartilhamentos e retirada do consentimento. Para exercer, abra um chamado na Central de Ajuda, assunto Privacidade e LGPD, ou exclua a conta em Minha Conta. Podemos pedir uma confirma\xE7\xE3o simples de identidade para n\xE3o entregar dado \xE0 pessoa errada.") + H("Seguran\xE7a e incidente") + P("Usamos conex\xE3o segura (HTTPS), senha embaralhada e acesso administrativo restrito. Nenhum sistema \xE9 100% seguro: se houver incidente com dados pessoais, a controladora vai identificar, conter, registrar e avaliar o caso, e comunicar as pessoas afetadas e a autoridade quando a lei exigir. Nunca passe senha ou c\xF3digo de confirma\xE7\xE3o para ningu\xE9m \u2014 o Portal n\xE3o pede isso.");
   } else if (t === "tutoriais") {
-    body.innerHTML = H("Tutoriais r\xE1pidos") + H("1. Escolher a cidade") + P("Toque no nome da cidade no topo do site e escolha a sua. O conte\xFAdo muda para aquela cidade: an\xFAncios, eventos, empresas e clima.") + H("2. Criar conta") + P("Toque em Entrar / Cadastrar, preencha nome, WhatsApp com DDD, cidade, bairro e uma senha com pelo menos 8 caracteres, com letra e n\xFAmero. Aceite os Termos e confirme. Guarde a senha: ela \xE9 sua chave de entrada.") + H("3. Anunciar") + P("Entre na conta, toque em Anunciar, escolha a categoria, coloque foto, t\xEDtulo, descri\xE7\xE3o e pre\xE7o verdadeiros. An\xFAncio de produto e vaga s\xE3o gr\xE1tis, valem 30 dias e a renova\xE7\xE3o \xE9 gr\xE1tis; cr\xE9dito \xE9 s\xF3 pra evento. Voc\xEA anuncia na sua cidade principal. Depois acompanhe, edite, pause ou renove em Minha Conta, Meus An\xFAncios.") + H("4. Encontrar servi\xE7os") + P("Escolha a cidade, use a busca ou as categorias, e abra Empresas, Gastronomia, Transporte ou Socorro. Confira \xE1rea atendida e hor\xE1rio, e confirme pre\xE7o e disponibilidade direto com o prestador. Em emerg\xEAncia, ligue 190, 192, 193 ou 199.") + H("5. Denunciar") + P("Viu an\xFAncio errado, golpe ou conte\xFAdo proibido? Toque em Denunciar no conte\xFAdo ou abra um chamado na Central de Ajuda, assunto Den\xFAncia ou modera\xE7\xE3o, contando o que aconteceu. A administra\xE7\xE3o analisa e pode pausar ou remover o conte\xFAdo.");
+    body.innerHTML = H("Tutoriais r\xE1pidos") + H("1. Escolher a cidade") + P("Toque no nome da cidade no topo do site e escolha a sua. O conte\xFAdo muda para aquela cidade: an\xFAncios, eventos, empresas e clima.") + H("2. Criar conta") + P("Toque em Entrar / Cadastrar, preencha nome, WhatsApp com DDD, cidade, bairro e uma senha com pelo menos 8 caracteres, com letra e n\xFAmero. Aceite os Termos e confirme. Guarde a senha: ela \xE9 sua chave de entrada.") + H("3. Anunciar") + P("Entre na conta, toque em Anunciar, escolha a categoria, coloque foto, t\xEDtulo, descri\xE7\xE3o e pre\xE7o verdadeiros. An\xFAncio de produto e vaga s\xE3o sem pagar, valem 30 dias e a renova\xE7\xE3o \xE9 sem pagar; cr\xE9dito \xE9 s\xF3 pra evento. Voc\xEA anuncia na sua cidade principal. Depois acompanhe, edite, pause ou renove em Minha Conta, Meus An\xFAncios.") + H("4. Encontrar servi\xE7os") + P("Escolha a cidade, use a busca ou as categorias, e abra Empresas, Gastronomia, Transporte ou Socorro. Confira \xE1rea atendida e hor\xE1rio, e confirme pre\xE7o e disponibilidade direto com o prestador. Em emerg\xEAncia, ligue 190, 192, 193 ou 199.") + H("5. Denunciar") + P("Viu an\xFAncio errado, golpe ou conte\xFAdo proibido? Toque em Denunciar no conte\xFAdo ou abra um chamado na Central de Ajuda, assunto Den\xFAncia ou modera\xE7\xE3o, contando o que aconteceu. A administra\xE7\xE3o analisa e pode pausar ou remover o conte\xFAdo.");
   } else {
     body.innerHTML = H("Contratos & Dados Legais") + P(`<strong>Marca comercial:</strong> ${escapeHTML(li.brandName || "PORTAL BR-367")}`) + P(`<strong>Raz\xE3o social / Controladora:</strong> ${li.corporateName ? escapeHTML(li.corporateName) : "Adellia Pinheiro Sena"}`) + P(`<strong>CNPJ:</strong> ${li.cnpj ? escapeHTML(li.cnpj) : "n\xE3o tem \u2014 o Portal \xE9 tocado por pessoa f\xEDsica"}`) + P(`<strong>Cidade:</strong> ${li.address ? escapeHTML(li.address) : "Turmalina-MG"}`) + P(`<strong>Encarregada pelos dados:</strong> ${li.legalRepresentative ? escapeHTML(li.legalRepresentative) : "Adellia Pinheiro Sena"}`) + P("<strong>Contato:</strong> WhatsApp (38) 99940-1269 ou a Central de Ajuda do site.");
   }
@@ -15050,7 +15072,7 @@ function renderAdminCentralModule() {
             <div class="p-3.5 rounded-2xl bg-white border border-sand-300 flex flex-wrap items-center justify-between gap-2">
               <div class="min-w-0">
                 <strong>${escapeHTML(a.title)}</strong> \u2022 ${escapeHTML(a.city)} \u2022 ${escapeHTML(a.category)} \u2022 <span class="uppercase font-bold text-terracotta-600">${escapeHTML(a.status)}</span>
-                <p class="text-[11px] text-charcoal-800/75">Anunciante: ${escapeHTML(a.authorName || "")}${adExpiryLabel(a) ? " \u2022 " + escapeHTML(adExpiryLabel(a)) : ""}${a.concludedStatus ? " \u2022 " + escapeHTML(a.concludedStatus) : ""}${a.paused ? " \u2022 Pausado" : ""} \u2022 ${a.paymentStatus === "pago" || Number(a.creditsPaid || 0) > 0 ? "Pago" : a.status === "aprovado" ? "Grátis" : "Pendente"}</p>
+                <p class="text-[11px] text-charcoal-800/75">Anunciante: ${escapeHTML(a.authorName || "")}${adExpiryLabel(a) ? " \u2022 " + escapeHTML(adExpiryLabel(a)) : ""}${a.concludedStatus ? " \u2022 " + escapeHTML(a.concludedStatus) : ""}${a.paused ? " \u2022 Pausado" : ""} \u2022 ${a.paymentStatus === "pago" || Number(a.creditsPaid || 0) > 0 ? "Pago" : a.status === "aprovado" ? "Sem pagar" : "Pendente"}</p>
                 ${(a.history || []).length ? `<p class="text-[10px] text-charcoal-800/60">Histórico: ${(a.history || []).slice(-3).map((h) => escapeHTML(h.action) + " (" + new Date(h.at).toLocaleDateString("pt-BR") + ")").join(" \u2022 ")}</p>` : ""}
               </div>
               <div class="flex flex-wrap gap-1.5">
@@ -15601,14 +15623,14 @@ function renderPricingCompareBox() {
   const box = document.getElementById("pricing-compare-box");
   if (!box) return;
   const cards = [ /* VALORES-XP-19-12 */
-    ["Grátis", "Anúncio de produto, vaga de emprego e story não pagam. O anúncio vale 30 dias e renovar é grátis."],
+    ["Sem pagar", "Anúncio de produto, vaga de emprego e story não pagam. O anúncio vale 30 dias e renovar não paga."],
     ["Evento — R$ 89,90", "Você paga R$ 89,90 por evento. Ele fica em análise esperando a administração aprovar. Se não for aceito, o valor volta (estorno)."],
     ["Táxi — R$ 59,90/mês", "Táxi, Uber e moto-táxi que levam pessoa: R$ 59,90 fixo por mês."],
     ["Socorro — R$ 45,90/mês", "Guincho, mecânico, borracheiro e chaveiro: R$ 45,90 fixo por mês."],
     ["Guia de empresas", "Guia de comércios por enquanto sem valor definido. Daqui a 3 meses, o serviço pode passar a ser cobrado para ajudar a pagar a hospedagem do site, com aviso antes e valor divulgado pela administração."]
   ];
   box.innerHTML = `
-        <h3 class="font-display text-lg font-extrabold text-charcoal-900">O que é grátis e o que paga</h3>
+        <h3 class="font-display text-lg font-extrabold text-charcoal-900">O que não paga e o que paga</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           ${cards.map(([title, text]) => `<div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200 space-y-1"><strong class="font-display text-sm">${escapeHTML(title)}</strong><p class="text-[11px] text-charcoal-800/80">${escapeHTML(text)}</p></div>`).join("")}
         </div>
@@ -16627,7 +16649,7 @@ window.addEventListener("DOMContentLoaded", () => {
           '<div class="portal-entry-actions">' +
           '<button type="button" class="portal-entry-btn" ' +
           'onclick="openPublishModal(\'evento\')">Anunciar meu evento' +
-          '<span class="portal-pago-selo">Pago</span></button>' +
+          '</button>' +
           '</div></div>';
       }
       function ensureDom() {
@@ -19317,22 +19339,22 @@ window.addEventListener("DOMContentLoaded", () => {
         }
         /* PRAZOS-19-12: coisa do dia nao renova por 30 dias */
         if (window.portalAdEhDoDia && window.portalAdEhDoDia(ad)) {
-          showToast(window.portalAdEhOfertaDia && window.portalAdEhOfertaDia(ad) ? "Oferta do dia vale 24 horas ou até acabar o estoque e não renova. Publique de novo, grátis." : "Isso é coisa do dia e acaba hoje. Amanhã publique de novo, grátis.", "error"); return;
+          showToast(window.portalAdEhOfertaDia && window.portalAdEhOfertaDia(ad) ? "Oferta do dia vale 24 horas ou até acabar o estoque e não renova. Publique de novo,." : "Isso é coisa do dia e acaba hoje. Amanhã publique de novo,.", "error"); return;
         }
-        if (!confirm('Renovar "' + ad.title + '" por mais 30 dias? É grátis.')) return;
+        if (!confirm('Renovar "' + ad.title + '" por mais 30 dias? não paga.')) return;
         var base = Math.max(Date.now(), Number(ad.expiresAt) || 0);
         ad.expiresAt = base + 30 * 864e5;
         ad.duration = "30";
         ad.paused = false;
         ad.renewedAt = Date.now();
-        if (window.portalAdHistory) window.portalAdHistory(ad, "Renovado grátis por mais 30 dias");
+        if (window.portalAdHistory) window.portalAdHistory(ad, "Renovado por mais 30 dias");
         saveState();
         if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
         if (typeof renderCategoriesAndAds === "function") renderCategoriesAndAds();
         var dash = document.getElementById("participant-dashboard-modal");
         if (dash && !dash.classList.contains("hidden") && typeof switchParticipantTab === "function")
           switchParticipantTab("anuncios");
-        showToast("Anúncio renovado grátis por mais 30 dias!");
+        showToast("Anúncio renovado por mais 30 dias!");
       };
       /* Stories no perfil publico do autor: bolinha, tocar abre */
       var profileStoryId = null;
@@ -19814,7 +19836,7 @@ window.addEventListener("DOMContentLoaded", () => {
         fillCitySelect($("rent-city"), false);
         setVal("rent-edit-id", ad ? ad.id : "");
         $("rental-modal-title").textContent = ad ? "Editar imóvel para alugar" : "Anunciar imóvel para alugar";
-        $("rent-submit-btn").textContent = ad ? "Salvar alterações" : "Publicar aluguel grátis";
+        $("rent-submit-btn").textContent = ad ? "Salvar alterações" : "Publicar aluguel";
         setVal("rent-type", r.type || "Casa");
         setVal("rent-price", ad ? ad.price : "");
         setVal("rent-title", ad ? ad.title : "");
@@ -19981,7 +20003,7 @@ window.addEventListener("DOMContentLoaded", () => {
         if (p && window.syncParticipantRecord) syncParticipantRecord(p);
         closeModal("rental-modal");
         window.portalRenderRentals();
-        showToast("Imóvel para alugar publicado grátis! Ele aparece em " + city + ", onde a casa está.");
+        showToast("Imóvel para alugar publicado! Ele aparece em " + city + ", onde a casa está.");
       }
 
       window.portalRentalContact = function (id) {
@@ -20079,7 +20101,7 @@ window.addEventListener("DOMContentLoaded", () => {
               }).join("") + "</div>" : "")
             + '<div class="p-4 space-y-2">'
             + '<div class="flex items-center justify-between gap-2"><span class="font-display font-extrabold text-lg text-terracotta-600">' + esc(money(ad.price)) + '/mês</span>'
-            + '<span class="px-2 py-0.5 rounded-md bg-sand-100 text-charcoal-800 text-[10px] font-bold">Grátis</span></div>'
+            + '<span class="px-2 py-0.5 rounded-md bg-sand-100 text-charcoal-800 text-[10px] font-bold">Sem pagar</span></div>'
             + '<p class="text-[11px] font-bold text-charcoal-800">' + esc(caucao) + "</p>"
             + '<h3 class="font-display font-bold text-base text-charcoal-900 break-words leading-snug">' + esc(ad.title) + "</h3>"
             + '<p class="text-xs text-charcoal-800/80 break-words leading-relaxed">' + esc(ad.description) + "</p>"
@@ -20101,7 +20123,7 @@ window.addEventListener("DOMContentLoaded", () => {
             + '<button type="button" onclick="reportAdContent(\'' + ad.id + '\')" class="text-[11px] text-red-700 hover:underline font-semibold"><i class="fa-solid fa-flag mr-1"></i>Denunciar publicação</button>'
             + (mine
                 ? (ad.concludedStatus ? "" : '<button type="button" onclick="portalOpenRentalForm(\'' + ad.id + '\')" class="text-[11px] text-charcoal-900 font-bold hover:underline"><i class="fa-solid fa-pen mr-1"></i>Editar anúncio</button>')
-                + (ad.concludedStatus ? "" : '<button type="button" onclick="renewMyAd(\'' + ad.id + '\')" class="text-[11px] text-terracotta-700 font-bold hover:underline">Renovar grátis</button>')
+                + (ad.concludedStatus ? "" : '<button type="button" onclick="renewMyAd(\'' + ad.id + '\')" class="text-[11px] text-terracotta-700 font-bold hover:underline">Renovar</button>')
                 + (ad.concludedStatus ? "" : '<button type="button" onclick="concludeMyAd(\'' + ad.id + '\', \'Alugado\')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>Marcar alugado</button>')
                 + '<button type="button" onclick="deleteMyAd(\'' + ad.id + '\')" class="portal-apagar-btn"><i class="fa-solid fa-trash mr-1"></i>Apagar publicação</button>'
                 : "")
@@ -20165,7 +20187,7 @@ window.addEventListener("DOMContentLoaded", () => {
    (ver/editar/aprovar/pausar/recusar/excluir), nenhuma empresa
    ficticia. Credito so pra evento; guia segue o plano pago. */
 (function () {
-  var CATS = ["Construção e reformas", "Pedreiros e serventes", "Eletricistas", "Encanadores", "Pintores", "Mecânicos", "Funilaria e pintura", "Beleza e estética", "Cabeleireiros e barbeiros", "Manicure e pedicure", "Saúde e bem-estar", "Educação e aulas particulares", "Tecnologia e informática", "Contabilidade", "Advocacia", "Transporte e entregas", "Limpeza e conservação", "Jardinagem", "Fotografia e filmagem", "Festas e eventos", "Alimentação", "Lojas e comércio", "Agropecuária", "Serviços rurais", "Babá e cuidador de idoso", "Entregas e motoboy", "Mudança e frete pequeno", "Conserto de celular", "Conserto de geladeira e fogão", "Conserto de bicicleta", "Bolo, salgado e marmita por encomenda", "Costureira e conserto de roupa", "Som e iluminação pra festa", "Aluguel de mesa, cadeira e pula-pula", "Professor particular e reforço escolar", "Manicure, sobrancelha e maquiagem em casa", "Capina, limpeza de lote e poda de árvore", "Vidraceiro", "Quem compra sucata, ferro velho e garrafa", "Aluguel de vestido de festa e fantasia", "Tatuador e piercing (só maior de idade)", "Academia, dança e luta (aula grátis pra conhecer)", "Cerca, curral e serviço na roça", "Veterinário e banho e tosa", "Papelaria, xerox e impressão", "Muda de planta e horta", "Serenata e carro de som pra homenagem", "Diarista e limpeza", "Ajudante de obra", "Arte pra loja (banner, cardápio e rede social)", "Acompanhante de consulta", "Busca de remédio pra idoso", "Aluguel de tenda e freezer pra festa", "Unha, cabelo e sobrancelha a domicílio", "Conserto de eletrodoméstico e ar-condicionado", "Aula de música, violão e teclado", "Convite, lembrancinha e decoração de festa", "Entrega de encomenda pra outra cidade", "Cuida de casa quando a pessoa viaja", "Aluguel de carro e moto por dia", "Horta, cerca elétrica e poço", "Conserto de máquina de costura e motor", "Aula de capoeira, dança e forró", "Bolo de casamento e bem-casado", "Transporte de animal e mudança pra roça", "Lava carro, moto e sofá a domicílio", "Perfume, maquiagem e cosmético por catálogo", "Aluguel de gerador e betoneira", "Toldo, grade e portão", "Conserto de som, TV e videogame", "Aula de inglês, informática e celular pra idoso", "Cesta de café da manhã e presente", "Entrega de gás e água mineral", "Pintura de casa, muro e portão", "Posto de gasolina", "Aula de reforço antes da prova", "Conserto de telhado e calha", "Marmita fitness e caseira por bairro", "Aluguel de salão de festa", "Mudança com ajudante", "Dança e academia — primeira aula grátis", "Planta, muda e vaso", "Sombra e água fresca — lugar pra descansar", "Conta história da cidade em áudio", "Ensina celular pra idoso em casa", "Artesanato direto de quem faz", "Almoço pra obra com entrega", "Empresta ferramenta do bairro", "Marmita no domingo", "Cuidador de idoso à noite", "Babá por hora", "Busca criança na escola (só com autorização da família)", "Reforço de matemática", "Currículo bonito (manda só pra empresa, não fica público)", "Foto pra documento", "Impressão de foto", "Banho e tosa em casa", "Vacina de cachorro — só veterinário", "Aluguel de som pra igreja", "Decoração de casamento", "Bolo de aniversário infantil", "Transporte pra hemodiálise, combinando antes", "Cesta básica montada", "Muda de café", "Horta comunitária", "Compostagem e adubo orgânico", "Coleta de óleo usado", "Quem compra alumínio", "Enxoval bordado", "Aula de crochê", "Tapete de retalho", "Artesanato de palha", "Boneca de barro", "Feira de artesanato online", "Bodas e homenagem de aniversário de casamento", "Cesta romântica", "Floricultura que entrega hoje", "Cabelo pra formatura", "Aluguel de vestido de formatura", "Organiza chá de bebê", "Algodão doce pra festa", "Pipoca pra festa", "Espetinho por encomenda", "Feijoada no sábado", "Galinhada beneficente (só com autorização e análise)", "Bingo da comunidade (só com autorização e análise)", "Leilão beneficente (só com autorização e análise)", "Doação de livro usado", "Biblioteca da comunidade", "Aula de leitura pra adulto", "Ensina banco no celular — nunca peça senha", "Conserto de tela de celular hoje", "Internet e antena na roça", "Instalação de câmera", "Portão eletrônico", "Receita fácil de sábado (receitas da comunidade)", "Filme, série e desenho indicado por morador (só indicação, sem vídeo pirata)", "Almoço de domingo por bairro", "Jogo e brincadeira em família sem gastar", "Foto do fim de semana da cidade (morador manda, com aprovação)", "Outros serviços"] /* CEM-IDEIAS-19-12 */; /* EVENTOS-LISTA-SERVICOS-VISIVEL-19-12: categorias da lista dela */
+  var CATS = ["Construção e reformas", "Pedreiros e serventes", "Eletricistas", "Encanadores", "Pintores", "Mecânicos", "Funilaria e pintura", "Beleza e estética", "Cabeleireiros e barbeiros", "Manicure e pedicure", "Saúde e bem-estar", "Educação e aulas particulares", "Tecnologia e informática", "Contabilidade", "Advocacia", "Transporte e entregas", "Limpeza e conservação", "Jardinagem", "Fotografia e filmagem", "Festas e eventos", "Alimentação", "Lojas e comércio", "Agropecuária", "Serviços rurais", "Babá e cuidador de idoso", "Entregas e motoboy", "Mudança e frete pequeno", "Conserto de celular", "Conserto de geladeira e fogão", "Conserto de bicicleta", "Bolo, salgado e marmita por encomenda", "Costureira e conserto de roupa", "Som e iluminação pra festa", "Aluguel de mesa, cadeira e pula-pula", "Professor particular e reforço escolar", "Manicure, sobrancelha e maquiagem em casa", "Capina, limpeza de lote e poda de árvore", "Vidraceiro", "Quem compra sucata, ferro velho e garrafa", "Aluguel de vestido de festa e fantasia", "Tatuador e piercing (só maior de idade)", "Academia, dança e luta (aula pra conhecer)", "Cerca, curral e serviço na roça", "Veterinário e banho e tosa", "Papelaria, xerox e impressão", "Muda de planta e horta", "Serenata e carro de som pra homenagem", "Diarista e limpeza", "Ajudante de obra", "Arte pra loja (banner, cardápio e rede social)", "Acompanhante de consulta", "Busca de remédio pra idoso", "Aluguel de tenda e freezer pra festa", "Unha, cabelo e sobrancelha a domicílio", "Conserto de eletrodoméstico e ar-condicionado", "Aula de música, violão e teclado", "Convite, lembrancinha e decoração de festa", "Entrega de encomenda pra outra cidade", "Cuida de casa quando a pessoa viaja", "Aluguel de carro e moto por dia", "Horta, cerca elétrica e poço", "Conserto de máquina de costura e motor", "Aula de capoeira, dança e forró", "Bolo de casamento e bem-casado", "Transporte de animal e mudança pra roça", "Lava carro, moto e sofá a domicílio", "Perfume, maquiagem e cosmético por catálogo", "Aluguel de gerador e betoneira", "Toldo, grade e portão", "Conserto de som, TV e videogame", "Aula de inglês, informática e celular pra idoso", "Cesta de café da manhã e presente", "Entrega de gás e água mineral", "Pintura de casa, muro e portão", "Posto de gasolina", "Aula de reforço antes da prova", "Conserto de telhado e calha", "Marmita fitness e caseira por bairro", "Aluguel de salão de festa", "Mudança com ajudante", "Dança e academia — primeira aula", "Planta, muda e vaso", "Sombra e água fresca — lugar pra descansar", "Conta história da cidade em áudio", "Ensina celular pra idoso em casa", "Artesanato direto de quem faz", "Almoço pra obra com entrega", "Empresta ferramenta do bairro", "Marmita no domingo", "Cuidador de idoso à noite", "Babá por hora", "Busca criança na escola (só com autorização da família)", "Reforço de matemática", "Currículo bonito (manda só pra empresa, não fica público)", "Foto pra documento", "Impressão de foto", "Banho e tosa em casa", "Vacina de cachorro — só veterinário", "Aluguel de som pra igreja", "Decoração de casamento", "Bolo de aniversário infantil", "Transporte pra hemodiálise, combinando antes", "Cesta básica montada", "Muda de café", "Horta comunitária", "Compostagem e adubo orgânico", "Coleta de óleo usado", "Quem compra alumínio", "Enxoval bordado", "Aula de crochê", "Tapete de retalho", "Artesanato de palha", "Boneca de barro", "Feira de artesanato online", "Bodas e homenagem de aniversário de casamento", "Cesta romântica", "Floricultura que entrega hoje", "Cabelo pra formatura", "Aluguel de vestido de formatura", "Organiza chá de bebê", "Algodão doce pra festa", "Pipoca pra festa", "Espetinho por encomenda", "Feijoada no sábado", "Galinhada beneficente (só com autorização e análise)", "Bingo da comunidade (só com autorização e análise)", "Leilão beneficente (só com autorização e análise)", "Doação de livro usado", "Biblioteca da comunidade", "Aula de leitura pra adulto", "Ensina banco no celular — nunca peça senha", "Conserto de tela de celular hoje", "Internet e antena na roça", "Instalação de câmera", "Portão eletrônico", "Receita fácil de sábado (receitas da comunidade)", "Filme, série e desenho indicado por morador (só indicação, sem vídeo pirata)", "Almoço de domingo por bairro", "Jogo e brincadeira em família sem gastar", "Foto do fim de semana da cidade (morador manda, com aprovação)", "Outros serviços"] /* CEM-IDEIAS-19-12 */; /* EVENTOS-LISTA-SERVICOS-VISIVEL-19-12: categorias da lista dela */
   window.PORTAL_COMPANY_CATEGORIES = CATS;
   function esc(v) { return escapeHTML(v == null ? "" : v); }
   function me() { return state.currentParticipant; }
@@ -20602,7 +20624,7 @@ window.addEventListener("DOMContentLoaded", () => {
     aviso:    { cat: "Quadro de avisos",      badge: "📌 Aviso",         done: "Encerrado",  doneBtn: "Encerrar aviso" },
     doacao:   { cat: "Doação",                badge: "🤲 Doação",        done: "Já doei",    doneBtn: "Já doei" },
     bicho:    { cat: "Bichos",                badge: "🐾 Bicho",         done: "Encontrado", doneBtn: "Marcar encontrado" }, /* ACHEI-PERDI-MEU-BICHO-19-12 */
-    curso:    { cat: "Cursos e aulas grátis", badge: "🎓 Curso grátis",  done: "Encerrado",  doneBtn: "Encerrar curso" },
+    curso:    { cat: "Cursos e aulas", badge: "🎓 Curso",  done: "Encerrado",  doneBtn: "Encerrar curso" },
     igreja:   { cat: "Igreja e culto",        badge: "⛪ Igreja",        done: "Encerrado",  doneBtn: "Encerrar cadastro" },
     esporte:  { cat: "Esporte",               badge: "⚽ Esporte",       done: "Encerrado",  doneBtn: "Encerrar" },
     estrada:  { cat: "Tempo e estrada",       badge: "🌧️ Aviso de morador", done: "Encerrado", doneBtn: "Encerrar aviso" },
@@ -20937,7 +20959,7 @@ window.addEventListener("DOMContentLoaded", () => {
     aviso:    ["Cadastrar Aviso", "Título do aviso *", "Escreva o aviso com palavras simples. *"],
     doacao:   ["Doar um item", "O que você quer doar? *", "Conte como está o item e onde a pessoa retira. *"],
     bicho:    ["ACHEI, PERDI MEU BICHO!", "Nome do animal (se souber)", "Cor e características, e informações importantes que ajudem a reconhecer. *"],
-    curso:    ["Curso ou aula grátis", "Nome do curso ou da aula *", "Conte o que vai aprender e pra quem é. *"],
+    curso:    ["Curso ou aula", "Nome do curso ou da aula *", "Conte o que vai aprender e pra quem é. *"],
     igreja:   ["Cadastrar igreja", "Nome da igreja *", "Endereço e qualquer aviso para quem vai pela primeira vez."],
     esporte:  ["Jogo, campeonato ou quadra", "Título *", "Conte como vai ser e quem pode participar. *"],
     estrada:  ["Avisar tempo e estrada", "Título do aviso *", "Conte o que você viu, com palavras simples. É aviso de morador, não oficial. *"],
@@ -21001,10 +21023,10 @@ window.addEventListener("DOMContentLoaded", () => {
     setVal("dd-edit-id", ad ? ad.id : "");
     $("dia-modal-title").textContent = ad ? "Editar: " + t[0] : t[0];
     var subtituloDia = $("dia-modal-subtitle");
-    if (subtituloDia) subtituloDia.textContent = kind === "oferta" ? "Grátis. Vale 24 horas da publicação ou até acabar o estoque." : "Grátis.";
+    if (subtituloDia) subtituloDia.textContent = kind === "oferta" ? ". Vale 24 horas da publicação ou até acabar o estoque." : ".";
     $("dd-title-label").textContent = t[1];
     $("dd-desc-label").textContent = t[2];
-    $("dd-submit-btn").textContent = ad ? "Salvar alterações" : (kind === "aviso" ? (ehAdminOuCeo() ? "Publicar aviso no quadro" : "ENVIAR AVISO PARA ANÁLISE") : kind === "indicacao" && !ehAdminOuCeo() ? "Enviar indicação pra aprovação" : "Publicar grátis");
+    $("dd-submit-btn").textContent = ad ? "Salvar alterações" : (kind === "aviso" ? (ehAdminOuCeo() ? "Publicar aviso no quadro" : "ENVIAR AVISO PARA ANÁLISE") : kind === "indicacao" && !ehAdminOuCeo() ? "Enviar indicação pra aprovação" : "Publicar");
     if (kind === "aviso") {
       var subQ = $("dia-modal-subtitle");
       if (subQ) subQ.textContent = ehAdminOuCeo()
@@ -21135,9 +21157,9 @@ window.addEventListener("DOMContentLoaded", () => {
     set("dd-desc-label", perdi ? "Cor, características e informações importantes *" : "Cor, características e informações adicionais *");
     var est = $("dd-bicho-estado-wrap"); if (est) est.classList.toggle("hidden", !achei);
     var btn = $("dd-submit-btn");
-    if (btn && !val("dd-edit-id")) btn.textContent = perdi ? "PUBLICAR ANIMAL PERDIDO" : achei ? "PUBLICAR ANIMAL ENCONTRADO" : "Publicar adoção grátis";
+    if (btn && !val("dd-edit-id")) btn.textContent = perdi ? "PUBLICAR ANIMAL PERDIDO" : achei ? "PUBLICAR ANIMAL ENCONTRADO" : "Publicar adoção";
     var sub = $("dia-modal-subtitle");
-    if (sub) sub.textContent = "Grátis. Seu melhor amigo pode estar mais perto do que você imagina. Vamos ajudar a encontrá-lo!";
+    if (sub) sub.textContent = ". Seu melhor amigo pode estar mais perto do que você imagina. Vamos ajudar a encontrá-lo!";
   };
   window.portalBichoConclude = function (id, status) {
     var ad = (state.ads || []).find(function (a) { return a.id === id; });
@@ -21188,7 +21210,7 @@ window.addEventListener("DOMContentLoaded", () => {
       showToast("Confira o WhatsApp ou deixe o campo vazio.", "error"); $("dd-whatsapp").focus(); return;
     }
     var d = { kind: kind, bairro: bairro };
-    var city = state.selectedCity, serviceCities = [], price = 0, priceMode = "Grátis";
+    var city = state.selectedCity, serviceCities = [], price = 0, priceMode = "Sem pagar";
     var expiresAt = Date.now() + 30 * 864e5;
     if (kind === "oferta") {
       d.preco = val("dd-oferta-preco") === "" ? null : Number(val("dd-oferta-preco"));
@@ -21213,9 +21235,9 @@ window.addEventListener("DOMContentLoaded", () => {
       if (!d.dia || !d.hora) { showToast("Informe o dia e a hora que sai.", "error"); return; }
       if (d.dia < hojeSP()) { showToast("O dia já passou. Escolha um dia de hoje em diante.", "error"); return; }
       if (!(d.lugares >= 1)) { showToast("Informe quantos lugares livres tem.", "error"); return; }
-      if (d.valorModo === "valor" && !(d.valor > 0)) { showToast("Informe o valor por pessoa ou escolha grátis/a combinar.", "error"); return; }
+      if (d.valorModo === "valor" && !(d.valor > 0)) { showToast("Informe o valor por pessoa ou escolha/a combinar.", "error"); return; }
       city = d.de; serviceCities = [d.para];
-      price = d.valor || 0; priceMode = d.valorModo === "valor" ? "Preço fixo" : d.valorModo === "gratis" ? "Grátis" : "A combinar";
+      price = d.valor || 0; priceMode = d.valorModo === "valor" ? "Preço fixo" : d.valorModo === "gratis" ? "Sem pagar" : "A combinar";
       expiresAt = fimDoDia(d.dia);
     } else if (kind === "farmacia") {
       d.inicio = val("dd-farmacia-inicio"); d.fim = val("dd-farmacia-fim");
@@ -21339,7 +21361,7 @@ window.addEventListener("DOMContentLoaded", () => {
       if (!d.dia || !d.hora) { showToast("Informe o dia e a hora do curso.", "error"); return; }
       if (d.dia < hojeSP()) { showToast("O dia já passou. Escolha um dia de hoje em diante.", "error"); return; }
       if (!($("dd-curso-gratis") && $("dd-curso-gratis").checked)) {
-        showToast("Aqui só entra curso grátis de verdade. Marque a confirmação se for grátis.", "error"); return;
+        showToast("Aqui só entra curso de verdade. Marque a confirmação se for.", "error"); return;
       }
       expiresAt = fimDoDia(d.dia);
     } else if (kind === "igreja") {
@@ -21424,7 +21446,7 @@ window.addEventListener("DOMContentLoaded", () => {
       ? (kind === "aviso" ? "Seu aviso foi enviado para análise. Você poderá acompanhar a situação pela sua conta."
                           : "Indicação enviada! Ela aparece depois que a administração aprovar.")
       : kind === "aviso" ? "Aviso publicado no quadro!"
-      : "Publicado grátis em " + city + "!");
+      : "Publicado em " + city + "!");
   }
 
   window.portalDiaContact = function (id) {
@@ -21445,7 +21467,7 @@ window.addEventListener("DOMContentLoaded", () => {
     var kind = kindOf(ad);
     var msg = "Olá! Vim pelo Portal BR-367. Vi \"" + ad.title + "\" em " + (ad.city || "") + ".";
     if (kind === "carona") msg = "Olá! Vim pelo Portal BR-367. Vi sua carona de " + ad.diaADia.de + " para " + ad.diaADia.para + " e quero combinar.";
-    if (kind === "curso") msg = "Olá! Vim pelo Portal BR-367. Quero me inscrever no curso grátis \"" + ad.title + "\".";
+    if (kind === "curso") msg = "Olá! Vim pelo Portal BR-367. Quero me inscrever no curso \"" + ad.title + "\".";
     if (kind === "doacao") msg = "Olá! Vim pelo Portal BR-367. Vi sua doação \"" + ad.title + "\" e tenho interesse.";
     if (kind === "bicho") msg = "Olá! Vim pelo Portal BR-367, da área ACHEI, PERDI MEU BICHO. Vi o anúncio \"" + ad.title + "\" em " + (ad.city || "") + " e quero ajudar.";
     try { pushNotification("Novo interessado", "Interesse em \"" + ad.title + "\"", state.currentParticipant.firstName + " chamou no WhatsApp.", ad.authorId); } catch (e) {}
@@ -21489,7 +21511,7 @@ window.addEventListener("DOMContentLoaded", () => {
       out.push(d.de + " → " + d.para);
       out.push(fmtData(d.dia) + " às " + d.hora);
       out.push(d.lugares + " lugar(es) livre(s)");
-      out.push(d.valorModo === "gratis" ? "Grátis" : d.valorModo === "valor" ? money(d.valor) + " por pessoa" : "Valor a combinar");
+      out.push(d.valorModo === "gratis" ? "Sem pagar" : d.valorModo === "valor" ? money(d.valor) + " por pessoa" : "Valor a combinar");
     } else if (kind === "farmacia") {
       out.push("De plantão agora");
       out.push("Até " + new Date(Date.parse(d.fim)).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }));
@@ -21519,7 +21541,7 @@ window.addEventListener("DOMContentLoaded", () => {
       if (d.estado) out.push("Estado: " + d.estado);
       if (d.responsavel) out.push((d.tipo === "achei" ? "Quem encontrou: " : "Responsável: ") + d.responsavel);
     } else if (kind === "curso") {
-      out.push("Grátis");
+      out.push("Sem pagar");
       if (d.tipo === "reforco") out.push("Reforço escolar");
       if (d.tipo === "alfabetizacao") out.push("Alfabetização de adulto");
       out.push("Quem dá: " + d.quem);
@@ -21550,8 +21572,8 @@ window.addEventListener("DOMContentLoaded", () => {
   function precoTexto(ad) {
     var kind = kindOf(ad), d = ad.diaADia || {};
     if (kind === "oferta") return d.preco ? money(d.preco) : "Preço a combinar";
-    if (kind === "carona") return d.valorModo === "gratis" ? "Grátis" : d.valorModo === "valor" ? money(d.valor) : "A combinar";
-    if (kind === "doacao" || kind === "curso") return "Grátis";
+    if (kind === "carona") return d.valorModo === "gratis" ? "Sem pagar" : d.valorModo === "valor" ? money(d.valor) : "A combinar";
+    if (kind === "doacao" || kind === "curso") return "Sem pagar";
     return "";
   }
   function visivel(ad, kind) {
@@ -21655,7 +21677,7 @@ window.addEventListener("DOMContentLoaded", () => {
       + '<button type="button" onclick="reportAdContent(\'' + ad.id + '\')" class="text-[11px] text-red-700 hover:underline font-semibold"><i class="fa-solid fa-flag mr-1"></i>Denunciar publicação</button>'
       + (mine
           ? (ad.concludedStatus ? "" : '<button type="button" onclick="portalOpenDiaForm(\'' + kind + '\',\'' + ad.id + '\')" class="text-[11px] text-charcoal-900 font-bold hover:underline"><i class="fa-solid fa-pen mr-1"></i>Editar</button>')
-          + (ad.concludedStatus || kind === "oferta" ? "" : '<button type="button" onclick="renewMyAd(\'' + ad.id + '\')" class="text-[11px] text-terracotta-700 font-bold hover:underline">Renovar grátis</button>')
+          + (ad.concludedStatus || kind === "oferta" ? "" : '<button type="button" onclick="renewMyAd(\'' + ad.id + '\')" class="text-[11px] text-terracotta-700 font-bold hover:underline">Renovar</button>')
           + (ad.concludedStatus ? "" : kind === "bicho" && d.tipo === "perdi"
               ? '<button type="button" onclick="portalBichoConclude(\'' + ad.id + '\',\'Voltou pra casa\')" class="text-[11px] text-emerald-700 font-bold hover:underline"><i class="fa-solid fa-check mr-1"></i>Encontrado: voltou pra casa</button>'
                 + '<button type="button" onclick="portalBichoConclude(\'' + ad.id + '\',\'Encerrado\')" class="text-[11px] text-charcoal-800 font-bold hover:underline">Encerrar publicação</button>'
@@ -21668,16 +21690,16 @@ window.addEventListener("DOMContentLoaded", () => {
       + "</div></div></article>";
   }
   var VAZIO = {
-    oferta: "Nenhuma oferta valendo em <strong>{cidade}</strong> agora. Supermercado, mercado e loja podem publicar aqui, grátis: vale 24 horas ou até acabar o estoque.",
+    oferta: "Nenhuma oferta valendo em <strong>{cidade}</strong> agora. Supermercado, mercado e loja podem publicar aqui,: vale 24 horas ou até acabar o estoque.",
     achei: "Ninguém publicou achei ou perdi em <strong>{cidade}</strong> ainda.",
     carona: "Nenhuma carona saindo ou chegando em <strong>{cidade}</strong> agora.",
     farmacia: "Nenhuma farmácia informou plantão agora em <strong>{cidade}</strong>. Se precisar, ligue pra farmácia antes de sair de casa.",
-    onibus: "Nenhuma linha de ônibus cadastrada pra <strong>{cidade}</strong> ainda. A empresa pode cadastrar aqui, grátis.",
+    onibus: "Nenhuma linha de ônibus cadastrada pra <strong>{cidade}</strong> ainda. A empresa pode cadastrar aqui,.",
     aviso: "Nenhum aviso no quadro de <strong>{cidade}</strong> agora.",
     doacao: "Nenhuma doação em <strong>{cidade}</strong> agora.",
-    bicho: "Nenhum animal perdido ou encontrado aqui agora. Perdeu ou achou um bichinho? Publique grátis: seu melhor amigo pode estar mais perto do que você imagina.",
-    curso: "Nenhum curso grátis em <strong>{cidade}</strong> agora.",
-    igreja: "Nenhuma igreja cadastrada em <strong>{cidade}</strong> ainda. A própria igreja pode cadastrar os horários aqui, grátis.",
+    bicho: "Nenhum animal perdido ou encontrado aqui agora. Perdeu ou achou um bichinho? Publique: seu melhor amigo pode estar mais perto do que você imagina.",
+    curso: "Nenhum curso em <strong>{cidade}</strong> agora.",
+    igreja: "Nenhuma igreja cadastrada em <strong>{cidade}</strong> ainda. A própria igreja pode cadastrar os horários aqui,.",
     esporte: "Nenhum jogo, campeonato ou quadra livre em <strong>{cidade}</strong> agora.",
     estrada: "Nenhum aviso de tempo e estrada em <strong>{cidade}</strong> agora.",
     indicacao: "Nenhuma indicação aprovada em <strong>{cidade}</strong> ainda. Indique uma série, um filme, um desenho, tudo!"
@@ -21898,7 +21920,7 @@ window.addEventListener("DOMContentLoaded", () => {
       fields: [["tipo", "O que é? *", "select", [["fralda", "Fralda"], ["leite", "Leite"], ["roupa", "Roupa de criança"], ["outro", "Outro item de criança"]]]] },
     transporteConsulta: { cat: "Transporte pra consulta", badge: "🏥 Ida pra consulta", done: "Lotada", doneBtn: "Marcar lotada", semFoto: true,
       titulo: "Oferecer ida pra consulta", tLabel: "Título *", dLabel: "Conte o ponto de saída e como combinar *",
-      nota: "Carona solidária grátis, combinando antes. Quem leva pessoa por dinheiro continua na regra do táxi: R$ 59,90 por mês.",
+      nota: "Carona solidária, combinando antes. Quem leva pessoa por dinheiro continua na regra do táxi: R$ 59,90 por mês.",
       fields: [["de", "Sai de onde? *", "city"], ["para", "Vai para onde? *", "city"],
                ["dia", "Dia *", "date"], ["hora", "Hora que sai *", "time"],
                ["lugares", "Lugares livres *", "number"]] },
@@ -21981,7 +22003,7 @@ window.addEventListener("DOMContentLoaded", () => {
       + '<div class="flex flex-wrap items-center justify-between gap-2">'
       + '<h3 class="font-display text-lg font-extrabold text-charcoal-900">' + esc(cfg.badge) + "</h3>"
       + '<button type="button" onclick="portalOpenSonhoForm(\'' + kind + '\')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">'
-      + esc(BOTAO[kind]) + '<span class="portal-pago-selo">Grátis</span></button></div>'
+      + esc(BOTAO[kind]) + '</button></div>'
       + '<p class="text-xs text-charcoal-800/75">' + esc(cfg.nota) + "</p>"
       + '<div id="sonho-grid-' + kind + '" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div></div>';
   }
@@ -21996,7 +22018,7 @@ window.addEventListener("DOMContentLoaded", () => {
       + '<div>' /* REVISAO-TEXTOS-20-12: sem rotulo solto */
       + '<h2 class="font-display text-2xl sm:text-3xl font-extrabold text-charcoal-900">A cidade inteira num lugar só — <span class="city-name-label text-terracotta-600">'
       + esc(state.selectedCity) + "</span></h2>"
-      + '<p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Publicar aqui é grátis. Currículo continua só direto no WhatsApp da empresa, ninguém mais vê.</p></div>'
+      + '<p class="text-xs sm:text-sm text-charcoal-800/80 mt-1">Publicar aqui não paga. Currículo continua só direto no WhatsApp da empresa, ninguém mais vê.</p></div>'
       + '<div id="sonho-ajudante"></div>';
     GRUPOS.forEach(function (g) {
       html += '<div class="space-y-2"><h3 class="font-display text-xl font-extrabold text-charcoal-900">' + esc(g[0]) + "</h3>"
@@ -22049,7 +22071,7 @@ window.addEventListener("DOMContentLoaded", () => {
       + '<div id="sa-photo-wrap"><label class="font-bold text-charcoal-800 block mb-1">Foto (só do produto, item, bicho ou lugar. Foto de rosto é proibida)</label>'
       + '<input autocomplete="off" type="file" id="sa-photo" accept="image/*" onchange="portalSonhoPhotoPreview(this)" class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" />'
       + '<div id="sa-photo-preview" class="hidden mt-2"></div></div>'
-      + '<button type="submit" id="sa-submit-btn" class="w-full py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold shadow-md transition">Publicar grátis</button>'
+      + '<button type="submit" id="sa-submit-btn" class="w-full py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold shadow-md transition">Publicar</button>'
       + "</form></div>";
     document.body.appendChild(m);
   }
@@ -22091,7 +22113,7 @@ window.addEventListener("DOMContentLoaded", () => {
     $("sa-title-label").textContent = cfg.tLabel;
     $("sa-desc-label").textContent = cfg.dLabel;
     $("sa-nota").textContent = cfg.nota;
-    $("sa-submit-btn").textContent = ad ? "Salvar alterações" : (cfg.pendente && !state.isAdmin ? "Enviar pra análise" : "Publicar grátis");
+    $("sa-submit-btn").textContent = ad ? "Salvar alterações" : (cfg.pendente && !state.isAdmin ? "Enviar pra análise" : "Publicar");
     $("sa-title").value = ad ? ad.title : "";
     $("sa-description").value = ad ? ad.description : "";
     $("sa-bairro").value = d.bairro || (ad && ad.authorNeighborhood) || "";
@@ -22172,7 +22194,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (kind === "veiculo" && /[A-Za-z]{3}[-\s]?\d[A-Za-z0-9]\d{2}/.test(title + " " + description)) {
       showToast("Placa escondida: tire a placa do texto antes de publicar.", "error"); return;
     }
-    var city = state.selectedCity, serviceCities = [], price = 0, priceMode = "Grátis";
+    var city = state.selectedCity, serviceCities = [], price = 0, priceMode = "Sem pagar";
     var expiresAt = Date.now() + 30 * 864e5;
     if (d.preco) { price = Number(d.preco); priceMode = "Preço fixo"; }
     if (kind === "aguaLuz") {
@@ -22256,7 +22278,7 @@ window.addEventListener("DOMContentLoaded", () => {
     closeModal("sonho-modal"); window.portalRenderSonhoAlto();
     showToast(status === "pendente"
       ? "Enviado! Aparece depois que a administração aprovar."
-      : "Publicado grátis em " + city + "!");
+      : "Publicado em " + city + "!");
   }
   window.portalSonhoContact = function (id) {
     if (!state.currentParticipant) {
@@ -22392,7 +22414,7 @@ window.addEventListener("DOMContentLoaded", () => {
     else if (kind === "doacaoBebe") out.push({ fralda: "Fralda", leite: "Leite", roupa: "Roupa de criança", outro: "Item de criança" }[d.tipo] || "Doações de itens de criança");
     else if (kind === "transporteConsulta") {
       out.push(d.de + " → " + d.para); out.push(fmtData(d.dia) + " às " + d.hora);
-      out.push(d.lugares + " lugar(es) livre(s)"); out.push("Grátis, carona solidária");
+      out.push(d.lugares + " lugar(es) livre(s)"); out.push(", carona solidária");
     } else if (kind === "concursoFoto") out.push("Lugar: " + d.lugar, "Regulamento e prêmio ainda vão ser decididos");
     else if (kind === "receitaVovo") out.push("Mandou: " + d.quemMandou);
     else if (kind === "empresaMes") out.push("Mês: " + d.mes);
@@ -22416,7 +22438,7 @@ window.addEventListener("DOMContentLoaded", () => {
     var kind = kindOf(ad), cfg = KINDS[kind], d = ad.sonhoAlto || {};
     var mine = window.portalPodeApagarAd(ad);
     var foto = ad.photos && ad.photos[0];
-    var preco = d.preco ? money(d.preco) : (kind === "doacaoBebe" || kind === "transporteConsulta" ? "Grátis" : "");
+    var preco = d.preco ? money(d.preco) : (kind === "doacaoBebe" || kind === "transporteConsulta" ? "Sem pagar" : "");
     var publicado = ad.createdAt ? new Date(Number(ad.createdAt)).toLocaleDateString("pt-BR") : "";
     return '<article id="sonho-card-' + ad.id + '" class="bg-white border border-sand-300 rounded-3xl overflow-hidden shadow-sm flex flex-col justify-between">'
       + "<div>"
@@ -22970,7 +22992,7 @@ window.addEventListener("DOMContentLoaded", () => {
     var p = me();
     if (!p) {
       /* Visitante sem conta nao ativa sininho nem recebe notificacao. */
-      showToast("Só quem tem cadastro pode ativar o sininho. Crie sua conta grátis ou entre na sua conta.", "error");
+      showToast("Só quem tem cadastro pode ativar o sininho. Crie sua conta ou entre na sua conta.", "error");
       if (window.openParticipantGate) openParticipantGate();
       return;
     }
@@ -23039,7 +23061,7 @@ window.addEventListener("DOMContentLoaded", () => {
     ["comprar", "🛍️ Comprar e vender", "Anúncio, oferta, aluguel, brechó e doação."],
     ["comer", "🧭 Pra onde ir", "Onde comer e receita do dia."],
     ["servicos", "🛠️ Serviços e empresas", "Empresa, prestador, táxi, socorro e quem faz por você."],
-    ["emprego", "💼 Emprego", "Vaga grátis. Currículo só direto no WhatsApp da empresa."],
+    ["emprego", "💼 Emprego", "Vaga. Currículo só direto no WhatsApp da empresa."],
     ["cidade", "🏘️ Cidade e avisos", "Sino da cidade (aviso de falta de água/luz, estrada e festa), ônibus, tempo e banco de horas."],
     ["festas", "🎉 Festas e esporte", "Agenda, jogo da cidade, caravana e contagem pra festa."],
     ["conheca", "📍 Conheça sua cidade", "Lugares, foto antiga, memória, mural da saudade e mapa do Vale."],
@@ -23092,10 +23114,10 @@ window.addEventListener("DOMContentLoaded", () => {
     var emprego = document.createElement("div");
     emprego.className = "bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-3 my-6";
     emprego.innerHTML = '<h3 class="font-display text-lg font-extrabold text-charcoal-900">💼 Vagas de emprego — <span class="city-name-label text-terracotta-600">' + esc(state.selectedCity) + "</span></h3>"
-      + '<p class="text-xs text-charcoal-800/80">Vaga é grátis, inclusive jovem aprendiz e primeiro emprego. Currículo vai só direto no WhatsApp da empresa, ninguém mais vê.</p>'
+      + '<p class="text-xs text-charcoal-800/80">Vaga não paga, inclusive jovem aprendiz e primeiro emprego. Currículo vai só direto no WhatsApp da empresa, ninguém mais vê.</p>'
       + '<div class="flex flex-wrap gap-2">'
       + '<button type="button" onclick="portalQuickSearch(\'emprego\')" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">Ver vagas da cidade</button>'
-      + '<button type="button" onclick="portalQuickSearch(\'emprego\')" class="px-4 py-2.5 rounded-xl bg-white border border-sand-300 text-xs font-bold">Publicar vaga grátis</button></div>';
+      + '<button type="button" onclick="portalQuickSearch(\'emprego\')" class="px-4 py-2.5 rounded-xl bg-white border border-sand-300 text-xs font-bold">Publicar vaga</button></div>';
     grupoBox("emprego").appendChild(emprego);
     /* Cidade e avisos */
     /* REVISAO-TEXTOS-20-12: atalho pro quadro, que mora na entrada */
@@ -23132,7 +23154,7 @@ window.addEventListener("DOMContentLoaded", () => {
       atalhoConta.id = "grupo-conta-atalho";
       atalhoConta.className = "bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-3 my-6";
       atalhoConta.innerHTML = '<h3 class="font-display text-lg font-extrabold text-charcoal-900">👤 Entrar / Minha conta</h3>'
-        + '<p class="text-xs text-charcoal-800/80">Sua conta, suas publicações, suas listas e seus avisos. Entrar é grátis.</p>'
+        + '<p class="text-xs text-charcoal-800/80">Sua conta, suas publicações, suas listas e seus avisos. Entrar não paga.</p>'
         + '<button type="button" onclick="openParticipantGate()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">Entrar / Minha conta</button>';
       grupoBox("conta").appendChild(atalhoConta);
     }
@@ -23147,9 +23169,9 @@ window.addEventListener("DOMContentLoaded", () => {
       var blocoCurso = cursoGrid.closest ? cursoGrid.closest("div.space-y-3") : null;
       if (blocoCurso) {
         var h = blocoCurso.querySelector("h3");
-        if (h) h.textContent = "🎓 Escola do Vale — cursos e aulas grátis";
+        if (h) h.textContent = "🎓 Escola do Vale — cursos e aulas";
         var nota = blocoCurso.querySelector("p");
-        if (nota) nota.textContent = "Quem sabe e quer ensinar cadastra o curso grátis: professor, artesã, empresa, igreja, prefeitura. Quem quer aprender se inscreve. Se for pago, não entra aqui.";
+        if (nota) nota.textContent = "Quem sabe e quer ensinar cadastra o curso: professor, artesã, empresa, igreja, prefeitura. Quem quer aprender se inscreve. Se for pago, não entra aqui.";
         blocoCurso.classList.add("bg-white", "rounded-3xl", "border", "border-sand-300", "p-5", "sm:p-8", "shadow-sm");
         mover(blocoCurso, "cidade");
       }
@@ -23360,7 +23382,7 @@ window.addEventListener("DOMContentLoaded", () => {
       + '<div class="flex flex-wrap items-center justify-between gap-2">'
       + '<h3 class="font-display text-lg font-extrabold text-charcoal-900">' + esc(cfg.badge) + "</h3>"
       + '<button type="button" onclick="portalOpenBocaForm(\'' + kind + '\')" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition shadow">'
-      + esc(cfg.botao) + '<span class="portal-pago-selo">Grátis</span></button></div>'
+      + esc(cfg.botao) + '</button></div>'
       + '<p class="text-xs text-charcoal-800/75">' + esc(cfg.nota) + "</p>"
       + (kind === "bancoHoras" ? '<div id="boca-banco-saldo" class="text-xs font-bold text-charcoal-800"></div>' : "")
       + '<div id="boca-grid-' + kind + '" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div></div>';
@@ -23445,7 +23467,7 @@ window.addEventListener("DOMContentLoaded", () => {
       + '<div id="ba-photo2-preview" class="hidden mt-2"></div></div>'
       + '<div id="ba-audio-wrap" class="hidden"><label class="font-bold text-charcoal-800 block mb-1">Áudio da receita (curto, até 3 MB)</label>'
       + '<input autocomplete="off" type="file" id="ba-audio" accept="audio/*" onchange="portalBocaAudioPreview(this)" class="w-full text-[11px] bg-sand-50 border border-sand-300 rounded-xl p-2" /></div>'
-      + '<button type="submit" id="ba-submit-btn" class="w-full py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold shadow-md transition">Publicar grátis</button>'
+      + '<button type="submit" id="ba-submit-btn" class="w-full py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold shadow-md transition">Publicar</button>'
       + "</form></div>";
     document.body.appendChild(m);
   }
@@ -23506,7 +23528,7 @@ window.addEventListener("DOMContentLoaded", () => {
     $("boca-modal-title").textContent = ad ? "Editar: " + cfg.titulo : cfg.titulo;
     $("ba-nota").textContent = cfg.nota;
     $("ba-submit-btn").textContent = ad ? "Salvar alterações"
-      : (cfg.pendente && !state.isAdmin ? "Enviar pra análise" : "Publicar grátis");
+      : (cfg.pendente && !state.isAdmin ? "Enviar pra análise" : "Publicar");
     $("ba-title").value = ad ? ad.title : "";
     $("ba-description").value = ad ? ad.description : "";
     $("ba-bairro").value = d.bairro || (ad && ad.authorNeighborhood) || "";
@@ -23588,7 +23610,7 @@ window.addEventListener("DOMContentLoaded", () => {
       if (f[1].indexOf("*") >= 0 && v === "") falta = f[1].replace(" *", "");
     });
     if (falta) { showToast("Informe: " + falta + ".", "error"); return; }
-    var city = state.selectedCity, serviceCities = [], price = 0, priceMode = "Grátis";
+    var city = state.selectedCity, serviceCities = [], price = 0, priceMode = "Sem pagar";
     var expiresAt = Date.now() + 365 * 864e5;
     if (d.preco) { price = Number(d.preco); priceMode = "Preço fixo"; }
     if (kind === "achadosFeira") { d.validade = hojeSP(); expiresAt = fimDoDia(hojeSP()); }
@@ -23677,7 +23699,7 @@ window.addEventListener("DOMContentLoaded", () => {
     closeModal("boca-modal"); renderBoca();
     if (kind !== "sinoCidade") showToast(status === "pendente"
       ? "Enviado! Aparece depois que a administração ou o guardião aprovar."
-      : "Publicado grátis em " + city + "!");
+      : "Publicado em " + city + "!");
   }
   window.portalBocaContact = function (id) {
     if (!me()) {
@@ -24295,7 +24317,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
   window.portalEuVouFesta = function (id) {
     var p = state.currentParticipant;
     if (!p) {
-      showToast("Só quem tem cadastro marca que vai. Crie sua conta grátis ou entre.", "error");
+      showToast("Só quem tem cadastro marca que vai. Crie sua conta ou entre.", "error");
       if (window.openParticipantGate) openParticipantGate();
       return;
     }
@@ -24422,9 +24444,9 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
   };
   var TELAS_PROPRIAS = {
     classificados: ["categorias-classificados", "🛍️ Classificados",
-      "Anúncio de produto é grátis por 30 dias e renova grátis. Foto só do produto, sem foto de rosto."],
+      "Anúncio de produto não paga por 30 dias e renova. Foto só do produto, sem foto de rosto."],
     emprego: ["categorias-classificados", "💼 Emprego",
-      "Vaga é grátis, inclusive jovem aprendiz e primeiro emprego. Currículo vai só direto no WhatsApp da empresa, ninguém mais vê."],
+      "Vaga não paga, inclusive jovem aprendiz e primeiro emprego. Currículo vai só direto no WhatsApp da empresa, ninguém mais vê."],
     servicos: ["guia-turismo", "🛠️ Serviços e Empresas",
       "Empresa e prestador da cidade, com horário e quem tá aberto agora."],
     eventos: ["agenda-eventos", "🎉 Eventos e Agenda do Vale",
@@ -24434,7 +24456,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     avisos: ["quadro-avisos", "📌 Quadro de Avisos",
       "Aviso da cidade, depois de aprovado."],
     aluguel: ["alugar-imovel", "🏠 Alugar Imóvel",
-      "Casa e imóvel pra alugar, grátis por 30 dias."],
+      "Casa e imóvel pra alugar, por 30 dias."],
     conheca: ["", "📍 Conheça sua cidade",
       "Lugares, igreja e história da cidade escolhida."]
   };
@@ -24675,7 +24697,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
   };
   window.portalAbrirListas = function () {
     if (!state.currentParticipant) {
-      showToast("Só quem tem cadastro usa Minhas Listas. Crie sua conta grátis ou entre.", "error");
+      showToast("Só quem tem cadastro usa Minhas Listas. Crie sua conta ou entre.", "error");
       if (window.openParticipantGate) openParticipantGate();
       return;
     }
@@ -24757,7 +24779,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
           + (b.dataset.ptab === "listas" ? "bg-terracotta-500 text-white" : "bg-white text-charcoal-800");
       });
       if (!state.currentParticipant) {
-        showToast("Só quem tem cadastro usa Minhas Listas. Crie sua conta grátis ou entre.", "error");
+        showToast("Só quem tem cadastro usa Minhas Listas. Crie sua conta ou entre.", "error");
         if (window.openParticipantGate) openParticipantGate();
         return;
       }
@@ -24792,7 +24814,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
   window.portalToggleFavorite = function (kind, id, title) {
     var p = state.currentParticipant;
     if (!p) {
-      showToast("Só quem tem cadastro guarda favorito. Crie sua conta grátis ou entre.", "error");
+      showToast("Só quem tem cadastro guarda favorito. Crie sua conta ou entre.", "error");
       if (window.openParticipantGate) openParticipantGate();
       return;
     }
@@ -24933,7 +24955,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
   };
   window.portalSaveRecipeOfDay = function () {
     if (!state.currentParticipant) {
-      showToast("Só quem tem cadastro guarda receita. Crie sua conta grátis ou entre.", "error");
+      showToast("Só quem tem cadastro guarda receita. Crie sua conta ou entre.", "error");
       if (window.openParticipantGate) openParticipantGate();
       return;
     }
@@ -25011,7 +25033,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
   };
   window.portalAbrirMeuDia = function () {
     if (!state.currentParticipant) {
-      showToast("Só quem tem cadastro usa o Meu Dia. Crie sua conta grátis ou entre.", "error");
+      showToast("Só quem tem cadastro usa o Meu Dia. Crie sua conta ou entre.", "error");
       if (window.openParticipantGate) openParticipantGate();
       return;
     }
@@ -25501,7 +25523,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
    observador de pagina: roda na abertura e uma vez depois. */
 (function () {
   var HTML = '<div class="col-span-2 text-xs space-y-1.5" id="portal-valores-explicados">'
-    + '<p><strong>Grátis:</strong> anúncio de produto, vaga de emprego e story. Anúncio vale 30 dias e renovar é grátis.</p>'
+    + '<p><strong>Sem pagar:</strong> anúncio de produto, vaga de emprego e story. Anúncio vale 30 dias e renovar não paga.</p>'
     + '<p><strong>Evento: R$ 89,90 por evento.</strong> Fica em análise; se não for aceito, o valor volta (estorno).</p>'
     + '<p><strong>Táxi/Uber/moto-táxi: R$ 59,90 por mês.</strong></p>'
     + '<p><strong>Socorro de veículo: R$ 45,90 por mês</strong> (guincho, mecânico, borracheiro, chaveiro).</p>'
@@ -25855,7 +25877,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
       authorNeighborhood: p.neighborhood || "", authorAvatarUrl: p.avatarUrl || "",
       protectedPhone: "", city: state.selectedCity, originCity: state.selectedCity,
       serviceCities: [], reachAuthorized: false, category: CAT,
-      title: titulo, description: textoEnvio, priceMode: "Grátis", price: 0,
+      title: titulo, description: textoEnvio, priceMode: "Sem pagar", price: 0,
       condition: "Não aplicável", specificFields: {}, specificInfo: "",
       pausaCafe: { tipo: tipo, nome: nome, lugar: lugar },
       duration: "30", expiresAt: Date.now() + 365 * 864e5, videoUrl: "",
@@ -25896,7 +25918,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
       protectedPhone: "", city: state.selectedCity, originCity: state.selectedCity,
       serviceCities: [], reachAuthorized: false, category: CAT,
       title: legenda || "Cafezinho da tarde", description: legenda,
-      priceMode: "Grátis", price: 0, condition: "Não aplicável",
+      priceMode: "Sem pagar", price: 0, condition: "Não aplicável",
       specificFields: {}, specificInfo: "",
       pausaCafe: { tipo: "cafezinho", nome: nome, lugar: state.selectedCity },
       duration: "30", expiresAt: Date.now() + 365 * 864e5, videoUrl: "",
@@ -26097,7 +26119,7 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     { q: "O artesanato famoso do Vale é feito de quê?", ops: ["Vidro", "Barro", "Plástico"], certa: 1 },
     { q: "Quantas cidades o Portal junta?", ops: ["55", "20", "200"], certa: 0 },
     { q: "Que horas é a Pausa para o Café?", ops: ["9h", "15h", "20h"], certa: 1 },
-    { q: "Anúncio de produto no Portal é...", ops: ["Pago por dia", "Grátis por 30 dias", "Só com crédito"], certa: 1 },
+    { q: "Anúncio de produto no Portal é...", ops: ["Pago por dia", " por 30 dias", "Só com crédito"], certa: 1 },
     { q: "O Quiz do Vale vale o quê?", ops: ["Crédito", "XP", "Dinheiro"], certa: 1 },{"q":"O rio Jequitinhonha nasce em qual município?","ops":["Serro", "Turmalina", "Almenara"],"certa":0},{"q":"A Festa do Rosário dos Homens Pretos acontece em que mês?","ops":["Junho", "Outubro", "Dezembro"],"certa":1},{"q":"Minas Novas virou cidade em que ano?","ops":["1727", "1840", "1949"],"certa":1},{"q":"Turmalina virou município em que ano?","ops":["1840", "1923", "1949"],"certa":2},{"q":"Falta de água, liga pra quem?","ops":["Copasa 115", "Cemig 116", "190"],"certa":0},{"q":"Falta de luz, liga pra quem?","ops":["Copasa 115", "Cemig 116", "193"],"certa":1},{"q":"Compartilhar em grupo do WhatsApp ganha quanto XP por grupo?","ops":["5 XP", "50 XP", "500 XP"],"certa":1},{"q":"Cadastro de pessoa indicada ganha quanto XP?","ops":["10 XP", "100 XP", "1.000 XP"],"certa":1},{"q":"Brincadeira e quiz ganham quanto XP?","ops":["15 XP", "150 XP", "Nada"],"certa":0},{"q":"Mensagem pra anunciante ganha quanto XP?","ops":["5 XP", "50 XP", "500 XP"],"certa":0},{"q":"Compra confirmada ganha quanto XP?","ops":["2 XP", "20 XP", "200 XP"],"certa":1},{"q":"Quem fica fora do ranking de XP?","ops":["Quem tem cadastro", "A equipe do Portal (CEO)", "Empresa cadastrada"],"certa":1},{"q":"Oferta relâmpago vale quantos dias?","ops":["1 dia", "5 dias", "30 dias"],"certa":1},{"q":"O sino do Portal avisa onde?","ops":["No WhatsApp automático", "Na tela do celular", "Por carta"],"certa":1}];
   function quizDoDia() {
     var p = hojeSP().split("-").map(Number);
@@ -26818,12 +26840,12 @@ section.py-6:has(> div > div.grid > div.col-span-full:only-child){padding-top:10
     if (dur.tipo === "diario" || dur.tipo === "24h" || dur.tipo === "data") {
       var ehOferta = kindDe(ad) === "oferta" || /ofertas? do dia/i.test(ad.category || "");
       showToast(ehOferta
-        ? "Oferta do dia vale 24 horas ou até acabar o estoque e não renova. Publique de novo, grátis."
-        : "Isso é do dia ou tem data marcada: amanhã publique de novo, grátis.", "error"); return;
+        ? "Oferta do dia vale 24 horas ou até acabar o estoque e não renova. Publique de novo,."
+        : "Isso é do dia ou tem data marcada: amanhã publique de novo,.", "error"); return;
     }
     var p = state.currentParticipant;
     if (!state.isAdmin && !(p && p.id === ad.authorId)) return;
-    if (!confirm("Quer renovar \"" + ad.title + "\" por mais " + dur.dias + " dias? É grátis. Se não renovar, sai da área pública quando vencer.")) return;
+    if (!confirm("Quer renovar \"" + ad.title + "\" por mais " + dur.dias + " dias? não paga. Se não renovar, sai da área pública quando vencer.")) return;
     ad.renewedAt = Date.now();
     ad.expiresAt = Date.now() + dur.dias * DIA;
     ad.duration = String(dur.dias);
@@ -26858,7 +26880,7 @@ section.py-6:has(> div > div.grid > div.col-span-full:only-child){padding-top:10
       try { localStorage.setItem("PORTAL_RENOVAR_" + meu.id + "_" + hoje, "1"); } catch (e) {}
       var vencido = vencimento(meu) <= Date.now();
       if (confirm((vencido ? "Seu anúncio \"" + meu.title + "\" venceu e saiu da área pública. " : "Seu anúncio \"" + meu.title + "\" está perto de vencer. ")
-        + "Quer renovar grátis? Se não renovar, ele sai da área pública.")) {
+        + "Quer renovar? Se não renovar, ele sai da área pública.")) {
         meu.renewedAt = Date.now();
         meu.expiresAt = Date.now() + window.portalDuracaoDe(meu).dias * DIA;
         saveState();
@@ -26883,7 +26905,7 @@ section.py-6:has(> div > div.grid > div.col-span-full:only-child){padding-top:10
   function precoDe(a) {
     if (a.concludedStatus) return a.concludedStatus;
     if (Number(a.price) > 0) return "R$ " + Number(a.price).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
-    return a.priceMode || "Grátis";
+    return a.priceMode || "Sem pagar";
   }
   function regrasHTML() {
     var linhas = [
@@ -27284,18 +27306,18 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     document.body.appendChild(caixa);
   }
   function aplicar(on) {
-    document.documentElement.classList.toggle("portal-natal", on);
+    document.documentElement.classList.remove("portal-natal"); on = false;
     var btn = document.getElementById("portal-natal-btn");
     if (btn) {
-      btn.textContent = on ? "🎄 Tirar Natal" : "🎄 Pôr Natal";
+      btn.textContent = "";
       btn.setAttribute("aria-pressed", on ? "true" : "false");
       btn.title = on ? "Tirar o tema de Natal" : "Pôr o tema de Natal";
     }
     neve(on);
   }
   window.portalAlternarNatal = function () {
-    var on = !document.documentElement.classList.contains("portal-natal");
-    try { localStorage.setItem(CHAVE, on ? "on" : "off"); } catch (e) {}
+    var on = false;
+    try { localStorage.setItem(CHAVE, "off"); } catch (e) {}
     aplicar(on);
   };
   if (document.readyState === "loading") {
@@ -30453,7 +30475,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     "vitrine do vale": "Tudo que tá no ar agora, do mais novo pro mais antigo.",
     "quanto tempo cada coisa fica": "Quanto tempo cada publicação fica no ar antes de sair.",
     "vagas de emprego": "Trabalho oferecido na cidade. Currículo só no WhatsApp da empresa.",
-    "emprego": "Vaga de trabalho grátis na cidade.",
+    "emprego": "Vaga de trabalho na cidade.",
     "fim de semana em casa": "Ideia pra curtir em casa sem gastar muito.",
     "quiz do vale": "Pergunta pra testar o que você sabe do Vale e ganhar XP.",
     "batalha das cidades": "Cidade que mais participa ganha. É brincadeira, sem prêmio inventado.",
@@ -30486,7 +30508,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     "veiculo": "Moto, carro e bicicleta à venda, com a placa escondida.",
     "ajuda com remedio": "Pessoa busca o remédio e entrega pra quem não pode sair.",
     "doacao de bebe": "Fralda, leite e roupa de criança pra doar, sem troca e sem dinheiro.",
-    "ida pra consulta": "Carona solidária grátis pra ir à consulta, combinando antes.",
+    "ida pra consulta": "Carona solidária pra ir à consulta, combinando antes.",
     "concurso de foto": "Foto bonita da cidade mandada por morador.",
     "receita da vovo": "Receita antiga da cidade, com o nome de quem mandou.",
     "empresa do mes": "Loja escolhida pela administração como destaque do mês.",
@@ -31411,7 +31433,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
       card("Denúncias esperando", lista("reports").filter(function (r) { return r.status === "pendente"; }).length, "terra") +
       "</div>" +
       '<p class="admpro-aviso" style="margin-top:12px">Crédito está pausado por decisão sua: não vende pacote. ' +
-      "Evento R$ 89,90, táxi R$ 59,90/mês, socorro R$ 45,90/mês. Anúncio, vaga e story grátis.</p>";
+      "Evento R$ 89,90, táxi R$ 59,90/mês, socorro R$ 45,90/mês. Anúncio, vaga e story.</p>";
   }
 
   function painelFinanceiro() {
@@ -31735,7 +31757,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
       card("Evento", "R$ 89,90") +
       card("Táxi / Uber / moto-táxi", "R$ 59,90/mês", "verde") +
       card("Socorro de veículo", "R$ 45,90/mês", "verde") +
-      card("Anúncio, vaga e story", "Grátis • 30 dias") +
+      card("Anúncio, vaga e story", " • 30 dias") +
       card("Story", "24 horas") +
       card("Banners cadastrados", lista("banners").length) +
       "</div>" +
@@ -31850,7 +31872,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
 </script>
 <!-- ALMOCAR-CIDADE-20-12: Onde almocar piscando no horario do
      almoco (10h-15h, Minas) e Conheca sua cidade antes de
-     Pra onde ir na barra do topo. Busca rapida de dia
+     Onde comer na barra do topo. Busca rapida de dia
      Almoco/Sorvete, a noite Pizza/Lanche; Bolo so bolo.
      Pizza da noite igual. -->
 <style>
@@ -32367,9 +32389,9 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
 
 
 <!-- TIRAR-LISTA-20-12: lista da Adellia — sem lua/sol por enquanto,
-     versiculo menor sem "muda todo dia", sem Pra onde ir, sem Natal,
+     versiculo menor sem "muda todo dia", sem Onde comer, sem Natal,
      receita so com o nome (sem frase vermelha, sem voz, sem
-     "nao e foto de prato da cidade"), sem a palavra gratis nos textos,
+     "nao e foto de prato da cidade"), sem a palavra nos textos,
      sem frase do horario de Brasilia, sem aba/cartao de pagamentos
      nem InfinitePay visivel. Pagamento interno intacto. -->
 <style id="tirar-lista-20-12-css">
@@ -32418,12 +32440,12 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     n = n.replace(/Evento e valores/g, "Evento e valores");
     n = n.replace(/Anunciar, evento e prestador com valor certo/g,
                   "Anunciar, evento e prestador com valor certo");
-    n = n.replace(/✅\s*Grátis pra todo mundo/g, "✅ Sem pagar pra todo mundo");
+    n = n.replace(/✅\s* pra todo mundo/g, "✅ Sem pagar pra todo mundo");
     n = n.replace(/O que não paga e o que é pago/gi, "O que não paga e o que é pago");
-    n = n.replace(/\bsão grátis\b/gi, "não pagam");
-    n = n.replace(/\bé grátis\b/gi, "não paga");
-    n = n.replace(/\brenovação é grátis\b/gi, "renovação não paga");
-    n = n.replace(/\brenovação grátis\b/gi, "renovação sem pagar");
+    n = n.replace(/\bsão\b/gi, "não pagam");
+    n = n.replace(/\bé\b/gi, "não paga");
+    n = n.replace(/\brenovação não paga\b/gi, "renovação não paga");
+    n = n.replace(/\brenovação\b/gi, "renovação sem pagar");
     n = n.replace(/\bgrátis por\b/gi, "por");
     n = n.replace(/\bgrátis\b/gi, "");
     n = n.replace(/\bgratis\b/gi, "");
