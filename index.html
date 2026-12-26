@@ -33,12 +33,14 @@
     html body main #versiculo-topo .palavra-hoje-titulo-linha{display:flex!important;align-items:center!important;gap:.55rem!important}
     html body main #versiculo-topo .palavra-hoje-icone{flex:0 0 auto!important;width:1.65rem!important;height:1.65rem!important;max-width:1.65rem!important;max-height:1.65rem!important;margin-top:0!important;color:#C5A45B!important;line-height:0!important;overflow:hidden!important}
     html body main #versiculo-topo .palavra-hoje-icone svg{display:block!important;width:1.65rem!important;height:1.65rem!important;max-width:1.65rem!important;max-height:1.65rem!important}
-    html body main #versiculo-topo .palavra-hoje-card h2{margin:0!important;color:#F5EFE6!important;font-family:Georgia,"Times New Roman",Times,serif!important;font-size:clamp(1.25rem,5vw,1.75rem)!important;font-weight:700!important;line-height:1.08!important;letter-spacing:.015em!important;text-transform:uppercase!important;opacity:1!important}
+    html body main #versiculo-topo .palavra-hoje-card h2{margin:0!important;color:#F5EFE6!important;font-family:Georgia,"Times New Roman",Times,serif!important;font-size:clamp(.95rem,4.4vw,1.55rem)!important;white-space:nowrap!important;font-weight:700!important;line-height:1.08!important;letter-spacing:.015em!important;text-transform:uppercase!important;opacity:1!important}
     html body main #versiculo-topo .palavra-hoje-subtitulo{margin:.45rem 0 0!important;color:#F5EFE6!important;font-family:Georgia,"Times New Roman",Times,serif!important;font-size:clamp(.82rem,3.2vw,.98rem)!important;font-weight:400!important;line-height:1.25!important;opacity:1!important}
     html body main #versiculo-topo .palavra-hoje-corpo{background:#F7EFE3!important;padding:.95rem 1rem .75rem!important;box-sizing:border-box!important}
     html body main #versiculo-topo #versiculo-dia-texto{min-height:0!important;max-width:none!important;margin:0!important;color:#172B45!important;font-family:Georgia,"Times New Roman",Times,serif!important;font-size:clamp(1.35rem,5.6vw,2rem)!important;font-style:normal!important;font-weight:500!important;line-height:1.18!important;text-align:left!important;opacity:1!important}
     html body main #versiculo-topo #versiculo-dia-ref{min-height:0!important;margin:.55rem 0 0!important;color:#526B50!important;font-family:Georgia,"Times New Roman",Times,serif!important;font-size:clamp(.95rem,3.8vw,1.2rem)!important;font-weight:700!important;line-height:1.3!important;text-align:left!important;opacity:1!important}
     html body main #versiculo-topo .palavra-hoje-rodape{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:.6rem!important;margin-top:.8rem!important;padding-top:.55rem!important;border-top:1.5px solid #C5A45B!important;color:#526B50!important;font-family:Georgia,"Times New Roman",Times,serif!important;font-size:clamp(.65rem,2.6vw,.82rem)!important;font-weight:500!important;letter-spacing:.055em!important;line-height:1.35!important;text-transform:uppercase!important}
+    /* Busca largura total celular 26-12 */
+    @media (max-width:767px){.portal-search-pill{margin-left:-.75rem!important;margin-right:-.75rem!important;border-radius:1rem!important;box-sizing:border-box!important}.portal-search-pill>div{width:100%!important;box-sizing:border-box!important}.portal-search-pill>button{width:100%!important;box-sizing:border-box!important}}
   </style>
   <meta charset="UTF-8" />
   <meta name="portal-build" content="10" /> <!-- ATUALIZA-NOVO-19-12 -->
@@ -5542,7 +5544,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
                 <path d="M8 39h32M13 44h22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
               </svg>
             </span>
-            <h2>UMA PALAVRA PARA<br>HOJE</h2>
+            <h2>UMA PALAVRA PARA HOJE</h2>
           </div>
           <p class="palavra-hoje-subtitulo">Um momento de fé, esperança e reflexão.</p>
         </div>
@@ -33557,7 +33559,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   html body main #versiculo-topo .palavra-hoje-topo{padding:.8rem 1rem .7rem!important}
   html body main #versiculo-topo .palavra-hoje-titulo-linha{gap:.55rem!important;align-items:center!important}
   html body main #versiculo-topo .palavra-hoje-icone{width:1.65rem!important;height:1.65rem!important;margin-top:0!important}
-  html body main #versiculo-topo .palavra-hoje-card h2{font-size:clamp(1.25rem,5vw,1.75rem)!important;line-height:1.08!important}
+  html body main #versiculo-topo .palavra-hoje-card h2{font-size:clamp(.95rem,4.4vw,1.55rem)!important;white-space:nowrap!important;line-height:1.08!important}
   html body main #versiculo-topo .palavra-hoje-subtitulo{margin-top:.45rem!important;font-size:clamp(.82rem,3.2vw,.98rem)!important;line-height:1.25!important}
   html body main #versiculo-topo .palavra-hoje-corpo{padding:.95rem 1rem .75rem!important}
   html body main #versiculo-topo #versiculo-dia-texto{font-size:clamp(1.35rem,5.6vw,2rem)!important;line-height:1.18!important}
