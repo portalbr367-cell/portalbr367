@@ -5284,12 +5284,12 @@ html.portal-dark body header.portal-main-header #portal-weather {
         </script>
 
         <!-- Ações do Participante, Publicação & Admin -->
-        <div class="flex items-center gap-2">
+        <div class="portal-conta-anunciar flex items-center gap-2">
           <button type="button" onclick="openParticipantGate()" id="topbar-participant-btn" class="px-3 py-2.5 rounded-xl bg-white hover:bg-sand-200 border border-sand-300 text-charcoal-900 text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
             <i class="fa-solid fa-user-circle text-terracotta-500 text-sm"></i>
             <span id="topbar-participant-label">Entrar / Cadastrar</span>
           </button>
-          <button type="button" onclick="openPublishModal('anuncio')" class="px-3.5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold shadow-md transition flex items-center gap-1.5">
+          <button type="button" onclick="openPublishModal('anuncio')" id="topbar-anunciar-btn" class="px-3.5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold shadow-md transition flex items-center gap-1.5">
             <i class="fa-solid fa-plus"></i>
             <span>Anunciar</span><span class="portal-pago-selo">Grátis</span>
           </button>
@@ -33471,6 +33471,60 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
       font-size: clamp(1.45rem, 5vw, 1.9rem) !important;
       font-weight: 400 !important;
       line-height: 1 !important;
+    }
+  </style>
+<style id="portal-anunciar-ao-lado-cadastro-26-12">
+    /* Anunciar ao lado de Entrar/Cadastrar, pedido da Adellia em 26/12.
+       O par fica numa linha só; no celular ocupa a largura do topo e
+       cada botão fica com metade, sem cortar nem duplicar. */
+    html body header.portal-main-header .portal-conta-anunciar {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: stretch !important;
+      gap: .5rem !important;
+      box-sizing: border-box !important;
+    }
+    html body header.portal-main-header .portal-conta-anunciar > #topbar-participant-btn,
+    html body header.portal-main-header .portal-conta-anunciar > #topbar-anunciar-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-wrap: nowrap !important;
+      white-space: nowrap !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+    html body header.portal-main-header .portal-conta-anunciar #topbar-participant-label {
+      white-space: nowrap !important;
+    }
+    @media (max-width: 640px) {
+      html body header.portal-main-header .portal-conta-anunciar {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      html body header.portal-main-header .portal-conta-anunciar > #topbar-participant-btn,
+      html body header.portal-main-header .portal-conta-anunciar > #topbar-anunciar-btn {
+        flex: 1 1 0 !important;
+        width: auto !important;
+        max-width: none !important;
+        min-height: 44px !important;
+        padding: .55rem clamp(.35rem, 2vw, .85rem) !important;
+        gap: .3rem !important;
+        font-size: clamp(.72rem, 3.6vw, .88rem) !important;
+        line-height: 1.15 !important;
+      }
+      html body header.portal-main-header .portal-conta-anunciar .portal-pago-selo {
+        padding: .08rem .35rem !important;
+        font-size: .62rem !important;
+        white-space: nowrap !important;
+      }
+    }
+    @media (max-width: 360px) {
+      /* preserva o texto inteiro em tela bem estreita */
+      html body header.portal-main-header .portal-conta-anunciar > #topbar-participant-btn > i {
+        display: none !important;
+      }
     }
   </style>
 </body>
