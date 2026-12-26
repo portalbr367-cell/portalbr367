@@ -6490,15 +6490,73 @@ html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-ac
       <div id="conheca-cidade-conteudo" class="bg-white rounded-3xl border border-sand-300 p-5 sm:p-8 shadow-sm space-y-4"></div>
     </section>
 
-    <!-- ==================== ARTESANATO DE BARRO DO VALE + RECEITA DO DIA ==================== -->
+    <!-- ARTESANATO-VALE-26-12: vitrine do artesanato do Vale.
+         Produto passa pela aprovacao da administracao, sem
+         credito e sem pagamento no Portal: a compra e direto
+         no WhatsApp de quem produz. -->
     <section id="artesanato-vale" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
-      <div class="clay-card border border-sand-300 rounded-3xl p-4 sm:p-6 shadow-sm">
-        <h2 class="font-display font-extrabold text-lg sm:text-2xl text-charcoal-900">🏺 Artesanato de barro do Vale do Jequitinhonha</h2>
-        <p class="text-xs sm:text-sm text-charcoal-800/85 mt-2 max-w-3xl">A cerâmica de barro é a cara do nosso Vale: bonecas, panelas, moringas e peças feitas à mão, uma a uma, pelas artesãs e artesãos das nossas cidades. Aqui no Portal, quem faz artesanato pode anunciar suas peças e quem quer comprar encontra direto com quem fez.</p>
-        <div class="flex flex-wrap gap-2.5 mt-4">
-          <button type="button" onclick="selectCategoryFilter('Artesanato de barro do Vale');document.getElementById('categorias-classificados').scrollIntoView({behavior:'smooth'})" class="px-4 py-2.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-extrabold transition">Ver artesanato anunciado</button>
-          <button type="button" onclick="openPublishModal('anuncio')" class="px-4 py-2.5 rounded-2xl bg-white border border-terracotta-500/40 text-terracotta-700 text-xs font-extrabold transition">Anunciar meu artesanato</button>
+      <div class="arte-caixa">
+        <span class="arte-selo">🏺 Cultura do nosso Vale</span>
+        <h2 class="arte-titulo">ARTESANATO DO VALE</h2>
+        <p class="arte-slogan">“Feito por nossas mãos. Inspirado pela nossa história.”</p>
+        <p class="arte-sub">A grande vitrine dos artesãos, artistas e produtores de trabalhos manuais das cidades do Vale do Jequitinhonha: cerâmica de barro, bonecas, bordado, madeira, biojoias e muito mais. Quem faz anuncia aqui e quem quer comprar fala direto com quem produziu, pelo WhatsApp. O Portal não cobra pela venda.</p>
+        <div class="arte-acoes">
+          <button type="button" class="arte-btn" onclick="portalIrVitrineArtesanato()">Ver artesanato anunciado</button>
+          <button type="button" class="arte-btn arte-btn-claro" onclick="portalAbrirArteForm()">Anunciar meu artesanato</button>
+          <button type="button" class="arte-btn arte-btn-verde" onclick="portalIrMeusArtesanatos()">Meus produtos</button>
         </div>
+        <div class="arte-cats" id="arte-categorias" role="group" aria-label="Categorias de artesanato"></div>
+        <div class="arte-filtros">
+          <input type="text" id="arte-filtro-busca" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" placeholder="Buscar produto ou artesão..." oninput="portalRenderArtesanato()" aria-label="Buscar produto ou artesão" />
+          <select id="arte-filtro-cidade" onchange="this.dataset.tocado='1';portalRenderArtesanato()" aria-label="Cidade"></select>
+          <select id="arte-filtro-preco" onchange="portalRenderArtesanato()" aria-label="Faixa de preço">
+            <option value="">Qualquer preço</option>
+            <option value="ate50">Até R$ 50</option>
+            <option value="50-150">R$ 50 a R$ 150</option>
+            <option value="150-300">R$ 150 a R$ 300</option>
+            <option value="acima300">Acima de R$ 300</option>
+            <option value="combinar">Preço a combinar</option>
+          </select>
+          <button type="button" class="arte-btn arte-btn-claro" onclick="portalLimparFiltroArtesanato()">Limpar filtros</button>
+        </div>
+        <div class="arte-destaques" id="arte-destaques"></div>
+        <h3 style="font-size:18px;font-weight:900;margin:20px 0 0">Vitrine dos artesãos — <span id="arte-cidade-titulo">Turmalina-MG</span></h3>
+        <p class="arte-sub" style="margin-top:4px">Toque em Ver produto para ver as fotos e os detalhes. Para comprar, toque em Comprar pelo WhatsApp e fale direto com o artesão.</p>
+        <div class="arte-grade" id="arte-lista"></div>
+        <div class="arte-form-box" id="arte-form-box" hidden>
+          <h3 style="font-size:18px;font-weight:900;margin:0" id="arte-form-titulo">Cadastrar produto</h3>
+          <p class="arte-sub">Preencha com calma. O produto passa pela aprovação da administração antes de aparecer na vitrine. Não paga nada para anunciar.</p>
+          <form class="arte-form" id="arte-form" onsubmit="return portalSalvarArtesanato(event)">
+            <input type="hidden" id="arte-edit-id" value="" />
+            <label>Nome do produto *<input type="text" id="arte-nome" autocomplete="off" placeholder="Ex.: Boneca de barro com vestido florido" /></label>
+            <label>Categoria *<select id="arte-categoria"></select></label>
+            <label class="arte-largo">Descrição detalhada *<textarea id="arte-descricao" rows="3" placeholder="Conte como a peça é feita, tamanho, material, cores..."></textarea></label>
+            <label class="arte-largo">Fotos do produto (pode escolher várias) *<input type="file" id="arte-fotos" accept="image/*" multiple /></label>
+            <p class="arte-sub arte-largo" style="margin:0">🚫 Foto só do produto, sem rosto/selfie. Foto da pessoa é só no perfil.</p>
+            <label>Preço (R$) *<input type="text" id="arte-preco" inputmode="decimal" autocomplete="off" placeholder="Ex.: 85,00" /></label>
+            <label>Disponibilidade *<select id="arte-disponibilidade">
+              <option value="Disponível">Disponível</option>
+              <option value="Sob encomenda">Sob encomenda</option>
+              <option value="Vendido">Vendido</option>
+            </select></label>
+            <label class="arte-check"><input type="checkbox" id="arte-encomenda" /> Aceito encomenda dessa peça</label>
+            <label>Prazo de produção (se for encomenda)<input type="text" id="arte-prazo" autocomplete="off" placeholder="Ex.: 7 dias" /></label>
+            <label>Cidade do artesão *<select id="arte-cidade"></select></label>
+            <label>Nome do artesão ou marca *<input type="text" id="arte-artesao" autocomplete="off" placeholder="Ex.: Dona Maria do Barro" /></label>
+            <label>WhatsApp para pedidos *<input type="tel" id="arte-whatsapp" inputmode="tel" autocomplete="off" placeholder="(38) 99999-9999" /></label>
+            <label>Entrega ou retirada<input type="text" id="arte-entrega" autocomplete="off" placeholder="Ex.: Retira no local ou envio pelos Correios" /></label>
+            <label class="arte-check arte-largo"><input type="checkbox" id="arte-autoriza-cidades" /> Autorizo mostrar também em outras cidades (escolha abaixo). Sem marcar, aparece só na minha cidade.</label>
+            <label class="arte-largo">Outras cidades autorizadas (segure para marcar mais de uma)<select id="arte-outras-cidades" multiple size="4"></select></label>
+            <div class="arte-acoes arte-largo" style="margin-top:0">
+              <button type="submit" class="arte-btn" id="arte-salvar-btn">Enviar para aprovação</button>
+              <button type="button" class="arte-btn arte-btn-claro" onclick="portalFecharArteForm()">Cancelar</button>
+            </div>
+          </form>
+        </div>
+        <div class="arte-meus-box" id="arte-meus-box" hidden></div>
+      </div>
+      <div class="arte-modal" id="arte-modal" hidden role="dialog" aria-modal="true" aria-label="Detalhes do produto">
+        <div class="arte-modal-caixa" id="arte-modal-caixa"></div>
       </div>
     </section>
 
@@ -36416,6 +36474,820 @@ html body [data-grupo-menu="emprego"]{display:none !important}
   setTimeout(aplicar,2000);
   setTimeout(aplicar,4500);
   setInterval(aplicar,3000);
+})();
+</script>
+<style id="portal-artesanato-vale-26-12-css">
+/* ARTESANATO-VALE-26-12 + ABERTO-BRANCO + CLASSIFICADOS-FORA:
+   so Aberto agora (texto branco, fundo piscando verde),
+   Classificados encolhido com produtos fora passando pro lado
+   (abrir so pra postar) e a area Artesanato do Vale.
+   Cores oficiais: #172B45 #C5A45B #526B50 #C2593F #F5EFE6. */
+@keyframes portalAbertoVerdePisca{
+  from{background-color:#0E6B31;box-shadow:0 0 0 0 rgba(21,153,71,.0)}
+  to{background-color:#1DB954;box-shadow:0 0 0 6px rgba(29,185,84,.35)}
+}
+html body header nav a[aria-label="Aberto agora"]{
+  background:#159947 !important;color:#FFFFFF !important;
+  border-color:#159947 !important;opacity:1 !important;filter:none !important;
+  animation-name:portalAbertoVerdePisca !important;
+  animation-duration:.7s !important;
+  animation-timing-function:ease-in-out !important;
+  animation-iteration-count:infinite !important;
+  animation-direction:alternate !important;
+}
+html body header nav a[aria-label="Aberto agora"] span{
+  background:#FFFFFF !important;animation:none !important;
+}
+/* Classificados encolhido: produtos postados ficam fora,
+   passando pro lado; abrir e so pra postar produto. */
+main #categorias-classificados.portal-classificados-fechado>div>
+  .portal-fileira-dica,
+main #categorias-classificados.portal-classificados-fechado>div>
+  #ads-grid{
+  display:flex !important;
+}
+main #categorias-classificados.portal-classificados-fechado>div>
+  .portal-fileira-dica{
+  display:block !important;margin-top:12px;
+}
+/* ---------- Artesanato do Vale ---------- */
+#artesanato-vale .arte-caixa{
+  background:linear-gradient(160deg,rgba(245,239,230,.96),rgba(255,255,255,.88));
+  border:1px solid rgba(197,164,91,.65);border-radius:28px;
+  padding:20px;box-shadow:0 18px 40px rgba(23,43,69,.14);
+  backdrop-filter:blur(8px);color:#172B45;
+}
+#artesanato-vale .arte-selo{
+  display:inline-block;font-size:11px;font-weight:900;letter-spacing:.14em;
+  text-transform:uppercase;color:#C2593F;
+}
+#artesanato-vale .arte-titulo{
+  font-size:clamp(22px,5vw,34px);font-weight:900;line-height:1.1;margin:4px 0 0;
+}
+#artesanato-vale .arte-slogan{
+  font-size:clamp(15px,3.6vw,20px);font-weight:800;color:#526B50;margin:6px 0 0;
+}
+#artesanato-vale .arte-sub{font-size:13px;line-height:1.55;color:rgba(23,43,69,.82);margin:8px 0 0;max-width:46rem}
+#artesanato-vale .arte-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#artesanato-vale .arte-btn{
+  border:0;border-radius:16px;padding:12px 18px;font-family:inherit;
+  font-size:13px;font-weight:900;cursor:pointer;background:#C2593F;color:#fff;
+  box-shadow:0 8px 18px rgba(194,89,63,.35);
+}
+#artesanato-vale .arte-btn-claro{
+  background:rgba(255,255,255,.85);color:#172B45;
+  border:1.5px solid rgba(197,164,91,.8);box-shadow:none;
+}
+#artesanato-vale .arte-btn-verde{background:#526B50;box-shadow:0 8px 18px rgba(82,107,80,.35)}
+#artesanato-vale .arte-cats{
+  display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+}
+#artesanato-vale .arte-cat{
+  flex:0 0 auto;border:1.5px solid rgba(197,164,91,.75);background:#fff;
+  color:#172B45;border-radius:999px;padding:8px 14px;font-family:inherit;
+  font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;
+}
+#artesanato-vale .arte-cat.ativa{background:#172B45;color:#F5EFE6;border-color:#172B45}
+#artesanato-vale .arte-filtros{
+  display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px;
+}
+@media(min-width:640px){#artesanato-vale .arte-filtros{grid-template-columns:2fr 1fr 1fr 1fr}}
+#artesanato-vale .arte-filtros input,#artesanato-vale .arte-filtros select,
+#artesanato-vale .arte-form input,#artesanato-vale .arte-form select,
+#artesanato-vale .arte-form textarea{
+  width:100%;box-sizing:border-box;padding:10px 12px;border-radius:14px;
+  border:1px solid rgba(197,164,91,.7);background:#fff;color:#172B45;
+  font-family:inherit;font-size:13px;
+}
+#artesanato-vale .arte-destaques{
+  display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px;
+}
+@media(min-width:640px){#artesanato-vale .arte-destaques{grid-template-columns:repeat(3,1fr)}}
+#artesanato-vale .arte-destaque{
+  background:rgba(255,255,255,.72);border:1px solid rgba(197,164,91,.55);
+  border-radius:20px;padding:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+#artesanato-vale .arte-destaque h3{font-size:13px;font-weight:900;margin:0 0 6px;color:#C2593F}
+#artesanato-vale .arte-destaque p{font-size:12.5px;line-height:1.5;margin:0;color:rgba(23,43,69,.88)}
+#artesanato-vale .arte-grade{
+  display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px;
+}
+@media(min-width:560px){#artesanato-vale .arte-grade{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){#artesanato-vale .arte-grade{grid-template-columns:repeat(3,1fr)}}
+#artesanato-vale .arte-cartao{
+  background:rgba(255,255,255,.9);border:1px solid rgba(197,164,91,.55);
+  border-radius:24px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 12px 26px rgba(23,43,69,.12);
+}
+#artesanato-vale .arte-foto{width:100%;height:220px;object-fit:cover;display:block;background:#EFE6D8}
+#artesanato-vale .arte-sem-foto{
+  height:220px;display:flex;align-items:center;justify-content:center;
+  font-size:56px;background:linear-gradient(150deg,#F5EFE6,#E7DCC6);
+}
+#artesanato-vale .arte-corpo{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+#artesanato-vale .arte-nome{font-size:16px;font-weight:900;margin:0;line-height:1.25}
+#artesanato-vale .arte-preco{font-size:18px;font-weight:900;color:#526B50;margin:0}
+#artesanato-vale .arte-meta{font-size:12px;color:rgba(23,43,69,.75);margin:0;line-height:1.5}
+#artesanato-vale .arte-selo-vendido{
+  align-self:flex-start;background:#172B45;color:#F5EFE6;font-size:11px;
+  font-weight:900;border-radius:999px;padding:3px 10px;
+}
+#artesanato-vale .arte-cartao-acoes{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+#artesanato-vale .arte-cartao-acoes .arte-btn{flex:1;padding:11px 8px}
+#artesanato-vale .arte-zap{
+  flex:1;display:flex;align-items:center;justify-content:center;text-align:center;
+  background:#1FA855;color:#fff;border-radius:16px;padding:11px 8px;
+  font-size:13px;font-weight:900;text-decoration:none;
+  box-shadow:0 8px 18px rgba(31,168,85,.32);
+}
+#artesanato-vale .arte-zap-off{background:#9AA5B1;box-shadow:none}
+#artesanato-vale .arte-vazio{
+  grid-column:1/-1;text-align:center;padding:26px 16px;border-radius:20px;
+  background:rgba(255,255,255,.7);border:1px dashed rgba(197,164,91,.8);
+  font-size:13px;line-height:1.6;
+}
+#artesanato-vale .arte-form-box,#artesanato-vale .arte-meus-box{
+  margin-top:18px;background:rgba(255,255,255,.88);border-radius:24px;
+  border:1.5px solid rgba(197,164,91,.75);padding:18px;
+}
+#artesanato-vale .arte-form{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media(min-width:640px){
+  #artesanato-vale .arte-form{grid-template-columns:1fr 1fr}
+  #artesanato-vale .arte-form .arte-largo{grid-column:1/-1}
+}
+#artesanato-vale .arte-form label{font-size:12px;font-weight:800;display:block}
+#artesanato-vale .arte-form label>*{margin-top:5px}
+#artesanato-vale .arte-check{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;font-weight:700}
+#artesanato-vale .arte-check input{width:auto;margin-top:2px}
+#artesanato-vale .arte-meu{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  padding:12px 0;border-bottom:1px solid rgba(197,164,91,.4);
+}
+#artesanato-vale .arte-meu small{display:block;color:rgba(23,43,69,.72);margin-top:2px}
+#artesanato-vale .arte-meu-acoes{display:flex;flex-wrap:wrap;gap:6px}
+#artesanato-vale .arte-meu-acoes button{
+  border:1.5px solid rgba(197,164,91,.8);background:#fff;color:#172B45;
+  border-radius:12px;padding:8px 12px;font-family:inherit;font-size:12px;
+  font-weight:800;cursor:pointer;
+}
+#artesanato-vale .arte-meu-acoes .arte-perigo{color:#B3261E;border-color:rgba(179,38,30,.5)}
+#artesanato-vale .arte-modal{
+  position:fixed;inset:0;z-index:90;background:rgba(23,43,69,.72);
+  display:flex;align-items:flex-end;justify-content:center;padding:0;
+}
+#artesanato-vale .arte-modal[hidden]{display:none}
+#artesanato-vale .arte-modal-caixa{
+  background:#F5EFE6;color:#172B45;width:100%;max-width:640px;max-height:92vh;
+  overflow-y:auto;border-radius:26px 26px 0 0;padding:18px;box-sizing:border-box;
+}
+@media(min-width:640px){
+  #artesanato-vale .arte-modal{align-items:center;padding:20px}
+  #artesanato-vale .arte-modal-caixa{border-radius:26px}
+}
+#artesanato-vale .arte-galeria{
+  display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;padding-bottom:6px;
+}
+#artesanato-vale .arte-galeria img{
+  flex:0 0 min(86%,460px);height:300px;object-fit:cover;border-radius:20px;
+  scroll-snap-align:start;background:#EFE6D8;
+}
+#artesanato-vale .arte-fechar{
+  float:right;border:0;background:#172B45;color:#F5EFE6;width:38px;height:38px;
+  border-radius:50%;font-size:16px;font-weight:900;cursor:pointer;
+}
+html.portal-dark #artesanato-vale .arte-caixa{
+  background:linear-gradient(160deg,rgba(23,43,69,.97),rgba(35,58,88,.94));color:#F5EFE6;
+}
+html.portal-dark #artesanato-vale .arte-sub,
+html.portal-dark #artesanato-vale .arte-destaque p{color:rgba(245,239,230,.88)}
+html.portal-dark #artesanato-vale .arte-destaque,
+html.portal-dark #artesanato-vale .arte-vazio{background:rgba(255,255,255,.08)}
+</style>
+<script id="portal-artesanato-vale-26-12-js">
+/* ARTESANATO-VALE-26-12 (pedido Adellia 26/12 19:40):
+   1) Aberto agora: texto branco, fundo piscando verde (CSS).
+   2) Classificados encolhido: produtos postados fora, passando
+      pro lado; abrir e so pra postar produto.
+   3) ARTESANATO DO VALE completo: categorias, formulario,
+      vitrine, filtros, WhatsApp, painel do artesao e
+      destaques. Produto em state.ads (categoria propria, fora
+      dos classificados), aprovacao da administracao, sem
+      credito e sem pagamento no Portal, cidade autorizada.
+   Sem mexer em mais nada do site. */
+(function () {
+  if (window.__portalArtesanatoVale26) return;
+  window.__portalArtesanatoVale26 = true;
+  var CAT = "Artesanato do Vale";
+  var CAT_ANTIGA = "Artesanato de barro do Vale";
+  var CATEGORIAS = ["Cerâmica e peças de barro", "Bonecas e esculturas",
+    "Pinturas e quadros", "Bordados e crochês", "Costura e trabalhos em tecido",
+    "Artesanato em madeira", "Biojoias e acessórios", "Cestaria e fibras naturais",
+    "Decoração artesanal", "Produtos regionais",
+    "Artesanato em materiais recicláveis", "Outros"];
+  var esc = function (v) {
+    return String(v == null ? "" : v).replace(/[&<>\"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var norm = function (v) {
+    return String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  };
+  var cidadeNorm = function (v) {
+    return typeof normalizeCity === "function" ? normalizeCity(v || "") : norm(v);
+  };
+  var cidades = function () {
+    var lista = (typeof state !== "undefined" && state.settings && state.settings.cities) || [];
+    return lista.length ? lista.slice()
+      : [(typeof state !== "undefined" && state.selectedCity) || "Turmalina-MG"];
+  };
+  var eu = function () { return typeof state !== "undefined" ? state.currentParticipant : null; };
+  var souAdmin = function () { return typeof state !== "undefined" && !!state.isAdmin; };
+  var dono = function (ad) {
+    var p = eu();
+    return !!ad && (souAdmin() || (p && ad.authorId === p.id));
+  };
+  var ehArte = function (ad) {
+    return !!ad && (ad.category === CAT || ad.category === CAT_ANTIGA);
+  };
+  /* Produto novo mora so na vitrine, nao repete nos classificados. */
+  if (typeof window.portalIsOwnSectionCategory === "function"
+      && !window.portalIsOwnSectionCategory.__arte26) {
+    var antes = window.portalIsOwnSectionCategory;
+    var nova = function (cat) {
+      return String(cat || "").trim() === CAT || antes(cat);
+    };
+    nova.__arte26 = true;
+    window.portalIsOwnSectionCategory = nova;
+  }
+  var detalhes = function (ad) {
+    var d = (ad && ad.craftDetails) || {};
+    var sf = (ad && ad.specificFields) || {};
+    return {
+      nome: d.nome || ad.title || "",
+      categoria: d.categoria || sf["Categoria do artesanato"]
+        || (ad.category === CAT_ANTIGA ? "Cerâmica e peças de barro" : "Outros"),
+      descricao: d.descricao || ad.description || "",
+      disponibilidade: d.disponibilidade
+        || (ad.concludedStatus ? "Vendido" : "Disponível"),
+      encomenda: !!d.encomenda,
+      prazo: d.prazo || sf["Prazo de produção"] || "",
+      cidade: d.cidade || ad.city || ad.originCity || "",
+      artesao: d.artesao || ad.authorName || "",
+      whatsapp: d.whatsapp || ad.protectedPhone || "",
+      entrega: d.entrega || sf["Entrega ou retirada"] || ""
+    };
+  };
+  var vencido = function (ad) {
+    return typeof isAdExpired === "function" ? isAdExpired(ad)
+      : !!(ad.expiresAt && ad.expiresAt < Date.now());
+  };
+  var precoTexto = function (ad) {
+    return Number(ad.price) > 0
+      ? "R$ " + Number(ad.price).toLocaleString("pt-BR", { minimumFractionDigits: 2 })
+      : "Preço a combinar";
+  };
+  var zapLink = function (ad) {
+    var dig = String(detalhes(ad).whatsapp || "").replace(/\D/g, "");
+    if (dig.length === 10 || dig.length === 11) dig = "55" + dig;
+    if (dig.length < 12 || dig.length > 13) return "";
+    var msg = "Olá! Vi seu produto no ARTESANATO DO VALE, no PORTAL BR-367, "
+      + "e gostaria de saber mais informações.";
+    return "https://wa.me/" + dig + "?text=" + encodeURIComponent(msg);
+  };
+  var naCidade = function (ad, cidade) {
+    var d = detalhes(ad);
+    return cidadeNorm(d.cidade) === cidadeNorm(cidade)
+      || !!(ad.reachAuthorized && (ad.serviceCities || []).some(function (c) {
+        return cidadeNorm(c) === cidadeNorm(cidade);
+      }));
+  };
+  var aprovados = function () {
+    return (typeof state !== "undefined" ? state.ads || [] : [])
+      .filter(function (ad) {
+        return ehArte(ad) && ad.status === "aprovado" && !ad.paused && !vencido(ad);
+      });
+  };
+  /* ---------- Classificados: produtos fora, abrir so pra postar ---------- */
+  function classificadosFora() {
+    var sec = $("categorias-classificados");
+    if (!sec) return;
+    var btn = sec.querySelector(".portal-encolher-classificados-btn");
+    if (!btn) return;
+    var fechado = sec.classList.contains("portal-classificados-fechado");
+    var texto = fechado ? "🛍️ Classificados — toque para postar um produto ▾"
+                        : "🛍️ Classificados — toque para fechar ▴";
+    if (btn.textContent !== texto) btn.textContent = texto;
+    if (!btn.dataset.arte26) {
+      btn.dataset.arte26 = "1";
+      btn.addEventListener("click", function () { setTimeout(classificadosFora, 0); });
+    }
+  }
+  /* ---------- Categorias, cidades, filtros ---------- */
+  var categoriaAtiva = "";
+  function preencherOpcoes() {
+    var lista = cidades();
+    var atual = (typeof state !== "undefined" && state.selectedCity) || lista[0];
+    [["arte-filtro-cidade", atual], ["arte-cidade", atual]].forEach(function (par) {
+      var sel = $(par[0]); if (!sel) return;
+      var antes = sel.value;
+      if (sel.options.length !== lista.length)
+        sel.innerHTML = lista.map(function (c) {
+          return '<option value="' + esc(c) + '">' + esc(c) + "</option>";
+        }).join("");
+      sel.value = lista.indexOf(antes) >= 0
+        && (par[0] !== "arte-filtro-cidade" || sel.dataset.tocado)
+        ? antes : (lista.indexOf(par[1]) >= 0 ? par[1] : lista[0]);
+    });
+    var outras = $("arte-outras-cidades");
+    if (outras && outras.options.length !== lista.length) {
+      var marcadas = Array.from(outras.selectedOptions || []).map(function (o) { return o.value; });
+      outras.innerHTML = lista.map(function (c) {
+        return '<option value="' + esc(c) + '"'
+          + (marcadas.indexOf(c) >= 0 ? " selected" : "") + ">" + esc(c) + "</option>";
+      }).join("");
+    }
+    var cat = $("arte-categoria");
+    if (cat && cat.options.length !== CATEGORIAS.length) {
+      var antesCat = cat.value;
+      cat.innerHTML = CATEGORIAS.map(function (c) {
+        return '<option value="' + esc(c) + '">' + esc(c) + "</option>";
+      }).join("");
+      if (CATEGORIAS.indexOf(antesCat) >= 0) cat.value = antesCat;
+    }
+    var chips = $("arte-categorias");
+    if (chips && !chips.dataset.pronto) {
+      chips.dataset.pronto = "1";
+      chips.innerHTML = ['<button type="button" class="arte-cat ativa" data-cat="">Todas</button>']
+        .concat(CATEGORIAS.map(function (c) {
+          return '<button type="button" class="arte-cat" data-cat="' + esc(c) + '">'
+            + esc(c) + "</button>";
+        })).join("");
+      chips.querySelectorAll(".arte-cat").forEach(function (b) {
+        b.addEventListener("click", function () {
+          categoriaAtiva = b.dataset.cat || "";
+          chips.querySelectorAll(".arte-cat").forEach(function (x) {
+            x.classList.toggle("ativa", x === b);
+          });
+          window.portalRenderArtesanato();
+        });
+      });
+    }
+    var titulo = $("arte-cidade-titulo");
+    if (titulo) titulo.textContent = ($("arte-filtro-cidade") || {}).value || atual;
+  }
+  function precoPassa(ad, filtro) {
+    if (!filtro) return true;
+    var v = Number(ad.price) || 0;
+    if (filtro === "combinar") return !v;
+    if (!v) return false;
+    if (filtro === "ate50") return v <= 50;
+    if (filtro === "50-150") return v > 50 && v <= 150;
+    if (filtro === "150-300") return v > 150 && v <= 300;
+    if (filtro === "acima300") return v > 300;
+    return true;
+  }
+  function cartao(ad) {
+    var d = detalhes(ad);
+    var foto = (ad.photos || [])[0];
+    var vendido = d.disponibilidade === "Vendido";
+    var link = vendido ? "" : zapLink(ad);
+    return '<article class="arte-cartao" id="arte-card-' + esc(ad.id) + '">'
+      + (foto ? '<img class="arte-foto" loading="lazy" decoding="async" src="'
+          + esc(foto) + '" alt="' + esc(d.nome) + '" />'
+        : '<div class="arte-sem-foto" aria-hidden="true">🏺</div>')
+      + '<div class="arte-corpo">'
+      + (vendido ? '<span class="arte-selo-vendido">Vendido</span>' : "")
+      + '<h3 class="arte-nome">' + esc(d.nome) + "</h3>"
+      + '<p class="arte-preco">' + esc(precoTexto(ad)) + "</p>"
+      + '<p class="arte-meta">' + esc(d.categoria) + "<br>🧑‍🎨 " + esc(d.artesao)
+      + "<br>📍 " + esc(d.cidade)
+      + (d.encomenda ? "<br>✋ Aceita encomenda" : "") + "</p>"
+      + '<div class="arte-cartao-acoes">'
+      + '<button type="button" class="arte-btn arte-btn-claro" onclick="portalVerArtesanato(\''
+      + esc(ad.id) + '\')">Ver produto</button>'
+      + (link ? '<a class="arte-zap" target="_blank" rel="noopener" href="'
+          + esc(link) + '">Comprar pelo WhatsApp</a>'
+        : '<span class="arte-zap arte-zap-off">'
+          + (vendido ? "Produto vendido" : "WhatsApp indisponível") + "</span>")
+      + "</div></div></article>";
+  }
+  function destaquesHTML(cidade) {
+    var daCidade = aprovados().filter(function (ad) { return naCidade(ad, cidade); });
+    var porArtesao = {};
+    daCidade.forEach(function (ad) {
+      var nome = detalhes(ad).artesao || "Artesão do Vale";
+      porArtesao[nome] = porArtesao[nome] || { pecas: 0, views: 0 };
+      porArtesao[nome].pecas++;
+      porArtesao[nome].views += Number(ad.views || 0);
+    });
+    var nomes = Object.keys(porArtesao).sort(function (a, b) {
+      return porArtesao[b].views - porArtesao[a].views
+        || porArtesao[b].pecas - porArtesao[a].pecas;
+    });
+    var peca = daCidade.slice().sort(function (a, b) {
+      return Number(b.views || 0) - Number(a.views || 0)
+        || Number(b.createdAt || 0) - Number(a.createdAt || 0);
+    })[0];
+    var novidades = daCidade.slice().sort(function (a, b) {
+      return Number(b.createdAt || 0) - Number(a.createdAt || 0);
+    }).slice(0, 3);
+    var porCidade = {};
+    aprovados().forEach(function (ad) {
+      var c = detalhes(ad).cidade;
+      if (c) porCidade[c] = (porCidade[c] || 0) + 1;
+    });
+    var cidadesTop = Object.keys(porCidade).sort(function (a, b) {
+      return porCidade[b] - porCidade[a];
+    }).slice(0, 5);
+    var bloco = function (titulo, texto) {
+      return '<div class="arte-destaque"><h3>' + titulo + "</h3><p>" + texto + "</p></div>";
+    };
+    return bloco("🌟 Artesão em destaque",
+        nomes.length ? "<strong>" + esc(nomes[0]) + "</strong> — "
+          + porArtesao[nomes[0]].pecas + " peça(s) na vitrine de " + esc(cidade) + "."
+          : "Ainda não tem artesão na vitrine de " + esc(cidade)
+            + ". Seja o primeiro a anunciar.")
+      + bloco("🏺 Peça da semana",
+        peca ? "<strong>" + esc(detalhes(peca).nome) + "</strong>, de "
+          + esc(detalhes(peca).artesao) + " — " + esc(precoTexto(peca)) + "."
+          : "A peça mais vista da cidade aparece aqui.")
+      + bloco("🧑‍🎨 Histórias de quem produz",
+        nomes.length ? "Quem produz em " + esc(cidade) + ": "
+          + nomes.slice(0, 4).map(esc).join(", ")
+          + ". Cada peça carrega a história de quem fez."
+          : "As histórias dos artesãos da cidade aparecem aqui.")
+      + bloco("🪵 Tradições do Vale",
+        "A cerâmica de barro é a tradição mais conhecida do nosso Vale, "
+        + "passada de geração em geração. Aqui ela aparece ao lado do bordado, "
+        + "da madeira, da cestaria e de tudo que nossas mãos sabem fazer.")
+      + bloco("✨ Novidades do artesanato",
+        novidades.length ? novidades.map(function (ad) {
+            return esc(detalhes(ad).nome);
+          }).join(" • ")
+          : "As peças novas da cidade aparecem aqui.")
+      + bloco("📍 Destaques por cidade",
+        cidadesTop.length ? cidadesTop.map(function (c) {
+            return esc(c) + " (" + porCidade[c] + ")";
+          }).join(" • ")
+          : "As cidades com artesanato na vitrine aparecem aqui.");
+  }
+  function meusHTML() {
+    var p = eu();
+    if (!p && !souAdmin()) return "";
+    var meus = (state.ads || []).filter(function (ad) { return ehArte(ad) && dono(ad); })
+      .sort(function (a, b) { return Number(b.createdAt || 0) - Number(a.createdAt || 0); });
+    var cabeca = '<h3 style="font-size:18px;font-weight:900;margin:0">Meus produtos'
+      + (meus.length ? " (" + meus.length + ")" : "") + "</h3>";
+    if (!meus.length)
+      return cabeca + '<p class="arte-sub">Você ainda não cadastrou produto. '
+        + "Toque em Anunciar meu artesanato para colocar sua primeira peça na vitrine.</p>";
+    return cabeca + meus.map(function (ad) {
+      var d = detalhes(ad);
+      var situacao = ad.status === "pendente" ? "Em análise — esperando a administração aprovar"
+        : ad.status === "rejeitado" ? "Não aceito pela administração"
+        : ad.paused ? "Pausado" : vencido(ad) ? "Vencido" : d.disponibilidade;
+      return '<div class="arte-meu"><div><strong>' + esc(d.nome) + "</strong>"
+        + "<small>" + esc(d.categoria) + " • " + esc(d.cidade) + " • "
+        + esc(precoTexto(ad)) + " • " + esc(situacao) + " • "
+        + Number(ad.views || 0) + " visualizações</small></div>"
+        + '<div class="arte-meu-acoes">'
+        + '<button type="button" onclick="portalAbrirArteForm(\'' + esc(ad.id) + '\')">Editar</button>'
+        + '<button type="button" onclick="portalAlternarVendidoArte(\'' + esc(ad.id) + '\')">'
+        + (d.disponibilidade === "Vendido" ? "Marcar disponível" : "Marcar vendido") + "</button>"
+        + '<button type="button" class="arte-perigo" onclick="portalExcluirArtesanato(\''
+        + esc(ad.id) + '\')">Excluir</button>'
+        + "</div></div>";
+    }).join("");
+  }
+  var assinatura = "";
+  var porHTML = function (el, html) { if (el && el.innerHTML !== html) el.innerHTML = html; };
+  window.portalRenderArtesanato = function () {
+    if (!$("artesanato-vale") || typeof state === "undefined") return;
+    preencherOpcoes();
+    classificadosFora();
+    var cidade = ($("arte-filtro-cidade") || {}).value || state.selectedCity;
+    var busca = norm(($("arte-filtro-busca") || {}).value);
+    var preco = ($("arte-filtro-preco") || {}).value || "";
+    var todos = (state.ads || []).filter(ehArte);
+    var novaAssinatura = [cidade, busca, preco, categoriaAtiva,
+      eu() ? eu().id : "", souAdmin() ? "adm" : ""]
+      .concat(todos.map(function (ad) {
+        return [ad.id, ad.title, ad.price, ad.status, ad.paused, ad.concludedStatus,
+          ad.expiresAt, ad.views, ad.createdAt, ad.city, ad.reachAuthorized,
+          (ad.serviceCities || []).join(","), (ad.photos || []).length,
+          JSON.stringify(ad.craftDetails || {})].join("|");
+      })).join("§");
+    if (novaAssinatura === assinatura) return;
+    assinatura = novaAssinatura;
+    var lista = aprovados().filter(function (ad) {
+      var d = detalhes(ad);
+      return naCidade(ad, cidade)
+        && (!categoriaAtiva || d.categoria === categoriaAtiva)
+        && precoPassa(ad, preco)
+        && (!busca || norm([d.nome, d.artesao, d.categoria, d.descricao].join(" "))
+            .indexOf(busca) >= 0);
+    }).sort(function (a, b) {
+      return Number(b.createdAt || 0) - Number(a.createdAt || 0);
+    });
+    porHTML($("arte-lista"), lista.length ? lista.map(cartao).join("")
+      : '<div class="arte-vazio">Ainda não tem artesanato nesse filtro em <strong>'
+        + esc(cidade) + "</strong>.<br>Quem produz pode tocar em "
+        + "<strong>Anunciar meu artesanato</strong> e colocar a peça na vitrine.</div>");
+    porHTML($("arte-destaques"), destaquesHTML(cidade));
+    var meusBox = $("arte-meus-box");
+    if (meusBox && !meusBox.hidden) porHTML(meusBox, meusHTML());
+  };
+  window.portalLimparFiltroArtesanato = function () {
+    categoriaAtiva = "";
+    var chips = $("arte-categorias");
+    if (chips) chips.querySelectorAll(".arte-cat").forEach(function (x) {
+      x.classList.toggle("ativa", !x.dataset.cat);
+    });
+    if ($("arte-filtro-busca")) $("arte-filtro-busca").value = "";
+    if ($("arte-filtro-preco")) $("arte-filtro-preco").value = "";
+    var c = $("arte-filtro-cidade");
+    if (c) { delete c.dataset.tocado; c.value = state.selectedCity; }
+    assinatura = "";
+    window.portalRenderArtesanato();
+  };
+  window.portalIrVitrineArtesanato = function () {
+    var lista = $("arte-lista");
+    if (lista) lista.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  window.portalVerArtesanato = function (id) {
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad || !ehArte(ad)) return;
+    var d = detalhes(ad);
+    var vendido = d.disponibilidade === "Vendido";
+    var link = vendido ? "" : zapLink(ad);
+    var fotos = (ad.photos || []).filter(Boolean);
+    var linhas = [["Categoria", d.categoria], ["Artesão", d.artesao],
+      ["Cidade", d.cidade], ["Disponibilidade", d.disponibilidade],
+      ["Aceita encomenda", d.encomenda ? "Sim" : ""],
+      ["Prazo de produção", d.prazo], ["Entrega ou retirada", d.entrega],
+      ["Também aparece em", ad.reachAuthorized && (ad.serviceCities || []).length
+        ? ad.serviceCities.join(", ") : ""]]
+      .filter(function (x) { return x[1]; });
+    $("arte-modal-caixa").innerHTML =
+      '<button type="button" class="arte-fechar" aria-label="Fechar" '
+      + 'onclick="portalFecharArtesanato()">✕</button>'
+      + '<h3 class="arte-nome" style="font-size:20px;padding-right:44px">'
+      + esc(d.nome) + "</h3>"
+      + '<p class="arte-preco" style="margin:6px 0">' + esc(precoTexto(ad)) + "</p>"
+      + (fotos.length ? '<div class="arte-galeria">' + fotos.map(function (f) {
+          return '<img loading="lazy" decoding="async" src="' + esc(f)
+            + '" alt="' + esc(d.nome) + '" />';
+        }).join("") + "</div>"
+        : '<div class="arte-sem-foto" aria-hidden="true">🏺</div>')
+      + '<p class="arte-sub">' + esc(d.descricao) + "</p>"
+      + linhas.map(function (x) {
+          return '<p class="arte-meta" style="margin-top:6px"><strong>'
+            + esc(x[0]) + ":</strong> " + esc(x[1]) + "</p>";
+        }).join("")
+      + '<div class="arte-cartao-acoes">'
+      + (link ? '<a class="arte-zap" target="_blank" rel="noopener" href="'
+          + esc(link) + '">Comprar pelo WhatsApp</a>'
+        : '<span class="arte-zap arte-zap-off">'
+          + (vendido ? "Produto vendido" : "WhatsApp indisponível") + "</span>")
+      + "</div>"
+      + '<p class="arte-meta" style="margin-top:8px">A compra é direto com o artesão, '
+      + "sem pagamento pelo Portal.</p>";
+    $("arte-modal").hidden = false;
+    if (typeof registerAdView === "function") registerAdView(id);
+    assinatura = "";
+  };
+  window.portalFecharArtesanato = function () {
+    if ($("arte-modal")) $("arte-modal").hidden = true;
+  };
+  /* ---------- Formulario e painel do artesao ---------- */
+  function limparForm() {
+    var form = $("arte-form"); if (form) form.reset();
+    $("arte-edit-id").value = "";
+    $("arte-form-titulo").textContent = "Cadastrar produto";
+    $("arte-salvar-btn").textContent = "Enviar para aprovação";
+  }
+  function preencherForm(ad) {
+    var d = detalhes(ad);
+    var por = function (id, v) { if ($(id)) $(id).value = v == null ? "" : v; };
+    por("arte-edit-id", ad.id); por("arte-nome", d.nome);
+    por("arte-categoria", d.categoria); por("arte-descricao", d.descricao);
+    por("arte-preco", ad.price ? String(ad.price).replace(".", ",") : "");
+    por("arte-disponibilidade", d.disponibilidade);
+    $("arte-encomenda").checked = d.encomenda;
+    por("arte-prazo", d.prazo); por("arte-cidade", d.cidade);
+    por("arte-artesao", d.artesao); por("arte-whatsapp", d.whatsapp);
+    por("arte-entrega", d.entrega);
+    $("arte-autoriza-cidades").checked = !!ad.reachAuthorized;
+    Array.from($("arte-outras-cidades").options).forEach(function (o) {
+      o.selected = (ad.serviceCities || []).indexOf(o.value) >= 0;
+    });
+    $("arte-form-titulo").textContent = "Editar produto";
+    $("arte-salvar-btn").textContent = "Salvar e enviar para aprovação";
+  }
+  window.portalAbrirArteForm = function (id) {
+    if (!eu() && !souAdmin()) {
+      if (typeof showToast === "function")
+        showToast("Faça seu cadastro ou login para anunciar seu artesanato.", "error");
+      if (typeof openParticipantGate === "function") openParticipantGate();
+      return;
+    }
+    var ad = id ? (state.ads || []).find(function (a) { return a.id === id; }) : null;
+    if (id && (!ad || !ehArte(ad) || !dono(ad))) {
+      if (typeof showToast === "function")
+        showToast("Só quem cadastrou o produto pode editar.", "error");
+      return;
+    }
+    preencherOpcoes();
+    if (ad) preencherForm(ad);
+    else {
+      limparForm();
+      var p = eu();
+      $("arte-cidade").value = state.selectedCity;
+      if (p) {
+        $("arte-artesao").value = p.commercialName
+          || ((p.firstName || "") + " " + (p.lastName || "")).trim();
+        $("arte-whatsapp").value = p.whatsapp || "";
+      }
+    }
+    $("arte-form-box").hidden = false;
+    $("arte-form-box").scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function () { var c = $("arte-nome"); if (c) c.focus(); }, 250);
+  };
+  window.portalFecharArteForm = function () {
+    if ($("arte-form-box")) $("arte-form-box").hidden = true;
+    limparForm();
+  };
+  window.portalIrMeusArtesanatos = function () {
+    if (!eu() && !souAdmin()) {
+      if (typeof showToast === "function")
+        showToast("Entre na sua conta para ver seus produtos.", "error");
+      if (typeof openParticipantGate === "function") openParticipantGate();
+      return;
+    }
+    var box = $("arte-meus-box");
+    box.hidden = false;
+    assinatura = "";
+    window.portalRenderArtesanato();
+    porHTML(box, meusHTML());
+    setTimeout(function () {
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+  };
+  window.portalSalvarArtesanato = function (ev) {
+    if (ev) ev.preventDefault();
+    var p = eu();
+    if (!p && !souAdmin()) {
+      if (typeof showToast === "function")
+        showToast("Faça seu cadastro ou login para anunciar seu artesanato.", "error");
+      if (typeof openParticipantGate === "function") openParticipantGate();
+      return false;
+    }
+    var val = function (id) { return (($(id) || {}).value || "").trim(); };
+    var preco = Number(val("arte-preco").replace(/\./g, "").replace(",", ".")) || 0;
+    var d = {
+      nome: val("arte-nome"), categoria: val("arte-categoria"),
+      descricao: val("arte-descricao"),
+      disponibilidade: val("arte-disponibilidade") || "Disponível",
+      encomenda: $("arte-encomenda").checked, prazo: val("arte-prazo"),
+      cidade: val("arte-cidade"), artesao: val("arte-artesao"),
+      whatsapp: val("arte-whatsapp"), entrega: val("arte-entrega")
+    };
+    var erro = function (msg, id) {
+      if (typeof showToast === "function") showToast(msg, "error");
+      if ($(id)) $(id).focus();
+      return false;
+    };
+    if (!d.nome) return erro("Informe o nome do produto.", "arte-nome");
+    if (CATEGORIAS.indexOf(d.categoria) < 0)
+      return erro("Escolha a categoria do artesanato.", "arte-categoria");
+    if (!d.descricao) return erro("Conte os detalhes da peça na descrição.", "arte-descricao");
+    if (!(preco > 0)) return erro("Informe o preço da peça.", "arte-preco");
+    if (!d.cidade) return erro("Escolha a cidade do artesão.", "arte-cidade");
+    if (!d.artesao) return erro("Informe o nome do artesão ou marca.", "arte-artesao");
+    if (typeof portalValidWhatsApp === "function" && !portalValidWhatsApp(d.whatsapp))
+      return erro("Informe o WhatsApp com DDD, ex.: (38) 99999-9999.", "arte-whatsapp");
+    var editId = val("arte-edit-id");
+    var ad = editId ? (state.ads || []).find(function (a) { return a.id === editId; }) : null;
+    if (editId && (!ad || !ehArte(ad) || !dono(ad)))
+      return erro("Só quem cadastrou o produto pode editar.", "arte-nome");
+    var arquivos = ($("arte-fotos") || {}).files || [];
+    if (!editId && !arquivos.length)
+      return erro("Coloque pelo menos uma foto do produto.", "arte-fotos");
+    var outras = Array.from($("arte-outras-cidades").selectedOptions || [])
+      .map(function (o) { return o.value; }).filter(function (c) { return c !== d.cidade; });
+    var autoriza = $("arte-autoriza-cidades").checked && outras.length > 0;
+    var gravar = function (fotos) {
+      var agora = Date.now();
+      if (!ad) {
+        ad = { id: "ad-" + agora, authorId: p ? p.id : "admin", views: 0,
+          likes: [], comments: [], createdAt: agora, history: [],
+          expiresAt: agora + 30 * 864e5 };
+        state.ads.unshift(ad);
+      }
+      var specific = {
+        "Categoria do artesanato": d.categoria,
+        "Disponibilidade": d.disponibilidade,
+        "Aceita encomenda": d.encomenda ? "Sim" : "",
+        "Prazo de produção": d.prazo,
+        "Entrega ou retirada": d.entrega
+      };
+      Object.keys(specific).forEach(function (k) { if (!specific[k]) delete specific[k]; });
+      Object.assign(ad, {
+        authorName: d.artesao,
+        authorAvatarUrl: p ? p.avatarUrl || ad.authorAvatarUrl || ""
+          : ad.authorAvatarUrl || "",
+        protectedPhone: d.whatsapp, city: d.cidade, originCity: d.cidade,
+        serviceCities: autoriza ? outras : [], reachAuthorized: autoriza,
+        category: CAT, title: d.nome, description: d.descricao,
+        priceMode: "Preço fixo", price: preco, condition: "Novo",
+        specificFields: specific,
+        specificInfo: typeof composeSpecificInfo === "function"
+          ? composeSpecificInfo(specific, "") : "",
+        craftDetails: d, duration: "30", videoUrl: "",
+        photos: fotos && fotos.length ? fotos : (ad.photos || []),
+        creditsPaid: 0, paymentStatus: "isento", updatedAt: agora,
+        concludedStatus: d.disponibilidade === "Vendido" ? "vendido" : "",
+        /* Aprovacao da administracao: admin/CEO entra direto. */
+        status: souAdmin() || (p && p.isCEO) ? "aprovado" : "pendente"
+      });
+      if (!Array.isArray(ad.history)) ad.history = [];
+      ad.history.push({ at: agora,
+        action: editId ? "Produto de artesanato editado" : "Produto de artesanato enviado",
+        by: d.artesao });
+      if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+      if (typeof saveState === "function") saveState();
+      assinatura = "";
+      window.portalFecharArteForm();
+      var box = $("arte-meus-box");
+      if (box) { box.hidden = false; porHTML(box, meusHTML()); }
+      window.portalRenderArtesanato();
+      if (typeof showToast === "function")
+        showToast(ad.status === "aprovado"
+          ? "Produto na vitrine do Artesanato do Vale! 🏺"
+          : "Produto enviado! Ele aparece na vitrine depois da aprovação da administração. 🏺");
+      var sec = $("artesanato-vale");
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    if (arquivos.length && typeof readFilesAsCompressedDataURLs === "function") {
+      readFilesAsCompressedDataURLs(arquivos, 6).then(function (lidas) {
+        var fotos = lidas.filter(function (f) { return f && f.type === "image"; })
+          .map(function (f) { return f.url; });
+        if (!fotos.length && !editId) {
+          erro("Não consegui ler a foto. Tente outra imagem JPG ou PNG.", "arte-fotos");
+          return;
+        }
+        gravar(fotos);
+      });
+    } else {
+      gravar([]);
+    }
+    return false;
+  };
+  window.portalAlternarVendidoArte = function (id) {
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad || !ehArte(ad) || !dono(ad)) return;
+    var d = detalhes(ad);
+    var vendido = d.disponibilidade !== "Vendido";
+    ad.craftDetails = Object.assign({}, ad.craftDetails || {}, d,
+      { disponibilidade: vendido ? "Vendido" : "Disponível" });
+    ad.concludedStatus = vendido ? "vendido" : "";
+    ad.updatedAt = Date.now();
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    if (typeof saveState === "function") saveState();
+    assinatura = "";
+    var box = $("arte-meus-box");
+    if (box && !box.hidden) porHTML(box, meusHTML());
+    window.portalRenderArtesanato();
+  };
+  window.portalExcluirArtesanato = function (id) {
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad || !ehArte(ad) || !dono(ad)) return;
+    if (typeof confirm === "function"
+        && !confirm("Excluir esse produto da vitrine?")) return;
+    if (typeof deleteMyAd === "function") deleteMyAd(id);
+    else {
+      state.ads = state.ads.filter(function (a) { return a.id !== id; });
+      if (typeof saveState === "function") saveState();
+    }
+    assinatura = "";
+    var box = $("arte-meus-box");
+    if (box && !box.hidden) porHTML(box, meusHTML());
+    window.portalRenderArtesanato();
+  };
+  function aplicar() {
+    try { classificadosFora(); } catch (e) {}
+    try { window.portalRenderArtesanato(); } catch (e) {}
+  }
+  aplicar();
+  document.addEventListener("DOMContentLoaded", aplicar);
+  window.addEventListener("load", aplicar);
+  setTimeout(aplicar, 700);
+  setTimeout(aplicar, 2000);
+  setTimeout(aplicar, 4500);
+  setInterval(aplicar, 3000);
 })();
 </script>
 </body>
