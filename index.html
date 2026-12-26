@@ -33460,18 +33460,11 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
         var el = document.getElementById(id);
         if (el && el.parentNode !== main) main.appendChild(el);
       });
-    if (document.getElementById("reorg-menu-areas")) return;
-    var menu = document.createElement("section");
-    menu.id = "reorg-menu-areas";
-    menu.setAttribute("aria-label", "Areas do Portal");
-    menu.innerHTML = '<div class="reorg-linha">'
-      + '<button type="button" data-reorg-alvo="grupo-emprego">TRABALHO E RENDA</button>'
-      + '<button type="button" data-reorg-alvo="reorg-urgentes">UTILIDADE PÚBLICA</button>'
-      + '<button type="button" data-reorg-alvo="stories-bar">AGENDA E COMUNIDADE</button>'
-      + '<button type="button" data-reorg-alvo="grupo-conheca">CONHEÇA O VALE</button>'
-      + '<button type="button" data-reorg-alvo="programacao-dia-entrada">VIVA O PORTAL</button>'
-      + "</div>";
-    main.appendChild(menu);
+    /* SEM-BOTOES-AREAS-26-12: faixa de botoes das areas retirada a pedido
+       da Adellia; secoes e funcoes continuam as mesmas. */
+    var menuVelho = document.getElementById("reorg-menu-areas");
+    if (menuVelho) menuVelho.remove();
+    if (document.getElementById("reorg-urgentes")) return;
     var urg = document.createElement("section");
     urg.id = "reorg-urgentes";
     urg.setAttribute("aria-label", "Utilidade urgente");
@@ -33487,12 +33480,6 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
       + '<button type="button" data-reorg-acao="doacao">🤲 Doações</button>'
       + "</div>";
     main.appendChild(urg);
-    menu.addEventListener("click", function (ev) {
-      var b = ev.target.closest("[data-reorg-alvo]");
-      if (!b) return;
-      var alvo = document.getElementById(b.getAttribute("data-reorg-alvo"));
-      if (alvo) alvo.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
     urg.addEventListener("click", function (ev) {
       var b = ev.target.closest("[data-reorg-acao]");
       if (!b) return;
