@@ -36142,5 +36142,181 @@ html body #cidade-monumento-card .portal-monumento-acao{
   setTimeout(tirar,800);setTimeout(tirar,2500);
 })();
 </script>
+<style id="portal-encolher-especificar-26-12-css">
+/* ENCOLHER-ESPECIFICAR-26-12: so Classificados, Vagas e
+   Achei/Perdi Meu Bicho encolhem na pagina. Na tela propria
+   (fora do main) tudo continua completo. */
+.portal-encolher-classificados-btn{
+  width:100%;min-height:52px;padding:13px 16px;border:0;border-radius:16px;
+  background:#172B45;color:#F5EFE6;font-family:inherit;font-size:16px;
+  font-weight:900;text-align:left;cursor:pointer;
+  box-shadow:inset 0 0 0 2px rgba(197,164,91,.75);
+}
+main #categorias-classificados.portal-classificados-fechado{
+  padding-top:.75rem!important;padding-bottom:.75rem!important;
+}
+main #categorias-classificados.portal-classificados-fechado>div{
+  padding:14px!important;
+}
+main #categorias-classificados.portal-classificados-fechado>div>*:not(.portal-encolher-classificados-btn){
+  display:none!important;
+}
+main #vagas-emprego.portal-vagas-encolhida{
+  padding-top:.75rem!important;padding-bottom:.75rem!important;
+}
+main #vagas-emprego.portal-vagas-encolhida .vaga-caixa{padding:16px!important}
+main #vagas-emprego.portal-vagas-encolhida .vaga-caixa>span:first-child,
+main #vagas-emprego.portal-vagas-encolhida .vaga-sub,
+main #vagas-emprego.portal-vagas-encolhida .vaga-filtros,
+main #vagas-emprego.portal-vagas-encolhida #vaga-form-box,
+main #vagas-emprego.portal-vagas-encolhida #vaga-minhas-box,
+main #vagas-emprego.portal-vagas-encolhida .vaga-caixa>h3,
+main #vagas-emprego.portal-vagas-encolhida #vaga-lista{
+  display:none!important;
+}
+main #vagas-emprego .vaga-caixa>h2{cursor:pointer}
+main #vagas-emprego.portal-vagas-encolhida .vaga-caixa>h2::after{content:" ▾";color:#C2593F}
+main #vagas-emprego:not(.portal-vagas-encolhida) .vaga-caixa>h2::after{content:" ▴";color:#C2593F}
+.portal-vagas-duplicado{display:none!important}
+main .portal-bicho-encolhido{
+  padding-top:16px!important;padding-bottom:16px!important;
+}
+main .portal-bicho-encolhido>p,
+main .portal-bicho-encolhido>div.flex.flex-wrap.gap-2:not(.items-center),
+main .portal-bicho-encolhido #dia-grid-bicho{
+  display:none!important;
+}
+main .portal-bicho-bloco>div:first-child>h3{cursor:pointer}
+main .portal-bicho-encolhido>div:first-child>h3::after{content:" ▾";color:#C2593F}
+main .portal-bicho-bloco:not(.portal-bicho-encolhido)>div:first-child>h3::after{content:" ▴";color:#C2593F}
+/* Explicacao dos 7 itens aparece mesmo com bloco vazio
+   (regra antiga escondia o p de bloco vazio). */
+main p.portal-explica-especifica{display:block!important}
+</style>
+<script id="portal-encolher-especificar-26-12-js">
+/* ENCOLHER-ESPECIFICAR-26-12 (pedido Adellia 26/12 19:20):
+   1) Classificados encolhido, fechado; clique abre.
+   2) Vagas encolhido: so Publicar vaga e Minhas vagas.
+   3) Achei, Perdi Meu Bicho encolhido: so Achei/Perdi/Adocao
+      (sem venda). Titulo clica e abre a lista, pra nao sumir.
+   4) Linha simples dizendo o que e: achado de feira, colheita
+      de hoje, cesta da roca, chegou hoje, cupom, aniversario
+      da loja e empresa do mes.
+   Sem mexer em outros botoes nem em outras coisas. Na tela
+   propria (fora do main) Classificados e Vagas ficam completos. */
+(function(){
+  if(window.__portalEncolherEspecificar26)return;
+  window.__portalEncolherEspecificar26=true;
+  var EXPLICA={
+    "boca-grid-achadosFeira":"Achado de feira é o que sobrou da feira e o feirante vende mais barato no fim do dia. Vale só hoje.",
+    "sonho-grid-feiraRoca":"Colheita de hoje é o produto da roça colhido hoje, com o preço de hoje. Amanhã sai sozinho.",
+    "sonho-grid-cestaRoca":"Cesta da roça é uma encomenda por semana com produtos da roça. Quem oferece diz o que vem, o preço e o dia da entrega.",
+    "sonho-grid-chegouHoje":"Chegou hoje é a novidade que chegou na loja hoje. Você reserva no WhatsApp e vale só hoje.",
+    "sonho-grid-cupom":"Cupom é um desconto pra quem viu no Portal. Na loja, você fala a palavra do cupom.",
+    "sonho-grid-aniversarioLoja":"Aniversário da loja é a promoção que a loja faz no aniversário dela, com data pra acabar.",
+    "sonho-grid-empresaMes":"Empresa do mês é a loja escolhida pela administração como destaque do mês na cidade."
+  };
+  function classificados(){
+    var sec=document.getElementById("categorias-classificados");
+    if(!sec)return;
+    var card=sec.querySelector(":scope > div");
+    if(!card)return;
+    var btn=card.querySelector(":scope > .portal-encolher-classificados-btn");
+    if(!btn){
+      btn=document.createElement("button");
+      btn.type="button";
+      btn.className="portal-encolher-classificados-btn";
+      card.insertBefore(btn,card.firstChild);
+      sec.classList.add("portal-classificados-fechado");
+      btn.addEventListener("click",function(){
+        sec.classList.toggle("portal-classificados-fechado");
+        pintar();
+      });
+    }
+    function pintar(){
+      var fechado=sec.classList.contains("portal-classificados-fechado");
+      btn.textContent=fechado?"🛍️ Classificados — toque para abrir ▾"
+                             :"🛍️ Classificados — toque para fechar ▴";
+      btn.setAttribute("aria-expanded",fechado?"false":"true");
+    }
+    pintar();
+  }
+  function vagas(){
+    var sec=document.getElementById("vagas-emprego");
+    if(sec&&!sec.dataset.portalEncolher){
+      sec.dataset.portalEncolher="1";
+      sec.classList.add("portal-vagas-encolhida");
+      var h2=sec.querySelector(".vaga-caixa > h2");
+      if(h2){
+        h2.setAttribute("aria-expanded","false");
+        h2.addEventListener("click",function(){
+          if(sec.closest&&sec.closest("#portal-tela-propria"))return;
+          sec.classList.toggle("portal-vagas-encolhida");
+          h2.setAttribute("aria-expanded",
+            sec.classList.contains("portal-vagas-encolhida")?"false":"true");
+        });
+      }
+    }
+    /* Atalho duplicado de vagas no grupo Emprego (Ver vagas +
+       Publicar): some pra ficar so Publicar vaga e Minhas vagas
+       na area de vagas. A lista continua no atalho do topo e no
+       menu Emprego, que abrem a tela propria completa. */
+    var grupo=document.getElementById("grupo-emprego-itens");
+    if(grupo){
+      grupo.querySelectorAll(":scope > div").forEach(function(div){
+        var botoes=div.querySelectorAll("button");
+        var temVer=false;
+        botoes.forEach(function(b){
+          if(/Ver vagas da cidade/.test(b.textContent||""))temVer=true;
+        });
+        if(temVer)div.classList.add("portal-vagas-duplicado");
+      });
+    }
+  }
+  function bicho(){
+    var grid=document.getElementById("dia-grid-bicho");
+    if(!grid)return;
+    var bloco=grid.closest?grid.closest("div.space-y-3"):null;
+    if(!bloco||bloco.dataset.portalEncolher)return;
+    bloco.dataset.portalEncolher="1";
+    bloco.classList.add("portal-bicho-bloco","portal-bicho-encolhido");
+    var h3=bloco.querySelector(":scope > div:first-child > h3");
+    if(h3){
+      h3.setAttribute("aria-expanded","false");
+      h3.addEventListener("click",function(){
+        bloco.classList.toggle("portal-bicho-encolhido");
+        h3.setAttribute("aria-expanded",
+          bloco.classList.contains("portal-bicho-encolhido")?"false":"true");
+      });
+    }
+  }
+  function especificar(){
+    Object.keys(EXPLICA).forEach(function(gridId){
+      var grid=document.getElementById(gridId);
+      if(!grid)return;
+      var bloco=grid.closest?grid.closest("div.space-y-3"):null;
+      if(!bloco)return;
+      var nota=bloco.querySelector(":scope > p");
+      if(!nota)return;
+      if(nota.dataset.portalEspecifica)return;
+      nota.dataset.portalEspecifica="1";
+      nota.classList.add("portal-explica-especifica");
+      nota.textContent=EXPLICA[gridId];
+    });
+  }
+  function aplicar(){
+    try{classificados();}catch(e){}
+    try{vagas();}catch(e){}
+    try{bicho();}catch(e){}
+    try{especificar();}catch(e){}
+  }
+  aplicar();
+  document.addEventListener("DOMContentLoaded",aplicar);
+  window.addEventListener("load",aplicar);
+  setTimeout(aplicar,700);
+  setTimeout(aplicar,2000);
+  setTimeout(aplicar,4500);
+})();
+</script>
 </body>
 </html>
