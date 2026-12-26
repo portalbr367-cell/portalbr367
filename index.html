@@ -34756,6 +34756,7 @@ function enter(user,profile,admin){
  var old=state.participants.findIndex(function(x){return x.id===p.id});
  if(old>=0)state.participants[old]=Object.assign({},state.participants[old],p);else state.participants.push(p);
  state.currentParticipant=p;
+ try{localStorage.setItem('PORTAL_BR367_USER_ID',p.id);sessionStorage.removeItem('PORTAL_BR367_USER_ID');if(window.portalSaveSessionSnapshot)portalSaveSessionSnapshot(p,true)}catch(e){}
  state.isAdmin=!!admin&&["ceo","admin"].indexOf(p.portalRole)>=0;
  if(window.saveState)saveState();
  if(window.updateParticipantTopbarUI)updateParticipantTopbarUI();
@@ -34838,7 +34839,7 @@ document.addEventListener("submit",function(e){
  }else if(e.target&&String(e.target.getAttribute("onsubmit")||"").indexOf("handleAdminLogin")>=0){
   e.preventDefault();e.stopImmediatePropagation();
   var email=formValue("admin-email-input").toLowerCase(),pass=$("admin-pass-input")?$("admin-pass-input").value:"";
-  loginEmail(email,pass,false).then(function(r){
+  loginEmail(email,pass,true).then(function(r){
    if(["ceo","admin"].indexOf(r.participant.portalRole)<0)throw new Error("Acesso administrativo restrito.");
    enter(r.user,r.profile,true);
    if($("admin-pass-input"))$("admin-pass-input").value="";
@@ -35392,6 +35393,32 @@ html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-ac
     padding:0 !important;
   }
 }
+</style>
+
+<script id="portal-lembrar-login-26-12">
+/* Lembrar conta: migra sessao segura antiga, restaura copia leve
+   na hora, nao abre cadastro sozinho. ADM continua trancado. */
+(function(){
+ try{
+  var auth=localStorage.getItem('PORTAL_BR367_AUTH_SESSION_V1')||sessionStorage.getItem('PORTAL_BR367_AUTH_SESSION_V1');
+  if(auth&&!localStorage.getItem('PORTAL_BR367_AUTH_SESSION_V1')){localStorage.setItem('PORTAL_BR367_AUTH_SESSION_V1',auth);sessionStorage.removeItem('PORTAL_BR367_AUTH_SESSION_V1')}
+  var uid=localStorage.getItem('PORTAL_BR367_USER_ID')||sessionStorage.getItem('PORTAL_BR367_USER_ID');
+  if(uid&&!localStorage.getItem('PORTAL_BR367_USER_ID')){localStorage.setItem('PORTAL_BR367_USER_ID',uid);sessionStorage.removeItem('PORTAL_BR367_USER_ID')}
+  if(!uid&&auth&&typeof state!=='undefined'){
+   var p=(state.participants||[]).find(function(x){return x&&x.secureAuth});
+   if(p){localStorage.setItem('PORTAL_BR367_USER_ID',p.id);uid=p.id;if(window.portalSaveSessionSnapshot)portalSaveSessionSnapshot(p,true)}
+  }
+  if(uid&&typeof state!=='undefined'&&!state.currentParticipant&&window.portalRestoreSession)portalRestoreSession();
+  if(typeof state!=='undefined')state.isAdmin=false;
+  var m=document.getElementById('participant-auth-modal');
+  if(uid&&m&&!m.classList.contains('hidden'))m.classList.add('hidden');
+  if(window.updateParticipantTopbarUI)updateParticipantTopbarUI();
+ }catch(e){}
+})();
+</script>
+<style id="portal-retangulos-26-12">
+html body #versiculo-topo{border:2px solid #C5A45B!important;border-radius:1rem!important;padding:.55rem!important;background:rgba(245,239,230,.55)!important;box-shadow:0 8px 22px rgba(23,43,69,.14)!important}
+html body #hero-portal .portal-quick-search-highlight{border:2px solid #C5A45B!important;border-radius:1rem!important;padding:.45rem .55rem!important;background:rgba(245,239,230,.72)!important;box-shadow:0 6px 18px rgba(23,43,69,.12)!important}
 </style>
 </body>
 </html>
