@@ -36318,5 +36318,105 @@ main p.portal-explica-especifica{display:block!important}
   setTimeout(aplicar,4500);
 })();
 </script>
+<style id="portal-aberto-como-chegar-26-12-css">
+/* ABERTO-COMO-CHEGAR-26-12: so Aberto agora verde piscando,
+   CEP + Como chegar + Link da cidade na mesma linha, azuis e
+   do mesmo tamanho, e fora a aba Emprego antiga. Nada mais. */
+@keyframes portalAbertoPisca{
+  from{opacity:.72;filter:brightness(.92);box-shadow:0 0 0 0 rgba(21,153,71,.0)}
+  to{opacity:1;filter:brightness(1.18);box-shadow:0 0 0 5px rgba(21,153,71,.28)}
+}
+html body header nav a[aria-label="Aberto agora"]{
+  background:#159947 !important;color:#fff !important;
+  border-color:#159947 !important;
+  animation:portalAbertoPisca .8s ease-in-out infinite alternate !important;
+}
+html body header nav a[aria-label="Aberto agora"] span{
+  background:#fff !important;
+}
+html body #cidade-monumento-card .portal-monumento-linha{
+  display:flex !important;flex-wrap:wrap !important;
+  align-items:stretch !important;gap:6px !important;
+}
+html body #cidade-monumento-card .portal-monumento-azul{
+  flex:1 1 0 !important;min-width:0 !important;
+  display:inline-flex !important;align-items:center !important;
+  justify-content:center !important;gap:4px !important;
+  min-height:34px !important;padding:.375rem .3rem !important;
+  font-size:.68rem !important;line-height:1.2 !important;
+  font-weight:800 !important;white-space:nowrap !important;
+  background:#172B45 !important;color:#fff !important;
+  border:1px solid #172B45 !important;border-radius:12px !important;
+  box-sizing:border-box !important;text-align:center !important;
+}
+html body #cidade-monumento-card .portal-monumento-azul i{
+  color:#fff !important;margin:0 !important;
+}
+html body #cidade-monumento-card .portal-monumento-foto{
+  flex:0 0 100% !important;
+}
+html body #grupo-emprego,
+html body [data-quick="emprego"],
+html body [data-grupo-menu="emprego"]{display:none !important}
+</style>
+<script id="portal-aberto-como-chegar-26-12-js">
+/* ABERTO-COMO-CHEGAR-26-12: CEP, Como chegar e Link desta
+   cidade lado a lado na mesma linha, azuis, mesmo tamanho.
+   Aba Emprego antiga fora; fica so Vagas de emprego (quem
+   esta contratando). Sem mexer em mais nada. */
+(function(){
+  if(window.__portalAbertoComoChegar26)return;
+  window.__portalAbertoComoChegar26=true;
+  function texto(el){return (el&&el.textContent||"").replace(/\s+/g," ").trim()}
+  function monumento(){
+    var card=document.getElementById("cidade-monumento-card");
+    if(!card)return;
+    var botoes=[].slice.call(card.querySelectorAll("button,a,label"));
+    var cep=null,como=null,link=null,foto=null;
+    botoes.forEach(function(el){
+      var t=texto(el);
+      if(!cep&&/^CEP:/.test(t))cep=el;
+      else if(!como&&/Como chegar/.test(t))como=el;
+      else if(!link&&/Link desta cidade/.test(t))link=el;
+      else if(!foto&&/Enviar Foto do Monumento/.test(t))foto=el;
+    });
+    var linha=(como&&como.parentElement)||(link&&link.parentElement)||
+              (foto&&foto.parentElement);
+    if(!linha)return;
+    linha.classList.add("portal-monumento-linha");
+    [cep,como,link].forEach(function(el){
+      if(!el)return;
+      el.classList.add("portal-monumento-azul","portal-monumento-acao");
+    });
+    if(foto)foto.classList.add("portal-monumento-foto");
+    /* mesma linha, nesta ordem: CEP | Como chegar | Link */
+    if(cep&&cep.parentElement!==linha)linha.insertBefore(cep,linha.firstChild);
+    if(como&&cep&&como.previousElementSibling!==cep)
+      linha.insertBefore(como,cep.nextSibling);
+    if(link&&como&&link.previousElementSibling!==como)
+      linha.insertBefore(link,como.nextSibling);
+    else if(link&&cep&&!como&&link.previousElementSibling!==cep)
+      linha.insertBefore(link,cep.nextSibling);
+    if(foto&&foto.parentElement===linha)linha.appendChild(foto);
+  }
+  function semEmprego(){
+    var grupo=document.getElementById("grupo-emprego");
+    if(grupo&&grupo.parentNode)grupo.parentNode.removeChild(grupo);
+    document.querySelectorAll('[data-quick="emprego"],[data-grupo-menu="emprego"]')
+      .forEach(function(el){if(el.parentNode)el.parentNode.removeChild(el)});
+  }
+  function aplicar(){
+    try{monumento();}catch(e){}
+    try{semEmprego();}catch(e){}
+  }
+  aplicar();
+  document.addEventListener("DOMContentLoaded",aplicar);
+  window.addEventListener("load",aplicar);
+  setTimeout(aplicar,700);
+  setTimeout(aplicar,2000);
+  setTimeout(aplicar,4500);
+  setInterval(aplicar,3000);
+})();
+</script>
 </body>
 </html>
