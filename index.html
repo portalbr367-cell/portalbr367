@@ -5529,7 +5529,7 @@ html.portal-dark body header.portal-main-header #portal-weather {
           <p id="versiculo-dia-ref"></p>
           <div class="palavra-hoje-rodape">
             <span>QUE SUA JORNADA SEJA ABENÇOADA!</span>
-            <span class="palavra-hoje-coracao" aria-hidden="true">♡</span>
+            <button type="button" id="versiculo-curtir-btn" class="palavra-hoje-coracao" aria-label="Curtir versículo" aria-pressed="false" title="Curtir versículo"><span id="versiculo-curtir-icone" aria-hidden="true">♡</span><span id="versiculo-curtir-contador" aria-hidden="true"></span></button>
           </div>
         </div>
       </div>
@@ -33527,5 +33527,64 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
       }
     }
   </style>
+
+<style id="portal-versiculo-menor-coracao-26-12">
+  /* Versículo menor/compacto, mesmo modelo, pedido da Adellia em 26/12. */
+  html body main #versiculo-topo{width:min(520px,92vw)!important;max-width:min(520px,92vw)!important;padding:.65rem 0 .2rem!important}
+  html body main #versiculo-topo .palavra-hoje-card{border-radius:1.1rem!important;box-shadow:0 6px 18px rgba(23,43,69,.12)!important}
+  html body main #versiculo-topo .palavra-hoje-topo{padding:.8rem 1rem .7rem!important}
+  html body main #versiculo-topo .palavra-hoje-titulo-linha{gap:.55rem!important;align-items:center!important}
+  html body main #versiculo-topo .palavra-hoje-icone{width:1.65rem!important;height:1.65rem!important;margin-top:0!important}
+  html body main #versiculo-topo .palavra-hoje-card h2{font-size:clamp(1.25rem,5vw,1.75rem)!important;line-height:1.08!important}
+  html body main #versiculo-topo .palavra-hoje-subtitulo{margin-top:.45rem!important;font-size:clamp(.82rem,3.2vw,.98rem)!important;line-height:1.25!important}
+  html body main #versiculo-topo .palavra-hoje-corpo{padding:.95rem 1rem .75rem!important}
+  html body main #versiculo-topo #versiculo-dia-texto{font-size:clamp(1.35rem,5.6vw,2rem)!important;line-height:1.18!important}
+  html body main #versiculo-topo #versiculo-dia-ref{margin-top:.55rem!important;font-size:clamp(.95rem,3.8vw,1.2rem)!important}
+  html body main #versiculo-topo .palavra-hoje-rodape{margin-top:.8rem!important;padding-top:.55rem!important;gap:.6rem!important;font-size:clamp(.65rem,2.6vw,.82rem)!important}
+  html body main #versiculo-topo #versiculo-curtir-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:.25rem!important;min-width:44px!important;min-height:44px!important;margin:-.45rem -.35rem -.45rem 0!important;padding:.35rem .45rem!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#C2593F!important;cursor:pointer!important;font-family:Georgia,"Times New Roman",Times,serif!important;line-height:1!important;-webkit-tap-highlight-color:transparent!important}
+  html body main #versiculo-topo #versiculo-curtir-btn:active{transform:scale(.94)!important}
+  html body main #versiculo-topo #versiculo-curtir-btn:focus-visible{outline:3px solid #C5A45B!important;outline-offset:2px!important}
+  html body main #versiculo-topo #versiculo-curtir-icone{font-size:1.65rem!important;line-height:1!important}
+  html body main #versiculo-topo #versiculo-curtir-btn[aria-pressed="true"] #versiculo-curtir-icone{color:#C2593F!important}
+  html body main #versiculo-topo #versiculo-curtir-contador{font-size:.82rem!important;font-weight:700!important;min-width:.55rem!important}
+</style>
+<script id="portal-versiculo-curtir-26-12">
+(function(){
+  var btn=document.getElementById('versiculo-curtir-btn');
+  var icone=document.getElementById('versiculo-curtir-icone');
+  var contador=document.getElementById('versiculo-curtir-contador');
+  var texto=document.getElementById('versiculo-dia-texto');
+  var ref=document.getElementById('versiculo-dia-ref');
+  if(!btn||!icone||!contador||btn.dataset.pronto)return;
+  btn.dataset.pronto='1';
+  function chave(){
+    var base=((ref&&ref.textContent)||'')+'|'+((texto&&texto.textContent)||'');
+    base=base.trim().toLowerCase();
+    return 'PORTAL_BR367_VERSICULO_CURTIDO_'+(base||new Date().toISOString().slice(0,10));
+  }
+  function mostrar(){
+    var curtido=false;
+    try{curtido=localStorage.getItem(chave())==='1';}catch(e){}
+    btn.setAttribute('aria-pressed',curtido?'true':'false');
+    btn.setAttribute('aria-label',curtido?'Descurtir versículo':'Curtir versículo');
+    btn.title=curtido?'Descurtir versículo':'Curtir versículo';
+    icone.textContent=curtido?'♥':'♡';
+    contador.textContent=curtido?'1':'';
+  }
+  btn.addEventListener('click',function(){
+    var curtido=btn.getAttribute('aria-pressed')==='true';
+    try{
+      if(curtido)localStorage.removeItem(chave());
+      else localStorage.setItem(chave(),'1');
+    }catch(e){}
+    mostrar();
+  });
+  mostrar();
+  [texto,ref].forEach(function(el){
+    if(el&&window.MutationObserver)new MutationObserver(mostrar).observe(el,{childList:true,characterData:true,subtree:true});
+  });
+  setTimeout(mostrar,600);
+})();
+</script>
 </body>
 </html>
