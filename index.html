@@ -5097,6 +5097,22 @@ html.portal-dark body header.portal-main-header #portal-weather {
     outline-offset: 2px !important;
   }
 </style>
+
+<style id="portal-busca-rapida-rotulo-26-12">
+/* Rotulo nao cobre o primeiro botao: sai do sticky, fica no fluxo.
+   Mesmo lugar/fonte/cor/espacamento de antes. */
+html body main #hero-portal .portal-quick-search-highlight > span{
+  position:static !important;
+  left:auto !important;
+  z-index:auto !important;
+  background:transparent !important;
+}
+</style>
+<style id="portal-sem-quadros-reforco-26-12">
+html body *,html body *::before,html body *::after{border-color:transparent!important;box-shadow:none!important;text-shadow:none!important;outline-color:transparent!important}
+html body button,html body a,html body input,html body select,html body textarea,html body [class*="card"],html body [class*="pill"],html body [class*="btn"],html body section,html body article{border:0 solid transparent!important;box-shadow:none!important}
+html body *:focus-visible{outline:2px solid #C5A45B!important;outline-offset:2px!important}
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-500 selection:text-white">
 
@@ -34149,5 +34165,243 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     outline-offset: 2px !important;
   }
 </style>
+
+<script>
+/* PORTAL-SEGURANCA-ETAPA1-26-12: Supabase Auth em paralelo ao login antigo.
+   Novos cadastros e e-mail usam Auth. @/WhatsApp e contas antigas seguem
+   no caminho antigo até o teste/zero de 04/01. Admin só pelo servidor. */
+(function(){
+"use strict";
+var URL_BASE="https://mqiiveyopiljnknikdgn.supabase.co";
+var KEY="sb_publishable_deTuYFoZmpxjTC5_OWSslw_OXSCtdMq";
+var CEO_EMAIL="portalbr367@gmail.com";
+var SESSION_KEY="PORTAL_BR367_AUTH_SESSION_V1";
+var COMPANY=["loja_empresa","profissional_autonomo","prestador_servicos","corretor_imobiliaria","loja_veiculos","parceiro"];
+function $(id){return document.getElementById(id)}
+function toast(m,e){if(window.showToast)showToast(m,e?"error":undefined)}
+function emailOk(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v||"").trim().toLowerCase())}
+function digits(v){return String(v||"").replace(/\D/g,"")}
+function session(){try{return JSON.parse(localStorage.getItem(SESSION_KEY)||sessionStorage.getItem(SESSION_KEY)||"null")}catch(e){return null}}
+function saveSession(s,remember){try{var t=JSON.stringify(s);if(remember===false){sessionStorage.setItem(SESSION_KEY,t);localStorage.removeItem(SESSION_KEY)}else{localStorage.setItem(SESSION_KEY,t);sessionStorage.removeItem(SESSION_KEY)}}catch(e){}}
+function clearSession(){try{localStorage.removeItem(SESSION_KEY);sessionStorage.removeItem(SESSION_KEY)}catch(e){}}
+async function req(path,opt){
+ opt=opt||{};var s=session();
+ var headers=Object.assign({apikey:KEY,"Content-Type":"application/json"},opt.headers||{});
+ if(opt.auth&&s&&s.access_token)headers.Authorization="Bearer "+s.access_token;
+ var ctl=window.AbortController?new AbortController():null;
+ var timer=ctl?setTimeout(function(){ctl.abort()},8000):null;
+ var r;
+ try{r=await fetch(URL_BASE+path,{method:opt.method||"GET",headers:headers,body:opt.body?JSON.stringify(opt.body):undefined,signal:ctl?ctl.signal:undefined})}
+ finally{if(timer)clearTimeout(timer)}
+ var data=await r.json().catch(function(){return null});
+ if(!r.ok){var err=new Error((data&&(data.msg||data.message||data.error_description||data.error))||"Não deu certo agora.");err.status=r.status;err.data=data;throw err}
+ return data;
+}
+async function refreshIfNeeded(){
+ var s=session();if(!s||!s.refresh_token)return s;
+ if(s.expires_at&&Date.now()<s.expires_at*1000-60000)return s;
+ var n=await req("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:s.refresh_token}});
+ saveSession(n,!!localStorage.getItem(SESSION_KEY));return n;
+}
+async function authUser(){await refreshIfNeeded();return req("/auth/v1/user",{auth:true})}
+async function edge(action,body,auth){
+ return req("/functions/v1/portal-seguranca",{method:"POST",auth:auth!==false,body:Object.assign({action:action},body||{})});
+}
+function metaOf(user){return (user&&user.user_metadata)||{}}
+function profilePayload(user){
+ var m=metaOf(user),role=String(m.portal_role||"usuario_comum");
+ var company=COMPANY.indexOf(role)>=0;
+ return {
+  private:{user_id:user.id,email:String(user.email||"").toLowerCase(),whatsapp:digits(m.whatsapp)||null,
+   gender:["feminino","masculino","nao_dizer"].indexOf(m.gender)>=0?m.gender:null,
+   account_type:company?"empresa":"usuario_comum",status:"ativo"},
+  public:{user_id:user.id,display_name:String(m.display_name||m.commercial_name||"Morador do Vale").slice(0,120),
+   username:company?null:(String(m.username||"").replace(/^@/,"").toLowerCase()||null),
+   city:String(m.city||"Turmalina").slice(0,120),neighborhood:m.neighborhood||null,
+   account_type:company?"empresa":"usuario_comum",xp:0,is_public:true}
+ };
+}
+async function ensureProfile(user){
+ try{var r=await edge("ensure_profile",{});if(r&&r.profile)return r.profile}catch(e){
+  if(e.status===409)throw e;
+  /* Edge ainda não publicada: RLS permite criar só o próprio perfil. */
+ }
+ var p=profilePayload(user);
+ await req("/rest/v1/profiles_private?on_conflict=user_id",{method:"POST",auth:true,headers:{Prefer:"resolution=ignore-duplicates,return=minimal"},body:p.private});
+ await req("/rest/v1/profiles_public?on_conflict=user_id",{method:"POST",auth:true,headers:{Prefer:"resolution=ignore-duplicates,return=minimal"},body:p.public});
+ return fetchProfile(user);
+}
+async function fetchProfile(user){
+ var priv=await req("/rest/v1/profiles_private?user_id=eq."+encodeURIComponent(user.id)+"&select=user_id,email,whatsapp,gender,account_type,status",{auth:true});
+ var pub=await req("/rest/v1/profiles_public?user_id=eq."+encodeURIComponent(user.id)+"&select=user_id,display_name,username,city,neighborhood,avatar_url,account_type,xp,nao_quer_xp,is_public",{auth:true});
+ return {private:Array.isArray(priv)?priv[0]:null,public:Array.isArray(pub)?pub[0]:null};
+}
+function participantFrom(user,profile){
+ var m=metaOf(user),pub=(profile&&profile.public)||{},priv=(profile&&profile.private)||{};
+ var roleServer=(user.app_metadata&&user.app_metadata.portal_role)||"usuario";
+ var ceo=roleServer==="ceo"||String(user.email||"").toLowerCase()===CEO_EMAIL&&roleServer==="ceo";
+ var name=ceo?"Administradora":String(pub.display_name||m.display_name||"Morador do Vale");
+ var parts=name.split(/\s+/);
+ return {id:user.id,authUserId:user.id,secureAuth:true,firstName:parts[0]||name,lastName:parts.slice(1).join(" "),
+  commercialName:ceo?"Administradora":(m.commercial_name||""),username:pub.username||m.username||"",
+  email:user.email||priv.email||"",whatsapp:priv.whatsapp||m.whatsapp||"",phoneDigits:digits(priv.whatsapp||m.whatsapp),
+  city:pub.city||m.city||state.selectedCity,originCity:pub.city||m.city||state.selectedCity,
+  neighborhood:pub.neighborhood||m.neighborhood||"",gender:priv.gender||m.gender||"",
+  birthdayDayMonth:m.birthday_day_month||"",birthdayAdult:!!m.birthday_adult,birthdayOptIn:!!m.birthday_optin,
+  role:ceo?"ceo_equipe":(m.portal_role||"usuario_comum"),accountType:pub.account_type||priv.account_type||"usuario_comum",
+  serviceCities:Array.isArray(m.service_cities)?m.service_cities:[pub.city||m.city||state.selectedCity],
+  companyAddress:m.company_address||"",xp:ceo?0:Number(pub.xp||0),xpHistory:[],naoQuerXp:ceo||!!pub.nao_quer_xp,
+  credits:0,creditHistory:[],followers:[],avatarUrl:pub.avatar_url||"",verified:ceo,status:priv.status||"ativo",
+  isCEO:ceo,portalRole:roleServer,createdAt:Date.parse(user.created_at||"")||Date.now()};
+}
+function enter(user,profile,admin){
+ var p=participantFrom(user,profile);
+ if(p.status==="suspenso"||p.status==="desativado")throw new Error("Conta suspensa ou desativada. Fale com a administração.");
+ var old=state.participants.findIndex(function(x){return x.id===p.id});
+ if(old>=0)state.participants[old]=Object.assign({},state.participants[old],p);else state.participants.push(p);
+ state.currentParticipant=p;
+ state.isAdmin=!!admin&&["ceo","admin"].indexOf(p.portalRole)>=0;
+ if(window.saveState)saveState();
+ if(window.updateParticipantTopbarUI)updateParticipantTopbarUI();
+ if(window.updateAdminHeaderLabels)updateAdminHeaderLabels();
+ if(window.closeModal){closeModal("participant-auth-modal");closeModal("admin-login-modal")}
+ if(window.renderAllPortalSections&&!window.__portalSecureRestoring)renderAllPortalSections();
+ return p;
+}
+async function loginEmail(email,password,remember){
+ var s=await req("/auth/v1/token?grant_type=password",{method:"POST",body:{email:email,password:password}});
+ saveSession(s,remember);
+ var user=await authUser();
+ var profile=await ensureProfile(user);
+ return {user:user,profile:profile,participant:enter(user,profile,false)};
+}
+function formValue(id){var e=$(id);return e?e.value.trim():""}
+async function registerSecure(){
+ var first=formValue("reg-first-name"),last=formValue("reg-last-name"),whatsapp=formValue("reg-whatsapp");
+ var email=formValue("reg-email").toLowerCase(),password=$("reg-password")?$("reg-password").value:"";
+ var city=formValue("reg-city"),role=formValue("reg-role")||"usuario_comum";
+ var company=COMPANY.indexOf(role)>=0;
+ var username=company?"":(window.portalNormalizeUsername?portalNormalizeUsername(formValue("reg-username")):formValue("reg-username").replace(/^@/,"").toLowerCase());
+ var commercial=company?formValue("reg-company-name"):"";
+ if(!first||!last||!emailOk(email)||password.length<8||!/[A-Za-zÀ-ÿ]/.test(password)||!/[0-9]/.test(password))
+  throw new Error("Confira nome, e-mail e senha com pelo menos 8 caracteres, letra e número.");
+ if(window.portalValidWhatsApp&&!portalValidWhatsApp(whatsapp))throw new Error("Informe um WhatsApp válido com DDD.");
+ if(!company&&window.portalValidUsername&&!portalValidUsername(username))throw new Error(window.portalUsernameError?portalUsernameError(username):"Confira seu @.");
+ if(company&&commercial.length<2)throw new Error("Coloque o nome da empresa.");
+ if(role==="parceiro"&&window.portalCheckPartnershipNumber){
+  var check=await portalCheckPartnershipNumber(formValue("reg-partnership-number"));
+  if(!check.ok)throw new Error(check.msg);
+ }
+ try{
+  var avail=await edge("check_profile_availability",{username:username,whatsapp:digits(whatsapp)},false);
+  if(avail&&avail.username_taken)throw new Error("Esse @ já foi cadastrado, escolha outro.");
+  if(avail&&avail.whatsapp_taken)throw new Error("Esse WhatsApp já está cadastrado. Entre ou recupere sua conta.");
+ }catch(e){if(e.status===409||/cadastrado|escolha outro/.test(e.message))throw e}
+ var birthRaw=formValue("reg-birthdate"),birth=window.portalBirthdayFromDate?portalBirthdayFromDate(birthRaw):null;
+ var metadata={display_name:(first+" "+last).trim(),commercial_name:commercial,username:username,whatsapp:digits(whatsapp),
+  city:city,neighborhood:window.portalRegistrationNeighborhood?portalRegistrationNeighborhood():formValue("reg-neighborhood"),
+  gender:formValue("reg-gender")||"nao_dizer",portal_role:role,company_address:company?formValue("reg-company-address"):"",
+  service_cities:company&&window.portalSelectedCities?portalSelectedCities("reg-service-cities"):[city],
+  birthday_day_month:birth?birth.dayMonth:"",birthday_adult:!!(birth&&birth.adult),
+  birthday_optin:!!($("reg-birthday-optin")&&$("reg-birthday-optin").checked&&birth&&birth.adult),
+  referral_code:formValue("reg-referral-code"),terms_accepted_at:new Date().toISOString()};
+ var data=await req("/auth/v1/signup",{method:"POST",body:{email:email,password:password,data:metadata}});
+ if(data&&data.access_token){
+  saveSession(data,true);var user=await authUser();var profile=await ensureProfile(user);enter(user,profile,false);
+  if(window.portalLimparCadastro)portalLimparCadastro();
+  toast("Cadastro concluído, "+first+"!");
+ }else{
+  toast("Cadastro recebido. Abra seu e-mail e confirme a conta para entrar.");
+  if(window.switchAuthMode)switchAuthMode("login");
+  var login=$("login-whatsapp");if(login)login.value=email;
+ }
+}
+var oldRegister=window.handleParticipantRegister,oldLogin=window.handleParticipantLogin,oldRecover=window.handleParticipantRecover;
+document.addEventListener("submit",function(e){
+ var id=e.target&&e.target.id;
+ if(id==="participant-register-form"){
+  e.preventDefault();e.stopImmediatePropagation();
+  registerSecure().catch(function(err){toast(err.message||"Não deu para cadastrar agora.",true)});
+ }else if(id==="participant-login-form"){
+  var loginId=formValue("login-whatsapp"),password=$("login-password")?$("login-password").value:"";
+  if(!emailOk(loginId))return; /* @/WhatsApp: caminho antigo em paralelo */
+  e.preventDefault();e.stopImmediatePropagation();
+  loginEmail(loginId.toLowerCase(),password,!($("login-remember")&&!$("login-remember").checked))
+   .then(function(r){toast("Bem-vindo(a), "+r.participant.firstName+"!")})
+   .catch(function(err){
+    if(err.status===400&&oldLogin){oldLogin(e);return} /* conta antiga até o zero */
+    toast(err.message||"E-mail ou senha não conferem.",true);
+   });
+ }else if(id==="participant-recover-form"){
+  var raw=formValue("recover-whatsapp");
+  if(!emailOk(raw))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  req("/auth/v1/recover",{method:"POST",body:{email:raw.toLowerCase(),redirect_to:location.origin+location.pathname}})
+   .then(function(){toast("Se esse e-mail tiver conta, enviamos o link para criar senha nova.")})
+   .catch(function(){toast("Não deu para enviar agora. Tente de novo daqui a pouco.",true)});
+ }else if(e.target&&String(e.target.getAttribute("onsubmit")||"").indexOf("handleAdminLogin")>=0){
+  e.preventDefault();e.stopImmediatePropagation();
+  var email=formValue("admin-email-input").toLowerCase(),pass=$("admin-pass-input")?$("admin-pass-input").value:"";
+  loginEmail(email,pass,false).then(function(r){
+   if(["ceo","admin"].indexOf(r.participant.portalRole)<0)throw new Error("Acesso administrativo restrito.");
+   enter(r.user,r.profile,true);
+   if($("admin-pass-input"))$("admin-pass-input").value="";
+   if(window.openModal)openModal("admin-central-modal");
+   if(window.renderAdminCentral)renderAdminCentral();
+   toast("Painel Administrativo Central liberado!");
+  }).catch(function(err){state.isAdmin=false;if($("admin-pass-input"))$("admin-pass-input").value="";toast(err.message||"Senha incorreta.",true)});
+ }
+},true);
+var oldLogout=window.logoutParticipant;
+window.logoutParticipant=function(){
+ var had=!!session();clearSession();state.isAdmin=false;
+ if(had&&state.currentParticipant&&state.currentParticipant.secureAuth){
+  state.currentParticipant=null;
+  try{localStorage.removeItem("PORTAL_BR367_USER_ID");sessionStorage.removeItem("PORTAL_BR367_USER_ID")}catch(e){}
+  if(window.saveState)saveState();if(window.updateParticipantTopbarUI)updateParticipantTopbarUI();
+  if(window.renderAllPortalSections)renderAllPortalSections();toast("Você saiu da conta.");return;
+ }
+ if(oldLogout)oldLogout();
+};
+window.portalSecureAwardXp=async function(reason,refId){
+ var p=state.currentParticipant;
+ if(!p||!p.secureAuth||p.isCEO||p.portalRole==="equipe")return {ok:true,points:0,reason:"sem XP"};
+ return edge("award_xp",{reason:reason,refId:refId||"",idempotencyKey:reason+":"+(refId||"")+":"+new Date().toISOString().slice(0,10)+":"+Math.random().toString(36).slice(2,10)});
+};
+async function handleHash(){
+ if(!location.hash||location.hash.indexOf("access_token=")<0)return false;
+ var q=new URLSearchParams(location.hash.slice(1));
+ var s={access_token:q.get("access_token"),refresh_token:q.get("refresh_token"),expires_in:Number(q.get("expires_in")||3600),
+  expires_at:Math.floor(Date.now()/1000)+Number(q.get("expires_in")||3600),token_type:q.get("token_type")||"bearer"};
+ if(!s.access_token)return false;
+ saveSession(s,true);history.replaceState(null,"",location.pathname+location.search);
+ var user=await authUser();
+ if(q.get("type")==="recovery"){
+  var nova=prompt("Crie sua senha nova, com pelo menos 8 caracteres, letra e número:");
+  if(!nova||nova.length<8||!/[A-Za-zÀ-ÿ]/.test(nova)||!/[0-9]/.test(nova)){toast("Senha nova não aceita. Peça outro link de recuperação.",true);return true}
+  await req("/auth/v1/user",{method:"PUT",auth:true,body:{password:nova}});
+  toast("Senha nova criada.");
+ }
+ var profile=await ensureProfile(user);enter(user,profile,false);return true;
+}
+async function restore(){
+ window.__portalSecureRestoring=true;
+ try{
+  try{if(await handleHash())return}catch(e){clearSession();toast("Link vencido ou inválido. Peça outro.",true);return}
+  if(!session())return;
+  try{var user=await authUser();var profile=await ensureProfile(user);enter(user,profile,false)}
+  catch(e){/* rede lenta/offline: mantém sessão p/ próxima abertura, não trava nem desloga */}
+ }finally{window.__portalSecureRestoring=false}
+}
+function scheduleRestore(){
+ var run=function(){setTimeout(restore,600)};
+ if(document.readyState==="complete")run();
+ else window.addEventListener("load",run,{once:true});
+}
+scheduleRestore();
+window.portalSecureAuth={loginEmail:loginEmail,register:registerSecure,restore:restore,edge:edge};
+})();
+
+</script>
 </body>
 </html>
