@@ -11104,7 +11104,7 @@ function renderCityMonumentCard() {
               <p class="text-[11px] font-extrabold uppercase tracking-widest text-terracotta-600">\u26EA Cart\xE3o da cidade</p>
               <div class="flex flex-wrap items-start justify-between gap-2 mt-1">
                 <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight text-charcoal-900">${escapeHTML(cityInfo.monument)}</h2>
-                <button type="button" onclick="copyTextToClipboard('${escapeHTML(cityInfo.cep)}', 'CEP de ${escapeHTML(cityInfo.name)}')" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-terracotta-500 hover:text-white border border-sand-300 text-xs font-extrabold text-charcoal-900 transition flex items-center gap-1.5">
+                <button type="button" onclick="copyTextToClipboard('${escapeHTML(cityInfo.cep)}', 'CEP de ${escapeHTML(cityInfo.name)}')" class="portal-monumento-acao px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-terracotta-500 hover:text-white border border-sand-300 text-xs font-extrabold text-charcoal-900 transition flex items-center gap-1.5">
                   <i class="fa-solid fa-envelopes-bulk text-terracotta-500"></i>
                   <span>CEP: ${escapeHTML(cityInfo.cep)}</span>
                   <i class="fa-regular fa-copy text-[11px]"></i>
@@ -11116,9 +11116,9 @@ function renderCityMonumentCard() {
               <p class="text-xs sm:text-sm text-charcoal-800/85 mt-1.5">${escapeHTML(cityInfo.desc)}</p>${cityInfo.photoCredit ? `<p class="text-[11px] text-charcoal-800/70 mt-1.5">Foto: ${escapeHTML(cityInfo.photoCredit)}${cityInfo.photoSource ? ` • <a href="${escapeHTML(cityInfo.photoSource)}" target="_blank" rel="noopener" class="underline font-bold">ver a foto original</a>` : ""}</p>` : ""}${cityPage.status === "nao-iniciada" || cityPage.status === "pesquisando" ? `<p class="text-[11px] text-charcoal-800/70 mt-1.5">Página de ${escapeHTML(cityInfo.name)} em construção: pesquisando com moradores, sem inventar história nem foto.</p>` : ""}
             </div>
             <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-sand-200">
-              ${lugarConfirmado ? `<a href="${mapsUrl}" target="_blank" rel="noopener" class="portal-como-chegar px-3.5 py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-xs font-bold transition"><i class="fa-solid fa-route mr-1.5"></i>Como chegar</a>` : ""}
+              ${lugarConfirmado ? `<a href="${mapsUrl}" target="_blank" rel="noopener" class="portal-como-chegar portal-monumento-acao px-3 py-1.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-xs font-bold transition"><i class="fa-solid fa-route mr-1.5"></i>Como chegar</a>` : ""}
               <button type="button" onclick="copyTextToClipboard(location.origin + location.pathname + '?cidade=' + encodeURIComponent(state.selectedCity), 'Link de ' + state.selectedCity)" class="px-3.5 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300 text-charcoal-900 text-xs font-bold transition">\u{1F517} Link desta cidade</button>
-              <label class="px-3.5 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300 text-charcoal-900 text-xs font-bold cursor-pointer transition">
+              <label class="portal-monumento-acao px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300 text-charcoal-900 text-xs font-bold cursor-pointer transition">
                 <i class="fa-solid fa-camera mr-1.5 text-terracotta-500"></i>Enviar Foto do Monumento
                 <input autocomplete="off" type="file" accept="image/*" onchange="handleResidentMonumentUpload(event)" class="hidden" />
               </label>
@@ -33567,10 +33567,8 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     urg.id = "reorg-urgentes";
     urg.setAttribute("aria-label", "Utilidade urgente");
     urg.innerHTML = "<h2>Utilidade urgente</h2>"
-      + "<p>Água, luz, farmácia, transporte, estrada, socorro e doação, num toque só.</p>"
+      + "<p>Farmácia, transporte, estrada, socorro e doação, num toque só.</p>"
       + '<div class="reorg-linha">'
-      + '<a href="tel:115">💧 Água · Copasa 115</a>'
-      + '<a href="tel:116">💡 Luz · Cemig 116</a>'
       + '<button type="button" data-reorg-acao="farmacia">💊 Farmácia</button>'
       + '<button type="button" data-reorg-acao="transporte">🚌 Transporte</button>'
       + '<button type="button" data-reorg-acao="estrada">🛣️ Estrada</button>'
@@ -34581,17 +34579,19 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     return [];
   }
   function cidadesDoStory(st) {
+    /* QUATRO-AJUSTES-26-12: story so onde a pessoa colocou;
+       sem cidade gravada, so onde ela mora. Cidade autorizada
+       nao espalha story pra outras cidades. */
     if (!st) return [];
-    var autorizadas = []
-      .concat(listaCidades(st.authorizedCities))
-      .concat(listaCidades(st.allowedCities))
-      .concat(listaCidades(st.targetCities))
-      .concat(listaCidades(st.servedCities))
-      .concat(listaCidades(st.cidadesAutorizadas))
-      .concat(listaCidades(st.cidades));
-    autorizadas = autorizadas.map(chaveCidade).filter(Boolean);
-    if (autorizadas.length) return autorizadas;
-    var cidade = chaveCidade(st.city || st.originCity || "");
+    var cidade = chaveCidade(st.city || "");
+    if (!cidade && typeof state !== "undefined" && Array.isArray(state.participants)) {
+      var autor = state.participants.find(function (u) {
+        return u && ((st.authorId && u.id === st.authorId)
+          || (st.authorUsername && u.username === st.authorUsername));
+      });
+      if (autor) cidade = chaveCidade(autor.originCity || autor.city || "");
+    }
+    if (!cidade) cidade = chaveCidade(st.originCity || "");
     return cidade ? [cidade] : [];
   }
   function storyNaCidade(st, cidade) {
@@ -36110,6 +36110,36 @@ html body main #vagas-emprego{order:42}
     if (ligar() || ++tentativas > 60) return;
     setTimeout(esperar, 250);
   })();
+})();
+</script>
+<style id="portal-quatro-ajustes-26-12-css">
+/* QUATRO-AJUSTES-26-12: Como chegar e Enviar foto do monumento
+   do mesmo tamanho do botao CEP (mesma altura/respiro/fonte). */
+html body #cidade-monumento-card .portal-monumento-acao{
+  display:inline-flex !important;align-items:center !important;
+  min-height:34px !important;padding:.375rem .75rem !important;
+  font-size:.75rem !important;line-height:1.25 !important;
+  box-sizing:border-box !important;
+}
+</style>
+<script id="portal-quatro-ajustes-26-12-js">
+/* QUATRO-AJUSTES-26-12: Viva o Portal fora da Busca rapida.
+   A area continua guardada no Portal pra entrar em outro lugar
+   depois; aqui so sai o botao/atalho de dentro da busca. */
+(function(){
+  function tirar(){
+    var caixa=document.querySelector(".portal-quick-search-buttons");
+    if(!caixa)return;
+    caixa.querySelectorAll("button,a").forEach(function(b){
+      var t=String(b.textContent||"").normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"").toLowerCase();
+      if(t.indexOf("viva o portal")>=0)b.remove();
+    });
+  }
+  tirar();
+  document.addEventListener("DOMContentLoaded",tirar);
+  window.addEventListener("load",tirar);
+  setTimeout(tirar,800);setTimeout(tirar,2500);
 })();
 </script>
 </body>
