@@ -6028,7 +6028,6 @@ html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-ac
       <!-- Navegação Rápida -->
       <nav class="mt-2 pt-2 border-t border-sand-200 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-bold">
         <a href="#onde-comer" onclick="return portalQuickOpenNow(event)" aria-label="Aberto agora" class="px-3 py-1.5 rounded-xl bg-white border border-emerald-600/40 text-emerald-700 whitespace-nowrap transition"><span aria-hidden="true" style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#22ff66;animation:portalBlink .7s infinite alternate"></span> Aberto agora</a>
-        <a href="#hero-portal" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">Viva o Portal</a>
         <!-- ALMOCAR-LANCHE-TROCA-16-12: um botao so, trocando pelo horario (dia: almocar / noite: lanche e pizza) -->
         <a href="#onde-comer" id="nav-almocar-lanche" class="px-3 py-1.5 rounded-xl bg-white border border-sand-300 text-charcoal-800 whitespace-nowrap transition">🍽️ Onde almoçar</a>
           <script>
@@ -7569,6 +7568,104 @@ html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-ac
       </div>
     </section>
 
+    <!-- VAGAS-EMPREGO-26-12: vaga tem area propria, fora dos classificados -->
+    <section id="vagas-emprego" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6" aria-label="Vagas de emprego">
+      <div class="vaga-caixa">
+        <span style="font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#C2593F">Só para quem está contratando</span>
+        <h2>💼 Vagas de emprego — <span id="vaga-cidade-titulo">Turmalina-MG</span></h2>
+        <p class="vaga-sub">Empresa, comércio ou pessoa que quer contratar publica a vaga aqui. Quem procura trabalho vê a vaga e manda o currículo direto no WhatsApp de quem contrata. Vaga não paga por 30 dias e a renovação não paga.</p>
+        <div class="vaga-acoes">
+          <button type="button" class="vaga-btn-principal" onclick="portalAbrirVagaForm()">➕ Publicar vaga</button>
+          <button type="button" class="vaga-btn-claro" onclick="portalIrMinhasVagas()">Minhas vagas</button>
+        </div>
+
+        <div class="vaga-filtros" aria-label="Filtrar vagas">
+          <label>Cidade
+            <select id="vaga-filtro-cidade" onchange="this.dataset.tocado='1';portalRenderVagas()"></select>
+          </label>
+          <label>Profissão ou cargo
+            <input id="vaga-filtro-profissao" type="text" autocomplete="off" list="vaga-profissoes" placeholder="Ex.: atendente, motorista" oninput="portalRenderVagas()">
+            <datalist id="vaga-profissoes"></datalist>
+          </label>
+          <label>Salário
+            <select id="vaga-filtro-salario" onchange="portalRenderVagas()">
+              <option value="">Qualquer salário</option>
+              <option value="combinar">A combinar</option>
+              <option value="ate1500">Até R$ 1.500</option>
+              <option value="1500-2500">R$ 1.500 a R$ 2.500</option>
+              <option value="2500-4000">R$ 2.500 a R$ 4.000</option>
+              <option value="acima4000">Acima de R$ 4.000</option>
+            </select>
+          </label>
+          <label>Tipo de contratação
+            <select id="vaga-filtro-tipo" onchange="portalRenderVagas()">
+              <option value="">Todos os tipos</option>
+              <option>CLT</option><option>Temporário</option><option>Freelancer</option>
+              <option>Estágio</option><option>Autônomo</option>
+            </select>
+          </label>
+          <button type="button" class="vaga-btn-claro" onclick="portalLimparFiltroVagas()">Limpar filtros</button>
+        </div>
+
+        <div id="vaga-form-box" class="vaga-form" hidden>
+          <h3 id="vaga-form-titulo" style="font-size:20px;margin:0 0 6px">Anunciar vaga</h3>
+          <p class="vaga-sub" style="margin:0 0 14px">Preencha só se você está contratando. Não é lugar para procurar emprego.</p>
+          <form id="vaga-form" autocomplete="off" onsubmit="return portalSalvarVaga(event)">
+            <input type="hidden" id="vaga-edit-id">
+            <fieldset><legend>Informações da vaga</legend><div class="vaga-campos">
+              <label>Nome do cargo *<input id="vaga-cargo" required maxlength="90" placeholder="Ex.: Atendente de loja"></label>
+              <label>Quantidade de vagas *<input id="vaga-quantidade" required type="number" min="1" max="999" step="1" value="1"></label>
+              <label class="vaga-largo">Descrição das atividades *<textarea id="vaga-atividades" required maxlength="2500" placeholder="Conte o que a pessoa vai fazer no trabalho"></textarea></label>
+              <label class="vaga-largo">Requisitos necessários *<textarea id="vaga-requisitos" required maxlength="1800" placeholder="Ex.: saber atender clientes, ter disponibilidade aos sábados"></textarea></label>
+              <label>Escolaridade exigida<input id="vaga-escolaridade" maxlength="120" placeholder="Ex.: ensino médio completo"></label>
+              <label>Experiência necessária<input id="vaga-experiencia" maxlength="160" placeholder="Ex.: 6 meses ou não precisa"></label>
+            </div></fieldset>
+
+            <fieldset><legend>Condições de trabalho</legend><div class="vaga-campos">
+              <label>Salário<input id="vaga-salario" inputmode="decimal" maxlength="30" placeholder="Ex.: 1.800,00"></label>
+              <label class="vaga-check" style="align-self:end;padding-bottom:10px"><input id="vaga-salario-combinar" type="checkbox" onchange="portalVagaSalarioCombinar()"> Salário a combinar</label>
+              <label>Tipo de contratação *
+                <select id="vaga-tipo" required><option value="">Escolha</option><option>CLT</option><option>Temporário</option><option>Freelancer</option><option>Estágio</option><option>Autônomo</option></select>
+              </label>
+              <label>Jornada de trabalho<input id="vaga-jornada" maxlength="120" placeholder="Ex.: segunda a sábado"></label>
+              <label>Horário de trabalho<input id="vaga-horario" maxlength="120" placeholder="Ex.: 8h às 17h"></label>
+              <label>Benefícios oferecidos<input id="vaga-beneficios" maxlength="300" placeholder="Ex.: vale-transporte e almoço"></label>
+            </div></fieldset>
+
+            <fieldset><legend>Localização</legend><div class="vaga-campos">
+              <label>Cidade *<select id="vaga-cidade" required></select></label>
+              <label>Bairro *<input id="vaga-bairro" required maxlength="100" placeholder="Bairro ou comunidade"></label>
+              <label class="vaga-largo">Endereço ou referência do local de trabalho<input id="vaga-endereco" maxlength="220" placeholder="Rua, número ou ponto de referência"></label>
+              <label class="vaga-largo">Outras cidades onde a vaga pode aparecer
+                <select id="vaga-outras-cidades" multiple size="4"></select>
+              </label>
+              <label class="vaga-check vaga-largo"><input id="vaga-autoriza-cidades" type="checkbox"> Autorizo mostrar esta vaga também nas outras cidades marcadas acima. Sem marcar, ela aparece só na cidade da vaga.</label>
+            </div></fieldset>
+
+            <fieldset><legend>Dados do contratante</legend><div class="vaga-campos">
+              <label>Nome da empresa ou responsável *<input id="vaga-empresa" required maxlength="120"></label>
+              <label>Pessoa responsável pela contratação *<input id="vaga-responsavel" required maxlength="100"></label>
+              <label>WhatsApp para receber candidatos *<input id="vaga-whatsapp" required type="tel" inputmode="tel" maxlength="20" placeholder="(38) 99999-9999"></label>
+              <label>E-mail (opcional)<input id="vaga-email" type="email" maxlength="140" placeholder="empresa@email.com"></label>
+            </div></fieldset>
+
+            <fieldset><legend>Prazo</legend><div class="vaga-campos">
+              <label>Data limite para envio de currículos *<input id="vaga-prazo" required type="date"></label>
+              <p class="vaga-ajuda" style="align-self:end;padding-bottom:8px">A vaga fica no ar por 30 dias. Depois, a renovação não paga.</p>
+            </div></fieldset>
+
+            <div class="vaga-acoes" style="margin-bottom:0">
+              <button type="submit" id="vaga-salvar-btn" class="vaga-btn-principal">Publicar vaga</button>
+              <button type="button" class="vaga-btn-claro" onclick="portalFecharVagaForm()">Cancelar</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="vaga-minhas-box" class="vaga-minhas"></div>
+        <h3 style="font-size:18px;margin:20px 0 0">Vagas abertas</h3>
+        <div id="vaga-lista" class="vaga-grade"></div>
+      </div>
+    </section>
   </main>
 
   <!-- ==================== RODAPÉ ==================== -->
@@ -11007,23 +11104,21 @@ function renderCityMonumentCard() {
               <p class="text-[11px] font-extrabold uppercase tracking-widest text-terracotta-600">\u26EA Cart\xE3o da cidade</p>
               <div class="flex flex-wrap items-start justify-between gap-2 mt-1">
                 <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight text-charcoal-900">${escapeHTML(cityInfo.monument)}</h2>
-                <div class="flex flex-wrap items-center gap-2">
-                  <button type="button" onclick="copyTextToClipboard('${escapeHTML(cityInfo.cep)}', 'CEP de ${escapeHTML(cityInfo.name)}')" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-terracotta-500 hover:text-white border border-sand-300 text-xs font-extrabold text-charcoal-900 transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-envelopes-bulk text-terracotta-500"></i>
-                    <span>CEP: ${escapeHTML(cityInfo.cep)}</span>
-                    <i class="fa-regular fa-copy text-[11px]"></i>
-                  </button>
-                  ${lugarConfirmado ? `<a href="${mapsUrl}" target="_blank" rel="noopener" class="portal-como-chegar px-3.5 py-1.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-xs font-bold transition"><i class="fa-solid fa-route mr-1.5"></i>Como chegar</a>` : ""}
-                </div>
+                <button type="button" onclick="copyTextToClipboard('${escapeHTML(cityInfo.cep)}', 'CEP de ${escapeHTML(cityInfo.name)}')" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-terracotta-500 hover:text-white border border-sand-300 text-xs font-extrabold text-charcoal-900 transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-envelopes-bulk text-terracotta-500"></i>
+                  <span>CEP: ${escapeHTML(cityInfo.cep)}</span>
+                  <i class="fa-regular fa-copy text-[11px]"></i>
+                </button>
               </div>
               <p class="text-xs sm:text-sm font-bold text-terracotta-700 mt-2">
                 <i class="fa-solid fa-church mr-1.5"></i>${escapeHTML(cityInfo.name)}
               </p>
               <p class="text-xs sm:text-sm text-charcoal-800/85 mt-1.5">${escapeHTML(cityInfo.desc)}</p>${cityInfo.photoCredit ? `<p class="text-[11px] text-charcoal-800/70 mt-1.5">Foto: ${escapeHTML(cityInfo.photoCredit)}${cityInfo.photoSource ? ` • <a href="${escapeHTML(cityInfo.photoSource)}" target="_blank" rel="noopener" class="underline font-bold">ver a foto original</a>` : ""}</p>` : ""}${cityPage.status === "nao-iniciada" || cityPage.status === "pesquisando" ? `<p class="text-[11px] text-charcoal-800/70 mt-1.5">Página de ${escapeHTML(cityInfo.name)} em construção: pesquisando com moradores, sem inventar história nem foto.</p>` : ""}
             </div>
-            <div class="flex flex-nowrap items-center gap-2 pt-2 border-t border-sand-200">
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-sand-200">
+              ${lugarConfirmado ? `<a href="${mapsUrl}" target="_blank" rel="noopener" class="portal-como-chegar px-3.5 py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-white text-xs font-bold transition"><i class="fa-solid fa-route mr-1.5"></i>Como chegar</a>` : ""}
               <button type="button" onclick="copyTextToClipboard(location.origin + location.pathname + '?cidade=' + encodeURIComponent(state.selectedCity), 'Link de ' + state.selectedCity)" class="px-3.5 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300 text-charcoal-900 text-xs font-bold transition">\u{1F517} Link desta cidade</button>
-              <label class="px-3.5 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300 text-charcoal-900 text-xs font-bold cursor-pointer transition whitespace-nowrap">
+              <label class="px-3.5 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-300 text-charcoal-900 text-xs font-bold cursor-pointer transition">
                 <i class="fa-solid fa-camera mr-1.5 text-terracotta-500"></i>Enviar Foto do Monumento
                 <input autocomplete="off" type="file" accept="image/*" onchange="handleResidentMonumentUpload(event)" class="hidden" />
               </label>
@@ -13051,7 +13146,7 @@ function renderCategoriesAndAds() {
   renderQuickSellingSuggestions();
   const pillsBox = document.getElementById("categories-pills-container");
   if (pillsBox) {
-    const cityAds = state.ads.filter((a) => a.status === "aprovado" && a.category !== "Procuro emprego" && a.category !== "Alugar imóvel" && !(window.portalIsDiaADiaCategory && window.portalIsDiaADiaCategory(a.category)) && !window.portalIsOwnSectionCategory(a.category) && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a)); /* ALUGAR-IMOVEL-19-12 */
+    const cityAds = state.ads.filter((a) => a.status === "aprovado" && a.category !== "Procuro emprego" && a.category !== "Alugar imóvel" && !(window.portalIsDiaADiaCategory && window.portalIsDiaADiaCategory(a.category)) && !window.portalIsOwnSectionCategory(a.category) && !window.portalIsJobCategory(a.category) && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a)); /* ALUGAR-IMOVEL-19-12 */
     const groups = portalCategoryGroupsWithAll();
     const subcatBtn = (cat) => {
       const count = cityAds.filter((a) => a.category === cat).length;
@@ -13278,7 +13373,7 @@ function renderAdsSection() {
   const specific = (((_e = document.getElementById("filter-ad-specific")) == null ? void 0 : _e.value) || "").trim().toLowerCase();
   let list = state.ads.filter(
     /* TESTAR-DENUNCIA-19-12: vendido sai dos disponiveis e fica no historico do anunciante/admin. */
-    (a) => a.status === "aprovado" && a.category !== "Procuro emprego" && a.category !== "Alugar imóvel" && !(window.portalIsDiaADiaCategory && window.portalIsDiaADiaCategory(a.category)) && !window.portalIsOwnSectionCategory(a.category) && (window.portalIsJobCategory(state.selectedCategory) || !window.portalIsJobCategory(a.category)) && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a) /* EMPREGO-FORA-CLASSIFICADOS-19-12 */
+    (a) => a.status === "aprovado" && a.category !== "Procuro emprego" && a.category !== "Alugar imóvel" && !(window.portalIsDiaADiaCategory && window.portalIsDiaADiaCategory(a.category)) && !window.portalIsOwnSectionCategory(a.category) && !window.portalIsJobCategory(a.category) && !a.concludedStatus && !a.paused && !isAdExpired(a) && window.portalItemInSelectedCity(a) /* EMPREGO-FORA-CLASSIFICADOS-19-12 */
   );
   if (state.selectedCategory !== "ALL") list = list.filter((a) => a.category === state.selectedCategory);
   if (priceMode !== "ALL") list = list.filter((a) => a.priceMode === priceMode);
@@ -23919,8 +24014,8 @@ window.addEventListener("DOMContentLoaded", () => {
     emprego.innerHTML = '<h3 class="font-display text-lg font-extrabold text-charcoal-900">💼 Vagas de emprego — <span class="city-name-label text-terracotta-600">' + esc(state.selectedCity) + "</span></h3>"
       + '<p class="text-xs text-charcoal-800/80">Vaga não paga, inclusive jovem aprendiz e primeiro emprego. Currículo vai só direto no WhatsApp da empresa, ninguém mais vê.</p>'
       + '<div class="flex flex-wrap gap-2">'
-      + '<button type="button" onclick="portalQuickSearch(\'emprego\')" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">Ver vagas da cidade</button>'
-      + '<button type="button" onclick="portalQuickSearch(\'emprego\')" class="px-4 py-2.5 rounded-xl bg-white border border-sand-300 text-xs font-bold">Publicar vaga</button></div>';
+      + '<button type="button" onclick="portalAbrirTelaPropria(\'emprego\')" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">Ver vagas da cidade</button>'
+      + '<button type="button" onclick="portalAbrirVagaForm()" class="px-4 py-2.5 rounded-xl bg-white border border-sand-300 text-xs font-bold">Publicar vaga</button></div>';
     grupoBox("emprego").appendChild(emprego);
     /* Cidade e avisos */
     /* REVISAO-TEXTOS-20-12: atalho pro quadro, que mora na entrada */
@@ -23992,11 +24087,9 @@ window.addEventListener("DOMContentLoaded", () => {
     var nav = document.querySelector("header nav");
     if (!nav || nav.querySelector("[data-grupo-menu]")) return;
     var aberto = nav.querySelector("a[href='#onde-comer']");
-    var viva = nav.querySelector("a[href='#hero-portal']");
     var almocar = $("nav-almocar-lanche");
     nav.innerHTML = "";
     if (aberto) nav.appendChild(aberto);
-    if (viva) nav.appendChild(viva);
     if (almocar) nav.appendChild(almocar);
     /* CONHECA-ANTES-20-12: na barra, Conheca sua cidade vem
        antes de Pra onde ir. So a barra muda de ordem; as
@@ -25250,8 +25343,8 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
   var TELAS_PROPRIAS = {
     classificados: ["categorias-classificados", "🛍️ Classificados",
       "Anúncio de produto não paga por 30 dias e renova. Foto só do produto, sem foto de rosto."],
-    emprego: ["categorias-classificados", "💼 Emprego",
-      "Vaga não paga, inclusive jovem aprendiz e primeiro emprego. Currículo vai só direto no WhatsApp da empresa, ninguém mais vê."],
+    emprego: ["vagas-emprego", "💼 Vagas de emprego",
+      "Só para quem está contratando. Vaga não paga por 30 dias e a renovação não paga. Currículo vai direto no WhatsApp de quem contrata."],
     servicos: ["guia-turismo", "🛠️ Serviços e Empresas",
       "Empresa e prestador da cidade, com horário e quem tá aberto agora."],
     eventos: ["agenda-eventos", "🎉 Eventos e Agenda do Vale",
@@ -25281,8 +25374,8 @@ setTimeout(portalComoChegarLugares,800);setTimeout(portalComoChegarLugares,2500)
     $("portal-tela-propria-corpo").appendChild(secao);
     $("portal-tela-propria-titulo").textContent = cfg[1] + " — " + state.selectedCity;
     $("portal-tela-propria-nota").textContent = cfg[2];
-    if (tipo === "emprego" && window.selectCategoryFilter)
-      selectCategoryFilter("Empregos e vagas");
+    if (tipo === "emprego" && window.portalRenderVagas)
+      window.portalRenderVagas();
     else if (tipo === "classificados" && window.selectCategoryFilter)
       selectCategoryFilter("ALL");
     if (typeof renderAdsSection === "function") renderAdsSection();
@@ -35412,5 +35505,612 @@ html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-ac
 html body #versiculo-topo{border:2px solid #C5A45B!important;border-radius:1rem!important;padding:.55rem!important;background:rgba(245,239,230,.55)!important;box-shadow:0 8px 22px rgba(23,43,69,.14)!important}
 html body #hero-portal .portal-quick-search-highlight{border:2px solid #C5A45B!important;border-radius:1rem!important;padding:.45rem .55rem!important;background:rgba(245,239,230,.72)!important;box-shadow:0 6px 18px rgba(23,43,69,.12)!important}
 </style>
+<style>
+/* VAGAS-EMPREGO-26-12: area propria, fora dos classificados */
+html body main #vagas-emprego{order:42}
+#vagas-emprego{color:#172B45}
+#vagas-emprego .vaga-caixa{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(245,239,230,.92));border:1px solid rgba(197,164,91,.55);border-radius:24px;padding:20px;box-shadow:0 10px 28px rgba(23,43,69,.10);backdrop-filter:blur(8px)}
+#vagas-emprego h2{font-size:clamp(22px,5vw,32px);line-height:1.12;margin:0;color:#172B45}
+#vagas-emprego h3{color:#172B45}
+#vagas-emprego .vaga-sub{color:#40536b;font-size:13px;line-height:1.5;margin:8px 0 0}
+#vagas-emprego .vaga-acoes{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+#vagas-emprego button,#vagas-emprego .vaga-zap{min-height:44px;border-radius:14px;padding:11px 16px;font-weight:800;font-size:13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease}
+#vagas-emprego button:hover,#vagas-emprego .vaga-zap:hover{transform:translateY(-1px)}
+#vagas-emprego .vaga-btn-principal{background:#526B50;color:#fff;box-shadow:0 6px 16px rgba(82,107,80,.28)}
+#vagas-emprego .vaga-btn-claro{background:#fff;color:#172B45;border-color:#C5A45B}
+#vagas-emprego .vaga-btn-perigo{background:#fff;color:#a63d27;border-color:#C2593F}
+#vagas-emprego .vaga-filtros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:rgba(245,239,230,.8);border:1px solid rgba(197,164,91,.45);border-radius:18px;padding:14px;margin:14px 0}
+#vagas-emprego label{font-size:12px;font-weight:800;color:#172B45;display:block}
+#vagas-emprego input,#vagas-emprego select,#vagas-emprego textarea{width:100%;box-sizing:border-box;margin-top:5px;border:1px solid #d8c9ae;border-radius:12px;background:#fff;color:#172B45;padding:11px 12px;font-size:16px;font-family:inherit}
+#vagas-emprego textarea{min-height:92px;resize:vertical;line-height:1.45}
+#vagas-emprego input:focus,#vagas-emprego select:focus,#vagas-emprego textarea:focus{outline:3px solid rgba(197,164,91,.35);border-color:#C5A45B}
+#vagas-emprego .vaga-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+#vagas-emprego .vaga-cartao{background:rgba(255,255,255,.94);border:1px solid rgba(197,164,91,.5);border-top:5px solid #C5A45B;border-radius:20px;padding:17px;box-shadow:0 8px 22px rgba(23,43,69,.09);display:flex;flex-direction:column;gap:9px}
+#vagas-emprego .vaga-cargo{font-size:20px;line-height:1.2;margin:0;color:#172B45}
+#vagas-emprego .vaga-empresa{font-weight:800;color:#526B50;margin:0}
+#vagas-emprego .vaga-meta{display:flex;flex-wrap:wrap;gap:6px}
+#vagas-emprego .vaga-meta span{background:#F5EFE6;border:1px solid #e4d7bd;color:#40536b;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800}
+#vagas-emprego .vaga-salario{font-size:17px;font-weight:900;color:#C2593F;margin:0}
+#vagas-emprego .vaga-detalhes{border-top:1px solid #eadfc9;padding-top:10px;font-size:13px;line-height:1.55;color:#33465e}
+#vagas-emprego .vaga-detalhes p{margin:0 0 8px;white-space:pre-line;overflow-wrap:anywhere}
+#vagas-emprego .vaga-zap{background:#1f9d55;color:#fff;width:100%;box-sizing:border-box;text-align:center;box-shadow:0 6px 16px rgba(31,157,85,.25)}
+#vagas-emprego .vaga-zap-off{background:#e8e2d5;color:#6b7280;width:100%;box-sizing:border-box}
+#vagas-emprego .vaga-ajuda{font-size:11px;line-height:1.45;color:#5b6b7d;margin:0}
+#vagas-emprego .vaga-vazio{background:#F5EFE6;border:1px dashed #C5A45B;border-radius:18px;padding:22px;text-align:center;color:#40536b;font-size:13px;line-height:1.5}
+#vagas-emprego .vaga-form{margin-top:16px;background:#fff;border:1px solid rgba(197,164,91,.6);border-radius:20px;padding:18px;box-shadow:0 8px 22px rgba(23,43,69,.08)}
+#vagas-emprego fieldset{border:1px solid #eadfc9;border-radius:16px;padding:14px;margin:0 0 14px;min-width:0}
+#vagas-emprego legend{font-weight:900;color:#172B45;padding:0 7px}
+#vagas-emprego .vaga-campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#vagas-emprego .vaga-largo{grid-column:1/-1}
+#vagas-emprego .vaga-check{display:flex;align-items:flex-start;gap:9px;font-size:13px;line-height:1.45;cursor:pointer}
+#vagas-emprego .vaga-check input{width:20px;height:20px;flex:0 0 20px;margin:1px 0 0;accent-color:#526B50}
+#vagas-emprego .vaga-minhas{margin-top:18px}
+#vagas-emprego .vaga-minha{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#F5EFE6;border:1px solid #e4d7bd;border-radius:16px;padding:13px;margin-top:9px}
+#vagas-emprego .vaga-minha small{display:block;color:#5b6b7d;margin-top:3px;line-height:1.45}
+#vagas-emprego .vaga-minha-acoes{display:flex;flex-wrap:wrap;gap:7px}
+#vagas-emprego .vaga-minha-acoes button{min-height:40px;padding:8px 11px}
+@media(max-width:640px){#vagas-emprego .vaga-caixa{padding:16px}#vagas-emprego .vaga-filtros,#vagas-emprego .vaga-campos{grid-template-columns:1fr}#vagas-emprego .vaga-acoes button{flex:1 1 150px}}
+</style>
+<script>
+/* VAGAS-EMPREGO-26-12: formulario, cartoes, filtros e minhas vagas.
+   Vaga mora aqui, fora dos classificados. So quem contrata publica.
+   Nao paga por 30 dias, renovacao nao paga, sem mexer em login. */
+(function () {
+  if (window.__portalVagasEmprego26) return;
+  window.__portalVagasEmprego26 = true;
+  var CAT = "Empregos e vagas";
+  var esc = function (v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var norm = function (v) {
+    return String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  };
+  var cidadeNorm = function (v) {
+    return typeof normalizeCity === "function" ? normalizeCity(v || "") : norm(v);
+  };
+  var cidades = function () {
+    var lista = (typeof state !== "undefined" && state.settings && state.settings.cities) || [];
+    return lista.length ? lista.slice() : [(typeof state !== "undefined" && state.selectedCity) || "Turmalina-MG"];
+  };
+  var eu = function () { return typeof state !== "undefined" ? state.currentParticipant : null; };
+  var souAdmin = function () { return typeof state !== "undefined" && !!state.isAdmin; };
+  var dono = function (ad) {
+    var p = eu();
+    return !!ad && (souAdmin() || (p && ad.authorId === p.id));
+  };
+  var detalhes = function (ad) {
+    var d = (ad && ad.jobDetails) || {};
+    var sf = (ad && ad.specificFields) || {};
+    return {
+      cargo: d.cargo || ad.title || "",
+      quantidade: Number(d.quantidade || sf["Quantidade de vagas"] || 1) || 1,
+      atividades: d.atividades || ad.description || "",
+      requisitos: d.requisitos || sf["Requisitos"] || "",
+      escolaridade: d.escolaridade || sf["Escolaridade"] || "",
+      experiencia: d.experiencia || sf["Experiência"] || sf["Experiência exigida"] || "",
+      salarioTexto: d.salarioTexto || sf["Salário"] || sf["Salário (opcional)"] || "",
+      salarioCombinar: !!d.salarioCombinar || !(Number(ad.price) > 0),
+      tipo: d.tipo || sf["Tipo de contratação"] || sf["Regime"] || "",
+      jornada: d.jornada || sf["Jornada"] || "",
+      horario: d.horario || sf["Horário"] || "",
+      beneficios: d.beneficios || sf["Benefícios"] || "",
+      cidade: d.cidade || sf["Cidade"] || ad.city || ad.originCity || "",
+      bairro: d.bairro || sf["Bairro"] || ad.authorNeighborhood || "",
+      endereco: d.endereco || sf["Endereço ou referência"] || "",
+      empresa: d.empresa || sf["Empresa ou pessoa que contrata"] || ad.authorName || "",
+      responsavel: d.responsavel || sf["Responsável pela contratação"] || "",
+      whatsapp: d.whatsapp || ad.protectedPhone || "",
+      email: d.email || "",
+      prazo: d.prazo || sf["Prazo para currículos"] || ""
+    };
+  };
+  var ehVaga = function (ad) { return !!ad && ad.category === CAT; };
+  var prazoPassou = function (ad) {
+    var p = detalhes(ad).prazo;
+    if (!p) return false;
+    var fim = new Date(p + "T23:59:59").getTime();
+    return isFinite(fim) && fim < Date.now();
+  };
+  var vencida = function (ad) {
+    return typeof isAdExpired === "function" ? isAdExpired(ad) : !!(ad.expiresAt && ad.expiresAt < Date.now());
+  };
+  var dataBR = function (v) {
+    if (!v) return "";
+    var d = typeof v === "number" ? new Date(v) : new Date(String(v).length <= 10 ? v + "T12:00:00" : v);
+    return isNaN(d) ? String(v) : d.toLocaleDateString("pt-BR");
+  };
+  var salarioTexto = function (ad, d) {
+    if (d.salarioCombinar || !(Number(ad.price) > 0)) return "Salário a combinar";
+    return "Salário: R$ " + Number(ad.price).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+  };
+  var zapLink = function (ad, d) {
+    var dig = String(d.whatsapp || "").replace(/\D/g, "");
+    if (dig.length === 10 || dig.length === 11) dig = "55" + dig;
+    if (dig.length < 12 || dig.length > 13) return "";
+    var msg = "Olá! Vi a vaga de " + d.cargo + " no PORTAL BR-367 e gostaria de me candidatar.";
+    return "https://wa.me/" + dig + "?text=" + encodeURIComponent(msg);
+  };
+  function preencherCidades() {
+    var lista = cidades();
+    var atual = (typeof state !== "undefined" && state.selectedCity) || lista[0];
+    [["vaga-filtro-cidade", atual], ["vaga-cidade", atual]].forEach(function (par) {
+      var sel = $(par[0]); if (!sel) return;
+      var antes = sel.value;
+      if (sel.options.length !== lista.length)
+        sel.innerHTML = lista.map(function (c) {
+          return '<option value="' + esc(c) + '">' + esc(c) + "</option>";
+        }).join("");
+      sel.value = lista.indexOf(antes) >= 0 && (par[0] !== "vaga-filtro-cidade" || sel.dataset.tocado)
+        ? antes : (lista.indexOf(par[1]) >= 0 ? par[1] : lista[0]);
+    });
+    var outras = $("vaga-outras-cidades");
+    if (outras) {
+      if (outras.options.length !== lista.length) {
+        var marcadas = Array.from(outras.selectedOptions || []).map(function (o) { return o.value; });
+        outras.innerHTML = lista.map(function (c) {
+          return '<option value="' + esc(c) + '"' + (marcadas.indexOf(c) >= 0 ? " selected" : "") + ">" + esc(c) + "</option>";
+        }).join("");
+      }
+    }
+    var titulo = $("vaga-cidade-titulo");
+    if (titulo) titulo.textContent = ($("vaga-filtro-cidade") || {}).value || atual;
+  }
+  function salarioPassa(ad, d, filtro) {
+    if (!filtro) return true;
+    var v = Number(ad.price) || 0;
+    if (filtro === "combinar") return d.salarioCombinar || !v;
+    if (!v) return false;
+    if (filtro === "ate1500") return v <= 1500;
+    if (filtro === "1500-2500") return v > 1500 && v <= 2500;
+    if (filtro === "2500-4000") return v > 2500 && v <= 4000;
+    if (filtro === "acima4000") return v > 4000;
+    return true;
+  }
+  function cartao(ad) {
+    var d = detalhes(ad);
+    var link = zapLink(ad, d);
+    var meta = [d.cidade + (d.bairro ? " • " + d.bairro : ""), d.tipo,
+      d.quantidade + (d.quantidade === 1 ? " vaga" : " vagas"),
+      "Publicada em " + dataBR(ad.createdAt),
+      d.prazo ? "Currículos até " + dataBR(d.prazo) : ""].filter(Boolean);
+    var linhas = [
+      ["Atividades", d.atividades], ["Requisitos", d.requisitos],
+      ["Escolaridade", d.escolaridade], ["Experiência", d.experiencia],
+      ["Jornada", d.jornada], ["Horário", d.horario], ["Benefícios", d.beneficios],
+      ["Local", [d.endereco, d.bairro, d.cidade].filter(Boolean).join(" • ")],
+      ["Responsável pela contratação", d.responsavel],
+      ["Também aparece em", ad.reachAuthorized && (ad.serviceCities || []).length ? ad.serviceCities.join(", ") : ""]
+    ].filter(function (x) { return x[1]; });
+    return '<article class="vaga-cartao" id="vaga-card-' + esc(ad.id) + '">'
+      + '<p class="vaga-empresa">💼 ' + esc(d.empresa) + "</p>"
+      + '<h3 class="vaga-cargo">' + esc(d.cargo) + "</h3>"
+      + '<p class="vaga-salario">' + esc(salarioTexto(ad, d)) + "</p>"
+      + '<div class="vaga-meta">' + meta.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + "</div>"
+      + '<button type="button" class="vaga-btn-claro" aria-expanded="false" onclick="portalToggleVagaDetalhes(this,\'' + esc(ad.id) + '\')">Ver detalhes</button>'
+      + '<div class="vaga-detalhes" id="vaga-detalhes-' + esc(ad.id) + '" hidden>'
+      + linhas.map(function (x) { return "<p><strong>" + esc(x[0]) + ":</strong> " + esc(x[1]) + "</p>"; }).join("")
+      + "</div>"
+      + (link
+        ? '<a class="vaga-zap" target="_blank" rel="noopener" href="' + esc(link) + '">📲 ENVIAR CURRÍCULO PELO WHATSAPP</a>'
+        : '<span class="vaga-zap vaga-zap-off">WhatsApp indisponível</span>')
+      + '<p class="vaga-ajuda">Ao abrir o WhatsApp, anexe a foto ou o arquivo em PDF do seu currículo e envie a mensagem.</p>'
+      + "</article>";
+  }
+  function minhasHTML() {
+    var p = eu();
+    if (!p && !souAdmin()) return "";
+    var minhas = (state.ads || []).filter(function (a) { return ehVaga(a) && dono(a); })
+      .sort(function (a, b) { return Number(b.createdAt || 0) - Number(a.createdAt || 0); });
+    if (!minhas.length) return '<h3 style="font-size:18px;margin:0">Minhas vagas</h3>'
+      + '<p class="vaga-sub">Você ainda não publicou vaga. Toque em Publicar vaga para anunciar quem você quer contratar.</p>';
+    return '<h3 style="font-size:18px;margin:0">Minhas vagas (' + minhas.length + ")</h3>"
+      + minhas.map(function (ad) {
+        var d = detalhes(ad);
+        var situacao = ad.concludedStatus ? "Vaga preenchida" : ad.paused ? "Pausada"
+          : vencida(ad) ? "Vencida" : prazoPassou(ad) ? "Prazo de currículos encerrado" : "No ar";
+        return '<div class="vaga-minha"><div><strong>' + esc(d.cargo) + "</strong>"
+          + "<small>" + esc(d.empresa) + " • " + esc(d.cidade) + " • " + esc(situacao)
+          + " • " + Number(ad.views || 0) + " visualizações"
+          + (d.prazo ? " • currículos até " + esc(dataBR(d.prazo)) : "")
+          + (ad.expiresAt ? " • no ar até " + esc(dataBR(ad.expiresAt)) : "") + "</small></div>"
+          + '<div class="vaga-minha-acoes">'
+          + '<button type="button" class="vaga-btn-claro" onclick="portalAbrirVagaForm(\'' + esc(ad.id) + '\')">Editar</button>'
+          + '<button type="button" class="vaga-btn-claro" onclick="portalRenovarVaga(\'' + esc(ad.id) + '\')">Renovar 30 dias</button>'
+          + '<button type="button" class="vaga-btn-claro" onclick="portalPausarVaga(\'' + esc(ad.id) + '\')">' + (ad.paused ? "Reativar" : "Pausar") + "</button>"
+          + (ad.concludedStatus ? "" : '<button type="button" class="vaga-btn-claro" onclick="portalPreencherVaga(\'' + esc(ad.id) + '\')">Marcar preenchida</button>')
+          + '<button type="button" class="vaga-btn-perigo" onclick="portalExcluirVaga(\'' + esc(ad.id) + '\')">Excluir</button>'
+          + "</div></div>";
+      }).join("");
+  }
+  var renderizandoVagas = false;
+  var assinaturaVagas = "";
+  var timerVagas = null;
+  window.portalRenderVagasAgendado = function () {
+    if (timerVagas) return;
+    timerVagas = setTimeout(function () { timerVagas = null; window.portalRenderVagas(); }, 150);
+  };
+  var porHTML = function (el, html) { if (el && el.innerHTML !== html) el.innerHTML = html; };
+  window.portalRenderVagas = function () {
+    if (renderizandoVagas || !$("vagas-emprego") || typeof state === "undefined") return;
+    renderizandoVagas = true;
+    try { renderVagasAgora(); } finally { renderizandoVagas = false; }
+  };
+  function renderVagasAgora() {
+    preencherCidades();
+    var cidade = ($("vaga-filtro-cidade") || {}).value || state.selectedCity;
+    var prof = norm(($("vaga-filtro-profissao") || {}).value);
+    var salario = ($("vaga-filtro-salario") || {}).value || "";
+    var tipo = ($("vaga-filtro-tipo") || {}).value || "";
+    var todas = (state.ads || []).filter(ehVaga);
+    var assinatura = [cidade, prof, salario, tipo, eu() ? eu().id : "", souAdmin() ? "adm" : ""]
+      .concat(todas.map(function (a) {
+        return [a.id, a.title, a.price, a.status, a.paused, a.concludedStatus, a.expiresAt,
+          a.views, a.createdAt, a.city, a.reachAuthorized, (a.serviceCities || []).join(","),
+          JSON.stringify(a.jobDetails || {})].join("|");
+      })).join("§");
+    if (assinatura === assinaturaVagas) return;
+    assinaturaVagas = assinatura;
+    var dl = $("vaga-profissoes");
+    if (dl) porHTML(dl, Array.from(new Set(todas.map(function (a) { return detalhes(a).cargo; }).filter(Boolean)))
+      .map(function (c) { return '<option value="' + esc(c) + '">'; }).join(""));
+    var lista = todas.filter(function (ad) {
+      var d = detalhes(ad);
+      var naCidade = cidadeNorm(d.cidade) === cidadeNorm(cidade)
+        || !!(ad.reachAuthorized && (ad.serviceCities || []).some(function (c) {
+          return cidadeNorm(c) === cidadeNorm(cidade);
+        }));
+      return ad.status === "aprovado" && !ad.paused && !ad.concludedStatus && !vencida(ad)
+        && !prazoPassou(ad) && naCidade
+        && (!prof || norm([d.cargo, d.empresa, d.atividades].join(" ")).indexOf(prof) >= 0)
+        && salarioPassa(ad, d, salario)
+        && (!tipo || norm(d.tipo) === norm(tipo));
+    }).sort(function (a, b) { return Number(b.createdAt || 0) - Number(a.createdAt || 0); });
+    porHTML($("vaga-lista"), lista.length ? lista.map(cartao).join("")
+      : '<div class="vaga-vazio">Nenhuma vaga aberta neste filtro em <strong>' + esc(cidade)
+        + "</strong>.<br>Quem está contratando pode tocar em <strong>Publicar vaga</strong>.</div>");
+    porHTML($("vaga-minhas-box"), minhasHTML());
+  };
+  window.portalLimparFiltroVagas = function () {
+    ["vaga-filtro-profissao", "vaga-filtro-salario", "vaga-filtro-tipo"].forEach(function (id) {
+      if ($(id)) $(id).value = "";
+    });
+    var c = $("vaga-filtro-cidade");
+    if (c) { delete c.dataset.tocado; c.value = state.selectedCity; }
+    window.portalRenderVagas();
+  };
+  window.portalToggleVagaDetalhes = function (btn, id) {
+    var box = $("vaga-detalhes-" + id);
+    if (!box) return;
+    box.hidden = !box.hidden;
+    btn.setAttribute("aria-expanded", box.hidden ? "false" : "true");
+    btn.textContent = box.hidden ? "Ver detalhes" : "Fechar detalhes";
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (ad && !box.hidden && typeof registerAdView === "function") registerAdView(id);
+  };
+  window.portalVagaSalarioCombinar = function () {
+    var check = $("vaga-salario-combinar"), campo = $("vaga-salario");
+    if (!check || !campo) return;
+    campo.disabled = check.checked;
+    if (check.checked) campo.value = "";
+  };
+  function limparForm() {
+    var form = $("vaga-form"); if (form) form.reset();
+    $("vaga-edit-id").value = "";
+    $("vaga-quantidade").value = "1";
+    $("vaga-form-titulo").textContent = "Anunciar vaga";
+    $("vaga-salvar-btn").textContent = "Publicar vaga";
+    window.portalVagaSalarioCombinar();
+  }
+  function preencherForm(ad) {
+    var d = detalhes(ad);
+    var por = function (id, v) { if ($(id)) $(id).value = v == null ? "" : v; };
+    por("vaga-edit-id", ad.id); por("vaga-cargo", d.cargo); por("vaga-quantidade", d.quantidade);
+    por("vaga-atividades", d.atividades); por("vaga-requisitos", d.requisitos);
+    por("vaga-escolaridade", d.escolaridade); por("vaga-experiencia", d.experiencia);
+    por("vaga-salario", d.salarioCombinar ? "" : (d.salarioTexto || (ad.price ? String(ad.price).replace(".", ",") : "")));
+    $("vaga-salario-combinar").checked = d.salarioCombinar;
+    por("vaga-tipo", d.tipo); por("vaga-jornada", d.jornada); por("vaga-horario", d.horario);
+    por("vaga-beneficios", d.beneficios); por("vaga-cidade", d.cidade); por("vaga-bairro", d.bairro);
+    por("vaga-endereco", d.endereco); por("vaga-empresa", d.empresa);
+    por("vaga-responsavel", d.responsavel); por("vaga-whatsapp", d.whatsapp);
+    por("vaga-email", d.email); por("vaga-prazo", d.prazo);
+    $("vaga-autoriza-cidades").checked = !!ad.reachAuthorized;
+    Array.from($("vaga-outras-cidades").options).forEach(function (o) {
+      o.selected = (ad.serviceCities || []).indexOf(o.value) >= 0;
+    });
+    $("vaga-form-titulo").textContent = "Editar vaga";
+    $("vaga-salvar-btn").textContent = "Salvar alterações";
+    window.portalVagaSalarioCombinar();
+  }
+  window.portalAbrirVagaForm = function (id) {
+    if (!eu() && !souAdmin()) {
+      if (typeof showToast === "function") showToast("Faça seu cadastro ou login para publicar a vaga.", "error");
+      if (typeof openParticipantGate === "function") openParticipantGate();
+      return;
+    }
+    var ad = id ? (state.ads || []).find(function (a) { return a.id === id; }) : null;
+    if (id && (!ad || !ehVaga(ad) || !dono(ad))) {
+      if (typeof showToast === "function") showToast("Só quem publicou a vaga pode editar.", "error");
+      return;
+    }
+    if (typeof closeModal === "function") closeModal("participant-dashboard-modal");
+    var tela = $("portal-tela-propria");
+    if ((!tela || tela.classList.contains("hidden")) && typeof portalAbrirTelaPropria === "function")
+      portalAbrirTelaPropria("emprego");
+    preencherCidades();
+    if (ad) preencherForm(ad);
+    else {
+      limparForm();
+      var p = eu();
+      $("vaga-cidade").value = state.selectedCity;
+      if (p) {
+        $("vaga-empresa").value = p.commercialName || ((p.firstName || "") + " " + (p.lastName || "")).trim();
+        $("vaga-responsavel").value = ((p.firstName || "") + " " + (p.lastName || "")).trim();
+        $("vaga-whatsapp").value = p.whatsapp || "";
+        $("vaga-email").value = p.email || "";
+        $("vaga-bairro").value = p.neighborhood || "";
+      }
+      var prazo = new Date(Date.now() + 30 * 864e5);
+      $("vaga-prazo").value = prazo.toISOString().slice(0, 10);
+    }
+    $("vaga-form-box").hidden = false;
+    $("vaga-form-box").scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function () { var c = $("vaga-cargo"); if (c) c.focus(); }, 250);
+  };
+  window.portalFecharVagaForm = function () {
+    if ($("vaga-form-box")) $("vaga-form-box").hidden = true;
+    limparForm();
+  };
+  window.portalIrMinhasVagas = function () {
+    if (!eu() && !souAdmin()) {
+      if (typeof showToast === "function") showToast("Entre na sua conta para ver suas vagas.", "error");
+      if (typeof openParticipantGate === "function") openParticipantGate();
+      return;
+    }
+    var tela = $("portal-tela-propria");
+    if ((!tela || tela.classList.contains("hidden")) && typeof portalAbrirTelaPropria === "function")
+      portalAbrirTelaPropria("emprego");
+    window.portalRenderVagas();
+    setTimeout(function () {
+      var box = $("vaga-minhas-box");
+      if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+  };
+  window.portalSalvarVaga = function (ev) {
+    if (ev) ev.preventDefault();
+    var p = eu();
+    if (!p && !souAdmin()) {
+      if (typeof showToast === "function") showToast("Faça seu cadastro ou login para publicar a vaga.", "error");
+      if (typeof openParticipantGate === "function") openParticipantGate();
+      return false;
+    }
+    var val = function (id) { return (($(id) || {}).value || "").trim(); };
+    var combinar = $("vaga-salario-combinar").checked;
+    var salarioBruto = val("vaga-salario");
+    var salario = combinar ? 0 : (typeof portalJobSalaryNumber === "function"
+      ? portalJobSalaryNumber(salarioBruto) : Number(salarioBruto.replace(/\./g, "").replace(",", ".")) || 0);
+    var d = {
+      cargo: val("vaga-cargo"), quantidade: Math.max(1, Number(val("vaga-quantidade")) || 1),
+      atividades: val("vaga-atividades"), requisitos: val("vaga-requisitos"),
+      escolaridade: val("vaga-escolaridade"), experiencia: val("vaga-experiencia"),
+      salarioTexto: combinar ? "A combinar" : salarioBruto, salarioCombinar: combinar,
+      tipo: val("vaga-tipo"), jornada: val("vaga-jornada"), horario: val("vaga-horario"),
+      beneficios: val("vaga-beneficios"), cidade: val("vaga-cidade"), bairro: val("vaga-bairro"),
+      endereco: val("vaga-endereco"), empresa: val("vaga-empresa"),
+      responsavel: val("vaga-responsavel"), whatsapp: val("vaga-whatsapp"),
+      email: val("vaga-email"), prazo: val("vaga-prazo")
+    };
+    var erro = function (msg, id) {
+      if (typeof showToast === "function") showToast(msg, "error");
+      if ($(id)) $(id).focus();
+      return false;
+    };
+    if (!d.cargo) return erro("Informe o nome do cargo.", "vaga-cargo");
+    if (/procuro emprego|estou procurando|busco emprego|preciso de emprego/.test(norm(d.cargo + " " + d.atividades)))
+      return erro("Aqui é só para quem está contratando. Não é lugar para procurar emprego.", "vaga-cargo");
+    if (!d.atividades) return erro("Conte as atividades da vaga.", "vaga-atividades");
+    if (!d.requisitos) return erro("Informe os requisitos da vaga.", "vaga-requisitos");
+    if (!combinar && !(salario > 0)) return erro("Informe o salário ou marque Salário a combinar.", "vaga-salario");
+    if (!d.tipo) return erro("Escolha o tipo de contratação.", "vaga-tipo");
+    if (!d.cidade) return erro("Escolha a cidade da vaga.", "vaga-cidade");
+    if (!d.bairro) return erro("Informe o bairro da vaga.", "vaga-bairro");
+    if (!d.empresa) return erro("Informe a empresa ou responsável.", "vaga-empresa");
+    if (!d.responsavel) return erro("Informe quem responde pela contratação.", "vaga-responsavel");
+    if (typeof portalValidWhatsApp === "function" && !portalValidWhatsApp(d.whatsapp))
+      return erro("Informe o WhatsApp com DDD, ex.: (38) 99999-9999.", "vaga-whatsapp");
+    if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email))
+      return erro("Confira o e-mail ou deixe vazio.", "vaga-email");
+    if (!d.prazo) return erro("Informe a data limite para currículos.", "vaga-prazo");
+    var outras = Array.from($("vaga-outras-cidades").selectedOptions || [])
+      .map(function (o) { return o.value; }).filter(function (c) { return c !== d.cidade; });
+    var autoriza = $("vaga-autoriza-cidades").checked && outras.length > 0;
+    var editId = val("vaga-edit-id");
+    var ad = editId ? (state.ads || []).find(function (a) { return a.id === editId; }) : null;
+    if (editId && (!ad || !ehVaga(ad) || !dono(ad))) return erro("Só quem publicou a vaga pode editar.", "vaga-cargo");
+    var authorId = ad ? ad.authorId : (p ? p.id : "admin");
+    var duplicada = (state.ads || []).find(function (a) {
+      return a.id !== editId && a.authorId === authorId && ehVaga(a) && !a.concludedStatus && !vencida(a)
+        && norm(a.title) === norm(d.cargo) && cidadeNorm(detalhes(a).cidade) === cidadeNorm(d.cidade);
+    });
+    if (duplicada) return erro("Você já tem essa vaga aberta nessa cidade. Edite a que já existe em Minhas vagas.", "vaga-cargo");
+    var specific = {
+      "Empresa ou pessoa que contrata": d.empresa, "Responsável pela contratação": d.responsavel,
+      "Quantidade de vagas": String(d.quantidade), "Requisitos": d.requisitos,
+      "Escolaridade": d.escolaridade, "Experiência": d.experiencia,
+      "Salário": combinar ? "A combinar" : salarioTexto({ price: salario }, d),
+      "Tipo de contratação": d.tipo, "Jornada": d.jornada, "Horário": d.horario,
+      "Benefícios": d.beneficios, "Cidade": d.cidade, "Bairro": d.bairro,
+      "Endereço ou referência": d.endereco, "Prazo para currículos": d.prazo
+    };
+    Object.keys(specific).forEach(function (k) { if (!specific[k]) delete specific[k]; });
+    var agora = Date.now();
+    if (!ad) {
+      ad = { id: "ad-" + agora, authorId: authorId, views: 0, likes: [], comments: [],
+        status: "aprovado", createdAt: agora, history: [] };
+      state.ads.unshift(ad);
+    }
+    Object.assign(ad, {
+      authorName: d.empresa,
+      authorNeighborhood: d.bairro,
+      authorAvatarUrl: p ? p.avatarUrl || ad.authorAvatarUrl || "" : ad.authorAvatarUrl || "",
+      protectedPhone: d.whatsapp, city: d.cidade, originCity: d.cidade,
+      serviceCities: autoriza ? outras : [], reachAuthorized: autoriza,
+      category: CAT, title: d.cargo, description: d.atividades,
+      priceMode: combinar ? "Salário a combinar" : "Salário", price: salario,
+      condition: "Não aplicável", specificFields: specific,
+      specificInfo: typeof composeSpecificInfo === "function" ? composeSpecificInfo(specific, "") : "",
+      jobDetails: d, duration: "30", videoUrl: "", photos: [],
+      creditsPaid: 0, paymentStatus: "isento", updatedAt: agora
+    });
+    if (!editId) ad.expiresAt = agora + 30 * 864e5;
+    if (!Array.isArray(ad.history)) ad.history = [];
+    ad.history.push({ at: agora, action: editId ? "Vaga editada" : "Vaga publicada", by: d.empresa });
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    if (typeof saveState === "function") saveState();
+    if (!editId && p && typeof awardLegitimateXP === "function" && state.settings.xpRules)
+      awardLegitimateXP(p, state.settings.xpRules.approvedAd, "Publicação aprovada");
+    if (p && typeof syncParticipantRecord === "function") syncParticipantRecord(p);
+    window.portalFecharVagaForm();
+    var filtroCidade = $("vaga-filtro-cidade");
+    if (filtroCidade) { filtroCidade.value = d.cidade; filtroCidade.dataset.tocado = "1"; }
+    window.portalRenderVagas();
+    if (typeof showToast === "function")
+      showToast(editId ? "Vaga atualizada!" : "Vaga publicada em " + d.cidade + " por 30 dias!");
+    var card = $("vaga-card-" + ad.id);
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+    return false;
+  };
+  function minhaVaga(id) {
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad || !ehVaga(ad) || !dono(ad)) {
+      if (typeof showToast === "function") showToast("Só quem publicou a vaga pode fazer isso.", "error");
+      return null;
+    }
+    return ad;
+  }
+  function salvarVaga(ad, msg) {
+    ad.updatedAt = Date.now();
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    if (typeof saveState === "function") saveState();
+    window.portalRenderVagas();
+    if (typeof showToast === "function") showToast(msg);
+  }
+  window.portalRenovarVaga = function (id) {
+    var ad = minhaVaga(id); if (!ad) return;
+    ad.expiresAt = Math.max(Date.now(), Number(ad.expiresAt) || 0) + 30 * 864e5;
+    ad.paused = false;
+    salvarVaga(ad, "Vaga renovada por mais 30 dias, sem pagar.");
+  };
+  window.portalPausarVaga = function (id) {
+    var ad = minhaVaga(id); if (!ad) return;
+    ad.paused = !ad.paused;
+    salvarVaga(ad, ad.paused ? "Vaga pausada." : "Vaga de volta no ar.");
+  };
+  window.portalPreencherVaga = function (id) {
+    var ad = minhaVaga(id); if (!ad) return;
+    ad.concludedStatus = "Vendido";
+    salvarVaga(ad, "Vaga marcada como preenchida.");
+  };
+  window.portalExcluirVaga = function (id) {
+    var ad = minhaVaga(id); if (!ad) return;
+    if (!confirm("Excluir esta vaga?")) return;
+    if (typeof deleteAdFromSupabase === "function") deleteAdFromSupabase(id);
+    state.ads = state.ads.filter(function (a) { return a.id !== id; });
+    if (typeof saveState === "function") saveState();
+    window.portalRenderVagas();
+    if (typeof showToast === "function") showToast("Vaga excluída.");
+  };
+  function ligar() {
+    if (typeof state === "undefined" || !state.settings || !$("vagas-emprego")) return false;
+    if (state.selectedCategory === CAT) state.selectedCategory = "ALL";
+    var prevSelect = window.selectCategoryFilter;
+    if (prevSelect && !prevSelect.__vagas26) {
+      window.selectCategoryFilter = function (cat) {
+        if (cat === CAT) {
+          state.selectedCategory = "ALL";
+          if (typeof portalAbrirTelaPropria === "function") portalAbrirTelaPropria("emprego");
+          window.portalRenderVagas();
+          return;
+        }
+        return prevSelect(cat);
+      };
+      window.selectCategoryFilter.__vagas26 = true;
+    }
+    var prevEdit = window.editMyAd;
+    if (prevEdit && !prevEdit.__vagas26) {
+      window.editMyAd = function (id) {
+        var ad = (state.ads || []).find(function (a) { return a.id === id; });
+        if (ehVaga(ad)) { window.portalAbrirVagaForm(id); return; }
+        return prevEdit(id);
+      };
+      window.editMyAd.__vagas26 = true;
+    }
+    ["deleteMyAd", "renewMyAd", "togglePauseMyAd", "concludeMyAd"].forEach(function (nome) {
+      var prev = window[nome];
+      if (prev && !prev.__vagas26) {
+        window[nome] = function () {
+          var r = prev.apply(this, arguments);
+          window.portalRenderVagasAgendado();
+          return r;
+        };
+        window[nome].__vagas26 = true;
+      }
+    });
+    var prevOpen = window.openPublishModal;
+    if (prevOpen && !prevOpen.__vagas26) {
+      window.openPublishModal = function () {
+        var r = prevOpen.apply(this, arguments);
+        var sel = $("pub-category");
+        if (sel) {
+          Array.from(sel.options).forEach(function (o) { if (o.value === CAT) o.remove(); });
+          if (sel.value === CAT) sel.selectedIndex = 0;
+        }
+        return r;
+      };
+      window.openPublishModal.__vagas26 = true;
+    }
+    window.portalAbrirFormEmprego = function () { window.portalAbrirVagaForm(); };
+    var prevRender = window.renderCategoriesAndAds;
+    if (typeof prevRender === "function" && !prevRender.__vagas26) {
+      window.renderCategoriesAndAds = function () {
+        var r = prevRender.apply(this, arguments);
+        window.portalRenderVagasAgendado();
+        return r;
+      };
+      window.renderCategoriesAndAds.__vagas26 = true;
+    }
+    var prevCidade = window.changeSelectedCity;
+    if (typeof prevCidade === "function" && !prevCidade.__vagas26) {
+      window.changeSelectedCity = function () {
+        var r = prevCidade.apply(this, arguments);
+        var c = $("vaga-filtro-cidade");
+        if (c && !c.dataset.tocado) c.value = state.selectedCity;
+        window.portalRenderVagasAgendado();
+        return r;
+      };
+      window.changeSelectedCity.__vagas26 = true;
+    }
+    var prevTopo = window.updateParticipantTopbarUI;
+    if (typeof prevTopo === "function" && !prevTopo.__vagas26) {
+      window.updateParticipantTopbarUI = function () {
+        var r = prevTopo.apply(this, arguments);
+        window.portalRenderVagasAgendado();
+        return r;
+      };
+      window.updateParticipantTopbarUI.__vagas26 = true;
+    }
+    window.portalRenderVagas();
+    return true;
+  }
+  var tentativas = 0;
+  (function esperar() {
+    if (ligar() || ++tentativas > 60) return;
+    setTimeout(esperar, 250);
+  })();
+})();
+</script>
 </body>
 </html>
