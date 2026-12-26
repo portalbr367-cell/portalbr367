@@ -32577,10 +32577,13 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
                   "Anunciar, evento e prestador com valor certo");
     n = n.replace(/✅\s* pra todo mundo/g, "✅ Sem pagar pra todo mundo");
     n = n.replace(/O que não paga e o que é pago/gi, "O que não paga e o que é pago");
-    n = n.replace(/\bsão\b/gi, "não pagam");
-    n = n.replace(/\bé\b/gi, "não paga");
-    n = n.replace(/\brenovação não paga\b/gi, "renovação não paga");
-    n = n.replace(/\brenovação\b/gi, "renovação sem pagar");
+    /* CLIMA-LEGIVEL-26-12: nunca trocar "é"/"são" soltos
+       (\b do JS e ASCII: o "é" de "Céu" casava e virava
+       "Cnão pagau limpo"). So com "grátis" do lado. */
+    n = n.replace(/\bsão\s+gr[áa]tis\b/gi, "não pagam");
+    n = n.replace(/(^|\s)é\s+gr[áa]tis\b/gi, "$1não paga");
+    n = n.replace(/\brenovação(?!\s+(?:sem pagar|não paga))\b/gi,
+                  "renovação sem pagar");
     n = n.replace(/\bgrátis por\b/gi, "por");
     n = n.replace(/\bgrátis\b/gi, "");
     n = n.replace(/\bgratis\b/gi, "");
@@ -32624,6 +32627,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
           var p = node.parentElement;
           if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)) return NodeFilter.FILTER_REJECT;
           if (p.closest && p.closest("#contribuir-portal")) return NodeFilter.FILTER_REJECT;
+          if (p.closest && p.closest("#portal-weather, #portal-clock, #portal-city-hero-name")) return NodeFilter.FILTER_REJECT; /* CLIMA-LEGIVEL-26-12 */
           return NodeFilter.FILTER_ACCEPT;
         }
       });
@@ -33774,6 +33778,39 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     }
     requestAnimationFrame(passo);
   } catch (e) {}
+})();
+</script>
+
+<style id="portal-clima-legivel-26-12">
+  /* CLIMA-LEGIVEL-26-12: "Céu limpo" legível, sem eco/sombra */
+  html body header.portal-main-header.portal-main-header.portal-main-header .portal-header-text #portal-weather {
+    display: inline-flex !important; align-items: center !important;
+    gap: .35rem !important; white-space: nowrap !important;
+    max-width: 100% !important; overflow: visible !important;
+    background: #172B45 !important; background-color: #172B45 !important;
+    background-image: none !important; color: #FFF7EA !important;
+    border: 1px solid #C5A45B !important; border-radius: 999px !important;
+    padding: .34rem .8rem !important; box-shadow: none !important;
+    text-shadow: none !important; filter: none !important;
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    letter-spacing: normal !important; font-weight: 700 !important;
+    font-size: .92rem !important; line-height: 1.25 !important;
+    position: relative !important; z-index: 2 !important;
+  }
+</style>
+<script id="portal-clima-legivel-26-12-js">
+/* Desfaz texto já embaralhado no aparelho, se houver. */
+(function () {
+  var el = document.getElementById("portal-weather");
+  if (!el) return;
+  function arruma() {
+    var t = el.textContent || "";
+    var n = t.replace(/Cnão pagau/g, "Céu")
+             .replace(/cnão pagau/g, "céu");
+    if (n !== t) el.textContent = n;
+  }
+  arruma();
+  [400, 1200, 2800].forEach(function (ms) { setTimeout(arruma, ms); });
 })();
 </script>
 </body>
