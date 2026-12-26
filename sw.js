@@ -1,48 +1,52 @@
-/* Portal BR-367 - service worker 16 minimo (25/12 velocidade) (19/12, logo na notificacao)
-   Quem abre ja cai na versao nova: instala e ativa na hora,
-   apaga todos os caches velhos e avisa a pagina pra recarregar
-   UMA vez. Navegacao busca a pagina nova direto da rede com
-   fura-cache; a copia salva so entra se a rede demorar ou
-   falhar (offline abre a ultima copia). Login, dados e
-   pagamento: sempre rede, nunca cache. Conta e cidade ficam
-   no aparelho (localStorage nao e tocado aqui). */
-const CACHE = "portal-br367-16";
-const CORE = ["/logo-portal.webp", "/fundo-vale-leve.jpg",
-  "/apple-touch-icon.png", "/icon-192.png", "/badge-96.png",
-  "/favicon-32.png", "/manifest.webmanifest"];
+/* Portal BR-367 - restaura a versao de ontem (6933d0d, 25/12).
+   Base: service worker v11 daquela versao. O nome do cache volta
+   para portal-br367-v10 porque e esse o CACHE_ATUAL que o
+   index.html exato do 6933d0d preserva na limpeza da pagina.
+   Ao ativar, apaga TODOS os caches do aparelho (minimo, leve,
+   velocidade, rollback e qualquer copia velha), assume as abas,
+   avisa pra recarregar UMA vez e guarda de novo so o essencial
+   da versao restaurada. Conta e cidade salvas no aparelho
+   (localStorage) nao sao tocadas. Login, dados e pagamento:
+   sempre rede, nunca cache. */
+const CACHE = "portal-br367-v10";
+const CORE = ["/", "/logo-portal.webp", "/logo-portal.jpg",
+  "/og-image.jpg", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png",
+  "/icon-maskable-512.png", "/badge-96.png", "/favicon-32.png", "/manifest.webmanifest", "/bolo-fuba.jpg",
+  "/receita-mandioca.jpg", "/receita-angu.jpg", "/receita-feijao-tropeiro.jpg",
+  "/receita-canjiquinha.jpg", "/receita-biscoito.jpg", "/receita-frango-quiabo.jpg"];
 
-self.addEventListener("install", (event) => {
+self.addEventListener("install", () => {
   /* ativa na hora, sem esperar aba fechar nem precache terminar */
   self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE)
-      .then((c) => Promise.all(CORE.map((u) =>
-        c.add(new Request(u, { cache: "reload" })).catch(() => {}))))
-      .catch(() => {})
-  );
 });
 
 self.addEventListener("message", (event) => {
   if (!event.data) return;
   if (event.data.type === "PORTAL_SKIP_WAITING") self.skipWaiting();
   if (event.data.type === "PORTAL_LIMPAR_CACHE") {
-    event.waitUntil(
-      caches.keys()
-        .then((keys) => Promise.all(keys.filter((k) => k !== CACHE)
-          .map((k) => caches.delete(k))))
-        .then(() => avisarNovaVersao())
-        .catch(() => {})
-    );
+    event.waitUntil(limparTudo().then(() => avisarNovaVersao()).catch(() => {}));
   }
 });
 
+async function limparTudo() {
+  const keys = await caches.keys();
+  await Promise.all(keys.map((k) => caches.delete(k)));
+}
+
+async function guardarEssencial() {
+  const c = await caches.open(CACHE);
+  const base = (self.registration && self.registration.scope) ||
+    (self.location && self.location.href) || "/";
+  await Promise.all(CORE.map((u) =>
+    c.add(new Request(new URL(u, base).href, { cache: "reload" })).catch(() => {})));
+}
+
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE)
-        .map((k) => caches.delete(k))))
+    limparTudo()
       .then(() => self.clients.claim())
       .then(() => avisarNovaVersao())
+      .then(() => guardarEssencial())
       .catch(() => {})
   );
 });
@@ -72,7 +76,7 @@ function neverCache(url) {
 
 async function avisarNovaVersao() {
   const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-  clients.forEach((c) => c.postMessage({ type: "PORTAL_NOVA_VERSAO", versao: 16 }));
+  clients.forEach((c) => c.postMessage({ type: "PORTAL_NOVA_VERSAO", versao: 17 }));
 }
 
 self.addEventListener("fetch", (event) => {
@@ -82,12 +86,11 @@ self.addEventListener("fetch", (event) => {
   if (neverCache(url)) return;
 
   if (req.mode === "navigate") {
-    /* CORRECAO-CARREGAMENTO-25-12: copia salva abre na hora e
-       atualiza atras; sem copia, rede com prazo de 8s. Nunca
-       ficar parado no meio esperando rede lenta. */
+    /* Igual a versao de ontem: pagina direto da rede, sempre,
+       com fura-cache; a copia salva so entra se a rede falhar. */
     const sep = url.search ? "&" : "?";
     const fresco = url.origin + url.pathname + url.search +
-      sep + "portal-v13=" + Date.now();
+      sep + "portal-restaura-6933=" + Date.now();
     const network = fetch(fresco, { cache: "no-store", credentials: "same-origin" })
       .then(async (res) => {
         if (res && res.ok &&
@@ -97,30 +100,23 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       });
+    event.respondWith(network.catch(() =>
+      caches.match("/").then((hit) => hit || caches.match("/index.html"))
+        .then((hit) => hit || fallbackPage())));
     event.waitUntil(network.catch(() => {}));
-    event.respondWith((async () => {
-      const hit = await caches.match("/").catch(() => null);
-      const prazo = hit ? 2500 : 8000;
-      const timeout = new Promise((resolve) =>
-        setTimeout(() => resolve(null), prazo));
-      const res = await Promise.race([network.catch(() => null), timeout]);
-      return res || hit || fallbackPage();
-    })());
     return;
   }
 
   const cacheableDest = ["style", "script", "font", "image", ""].includes(req.destination);
   if (!cacheableDest) return;
-  /* VELOCIDADE-25-12: foto/fonte/estilo sai do cache na hora e
-     atualiza atras; navegacao continua rede primeiro (site novo). */
-  event.respondWith(caches.match(req).then((hit) => {
-    if (hit) return hit;
-    return fetch(req, { cache: "no-cache" }).then((res) => {
-      if (res && (res.ok || res.type === "opaque")) {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
-      }
-      return res;
-    }).catch(() => new Response("", { status: 504 }));
-  }));
+  const network = fetch(req, { cache: "no-cache" }).then((res) => {
+    if (res && (res.ok || res.type === "opaque")) {
+      const copy = res.clone();
+      caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+    }
+    return res;
+  });
+  event.respondWith(network.catch(() =>
+    caches.match(req).then((hit) => hit || new Response("", { status: 504 }))));
+  event.waitUntil(network.catch(() => {}));
 });
