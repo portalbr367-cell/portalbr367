@@ -1,4 +1,4 @@
-/* Portal BR-367 - service worker v12 (25/12 velocidade) (19/12, logo na notificacao)
+/* Portal BR-367 - service worker v13 (25/12 velocidade) (19/12, logo na notificacao)
    Quem abre ja cai na versao nova: instala e ativa na hora,
    apaga todos os caches velhos e avisa a pagina pra recarregar
    UMA vez. Navegacao busca a pagina nova direto da rede com
@@ -6,8 +6,8 @@
    falhar (offline abre a ultima copia). Login, dados e
    pagamento: sempre rede, nunca cache. Conta e cidade ficam
    no aparelho (localStorage nao e tocado aqui). */
-const CACHE = "portal-br367-v12";
-const CORE = ["/", "/logo-portal.webp", "/fundo-vale-leve.jpg",
+const CACHE = "portal-br367-v13";
+const CORE = ["/logo-portal.webp", "/fundo-vale-leve.jpg",
   "/apple-touch-icon.png", "/icon-192.png", "/badge-96.png",
   "/favicon-32.png", "/manifest.webmanifest"];
 
@@ -72,7 +72,7 @@ function neverCache(url) {
 
 async function avisarNovaVersao() {
   const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-  clients.forEach((c) => c.postMessage({ type: "PORTAL_NOVA_VERSAO", versao: 12 }));
+  clients.forEach((c) => c.postMessage({ type: "PORTAL_NOVA_VERSAO", versao: 13 }));
 }
 
 self.addEventListener("fetch", (event) => {
@@ -82,13 +82,12 @@ self.addEventListener("fetch", (event) => {
   if (neverCache(url)) return;
 
   if (req.mode === "navigate") {
-    /* ATUALIZA-NOVO-19-12: pagina nova direto da rede, sempre.
-       Fura-cache a cada abertura (mantem caminho e ?evento=...);
-       a copia salva so entra se a rede FALHAR (offline), nunca
-       porque demorou -- era isso que trazia o trem antigo. */
+    /* CORRECAO-CARREGAMENTO-25-12: copia salva abre na hora e
+       atualiza atras; sem copia, rede com prazo de 8s. Nunca
+       ficar parado no meio esperando rede lenta. */
     const sep = url.search ? "&" : "?";
     const fresco = url.origin + url.pathname + url.search +
-      sep + "portal-v10=" + Date.now();
+      sep + "portal-v13=" + Date.now();
     const network = fetch(fresco, { cache: "no-store", credentials: "same-origin" })
       .then(async (res) => {
         if (res && res.ok &&
@@ -98,10 +97,15 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       });
-    event.respondWith(network.catch(() =>
-      caches.match("/").then((hit) => hit || caches.match("/index.html"))
-        .then((hit) => hit || fallbackPage())));
     event.waitUntil(network.catch(() => {}));
+    event.respondWith((async () => {
+      const hit = await caches.match("/").catch(() => null);
+      const prazo = hit ? 2500 : 8000;
+      const timeout = new Promise((resolve) =>
+        setTimeout(() => resolve(null), prazo));
+      const res = await Promise.race([network.catch(() => null), timeout]);
+      return res || hit || fallbackPage();
+    })());
     return;
   }
 
@@ -109,14 +113,14 @@ self.addEventListener("fetch", (event) => {
   if (!cacheableDest) return;
   /* VELOCIDADE-25-12: foto/fonte/estilo sai do cache na hora e
      atualiza atras; navegacao continua rede primeiro (site novo). */
-  const network = fetch(req, { cache: "no-cache" }).then((res) => {
-    if (res && (res.ok || res.type === "opaque")) {
-      const copy = res.clone();
-      caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
-    }
-    return res;
-  });
-  event.respondWith(caches.match(req).then((hit) =>
-    hit || network.catch(() => new Response("", { status: 504 }))));
-  event.waitUntil(network.catch(() => {}));
+  event.respondWith(caches.match(req).then((hit) => {
+    if (hit) return hit;
+    return fetch(req, { cache: "no-cache" }).then((res) => {
+      if (res && (res.ok || res.type === "opaque")) {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+      }
+      return res;
+    }).catch(() => new Response("", { status: 504 }));
+  }));
 });
