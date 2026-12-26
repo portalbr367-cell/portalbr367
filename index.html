@@ -33947,5 +33947,169 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   [400, 1200, 2800].forEach(function (ms) { setTimeout(arruma, ms); });
 })();
 </script>
+
+<script id="portal-story-so-cidade-26-12">
+/* STORY-SO-CIDADE-26-12: story aparece só na cidade dele
+   (ou nas cidades autorizadas gravadas no próprio story).
+   Não aparece em outra cidade, perfil ou empresa fora da cidade. */
+(function () {
+  function chaveCidade(v) {
+    return String(v || "")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().replace(/\s*-\s*mg\s*$/, "")
+      .replace(/\s+/g, " ").trim();
+  }
+  function listaCidades(v) {
+    if (Array.isArray(v)) return v;
+    if (typeof v === "string" && v.trim()) return v.split(/[,;|]/);
+    return [];
+  }
+  function cidadesDoStory(st) {
+    if (!st) return [];
+    var autorizadas = []
+      .concat(listaCidades(st.authorizedCities))
+      .concat(listaCidades(st.allowedCities))
+      .concat(listaCidades(st.targetCities))
+      .concat(listaCidades(st.servedCities))
+      .concat(listaCidades(st.cidadesAutorizadas))
+      .concat(listaCidades(st.cidades));
+    autorizadas = autorizadas.map(chaveCidade).filter(Boolean);
+    if (autorizadas.length) return autorizadas;
+    var cidade = chaveCidade(st.city || st.originCity || "");
+    return cidade ? [cidade] : [];
+  }
+  function storyNaCidade(st, cidade) {
+    var alvo = chaveCidade(cidade || (typeof state !== "undefined" && state.selectedCity));
+    if (!alvo) return false;
+    return cidadesDoStory(st).indexOf(alvo) >= 0;
+  }
+  function storyAtivo(st) {
+    var expMs = 24 * 3600 * 1e3;
+    return !!st && st.status === "aprovado"
+      && !(window.portalContaDesativada && window.portalContaDesativada(st.authorId))
+      && Date.now() - Number(st.createdAt || 0) < expMs
+      && storyNaCidade(st);
+  }
+  window.portalStoryNaCidade = storyNaCidade;
+
+  /* Barra e visualizador: lista refeita do zero, sem injeção de perfil. */
+  try {
+    getActiveCityStories = function () {
+      return (state.stories || []).filter(storyAtivo);
+    };
+  } catch (e) {}
+
+  /* Perfil público: tocar no story de outra cidade não abre. */
+  window.portalOpenProfileStory = function (id) {
+    var list = getActiveCityStories();
+    var idx = list.findIndex(function (s) { return s.id === id; });
+    if (idx < 0) {
+      if (window.showToast) showToast("Esse story é de outra cidade.");
+      return;
+    }
+    if (typeof closeModal === "function") closeModal("public-profile-modal");
+    openStoryViewer(idx);
+  };
+
+  /* Empresa: botão Ver stories só abre story da cidade escolhida. */
+  window.portalOpenAuthorStories = function (pid) {
+    var list = getActiveCityStories();
+    var idx = list.findIndex(function (s) { return s.authorId === pid; });
+    if (idx < 0) {
+      if (window.showToast) showToast("Nenhum story nesta cidade agora.");
+      return;
+    }
+    openStoryViewer(idx);
+  };
+
+  /* Perfil público: seção de stories refeita só com a cidade escolhida,
+     no mesmo lugar e com as mesmas classes. */
+  var prevProfile = window.openPublicProfileModal;
+  if (prevProfile && !prevProfile.__storySoCidade) {
+    var wrappedProfile = function (pid) {
+      var r = prevProfile(pid);
+      try {
+        var p = (state.participants || []).find(function (u) { return u.id === pid; });
+        var sec = document.getElementById("portal-profile-stories");
+        if (!p || !sec) return r;
+        var stories = (state.stories || []).filter(function (st) {
+          return storyAtivo(st)
+            && (st.authorId === p.id || (p.username && st.authorUsername === p.username));
+        }).sort(function (a, b) { return Number(a.createdAt || 0) - Number(b.createdAt || 0); });
+        if (!stories.length) { sec.remove(); return r; }
+        var recente = stories[stories.length - 1];
+        sec.innerHTML = "<strong>Stories no ar (" + stories.length + ")</strong>"
+          + '<div class="flex flex-wrap gap-3 pt-1">'
+          + '<button type="button" onclick="portalOpenProfileStory(\'' + stories[0].id + '\')" class="flex flex-col items-center gap-1 w-20 text-center">'
+          + '<span class="w-16 h-16 rounded-full story-ring block"><span class="w-full h-full rounded-full bg-white p-0.5 overflow-hidden block">'
+          + window.portalAuthorAvatarHTML(recente, "w-full h-full text-lg")
+          + '</span></span>'
+          + '<span class="text-[10px] font-bold break-words leading-tight">'
+          + escapeHTML(recente.authorName || "") + '</span>'
+          + '</button></div>';
+      } catch (e) {}
+      return r;
+    };
+    wrappedProfile.__storySoCidade = true;
+    window.openPublicProfileModal = wrappedProfile;
+  }
+
+  /* Perfil da empresa: sem story na cidade, some o botão Ver stories. */
+  var prevCompany = window.portalOpenCompanyProfile;
+  if (prevCompany && !prevCompany.__storySoCidade) {
+    var wrappedCompany = function (id, keepView) {
+      var r = prevCompany(id, keepView);
+      try {
+        var body = document.getElementById("company-profile-body");
+        if (!body) return r;
+        body.querySelectorAll("button[onclick*='portalOpenAuthorStories']").forEach(function (btn) {
+          var m = String(btn.getAttribute("onclick") || "").match(/portalOpenAuthorStories\('([^']+)'\)/);
+          var pid = m && m[1];
+          var tem = pid && getActiveCityStories().some(function (s) { return s.authorId === pid; });
+          if (!tem) btn.remove();
+        });
+      } catch (e) {}
+      return r;
+    };
+    wrappedCompany.__storySoCidade = true;
+    window.portalOpenCompanyProfile = wrappedCompany;
+  }
+
+  /* Ao publicar, o campo Cidade nasce na cidade escolhida no topo. */
+  var prevCreate = window.openCreateStoryModal;
+  if (prevCreate && !prevCreate.__storySoCidade) {
+    var wrappedCreate = function () {
+      var r = prevCreate();
+      try {
+        var sel = document.getElementById("story-city");
+        if (sel && state.selectedCity) sel.value = state.selectedCity;
+        var busca = document.querySelector("input[data-portal-city-for='story-city']");
+        if (busca && state.selectedCity) busca.value = state.selectedCity;
+      } catch (e) {}
+      return r;
+    };
+    wrappedCreate.__storySoCidade = true;
+    window.openCreateStoryModal = wrappedCreate;
+  }
+
+  /* Trocar de cidade fecha story aberto e redesenha a barra na hora. */
+  var prevChange = window.changeSelectedCity;
+  if (prevChange && !prevChange.__storySoCidade) {
+    var wrappedChange = function (cityName) {
+      var r = prevChange(cityName);
+      try {
+        var modal = document.getElementById("story-viewer-modal");
+        if (modal && !modal.classList.contains("hidden") && window.closeStoryViewer) closeStoryViewer();
+      } catch (e) {}
+      try { renderStoriesBar(); } catch (e) {}
+      return r;
+    };
+    wrappedChange.__storySoCidade = true;
+    window.changeSelectedCity = wrappedChange;
+  }
+
+  try { renderStoriesBar(); } catch (e) {}
+})();
+</script>
 </body>
 </html>
