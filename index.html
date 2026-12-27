@@ -40354,5 +40354,430 @@ html body main #versiculo-topo .dia-vale-recusar{
   }, 30000);
 })();
 </script>
+<style id="portal-inicial-reorganizada-26-12-css">
+/* INICIAL-REORGANIZADA-26-12: pagina inicial limpa e premium.
+   So atalhos duplicados fora; nenhuma funcao apagada.
+   Grupos definidos, fechados ate tocar (pagina menos comprida),
+   Novidades do Portal reservado. Cores oficiais. */
+#atalhos-acima-comprar, #grupo-cidade-quadro, #reorg-menu-areas {
+  display: none !important;
+}
+html body main > section:not(#versiculo-topo):not(#hero-portal):not(#stories-bar):not(#reorg-urgentes) {
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+}
+html body main #novidades-portal { order: 115; }
+.home-grupo-cabecalho {
+  background: linear-gradient(135deg, #172B45, #22385a);
+  color: #F5EFE6 !important;
+  border: 1px solid rgba(197,164,91,.55) !important;
+  border-left: 5px solid #C5A45B !important;
+  border-radius: 18px;
+  padding: 12px 14px !important;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(23,43,69,.18);
+  -webkit-tap-highlight-color: transparent;
+}
+.home-grupo-cabecalho * { color: #F5EFE6 !important; }
+.home-grupo-cabecalho:focus-visible {
+  outline: 3px solid #C5A45B; outline-offset: 2px;
+}
+.home-grupo-dica {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 6px; font-size: 11px; font-weight: 800;
+  color: #C5A45B !important; letter-spacing: .02em;
+}
+.home-grupo-seta { transition: transform .2s ease; display: inline-block; }
+.home-grupo-aberto .home-grupo-seta { transform: rotate(180deg); }
+.home-grupo-fechado { display: none !important; }
+#novidades-portal .novidades-caixa {
+  background: #F5EFE6; border: 1px solid rgba(197,164,91,.6);
+  border-radius: 22px; padding: 16px;
+  box-shadow: 0 8px 24px rgba(23,43,69,.12);
+}
+#novidades-portal h2 {
+  color: #172B45; font-size: 20px; font-weight: 900; margin: 0;
+}
+#novidades-portal .novidades-sub {
+  color: #526B50; font-size: 12.5px; font-weight: 700; margin: 4px 0 12px;
+}
+#novidades-portal .novidades-grade {
+  display: grid; grid-template-columns: 1fr; gap: 10px;
+}
+@media (min-width: 640px) {
+  #novidades-portal .novidades-grade { grid-template-columns: repeat(3, 1fr); }
+}
+#novidades-portal .novidade-cartao {
+  background: #fff; border: 1px solid rgba(23,43,69,.12);
+  border-top: 4px solid #526B50; border-radius: 16px; padding: 14px;
+  min-height: 104px; box-sizing: border-box;
+}
+#novidades-portal .novidade-cartao h3 {
+  color: #172B45; font-size: 15px; font-weight: 900; margin: 0 0 6px;
+}
+#novidades-portal .novidade-cartao p {
+  color: #3c4654; font-size: 13px; line-height: 1.45; margin: 0;
+}
+#novidades-portal .novidade-reservado {
+  border: 1.5px dashed rgba(197,164,91,.85); border-top: 1.5px dashed rgba(197,164,91,.85);
+  background: rgba(197,164,91,.08); text-align: center;
+  display: flex; flex-direction: column; justify-content: center;
+}
+#novidades-portal .novidade-reservado h3 { color: #8a6d2f; }
+#novidades-portal .novidade-acoes { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+#novidades-portal .novidade-abrir, #novidades-portal .novidade-apagar,
+#novidades-portal .novidades-publicar {
+  min-height: 40px; border-radius: 999px; padding: 8px 14px;
+  font-size: 12px; font-weight: 900; cursor: pointer; border: 0;
+  text-decoration: none; display: inline-flex; align-items: center;
+}
+#novidades-portal .novidade-abrir { background: #C2593F; color: #fff; }
+#novidades-portal .novidade-apagar { background: #172B45; color: #F5EFE6; }
+#novidades-portal .novidades-publicar { background: #526B50; color: #fff; }
+#novidades-portal .novidades-form {
+  margin-top: 14px; display: grid; gap: 8px;
+  border-top: 1px solid rgba(23,43,69,.14); padding-top: 12px;
+}
+#novidades-portal .novidades-form label {
+  font-size: 12px; font-weight: 900; color: #172B45;
+}
+#novidades-portal .novidades-form input,
+#novidades-portal .novidades-form textarea {
+  width: 100%; box-sizing: border-box; border: 1px solid rgba(23,43,69,.25);
+  border-radius: 12px; padding: 10px 12px; font-size: 14px; background: #fff;
+  color: #172B45;
+}
+html.portal-dark #novidades-portal .novidades-caixa,
+html[data-theme="dark"] #novidades-portal .novidades-caixa {
+  background: #172B45; border-color: rgba(197,164,91,.6);
+}
+html.portal-dark #novidades-portal h2,
+html[data-theme="dark"] #novidades-portal h2,
+html.portal-dark #novidades-portal .novidades-form label,
+html[data-theme="dark"] #novidades-portal .novidades-form label { color: #F5EFE6; }
+html.portal-dark #novidades-portal .novidades-sub,
+html[data-theme="dark"] #novidades-portal .novidades-sub { color: #C5A45B; }
+@media (prefers-reduced-motion: reduce) {
+  .home-grupo-seta { transition: none; }
+}
+</style>
+<script id="portal-inicial-reorganizada-26-12">
+(function () {
+  if (window.__portalInicialReorganizada) return;
+  window.__portalInicialReorganizada = true;
+
+  /* INICIAL-REORGANIZADA-26-12: pagina inicial organizada.
+     - Fora so atalhos duplicados: cartoes Aluguel/Servicos/Vagas
+       acima de Comprar e o cartao do Quadro dentro de Cidade
+       (as secoes de verdade continuam, com dados e funcoes).
+     - Grupos definidos e fechados ate tocar: pagina menos
+       comprida, cada funcionalidade no seu grupo.
+     - NOVIDADES DO PORTAL: espacos reservados profissionais,
+       sem inventar servico; administracao adiciona quando
+       estiver pronto. Cadastro/login/dados intocados. */
+
+  var CHAVE = "PORTAL_BR367_NOVIDADES_INICIAL";
+  var novidades = carregar();
+  var ultimoAdmin = null;
+
+  var GRUPOS = {
+    "grupo-comprar": "Comprar e vender",
+    "grupo-servicos": "Empresas e serviços",
+    "grupo-comer": "Onde comer",
+    "grupo-cidade": "Cidade e avisos",
+    "grupo-festas": "Eventos e festas",
+    "grupo-conheca": "Conheça sua cidade",
+    "grupo-conta": "Minha conta, ajuda e institucional"
+  };
+  var MAPA = {
+    "vagas-emprego": "Vagas de emprego",
+    "guia-turismo": "Empresas e serviços",
+    "mobilidade-socorro": "Empresas e serviços",
+    "alugar-imovel": "Casas e imóveis para alugar",
+    "artesanato-vale": "Artesanato do Vale",
+    "categorias-classificados": "Classificados",
+    "vitrine-vale-entrada": "Vitrine do Vale",
+    "agenda-eventos": "Eventos e festas",
+    "quadro-avisos": "Quadro de Avisos",
+    "conheca-cidade": "Conheça sua cidade",
+    "conheca-turmalina": "Conheça sua cidade",
+    "pausa-cafe-entrada": "Pausa para o Café",
+    "receita-versiculo": "Receita do dia",
+    "lista-compras-abaixo-receita": "Lista de compras"
+  };
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function $(id) { return document.getElementById(id); }
+  function carregar() {
+    try {
+      var v = JSON.parse(localStorage.getItem(CHAVE) || "[]");
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+  function salvar() {
+    try { localStorage.setItem(CHAVE, JSON.stringify(novidades)); } catch (e) {}
+  }
+  function ehAdmin() {
+    try {
+      if (typeof state === "undefined") return false;
+      if (state.isAdmin) return true;
+      var p = state.currentParticipant;
+      if (!p) return false;
+      if (window.portalIsCeo && window.portalIsCeo(p)) return true;
+      return !!(p.isCEO || p.role === "ceo" || p.role === "admin"
+        || p.role === "equipe" || p.role === "ceo_equipe");
+    } catch (e) { return false; }
+  }
+  function sincronizar(item) {
+    try {
+      if (typeof supabaseAds === "function")
+        supabaseAds("POST", { id: item.id,
+          data: Object.assign({ _type: "portal_novidade_inicial" }, item) });
+    } catch (e) {}
+  }
+  window.applyPortalNovidadesInicial = function (all) {
+    var mudou = false;
+    (all || []).filter(function (a) {
+      return a && a._type === "portal_novidade_inicial" && a.id;
+    }).forEach(function (a) {
+      if (window.portalDeletedIds && window.portalDeletedIds.has(a.id)) return;
+      var existe = null;
+      novidades.forEach(function (x) { if (x.id === a.id) existe = x; });
+      var novo = { id: a.id, titulo: a.titulo, texto: a.texto,
+        link: a.link, status: a.status,
+        createdAt: a.createdAt, updatedAt: a.updatedAt };
+      if (!existe) { novidades.push(novo); mudou = true; }
+      else if (Number(a.updatedAt || a.createdAt || 0)
+          >= Number(existe.updatedAt || existe.createdAt || 0)) {
+        Object.assign(existe, novo); mudou = true;
+      }
+    });
+    if (mudou) { salvar(); renderNovidades(); }
+  };
+
+  /* ---------- Duplicados fora (so atalhos) ---------- */
+  function tirarDuplicados() {
+    ["atalhos-acima-comprar", "grupo-cidade-quadro", "reorg-menu-areas"]
+      .forEach(function (id) {
+        var e = $(id);
+        if (e && e.parentNode) e.parentNode.removeChild(e);
+      });
+  }
+
+  /* ---------- Grupos definidos, fechados ate tocar ---------- */
+  function itensDoGrupo(id) { return $(id + "-itens"); }
+  function abrirGrupo(id, abrir) {
+    var sec = $(id), itens = itensDoGrupo(id);
+    if (!sec || !itens) return;
+    var cab = sec.querySelector(".home-grupo-cabecalho");
+    itens.classList.toggle("home-grupo-fechado", !abrir);
+    sec.classList.toggle("home-grupo-aberto", !!abrir);
+    if (cab) {
+      cab.setAttribute("aria-expanded", abrir ? "true" : "false");
+      var dica = cab.querySelector(".home-grupo-dica-texto");
+      if (dica) dica.textContent = abrir
+        ? "Toque para fechar" : "Toque para abrir";
+    }
+  }
+  window.portalAbrirGrupoInicial = function (id) { abrirGrupo(id, true); };
+  function abrirGrupoDoAlvo(alvo) {
+    if (!alvo) return;
+    var sec = alvo.closest ? alvo.closest("section[id^='grupo-']") : null;
+    if (sec) abrirGrupo(sec.id, true);
+    else if (GRUPOS[alvo.id]) abrirGrupo(alvo.id, true);
+  }
+  function prepararGrupos() {
+    Object.keys(GRUPOS).forEach(function (id) {
+      var sec = $(id), itens = itensDoGrupo(id);
+      if (!sec || !itens) return;
+      sec.setAttribute("data-grupo", GRUPOS[id]);
+      var cab = sec.querySelector(":scope > div");
+      if (!cab || cab.classList.contains("home-grupo-cabecalho")) return;
+      cab.classList.add("home-grupo-cabecalho");
+      cab.setAttribute("role", "button");
+      cab.setAttribute("tabindex", "0");
+      cab.setAttribute("aria-expanded", "false");
+      cab.setAttribute("aria-label", GRUPOS[id] + " — toque para abrir");
+      var dica = document.createElement("span");
+      dica.className = "home-grupo-dica";
+      dica.innerHTML = '<span class="home-grupo-dica-texto">Toque para abrir</span>'
+        + ' <span class="home-grupo-seta" aria-hidden="true">▾</span>';
+      cab.appendChild(dica);
+      itens.classList.add("home-grupo-fechado");
+      function alternar(ev) {
+        if (ev.target.closest("a,button,input,select,textarea")) return;
+        abrirGrupo(id, itens.classList.contains("home-grupo-fechado"));
+      }
+      cab.addEventListener("click", alternar);
+      cab.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault(); alternar(ev);
+        }
+      });
+    });
+    Object.keys(MAPA).forEach(function (id) {
+      var e = $(id);
+      if (e) e.setAttribute("data-grupo", MAPA[id]);
+    });
+  }
+
+  /* Cliques que levam pra dentro de um grupo abrem o grupo antes. */
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var ancora = t.closest('a[href^="#"]');
+    if (ancora) {
+      var destino = $(ancora.getAttribute("href").slice(1));
+      if (destino) abrirGrupoDoAlvo(destino);
+      return;
+    }
+    if (t.closest("[data-quick]")) {
+      abrirGrupo("grupo-servicos", true);
+      abrirGrupo("grupo-comprar", true);
+      abrirGrupo("grupo-comer", true);
+      return;
+    }
+    if (t.closest("#reorg-urgentes")) {
+      abrirGrupo("grupo-servicos", true);
+      return;
+    }
+    var botao = t.closest("button");
+    if (botao && /portalAbrirTelaPropria|portalQuickSearch/.test(
+        botao.getAttribute("onclick") || "")) {
+      Object.keys(GRUPOS).forEach(function (id) { abrirGrupo(id, true); });
+      return;
+    }
+    if (t.closest("#hero-portal") && botao) {
+      Object.keys(GRUPOS).forEach(function (id) { abrirGrupo(id, true); });
+    }
+  }, true);
+  window.addEventListener("hashchange", function () {
+    if (location.hash.length > 1)
+      abrirGrupoDoAlvo($(location.hash.slice(1)));
+  });
+
+  /* ---------- Novidades do Portal (reservado) ---------- */
+  function garantirNovidades() {
+    if ($("novidades-portal")) return;
+    var main = document.querySelector("main");
+    if (!main) return;
+    var sec = document.createElement("section");
+    sec.id = "novidades-portal";
+    sec.className = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8";
+    sec.setAttribute("data-grupo", "Novidades do Portal");
+    sec.setAttribute("aria-label", "Novidades do Portal");
+    sec.innerHTML = '<div class="novidades-caixa">'
+      + "<h2>✨ Novidades do Portal</h2>"
+      + '<p class="novidades-sub">Espaço guardado para o que ainda vai chegar. '
+      + "Quando estiver pronto, aparece aqui.</p>"
+      + '<div class="novidades-grade" id="novidades-grade"></div>'
+      + '<div id="novidades-admin"></div></div>';
+    main.appendChild(sec);
+    renderNovidades();
+  }
+  function linkSeguro(link) {
+    link = String(link || "").trim();
+    if (/^#[A-Za-z0-9_-]+$/.test(link)) return link;
+    if (/^https:\/\//i.test(link)) return link;
+    return "";
+  }
+  function renderNovidades() {
+    var grade = $("novidades-grade");
+    if (!grade) return;
+    var admin = ehAdmin();
+    var ativas = novidades.filter(function (n) {
+      return n && n.status !== "apagado" && n.titulo;
+    }).sort(function (a, b) {
+      return Number(b.createdAt || 0) - Number(a.createdAt || 0);
+    });
+    var html = ativas.map(function (n) {
+      var link = linkSeguro(n.link);
+      return '<article class="novidade-cartao"><h3>' + esc(n.titulo) + "</h3>"
+        + "<p>" + esc(n.texto || "") + "</p>"
+        + '<div class="novidade-acoes">'
+        + (link ? '<a class="novidade-abrir" href="' + esc(link) + '">Abrir</a>' : "")
+        + (admin ? '<button type="button" class="novidade-apagar" '
+            + 'data-novidade-apagar="' + esc(n.id) + '">Apagar</button>' : "")
+        + "</div></article>";
+    }).join("");
+    var reservados = Math.max(0, 3 - ativas.length);
+    for (var i = 0; i < reservados; i++) {
+      html += '<article class="novidade-cartao novidade-reservado">'
+        + "<h3>Espaço reservado</h3>"
+        + "<p>Em breve, uma novidade do Portal aqui.</p></article>";
+    }
+    grade.innerHTML = html;
+    grade.querySelectorAll("[data-novidade-apagar]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        novidades.forEach(function (n) {
+          if (n.id === b.getAttribute("data-novidade-apagar")) {
+            n.status = "apagado"; n.updatedAt = Date.now();
+            sincronizar(n);
+          }
+        });
+        salvar(); renderNovidades();
+      });
+    });
+    var area = $("novidades-admin");
+    if (!area) return;
+    if (!admin) { area.innerHTML = ""; ultimoAdmin = false; return; }
+    if (ultimoAdmin && $("novidades-form")) return;
+    ultimoAdmin = true;
+    area.innerHTML = '<form class="novidades-form" id="novidades-form">'
+      + "<label>Administração — adicionar novidade quando estiver pronta</label>"
+      + '<input id="novidade-titulo" maxlength="80" placeholder="Título da novidade" required>'
+      + '<textarea id="novidade-texto" maxlength="240" rows="2" '
+      + 'placeholder="Texto curto explicando o que é"></textarea>'
+      + '<input id="novidade-link" maxlength="200" '
+      + 'placeholder="Link opcional: #secao ou https://...">'
+      + '<button type="submit" class="novidades-publicar">Publicar novidade</button>'
+      + "</form>";
+    $("novidades-form").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var titulo = $("novidade-titulo").value.trim();
+      if (!titulo) return;
+      var item = {
+        id: "novidade-" + Date.now() + "-"
+          + Math.random().toString(36).slice(2, 8),
+        titulo: titulo,
+        texto: $("novidade-texto").value.trim(),
+        link: linkSeguro($("novidade-link").value),
+        status: "ativo",
+        createdAt: Date.now(), updatedAt: Date.now()
+      };
+      novidades.push(item);
+      salvar(); sincronizar(item); renderNovidades();
+      try {
+        if (typeof showToast === "function")
+          showToast("Novidade publicada no Portal.");
+      } catch (e) {}
+    });
+  }
+
+  function ligar() {
+    tirarDuplicados();
+    prepararGrupos();
+    garantirNovidades();
+    if (location.hash.length > 1)
+      abrirGrupoDoAlvo($(location.hash.slice(1)));
+  }
+  ligar();
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", ligar);
+  window.addEventListener("load", ligar);
+  /* Grupo/duplicado pode nascer depois (cidade trocada, render
+     tardio): conferência leve, sem observador pesado. */
+  setInterval(function () {
+    tirarDuplicados();
+    prepararGrupos();
+    garantirNovidades();
+    if (ehAdmin() !== ultimoAdmin) renderNovidades();
+  }, 4000);
+})();
+</script>
 </body>
 </html>
