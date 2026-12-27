@@ -38771,5 +38771,1588 @@ html body main #vagas-emprego .vaga-minha-acoes button{min-height:27px!important
   html body main #vagas-emprego .vaga-acoes button{flex:1 1 110px!important}
 }
 </style>
+<style id="portal-dia-vale-frases-26-12-css">
+/* DIA-VALE-FRASES-26-12: frases do dia girando no cartao
+   Dia no Vale e no conteudo aberto. So isso; cores oficiais. */
+html body main #versiculo-topo #dia-vale-frase-rotulo{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  margin:0 0 .22rem!important;color:#C2593F!important;
+  font-family:Georgia,"Times New Roman",Times,serif!important;
+  font-size:.66rem!important;font-weight:700!important;
+  letter-spacing:.07em!important;line-height:1.2!important;
+  text-transform:uppercase!important;text-align:left!important}
+html body main #versiculo-topo #dia-vale-texto{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  min-height:2.4em!important;
+  transition:opacity .35s ease!important}
+html body main #versiculo-topo #dia-vale-texto.dia-vale-frase-trocando{
+  opacity:.12!important}
+html body main #versiculo-topo #dia-no-vale-frase-aberto{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  margin:0 0 .55rem!important;padding:.55rem .65rem!important;
+  border:1.5px solid #C5A45B!important;border-radius:.8rem!important;
+  background:#fff!important;color:#172B45!important;
+  font-family:Georgia,"Times New Roman",Times,serif!important;
+  font-size:.84rem!important;font-weight:500!important;
+  line-height:1.3!important;text-align:left!important;
+  transition:opacity .35s ease!important}
+html body main #versiculo-topo #dia-no-vale-frase-aberto.dia-vale-frase-trocando{
+  opacity:.12!important}
+html body main #versiculo-topo #dia-no-vale-frase-aberto .dia-vale-frase-rotulo-aberto{
+  display:block!important;margin:0 0 .18rem!important;color:#C2593F!important;
+  font-size:.64rem!important;font-weight:700!important;
+  letter-spacing:.07em!important;line-height:1.2!important;
+  text-transform:uppercase!important}
+@media (prefers-reduced-motion:reduce){
+  html body main #versiculo-topo #dia-vale-texto,
+  html body main #versiculo-topo #dia-no-vale-frase-aberto{
+    transition:none!important}
+}
+</style>
+<script id="portal-dia-vale-frases-26-12">
+(function () {
+  if (window.__portalDiaValeFrases) return;
+  window.__portalDiaValeFrases = true;
+
+  /* Frases que ja existiam no Portal (Pausa para o Cafe),
+     agora girando no Dia no Vale: no cartao e no aberto. */
+  var FRASES = ["Quem tem raiz no Vale nunca anda sozinho.",
+    "Comece o dia com café passado e coração leve.",
+    "Cada cidade do Vale guarda uma história esperando pra ser contada.",
+    "Receita de vó é abraço que se come.",
+    "Errar faz parte; tentar de novo é o que conta.",
+    "Risada boa também é remédio.",
+    "Memória boa é aquela que a gente conta pros outros.",
+    "Devagar também chega: estrada boa se faz passo a passo.",
+    "Quem ajuda o vizinho colhe amizade.",
+    "Casa simples com prosa boa vale ouro.",
+    "O sol nasce pra todo o Vale, sem escolher cidade.",
+    "Trabalho honesto merece ser visto.",
+    "A feira da cidade é encontro, não só compra.",
+    "Quem planta cuidado colhe respeito.",
+    "Café na mesa e gente boa em volta: tá completo.",
+    "Sonho grande começa em cidade pequena.",
+    "A palavra dada vale mais que papel assinado.",
+    "Quem conhece sua terra não se perde.",
+    "Gratidão transforma pouco em muito.",
+    "A estrada liga cidades; a amizade liga pessoas.",
+    "Bolo no forno e esperança no peito.",
+    "Quem escuta o mais velho aprende duas vezes.",
+    "Dia difícil também passa, igual chuva de verão.",
+    "Orgulho da nossa terra não se compra.",
+    "Um passo hoje vale mais que plano pra amanhã.",
+    "A comunidade forte é feita de gente que se ajuda.",
+    "Quem cuida da água cuida do futuro.",
+    "Prosa boa encurta qualquer distância.",
+    "Fé e trabalho andam de mãos dadas no Vale.",
+    "Amanhã o Vale acorda junto com você."];
+
+  var agora = new Date();
+  var inicio = new Date(agora.getFullYear(), 0, 0);
+  var idx = Math.floor((agora - inicio) / 86400000) % FRASES.length;
+  var pausado = false;
+  var trocando = false;
+
+  function secao() { return document.getElementById("versiculo-topo"); }
+  function textoCartao() { return document.getElementById("dia-vale-texto"); }
+  function textoAberto() {
+    return document.getElementById("dia-no-vale-frase-texto");
+  }
+
+  function garantirRotulo() {
+    var texto = textoCartao();
+    if (!texto || document.getElementById("dia-vale-frase-rotulo")) return;
+    var rotulo = document.createElement("p");
+    rotulo.id = "dia-vale-frase-rotulo";
+    rotulo.textContent = "💬 Frase do dia";
+    texto.parentNode.insertBefore(rotulo, texto);
+  }
+
+  function garantirAberto() {
+    var painel = document.getElementById("dia-no-vale-conteudo");
+    if (!painel || document.getElementById("dia-no-vale-frase-aberto"))
+      return !!painel;
+    var caixa = document.createElement("p");
+    caixa.id = "dia-no-vale-frase-aberto";
+    caixa.innerHTML = '<span class="dia-vale-frase-rotulo-aberto">'
+      + "💬 Frase do dia</span>"
+      + '<span id="dia-no-vale-frase-texto"></span>';
+    var titulo = painel.querySelector("p");
+    if (titulo && titulo.nextSibling)
+      painel.insertBefore(caixa, titulo.nextSibling);
+    else
+      painel.insertBefore(caixa, painel.firstChild);
+    mostrar();
+    return true;
+  }
+
+  function mostrar() {
+    var frase = FRASES[idx];
+    var texto = textoCartao();
+    if (texto && texto.textContent !== frase) texto.textContent = frase;
+    var aberto = textoAberto();
+    if (aberto && aberto.textContent !== frase) aberto.textContent = frase;
+  }
+
+  function girar() {
+    if (pausado || trocando || document.hidden) return;
+    trocando = true;
+    var texto = textoCartao();
+    var caixa = document.getElementById("dia-no-vale-frase-aberto");
+    if (texto) texto.classList.add("dia-vale-frase-trocando");
+    if (caixa) caixa.classList.add("dia-vale-frase-trocando");
+    setTimeout(function () {
+      idx = (idx + 1) % FRASES.length;
+      garantirRotulo();
+      garantirAberto();
+      mostrar();
+      if (texto) texto.classList.remove("dia-vale-frase-trocando");
+      if (caixa) caixa.classList.remove("dia-vale-frase-trocando");
+      trocando = false;
+    }, 350);
+  }
+
+  function aplicar() {
+    garantirRotulo();
+    garantirAberto();
+    mostrar();
+  }
+
+  aplicar();
+  document.addEventListener("DOMContentLoaded", aplicar);
+  window.addEventListener("load", aplicar);
+  [700, 2000].forEach(function (ms) { setTimeout(aplicar, ms); });
+
+  /* Painel aberto pode nascer depois: observa so esta secao
+     ate a frase entrar nele, depois para de observar. */
+  var sec = secao();
+  if (sec && window.MutationObserver
+      && !document.getElementById("dia-no-vale-frase-aberto")) {
+    var observador = new MutationObserver(function () {
+      if (garantirAberto()) observador.disconnect();
+    });
+    observador.observe(sec, { childList: true, subtree: true });
+    setTimeout(function () { observador.disconnect(); }, 10000);
+  }
+
+  /* Pausa no toque/hover/foco, igual a Busca rapida. */
+  if (sec) {
+    ["pointerdown", "mouseenter", "focusin"].forEach(function (ev) {
+      sec.addEventListener(ev, function () { pausado = true; });
+    });
+    ["pointerup", "pointercancel", "mouseleave", "focusout"]
+      .forEach(function (ev) {
+        sec.addEventListener(ev, function () { pausado = false; });
+      });
+  }
+
+  setInterval(girar, 4500);
+})();
+</script>
+<style id="portal-dia-vale-completo-26-12-css">
+/* DIA-VALE-COMPLETO-26-12: so dentro do Dia no Vale.
+   3 momentos (Brasilia), mensagens para compartilhar e
+   Novidades da administracao. Cores oficiais do Portal. */
+html body main #versiculo-topo #dia-no-vale-conteudo{
+  max-width:640px!important;box-sizing:border-box!important}
+html body main #versiculo-topo .dia-vale-bloco{margin:0 0 .8rem}
+html body main #versiculo-topo .dia-vale-bloco>h3{
+  margin:0 0 .18rem;color:#172B45;font-size:.92rem;font-weight:900;
+  font-family:Georgia,"Times New Roman",Times,serif}
+html body main #versiculo-topo .dia-vale-explica{
+  margin:0 0 .5rem;color:#526B50;font-size:.72rem;font-weight:700;
+  line-height:1.35}
+html body main #versiculo-topo .dia-vale-relogio{
+  margin:0 0 .5rem;color:#C2593F;font-size:.74rem;font-weight:900}
+html body main #versiculo-topo .dia-vale-momentos{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+@media(max-width:560px){
+  html body main #versiculo-topo .dia-vale-momentos{grid-template-columns:1fr}}
+html body main #versiculo-topo .dia-vale-momento{
+  border:1.5px solid #C5A45B;border-radius:.9rem;background:#fff;
+  padding:.6rem;color:#172B45;text-align:left}
+html body main #versiculo-topo .dia-vale-momento.atual{
+  border-width:2.5px;background:#F5EFE6;
+  box-shadow:0 6px 16px rgba(23,43,69,.14)}
+html body main #versiculo-topo .dia-vale-momento h4{
+  margin:0 0 .15rem;font-size:.86rem;font-weight:900;
+  font-family:Georgia,"Times New Roman",Times,serif}
+html body main #versiculo-topo .dia-vale-momento .dia-vale-horario{
+  margin:0 0 .3rem;color:#C2593F;font-size:.68rem;font-weight:900}
+html body main #versiculo-topo .dia-vale-momento p{
+  margin:0 0 .45rem;font-size:.76rem;line-height:1.35}
+html body main #versiculo-topo .dia-vale-agora{
+  display:inline-block;margin:0 0 .35rem;padding:.12rem .5rem;
+  border-radius:999px;background:#526B50;color:#F5EFE6;
+  font-size:.62rem;font-weight:900;letter-spacing:.06em;
+  text-transform:uppercase}
+html body main #versiculo-topo .dia-vale-categorias{
+  display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 .55rem}
+html body main #versiculo-topo .dia-vale-categoria{
+  border:1.5px solid #C5A45B;background:#fff;color:#172B45;
+  border-radius:999px;padding:.38rem .7rem;font-size:.7rem;
+  font-weight:900;cursor:pointer}
+html body main #versiculo-topo .dia-vale-categoria.ativo{
+  background:#172B45;color:#F5EFE6}
+html body main #versiculo-topo .dia-vale-mensagem{
+  border:1.5px solid #C5A45B;border-radius:.9rem;background:#fff;
+  padding:.65rem;margin:0 0 .5rem;color:#172B45}
+html body main #versiculo-topo .dia-vale-mensagem p{
+  margin:0 0 .5rem;font-family:Georgia,"Times New Roman",Times,serif;
+  font-size:.92rem;line-height:1.35}
+html body main #versiculo-topo .dia-vale-mensagem .dia-vale-msg-cat{
+  display:block;margin:0 0 .25rem;color:#C2593F;font-size:.62rem;
+  font-weight:900;letter-spacing:.07em;text-transform:uppercase;
+  font-family:inherit}
+html body main #versiculo-topo .dia-vale-acoes{
+  display:flex;flex-wrap:wrap;gap:.35rem}
+html body main #versiculo-topo .dia-vale-acoes button{
+  flex:1 1 104px;border:1.5px solid #C5A45B;border-radius:.7rem;
+  background:#F5EFE6;color:#172B45;padding:.45rem .35rem;
+  font-size:.7rem;font-weight:900;cursor:pointer;min-height:38px}
+html body main #versiculo-topo .dia-vale-acoes button[aria-pressed="true"]{
+  background:#C2593F;border-color:#C2593F;color:#F5EFE6}
+html body main #versiculo-topo .dia-vale-vazio{
+  margin:0;padding:.6rem;border:1.5px dashed #C5A45B;
+  border-radius:.9rem;background:#fff;color:#526B50;
+  font-size:.76rem;font-weight:700;line-height:1.35}
+html body main #versiculo-topo .dia-vale-novidade{
+  border:1.5px solid #C5A45B;border-left:5px solid #526B50;
+  border-radius:.9rem;background:#fff;padding:.65rem;
+  margin:0 0 .5rem;color:#172B45}
+html body main #versiculo-topo .dia-vale-novidade h4{
+  margin:0 0 .2rem;font-size:.86rem;font-weight:900}
+html body main #versiculo-topo .dia-vale-novidade p{
+  margin:0 0 .3rem;font-size:.8rem;line-height:1.4}
+html body main #versiculo-topo .dia-vale-novidade small{
+  color:#526B50;font-size:.66rem;font-weight:700}
+html body main #versiculo-topo .dia-vale-novidade .dia-vale-apagar{
+  margin-top:.45rem;border:1.5px solid #C2593F;border-radius:.7rem;
+  background:#fff;color:#C2593F;padding:.4rem .7rem;
+  font-size:.7rem;font-weight:900;cursor:pointer;min-height:36px}
+html body main #versiculo-topo .dia-vale-form{
+  border:2px solid #526B50;border-radius:.9rem;background:#fff;
+  padding:.65rem;margin:0 0 .55rem}
+html body main #versiculo-topo .dia-vale-form label{
+  display:block;margin:0 0 .45rem;color:#172B45;
+  font-size:.72rem;font-weight:900}
+html body main #versiculo-topo .dia-vale-form input,
+html body main #versiculo-topo .dia-vale-form textarea,
+html body main #versiculo-topo .dia-vale-form select{
+  display:block;width:100%;box-sizing:border-box;margin-top:.2rem;
+  border:1.5px solid #C5A45B;border-radius:.7rem;background:#F5EFE6;
+  color:#172B45;padding:.55rem .65rem;font-size:.84rem;font-weight:600}
+html body main #versiculo-topo .dia-vale-form textarea{min-height:74px}
+html body main #versiculo-topo .dia-vale-publicar{
+  width:100%;border:0;border-radius:.8rem;background:#526B50;
+  color:#F5EFE6;padding:.65rem;font-size:.82rem;font-weight:900;
+  cursor:pointer;min-height:44px}
+</style>
+<script id="portal-dia-vale-completo-26-12">
+(function () {
+  if (window.__portalDiaValeCompleto) return;
+  window.__portalDiaValeCompleto = true;
+
+  /* DIA-VALE-COMPLETO-26-12: so dentro do Dia no Vale.
+     Atalhos duplicados fora daqui; 3 momentos no horario de
+     Brasilia; mensagens por categoria para baixar (1080x1920),
+     compartilhar, copiar e favoritar; Novidades so a
+     administracao publica. Resto do Portal intocado. */
+
+  var MOMENTOS = [
+    { key: "manha", icone: "🌅", titulo: "Bom dia",
+      horario: "05h00 às 11h59", inicio: 300, fim: 720,
+      categoria: "bom-dia",
+      texto: "Comece o dia com café passado, coração leve e as novidades da sua cidade." },
+    { key: "tarde", icone: "☀️", titulo: "Boa tarde",
+      horario: "12h00 às 17h59", inicio: 720, fim: 1080,
+      categoria: "boa-tarde",
+      texto: "Tarde de trabalho, prosa boa e oportunidade aparecendo no Vale." },
+    { key: "noite", icone: "🌙", titulo: "Boa noite",
+      horario: "18h00 às 04h59", inicio: 1080, fim: 1740,
+      categoria: "boa-noite",
+      texto: "Feche o dia com gratidão e descanse: amanhã o Vale acorda junto com você." }
+  ];
+
+  var CATEGORIAS = [
+    { key: "bom-dia", rotulo: "🌅 Bom dia" },
+    { key: "boa-tarde", rotulo: "☀️ Boa tarde" },
+    { key: "boa-noite", rotulo: "🌙 Boa noite" },
+    { key: "motivacao", rotulo: "💪 Motivação" },
+    { key: "fe-gratidao", rotulo: "🙏 Fé e gratidão" },
+    { key: "nosso-vale", rotulo: "💛 Nosso Vale" },
+    { key: "favoritas", rotulo: "❤️ Favoritas" }
+  ];
+
+  var MENSAGENS = [
+    { id: "bd1", cat: "bom-dia", texto: "Bom dia, Vale! Café passado e coração leve pra começar." },
+    { id: "bd2", cat: "bom-dia", texto: "Bom dia! Que hoje sua cidade tenha boa notícia e bom trabalho." },
+    { id: "bd3", cat: "bom-dia", texto: "Bom dia! Quem acorda cedo ajuda o dia a render." },
+    { id: "bd4", cat: "bom-dia", texto: "Bom dia, Vale! Comece o dia valorizando quem é daqui." },
+    { id: "bt1", cat: "boa-tarde", texto: "Boa tarde! Prosa boa encurta qualquer distância." },
+    { id: "bt2", cat: "boa-tarde", texto: "Boa tarde, Vale! Trabalho honesto merece ser visto." },
+    { id: "bt3", cat: "boa-tarde", texto: "Boa tarde! A feira da cidade é encontro, não só compra." },
+    { id: "bt4", cat: "boa-tarde", texto: "Boa tarde! Café na mesa e gente boa em volta: tá completo." },
+    { id: "bn1", cat: "boa-noite", texto: "Boa noite, Vale! Dia difícil também passa, igual chuva de verão." },
+    { id: "bn2", cat: "boa-noite", texto: "Boa noite! Amanhã o Vale acorda junto com você." },
+    { id: "bn3", cat: "boa-noite", texto: "Boa noite! Casa simples com prosa boa vale ouro." },
+    { id: "bn4", cat: "boa-noite", texto: "Boa noite, Vale! Descanse, que amanhã tem mais história pra contar." },
+    { id: "mo1", cat: "motivacao", texto: "Errar faz parte; tentar de novo é o que conta." },
+    { id: "mo2", cat: "motivacao", texto: "Devagar também chega: estrada boa se faz passo a passo." },
+    { id: "mo3", cat: "motivacao", texto: "Sonho grande começa em cidade pequena." },
+    { id: "mo4", cat: "motivacao", texto: "Um passo hoje vale mais que plano pra amanhã." },
+    { id: "fe1", cat: "fe-gratidao", texto: "Gratidão transforma pouco em muito." },
+    { id: "fe2", cat: "fe-gratidao", texto: "Fé e trabalho andam de mãos dadas no Vale." },
+    { id: "fe3", cat: "fe-gratidao", texto: "Quem planta cuidado colhe respeito." },
+    { id: "fe4", cat: "fe-gratidao", texto: "A palavra dada vale mais que papel assinado." },
+    { id: "nv1", cat: "nosso-vale", texto: "Quem tem raiz no Vale nunca anda sozinho." },
+    { id: "nv2", cat: "nosso-vale", texto: "Cada cidade do Vale guarda uma história esperando pra ser contada." },
+    { id: "nv3", cat: "nosso-vale", texto: "Orgulho da nossa terra não se compra." },
+    { id: "nv4", cat: "nosso-vale", texto: "A estrada liga cidades; a amizade liga pessoas." }
+  ];
+
+  var CHAVE_FAV = "PORTAL_BR367_DIA_VALE_FAVORITAS";
+  var CHAVE_NOV = "PORTAL_BR367_DIA_VALE_NOVIDADES";
+  var categoriaAtual = null;
+  var novidades = carregarNovidadesLocais();
+  var ultimoAdmin = null;
+  var ultimaCidade = null;
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function $(id) { return document.getElementById(id); }
+  function cidade() {
+    try {
+      return (typeof state !== "undefined" && state.selectedCity) || "";
+    } catch (e) { return ""; }
+  }
+  function aviso(texto) {
+    try {
+      if (typeof showToast === "function") showToast(texto);
+    } catch (e) {}
+  }
+
+  /* ---------- Horario de Brasilia ---------- */
+  function horaBrasilia() {
+    if (window.__portalSaoPauloParts) {
+      var p = window.__portalSaoPauloParts(new Date());
+      return { hora: p.hour, minuto: p.minute, minutos: p.minutes };
+    }
+    try {
+      var partes = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Sao_Paulo", hour: "2-digit",
+        minute: "2-digit", hourCycle: "h23"
+      }).formatToParts(new Date());
+      var o = {};
+      partes.forEach(function (x) { o[x.type] = x.value; });
+      var h = Number(o.hour) % 24, m = Number(o.minute);
+      return { hora: h, minuto: m, minutos: h * 60 + m };
+    } catch (e) {
+      var d = new Date();
+      return { hora: d.getHours(), minuto: d.getMinutes(),
+        minutos: d.getHours() * 60 + d.getMinutes() };
+    }
+  }
+  function momentoAtual(minutos) {
+    var m = minutos < 300 ? minutos + 1440 : minutos;
+    for (var i = 0; i < MOMENTOS.length; i++)
+      if (m >= MOMENTOS[i].inicio && m < MOMENTOS[i].fim)
+        return MOMENTOS[i];
+    return MOMENTOS[2];
+  }
+  function dois(n) { return (n < 10 ? "0" : "") + n; }
+
+  /* ---------- Favoritas ---------- */
+  function favoritas() {
+    try {
+      var v = JSON.parse(localStorage.getItem(CHAVE_FAV) || "[]");
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+  function salvarFavoritas(v) {
+    try { localStorage.setItem(CHAVE_FAV, JSON.stringify(v)); }
+    catch (e) {}
+  }
+
+  /* ---------- Novidades (so administracao publica) ---------- */
+  function carregarNovidadesLocais() {
+    try {
+      var v = JSON.parse(localStorage.getItem(CHAVE_NOV) || "[]");
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+  function salvarNovidadesLocais() {
+    try { localStorage.setItem(CHAVE_NOV, JSON.stringify(novidades)); }
+    catch (e) {}
+  }
+  function ehAdmin() {
+    try {
+      if (typeof state === "undefined") return false;
+      if (state.isAdmin) return true;
+      var p = state.currentParticipant;
+      if (!p) return false;
+      if (window.portalIsCeo && window.portalIsCeo(p)) return true;
+      return !!(p.isCEO || p.role === "ceo" || p.role === "admin"
+        || p.role === "equipe" || p.role === "ceo_equipe");
+    } catch (e) { return false; }
+  }
+  window.applyPortalDiaValeNovidades = function (all) {
+    var mudou = false;
+    (all || []).filter(function (a) {
+      return a && a._type === "portal_dia_vale_novidade" && a.id;
+    }).forEach(function (a) {
+      if (window.portalDeletedIds && window.portalDeletedIds.has(a.id))
+        return;
+      var existe = null;
+      novidades.forEach(function (n) { if (n.id === a.id) existe = n; });
+      if (!existe) {
+        novidades.push({ id: a.id, titulo: a.titulo || "",
+          texto: a.texto || "", cidade: a.cidade || "",
+          createdAt: Number(a.createdAt || 0) });
+        mudou = true;
+      }
+    });
+    if (mudou) { salvarNovidadesLocais(); renderNovidades(); }
+  };
+
+  /* ---------- Imagem 1080x1920 ---------- */
+  function quebrarLinhas(ctx, texto, largura) {
+    var palavras = texto.split(/\s+/), linhas = [], linha = "";
+    palavras.forEach(function (palavra) {
+      var tentativa = linha ? linha + " " + palavra : palavra;
+      if (ctx.measureText(tentativa).width > largura && linha) {
+        linhas.push(linha); linha = palavra;
+      } else linha = tentativa;
+    });
+    if (linha) linhas.push(linha);
+    return linhas;
+  }
+  function gerarImagem(msg) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = 1920;
+        var ctx = canvas.getContext("2d");
+        var fundo = ctx.createLinearGradient(0, 0, 0, 1920);
+        fundo.addColorStop(0, "#172B45");
+        fundo.addColorStop(0.55, "#526B50");
+        fundo.addColorStop(1, "#172B45");
+        ctx.fillStyle = fundo;
+        ctx.fillRect(0, 0, 1080, 1920);
+        ctx.strokeStyle = "#C5A45B";
+        ctx.lineWidth = 10;
+        ctx.strokeRect(48, 48, 984, 1824);
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#C5A45B";
+        ctx.font = "700 54px Georgia, serif";
+        ctx.fillText("🌅 DIA NO VALE", 540, 240);
+        var cat = CATEGORIAS.filter(function (c) {
+          return c.key === msg.cat;
+        })[0];
+        ctx.fillStyle = "#F5EFE6";
+        ctx.font = "700 44px Georgia, serif";
+        ctx.fillText(cat ? cat.rotulo : "", 540, 330);
+        ctx.font = "500 82px Georgia, serif";
+        var linhas = quebrarLinhas(ctx, msg.texto, 860);
+        var y = 960 - (linhas.length - 1) * 58;
+        linhas.forEach(function (linha) {
+          ctx.fillText(linha, 540, y);
+          y += 116;
+        });
+        ctx.fillStyle = "#C5A45B";
+        ctx.font = "700 48px Georgia, serif";
+        ctx.fillText("PORTAL BR-367", 540, 1680);
+        ctx.fillStyle = "#F5EFE6";
+        ctx.font = "500 40px Georgia, serif";
+        ctx.fillText(cidade() || "Vale do Jequitinhonha", 540, 1750);
+        if (canvas.toBlob) {
+          canvas.toBlob(function (blob) {
+            if (blob) resolve(blob);
+            else reject(new Error("sem imagem"));
+          }, "image/png");
+        } else {
+          reject(new Error("sem imagem"));
+        }
+      } catch (e) { reject(e); }
+    });
+  }
+  function baixarImagem(msg, botao) {
+    gerarImagem(msg).then(function (blob) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "dia-no-vale-1080x1920.png";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      retorno(botao, "✅ Baixado");
+      aviso("Imagem 1080x1920 baixada.");
+    }).catch(function () {
+      retorno(botao, "Não deu");
+      aviso("Não deu para baixar a imagem agora.");
+    });
+  }
+  function compartilhar(msg, botao) {
+    var texto = msg.texto + "\n\n🌅 Dia no Vale — Portal BR-367";
+    gerarImagem(msg).then(function (blob) {
+      var arquivo = null;
+      try {
+        arquivo = new File([blob], "dia-no-vale-1080x1920.png",
+          { type: "image/png" });
+      } catch (e) {}
+      if (arquivo && navigator.canShare
+          && navigator.canShare({ files: [arquivo] })
+          && navigator.share) {
+        return navigator.share({ files: [arquivo], text: texto });
+      }
+      if (navigator.share) {
+        return navigator.share({ title: "Dia no Vale",
+          text: texto, url: location.href });
+      }
+      return copiarTexto(texto).then(function () {
+        retorno(botao, "✅ Copiado");
+        aviso("Mensagem copiada para compartilhar.");
+      });
+    }).then(function () {
+      retorno(botao, "✅ Compartilhado");
+    }).catch(function () {
+      /* pessoa cancelou o compartilhar: nao e erro */
+    });
+  }
+  function copiarTexto(texto) {
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      return navigator.clipboard.writeText(texto);
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = texto;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        resolve();
+      } catch (e) { reject(e); }
+    });
+  }
+  function retorno(botao, texto) {
+    if (!botao) return;
+    var original = botao.getAttribute("data-original") || botao.textContent;
+    botao.setAttribute("data-original", original);
+    botao.textContent = texto;
+    setTimeout(function () { botao.textContent = original; }, 1800);
+  }
+
+  /* ---------- Desenho ---------- */
+  function htmlMomentos() {
+    var agora = horaBrasilia();
+    var atual = momentoAtual(agora.minutos);
+    return '<div class="dia-vale-bloco" id="dia-vale-momentos-bloco">'
+      + "<h3>🕐 Os 3 momentos do dia</h3>"
+      + '<p class="dia-vale-explica">Manhã, tarde e noite no horário '
+      + "de Brasília, igual para todo o Vale.</p>"
+      + '<p class="dia-vale-relogio" id="dia-vale-relogio">Horário de '
+      + "Brasília agora: " + dois(agora.hora) + ":" + dois(agora.minuto)
+      + " • Agora é " + esc(atual.titulo) + "</p>"
+      + '<div class="dia-vale-momentos">'
+      + MOMENTOS.map(function (m) {
+          var ehAtual = m.key === atual.key;
+          return '<div class="dia-vale-momento' + (ehAtual ? " atual" : "")
+            + '" data-momento="' + m.key + '">'
+            + (ehAtual ? '<span class="dia-vale-agora">Agora</span>' : "")
+            + "<h4>" + m.icone + " " + esc(m.titulo) + "</h4>"
+            + '<p class="dia-vale-horario">' + esc(m.horario) + "</p>"
+            + "<p>" + esc(m.texto) + "</p>"
+            + '<div class="dia-vale-acoes"><button type="button" '
+            + 'data-dia-categoria="' + m.categoria + '">💬 Ver mensagens'
+            + "</button></div></div>";
+        }).join("")
+      + "</div></div>";
+  }
+  function htmlMensagens() {
+    return '<div class="dia-vale-bloco" id="dia-vale-mensagens-bloco">'
+      + "<h3>💬 Mensagens para compartilhar</h3>"
+      + '<p class="dia-vale-explica">Escolha a categoria e baixe a '
+      + "imagem pronta para story (1080x1920), compartilhe, copie o "
+      + "texto ou favorite para achar depois.</p>"
+      + '<div class="dia-vale-categorias" role="group" '
+      + 'aria-label="Categorias de mensagens">'
+      + CATEGORIAS.map(function (c) {
+          return '<button type="button" class="dia-vale-categoria'
+            + (c.key === categoriaAtual ? " ativo" : "")
+            + '" data-dia-categoria="' + c.key + '" aria-pressed="'
+            + (c.key === categoriaAtual ? "true" : "false") + '">'
+            + esc(c.rotulo) + "</button>";
+        }).join("")
+      + "</div>"
+      + '<div id="dia-vale-lista-mensagens"></div></div>';
+  }
+  function renderMensagens() {
+    var lista = $("dia-vale-lista-mensagens");
+    if (!lista) return;
+    var favs = favoritas();
+    var itens = MENSAGENS.filter(function (m) {
+      return categoriaAtual === "favoritas"
+        ? favs.indexOf(m.id) >= 0
+        : m.cat === categoriaAtual;
+    });
+    document.querySelectorAll(".dia-vale-categoria").forEach(function (b) {
+      var ativo = b.getAttribute("data-dia-categoria") === categoriaAtual;
+      b.classList.toggle("ativo", ativo);
+      b.setAttribute("aria-pressed", ativo ? "true" : "false");
+    });
+    if (!itens.length) {
+      lista.innerHTML = '<p class="dia-vale-vazio">Nenhuma mensagem '
+        + "favoritada ainda. Toque em ❤️ Favoritar numa mensagem para "
+        + "ela ficar guardada aqui.</p>";
+      return;
+    }
+    lista.innerHTML = itens.map(function (m) {
+      var fav = favs.indexOf(m.id) >= 0;
+      var cat = CATEGORIAS.filter(function (c) {
+        return c.key === m.cat;
+      })[0];
+      return '<div class="dia-vale-mensagem" data-mensagem="' + m.id + '">'
+        + '<span class="dia-vale-msg-cat">' + esc(cat ? cat.rotulo : "")
+        + "</span><p>" + esc(m.texto) + "</p>"
+        + '<div class="dia-vale-acoes">'
+        + '<button type="button" data-dia-acao="baixar" data-id="'
+        + m.id + '">⬇️ Baixar</button>'
+        + '<button type="button" data-dia-acao="compartilhar" data-id="'
+        + m.id + '">📤 Compartilhar</button>'
+        + '<button type="button" data-dia-acao="copiar" data-id="'
+        + m.id + '">📋 Copiar</button>'
+        + '<button type="button" data-dia-acao="favoritar" data-id="'
+        + m.id + '" aria-pressed="' + (fav ? "true" : "false") + '">'
+        + (fav ? "❤️ Favoritada" : "🤍 Favoritar") + "</button>"
+        + "</div></div>";
+    }).join("");
+  }
+  function htmlNovidades() {
+    return '<div class="dia-vale-bloco" id="dia-vale-novidades-bloco">'
+      + "<h3>📣 Novidades</h3>"
+      + '<p class="dia-vale-explica">Espaço reservado para a '
+      + "administração do Portal publicar as novidades do dia.</p>"
+      + '<div id="dia-vale-novidades-form"></div>'
+      + '<div id="dia-vale-novidades-lista"></div></div>';
+  }
+  function renderNovidades() {
+    var caixaForm = $("dia-vale-novidades-form");
+    var lista = $("dia-vale-novidades-lista");
+    if (!caixaForm || !lista) return;
+    var admin = ehAdmin();
+    ultimoAdmin = admin;
+    ultimaCidade = cidade();
+    if (admin) {
+      if (!$("dia-vale-nov-titulo")) {
+        caixaForm.innerHTML = '<form class="dia-vale-form" '
+          + 'id="dia-vale-novidades-publicar">'
+          + "<label>Título da novidade"
+          + '<input id="dia-vale-nov-titulo" type="text" maxlength="90" '
+          + 'placeholder="Ex.: Feira livre neste sábado"></label>'
+          + "<label>Texto da novidade"
+          + '<textarea id="dia-vale-nov-texto" maxlength="500" '
+          + 'placeholder="Escreva a novidade em palavra simples"></textarea>'
+          + "</label>"
+          + "<label>Mostrar para"
+          + '<select id="dia-vale-nov-cidade">'
+          + '<option value="">Todas as cidades</option>'
+          + '<option value="minha">Só ' + esc(cidade() || "minha cidade")
+          + "</option></select></label>"
+          + '<button type="submit" class="dia-vale-publicar">'
+          + "📣 Publicar novidade</button></form>";
+        $("dia-vale-novidades-publicar")
+          .addEventListener("submit", publicarNovidade);
+      }
+    } else {
+      caixaForm.innerHTML = "";
+    }
+    var visiveis = novidades.filter(function (n) {
+      if (window.portalDeletedIds && window.portalDeletedIds.has(n.id))
+        return false;
+      return !n.cidade || n.cidade === cidade();
+    }).sort(function (a, b) {
+      return Number(b.createdAt || 0) - Number(a.createdAt || 0);
+    });
+    if (!visiveis.length) {
+      lista.innerHTML = '<p class="dia-vale-vazio">Nenhuma novidade '
+        + "por enquanto. Quando a administração publicar, aparece aqui.</p>";
+      return;
+    }
+    lista.innerHTML = visiveis.map(function (n) {
+      var data = n.createdAt
+        ? new Date(n.createdAt).toLocaleDateString("pt-BR", {
+            day: "2-digit", month: "2-digit", year: "numeric",
+            timeZone: "America/Sao_Paulo" })
+        : "";
+      return '<div class="dia-vale-novidade" data-novidade="' + esc(n.id)
+        + '"><h4>' + esc(n.titulo) + "</h4><p>" + esc(n.texto) + "</p>"
+        + "<small>Administração do Portal"
+        + (n.cidade ? " • " + esc(n.cidade) : " • Todas as cidades")
+        + (data ? " • " + data : "") + "</small>"
+        + (admin
+            ? '<br><button type="button" class="dia-vale-apagar" '
+              + 'data-dia-apagar="' + esc(n.id) + '">🗑️ Apagar</button>'
+            : "")
+        + "</div>";
+    }).join("");
+  }
+  function publicarNovidade(ev) {
+    ev.preventDefault();
+    if (!ehAdmin()) return;
+    var titulo = ($("dia-vale-nov-titulo") || {}).value || "";
+    var texto = ($("dia-vale-nov-texto") || {}).value || "";
+    var escopo = ($("dia-vale-nov-cidade") || {}).value || "";
+    titulo = titulo.trim(); texto = texto.trim();
+    if (!titulo || !texto) {
+      aviso("Escreva o título e o texto da novidade.");
+      return;
+    }
+    var novidade = {
+      id: "dia-vale-novidade-" + Date.now() + "-"
+        + Math.floor(Math.random() * 1e6),
+      titulo: titulo, texto: texto,
+      cidade: escopo === "minha" ? cidade() : "",
+      createdAt: Date.now()
+    };
+    novidades.unshift(novidade);
+    salvarNovidadesLocais();
+    try {
+      if (typeof supabaseAds === "function") {
+        supabaseAds("POST", { id: novidade.id, data: {
+          _type: "portal_dia_vale_novidade", id: novidade.id,
+          titulo: novidade.titulo, texto: novidade.texto,
+          cidade: novidade.cidade, createdAt: novidade.createdAt
+        } });
+      }
+    } catch (e) {}
+    $("dia-vale-nov-titulo").value = "";
+    $("dia-vale-nov-texto").value = "";
+    renderNovidades();
+    aviso("Novidade publicada no Dia no Vale.");
+  }
+  function apagarNovidade(id) {
+    if (!ehAdmin()) return;
+    novidades = novidades.filter(function (n) { return n.id !== id; });
+    salvarNovidadesLocais();
+    try {
+      if (window.portalMarkDeleted) window.portalMarkDeleted(id);
+      if (typeof supabaseAds === "function")
+        supabaseAds("DELETE", null, "?id=eq." + encodeURIComponent(id));
+    } catch (e) {}
+    renderNovidades();
+    aviso("Novidade apagada.");
+  }
+
+  function atualizarMomento() {
+    var bloco = $("dia-vale-momentos-bloco");
+    if (!bloco) return;
+    var agora = horaBrasilia();
+    var atual = momentoAtual(agora.minutos);
+    var relogio = $("dia-vale-relogio");
+    var rotulo = "Horário de Brasília agora: " + dois(agora.hora)
+      + ":" + dois(agora.minuto) + " • Agora é " + atual.titulo;
+    if (relogio && relogio.textContent !== rotulo)
+      relogio.textContent = rotulo;
+    bloco.querySelectorAll(".dia-vale-momento").forEach(function (card) {
+      var ehAtual = card.getAttribute("data-momento") === atual.key;
+      card.classList.toggle("atual", ehAtual);
+      var selo = card.querySelector(".dia-vale-agora");
+      if (ehAtual && !selo) {
+        selo = document.createElement("span");
+        selo.className = "dia-vale-agora";
+        selo.textContent = "Agora";
+        card.insertBefore(selo, card.firstChild);
+      } else if (!ehAtual && selo) {
+        selo.remove();
+      }
+    });
+  }
+
+  function garantir() {
+    var painel = $("dia-no-vale-conteudo");
+    if (!painel) return false;
+    /* Atalhos duplicados fora: so os daqui, resto intocado. */
+    painel.querySelectorAll("[data-dia-alvo]").forEach(function (b) {
+      var grade = b.parentNode;
+      b.remove();
+      if (grade && !grade.querySelector("[data-dia-alvo]")) grade.remove();
+    });
+    painel.querySelectorAll("p").forEach(function (p) {
+      if (/Toque num item para abrir/.test(p.textContent)) p.remove();
+    });
+    if ($("dia-vale-completo")) return true;
+    if (!categoriaAtual)
+      categoriaAtual = momentoAtual(horaBrasilia().minutos).categoria;
+    var caixa = document.createElement("div");
+    caixa.id = "dia-vale-completo";
+    caixa.innerHTML = htmlMomentos() + htmlMensagens() + htmlNovidades()
+      + '<p class="dia-vale-explica">Toque no Dia no Vale de novo '
+      + "para fechar.</p>";
+    var frase = $("dia-no-vale-frase-aberto");
+    if (frase && frase.nextSibling)
+      painel.insertBefore(caixa, frase.nextSibling);
+    else
+      painel.appendChild(caixa);
+    renderMensagens();
+    renderNovidades();
+    if (window.__portalLastAdsAll)
+      window.applyPortalDiaValeNovidades(window.__portalLastAdsAll);
+    return true;
+  }
+
+  document.addEventListener("click", function (ev) {
+    var alvo = ev.target;
+    if (!alvo || !alvo.closest) return;
+    var sec = $("versiculo-topo");
+    if (!sec || !sec.contains(alvo)) return;
+    var chip = alvo.closest("[data-dia-categoria]");
+    if (chip) {
+      categoriaAtual = chip.getAttribute("data-dia-categoria");
+      renderMensagens();
+      var bloco = $("dia-vale-mensagens-bloco");
+      if (bloco && chip.closest(".dia-vale-momento"))
+        bloco.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    var apagar = alvo.closest("[data-dia-apagar]");
+    if (apagar) {
+      apagarNovidade(apagar.getAttribute("data-dia-apagar"));
+      return;
+    }
+    var botao = alvo.closest("[data-dia-acao]");
+    if (botao) {
+      var msg = MENSAGENS.filter(function (m) {
+        return m.id === botao.getAttribute("data-id");
+      })[0];
+      if (!msg) return;
+      var acao = botao.getAttribute("data-dia-acao");
+      if (acao === "baixar") baixarImagem(msg, botao);
+      else if (acao === "compartilhar") compartilhar(msg, botao);
+      else if (acao === "copiar") {
+        copiarTexto(msg.texto).then(function () {
+          retorno(botao, "✅ Copiado");
+          aviso("Mensagem copiada.");
+        }).catch(function () { retorno(botao, "Não deu"); });
+      } else if (acao === "favoritar") {
+        var favs = favoritas();
+        var i = favs.indexOf(msg.id);
+        if (i >= 0) favs.splice(i, 1); else favs.push(msg.id);
+        salvarFavoritas(favs);
+        renderMensagens();
+        aviso(i >= 0 ? "Retirada das favoritas."
+                     : "Mensagem favoritada ❤️");
+      }
+      return;
+    }
+    /* Abrir/fechar o cartao: confere admin e cidade na hora. */
+    setTimeout(function () {
+      garantir();
+      atualizarMomento();
+      if (ehAdmin() !== ultimoAdmin || cidade() !== ultimaCidade)
+        renderNovidades();
+    }, 60);
+  });
+
+  garantir();
+  document.addEventListener("DOMContentLoaded", garantir);
+  window.addEventListener("load", garantir);
+  [700, 2000, 4500].forEach(function (ms) {
+    setTimeout(garantir, ms);
+  });
+
+  var sec = $("versiculo-topo");
+  if (sec && window.MutationObserver && !$("dia-vale-completo")) {
+    var observador = new MutationObserver(function () {
+      if (garantir()) observador.disconnect();
+    });
+    observador.observe(sec, { childList: true, subtree: true });
+    setTimeout(function () { observador.disconnect(); }, 10000);
+  }
+
+  setInterval(function () {
+    atualizarMomento();
+    if ($("dia-vale-completo")
+        && (ehAdmin() !== ultimoAdmin || cidade() !== ultimaCidade))
+      renderNovidades();
+  }, 5000);
+})();
+</script>
+<style id="portal-dia-vale-especial-26-12-css">
+/* DIA-VALE-ESPECIAL-26-12: projeto especial, so no Dia no Vale.
+   Cidade em destaque verificada, participacao com aprovacao e
+   programacao da administracao. Cores oficiais. */
+html body main #versiculo-topo .dia-vale-cidade-destaque{
+  border:2px solid #C5A45B;border-radius:1rem;background:#fff;
+  padding:.7rem;color:#172B45}
+html body main #versiculo-topo .dia-vale-cidade-destaque h4{
+  margin:0 0 .3rem;font-size:1rem;font-weight:900;
+  font-family:Georgia,"Times New Roman",Times,serif}
+html body main #versiculo-topo .dia-vale-cidade-destaque img{
+  display:block;width:100%;max-height:240px;object-fit:cover;
+  border-radius:.8rem;margin:0 0 .45rem}
+html body main #versiculo-topo .dia-vale-cidade-destaque p{
+  margin:0 0 .4rem;font-size:.84rem;line-height:1.45}
+html body main #versiculo-topo .dia-vale-fonte{
+  display:block;color:#526B50;font-size:.68rem;font-weight:700;
+  line-height:1.4}
+html body main #versiculo-topo .dia-vale-fonte a{color:#C2593F}
+html body main #versiculo-topo .dia-vale-participacao,
+html body main #versiculo-topo .dia-vale-programado{
+  border:1.5px solid #C5A45B;border-left:5px solid #C2593F;
+  border-radius:.9rem;background:#fff;padding:.65rem;
+  margin:0 0 .5rem;color:#172B45}
+html body main #versiculo-topo .dia-vale-participacao h4,
+html body main #versiculo-topo .dia-vale-programado h4{
+  margin:0 0 .2rem;font-size:.86rem;font-weight:900}
+html body main #versiculo-topo .dia-vale-participacao p,
+html body main #versiculo-topo .dia-vale-programado p{
+  margin:0 0 .3rem;font-size:.8rem;line-height:1.4}
+html body main #versiculo-topo .dia-vale-participacao small,
+html body main #versiculo-topo .dia-vale-programado small{
+  color:#526B50;font-size:.66rem;font-weight:700}
+html body main #versiculo-topo .dia-vale-selo{
+  display:inline-block;padding:.12rem .5rem;border-radius:999px;
+  background:#526B50;color:#F5EFE6;font-size:.62rem;font-weight:900;
+  letter-spacing:.05em;text-transform:uppercase;margin:0 0 .35rem}
+html body main #versiculo-topo .dia-vale-selo.pendente{background:#C2593F}
+html body main #versiculo-topo .dia-vale-selo.programado{background:#172B45}
+html body main #versiculo-topo button.dia-vale-check{
+  display:block;width:100%;text-align:left;cursor:pointer;
+  border:1.5px solid #C5A45B;border-radius:.8rem;background:#F5EFE6;
+  color:#172B45;padding:.6rem .65rem;margin:0 0 .5rem;
+  font-size:.74rem;font-weight:700;line-height:1.35;min-height:44px}
+html body main #versiculo-topo button.dia-vale-check[aria-pressed="true"]{
+  background:#526B50;border-color:#526B50;color:#F5EFE6}
+html body main #versiculo-topo .dia-vale-moderacao{
+  display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.45rem}
+html body main #versiculo-topo .dia-vale-moderacao button{
+  flex:1 1 120px;border-radius:.7rem;padding:.5rem .4rem;
+  font-size:.72rem;font-weight:900;cursor:pointer;min-height:40px}
+html body main #versiculo-topo .dia-vale-aprovar{
+  border:0;background:#526B50;color:#F5EFE6}
+html body main #versiculo-topo .dia-vale-recusar{
+  border:1.5px solid #C2593F;background:#fff;color:#C2593F}
+</style>
+<script id="portal-dia-vale-especial-26-12">
+(function () {
+  if (window.__portalDiaValeEspecial) return;
+  window.__portalDiaValeEspecial = true;
+
+  /* DIA-VALE-ESPECIAL-26-12: projeto especial do Dia no Vale.
+     Cidade em destaque so com informacao verificada (fonte ou
+     credito que ja estao no Portal) e foto so com credito real
+     (nunca foto ilustrativa/IA como se fosse do lugar).
+     Participacao de morador so aparece depois da aprovacao da
+     administracao. Administracao programa novidade, mensagem e
+     cidade em destaque por data/hora de Brasilia. Sem inventar
+     historia nem foto; resto do Portal intocado. */
+
+  var CHAVE_PART = "PORTAL_BR367_DIA_VALE_PARTICIPACOES";
+  var CHAVE_PROG = "PORTAL_BR367_DIA_VALE_PROGRAMACAO";
+  var participacoes = carregar(CHAVE_PART);
+  var programacoes = carregar(CHAVE_PROG);
+  var ultimoAdmin = null;
+  var confirmaParticipacao = false;
+  var ultimaCidade = null;
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function $(id) { return document.getElementById(id); }
+  function cidade() {
+    try {
+      return (typeof state !== "undefined" && state.selectedCity) || "";
+    } catch (e) { return ""; }
+  }
+  function aviso(texto) {
+    try {
+      if (typeof showToast === "function") showToast(texto);
+    } catch (e) {}
+  }
+  function carregar(chave) {
+    try {
+      var v = JSON.parse(localStorage.getItem(chave) || "[]");
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+  function salvar(chave, v) {
+    try { localStorage.setItem(chave, JSON.stringify(v)); } catch (e) {}
+  }
+  function ehAdmin() {
+    try {
+      if (typeof state === "undefined") return false;
+      if (state.isAdmin) return true;
+      var p = state.currentParticipant;
+      if (!p) return false;
+      if (window.portalIsCeo && window.portalIsCeo(p)) return true;
+      return !!(p.isCEO || p.role === "ceo" || p.role === "admin"
+        || p.role === "equipe" || p.role === "ceo_equipe");
+    } catch (e) { return false; }
+  }
+  function sincronizar(tipo, item) {
+    try {
+      if (typeof supabaseAds === "function")
+        supabaseAds("POST", { id: item.id,
+          data: Object.assign({ _type: tipo }, item) });
+    } catch (e) {}
+  }
+  function mesclar(lista, all, tipo, campos) {
+    var mudou = false;
+    (all || []).filter(function (a) {
+      return a && a._type === tipo && a.id;
+    }).forEach(function (a) {
+      if (window.portalDeletedIds && window.portalDeletedIds.has(a.id))
+        return;
+      var existe = null;
+      lista.forEach(function (x) { if (x.id === a.id) existe = x; });
+      var novo = { id: a.id };
+      campos.forEach(function (c) { novo[c] = a[c]; });
+      if (!existe) { lista.push(novo); mudou = true; }
+      else if (Number(a.updatedAt || a.createdAt || 0)
+          >= Number(existe.updatedAt || existe.createdAt || 0)) {
+        campos.forEach(function (c) { existe[c] = a[c]; });
+        mudou = true;
+      }
+    });
+    return mudou;
+  }
+  window.applyPortalDiaValeParticipacoes = function (all) {
+    if (mesclar(participacoes, all, "portal_dia_vale_participacao",
+        ["nome", "cidade", "tipo", "texto", "status",
+         "createdAt", "updatedAt"])) {
+      salvar(CHAVE_PART, participacoes);
+      renderParticipacoes();
+    }
+  };
+  window.applyPortalDiaValeProgramacao = function (all) {
+    if (mesclar(programacoes, all, "portal_dia_vale_programacao",
+        ["tipo", "titulo", "texto", "cidade", "cidadeDestaque",
+         "quando", "status", "createdAt", "updatedAt"])) {
+      salvar(CHAVE_PROG, programacoes);
+      renderProgramacao();
+      renderCidadeDestaque();
+    }
+  };
+
+  /* ---------- Data/hora de Brasilia ---------- */
+  function partesBrasilia() {
+    if (window.__portalSaoPauloParts)
+      return window.__portalSaoPauloParts(new Date());
+    var d = new Date();
+    return { hour: d.getHours(), minute: d.getMinutes(),
+      minutes: d.getHours() * 60 + d.getMinutes(), date: "" };
+  }
+  function diaDoAnoBrasilia() {
+    var data = partesBrasilia().date;
+    if (data) {
+      var p = data.split("-").map(Number);
+      var inicio = Date.UTC(p[0], 0, 0);
+      return Math.floor((Date.UTC(p[0], p[1] - 1, p[2]) - inicio)
+        / 86400000);
+    }
+    var agora = new Date();
+    return Math.floor((agora - new Date(agora.getFullYear(), 0, 0))
+      / 86400000);
+  }
+  /* "2026-12-27T08:00" digitado = horario de Brasilia (UTC-3). */
+  function quandoParaEpoch(valor) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(valor || "");
+    if (!m) return 0;
+    return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] + 3, +m[5]);
+  }
+  function formatarQuando(epoch) {
+    try {
+      return new Date(epoch).toLocaleString("pt-BR", {
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit",
+        timeZone: "America/Sao_Paulo" }) + " (Brasília)";
+    } catch (e) { return ""; }
+  }
+
+  /* ---------- Cidade em destaque verificada ---------- */
+  function cidadesVerificadas() {
+    var dados = null;
+    try {
+      dados = (typeof CITY_PAGES_DATA !== "undefined")
+        ? CITY_PAGES_DATA : null;
+    } catch (e) {}
+    if (!dados) return [];
+    return Object.keys(dados).sort(function (a, b) {
+      return a.localeCompare(b, "pt-BR");
+    }).map(function (nome) {
+      var pagina = dados[nome] || {};
+      var blocos = pagina.blocks || {};
+      return { nome: nome, pagina: pagina, blocos: blocos };
+    }).filter(function (c) {
+      /* So entra com apresentacao e fonte/credito conferivel. */
+      return typeof c.blocos.apresentacao === "string"
+        && c.blocos.apresentacao.trim().length > 20
+        && (c.pagina.fonteWiki || c.pagina.credito);
+    });
+  }
+  function fotoVerificada(c) {
+    var galeria = Array.isArray(c.blocos.galeria) ? c.blocos.galeria : [];
+    for (var i = 0; i < galeria.length; i++) {
+      var f = galeria[i];
+      if (!f || !f.url || !f.credito) continue;
+      if (/ilustrativ|gerada por ia|exemplo/i.test(f.credito)) continue;
+      return f;
+    }
+    return null;
+  }
+  function cidadeProgramadaHoje() {
+    var hoje = partesBrasilia().date;
+    var agora = Date.now();
+    var candidatas = programacoes.filter(function (p) {
+      return p.tipo === "cidade-destaque" && p.status === "programado"
+        && p.cidadeDestaque && Number(p.quando || 0) <= agora
+        && formatarQuando(Number(p.quando)).indexOf(
+             hoje ? hoje.split("-").reverse().join("/") : "") === 0;
+    }).sort(function (a, b) {
+      return Number(b.quando) - Number(a.quando);
+    });
+    return candidatas.length ? candidatas[0].cidadeDestaque : "";
+  }
+  function renderCidadeDestaque() {
+    var caixa = $("dia-vale-cidade-destaque-corpo");
+    if (!caixa) return;
+    var verificadas = cidadesVerificadas();
+    if (!verificadas.length) {
+      caixa.innerHTML = '<p class="dia-vale-vazio">Ainda estamos '
+        + "conferindo as informações das cidades. Sem fonte "
+        + "conferida, a gente não inventa história nem foto.</p>";
+      return;
+    }
+    var programada = cidadeProgramadaHoje();
+    var escolhida = null;
+    verificadas.forEach(function (c) {
+      if (c.nome === programada) escolhida = c;
+    });
+    if (!escolhida)
+      escolhida = verificadas[diaDoAnoBrasilia() % verificadas.length];
+    var foto = fotoVerificada(escolhida);
+    var fonte = escolhida.pagina.credito
+      ? "Informações enviadas por " + esc(escolhida.pagina.credito)
+      : 'Fonte: <a href="' + esc(escolhida.pagina.fonteWiki)
+        + '" target="_blank" rel="noopener">Wikipédia</a>'
+        + " (resumo do Portal)";
+    caixa.innerHTML = '<div class="dia-vale-cidade-destaque">'
+      + '<span class="dia-vale-selo">'
+      + (programada ? "Programada pela administração"
+                    : "Cidade em destaque hoje") + "</span>"
+      + "<h4>⭐ " + esc(escolhida.nome) + "</h4>"
+      + (foto
+          ? '<img src="' + esc(foto.url) + '" alt="'
+            + esc(foto.descricao || ("Foto de " + escolhida.nome))
+            + '" loading="lazy">'
+            + '<span class="dia-vale-fonte">'
+            + esc(foto.descricao || "") + " Foto: "
+            + esc(foto.credito) + "</span>"
+          : '<span class="dia-vale-fonte">Sem foto verificada ainda '
+            + "desta cidade. Morador pode enviar foto na participação "
+            + "abaixo; só aparece depois da aprovação.</span>")
+      + "<p>" + esc(escolhida.blocos.apresentacao) + "</p>"
+      + '<span class="dia-vale-fonte">' + fonte
+      + (escolhida.pagina.updatedAt
+          ? " • Conferido em " + esc(escolhida.pagina.updatedAt) : "")
+      + "</span></div>";
+  }
+
+  /* ---------- Participacao com aprovacao ---------- */
+  var TIPOS_PART = {
+    "mensagem": "💬 Mensagem ou frase",
+    "historia": "📜 História ou curiosidade da cidade",
+    "foto": "📷 Foto de um lugar (descreva o lugar)",
+    "comunidade": "🤝 Novidade da comunidade"
+  };
+  function renderParticipacoes() {
+    var lista = $("dia-vale-participacoes-lista");
+    var fila = $("dia-vale-participacoes-fila");
+    if (!lista || !fila) return;
+    var aprovadas = participacoes.filter(function (p) {
+      return p.status === "aprovado"
+        && !(window.portalDeletedIds
+             && window.portalDeletedIds.has(p.id));
+    }).sort(function (a, b) {
+      return Number(b.updatedAt || b.createdAt || 0)
+        - Number(a.updatedAt || a.createdAt || 0);
+    });
+    lista.innerHTML = aprovadas.length
+      ? aprovadas.map(function (p) {
+          return '<div class="dia-vale-participacao">'
+            + '<span class="dia-vale-selo">Participação aprovada</span>'
+            + "<h4>" + esc(TIPOS_PART[p.tipo] || p.tipo) + "</h4>"
+            + "<p>" + esc(p.texto) + "</p>"
+            + "<small>Enviado por " + esc(p.nome)
+            + (p.cidade ? " • " + esc(p.cidade) : "") + "</small></div>";
+        }).join("")
+      : '<p class="dia-vale-vazio">Nenhuma participação aprovada '
+        + "ainda. A sua pode ser a primeira: envie abaixo e a "
+        + "administração analisa.</p>";
+    if (!ehAdmin()) { fila.innerHTML = ""; return; }
+    var pendentes = participacoes.filter(function (p) {
+      return p.status === "pendente";
+    }).sort(function (a, b) {
+      return Number(a.createdAt || 0) - Number(b.createdAt || 0);
+    });
+    fila.innerHTML = "<h3>🛡️ Para analisar (só administração)</h3>"
+      + (pendentes.length
+          ? pendentes.map(function (p) {
+              return '<div class="dia-vale-participacao" '
+                + 'data-participacao="' + esc(p.id) + '">'
+                + '<span class="dia-vale-selo pendente">'
+                + "Esperando análise</span>"
+                + "<h4>" + esc(TIPOS_PART[p.tipo] || p.tipo) + "</h4>"
+                + "<p>" + esc(p.texto) + "</p>"
+                + "<small>Enviado por " + esc(p.nome)
+                + (p.cidade ? " • " + esc(p.cidade) : "") + "</small>"
+                + '<div class="dia-vale-moderacao">'
+                + '<button type="button" class="dia-vale-aprovar" '
+                + 'data-dia-moderar="aprovado" data-id="' + esc(p.id)
+                + '">✅ Aprovar</button>'
+                + '<button type="button" class="dia-vale-recusar" '
+                + 'data-dia-moderar="recusado" data-id="' + esc(p.id)
+                + '">🚫 Recusar</button></div></div>';
+            }).join("")
+          : '<p class="dia-vale-vazio">Nenhuma participação '
+            + "esperando análise.</p>");
+  }
+  function enviarParticipacao(ev) {
+    ev.preventDefault();
+    var nome = (($("dia-vale-part-nome") || {}).value || "").trim();
+    var tipo = ($("dia-vale-part-tipo") || {}).value || "mensagem";
+    var texto = (($("dia-vale-part-texto") || {}).value || "").trim();
+    if (!nome || !texto) {
+      aviso("Escreva seu nome e a participação.");
+      return;
+    }
+    if (!confirmaParticipacao) {
+      aviso("Toque na confirmação para enviar para análise.");
+      return;
+    }
+    var item = {
+      id: "dia-vale-participacao-" + Date.now() + "-"
+        + Math.floor(Math.random() * 1e6),
+      nome: nome, cidade: cidade(), tipo: tipo, texto: texto,
+      status: "pendente", createdAt: Date.now(), updatedAt: Date.now()
+    };
+    participacoes.unshift(item);
+    salvar(CHAVE_PART, participacoes);
+    sincronizar("portal_dia_vale_participacao", item);
+    $("dia-vale-part-texto").value = "";
+    confirmaParticipacao = false;
+    pintarConfirma();
+    renderParticipacoes();
+    aviso("Enviado para análise. Só aparece depois que a "
+      + "administração aprovar.");
+    var recado = $("dia-vale-part-recado");
+    if (recado) recado.textContent = "✅ Recebido! Sua participação "
+      + "foi para análise da administração e só aparece aqui "
+      + "depois de aprovada.";
+  }
+  /* Botao de confirmar, nao caixinha: um script antigo do
+     versiculo apaga toda caixinha dentro desta secao. */
+  function pintarConfirma() {
+    var b = $("dia-vale-part-confirma");
+    if (!b) return;
+    b.setAttribute("aria-pressed", confirmaParticipacao ? "true" : "false");
+    b.textContent = (confirmaParticipacao ? "☑ " : "☐ ")
+      + "Confirmo que as informações são verdadeiras e autorizo a "
+      + "análise da administração do Portal BR-367. Li e concordo "
+      + "com as regras de publicação do Portal BR-367.";
+  }
+  function moderar(id, status) {
+    if (!ehAdmin()) return;
+    participacoes.forEach(function (p) {
+      if (p.id === id) {
+        p.status = status;
+        p.updatedAt = Date.now();
+        sincronizar("portal_dia_vale_participacao", p);
+      }
+    });
+    salvar(CHAVE_PART, participacoes);
+    renderParticipacoes();
+    aviso(status === "aprovado" ? "Participação aprovada."
+                                : "Participação recusada.");
+  }
+
+  /* ---------- Programacao da administracao ---------- */
+  function renderProgramacao() {
+    var caixaForm = $("dia-vale-programacao-form");
+    var lista = $("dia-vale-programacao-lista");
+    if (!caixaForm || !lista) return;
+    var admin = ehAdmin();
+    ultimoAdmin = admin;
+    ultimaCidade = cidade();
+    if (admin) {
+      if (!$("dia-vale-prog-tipo")) {
+        var opcoesCidade = cidadesVerificadas().map(function (c) {
+          return '<option value="' + esc(c.nome) + '">'
+            + esc(c.nome) + "</option>";
+        }).join("");
+        caixaForm.innerHTML = '<form class="dia-vale-form" '
+          + 'id="dia-vale-programacao-publicar">'
+          + "<label>O que programar"
+          + '<select id="dia-vale-prog-tipo">'
+          + '<option value="novidade">📣 Novidade</option>'
+          + '<option value="mensagem">💬 Mensagem do dia</option>'
+          + '<option value="cidade-destaque">⭐ Cidade em destaque'
+          + "</option></select></label>"
+          + "<label>Título (novidade ou mensagem)"
+          + '<input id="dia-vale-prog-titulo" type="text" '
+          + 'maxlength="90"></label>'
+          + "<label>Texto"
+          + '<textarea id="dia-vale-prog-texto" maxlength="500">'
+          + "</textarea></label>"
+          + "<label>Cidade em destaque (só verificada)"
+          + '<select id="dia-vale-prog-cidade-destaque">'
+          + opcoesCidade + "</select></label>"
+          + "<label>Data e hora de Brasília"
+          + '<input id="dia-vale-prog-quando" type="datetime-local">'
+          + "</label>"
+          + "<label>Mostrar para"
+          + '<select id="dia-vale-prog-cidade">'
+          + '<option value="">Todas as cidades</option>'
+          + '<option value="minha">Só '
+          + esc(cidade() || "minha cidade") + "</option></select></label>"
+          + '<button type="submit" class="dia-vale-publicar">'
+          + "🗓️ Programar</button></form>";
+        $("dia-vale-programacao-publicar")
+          .addEventListener("submit", programar);
+      }
+    } else {
+      caixaForm.innerHTML = "";
+    }
+    var agora = Date.now();
+    var visiveis = programacoes.filter(function (p) {
+      if (p.status !== "programado") return false;
+      if (window.portalDeletedIds && window.portalDeletedIds.has(p.id))
+        return false;
+      if (p.tipo === "cidade-destaque" && !admin) return false;
+      if (!admin && Number(p.quando || 0) > agora) return false;
+      return !p.cidade || p.cidade === cidade();
+    }).sort(function (a, b) {
+      return Number(a.quando || 0) - Number(b.quando || 0);
+    });
+    lista.innerHTML = visiveis.length
+      ? visiveis.map(function (p) {
+          var futuro = Number(p.quando || 0) > agora;
+          var titulo = p.tipo === "cidade-destaque"
+            ? "⭐ Cidade em destaque: " + (p.cidadeDestaque || "")
+            : (p.titulo || (p.tipo === "mensagem"
+                ? "💬 Mensagem do dia" : "📣 Novidade"));
+          return '<div class="dia-vale-programado" data-programacao="'
+            + esc(p.id) + '">'
+            + '<span class="dia-vale-selo programado">'
+            + (futuro ? "Programado" : "No ar") + "</span>"
+            + "<h4>" + esc(titulo) + "</h4>"
+            + (p.texto ? "<p>" + esc(p.texto) + "</p>" : "")
+            + "<small>" + esc(formatarQuando(Number(p.quando || 0)))
+            + (p.cidade ? " • " + esc(p.cidade)
+                        : " • Todas as cidades") + "</small>"
+            + (admin
+                ? '<div class="dia-vale-moderacao">'
+                  + '<button type="button" class="dia-vale-recusar" '
+                  + 'data-dia-cancelar="' + esc(p.id)
+                  + '">🚫 Cancelar</button></div>'
+                : "")
+            + "</div>";
+        }).join("")
+      : '<p class="dia-vale-vazio">'
+        + (admin
+            ? "Nada programado ainda. Programe novidade, mensagem "
+              + "ou cidade em destaque acima."
+            : "Nada programado para agora. Quando a administração "
+              + "programar, aparece aqui na hora marcada.")
+        + "</p>";
+  }
+  function programar(ev) {
+    ev.preventDefault();
+    if (!ehAdmin()) return;
+    var tipo = ($("dia-vale-prog-tipo") || {}).value || "novidade";
+    var titulo = (($("dia-vale-prog-titulo") || {}).value || "").trim();
+    var texto = (($("dia-vale-prog-texto") || {}).value || "").trim();
+    var destaque = ($("dia-vale-prog-cidade-destaque") || {}).value || "";
+    var quando = quandoParaEpoch(
+      ($("dia-vale-prog-quando") || {}).value || "");
+    var escopo = ($("dia-vale-prog-cidade") || {}).value || "";
+    if (!quando) {
+      aviso("Escolha a data e a hora de Brasília.");
+      return;
+    }
+    if (tipo !== "cidade-destaque" && !texto) {
+      aviso("Escreva o texto do que vai entrar no ar.");
+      return;
+    }
+    if (tipo === "cidade-destaque") {
+      var verificada = cidadesVerificadas().some(function (c) {
+        return c.nome === destaque;
+      });
+      if (!verificada) {
+        aviso("Cidade em destaque só com informação verificada.");
+        return;
+      }
+    }
+    var item = {
+      id: "dia-vale-programacao-" + Date.now() + "-"
+        + Math.floor(Math.random() * 1e6),
+      tipo: tipo, titulo: titulo, texto: texto,
+      cidade: escopo === "minha" ? cidade() : "",
+      cidadeDestaque: tipo === "cidade-destaque" ? destaque : "",
+      quando: quando, status: "programado",
+      createdAt: Date.now(), updatedAt: Date.now()
+    };
+    programacoes.unshift(item);
+    salvar(CHAVE_PROG, programacoes);
+    sincronizar("portal_dia_vale_programacao", item);
+    renderProgramacao();
+    renderCidadeDestaque();
+    aviso("Programado para " + formatarQuando(quando) + ".");
+  }
+  function cancelar(id) {
+    if (!ehAdmin()) return;
+    programacoes.forEach(function (p) {
+      if (p.id === id) {
+        p.status = "cancelado";
+        p.updatedAt = Date.now();
+        sincronizar("portal_dia_vale_programacao", p);
+      }
+    });
+    salvar(CHAVE_PROG, programacoes);
+    renderProgramacao();
+    renderCidadeDestaque();
+    aviso("Programação cancelada.");
+  }
+
+  /* ---------- Montagem dentro do Dia no Vale ---------- */
+  function garantir() {
+    var completo = $("dia-vale-completo");
+    if (!completo) return false;
+    if ($("dia-vale-especial")) return true;
+    var caixa = document.createElement("div");
+    caixa.id = "dia-vale-especial";
+    caixa.innerHTML =
+      '<div class="dia-vale-bloco" id="dia-vale-cidade-bloco">'
+      + "<h3>⭐ Cidade em destaque</h3>"
+      + '<p class="dia-vale-explica">Uma cidade do Vale por dia, '
+      + "só com informação verificada e foto com crédito. Sem fonte "
+      + "conferida, a gente não inventa história nem foto.</p>"
+      + '<div id="dia-vale-cidade-destaque-corpo"></div></div>'
+      + '<div class="dia-vale-bloco" id="dia-vale-participacao-bloco">'
+      + "<h3>🤝 Participe do Dia no Vale</h3>"
+      + '<p class="dia-vale-explica">Mande mensagem, história, '
+      + "foto de lugar ou novidade da comunidade. Tudo passa pela "
+      + "análise da administração e só aparece depois de aprovado. "
+      + "Foto de rosto não: só lugar, produto ou paisagem.</p>"
+      + '<div id="dia-vale-participacoes-lista"></div>'
+      + '<form class="dia-vale-form" id="dia-vale-participacao-enviar">'
+      + "<label>Seu nome"
+      + '<input id="dia-vale-part-nome" type="text" maxlength="60" '
+      + 'placeholder="Como quer aparecer"></label>'
+      + "<label>Tipo de participação"
+      + '<select id="dia-vale-part-tipo">'
+      + Object.keys(TIPOS_PART).map(function (k) {
+          return '<option value="' + k + '">' + esc(TIPOS_PART[k])
+            + "</option>";
+        }).join("")
+      + "</select></label>"
+      + "<label>Sua participação"
+      + '<textarea id="dia-vale-part-texto" maxlength="600" '
+      + 'placeholder="Escreva em palavra simples. Se for foto, '
+      + 'descreva o lugar e a administração combina o envio.">'
+      + "</textarea></label>"
+      + '<button type="button" class="dia-vale-check" '
+      + 'id="dia-vale-part-confirma" aria-pressed="false"></button>' 
+      + '<button type="submit" class="dia-vale-publicar">'
+      + "📨 Enviar para análise</button>"
+      + '<p class="dia-vale-explica" id="dia-vale-part-recado"></p>'
+      + "</form>"
+      + '<div id="dia-vale-participacoes-fila"></div></div>'
+      + '<div class="dia-vale-bloco" id="dia-vale-programacao-bloco">'
+      + "<h3>🗓️ Programado pela administração</h3>"
+      + '<p class="dia-vale-explica">Novidade, mensagem e cidade '
+      + "em destaque entram no ar na data e hora de Brasília que a "
+      + "administração programar.</p>"
+      + '<div id="dia-vale-programacao-form"></div>'
+      + '<div id="dia-vale-programacao-lista"></div></div>';
+    var fecho = completo.querySelector(":scope > .dia-vale-explica");
+    if (fecho) completo.insertBefore(caixa, fecho);
+    else completo.appendChild(caixa);
+    $("dia-vale-participacao-enviar")
+      .addEventListener("submit", enviarParticipacao);
+    pintarConfirma();
+    renderCidadeDestaque();
+    renderParticipacoes();
+    renderProgramacao();
+    if (window.__portalLastAdsAll) {
+      window.applyPortalDiaValeParticipacoes(
+        window.__portalLastAdsAll);
+      window.applyPortalDiaValeProgramacao(window.__portalLastAdsAll);
+    }
+    return true;
+  }
+
+  document.addEventListener("click", function (ev) {
+    var alvo = ev.target;
+    if (!alvo || !alvo.closest) return;
+    var sec = $("versiculo-topo");
+    if (!sec || !sec.contains(alvo)) return;
+    if (alvo.closest("#dia-vale-part-confirma")) {
+      confirmaParticipacao = !confirmaParticipacao;
+      pintarConfirma();
+      return;
+    }
+    var moderarBtn = alvo.closest("[data-dia-moderar]");
+    if (moderarBtn) {
+      moderar(moderarBtn.getAttribute("data-id"),
+        moderarBtn.getAttribute("data-dia-moderar"));
+      return;
+    }
+    var cancelarBtn = alvo.closest("[data-dia-cancelar]");
+    if (cancelarBtn) {
+      cancelar(cancelarBtn.getAttribute("data-dia-cancelar"));
+      return;
+    }
+    setTimeout(function () {
+      garantir();
+      if (ehAdmin() !== ultimoAdmin || cidade() !== ultimaCidade) {
+        renderParticipacoes();
+        renderProgramacao();
+      }
+    }, 80);
+  });
+
+  garantir();
+  document.addEventListener("DOMContentLoaded", garantir);
+  window.addEventListener("load", garantir);
+  [700, 2000, 4500].forEach(function (ms) {
+    setTimeout(garantir, ms);
+  });
+  var sec = $("versiculo-topo");
+  if (sec && window.MutationObserver && !$("dia-vale-especial")) {
+    var observador = new MutationObserver(function () {
+      if (garantir()) observador.disconnect();
+    });
+    observador.observe(sec, { childList: true, subtree: true });
+    setTimeout(function () { observador.disconnect(); }, 12000);
+  }
+  setInterval(function () {
+    if (!$("dia-vale-especial")) return;
+    renderProgramacao();
+    renderCidadeDestaque();
+    if (ehAdmin() !== ultimoAdmin || cidade() !== ultimaCidade)
+      renderParticipacoes();
+  }, 30000);
+})();
+</script>
 </body>
 </html>
