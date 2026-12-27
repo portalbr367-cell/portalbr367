@@ -40767,5 +40767,219 @@ html body p.portal-explica-cidade{
   setTimeout(explicar, 2600);
 })();
 </script>
+<style id="portal-botoes-contraste-27-12-css">
+/* Portal: contraste global dos botoes — 27/12/2026.
+   Hierarquia nas cores oficiais, plano, sem 3D e sem balao.
+   Principal terracota, navegacao azul-marinho, positivo verde,
+   novidade/destaque dourado com texto azul-marinho e secundario
+   creme forte com borda/texto azul-marinhos (nunca apagado). */
+html body button[data-portal-btn]:not(#s3a):not(#s3b),
+html body [role="button"][data-portal-btn]:not(#s3a):not(#s3b),
+html body input[type="button"][data-portal-btn]:not(#s3a):not(#s3b),
+html body input[type="submit"][data-portal-btn]:not(#s3a):not(#s3b),
+html body input[type="reset"][data-portal-btn]:not(#s3a):not(#s3b),
+html body a[data-portal-btn]:not(#s3a):not(#s3b){
+  background-color:#E9DCC0 !important;
+  background-image:none !important;
+  color:#172B45 !important;
+  border:1.5px solid #172B45 !important;
+  border-radius:12px !important;
+  box-shadow:none !important;
+  text-shadow:none !important;
+  opacity:1 !important;
+  font-weight:800 !important;
+  line-height:1.25 !important;
+  min-height:40px !important;
+  cursor:pointer !important;
+  -webkit-tap-highlight-color:transparent;
+}
+html body [data-portal-btn="principal"]{background-color:#C2593F !important;color:#FFFFFF !important;border-color:#8F3B28 !important}
+html body [data-portal-btn="navegacao"]{background-color:#172B45 !important;color:#F5EFE6 !important;border-color:#C5A45B !important}
+html body [data-portal-btn="positivo"]{background-color:#526B50 !important;color:#FFFFFF !important;border-color:#354A34 !important}
+html body [data-portal-btn="destaque"]{background-color:#C5A45B !important;color:#172B45 !important;border-color:#8A6D2F !important}
+html body [data-portal-btn="perigo"]{background-color:#8F2D24 !important;color:#FFFFFF !important;border-color:#5F1B15 !important}
+html body [data-portal-btn="secundario"]{background-color:#E9DCC0 !important;color:#172B45 !important;border-color:#172B45 !important}
+/* texto e icone de dentro acompanham a cor do botao */
+html body [data-portal-btn] *:not(img):not(#s3a):not(#s3b){
+  color:inherit !important;
+  text-shadow:none !important;
+}
+html body [data-portal-btn] small{opacity:.92 !important}
+/* escolhido/ativo: azul-marinho com borda dourada, bem visivel */
+html body [data-portal-btn][aria-pressed="true"],
+html body [data-portal-btn][aria-selected="true"],
+html body [data-portal-btn].active,
+html body [data-portal-btn].ativo,
+html body [data-portal-btn].is-active,
+html body [data-portal-btn].selected{
+  background-color:#172B45 !important;color:#F5EFE6 !important;border-color:#C5A45B !important;
+}
+/* estados claros, sem levantar nem sombra (sem 3D) */
+html body button[data-portal-btn]:hover:not(:disabled),
+html body [role="button"][data-portal-btn]:hover,
+html body a[data-portal-btn]:hover{
+  filter:brightness(1.09) !important;
+  transform:none !important;
+  text-decoration:none !important;
+}
+html body button[data-portal-btn]:active:not(:disabled),
+html body [role="button"][data-portal-btn]:active,
+html body a[data-portal-btn]:active{
+  filter:brightness(.9) !important;
+  transform:none !important;
+}
+html body [data-portal-btn]:focus-visible{
+  outline:3px solid #C5A45B !important;
+  outline-offset:2px !important;
+}
+/* desativado de verdade: so quem esta desativado parece desativado */
+html body [data-portal-btn]:disabled,
+html body [data-portal-btn][aria-disabled="true"]{
+  background-color:#8A8F98 !important;color:#FFFFFF !important;border-color:#5F646C !important;
+  opacity:.62 !important;
+  cursor:not-allowed !important;
+  filter:grayscale(.35) !important;
+}
+/* lugares pequenos que ela ja pediu menores continuam menores,
+   mas com o mesmo contraste */
+html body .portal-top-strip [data-portal-btn],
+html body #vagas-emprego [data-portal-btn]{
+  min-height:34px !important;
+}
+html body #stories-bar [data-portal-btn],
+html body #stories-carousel [data-portal-btn],
+html body .portal-acoes-flutuantes [data-portal-btn]{
+  min-height:0 !important;
+}
+/* escuro: secundario nao some no fundo */
+html.portal-dark body [data-portal-btn="secundario"],
+html[data-theme="dark"] body [data-portal-btn="secundario"]{
+  background-color:#2A425F !important;color:#F5EFE6 !important;border-color:#C5A45B !important;
+}
+html.portal-dark body [data-portal-btn]:focus-visible,
+html[data-theme="dark"] body [data-portal-btn]:focus-visible{
+  outline-color:#F5EFE6 !important;
+}
+</style>
+<script id="portal-botoes-contraste-27-12">
+/* Portal: classifica cada botao na hierarquia de cores oficiais.
+   So marca data-portal-btn; nao muda texto, funcao, lugar nem dado.
+   Botao novo que aparecer depois tambem e marcado. */
+(function () {
+  var SEL = 'button, [role="button"], input[type="button"],' +
+    ' input[type="submit"], input[type="reset"],' +
+    ' a[class*="btn"], a[href*="wa.me"]';
+  function norm(t) {
+    return String(t || '').toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function tipo(el) {
+    var t = norm(el.textContent || el.value ||
+      el.getAttribute('aria-label') || '');
+    var c = ' ' + String(el.className || '') + ' ';
+    var oc = String(el.getAttribute('onclick') || '');
+    var href = String(el.getAttribute('href') || '');
+    if (/whatsapp|wa me/.test(t) || href.indexOf('wa.me') >= 0 ||
+        /aprovar|aceitar|aberto agora|disponivel|concluir|seguir|ligar agora|confirmar presenca|marcar como vendido|vendido|alugado/.test(t) ||
+        /bg-emerald|bg-green/.test(c)) return 'positivo';
+    if (/excluir|apagar|remover|recusar|denunciar|bloquear|desativar conta/.test(t) ||
+        /bg-red/.test(c)) return 'perigo';
+    if (/novidade|destaque|premium|ajude o portal|melhor do mes|premio/.test(t) ||
+        /bg-amber|bg-yellow/.test(c)) return 'destaque';
+    if (/anunciar|publicar|cadastrar|enviar|comprar|contatar|pagar|contribuir|salvar|criar|adicionar|participar|confirmar|quero|pedir|anuncie|vender|oferecer/.test(t) ||
+        /bg-terracotta/.test(c) || /openPublishModal/.test(oc))
+      return 'principal';
+    if (/entrar|buscar|pesquisar|acessar|minha conta|adm|administra|inicio|menu|abrir|ver tudo|ver mais|conhecer/.test(t) ||
+        /bg-charcoal|bg-navy|bg-slate-9/.test(c)) return 'navegacao';
+    return 'secundario';
+  }
+  function fora(el) {
+    /* circulo de story, flutuante de icone, estrela e foto de
+       perfil continuam como estao (nao sao botao de frase) */
+    if (el.closest('#stories-bar, #stories-carousel,' +
+        ' .portal-acoes-flutuantes')) return true;
+    var c = String(el.className || '');
+    if (/feedback-star|avatar|story-/.test(c)) return true;
+    var t = norm(el.textContent || el.value || '');
+    if (!t && el.querySelector('img')) return true;
+    return false;
+  }
+  var CORES = {
+    principal: ['#C2593F', '#FFFFFF', '#8F3B28'],
+    navegacao: ['#172B45', '#F5EFE6', '#C5A45B'],
+    positivo: ['#526B50', '#FFFFFF', '#354A34'],
+    destaque: ['#C5A45B', '#172B45', '#8A6D2F'],
+    perigo: ['#8F2D24', '#FFFFFF', '#5F1B15'],
+    secundario: ['#E9DCC0', '#172B45', '#172B45']
+  };
+  function pintar(el, novo) {
+    /* estilo direto vence cor antiga presa no botao (fundo claro
+       com texto claro); so cor/borda/raio/sombra, nada de funcao */
+    var escuro = document.documentElement.classList.contains('portal-dark') ||
+      document.documentElement.getAttribute('data-theme') === 'dark';
+    var escolhido = el.getAttribute('aria-pressed') === 'true' ||
+      el.getAttribute('aria-selected') === 'true' ||
+      /(^| )(active|ativo|is-active|selected)( |$)/.test(el.className || '');
+    var cor = escolhido ? CORES.navegacao :
+      (novo === 'secundario' && escuro ?
+        ['#2A425F', '#F5EFE6', '#C5A45B'] : CORES[novo]);
+    if (el.disabled || el.getAttribute('aria-disabled') === 'true')
+      cor = ['#8A8F98', '#FFFFFF', '#5F646C'];
+    el.style.setProperty('background-color', cor[0], 'important');
+    el.style.setProperty('background-image', 'none', 'important');
+    el.style.setProperty('color', cor[1], 'important');
+    el.style.setProperty('border-color', cor[2], 'important');
+    el.style.setProperty('box-shadow', 'none', 'important');
+    el.style.setProperty('border-radius', '12px', 'important');
+    el.style.setProperty('opacity',
+      (el.disabled || el.getAttribute('aria-disabled') === 'true') ?
+        '.62' : '1', 'important');
+  }
+  function marcar(raiz) {
+    try {
+      var lista = [];
+      if (raiz && raiz.nodeType === 1) {
+        if (raiz.matches && raiz.matches(SEL)) lista.push(raiz);
+        if (raiz.querySelectorAll)
+          lista = lista.concat([].slice.call(raiz.querySelectorAll(SEL)));
+      } else {
+        lista = [].slice.call(document.querySelectorAll(SEL));
+      }
+      lista.forEach(function (el) {
+        if (fora(el)) return;
+        var novo = tipo(el);
+        if (el.getAttribute('data-portal-btn') !== novo)
+          el.setAttribute('data-portal-btn', novo);
+        pintar(el, novo);
+      });
+    } catch (e) {}
+  }
+  marcar();
+  setTimeout(marcar, 700);
+  setTimeout(marcar, 2200);
+  try {
+    var fila = [], agendado = false;
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) {
+        [].slice.call(m.addedNodes || []).forEach(function (n) {
+          fila.push(n);
+        });
+        if (m.type === 'attributes' && m.target.matches &&
+            m.target.matches(SEL)) fila.push(m.target);
+      });
+      if (agendado) return;
+      agendado = true;
+      setTimeout(function () {
+        agendado = false;
+        var itens = fila; fila = [];
+        itens.forEach(marcar);
+      }, 120);
+    }).observe(document.body, { childList: true, subtree: true,
+      attributes: true,
+      attributeFilter: ['aria-pressed', 'aria-selected', 'class', 'disabled'] });
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
