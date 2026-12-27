@@ -40691,5 +40691,81 @@ html body p.portal-explica-item{
   setTimeout(explicar, 2600);
 })();
 </script>
+<style id="portal-explica-cidade-26-12-css">
+/* EXPLICA-CIDADE-26-12: linha simples do que e, no lugar, sem
+   balao, sem sombra, sem caixa (pedido da Adellia). */
+html body p.portal-explica-cidade{
+  font-size:12.5px !important;
+  line-height:1.4 !important;
+  margin:2px 0 4px !important;
+  padding:0 !important;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  text-shadow:none !important;
+  opacity:.88 !important;
+}
+</style>
+<script id="portal-explica-cidade-26-12">
+/* EXPLICA-CIDADE-26-12: explica em palavra simples o que e
+   aniversario da cidade, antes e hoje, mural da saudade e
+   memoria da cidade, no lugar onde ja estao, sem mover, sem
+   apagar e sem balao (pedido da Adellia). A linha entra logo
+   depois da faixa do titulo, antes do conteudo que ja existe. */
+(function () {
+  var EXPLICA = {
+    "aniversario da cidade":
+      "É o dia em que a cidade faz aniversário. Aqui aparece a contagem pra esse dia, todo ano.",
+    "antes e hoje":
+      "É a foto antiga de um lugar do lado da foto de hoje, pra ver como o lugar mudou.",
+    "mural da saudade":
+      "É o recado de quem mora longe pra cidade onde nasceu ou morou.",
+    "memoria da cidade":
+      "É a foto antiga e a história da cidade guardadas aqui, pra não se perderem."
+  };
+  function normalizar(t) {
+    return String(t || "").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function linha(texto) {
+    var p = document.createElement("p");
+    p.className = "portal-explica portal-explica-item portal-explica-cidade";
+    p.textContent = texto;
+    return p;
+  }
+  function jaTem(ancora, texto) {
+    var irmao = ancora && ancora.nextElementSibling;
+    for (var i = 0; i < 3 && irmao; i++) {
+      if (irmao.classList &&
+          (irmao.classList.contains("portal-explica-cidade") ||
+           irmao.classList.contains("portal-explica"))) return true;
+      if (normalizar(irmao.textContent) === normalizar(texto)) return true;
+      irmao = irmao.nextElementSibling;
+    }
+    return false;
+  }
+  function explicar() {
+    try {
+      document.querySelectorAll("main h2, main h3").forEach(function (h) {
+        if (h.closest("[id*='modal'], [id*='admin'], dialog")) return;
+        var t = normalizar(h.textContent);
+        Object.keys(EXPLICA).forEach(function (chave) {
+          if (t !== chave && t.indexOf(chave + " ") !== 0) return;
+          var pai = h.parentElement;
+          var ancora = (pai && /flex/.test(pai.className || "")) ? pai : h;
+          if (jaTem(ancora, EXPLICA[chave]) || !ancora.parentElement) return;
+          ancora.parentElement.insertBefore(
+            linha(EXPLICA[chave]), ancora.nextSibling);
+        });
+      });
+    } catch (e) {}
+  }
+  explicar();
+  setTimeout(explicar, 900);
+  setTimeout(explicar, 2600);
+})();
+</script>
 </body>
 </html>
