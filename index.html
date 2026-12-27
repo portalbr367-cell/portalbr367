@@ -40873,12 +40873,12 @@ html[data-theme="dark"] body [data-portal-btn]:focus-visible{
     return false;
   }
   var CORES = {
-    principal: ['#C2593F', '#FFFFFF', '#8F3B28'],
-    navegacao: ['#172B45', '#F5EFE6', '#C5A45B'],
-    positivo: ['#526B50', '#FFFFFF', '#354A34'],
-    destaque: ['#C5A45B', '#172B45', '#8A6D2F'],
-    perigo: ['#8F2D24', '#FFFFFF', '#5F1B15'],
-    secundario: ['#E9DCC0', '#172B45', '#172B45']
+    principal: ['#B85C42', '#FFFFFF', '#A34E36'],
+    navegacao: ['#F6EFE3', '#2F3E50', '#E7DCCB'],
+    positivo: ['#66785F', '#FFFFFF', '#55664F'],
+    destaque: ['#F3DDD2', '#2F3E50', '#E3B7A6'],
+    perigo: ['#A84A3F', '#FFFFFF', '#8F3B32'],
+    secundario: ['#FFFFFF', '#2F3E50', '#E7DCCB']
   };
   function pintar(el, novo) {
     /* estilo direto vence cor antiga presa no botao (fundo claro
@@ -40888,11 +40888,11 @@ html[data-theme="dark"] body [data-portal-btn]:focus-visible{
     var escolhido = el.getAttribute('aria-pressed') === 'true' ||
       el.getAttribute('aria-selected') === 'true' ||
       /(^| )(active|ativo|is-active|selected)( |$)/.test(el.className || '');
-    var cor = escolhido ? CORES.navegacao :
+    var cor = escolhido ? ['#F3DDD2', '#2F3E50', '#B85C42'] :
       (novo === 'secundario' && escuro ?
-        ['#2A425F', '#F5EFE6', '#C5A45B'] : CORES[novo]);
+        ['#FFFFFF', '#2F3E50', '#E7DCCB'] : CORES[novo]);
     if (el.disabled || el.getAttribute('aria-disabled') === 'true')
-      cor = ['#8A8F98', '#FFFFFF', '#5F646C'];
+      cor = ['#EDE6DA', '#94A3B8', '#E7DCCB'];
     el.style.setProperty('background-color', cor[0], 'important');
     el.style.setProperty('background-image', 'none', 'important');
     el.style.setProperty('color', cor[1], 'important');
@@ -41243,5 +41243,279 @@ html body main #stories-bar#stories-bar #stories-carousel#stories-carousel > div
   setTimeout(aplicar, 4500);
 })();
 </script>
+<style id="portal-cores-modelo-27-12-css">
+/* Portal: cores do modelo — 27/12/2026.
+   Pedido Adellia (imagem de referencia como modelo visual):
+   fundo bege muito claro, cartoes brancos arredondados, areas
+   internas em bege suave, selecao em bege rosado, botoes em
+   terracota suave, texto azul acinzentado escuro, bordas finas
+   e discretas, sombra leve, campos brancos elegantes.
+   Sem neon, sem fundo escuro, sem botao exagerado, sem 3D/balao.
+   So visual: funcao, texto, lugar e estrutura intocados.
+   Vale tambem no tema escuro: o modelo e claro e uniforme. */
+:root{
+  --modelo-fundo:#FAF6EF;
+  --modelo-cartao:#FFFFFF;
+  --modelo-interno:#F6EFE3;
+  --modelo-selecao:#F3DDD2;
+  --modelo-terracota:#B85C42;
+  --modelo-terracota-forte:#A34E36;
+  --modelo-terracota-claro:#F7E3DA;
+  --modelo-texto:#334155;
+  --modelo-titulo:#2F3E50;
+  --modelo-suave:#64748B;
+  --modelo-borda:#E7DCCB;
+  --modelo-verde:#66785F;
+  --modelo-sombra:0 1px 3px rgba(90,70,50,.07),0 4px 14px rgba(90,70,50,.05);
+}
+/* fundo bege muito claro em tudo, claro ou escuro */
+html,html.portal-dark,html[data-theme="dark"],
+html body,html.portal-dark body,html[data-theme="dark"] body{
+  background-color:var(--modelo-fundo) !important;
+  background-image:none !important;
+  color:var(--modelo-texto) !important;
+}
+html body main{background-color:transparent !important;color:var(--modelo-texto) !important}
+/* topo e rodape no mesmo modelo, sem faixa escura */
+html body header.portal-main-header{
+  background-color:#FCF8F1 !important;
+  background-image:none !important;
+  border-bottom:1px solid var(--modelo-borda) !important;
+  box-shadow:0 1px 4px rgba(90,70,50,.06) !important;
+  color:var(--modelo-texto) !important;
+  backdrop-filter:none !important;
+}
+html body footer,html body footer.bg-charcoal-900:not(button):not(a):not(input){
+  background-color:var(--modelo-interno) !important;
+  background-image:none !important;
+  border-top:1px solid var(--modelo-borda) !important;
+  color:var(--modelo-texto) !important;
+}
+/* cartoes brancos arredondados, borda fina, sombra leve */
+html body .bg-white:not(button):not(input):not(select):not(textarea),
+html body .bg-sand-50:not(button):not(input):not(select):not(textarea),
+html body .clay-card:not(button){
+  background-color:var(--modelo-cartao) !important;
+  background-image:none !important;
+  border-color:var(--modelo-borda) !important;
+  box-shadow:var(--modelo-sombra) !important;
+  color:var(--modelo-texto) !important;
+}
+/* areas internas em bege suave */
+html body .bg-sand-100:not(button):not(input):not(select):not(textarea),
+html body .bg-amber-50:not(button):not(input):not(select):not(textarea),
+html body .bg-orange-50:not(button):not(input):not(select):not(textarea){
+  background-color:var(--modelo-interno) !important;
+  background-image:none !important;
+  border-color:var(--modelo-borda) !important;
+  color:var(--modelo-texto) !important;
+}
+/* selecao/destaque suave em bege rosado */
+html body .bg-sand-200:not(button):not(input):not(select):not(textarea),
+html body .bg-terracotta-100:not(button):not(input):not(select):not(textarea),
+html body .bg-rose-50:not(button):not(input):not(select):not(textarea){
+  background-color:var(--modelo-selecao) !important;
+  background-image:none !important;
+  border-color:var(--modelo-borda) !important;
+  color:var(--modelo-texto) !important;
+}
+/* caixa que era escura vira cartao claro do modelo
+   (foto e etiqueta sobre foto ficam como estao) */
+html body .bg-charcoal-900:not(button):not(a):not(input):not(footer),
+html body .bg-charcoal-800:not(button):not(a):not(input):not(footer),
+html body .bg-slate-900:not(button):not(a):not(input):not(footer),
+html body .bg-slate-800:not(button):not(a):not(input):not(footer){
+  background-color:var(--modelo-cartao) !important;
+  background-image:none !important;
+  border-color:var(--modelo-borda) !important;
+  color:var(--modelo-texto) !important;
+}
+/* texto azul acinzentado escuro; titulo um pouco mais fechado */
+html body h1,html body h2,html body h3,html body h4,
+html body .text-charcoal-900,html body .text-charcoal-800,
+html body .text-slate-900,html body .text-slate-800{
+  color:var(--modelo-titulo) !important;
+  text-shadow:none !important;
+}
+html body p,html body li,html body label,html body td,html body th,
+html body .text-charcoal-800\/70,html body .text-charcoal-800\/75,
+html body .text-charcoal-800\/80,html body .text-charcoal-800\/85,
+html body .text-charcoal-800\/60,html body .text-sand-200,
+html body .text-sand-100,html body .text-gray-600,html body .text-gray-500{
+  color:var(--modelo-texto) !important;
+  text-shadow:none !important;
+}
+/* branco so onde o fundo continua escuro de verdade:
+   botao terracota/verde, etiqueta sobre foto, flutuante */
+html body .text-white:not(button):not(a):not([class*="bg-black"]):not([class*="bg-emerald"]):not([class*="bg-terracotta"]):not([class*="bg-red"]){
+  color:var(--modelo-texto) !important;
+}
+/* detalhe terracota suave no texto de destaque */
+html body .text-terracotta-700,html body .text-terracotta-600,
+html body .text-terracotta-500{
+  color:var(--modelo-terracota-forte) !important;
+}
+/* bordas finas e discretas */
+html body .border-sand-300,html body .border-sand-200,
+html body .border-charcoal-800,html body .border-slate-300,
+html body .border-gray-200,html body .border-gray-300{
+  border-color:var(--modelo-borda) !important;
+}
+html body [class*="border-terracotta-500"]{
+  border-color:#E3B7A6 !important;
+}
+/* sombra sempre leve, nunca 3D/balao */
+html body .shadow,html body .shadow-sm,html body .shadow-md,
+html body .shadow-lg,html body .shadow-xl,html body .shadow-2xl{
+  box-shadow:var(--modelo-sombra) !important;
+}
+/* campos brancos elegantes */
+html body input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]),
+html body select,html body textarea{
+  background-color:#FFFFFF !important;
+  background-image:none !important;
+  color:var(--modelo-texto) !important;
+  border:1px solid var(--modelo-borda) !important;
+  border-radius:12px !important;
+  box-shadow:none !important;
+  outline:none !important;
+}
+html body input::placeholder,html body textarea::placeholder{
+  color:#94A3B8 !important;
+  opacity:1 !important;
+}
+html body input:focus,html body select:focus,html body textarea:focus{
+  border-color:var(--modelo-terracota) !important;
+  box-shadow:0 0 0 3px var(--modelo-selecao) !important;
+}
+html body input[type="checkbox"],html body input[type="radio"]{
+  accent-color:var(--modelo-terracota) !important;
+}
+/* botoes do modelo, na hierarquia que ja existia */
+html body [data-portal-btn="principal"]{
+  background-color:var(--modelo-terracota) !important;
+  color:#FFFFFF !important;
+  border:1px solid var(--modelo-terracota-forte) !important;
+  box-shadow:none !important;
+}
+html body [data-portal-btn="navegacao"]{
+  background-color:var(--modelo-interno) !important;
+  color:var(--modelo-titulo) !important;
+  border:1px solid var(--modelo-borda) !important;
+  box-shadow:none !important;
+}
+html body [data-portal-btn="positivo"]{
+  background-color:var(--modelo-verde) !important;
+  color:#FFFFFF !important;
+  border:1px solid #55664F !important;
+  box-shadow:none !important;
+}
+html body [data-portal-btn="destaque"]{
+  background-color:var(--modelo-selecao) !important;
+  color:var(--modelo-titulo) !important;
+  border:1px solid #E3B7A6 !important;
+  box-shadow:none !important;
+}
+html body [data-portal-btn="perigo"]{
+  background-color:#A84A3F !important;
+  color:#FFFFFF !important;
+  border:1px solid #8F3B32 !important;
+  box-shadow:none !important;
+}
+html body [data-portal-btn="secundario"],
+html.portal-dark body [data-portal-btn="secundario"],
+html[data-theme="dark"] body [data-portal-btn="secundario"]{
+  background-color:#FFFFFF !important;
+  color:var(--modelo-titulo) !important;
+  border:1px solid var(--modelo-borda) !important;
+  box-shadow:none !important;
+}
+/* escolhido/ativo: bege rosado com borda terracota suave */
+html body [data-portal-btn][aria-pressed="true"],
+html body [data-portal-btn][aria-selected="true"],
+html body [data-portal-btn].active,
+html body [data-portal-btn].ativo,
+html body [data-portal-btn].is-active,
+html body [data-portal-btn].selected{
+  background-color:var(--modelo-selecao) !important;
+  color:var(--modelo-titulo) !important;
+  border-color:var(--modelo-terracota) !important;
+}
+/* botao/link colorido fora da marcacao entra no modelo tambem */
+html body button.bg-terracotta-500,html body a.bg-terracotta-500,
+html body button.bg-terracotta-600,html body a.bg-terracotta-600{
+  background-color:var(--modelo-terracota) !important;
+  background-image:none !important;
+  color:#FFFFFF !important;
+  border:1px solid var(--modelo-terracota-forte) !important;
+  box-shadow:none !important;
+}
+html body button.bg-charcoal-900,html body a.bg-charcoal-900,
+html body button.bg-slate-900,html body a.bg-slate-900{
+  background-color:var(--modelo-interno) !important;
+  background-image:none !important;
+  color:var(--modelo-titulo) !important;
+  border:1px solid var(--modelo-borda) !important;
+  box-shadow:none !important;
+}
+html body button.bg-emerald-600,html body a.bg-emerald-600,
+html body button.bg-green-600,html body a.bg-green-600{
+  background-color:var(--modelo-verde) !important;
+  background-image:none !important;
+  color:#FFFFFF !important;
+  border:1px solid #55664F !important;
+  box-shadow:none !important;
+}
+html body button.bg-sand-50,html body a.bg-sand-50,
+html body button.bg-white,html body a.bg-white{
+  background-color:#FFFFFF !important;
+  color:var(--modelo-titulo) !important;
+  border:1px solid var(--modelo-borda) !important;
+  box-shadow:none !important;
+}
+html body button.bg-sand-100,html body a.bg-sand-100{
+  background-color:var(--modelo-interno) !important;
+  color:var(--modelo-titulo) !important;
+  border:1px solid var(--modelo-borda) !important;
+  box-shadow:none !important;
+}
+/* estados: clareia/escurece um pouco, sem levantar (sem 3D) */
+html body [data-portal-btn]:hover:not(:disabled){
+  filter:brightness(1.04) !important;
+  transform:none !important;
+}
+html body [data-portal-btn]:active:not(:disabled){
+  filter:brightness(.96) !important;
+  transform:none !important;
+}
+html body [data-portal-btn]:focus-visible,
+html.portal-dark body [data-portal-btn]:focus-visible,
+html[data-theme="dark"] body [data-portal-btn]:focus-visible{
+  outline:2px solid var(--modelo-terracota) !important;
+  outline-offset:2px !important;
+}
+html body [data-portal-btn]:disabled,
+html body [data-portal-btn][aria-disabled="true"]{
+  background-color:#EDE6DA !important;
+  color:#94A3B8 !important;
+  border-color:var(--modelo-borda) !important;
+  opacity:.75 !important;
+  filter:none !important;
+}
+/* janela/modal e menu no mesmo modelo */
+html body [role="dialog"],html body dialog,html body .modal,
+html body [class*="modal"] > div{
+  color:var(--modelo-texto) !important;
+}
+html body table{background-color:#FFFFFF !important;color:var(--modelo-texto) !important}
+html body thead,html body th{background-color:var(--modelo-interno) !important;color:var(--modelo-titulo) !important}
+html body tr{border-color:var(--modelo-borda) !important}
+/* selecao de texto bege rosado */
+html body ::selection{background:var(--modelo-selecao);color:var(--modelo-titulo)}
+/* story, foto e flutuante continuam como estao (circulo/foto) */
+html body #stories-bar,html body #stories-carousel{
+  color:var(--modelo-texto) !important;
+}
+</style>
 </body>
 </html>
