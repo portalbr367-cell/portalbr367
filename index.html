@@ -7621,7 +7621,7 @@ html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-ac
     <!-- VAGAS-EMPREGO-26-12: vaga tem area propria, fora dos classificados -->
     <section id="vagas-emprego" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6" aria-label="Vagas de emprego">
       <div class="vaga-caixa">
-        <span style="font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#C2593F">Só para quem está contratando</span>
+        <span style="font-size:9px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#C2593F">Só para quem está contratando</span>
         <h2>💼 Vagas de emprego — <span id="vaga-cidade-titulo">Turmalina-MG</span></h2>
         <p class="vaga-sub">Empresa, comércio ou pessoa que quer contratar publica a vaga aqui. Quem procura trabalho vê a vaga e manda o currículo direto no WhatsApp de quem contrata. Vaga não paga por 30 dias e a renovação não paga.</p>
         <div class="vaga-acoes">
@@ -7658,8 +7658,8 @@ html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-ac
         </div>
 
         <div id="vaga-form-box" class="vaga-form" hidden>
-          <h3 id="vaga-form-titulo" style="font-size:20px;margin:0 0 6px">Anunciar vaga</h3>
-          <p class="vaga-sub" style="margin:0 0 14px">Preencha só se você está contratando. Não é lugar para procurar emprego.</p>
+          <h3 id="vaga-form-titulo" style="font-size:11.5px;margin:0 0 3px">Anunciar vaga</h3>
+          <p class="vaga-sub" style="margin:0 0 6px">Preencha só se você está contratando. Não é lugar para procurar emprego.</p>
           <form id="vaga-form" autocomplete="off" onsubmit="return portalSalvarVaga(event)">
             <input type="hidden" id="vaga-edit-id">
             <fieldset><legend>Informações da vaga</legend><div class="vaga-campos">
@@ -7712,7 +7712,7 @@ html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-ac
         </div>
 
         <div id="vaga-minhas-box" class="vaga-minhas"></div>
-        <h3 style="font-size:18px;margin:20px 0 0">Vagas abertas</h3>
+        <h3 style="font-size:11.5px;margin:8px 0 0">Vagas abertas</h3>
         <div id="vaga-lista" class="vaga-grade"></div>
       </div>
     </section>
@@ -38722,6 +38722,53 @@ html body main #vagas-emprego .vaga-minha-acoes button{min-height:30px!important
 }
 #artesanato-vale .arte-destaque p{
   font-size:11px;line-height:1.3;
+}
+</style>
+<style id="portal-vagas-menores-26-12">
+/* Vagas de emprego: letras e quadros ainda menores, compacto.
+   So #vagas-emprego; cores, textos e funcoes iguais. */
+html body main #vagas-emprego{padding-top:10px!important;padding-bottom:10px!important}
+html body main #vagas-emprego .vaga-caixa{padding:7px!important;border-radius:13px!important}
+html body main #vagas-emprego .vaga-caixa>span{font-size:9px!important;letter-spacing:.1em!important}
+html body main #vagas-emprego h2{font-size:14px!important;line-height:1.12!important;margin:2px 0 0!important}
+html body main #vagas-emprego h3{font-size:11.5px!important;line-height:1.15!important;margin:0 0 3px!important}
+html body main #vagas-emprego .vaga-sub{font-size:10px!important;line-height:1.3!important;margin:3px 0 0!important}
+html body main #vagas-emprego .vaga-acoes{gap:5px!important;margin:6px 0!important}
+html body main #vagas-emprego button,html body main #vagas-emprego .vaga-zap{
+  min-height:30px!important;padding:5px 8px!important;font-size:10px!important;border-radius:9px!important}
+html body main #vagas-emprego .vaga-filtros{gap:5px!important;padding:6px!important;
+  border-radius:10px!important;margin:6px 0!important}
+html body main #vagas-emprego label{font-size:9.5px!important;line-height:1.2!important}
+html body main #vagas-emprego input,html body main #vagas-emprego select,
+html body main #vagas-emprego textarea{padding:5px 7px!important;font-size:11px!important;
+  border-radius:8px!important;margin-top:2px!important;min-height:30px!important}
+html body main #vagas-emprego textarea{min-height:44px!important}
+html body main #vagas-emprego .vaga-grade{gap:6px!important;margin-top:6px!important}
+html body main #vagas-emprego .vaga-cartao{padding:7px!important;border-radius:11px!important;
+  border-top-width:3px!important;gap:4px!important}
+html body main #vagas-emprego .vaga-cargo{font-size:12.5px!important;line-height:1.15!important}
+html body main #vagas-emprego .vaga-empresa{font-size:10.5px!important}
+html body main #vagas-emprego .vaga-meta{gap:3px!important}
+html body main #vagas-emprego .vaga-meta span{font-size:8.5px!important;padding:1px 6px!important}
+html body main #vagas-emprego .vaga-salario{font-size:11.5px!important}
+html body main #vagas-emprego .vaga-detalhes{font-size:10px!important;line-height:1.35!important;padding-top:5px!important}
+html body main #vagas-emprego .vaga-detalhes p{margin:0 0 4px!important}
+html body main #vagas-emprego .vaga-ajuda{font-size:9px!important}
+html body main #vagas-emprego .vaga-vazio{padding:8px!important;font-size:10px!important;border-radius:10px!important}
+html body main #vagas-emprego .vaga-form{margin-top:6px!important;padding:7px!important;border-radius:11px!important}
+html body main #vagas-emprego fieldset{padding:6px!important;border-radius:10px!important;margin:0 0 6px!important}
+html body main #vagas-emprego legend{font-size:10.5px!important;padding:0 4px!important}
+html body main #vagas-emprego .vaga-campos{gap:5px!important}
+html body main #vagas-emprego .vaga-check{font-size:10px!important;gap:5px!important}
+html body main #vagas-emprego .vaga-check input{width:14px!important;height:14px!important;
+  min-height:14px!important;flex-basis:14px!important}
+html body main #vagas-emprego .vaga-minhas{margin-top:7px!important}
+html body main #vagas-emprego .vaga-minha{padding:6px!important;border-radius:10px!important;
+  margin-top:5px!important;font-size:10.5px!important;gap:5px!important}
+html body main #vagas-emprego .vaga-minha-acoes button{min-height:27px!important;padding:4px 7px!important}
+@media(max-width:640px){
+  html body main #vagas-emprego .vaga-caixa{padding:7px!important}
+  html body main #vagas-emprego .vaga-acoes button{flex:1 1 110px!important}
 }
 </style>
 </body>
