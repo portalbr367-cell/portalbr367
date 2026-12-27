@@ -6235,29 +6235,7 @@ html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-ac
   </div>
 
   <main class="flex-1">
-
-    <!-- DIA-NO-VALE-26-12: no lugar do versiculo, mesmo
-         tamanho e mesmo retangulo (mesmas classes). -->
-    <section id="versiculo-topo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
-      <div class="clay-card palavra-hoje-card">
-        <div class="palavra-hoje-topo">
-          <div class="palavra-hoje-titulo-linha">
-            <span class="palavra-hoje-icone" aria-hidden="true">🌅</span>
-            <h2>DIA NO VALE</h2>
-          </div>
-          <p class="palavra-hoje-subtitulo">O que tem hoje na sua cidade.</p>
-        </div>
-        <div class="palavra-hoje-corpo">
-          <p id="dia-vale-texto">Bom dia, Vale! Café passado e coração leve pra começar.</p>
-          <p id="dia-vale-cidade"></p>
-          <div class="palavra-hoje-rodape">
-            <span id="dia-vale-data"></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== HERO DA PÁGINA INICIAL ==================== -->
+<!-- ==================== HERO DA PÁGINA INICIAL ==================== -->
     <section id="hero-portal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3">
       <div class="clay-card border border-sand-300 text-charcoal-900 rounded-3xl p-3 sm:p-5 shadow-sm space-y-3">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
@@ -41102,6 +41080,103 @@ html body #quadro-avisos button[onclick^="portalOpenAvisoCategoria"] small{
     }).observe(document.body, { subtree: true, attributes: true,
       attributeFilter: ['style'] });
   } catch (e) {}
+})();
+</script>
+<style id="portal-sem-dia-vale-story-27-12-css">
+/* Portal: Dia no Vale fora — 27/12/2026.
+   Pedido dela: tirar o Dia no Vale do portal todo, sem resto.
+   A secao sai do arquivo e esta trava impede qualquer script
+   antigo de remontar o cartao/painel dela na tela. */
+html body #versiculo-topo,
+html body #dia-no-vale-conteudo,
+html body #dia-vale-completo,
+html body #dia-vale-especial{
+  display:none !important;
+}
+/* Portal: circulo Adicionar story inteiro — 27/12/2026.
+   Causa do corte: a fileira dos stories rola pro lado
+   (overflow-x:auto) e nao tinha respiro por dentro; o anel
+   dourado do Adicionar (contorno 2px afastado 2px do circulo)
+   encostava na borda esquerda/de cima da fileira e era cortado,
+   e o nome embaixo ficava espremido. So respiro e tamanho
+   presos dentro da fileira: mesmo lugar, cor, texto e funcao,
+   sem mexer no resto. */
+html body main #stories-bar#stories-bar #stories-carousel#stories-carousel{
+  padding:8px 8px 10px !important;
+  box-sizing:border-box !important;
+  align-items:flex-start !important;
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+  scroll-padding-left:8px !important;
+}
+html body main #stories-bar#stories-bar #stories-carousel#stories-carousel > button{
+  flex:0 0 76px !important;
+  width:76px !important;
+  min-width:76px !important;
+  max-width:76px !important;
+  padding:4px 2px 2px !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+  overflow:visible !important;
+  align-items:center !important;
+}
+html body main #stories-bar#stories-bar #stories-carousel#stories-carousel > button > div:first-child{
+  width:64px !important;
+  height:64px !important;
+  min-width:64px !important;
+  min-height:64px !important;
+  max-width:64px !important;
+  max-height:64px !important;
+  flex:0 0 64px !important;
+  margin:0 auto !important;
+  box-sizing:border-box !important;
+  overflow:visible !important;
+}
+html body main #stories-bar#stories-bar #stories-carousel#stories-carousel > button > span{
+  display:block !important;
+  width:100% !important;
+  max-width:72px !important;
+  margin:0 auto !important;
+  text-align:center !important;
+  white-space:normal !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+  line-height:1.15 !important;
+  border-radius:0 !important;
+}
+html body main #stories-bar#stories-bar #stories-carousel#stories-carousel > div{
+  min-width:0 !important;
+  align-self:center !important;
+}
+</style>
+<script id="portal-sem-dia-vale-story-27-12">
+/* Portal: Dia no Vale fora — 27/12/2026.
+   Remove qualquer resto do Dia no Vale que script antigo tente
+   remontar (cartao, painel, completo, especial e atalho com o
+   nome dele). Sem observador continuo: so na abertura e em
+   poucos tempos depois, pra nao pesar no celular dela. */
+(function () {
+  function tirar() {
+    try {
+      ["versiculo-topo", "dia-no-vale-conteudo",
+       "dia-vale-completo", "dia-vale-especial"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+      });
+      document.querySelectorAll(
+        'a[href="#versiculo-topo"], [data-dia-alvo], ' +
+        '[data-dia-categoria], [data-dia-acao]'
+      ).forEach(function (el) {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      });
+    } catch (e) {}
+  }
+  tirar();
+  document.addEventListener("DOMContentLoaded", tirar);
+  window.addEventListener("load", tirar);
+  [300, 1000, 2500, 5000].forEach(function (ms) {
+    setTimeout(tirar, ms);
+  });
 })();
 </script>
 </body>
