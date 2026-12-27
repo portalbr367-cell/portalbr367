@@ -6889,7 +6889,7 @@ html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-ac
           <select autocomplete="off" id="rent-filter-city" onchange="portalRenderRentals()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold" aria-label="Filtrar aluguel por cidade"><option value="ATUAL">Cidade: a selecionada</option></select>
           <input type="text" id="rent-filter-neighborhood" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" oninput="portalRenderRentals()" placeholder="Filtrar por bairro ou comunidade..." class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl" />
           <select autocomplete="off" id="rent-filter-type" onchange="portalRenderRentals()" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold" aria-label="Tipo de imóvel">
-            <option value="ALL">Tipo: todos</option><option value="Casa">Casa</option><option value="Apartamento">Apartamento</option><option value="Kitnet">Kitnet</option><option value="Sítio">Sítio</option><option value="Outro">Outro</option>
+            <option value="ALL">Tipo: todos</option><option value="Casa">Casas para alugar</option><option value="Apartamento">Apartamentos para alugar</option><option value="Kitnet">Kitnets</option><option value="Quarto">Quartos para alugar</option><option value="Sítio e chácara">Sítios e chácaras</option><option value="Loja e ponto comercial">Lojas e pontos comerciais</option><option value="Galpão">Galpões</option><option value="Outro">Outros imóveis</option>
           </select>
         </div>
         <div id="rentals-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -8290,7 +8290,7 @@ html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-ac
         <input autocomplete="off" type="hidden" id="rent-edit-id" value="" />
         <p class="font-extrabold text-charcoal-900 text-sm">1. Informações do imóvel</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="font-bold text-charcoal-800 block mb-1">Tipo de imóvel *</label><select autocomplete="off" id="rent-type"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="Casa">Casa</option><option value="Apartamento">Apartamento</option><option value="Kitnet">Kitnet</option><option value="Sítio">Sítio</option><option value="Outro">Outro</option></select></div>
+            <div><label class="font-bold text-charcoal-800 block mb-1">Tipo de imóvel *</label><select autocomplete="off" id="rent-type"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"><option value="Casa">Casas para alugar</option><option value="Apartamento">Apartamentos para alugar</option><option value="Kitnet">Kitnets</option><option value="Quarto">Quartos para alugar</option><option value="Sítio e chácara">Sítios e chácaras</option><option value="Loja e ponto comercial">Lojas e pontos comerciais</option><option value="Galpão">Galpões</option><option value="Outro">Outros imóveis</option></select></div>
             <div><label class="font-bold text-charcoal-800 block mb-1">Valor mensal do aluguel (R$) *</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="number" id="rent-price" placeholder="0,00" step="0.01" min="0" inputmode="decimal" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             <div><label class="font-bold text-charcoal-800 block mb-1">Título do anúncio *</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="text" id="rent-title" placeholder="Ex: Casa com 3 quartos no Centro"  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
             <div><label class="font-bold text-charcoal-800 block mb-1">Data em que estará disponível</label><input data-lpignore="true" data-1p-ignore="" data-form-type="other" autocomplete="off" type="date" id="rent-available" placeholder=""  class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>
@@ -20909,6 +20909,7 @@ window.addEventListener("DOMContentLoaded", () => {
             city: city, authorName: authorName, authorNeighborhood: neighborhood,
             protectedPhone: whatsapp, rental: rental, specificFields: specific,
             specificInfo: composeSpecificInfo(specific, ""), photos: photos,
+            status: state.isAdmin ? existing.status : "pendente",
             updatedAt: Date.now()
           });
           if (window.portalAdHistory) window.portalAdHistory(existing, "Editado");
@@ -20939,19 +20940,19 @@ window.addEventListener("DOMContentLoaded", () => {
           duration: "30", expiresAt: Date.now() + 30 * 864e5,
           videoUrl: "", photos: photos,
           views: 0, likes: [], comments: [],
-          status: "aprovado", creditsPaid: 0, paymentStatus: "isento",
+          status: state.isAdmin ? "aprovado" : "pendente", creditsPaid: 0, paymentStatus: "isento",
           history: [{ at: Date.now(), action: "Publicado", by: authorName }],
           createdAt: Date.now()
         };
         state.ads.unshift(ad);
         if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
-        if (p && typeof awardLegitimateXP === "function")
+        if (p && ad.status === "aprovado" && typeof awardLegitimateXP === "function")
           awardLegitimateXP(p, state.settings.xpRules.approvedAd, "Publicação aprovada");
         saveState();
         if (p && window.syncParticipantRecord) syncParticipantRecord(p);
         closeModal("rental-modal");
         window.portalRenderRentals();
-        showToast("Imóvel para alugar publicado! Ele aparece em " + city + ", onde a casa está.");
+        showToast(ad.status === "aprovado" ? "Imóvel para alugar publicado! Ele aparece em " + city + ", onde a casa está." : "Imóvel enviado para análise da administração. Depois de aprovado, aparece em " + city + ".");
       }
 
       window.portalRentalContact = function (id) {
@@ -37659,5 +37660,1050 @@ html body main #versiculo-topo#versiculo-topo #dia-vale-cidade{
     new MutationObserver(preencher).observe(rotuloCidade,{childList:true,characterData:true,subtree:true});
 })();
 </script>
+<style id="portal-utilidade-stories-aluguel-servicos-26-12-css">
+/* UTILIDADE-STORIES-ALUGUEL-SERVICOS-26-12
+   Cores oficiais: #172B45 #C5A45B #526B50 #C2593F #F5EFE6.
+   So utilidade urgente, stories, aluguel e servicos/empresas. */
+/* Quadro ao redor dos Stories igual ao da Busca rapida
+   (retangulo dourado de portal-retangulos-26-12). */
+html body main #stories-bar > div{
+  border:2px solid #C5A45B !important;border-radius:1rem !important;
+  padding:.55rem .65rem !important;
+  background:rgba(245,239,230,.72) !important;
+  box-shadow:0 6px 18px rgba(23,43,69,.12) !important;
+}
+html.portal-dark body main #stories-bar > div{
+  background:rgba(23,43,69,.72) !important;
+}
+/* Utilidade urgente: fileira desliza igual a Busca rapida. */
+html body main #reorg-urgentes .reorg-linha{
+  overflow-x:auto !important;overflow-y:hidden !important;
+  scrollbar-width:none !important;-webkit-overflow-scrolling:touch !important;
+}
+html body main #reorg-urgentes .reorg-linha::-webkit-scrollbar{display:none !important}
+
+/* Aluguel: categorias e filtros novos */
+#alugar-imovel .rent-cat-chips{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding:.15rem 0}
+#alugar-imovel .rent-cat-chips::-webkit-scrollbar{display:none}
+#alugar-imovel .rent-cat-chip{flex:0 0 auto;border:2px solid #C5A45B;background:#fff;color:#172B45;
+  border-radius:999px;padding:.45rem .8rem;font-size:.72rem;font-weight:800;cursor:pointer;white-space:nowrap}
+#alugar-imovel .rent-cat-chip.ativo{background:#172B45;color:#F5EFE6}
+html.portal-dark #alugar-imovel .rent-cat-chip{background:#172B45;color:#F5EFE6}
+#alugar-imovel .rent-extra-info{font-size:.72rem;color:#526B50;font-weight:700}
+html.portal-dark #alugar-imovel .rent-extra-info{color:#C5A45B}
+
+/* Servicos e empresas: busca inteligente */
+#servicos-inteligente{border:2px solid #C5A45B;border-radius:1.25rem;
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(245,239,230,.92));
+  padding:1rem;box-shadow:0 8px 22px rgba(23,43,69,.10);color:#172B45}
+html.portal-dark #servicos-inteligente{background:linear-gradient(145deg,rgba(23,43,69,.96),rgba(23,43,69,.88));color:#F5EFE6}
+#servicos-inteligente h3{margin:0 0 .25rem;font-size:1.05rem;font-weight:900;color:#172B45}
+html.portal-dark #servicos-inteligente h3{color:#F5EFE6}
+#servicos-inteligente .si-sub{font-size:.78rem;color:#526B50;margin:0 0 .75rem}
+html.portal-dark #servicos-inteligente .si-sub{color:#C5A45B}
+#servicos-inteligente .si-acessos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-bottom:.75rem}
+@media(max-width:560px){#servicos-inteligente .si-acessos{grid-template-columns:1fr}}
+#servicos-inteligente .si-acesso{border-radius:1rem;border:2px solid #C5A45B;padding:.8rem;text-align:left;
+  cursor:pointer;font-weight:900;font-size:.9rem;line-height:1.25;color:#F5EFE6}
+#servicos-inteligente .si-acesso small{display:block;font-weight:700;font-size:.7rem;margin-top:.25rem;opacity:.92}
+#servicos-inteligente .si-acesso[data-modo="busca"]{background:#172B45}
+#servicos-inteligente .si-acesso[data-modo="precisa"]{background:#C2593F}
+#servicos-inteligente .si-acesso[data-modo="aberto"]{background:#526B50}
+#servicos-inteligente .si-acesso.ativo{outline:3px solid #C5A45B;outline-offset:2px}
+#servicos-inteligente .si-busca{width:100%;box-sizing:border-box;padding:.8rem 1rem;border-radius:1rem;
+  border:2px solid #C5A45B;font-size:.95rem;font-weight:700;color:#172B45;background:#fff}
+#servicos-inteligente .si-sugestoes{display:flex;flex-wrap:wrap;gap:.35rem;margin:.45rem 0}
+#servicos-inteligente .si-sugestao{border:1px solid #C5A45B;background:#F5EFE6;color:#172B45;border-radius:999px;
+  padding:.3rem .65rem;font-size:.68rem;font-weight:800;cursor:pointer}
+#servicos-inteligente .si-filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem;margin:.6rem 0}
+#servicos-inteligente .si-filtros select,#servicos-inteligente .si-filtros input[type="text"]{
+  width:100%;box-sizing:border-box;padding:.6rem .7rem;border-radius:.8rem;border:1px solid #C5A45B;
+  font-size:.75rem;font-weight:700;color:#172B45;background:#fff}
+#servicos-inteligente .si-checks{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}
+#servicos-inteligente .si-check{display:inline-flex;align-items:center;gap:.35rem;border:1px solid #526B50;
+  border-radius:999px;padding:.4rem .7rem;font-size:.7rem;font-weight:800;cursor:pointer;background:#fff;color:#172B45}
+#servicos-inteligente .si-urgentes{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding:.3rem 0}
+#servicos-inteligente .si-urgentes::-webkit-scrollbar{display:none}
+#servicos-inteligente .si-urgente{flex:0 0 auto;border:2px solid #C2593F;background:#fff;color:#172B45;
+  border-radius:999px;padding:.45rem .8rem;font-size:.72rem;font-weight:800;cursor:pointer;white-space:nowrap}
+#servicos-inteligente .si-urgente.ativo{background:#C2593F;color:#fff}
+#servicos-inteligente .si-resultados{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.7rem;margin-top:.7rem}
+#servicos-inteligente .si-card{background:#fff;border:1px solid rgba(197,164,91,.6);border-radius:1.1rem;
+  padding:.85rem;box-shadow:0 6px 16px rgba(23,43,69,.08);color:#172B45}
+html.portal-dark #servicos-inteligente .si-card{background:#F5EFE6}
+#servicos-inteligente .si-card h4{margin:.35rem 0 .15rem;font-size:.92rem;font-weight:900}
+#servicos-inteligente .si-card p{margin:.15rem 0;font-size:.74rem}
+#servicos-inteligente .si-logo{width:52px;height:52px;border-radius:14px;object-fit:cover;border:2px solid #C5A45B}
+#servicos-inteligente .si-inicial{width:52px;height:52px;border-radius:14px;background:#172B45;color:#C5A45B;
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem}
+#servicos-inteligente .si-etiqueta{display:inline-block;border-radius:999px;padding:.22rem .6rem;
+  font-size:.64rem;font-weight:900;letter-spacing:.02em;color:#fff;background:#526B50}
+#servicos-inteligente .si-etiqueta.fechado{background:#8a8a8a}
+#servicos-inteligente .si-etiqueta.agendamento{background:#172B45}
+#servicos-inteligente .si-etiqueta.emergencia{background:#C2593F}
+#servicos-inteligente .si-etiqueta.h24{background:#526B50}
+#servicos-inteligente .si-etiqueta.sem{background:#C5A45B;color:#172B45}
+#servicos-inteligente .si-contatar{display:inline-block;background:#526B50;color:#fff;border-radius:.8rem;
+  padding:.55rem .9rem;font-size:.75rem;font-weight:900;text-decoration:none}
+#servicos-inteligente .si-denunciar{background:none;border:none;color:#C2593F;font-size:.68rem;
+  font-weight:800;cursor:pointer;text-decoration:underline;padding:.4rem}
+#servicos-inteligente .si-vazio{grid-column:1/-1;text-align:center;font-size:.8rem;padding:1rem;
+  border:1px dashed #C5A45B;border-radius:1rem;background:rgba(245,239,230,.7);color:#172B45}
+#servicos-inteligente .si-aviso{font-size:.68rem;color:#526B50;margin-top:.6rem}
+html.portal-dark #servicos-inteligente .si-aviso{color:#C5A45B}
+.si-form-extra{border:2px solid #C5A45B;border-radius:1rem;padding:.8rem;background:rgba(245,239,230,.65)}
+.si-form-extra .si-dias{display:flex;flex-wrap:wrap;gap:.35rem}
+.si-form-extra label.si-dia{display:inline-flex;gap:.3rem;align-items:center;border:1px solid #526B50;
+  border-radius:999px;padding:.35rem .6rem;font-weight:800;cursor:pointer;background:#fff;color:#172B45}
+
+/* Vagas: letras e quadros bem menores, compacto (cores iguais). */
+html body main #vagas-emprego .vaga-caixa{padding:10px!important;border-radius:16px!important}
+html body main #vagas-emprego h2{font-size:17px!important;line-height:1.15!important}
+html body main #vagas-emprego h3{font-size:13px!important;margin:0 0 4px!important}
+html body main #vagas-emprego .vaga-sub{font-size:11px!important;line-height:1.35!important;margin:4px 0 0!important}
+html body main #vagas-emprego .vaga-acoes{gap:6px!important;margin:8px 0!important}
+html body main #vagas-emprego button,html body main #vagas-emprego .vaga-zap{
+  min-height:34px!important;padding:6px 10px!important;font-size:11px!important;border-radius:10px!important}
+html body main #vagas-emprego .vaga-filtros{gap:6px!important;padding:8px!important;
+  border-radius:12px!important;margin:8px 0!important}
+html body main #vagas-emprego label{font-size:10.5px!important}
+html body main #vagas-emprego input,html body main #vagas-emprego select,
+html body main #vagas-emprego textarea{padding:7px 9px!important;font-size:12px!important;
+  border-radius:9px!important;margin-top:3px!important}
+html body main #vagas-emprego textarea{min-height:56px!important}
+html body main #vagas-emprego .vaga-grade{gap:8px!important;margin-top:8px!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
+html body main #vagas-emprego .vaga-cartao{padding:10px!important;border-radius:14px!important;
+  border-top-width:3px!important;gap:5px!important}
+html body main #vagas-emprego .vaga-cargo{font-size:14px!important}
+html body main #vagas-emprego .vaga-empresa{font-size:11.5px!important}
+html body main #vagas-emprego .vaga-meta{gap:4px!important}
+html body main #vagas-emprego .vaga-meta span{font-size:9.5px!important;padding:2px 7px!important}
+html body main #vagas-emprego .vaga-salario{font-size:13px!important}
+html body main #vagas-emprego .vaga-detalhes{font-size:11px!important;line-height:1.4!important;padding-top:6px!important}
+html body main #vagas-emprego .vaga-detalhes p{margin:0 0 5px!important}
+html body main #vagas-emprego .vaga-ajuda{font-size:9.5px!important}
+html body main #vagas-emprego .vaga-vazio{padding:12px!important;font-size:11px!important;border-radius:12px!important}
+html body main #vagas-emprego .vaga-form{margin-top:8px!important;padding:10px!important;border-radius:14px!important}
+html body main #vagas-emprego fieldset{padding:8px!important;border-radius:12px!important;margin:0 0 8px!important}
+html body main #vagas-emprego legend{font-size:11.5px!important}
+html body main #vagas-emprego .vaga-campos{gap:7px!important}
+html body main #vagas-emprego .vaga-check{font-size:11px!important;gap:6px!important}
+html body main #vagas-emprego .vaga-check input{width:16px!important;height:16px!important;flex-basis:16px!important}
+html body main #vagas-emprego .vaga-minhas{margin-top:10px!important}
+html body main #vagas-emprego .vaga-minha{padding:8px!important;border-radius:12px!important;
+  margin-top:6px!important;font-size:11.5px!important;gap:6px!important}
+html body main #vagas-emprego .vaga-minha-acoes button{min-height:30px!important;padding:5px 8px!important}
+@media(max-width:640px){html body main #vagas-emprego .vaga-caixa{padding:9px!important}
+  html body main #vagas-emprego .vaga-acoes button{flex:1 1 120px!important}}
+
+</style>
+<script id="portal-utilidade-stories-aluguel-servicos-26-12-js">
+/* UTILIDADE-STORIES-ALUGUEL-SERVICOS-26-12
+   1) Utilidade urgente desliza igual a Busca rapida.
+   2) Quadro dos Stories: CSS igual ao da Busca rapida.
+   3) Casas e Imoveis para Alugar: categorias, filtros,
+      aprovacao, validade e confirmacao de disponibilidade.
+   4) Servicos/Empresas: status aberto agora, Precisa agora,
+      busca inteligente, 3 acessos, resultados e controle.
+   Sem nome de empresa de agua/luz, sem inventar horario/distancia/disponibilidade. */
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function esc(v) {
+    return typeof escapeHTML === "function" ? escapeHTML(v == null ? "" : v)
+      : String(v == null ? "" : v).replace(/[&<>"]/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+        });
+  }
+  function norm(v) {
+    if (typeof normalizeSearchText === "function") return normalizeSearchText(v || "");
+    return String(v || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  }
+  function cidadeChave(v) { return norm(v).replace(/\s*-\s*mg\s*$/, "").trim(); }
+  function hojeSP() {
+    try {
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo",
+        year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    } catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  function agoraSP() {
+    try {
+      var p = new Intl.DateTimeFormat("en-GB", { timeZone: "America/Sao_Paulo",
+        weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false })
+        .formatToParts(new Date());
+      var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
+      var dias = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      return { dia: dias[o.weekday], minutos: Number(o.hour) * 60 + Number(o.minute) };
+    } catch (e) {
+      var d = new Date();
+      return { dia: d.getDay(), minutos: d.getHours() * 60 + d.getMinutes() };
+    }
+  }
+  function cidades() {
+    return (typeof state !== "undefined" && state.settings && state.settings.cities) || [];
+  }
+
+  /* ---------- 1) Deslizar igual a Busca rapida ---------- */
+  function deslizar(faixa) {
+    if (!faixa || faixa.dataset.portalDesliza) return;
+    faixa.dataset.portalDesliza = "1";
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var pausadoAte = 0, direcao = 1, visivel = true, ultimo = 0;
+    function pausar() { pausadoAte = Date.now() + 3500; }
+    ["touchstart", "pointerdown", "wheel", "focusin"].forEach(function (ev) {
+      faixa.addEventListener(ev, pausar, { passive: true });
+    });
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (es) {
+        visivel = !!(es[0] && es[0].isIntersecting);
+      }).observe(faixa);
+    }
+    function passo(t) {
+      requestAnimationFrame(passo);
+      if (!visivel || document.hidden || Date.now() < pausadoAte) { ultimo = t; return; }
+      if (!ultimo) { ultimo = t; return; }
+      var dt = Math.min(50, t - ultimo); ultimo = t;
+      var maximo = faixa.scrollWidth - faixa.clientWidth;
+      if (maximo <= 4) return;
+      faixa.scrollLeft += direcao * dt * 0.035;
+      if (faixa.scrollLeft >= maximo - 1) direcao = -1;
+      else if (faixa.scrollLeft <= 0) direcao = 1;
+    }
+    requestAnimationFrame(passo);
+  }
+  function animarUtilidade() {
+    var urg = $("reorg-urgentes");
+    if (urg) deslizar(urg.querySelector(".reorg-linha"));
+  }
+
+  /* ---------- 3) Aluguel ---------- */
+  var RENT_CATS = [["Casa", "Casas para alugar"],
+    ["Apartamento", "Apartamentos para alugar"], ["Kitnet", "Kitnets"],
+    ["Quarto", "Quartos para alugar"], ["Sítio e chácara", "Sítios e chácaras"],
+    ["Loja e ponto comercial", "Lojas e pontos comerciais"],
+    ["Galpão", "Galpões"], ["Outro", "Outros imóveis"]];
+  function rentExtrasForm() {
+    var form = $("rental-form");
+    if (!form || $("rent-garage-spots")) return;
+    var contato = form.querySelector('input[name="rent-show-contact"]');
+    var bloco = document.createElement("div");
+    bloco.className = "si-form-extra space-y-3";
+    bloco.innerHTML =
+      '<p class="font-extrabold text-charcoal-900 text-sm">Mais do imóvel</p>'
+      + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">'
+      + '<div><label class="font-bold text-charcoal-800 block mb-1">Vagas de garagem</label>'
+      + '<input autocomplete="off" type="number" id="rent-garage-spots" min="0" inputmode="numeric" placeholder="Ex: 1" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>'
+      + '<div><label class="font-bold text-charcoal-800 block mb-1">Endereço ou localização aproximada (opcional)</label>'
+      + '<input autocomplete="off" type="text" id="rent-approx" placeholder="Ex: perto da praça, sem número da casa" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>'
+      + "</div>"
+      + '<div><label class="font-bold text-charcoal-800 block mb-1">Informações adicionais</label>'
+      + '<textarea autocomplete="off" id="rent-extra-info" rows="2" placeholder="Ex: aceita fiador, contrato de 12 meses..." class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl"></textarea></div>'
+      + '<div><span class="font-bold text-charcoal-800 block mb-1">Também aparece em outras cidades onde você atende? (opcional)</span>'
+      + '<div id="rent-cities" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-40 overflow-y-auto bg-sand-50 border border-sand-300 rounded-xl p-3"></div></div>'
+      + '<p class="text-[11px] font-bold text-charcoal-800">O anúncio passa pela aprovação da administração antes de aparecer. Vale 30 dias; perto de vencer, confirme se ainda está disponível.</p>';
+    var btn = $("rent-submit-btn");
+    if (btn) form.insertBefore(bloco, btn); else form.appendChild(bloco);
+    var wrap = $("rent-cities");
+    if (wrap) wrap.innerHTML = cidades().slice().sort(function (a, b) {
+      return a.localeCompare(b, "pt-BR");
+    }).map(function (c) {
+      return '<label class="flex items-center gap-2 font-semibold text-charcoal-800">'
+        + '<input autocomplete="off" type="checkbox" class="rent-city-check" value="' + esc(c) + '" /> '
+        + esc(c) + "</label>";
+    }).join("");
+    var furn = $("rent-furnished");
+    if (furn && !furn.querySelector('option[value="Parcial"]')) {
+      furn.innerHTML = '<option value="Não">Sem mobília</option>'
+        + '<option value="Sim">Mobiliado</option><option value="Parcial">Parcialmente mobiliado</option>';
+    }
+    void contato;
+  }
+  function rentFillExtras(ad) {
+    rentExtrasForm();
+    var r = (ad && ad.rental) || {};
+    if ($("rent-garage-spots")) $("rent-garage-spots").value = r.garageSpots == null ? "" : r.garageSpots;
+    if ($("rent-approx")) $("rent-approx").value = r.approxLocation || "";
+    if ($("rent-extra-info")) $("rent-extra-info").value = r.extraInfo || "";
+    var chosen = (ad && ad.serviceCities) || [];
+    document.querySelectorAll(".rent-city-check").forEach(function (c) {
+      c.checked = chosen.indexOf(c.value) >= 0;
+    });
+  }
+  var rentStash = null;
+  function rentCapture() {
+    var form = $("rental-form");
+    if (!form || form.dataset.portalRentExtra) return;
+    form.dataset.portalRentExtra = "1";
+    document.addEventListener("submit", function (ev) {
+      if (ev.target !== form) return;
+      rentStash = {
+        editId: ($("rent-edit-id") || {}).value || "",
+        title: norm(($("rent-title") || {}).value || ""),
+        garageSpots: ($("rent-garage-spots") || {}).value === "" ? null
+          : Number(($("rent-garage-spots") || {}).value),
+        approxLocation: (($("rent-approx") || {}).value || "").trim(),
+        extraInfo: (($("rent-extra-info") || {}).value || "").trim(),
+        cities: Array.prototype.slice.call(
+          document.querySelectorAll(".rent-city-check:checked"))
+          .map(function (c) { return c.value; })
+      };
+      [350, 1000, 2200].forEach(function (ms) { setTimeout(rentMerge, ms); });
+    }, true);
+  }
+  function rentMerge() {
+    if (!rentStash || typeof state === "undefined") return;
+    var ad = (state.ads || []).find(function (a) {
+      return a.category === "Alugar imóvel"
+        && (rentStash.editId ? a.id === rentStash.editId
+            : norm(a.title) === rentStash.title);
+    });
+    if (!ad) return;
+    if (!ad.rental) ad.rental = {};
+    ad.rental.garageSpots = rentStash.garageSpots;
+    if (rentStash.garageSpots > 0) ad.rental.garage = "Sim";
+    ad.rental.approxLocation = rentStash.approxLocation;
+    ad.rental.extraInfo = rentStash.extraInfo;
+    ad.serviceCities = rentStash.cities.filter(function (c) {
+      return cidadeChave(c) !== cidadeChave(ad.city);
+    });
+    ad.reachAuthorized = ad.serviceCities.length > 0;
+    ad.updatedAt = Date.now();
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    if (typeof saveState === "function") saveState();
+    rentStash = null;
+    if (window.portalRenderRentals) window.portalRenderRentals();
+  }
+  window.portalRentalConfirmAvailable = function (id) {
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad) return;
+    var mine = state.isAdmin || (state.currentParticipant
+      && state.currentParticipant.id === ad.authorId);
+    if (!mine) { showToast("Só o anunciante confirma a disponibilidade.", "error"); return; }
+    if (!ad.rental) ad.rental = {};
+    ad.rental.availabilityConfirmedAt = Date.now();
+    ad.expiresAt = Date.now() + 30 * 864e5;
+    ad.duration = "30";
+    ad.updatedAt = Date.now();
+    if (window.portalAdHistory) window.portalAdHistory(ad, "Disponibilidade confirmada");
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    saveState();
+    window.portalRenderRentals();
+    showToast("Disponibilidade confirmada por mais 30 dias.");
+  };
+  function rentEnhance() {
+    var sec = $("alugar-imovel");
+    if (!sec) return;
+    var h2 = sec.querySelector("h2");
+    if (h2 && !h2.dataset.portalRentTitle) {
+      h2.dataset.portalRentTitle = "1";
+      var span = h2.querySelector(".city-name-label");
+      h2.textContent = "🏠 Casas e Imóveis para Alugar — ";
+      if (span) h2.appendChild(span);
+    }
+    var grid = $("rentals-grid");
+    var toolbar = grid && grid.previousElementSibling;
+    if (toolbar && !$("rent-cat-chips")) {
+      var chips = document.createElement("div");
+      chips.id = "rent-cat-chips";
+      chips.className = "rent-cat-chips";
+      chips.setAttribute("aria-label", "Categorias de imóveis para alugar");
+      chips.innerHTML = ['<button type="button" class="rent-cat-chip ativo" data-rent-cat="ALL">Todos</button>']
+        .concat(RENT_CATS.map(function (c) {
+          return '<button type="button" class="rent-cat-chip" data-rent-cat="' + esc(c[0]) + '">' + esc(c[1]) + "</button>";
+        })).join("");
+      toolbar.parentNode.insertBefore(chips, toolbar);
+      chips.addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-rent-cat]");
+        if (!b) return;
+        var sel = $("rent-filter-type");
+        if (sel) sel.value = b.getAttribute("data-rent-cat");
+        chips.querySelectorAll(".rent-cat-chip").forEach(function (x) {
+          x.classList.toggle("ativo", x === b);
+        });
+        if (window.portalRenderRentals) window.portalRenderRentals();
+      });
+    }
+    if (toolbar && !$("rent-filter-price")) {
+      var extra = document.createElement("div");
+      extra.className = "grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs";
+      extra.innerHTML =
+        '<select autocomplete="off" id="rent-filter-price" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold" aria-label="Faixa de preço do aluguel">'
+        + '<option value="ALL">Preço: qualquer faixa</option><option value="500">Até R$ 500/mês</option>'
+        + '<option value="800">Até R$ 800/mês</option><option value="1200">Até R$ 1.200/mês</option>'
+        + '<option value="2000">Até R$ 2.000/mês</option><option value="999999">Acima de R$ 2.000/mês</option></select>'
+        + '<select autocomplete="off" id="rent-filter-bedrooms" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold" aria-label="Quantidade de quartos">'
+        + '<option value="ALL">Quartos: qualquer quantidade</option><option value="1">1 quarto ou mais</option>'
+        + '<option value="2">2 quartos ou mais</option><option value="3">3 quartos ou mais</option>'
+        + '<option value="4">4 quartos ou mais</option></select>'
+        + '<select autocomplete="off" id="rent-sort" class="px-3 py-2.5 bg-white border border-sand-300 rounded-xl font-semibold" aria-label="Ordenar imóveis">'
+        + '<option value="recentes">Mais recentes primeiro</option><option value="menor">Menor preço primeiro</option>'
+        + '<option value="maior">Maior preço primeiro</option></select>';
+      toolbar.parentNode.insertBefore(extra, grid);
+      ["rent-filter-price", "rent-filter-bedrooms", "rent-sort"].forEach(function (id) {
+        $(id).addEventListener("change", function () {
+          if (window.portalRenderRentals) window.portalRenderRentals();
+        });
+      });
+    }
+    rentExtrasForm();
+    rentCapture();
+  }
+  function rentPostRender() {
+    var grid = $("rentals-grid");
+    if (!grid || typeof state === "undefined") return;
+    var priceSel = ($("rent-filter-price") || {}).value || "ALL";
+    var bedSel = ($("rent-filter-bedrooms") || {}).value || "ALL";
+    var sort = ($("rent-sort") || {}).value || "recentes";
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('[id^="rent-card-"]'));
+    var visiveis = 0;
+    var dados = cards.map(function (card) {
+      var id = card.id.replace(/^rent-card-/, "");
+      var ad = (state.ads || []).find(function (a) { return a.id === id; });
+      return { card: card, ad: ad };
+    }).filter(function (x) { return x.ad; });
+    dados.forEach(function (x) {
+      var ad = x.ad, r = ad.rental || {};
+      var ok = true;
+      if (priceSel !== "ALL") {
+        var lim = Number(priceSel);
+        ok = lim >= 999999 ? Number(ad.price) > 2000 : Number(ad.price) <= lim;
+      }
+      if (ok && bedSel !== "ALL") ok = Number(r.bedrooms || 0) >= Number(bedSel);
+      x.card.style.display = ok ? "" : "none";
+      if (ok) visiveis++;
+      if (!x.card.querySelector(".rent-extra-info")) {
+        var linhas = [];
+        if (r.garageSpots != null && r.garageSpots !== "")
+          linhas.push("🚗 " + r.garageSpots + " vaga(s) de garagem");
+        if (r.furnished === "Parcial") linhas.push("🛋️ Parcialmente mobiliado");
+        if (r.approxLocation) linhas.push("📍 " + r.approxLocation);
+        if (r.extraInfo) linhas.push(r.extraInfo);
+        if (ad.expiresAt) linhas.push("⏳ Anúncio válido até "
+          + new Date(Number(ad.expiresAt)).toLocaleDateString("pt-BR"));
+        if (r.availabilityConfirmedAt) linhas.push("✅ Disponibilidade confirmada em "
+          + new Date(Number(r.availabilityConfirmedAt)).toLocaleDateString("pt-BR"));
+        if (linhas.length) {
+          var p = document.createElement("p");
+          p.className = "rent-extra-info";
+          p.textContent = linhas.join(" • ");
+          var corpo = x.card.querySelector(".p-4.space-y-2") || x.card;
+          corpo.appendChild(p);
+        }
+        var mine = state.isAdmin || (state.currentParticipant
+          && state.currentParticipant.id === ad.authorId);
+        if (mine && !ad.concludedStatus) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "w-full py-2 rounded-xl bg-white border border-emerald-600 text-emerald-800 text-xs font-extrabold";
+          b.textContent = "✅ Confirmar que ainda está disponível (+30 dias)";
+          b.setAttribute("onclick", "portalRentalConfirmAvailable('" + ad.id + "')");
+          var rodape = x.card.querySelector(".p-4.pt-0") || x.card;
+          rodape.appendChild(b);
+        }
+      }
+    });
+    dados.sort(function (a, b) {
+      var alugado = (a.ad.concludedStatus ? 1 : 0) - (b.ad.concludedStatus ? 1 : 0);
+      if (alugado) return alugado;
+      if (sort === "menor") return Number(a.ad.price) - Number(b.ad.price);
+      if (sort === "maior") return Number(b.ad.price) - Number(a.ad.price);
+      return Number(b.ad.createdAt || 0) - Number(a.ad.createdAt || 0);
+    }).forEach(function (x) { grid.appendChild(x.card); });
+    var vazio = $("rent-filter-empty");
+    if (cards.length && !visiveis) {
+      if (!vazio) {
+        vazio = document.createElement("div");
+        vazio.id = "rent-filter-empty";
+        vazio.className = "col-span-full bg-sand-50 border border-sand-200 rounded-3xl p-8 text-center text-xs";
+        vazio.textContent = "Nenhum imóvel nessa faixa de preço/quartos. Tente outra faixa ou outra cidade.";
+        grid.appendChild(vazio);
+      }
+      vazio.style.display = "";
+    } else if (vazio) vazio.style.display = "none";
+  }
+  function wrapRentals() {
+    if (window.__portalRentWrap) return;
+    if (!window.portalRenderRentals || !window.portalOpenRentalForm) return;
+    window.__portalRentWrap = true;
+    var prevRender = window.portalRenderRentals;
+    window.portalRenderRentals = function () {
+      var r = prevRender.apply(this, arguments);
+      try { rentEnhance(); rentPostRender(); } catch (e) {}
+      return r;
+    };
+    var prevOpen = window.portalOpenRentalForm;
+    window.portalOpenRentalForm = function (editId) {
+      var r = prevOpen.apply(this, arguments);
+      try {
+        var ad = editId && typeof state !== "undefined"
+          ? (state.ads || []).find(function (a) { return a.id === editId; }) : null;
+        rentFillExtras(ad);
+      } catch (e) {}
+      return r;
+    };
+  }
+
+  /* ---------- 4) Servicos e empresas ---------- */
+  var URGENTES = ["Farmácias", "Hospitais e unidades de saúde", "Clínicas",
+    "Dentistas de urgência", "Eletricistas", "Encanadores", "Chaveiros",
+    "Guincho e socorro mecânico", "Borracharias", "Mecânicos",
+    "Transporte urgente", "Táxi", "Entrega de gás",
+    "Distribuidoras de água", "Veterinários", "Outros serviços emergenciais"];
+  var SINONIMOS = [
+    [/farmacia/, "Farmácias"], [/hospital|unidade de saude|posto de saude/, "Hospitais e unidades de saúde"],
+    [/clinica/, "Clínicas"], [/dentista/, "Dentistas de urgência"],
+    [/eletricista/, "Eletricistas"], [/encanador|bombeiro hidraulico/, "Encanadores"],
+    [/chaveiro/, "Chaveiros"], [/guincho|socorro/, "Guincho e socorro mecânico"],
+    [/borrach/, "Borracharias"], [/mecanico|oficina/, "Mecânicos"],
+    [/transporte urgente/, "Transporte urgente"], [/taxi|mototaxi|uber/, "Táxi"],
+    [/gas/, "Entrega de gás"], [/agua/, "Distribuidoras de água"],
+    [/veterinario|pet/, "Veterinários"], [/pedreiro/, "Pedreiro"],
+    [/restaurante|almoco|marmita/, "Restaurante"], [/salao|cabeleireir/, "Salão"],
+    [/diarista|faxina/, "Diarista"], [/baba/, "Babá"]
+  ];
+  var legacyOpenNow = window.portalCompanyOpenNow || null;
+  function cpOf(rec) { return (rec && rec.companyProfile) || {}; }
+  function statusOf(rec) {
+    var cp = cpOf(rec);
+    var modo = cp.statusMode || "";
+    if (modo === "24h") return { key: "h24", label: "24 HORAS", open: true };
+    if (modo === "agendamento") return { key: "agendamento", label: "SOB AGENDAMENTO", open: null };
+    if (modo === "emergencia") return { key: "emergencia", label: "EMERGÊNCIA", open: true };
+    if ((modo === "aberto" || modo === "fechado") && cp.manualStatusDate === hojeSP())
+      return modo === "aberto"
+        ? { key: "aberto", label: "ABERTO AGORA", open: true }
+        : { key: "fechado", label: "FECHADO", open: false };
+    var dias = cp.scheduleDays, abre = cp.openTime, fecha = cp.closeTime;
+    if (Array.isArray(dias) && dias.length && abre && fecha) {
+      var ag = agoraSP();
+      var a = Number(abre.split(":")[0]) * 60 + Number(abre.split(":")[1] || 0);
+      var f = Number(fecha.split(":")[0]) * 60 + Number(fecha.split(":")[1] || 0);
+      var aberto;
+      if (f > a) aberto = dias.indexOf(ag.dia) >= 0 && ag.minutos >= a && ag.minutos < f;
+      else aberto = (dias.indexOf(ag.dia) >= 0 && ag.minutos >= a)
+        || (dias.indexOf((ag.dia + 6) % 7) >= 0 && ag.minutos < f);
+      return aberto
+        ? { key: "aberto", label: "ABERTO AGORA", open: true }
+        : { key: "fechado", label: "FECHADO", open: false };
+    }
+    if (legacyOpenNow) {
+      var legado = null;
+      try { legado = legacyOpenNow(rec); } catch (e) {}
+      if (legado === true) return { key: "aberto", label: "ABERTO AGORA", open: true };
+      if (legado === false) return { key: "fechado", label: "FECHADO", open: false };
+    }
+    if (cp.emergencyService) return { key: "emergencia", label: "EMERGÊNCIA", open: null };
+    return { key: "sem", label: "HORÁRIO NÃO CONFIRMADO", open: null };
+  }
+  window.portalCompanyStatus = statusOf;
+  window.portalCompanyOpenNow = function (rec) { return statusOf(rec).open; };
+  function horarioTexto(rec) {
+    var cp = cpOf(rec);
+    if (cp.statusMode === "24h") return "Atendimento 24 horas";
+    if (Array.isArray(cp.scheduleDays) && cp.scheduleDays.length && cp.openTime && cp.closeTime) {
+      var nomes = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+      return cp.scheduleDays.slice().sort().map(function (d) { return nomes[d]; }).join(", ")
+        + ", " + cp.openTime + " às " + cp.closeTime;
+    }
+    return cp.hours || "";
+  }
+  function ehUrgente(rec) {
+    var cp = cpOf(rec);
+    return !!(cp.emergencyService || cp.statusMode === "emergencia"
+      || (Array.isArray(cp.urgentCats) && cp.urgentCats.length));
+  }
+  function servicosDados() {
+    var out = [], vistos = {};
+    (window.portalCompanyProfiles || []).forEach(function (r) {
+      if (r && !vistos[r.id]) { vistos[r.id] = 1; out.push(r); }
+    });
+    if (typeof state !== "undefined") {
+      (state.directoryItems || []).filter(function (i) {
+        return i.status === "aprovado" && i.dirType === "guia";
+      }).forEach(function (i) {
+        var chave = "dir-" + (i.id || norm(i.title) + cidadeChave(i.city));
+        if (!vistos[chave]) { vistos[chave] = 1; out.push(i); }
+      });
+    }
+    return out;
+  }
+  var siModo = "busca", siUrgente = "";
+  function siPainel() {
+    var sec = $("guia-turismo");
+    if (!sec || $("servicos-inteligente")) return;
+    var grid = $("directory-grid");
+    if (!grid) return;
+    var painel = document.createElement("div");
+    painel.id = "servicos-inteligente";
+    painel.innerHTML =
+      "<h3>Empresas e Serviços do Vale</h3>"
+      + '<p class="si-sub">Ache quem está aberto, quem atende emergência e quem faz o serviço que você procura. Confirme a disponibilidade direto com o estabelecimento.</p>'
+      + '<div class="si-acessos">'
+      + '<button type="button" class="si-acesso ativo" data-modo="busca">🔎 BUSCA RÁPIDA<small>Encontre empresas, profissionais e serviços por nome, categoria ou cidade.</small></button>'
+      + '<button type="button" class="si-acesso" data-modo="precisa">🚨 PRECISO AGORA<small>Encontre serviços urgentes, contatos e profissionais que atendem emergências.</small></button>'
+      + '<button type="button" class="si-acesso" data-modo="aberto">🟢 ABERTO AGORA<small>Veja somente estabelecimentos e profissionais com funcionamento confirmado neste momento.</small></button>'
+      + "</div>"
+      + '<label class="font-extrabold" for="si-busca">O QUE VOCÊ ESTÁ PROCURANDO?</label>'
+      + '<input type="text" id="si-busca" class="si-busca" autocomplete="off" list="si-sugestoes-lista" '
+      + 'placeholder="Ex: farmácia aberta, chaveiro urgente, pedreiro em Turmalina..." />'
+      + '<datalist id="si-sugestoes-lista"></datalist><div class="si-sugestoes" id="si-sugestoes"></div>'
+      + '<div class="si-urgentes" id="si-urgentes" aria-label="Precisa agora: serviços urgentes">'
+      + URGENTES.map(function (c) {
+          return '<button type="button" class="si-urgente" data-urgente="' + esc(c) + '">' + esc(c) + "</button>";
+        }).join("") + "</div>"
+      + '<div class="si-filtros">'
+      + '<select id="si-cidade" aria-label="Filtrar por cidade"><option value="ATUAL">Cidade: a selecionada</option><option value="TODAS">Todas as cidades</option></select>'
+      + '<input type="text" id="si-bairro" placeholder="Bairro ou comunidade" aria-label="Filtrar por bairro" />'
+      + '<select id="si-categoria" aria-label="Filtrar por categoria"><option value="ALL">Categoria: todas</option></select>'
+      + "</div>"
+      + '<div class="si-checks">'
+      + [["si-aberto", "Aberto agora"], ["si-24h", "Atendimento 24 horas"],
+         ["si-emergencia", "Atendimento de emergência"],
+         ["si-agendamento", "Atendimento por agendamento"],
+         ["si-hoje", "Disponível hoje"], ["si-minha-cidade", "Atende minha cidade"]]
+        .map(function (x) {
+          return '<label class="si-check"><input type="checkbox" id="' + x[0] + '" /> ' + x[1] + "</label>";
+        }).join("")
+      + "</div>"
+      + '<div class="si-resultados" id="si-resultados"></div>'
+      + '<p class="si-aviso">Serviço comum não aparece como emergência sem confirmação do anunciante. Anúncio comercial não é serviço público de emergência. Endereço residencial completo só aparece com autorização.</p>';
+    grid.parentNode.insertBefore(painel, grid);
+    var selCidade = $("si-cidade");
+    cidades().slice().sort(function (a, b) { return a.localeCompare(b, "pt-BR"); })
+      .forEach(function (c) {
+        var o = document.createElement("option"); o.value = c; o.textContent = c;
+        selCidade.appendChild(o);
+      });
+    painel.querySelectorAll(".si-acesso").forEach(function (b) {
+      b.addEventListener("click", function () {
+        siModo = b.getAttribute("data-modo");
+        painel.querySelectorAll(".si-acesso").forEach(function (x) {
+          x.classList.toggle("ativo", x === b);
+        });
+        siRender();
+      });
+    });
+    painel.querySelectorAll(".si-urgente").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var c = b.getAttribute("data-urgente");
+        siUrgente = siUrgente === c ? "" : c;
+        siModo = "precisa";
+        painel.querySelectorAll(".si-acesso").forEach(function (x) {
+          x.classList.toggle("ativo", x.getAttribute("data-modo") === "precisa");
+        });
+        painel.querySelectorAll(".si-urgente").forEach(function (x) {
+          x.classList.toggle("ativo", x.getAttribute("data-urgente") === siUrgente);
+        });
+        siRender();
+      });
+    });
+    ["si-busca", "si-bairro"].forEach(function (id) {
+      $(id).addEventListener("input", siRender);
+    });
+    ["si-cidade", "si-categoria", "si-aberto", "si-24h", "si-emergencia",
+     "si-agendamento", "si-hoje", "si-minha-cidade"].forEach(function (id) {
+      $(id).addEventListener("change", siRender);
+    });
+    siRender();
+  }
+  function siCategorias(dados) {
+    var sel = $("si-categoria");
+    if (!sel) return;
+    var atual = sel.value;
+    var cats = {};
+    dados.forEach(function (r) { if (r.category) cats[r.category] = 1; });
+    sel.innerHTML = '<option value="ALL">Categoria: todas</option>'
+      + Object.keys(cats).sort().map(function (c) {
+          return '<option value="' + esc(c) + '">' + esc(c) + "</option>";
+        }).join("");
+    if (atual && cats[atual]) sel.value = atual;
+  }
+  function siSugestoes(dados, termo) {
+    var box = $("si-sugestoes"), lista = $("si-sugestoes-lista");
+    if (!box) return;
+    var nomes = {};
+    dados.forEach(function (r) {
+      if (r.title) nomes[r.title] = 1;
+      if (r.category) nomes[r.category] = 1;
+    });
+    URGENTES.forEach(function (c) { nomes[c] = 1; });
+    var todos = Object.keys(nomes).sort();
+    if (lista) lista.innerHTML = todos.slice(0, 80).map(function (n) {
+      return '<option value="' + esc(n) + '"></option>';
+    }).join("");
+    var t = norm(termo);
+    var sug = t ? todos.filter(function (n) { return norm(n).includes(t); }).slice(0, 6) : [];
+    box.innerHTML = sug.map(function (n) {
+      return '<button type="button" class="si-sugestao" data-sug="' + esc(n) + '">' + esc(n) + "</button>";
+    }).join("");
+    box.querySelectorAll("[data-sug]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        $("si-busca").value = b.getAttribute("data-sug");
+        siRender();
+      });
+    });
+  }
+  window.portalServicosDenunciar = function (id) {
+    var rec = servicosDados().find(function (r) { return String(r.id) === String(id); });
+    try {
+      if (typeof pushNotification === "function")
+        pushNotification("Informação de empresa denunciada",
+          (rec && rec.title) || "Empresa", "Morador denunciou informação incorreta no guia.", "admin");
+    } catch (e) {}
+    if (typeof showToast === "function")
+      showToast("Obrigado. A administração vai revisar essa informação.");
+  };
+  function siRender() {
+    var box = $("si-resultados");
+    if (!box) return;
+    var dados = servicosDados();
+    siCategorias(dados);
+    var termoBruto = ($("si-busca") || {}).value || "";
+    siSugestoes(dados, termoBruto);
+    var termo = norm(termoBruto);
+    var querAberto = /\babert[oa]\b|agora/.test(termo);
+    var querUrgente = /urgente|emergencia|preciso agora/.test(termo);
+    var quer24 = /24\s*h|24 horas/.test(termo);
+    var querAgendamento = /agendamento|agendar/.test(termo);
+    var querAluguel = /casa para alugar|imovel para alugar|aluguel/.test(termo);
+    var cidadeNaBusca = cidades().find(function (c) {
+      return termo && termo.includes(cidadeChave(c));
+    });
+    var sinonimo = "";
+    SINONIMOS.forEach(function (s) { if (s[0].test(termo)) sinonimo = s[1]; });
+    var cidadeSel = ($("si-cidade") || {}).value || "ATUAL";
+    var bairro = norm(($("si-bairro") || {}).value || "");
+    var cat = ($("si-categoria") || {}).value || "ALL";
+    var fAberto = siModo === "aberto" || querAberto || ($("si-aberto") || {}).checked;
+    var f24 = quer24 || ($("si-24h") || {}).checked;
+    var fEmerg = siModo === "precisa" || querUrgente || ($("si-emergencia") || {}).checked;
+    var fAgend = querAgendamento || ($("si-agendamento") || {}).checked;
+    var fHoje = ($("si-hoje") || {}).checked;
+    var fMinha = ($("si-minha-cidade") || {}).checked;
+    var sel = typeof state !== "undefined" ? state.selectedCity : "";
+    var lista = dados.filter(function (r) {
+      var cp = cpOf(r), st = statusOf(r);
+      var cidadeRec = r.originCity || r.city || "";
+      if (cidadeNaBusca) {
+        var atendeBusca = cidadeChave(cidadeRec) === cidadeChave(cidadeNaBusca)
+          || (r.reachAuthorized && (r.serviceCities || []).some(function (c) {
+               return cidadeChave(c) === cidadeChave(cidadeNaBusca);
+             }));
+        if (!atendeBusca) return false;
+      } else if (cidadeSel === "ATUAL") {
+        if (!(window.portalItemInSelectedCity && window.portalItemInSelectedCity(r))) return false;
+      } else if (cidadeSel !== "TODAS") {
+        var atendeSel = cidadeChave(cidadeRec) === cidadeChave(cidadeSel)
+          || (r.reachAuthorized && (r.serviceCities || []).some(function (c) {
+               return cidadeChave(c) === cidadeChave(cidadeSel);
+             }));
+        if (!atendeSel) return false;
+      }
+      if (fMinha && !(window.portalItemInSelectedCity && window.portalItemInSelectedCity(r))) return false;
+      if (bairro && !norm([r.neighborhood, cp.rocaWhere].join(" ")).includes(bairro)) return false;
+      if (cat !== "ALL" && r.category !== cat) return false;
+      if (fAberto && st.open !== true) return false;
+      if (f24 && !(cp.statusMode === "24h" || /24\s*h|24 horas/.test(norm(cp.hours)))) return false;
+      if (fEmerg && !ehUrgente(r)) return false;
+      if (siUrgente && !(cp.urgentCats || []).includes(siUrgente)
+          && norm(r.category) !== norm(siUrgente)) return false;
+      if (fAgend && cp.statusMode !== "agendamento") return false;
+      if (fHoje && !(st.open === true || cp.freeTodayDate === hojeSP()
+          || (window.portalIsFreeToday && window.portalIsFreeToday(r)))) return false;
+      if (termo) {
+        var hay = norm([r.title, r.description, r.category, cp.type,
+          (cp.services || []).map(function (x) { return x.name; }).join(" "),
+          (cp.urgentCats || []).join(" "), cidadeRec, r.neighborhood].join(" "));
+        var palavras = termo.split(/\s+/).filter(function (p) {
+          return p.length > 2 && ["aberta", "aberto", "agora", "urgente",
+            "disponivel", "perto", "mim", "para", "entrega"].indexOf(p) < 0
+            && cidadeChave(p) !== cidadeChave(cidadeNaBusca || "");
+        });
+        var bate = palavras.every(function (p) { return hay.includes(p); })
+          || (sinonimo && hay.includes(norm(sinonimo)));
+        if (palavras.length && !bate) return false;
+      }
+      return true;
+    });
+    lista.sort(function (a, b) {
+      var ca = cidadeChave(a.originCity || a.city) === cidadeChave(sel) ? 0 : 1;
+      var cb = cidadeChave(b.originCity || b.city) === cidadeChave(sel) ? 0 : 1;
+      if (ca !== cb) return ca - cb;
+      var oa = statusOf(a).open === true ? 0 : 1;
+      var ob = statusOf(b).open === true ? 0 : 1;
+      if (oa !== ob) return oa - ob;
+      return String(a.title || "").localeCompare(String(b.title || ""), "pt-BR");
+    });
+    if (!lista.length) {
+      box.innerHTML = '<div class="si-vazio">Nenhum serviço encontrado'
+        + (sel ? " em <strong>" + esc(sel) + "</strong>" : "")
+        + " com esses filtros. Tente outra categoria, outra cidade ou tire um filtro."
+        + (querAluguel ? '<br /><a href="#alugar-imovel">🏠 Ver Casas e Imóveis para Alugar</a>' : "")
+        + "</div>";
+      return;
+    }
+    box.innerHTML = lista.slice(0, 60).map(function (r) {
+      var cp = cpOf(r), st = statusOf(r);
+      var fone = String(cp.whatsapp || r.whatsapp || r.phone || "").replace(/\D/g, "");
+      var logo = r.avatarUrl || cp.logoUrl || "";
+      var dist = r.distanceKm != null ? r.distanceKm : cp.distanceKm;
+      var atualizado = cp.statusUpdatedAt || r.updatedAt;
+      return '<article class="si-card">'
+        + (logo ? '<img loading="lazy" decoding="async" class="si-logo" src="' + esc(logo) + '" alt="Foto ou logotipo de ' + esc(r.title) + '" />'
+                : '<div class="si-inicial" aria-hidden="true">' + esc(String(r.title || "?").trim().charAt(0).toUpperCase()) + "</div>")
+        + "<h4>" + esc(r.title || "") + "</h4>"
+        + '<span class="si-etiqueta ' + st.key + '">' + esc(st.label) + "</span>"
+        + (ehUrgente(r) && st.key !== "emergencia"
+            ? ' <span class="si-etiqueta emergencia">EMERGÊNCIA</span>' : "")
+        + "<p><strong>" + esc(r.category || "") + "</strong>"
+        + (cp.type ? " • " + esc(cp.type) : "") + "</p>"
+        + "<p>📍 " + esc(r.originCity || r.city || "")
+        + (r.neighborhood ? " • " + esc(r.neighborhood) : "")
+        + (dist != null && dist !== "" ? " • " + esc(dist) + " km" : "") + "</p>"
+        + (horarioTexto(r) ? "<p>🕐 " + esc(horarioTexto(r)) + "</p>" : "")
+        + (cp.specialNote ? "<p>⭐ " + esc(cp.specialNote) + "</p>" : "")
+        + (atualizado ? '<p style="opacity:.75">Status atualizado em '
+            + new Date(Number(atualizado)).toLocaleDateString("pt-BR") + "</p>" : "")
+        + '<div style="display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-top:.5rem">'
+        + (fone ? '<a class="si-contatar" target="_blank" rel="noopener" href="https://wa.me/'
+            + (fone.indexOf("55") === 0 ? fone : "55" + fone)
+            + "?text=" + encodeURIComponent("Olá! Vim pelo Portal BR-367 e vi "
+              + (r.title || "seu serviço") + ". Você está atendendo agora?")
+            + '">📲 CONTATAR</a>' : "")
+        + '<button type="button" class="si-denunciar" onclick="portalServicosDenunciar(\''
+        + esc(String(r.id || "").replace(/'/g, "")) + '\')">Denunciar informação incorreta</button>'
+        + "</div></article>";
+    }).join("");
+  }
+  window.portalServicosBuscaRender = siRender;
+
+  /* Cadastro da empresa: status, dias/horario e emergencia */
+  function companyExtrasForm() {
+    var form = $("company-form");
+    if (!form || $("comp-status-mode")) return;
+    var bloco = document.createElement("div");
+    bloco.className = "si-form-extra space-y-3";
+    bloco.innerHTML =
+      '<p class="font-extrabold text-charcoal-900 text-sm">Status e atendimento</p>'
+      + '<div><label class="font-bold text-charcoal-800 block mb-1">Como você atende?</label>'
+      + '<select autocomplete="off" id="comp-status-mode" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl">'
+      + '<option value="auto">Pelos dias e horários abaixo (automático)</option>'
+      + '<option value="aberto">Estou aberto agora (só hoje)</option>'
+      + '<option value="fechado">Estou fechado agora (só hoje)</option>'
+      + '<option value="agendamento">Atendo somente com agendamento</option>'
+      + '<option value="24h">Atendimento 24 horas</option>'
+      + '<option value="emergencia">Atendimento de emergência</option></select></div>'
+      + '<div><span class="font-bold text-charcoal-800 block mb-1">Dias de funcionamento</span>'
+      + '<div class="si-dias">'
+      + [["0", "Dom"], ["1", "Seg"], ["2", "Ter"], ["3", "Qua"], ["4", "Qui"], ["5", "Sex"], ["6", "Sáb"]]
+        .map(function (d) {
+          return '<label class="si-dia"><input type="checkbox" class="comp-schedule-day" value="'
+            + d[0] + '" /> ' + d[1] + "</label>";
+        }).join("") + "</div></div>"
+      + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">'
+      + '<div><label class="font-bold text-charcoal-800 block mb-1">Abre às</label>'
+      + '<input autocomplete="off" type="time" id="comp-open-time" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>'
+      + '<div><label class="font-bold text-charcoal-800 block mb-1">Fecha às</label>'
+      + '<input autocomplete="off" type="time" id="comp-close-time" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>'
+      + "</div>"
+      + '<label class="flex items-start gap-2 font-bold text-charcoal-800">'
+      + '<input type="checkbox" id="comp-emergency" class="mt-1 w-4 h-4" /> '
+      + "Atendo emergência de verdade (apareço no Precisa agora)</label>"
+      + '<div><span class="font-bold text-charcoal-800 block mb-1">Serviços urgentes que atendo</span>'
+      + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-44 overflow-y-auto bg-sand-50 border border-sand-300 rounded-xl p-3">'
+      + URGENTES.map(function (c) {
+          return '<label class="flex items-center gap-2 font-semibold text-charcoal-800">'
+            + '<input type="checkbox" class="comp-urgent-cat" value="' + esc(c) + '" /> '
+            + esc(c) + "</label>";
+        }).join("") + "</div></div>"
+      + '<div><label class="font-bold text-charcoal-800 block mb-1">Atendimento especial (opcional)</label>'
+      + '<input autocomplete="off" type="text" id="comp-special-note" placeholder="Ex: feriado até meio-dia, entrega no bairro" class="w-full px-3 py-2.5 bg-sand-50 border border-sand-300 rounded-xl" /></div>';
+    var btn = $("comp-submit-btn");
+    if (btn) form.insertBefore(bloco, btn); else form.appendChild(bloco);
+  }
+  function companyFillExtras(cp) {
+    companyExtrasForm();
+    cp = cp || {};
+    if ($("comp-status-mode")) $("comp-status-mode").value = cp.statusMode || "auto";
+    document.querySelectorAll(".comp-schedule-day").forEach(function (c) {
+      c.checked = (cp.scheduleDays || []).indexOf(Number(c.value)) >= 0;
+    });
+    if ($("comp-open-time")) $("comp-open-time").value = cp.openTime || "";
+    if ($("comp-close-time")) $("comp-close-time").value = cp.closeTime || "";
+    if ($("comp-emergency")) $("comp-emergency").checked = !!cp.emergencyService;
+    document.querySelectorAll(".comp-urgent-cat").forEach(function (c) {
+      c.checked = (cp.urgentCats || []).indexOf(c.value) >= 0;
+    });
+    if ($("comp-special-note")) $("comp-special-note").value = cp.specialNote || "";
+  }
+  var compStash = null;
+  function companyCapture() {
+    var form = $("company-form");
+    if (!form || form.dataset.portalCompExtra) return;
+    form.dataset.portalCompExtra = "1";
+    document.addEventListener("submit", function (ev) {
+      if (ev.target !== form) return;
+      compStash = {
+        targetId: ($("comp-target-id") || {}).value || "",
+        statusMode: ($("comp-status-mode") || {}).value || "auto",
+        scheduleDays: Array.prototype.slice.call(
+          document.querySelectorAll(".comp-schedule-day:checked"))
+          .map(function (c) { return Number(c.value); }),
+        openTime: ($("comp-open-time") || {}).value || "",
+        closeTime: ($("comp-close-time") || {}).value || "",
+        emergencyService: !!($("comp-emergency") || {}).checked,
+        urgentCats: Array.prototype.slice.call(
+          document.querySelectorAll(".comp-urgent-cat:checked"))
+          .map(function (c) { return c.value; }),
+        specialNote: (($("comp-special-note") || {}).value || "").trim()
+      };
+      if (compStash.statusMode === "emergencia") compStash.emergencyService = true;
+      [400, 1100, 2400].forEach(function (ms) { setTimeout(companyMerge, ms); });
+    }, true);
+  }
+  function companyMerge() {
+    if (!compStash || typeof state === "undefined") return;
+    var p = (state.participants || []).find(function (u) {
+      return u.id === compStash.targetId;
+    }) || state.currentParticipant;
+    if (!p || !p.companyProfile) return;
+    var extra = {
+      statusMode: compStash.statusMode,
+      manualStatusDate: (compStash.statusMode === "aberto"
+        || compStash.statusMode === "fechado") ? hojeSP() : "",
+      scheduleDays: compStash.scheduleDays,
+      openTime: compStash.openTime, closeTime: compStash.closeTime,
+      emergencyService: compStash.emergencyService,
+      urgentCats: compStash.urgentCats,
+      specialNote: compStash.specialNote,
+      statusUpdatedAt: Date.now()
+    };
+    Object.assign(p.companyProfile, extra);
+    p.updatedAt = Date.now();
+    var rec = (window.portalCompanyProfilesAll || []).find(function (c) {
+      return c.participantId === p.id;
+    });
+    if (rec) {
+      if (!rec.companyProfile) rec.companyProfile = {};
+      Object.assign(rec.companyProfile, extra);
+      rec.updatedAt = Date.now();
+      if (typeof supabaseAds === "function")
+        supabaseAds("POST", { id: rec.id,
+          data: Object.assign({ _type: "company_profile" }, rec) });
+    }
+    if (typeof saveState === "function") saveState();
+    if (window.syncParticipantRecord) syncParticipantRecord(p);
+    compStash = null;
+    if (typeof renderDirectorySection === "function") renderDirectorySection();
+    siRender();
+  }
+  function wrapCompany() {
+    if (window.__portalCompWrap) return;
+    if (!window.portalOpenCompanyForm) return;
+    window.__portalCompWrap = true;
+    var prevOpen = window.portalOpenCompanyForm;
+    window.portalOpenCompanyForm = function (targetId) {
+      var r = prevOpen.apply(this, arguments);
+      try {
+        var p = targetId && typeof state !== "undefined"
+          ? (state.participants || []).find(function (u) { return u.id === targetId; })
+          : (typeof state !== "undefined" ? state.currentParticipant : null);
+        companyFillExtras(p && p.companyProfile);
+      } catch (e) {}
+      return r;
+    };
+    if (window.renderDirectorySection && !window.__portalDirWrap) {
+      window.__portalDirWrap = true;
+      var prevDir = window.renderDirectorySection;
+      window.renderDirectorySection = function () {
+        var r = prevDir.apply(this, arguments);
+        try { siPainel(); siRender(); } catch (e) {}
+        return r;
+      };
+    }
+    var prevSelo = window.portalSeloHTML;
+    if (prevSelo && !window.__portalSeloWrap) {
+      window.__portalSeloWrap = true;
+      window.portalSeloHTML = function (rec) {
+        var html = prevSelo(rec) || "";
+        var st = statusOf(rec);
+        html += ' <span class="si-etiqueta ' + st.key + '">' + esc(st.label) + "</span>";
+        if (ehUrgente(rec) && st.key !== "emergencia")
+          html += ' <span class="si-etiqueta emergencia">EMERGÊNCIA</span>';
+        return html;
+      };
+    }
+  }
+
+
+  /* Dia no Vale: clicar abre o conteudo do dia. */
+  function diaNoVale() {
+    var sec = $("versiculo-topo");
+    if (!sec || sec.dataset.portalDiaClica) return;
+    var cartao = sec.querySelector(".palavra-hoje-card") || sec;
+    sec.dataset.portalDiaClica = "1";
+    cartao.style.cursor = "pointer";
+    cartao.setAttribute("role", "button");
+    cartao.setAttribute("tabindex", "0");
+    cartao.setAttribute("aria-expanded", "false");
+    cartao.setAttribute("aria-label", "Dia no Vale: toque para abrir o conteúdo do dia");
+    var painel = document.createElement("div");
+    painel.id = "dia-no-vale-conteudo";
+    painel.hidden = true;
+    painel.style.cssText = "max-width:380px;margin:.45rem auto 0;border:2px solid #C5A45B;"
+      + "border-radius:1rem;padding:.7rem;background:rgba(245,239,230,.92);color:#172B45;"
+      + "box-shadow:0 6px 18px rgba(23,43,69,.12)";
+    painel.innerHTML = '<p style="margin:0 0 .5rem;font-weight:900;font-size:.85rem">🌅 Conteúdo do dia'
+      + (typeof state !== "undefined" && state.selectedCity
+          ? " — " + esc(state.selectedCity) : "") + "</p>"
+      + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.45rem">'
+      + [["📅 Programação do dia", "programacao-dia-entrada"],
+         ["🍲 Receita do dia", "receita-versiculo"],
+         ["💼 Vagas de emprego", "vagas-emprego"],
+         ["📌 Quadro de Avisos", "quadro-avisos"],
+         ["🟢 Aberto agora", "guia-turismo"],
+         ["🎉 Eventos e festas", "agenda-eventos"],
+         ["🚨 Preciso agora", "guia-turismo"],
+         ["🏠 Imóveis para alugar", "alugar-imovel"]]
+        .map(function (x) {
+          return '<button type="button" data-dia-alvo="' + x[1] + '" '
+            + 'style="border:2px solid #C5A45B;background:#fff;color:#172B45;'
+            + 'border-radius:.8rem;padding:.55rem;font-size:.72rem;font-weight:900;cursor:pointer">'
+            + x[0] + "</button>";
+        }).join("")
+      + "</div>"
+      + '<p style="margin:.5rem 0 0;font-size:.7rem;color:#526B50;font-weight:700">'
+      + "Toque num item para abrir. Toque no Dia no Vale de novo para fechar.</p>";
+    sec.appendChild(painel);
+    function alternar() {
+      painel.hidden = !painel.hidden;
+      cartao.setAttribute("aria-expanded", painel.hidden ? "false" : "true");
+    }
+    cartao.addEventListener("click", alternar);
+    cartao.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); alternar(); }
+    });
+    painel.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-dia-alvo]");
+      if (!b) return;
+      var alvo = $(b.getAttribute("data-dia-alvo"));
+      if (alvo) alvo.scrollIntoView({ behavior: "smooth" });
+    });
+  }
+
+  function aplicar() {
+    try { diaNoVale(); } catch (e) {}
+    try { animarUtilidade(); } catch (e) {}
+    try { rentEnhance(); wrapRentals(); } catch (e) {}
+    try { companyExtrasForm(); companyCapture(); wrapCompany(); siPainel(); } catch (e) {}
+  }
+  aplicar();
+  document.addEventListener("DOMContentLoaded", aplicar);
+  window.addEventListener("load", aplicar);
+  [700, 2000, 4500].forEach(function (ms) { setTimeout(aplicar, ms); });
+})();
+</script>
+
 </body>
 </html>
