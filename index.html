@@ -5782,7 +5782,7 @@ html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-ac
                 } catch (e) {}
               })();
             </script>
-            <p class="mt-1.5"><span id="portal-weather" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold" style="background:#203A55 !important;color:#FFF7EA !important;border:1px solid #D9A13A !important;border-radius:999px !important;box-shadow:0 3px 10px rgba(0,0,0,.22) !important;outline:none !important;padding:3px 9px !important;font-size:clamp(11px,2.7vw,13px) !important"></span></p>
+            <p class="mt-1.5"><span id="portal-weather" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold" style="background:#203A55 !important;color:#FFF7EA !important;border:1px solid #D9A13A !important;border-radius:10px !important;box-shadow:none !important;outline:none !important;padding:3px 9px !important;font-size:clamp(11px,2.7vw,13px) !important"></span></p>
             <script>
               /* TOPO-PRINT-20-12: clima salvo fresco ja nasce no
                  topo, sem "Clima..." trocando depois. */
@@ -6364,7 +6364,7 @@ html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-ac
             <li>3. O aviso vai pra análise da Administradora e só aparece no quadro depois que a Administradora aprovar.</li>
           </ol>
           <p class="text-[11px] font-extrabold" style="color:#315B47">Categorias do aviso — toque numa pra começar:</p>
-          <div class="flex flex-wrap gap-1.5"><button type="button" onclick="portalOpenAvisoCategoria('agua')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">💧 Falta de água</button><button type="button" onclick="portalOpenAvisoCategoria('luz')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">💡 Falta de luz</button><button type="button" onclick="portalOpenAvisoCategoria('estrada')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🛣️ Estrada e interdição</button><button type="button" onclick="portalOpenAvisoCategoria('tempo')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🌧️ Tempo e chuva</button><button type="button" onclick="portalOpenAvisoCategoria('farmacia')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">💊 Farmácia de plantão</button><button type="button" onclick="portalOpenAvisoCategoria('coleta')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🗑️ Coleta de lixo</button><button type="button" onclick="portalOpenAvisoCategoria('transporte')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🚌 Transporte entre cidades</button><button type="button" onclick="portalOpenAvisoCategoria('curso')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🎓 Curso gratuito</button><button type="button" onclick="portalOpenAvisoCategoria('igreja')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">⛪ Horário de igreja</button><button type="button" onclick="portalOpenAvisoCategoria('servico')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🏛️ Serviço público</button><button type="button" onclick="portalOpenAvisoCategoria('achados')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🔎 Achados e perdidos</button><button type="button" onclick="portalOpenAvisoCategoria('doacao')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🤲 Doação</button><button type="button" onclick="portalOpenAvisoCategoria('outro')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">📌 Outro aviso útil</button></div>
+          <div class="flex flex-wrap gap-1.5"><button type="button" onclick="portalOpenAvisoCategoria('estrada')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🛣️ Estrada e interdição<small>rua ou estrada fechada ou perigosa</small></button><button type="button" onclick="portalOpenAvisoCategoria('tempo')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🌧️ Tempo e chuva<small>chuva, vento e tempo na cidade</small></button><button type="button" onclick="portalOpenAvisoCategoria('farmacia')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">💊 Farmácia de plantão<small>farmácia aberta fora do horário</small></button><button type="button" onclick="portalOpenAvisoCategoria('coleta')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🗑️ Coleta de lixo<small>dia e hora que o lixo passa</small></button><button type="button" onclick="portalOpenAvisoCategoria('transporte')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🚌 Transporte entre cidades<small>ônibus e carona pra outra cidade</small></button><button type="button" onclick="portalOpenAvisoCategoria('curso')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🎓 Curso gratuito<small>curso sem pagar, pra aprender</small></button><button type="button" onclick="portalOpenAvisoCategoria('igreja')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">⛪ Horário de igreja<small>missa, culto e reunião da igreja</small></button><button type="button" onclick="portalOpenAvisoCategoria('servico')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🏛️ Serviço público<small>prefeitura, posto e órgão da cidade</small></button><button type="button" onclick="portalOpenAvisoCategoria('achados')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🔎 Achados e perdidos<small>achou ou perdeu alguma coisa</small></button><button type="button" onclick="portalOpenAvisoCategoria('doacao')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">🤲 Doação<small>doar ou pedir ajuda com doação</small></button><button type="button" onclick="portalOpenAvisoCategoria('outro')" class="px-3 py-2 rounded-full bg-white border border-sand-300 text-[11px] font-bold">📌 Outro aviso útil<small>aviso que não cabe nos outros</small></button></div>
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="portalOpenAvisoFoto()" class="px-4 py-2.5 rounded-xl text-white text-xs font-extrabold" style="background:#315B47">📷 Enviar foto do aviso</button>
             <button type="button" onclick="portalOpenDiaForm('aviso')" class="px-4 py-2.5 rounded-xl text-white text-xs font-extrabold" style="background:#A94F36">Cadastrar aviso</button>
@@ -29386,9 +29386,9 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     s.setProperty("background", "rgba(255,255,255,.30)", "important");
     s.setProperty("background-color", "rgba(255,255,255,.30)", "important");
     s.setProperty("border", "1px solid transparent", "important");
-    s.setProperty("border-radius", "999px", "important");
+    s.setProperty("border-radius", "10px", "important");
     s.setProperty("padding", ".34rem .72rem", "important");
-    s.setProperty("box-shadow", "0 2px 10px rgba(35,22,14,.14)", "important");
+    s.setProperty("box-shadow", "none", "important");
     s.setProperty("color", "#FFFFFF", "important");
     s.setProperty("white-space", "nowrap", "important");
   }
@@ -40352,6 +40352,343 @@ html body main #versiculo-topo .dia-vale-recusar{
     if (ehAdmin() !== ultimoAdmin || cidade() !== ultimaCidade)
       renderParticipacoes();
   }, 30000);
+})();
+</script>
+<style id="portal-sem-3d-26-12">
+/* Portal sem 3D e sem balao — 26/12/2026.
+   Pedido da Adellia: tirar tudo que e 3D e os baloes das frases,
+   sem apagar nada. So visual plano: sem sombra, sem relevo/vidro,
+   sem levantar ao tocar e sem formato de pilula nas frases/botoes.
+   Conteudo, textos, cores de fundo, funcoes e ordem iguais.
+   Circulos que nao sao frase continuam circulos: story, foto de
+   perfil e botoes flutuantes de icone. Animacoes pedidas antes
+   (busca/utilidade deslizando, Aberto agora piscando) ficam. */
+
+/* 1) Sombra e relevo fora do site todo */
+html body *:not(#s3a):not(#s3b),
+html body *:not(#s3a):not(#s3b)::before,
+html body *:not(#s3a):not(#s3b)::after{
+  box-shadow:none !important;
+  text-shadow:none !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  transform-style:flat !important;
+  perspective:none !important;
+}
+
+
+/* teto de canto: nenhum balao de frase sobra, mesmo com estilo inline */
+html body main div:not(#s3a):not(#s3b),
+html body main span:not(#s3a):not(#s3b),
+html body header div:not(#s3a):not(#s3b),
+html body header span:not(#s3a):not(#s3b){
+  border-radius:14px !important;
+}
+html body #stories-bar div:not(#s3a):not(#s3b):not(#s3c),
+html body #stories-bar span:not(#s3a):not(#s3b):not(#s3c),
+html body #stories-carousel div:not(#s3a):not(#s3b):not(#s3c),
+html body #stories-carousel span:not(#s3a):not(#s3b):not(#s3c){
+  border-radius:50% !important;
+}
+
+
+/* 2) Botao e controle planos, sem pilula e sem vidro por cima da cor */
+html body button:not(#s3a):not(#s3b),
+html body [role="button"]:not(#s3a):not(#s3b),
+html body input[type="button"]:not(#s3a):not(#s3b),
+html body input[type="submit"]:not(#s3a):not(#s3b),
+html body input[type="reset"]:not(#s3a):not(#s3b),
+html body input:not([type="checkbox"]):not([type="radio"]):not(#s3a):not(#s3b),
+html body select:not(#s3a):not(#s3b),
+html body textarea:not(#s3a):not(#s3b){
+  border-radius:12px !important;
+  background-image:none !important;
+}
+html body button:hover:not(#s3a):not(#s3b),
+html body button:active:not(#s3a):not(#s3b),
+html body [role="button"]:hover:not(#s3a):not(#s3b),
+html body [role="button"]:active:not(#s3a):not(#s3b),
+html body a:hover:not(#s3a):not(#s3b),
+html body a:active:not(#s3a):not(#s3b){
+  transform:none !important;
+  filter:none !important;
+}
+html body button:not(#s3a):not(#s3b),
+html body [role="button"]:not(#s3a):not(#s3b),
+html body a{
+  transition-property:background-color,color,border-color,opacity !important;
+}
+/* fundo solido onde so havia o degrade (texto branco nao some) */
+html body .portal-top-strip .portal-theme-option[aria-pressed="true"],
+html body .portal-follow-top-btn,
+html body .portal-entry-btn,
+html body #portal-convite-sino .convite-ativar,
+html body header.portal-main-header button[onclick^="openPublishModal"],
+html body header.portal-main-header .portal-bell-top-btn.is-active{
+  background-color:#C2593F !important;
+}
+html body input:focus,
+html body select:focus,
+html body textarea:focus{
+  outline:2px solid rgba(197,164,91,.85) !important;
+  outline-offset:1px !important;
+}
+
+/* 3) Cartao e frase sem balao: canto discreto, nao pilula */
+html body .rounded-3xl:not(#s3a):not(#s3b):not(#s3c){border-radius:14px !important}
+html body .rounded-2xl:not(#s3a):not(#s3b):not(#s3c){border-radius:12px !important}
+html body .rounded-xl:not(#s3a):not(#s3b):not(#s3c){border-radius:10px !important}
+html body span.rounded-full:not(#s3a):not(#s3b):not(#s3c),
+html body div.rounded-full:not(#s3a):not(#s3b):not(#s3c),
+html body p.rounded-full:not(#s3a):not(#s3b):not(#s3c),
+html body li.rounded-full:not(#s3a):not(#s3b):not(#s3c),
+html body a.rounded-full:not(#s3a):not(#s3b):not(#s3c),
+html body h1.rounded-full:not(#s3a):not(#s3b):not(#s3c),
+html body h2.rounded-full:not(#s3a):not(#s3b):not(#s3c),
+html body h3.rounded-full:not(#s3a):not(#s3b):not(#s3c),
+html body h4.rounded-full:not(#s3a):not(#s3b):not(#s3c){
+  border-radius:12px !important;
+}
+/* cabecalho de grupo e titulo de secao: frase solta, sem caixa balao */
+html body main section[id^="grupo-"] > div:first-child:not(#s3a):not(#s3b):not(#s3c){
+  border-radius:0 !important;
+  background-image:none !important;
+}
+html body #versiculo-topo .palavra-hoje-card:not(#s3a):not(#s3b){
+  border-radius:14px !important;
+  background-image:none !important;
+}
+html body #portal-weather:not(#s3a):not(#s3b){border-radius:10px !important}
+
+/* 4) Circulo de verdade continua circulo (nao e frase) */
+html body #stories-bar .rounded-full:not(#s3a):not(#s3b):not(#s3c):not(#s3c),
+html body #stories-carousel .rounded-full:not(#s3a):not(#s3b):not(#s3c):not(#s3c),
+html body #stories-bar button:not(#s3a):not(#s3b):not(#s3c),
+html body #stories-carousel button:not(#s3a):not(#s3b):not(#s3c),
+html body .portal-acoes-flutuantes .rounded-full:not(#s3a):not(#s3b):not(#s3c):not(#s3c),
+html body .portal-acoes-flutuantes a:not(#s3a):not(#s3b):not(#s3c),
+html body .portal-acoes-flutuantes button:not(#s3a):not(#s3b):not(#s3c){
+  border-radius:50% !important;
+}
+html body .portal-acoes-flutuantes a:hover,
+html body .portal-acoes-flutuantes a:active,
+html body .portal-acoes-flutuantes button:hover,
+html body .portal-acoes-flutuantes button:active{
+  transform:none !important;
+}
+
+/* 5) Dia no Vale logo abaixo da Utilidade urgente
+   (utilidade order 30; Dia 31; resto da ordem igual) */
+html body main #versiculo-topo:not(#s3a):not(#s3b){
+  order:31 !important;
+}
+
+/* 6) Vitrine do Vale: design plano nas cores oficiais,
+   sem retirar nada (entrada, busca, cartoes, relogio e regras) */
+html body #vitrine-vale-entrada > div:not(#s3a):not(#s3b){
+  background:#F5EFE6 !important;
+  background-image:none !important;
+  border:1.5px solid #C5A45B !important;
+  border-left:6px solid #C2593F !important;
+  border-radius:14px !important;
+  padding:1rem !important;
+}
+html body #vitrine-vale-entrada h2{
+  color:#172B45 !important;
+  border-bottom:2px solid #C5A45B !important;
+  padding-bottom:.45rem !important;
+}
+html body #vitrine-vale-entrada p{color:#3D2E24 !important}
+html body #vitrine-vale-entrada button:not(#s3a):not(#s3b){
+  background:#C2593F !important;
+  background-image:none !important;
+  color:#FFFFFF !important;
+  border:1.5px solid #9E422B !important;
+  border-radius:12px !important;
+  min-height:44px !important;
+  width:100% !important;
+}
+html body #portal-tela-vitrine{
+  background:#F5EFE6 !important;
+  background-image:none !important;
+}
+html body #portal-tela-vitrine h2{color:#172B45 !important}
+html body #portal-tela-vitrine button:not(#s3a):not(#s3b){
+  border-radius:12px !important;
+  background-image:none !important;
+  min-height:44px !important;
+}
+html body #portal-vitrine-busca:not(#s3a):not(#s3b){
+  background:#FFFFFF !important;
+  background-image:none !important;
+  border:1.5px solid #C5A45B !important;
+  border-radius:12px !important;
+  color:#172B45 !important;
+  min-height:48px !important;
+}
+html body #portal-tela-vitrine-corpo article:not(#s3a):not(#s3b),
+html body #portal-tela-vitrine-corpo .clay-card:not(#s3a):not(#s3b){
+  background:#FFFFFF !important;
+  background-image:none !important;
+  border:1.5px solid #E3C9A8 !important;
+  border-top:4px solid #526B50 !important;
+  border-radius:14px !important;
+  padding:1rem !important;
+}
+html body #portal-tela-vitrine-corpo article img{
+  border-radius:12px !important;
+  border:1px solid #E3C9A8 !important;
+}
+html body #portal-tela-vitrine-corpo article h3{color:#172B45 !important}
+html.portal-dark body #vitrine-vale-entrada > div:not(#s3a):not(#s3b),
+html[data-theme="dark"] body #vitrine-vale-entrada > div:not(#s3a):not(#s3b),
+html.portal-dark body #portal-tela-vitrine,
+html[data-theme="dark"] body #portal-tela-vitrine{
+  background:#172B45 !important;
+}
+html.portal-dark body #vitrine-vale-entrada h2,
+html[data-theme="dark"] body #vitrine-vale-entrada h2,
+html.portal-dark body #portal-tela-vitrine h2,
+html[data-theme="dark"] body #portal-tela-vitrine h2{
+  color:#F5EFE6 !important;
+}
+html.portal-dark body #vitrine-vale-entrada p,
+html[data-theme="dark"] body #vitrine-vale-entrada p{
+  color:#F5EFE6 !important;
+}
+html.portal-dark body #portal-tela-vitrine-corpo article:not(#s3a):not(#s3b),
+html[data-theme="dark"] body #portal-tela-vitrine-corpo article:not(#s3a):not(#s3b),
+html.portal-dark body #portal-tela-vitrine-corpo .clay-card:not(#s3a):not(#s3b),
+html[data-theme="dark"] body #portal-tela-vitrine-corpo .clay-card:not(#s3a):not(#s3b){
+  background:#1E3552 !important;
+  border-color:#C5A45B !important;
+  border-top-color:#C5A45B !important;
+  color:#F5EFE6 !important;
+}
+html.portal-dark body #portal-tela-vitrine-corpo p,
+html[data-theme="dark"] body #portal-tela-vitrine-corpo p,
+html.portal-dark body #portal-tela-vitrine-corpo h3,
+html[data-theme="dark"] body #portal-tela-vitrine-corpo h3{
+  color:#F5EFE6 !important;
+}
+
+/* 7) Quadro de Avisos: cada categoria explicada no proprio botao */
+html body #quadro-avisos button[onclick^="portalOpenAvisoCategoria"]{
+  text-align:left !important;
+  border-radius:12px !important;
+  line-height:1.25 !important;
+}
+html body #quadro-avisos button[onclick^="portalOpenAvisoCategoria"] small{
+  display:block !important;
+  font-weight:600 !important;
+  font-size:10px !important;
+  opacity:.82 !important;
+  margin-top:2px !important;
+}
+</style>
+<style id="portal-explica-itens-26-12-css">
+/* EXPLICA-ITENS-26-12: linha simples do que e, no lugar, sem
+   balao, sem sombra, sem caixa (pedido da Adellia). */
+html body p.portal-explica-item{
+  font-size:12.5px !important;
+  line-height:1.4 !important;
+  margin:2px 0 4px !important;
+  padding:0 !important;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  text-shadow:none !important;
+  opacity:.88 !important;
+}
+</style>
+<script id="portal-explica-itens-26-12">
+/* EXPLICA-ITENS-26-12: explica em palavra simples o que e cada
+   item que a Adellia listou, no lugar onde ja esta, sem mover,
+   sem apagar e sem balao. So entra linha nova onde a frase que
+   ja existia era regra e nao dizia o que e (farmacia, tempo e
+   estrada, coleta, documento, onibus, carona, aviso de rua,
+   jogo da cidade), mais a adocao, que so tinha botao. Os outros
+   da lista (achei/perdi, aniversariante, escola do vale, igreja
+   e culto, banco de horas, sino da cidade, atendimento da
+   cidade, doacao de itens de crianca, ida pra consulta,
+   mutirao, esporte e caravana) ja tinham a explicacao logo
+   abaixo do titulo e ficam como estavam, sem repetir. */
+(function () {
+  var EXPLICA = {
+    "ofertas achei perdi e carona":
+      "Oferta é promoção de hoje. Achei/perdi é pra avisar coisa achada ou perdida. Carona é lugar no carro pra ir pra outra cidade.",
+    "farmacia de plantao":
+      "É a farmácia aberta fora do horário normal, de noite e no fim de semana, pra quando você precisa de remédio.",
+    "tempo e estrada":
+      "É o aviso de como tá o tempo e a estrada: chuva, rio cheio, buraco e trecho fechado.",
+    "coleta de lixo":
+      "É o dia e a hora que o caminhão do lixo passa no seu bairro.",
+    "documento":
+      "É pra avisar documento achado ou perdido, pra o dono encontrar. Sem mostrar número nenhum.",
+    "onibus entre cidades":
+      "É o horário do ônibus pra ir de uma cidade pra outra.",
+    "carona entre cidades":
+      "É quem vai pra outra cidade e oferece lugar no carro, ou quem precisa e pede carona.",
+    "aviso de rua":
+      "É pra avisar problema na rua: buraco, lâmpada queimada e entulho.",
+    "jogo da cidade":
+      "É o jogo do time da cidade, com dia, lugar e placar."
+  };
+  var ADOCAO =
+    "Adoção é dar um lar pra um animal que precisa, sem vender e sem pagar pelo animal.";
+  function normalizar(t) {
+    return String(t || "").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function linha(texto) {
+    var p = document.createElement("p");
+    p.className = "portal-explica portal-explica-item";
+    p.textContent = texto;
+    return p;
+  }
+  function jaTem(el) {
+    var irmao = el && el.nextElementSibling;
+    for (var i = 0; i < 3 && irmao; i++) {
+      if (irmao.classList &&
+          irmao.classList.contains("portal-explica-item")) return true;
+      irmao = irmao.nextElementSibling;
+    }
+    return false;
+  }
+  function depoisDoTitulo(h, texto) {
+    var pai = h.parentElement;
+    var ancora = (pai && /flex/.test(pai.className || "")) ? pai : h;
+    if (jaTem(ancora) || !ancora.parentElement) return;
+    ancora.parentElement.insertBefore(linha(texto), ancora.nextSibling);
+  }
+  function explicar() {
+    try {
+      document.querySelectorAll("main h2, main h3").forEach(function (h) {
+        if (h.closest("[id*='modal'], [id*='admin'], dialog")) return;
+        var t = normalizar(h.textContent);
+        Object.keys(EXPLICA).forEach(function (chave) {
+          if (t === chave || t.indexOf(chave + " ") === 0) {
+            depoisDoTitulo(h, EXPLICA[chave]);
+          }
+        });
+        /* adocao: linha logo depois da explicacao do bicho */
+        if (t.indexOf("achei perdi meu bicho") === 0) {
+          var pai = h.parentElement;
+          var ancora = (pai && /flex/.test(pai.className || "")) ? pai : h;
+          var desc = ancora.nextElementSibling;
+          var alvo = (desc && desc.tagName === "P") ? desc : ancora;
+          if (!jaTem(alvo) && alvo.parentElement) {
+            alvo.parentElement.insertBefore(linha(ADOCAO), alvo.nextSibling);
+          }
+        }
+      });
+    } catch (e) {}
+  }
+  explicar();
+  setTimeout(explicar, 900);
+  setTimeout(explicar, 2600);
 })();
 </script>
 </body>
