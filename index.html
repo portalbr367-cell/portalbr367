@@ -41517,5 +41517,255 @@ html body #stories-bar,html body #stories-carousel{
   color:var(--modelo-texto) !important;
 }
 </style>
+<style id="portal-layout-compacto-27-12-css">
+/* Portal: layout compacto no celular — 27/12/2026.
+   Pedido Adellia: aproveitar a tela do celular, margens laterais
+   pequenas, menos espaco vazio, cartoes retangulares alinhados,
+   duas colunas onde cabe, letras medias e confortaveis, botoes
+   menores padronizados com toque confortavel, sem rolagem
+   horizontal, identidade bege/branco/terracota do modelo.
+   So layout: nenhuma funcao, aba, informacao ou categoria sai,
+   nada muda de lugar, banco de dados intocado.
+   Categorias do aviso continuam uma embaixo da outra (ordem dela
+   de 27/12, mais nova que o pedido de duas colunas). */
+html,html body{
+  overflow-x:clip !important;
+  max-width:100% !important;
+}
+html body *,html body *::before,html body *::after{
+  box-sizing:border-box !important;
+}
+html body{
+  font-size:15px !important;
+  line-height:1.45 !important;
+}
+html body img,html body video,html body iframe,html body svg{
+  max-width:100% !important;
+}
+html body p,html body li,html body a,html body button,
+html body h1,html body h2,html body h3,html body h4,
+html body label,html body span{
+  overflow-wrap:break-word;
+}
+html body .grid>*,html body .flex>*{
+  min-width:0 !important;
+}
+/* 1) margens laterais pequenas e menos distancia entre secoes */
+html body main>section,
+html body main section.max-w-7xl,html body main div.max-w-7xl,
+html body header .max-w-7xl,html body footer .max-w-7xl{
+  max-width:100% !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  padding-left:10px !important;
+  padding-right:10px !important;
+}
+html body main>section,html body main section.max-w-7xl{
+  padding-top:14px !important;
+  padding-bottom:14px !important;
+}
+html body main>section+section{
+  margin-top:0 !important;
+}
+/* cartao nao fica alto sem necessidade: respiro interno menor */
+html body .p-7,html body .p-6,html body .p-5{
+  padding:12px !important;
+}
+html body .p-4{
+  padding:11px !important;
+}
+html body .py-8,html body .py-7,html body .py-6{
+  padding-top:14px !important;
+  padding-bottom:14px !important;
+}
+html body .gap-6,html body .gap-5,html body .gap-4{
+  gap:8px !important;
+}
+html body .space-y-6>:not([hidden])~:not([hidden]),
+html body .space-y-5>:not([hidden])~:not([hidden]),
+html body .space-y-4>:not([hidden])~:not([hidden]){
+  margin-top:10px !important;
+}
+html body .mb-6,html body .mb-5{
+  margin-bottom:10px !important;
+}
+html body .mt-6,html body .mt-5{
+  margin-top:10px !important;
+}
+/* 2) retangulos alinhados e padronizados, canto discreto */
+html body .rounded-3xl{
+  border-radius:14px !important;
+}
+html body .rounded-2xl{
+  border-radius:12px !important;
+}
+html body .rounded-xl{
+  border-radius:10px !important;
+}
+html body button,html body a[class*="bg-"]{
+  border-radius:10px !important;
+}
+/* circulo continua circulo: story, foto de perfil e flutuante */
+html body #stories-bar button,html body #stories-carousel button,
+html body .fixed button,html body .fixed>a{
+  border-radius:9999px !important;
+}
+/* duas colunas onde cabe: grade so de botoes/links de categoria.
+   Formulario, cartao com texto e lista de anuncio ficam como estao. */
+html body .grid.grid-cols-1:has(>button),
+html body .grid.grid-cols-1:has(>a){
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:8px !important;
+}
+html body .grid.grid-cols-2,html body .grid.grid-cols-3{
+  gap:8px !important;
+}
+/* 3) letras medias, hierarquia sem titulo enorme nem texto miudo */
+html body .text-4xl,html body .text-5xl,html body .text-6xl{
+  font-size:24px !important;
+  line-height:1.2 !important;
+}
+html body .text-3xl{
+  font-size:22px !important;
+  line-height:1.2 !important;
+}
+html body .text-2xl{
+  font-size:20px !important;
+  line-height:1.25 !important;
+}
+html body .text-xl{
+  font-size:18px !important;
+  line-height:1.3 !important;
+}
+html body .text-lg{
+  font-size:16.5px !important;
+  line-height:1.35 !important;
+}
+html body .text-base{
+  font-size:15px !important;
+  line-height:1.45 !important;
+}
+html body .text-sm{
+  font-size:13.5px !important;
+  line-height:1.4 !important;
+}
+html body .text-xs{
+  font-size:12px !important;
+  line-height:1.4 !important;
+}
+html body .text-\[10px\],html body .text-\[11px\]{
+  font-size:11.5px !important;
+  line-height:1.35 !important;
+}
+/* titulo por ultimo: ganha da classe de tamanho antiga */
+html body h1,html body h1[class]{
+  font-size:23px !important;
+  line-height:1.2 !important;
+}
+html body h2,html body h2[class]{
+  font-size:19px !important;
+  line-height:1.25 !important;
+}
+html body h3,html body h3[class]{
+  font-size:16px !important;
+  line-height:1.3 !important;
+}
+html body h4,html body h4[class]{
+  font-size:15px !important;
+  line-height:1.3 !important;
+}
+/* 4) botao menor e padronizado, toque confortavel (40px) */
+html body button{
+  min-height:40px !important;
+  padding:8px 12px !important;
+  font-size:13.5px !important;
+  line-height:1.25 !important;
+  white-space:normal !important;
+}
+/* topo continua menor, como ela pediu antes */
+html body header button{
+  min-height:36px !important;
+  padding:6px 10px !important;
+  font-size:12.5px !important;
+}
+/* story continua do tamanho que estava */
+html body #stories-bar button,html body #stories-carousel button{
+  min-height:0 !important;
+  padding:0 !important;
+}
+/* campo confortavel e sem zoom automatico no celular */
+html body input:not([type="checkbox"]):not([type="radio"]),
+html body select,html body textarea{
+  min-height:42px !important;
+  padding:9px 12px !important;
+  font-size:16px !important;
+  max-width:100% !important;
+}
+html body textarea{
+  min-height:76px !important;
+}
+/* janela cabe na tela do celular */
+html body [role="dialog"],html body dialog{
+  max-width:calc(100vw - 16px) !important;
+  max-height:calc(100dvh - 24px) !important;
+  overflow-y:auto !important;
+}
+/* tabela larga rola dentro dela, nunca empurra a pagina */
+@media (max-width:640px){
+  html body table{
+    display:block !important;
+    max-width:100% !important;
+    overflow-x:auto !important;
+  }
+}
+/* categorias do aviso: uma embaixo da outra, ordem dela.
+   Vem por ultimo e mais forte que a regra de duas colunas. */
+html body #quadro-avisos #aviso-categorias-grade,
+html body #quadro-avisos .grid.grid-cols-1:has(>button),
+html body #quadro-avisos div:has(>button[onclick^="portalOpenAvisoCategoria"]){
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  gap:8px !important;
+  width:100% !important;
+  max-width:100% !important;
+}
+html body #quadro-avisos button[onclick^="portalOpenAvisoCategoria"]{
+  display:block !important;
+  width:100% !important;
+  max-width:100% !important;
+  min-height:44px !important;
+  padding:10px 12px !important;
+  text-align:left !important;
+  font-size:13px !important;
+  line-height:1.3 !important;
+}
+/* tablet: respiro um pouco maior, mesmo padrao */
+@media (min-width:641px){
+  html body main>section,
+  html body main section.max-w-7xl,html body main div.max-w-7xl,
+  html body header .max-w-7xl,html body footer .max-w-7xl{
+    padding-left:16px !important;
+    padding-right:16px !important;
+  }
+  html body main>section,html body main section.max-w-7xl{
+    padding-top:18px !important;
+    padding-bottom:18px !important;
+  }
+}
+/* computador: largura maxima centrada, como ja era */
+@media (min-width:1025px){
+  html body main>section,
+  html body main section.max-w-7xl,html body main div.max-w-7xl,
+  html body header .max-w-7xl,html body footer .max-w-7xl{
+    max-width:80rem !important;
+    padding-left:24px !important;
+    padding-right:24px !important;
+  }
+  html body main>section,html body main section.max-w-7xl{
+    padding-top:24px !important;
+    padding-bottom:24px !important;
+  }
+}
+</style>
 </body>
 </html>
