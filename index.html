@@ -6064,10 +6064,8 @@ html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-ac
         <a href="#alugar-imovel" class="px-3 py-1.5 rounded-xl bg-terracotta-500 text-white whitespace-nowrap transition">🏠 Alugar Imóvel</a>
         <a href="#quadro-avisos" class="px-3 py-1.5 rounded-xl bg-terracotta-500 text-white whitespace-nowrap transition">📌 Quadro de Avisos</a>
         <a href="#ofertas-achei-carona" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">🏷️ Ofertas, achei/perdi e carona</a> <!-- IDEIAS-19-12 -->
-        <a href="#agenda-eventos" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Agenda & Eventos</a>
         <a href="#onde-comer" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Onde Comer & Sair</a>
         <a href="#mobilidade-socorro" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Uber/Táxi & Socorro</a>
-        <a href="#guia-turismo" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Serviços e Empresas</a>
         <a href="#rankings-melhor-mes" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Rankings & XP</a>
         <a href="#premio-br367" class="px-3 py-1.5 rounded-xl bg-sand-50 border border-terracotta-500/30 text-charcoal-800 whitespace-nowrap hover:bg-sand-200 transition">Prêmio PORTAL BR-367</a>
         <a href="#anuncie-aqui" class="px-3 py-1.5 rounded-xl bg-ochre-500/20 text-ochre-600 whitespace-nowrap hover:bg-ochre-500 hover:text-white transition">Evento e valores</a>
@@ -7586,15 +7584,6 @@ html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-ac
          um debaixo do outro, pedido da Adellia. -->
     <!-- BOTOES-COR-19-12: tres do mesmo tamanho, margem igual,
          cores oficiais (pedido Adellia, print Novo Cruzeiro). -->
-    <section id="atalhos-acima-comprar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8" aria-label="Aluguel de casas, Serviços e Empresas e Vagas de emprego">
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <a href="#alugar-imovel" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:14px 16px;margin:0;border-radius:16px;color:#F5F4EF;font-size:14px;font-weight:800;text-align:center;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.18);background:#203A55">🏠 Aluguel de casas</a>
-        <a href="#guia-turismo" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:14px 16px;margin:0;border-radius:16px;color:#F5F4EF;font-size:14px;font-weight:800;text-align:center;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.18);background:#A94F36">🛠️ Serviços e Empresas</a>
-        <!-- SERVICOS-EXPLICA-19-12: frase simples do que e, pedido Adellia. -->
-        <p id="servicos-explica" style="margin:-4px 4px 0;text-align:center;font-size:12px;line-height:1.35;color:inherit;opacity:.85">É onde loja e quem faz serviço pra você se cadastra: pedreiro, diarista, babá, salão, oficina. Você acha e chama no WhatsApp.</p>
-        <button type="button" onclick="portalAbrirTelaPropria('emprego')" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:14px 16px;margin:0;border-radius:16px;color:#F5F4EF;font-size:14px;font-weight:800;text-align:center;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.18);background:#315B47;border:0;cursor:pointer;font-family:inherit">💼 Vagas de emprego</button>
-      </div>
-    </section>
 
     <!-- VAGAS-EMPREGO-26-12: vaga tem area propria, fora dos classificados -->
     <section id="vagas-emprego" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6" aria-label="Vagas de emprego">
@@ -41177,6 +41166,81 @@ html body main #stories-bar#stories-bar #stories-carousel#stories-carousel > div
   [300, 1000, 2500, 5000].forEach(function (ms) {
     setTimeout(tirar, ms);
   });
+})();
+</script>
+<script id="portal-duplicacoes-27-12-js">
+/* DUPLICACOES-27-12 (pedido Adellia: "Corrija duplicações"):
+   So copia fora; funcao, dado e lugar do resto intocados.
+   1) Atalhos que repetem secao que ja existe na pagina:
+      Aluguel/Servicos/Vagas (atalhos-acima-comprar), cartao
+      Quadro de Avisos dentro de Cidade e avisos (o quadro de
+      verdade fica no topo) e cartao Entrar/Minha conta dentro
+      de Minha conta (o botao Entrar do topo fica).
+   2) Cartao antigo de Emprego escondido (Ver vagas/Publicar):
+      fora, fica so Vagas de emprego.
+   3) Trava contra copia que script antigo remontar: id
+      repetido ganha nome proprio (o primeiro fica, que e o que
+      o site usa) e botao/link igualzinho no mesmo lugar sai.
+   Sem observador continuo e sem relogio repetindo: roda na
+   abertura e em 3 conferencias curtas, pra nao pesar. */
+(function () {
+  if (window.__portalDuplicacoes27) return;
+  window.__portalDuplicacoes27 = true;
+  function texto(el) {
+    return (el && el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  function tirarAtalhos() {
+    ["atalhos-acima-comprar", "grupo-cidade-quadro", "grupo-conta-atalho"]
+      .forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+      });
+    var grupo = document.getElementById("grupo-emprego-itens");
+    if (grupo) {
+      grupo.querySelectorAll(":scope > div").forEach(function (div) {
+        var temVer = false;
+        div.querySelectorAll("button").forEach(function (b) {
+          if (/Ver vagas da cidade/.test(b.textContent || "")) temVer = true;
+        });
+        if (temVer && div.parentNode) div.parentNode.removeChild(div);
+      });
+    }
+  }
+  function idsUnicos() {
+    var vistos = {};
+    document.querySelectorAll("[id]").forEach(function (el) {
+      if (!el.id) return;
+      if (!vistos[el.id]) { vistos[el.id] = 1; return; }
+      vistos[el.id]++;
+      el.id = el.id + "-copia-" + vistos[el.id];
+    });
+  }
+  function botoesUnicos() {
+    var porPai = new WeakMap();
+    document.querySelectorAll("button, a").forEach(function (el) {
+      var pai = el.parentElement;
+      if (!pai || !texto(el)) return;
+      var chave = texto(el) + "|" +
+        (el.getAttribute("onclick") || el.getAttribute("href") || "");
+      var vistos = porPai.get(pai);
+      if (!vistos) { vistos = {}; porPai.set(pai, vistos); }
+      /* so copia no MESMO lugar: mesmo pai, mesmo texto, mesma acao */
+      if (vistos[chave]) el.parentNode.removeChild(el);
+      else vistos[chave] = true;
+    });
+  }
+  function aplicar() {
+    try { tirarAtalhos(); } catch (e) {}
+    try { idsUnicos(); } catch (e) {}
+    try { botoesUnicos(); } catch (e) {}
+  }
+  window.__portalDuplicacoes27Aplicar = aplicar;
+  aplicar();
+  document.addEventListener("DOMContentLoaded", aplicar);
+  window.addEventListener("load", aplicar);
+  setTimeout(aplicar, 700);
+  setTimeout(aplicar, 2000);
+  setTimeout(aplicar, 4500);
 })();
 </script>
 </body>
