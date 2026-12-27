@@ -37473,5 +37473,156 @@ html.portal-dark #artesanato-vale .arte-vazio{background:rgba(255,255,255,.08)}
   border-radius:14px;
 }
 </style>
+<style id="portal-receita-unica-26-12-js-css">
+/* DESTAQUES-COMPACTOS-26-12: destaques do Artesanato do
+   Vale menos espacosos, compactos. Cores e textos iguais. */
+#artesanato-vale .arte-destaques{
+  grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;
+}
+@media(min-width:640px){
+  #artesanato-vale .arte-destaques{grid-template-columns:repeat(3,1fr)}
+}
+#artesanato-vale .arte-destaque{
+  border-radius:14px;padding:9px 10px;
+}
+#artesanato-vale .arte-destaque h3{
+  font-size:12px;margin:0 0 2px;
+}
+#artesanato-vale .arte-destaque p{
+  font-size:11.5px;line-height:1.35;
+}
+</style>
+<script id="portal-receita-unica-26-12-js">
+/* RECEITA-UNICA-26-12 + AVISO-CATEGORIAS-26-12
+   1) Junta "Receita da vovo" e "receita" (com voz) num
+      cartao so: ficam os dois botoes de mandar, a explicacao
+      com aprovacao e as duas listas. Receita do dia intacta.
+   2) Categorias do aviso em grade de 2 colunas, botoes do
+      mesmo tamanho.
+   Nao mexe em mais nada do site. */
+(function () {
+  "use strict";
+
+  var EXPLICA = "Receita da vovó é a receita antiga da cidade, "
+    + "escrita ou contada por voz por morador, com o nome de "
+    + "quem mandou. Passa pela aprovação da administração "
+    + "antes de aparecer.";
+
+  function juntarReceita() {
+    var vovoGrid = document.getElementById("sonho-grid-receitaVovo");
+    var vozBloco = document.getElementById("boca-bloco-receitaVoz");
+    var vozGrid = document.getElementById("boca-grid-receitaVoz");
+    if (!vovoGrid || !vozBloco || !vozGrid) return false;
+    var vovoBloco = vovoGrid.closest
+      ? vovoGrid.closest("div.space-y-3") : vovoGrid.parentElement;
+    if (!vovoBloco) return false;
+
+    if (vovoBloco.getAttribute("data-receita-unica") !== "1") {
+      /* Botoes de mandar: os dois, lado a lado no mesmo cartao */
+      var cabVovo = vovoBloco.querySelector(":scope > div");
+      var btnVovo = cabVovo ? cabVovo.querySelector("button") : null;
+      var btnVoz = vozBloco.querySelector("button");
+      if (cabVovo && btnVoz) {
+        var linha = document.createElement("div");
+        linha.id = "receita-unica-botoes";
+        linha.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;"
+          + "width:100%;margin-top:4px";
+        [btnVovo, btnVoz].forEach(function (b) {
+          if (!b) return;
+          b.style.flex = "1 1 160px";
+          b.style.width = "auto";
+          linha.appendChild(b);
+        });
+        cabVovo.appendChild(linha);
+      }
+
+      /* Titulo e nota repetidos do segundo cartao saem */
+      vozBloco.querySelectorAll(":scope > div, :scope > p")
+        .forEach(function (el) {
+          if (el !== vozGrid) el.remove();
+        });
+      /* O bloco da voz perde a moldura de cartao e entra no
+         cartao da Receita da vovo. O id fica, pra lista da voz
+         continuar sendo montada/atualizada como antes. */
+      vozBloco.className = "";
+      vozBloco.removeAttribute("style");
+      vovoBloco.appendChild(vozBloco);
+      vovoBloco.setAttribute("data-receita-unica", "1");
+    }
+
+    /* Explicacao unica, escrita ou por voz, com aprovacao */
+    var nota = vovoBloco.querySelector(":scope > p");
+    if (nota && nota.textContent !== EXPLICA) nota.textContent = EXPLICA;
+
+    /* Sem duplicar aviso de vazio: se as duas listas estao
+       vazias, aparece um aviso so; se uma tem receita, a
+       lista vazia some. */
+    function vazia(grid, padrao) {
+      return padrao.test(grid.textContent || "")
+        && !grid.querySelector("article");
+    }
+    var vovoVazia = vazia(vovoGrid, /Nenhuma receita da vovó aprovada/);
+    var vozVazia = vazia(vozGrid, /Nenhuma receita aprovada/);
+    vovoGrid.style.display = (vovoVazia && !vozVazia) ? "none" : "";
+    vozGrid.style.display = vozVazia ? "none" : "";
+    return true;
+  }
+
+  function gradeCategorias() {
+    var botoes = document.querySelectorAll(
+      "button[onclick^=\"portalOpenAvisoCategoria\"]");
+    if (!botoes.length) return false;
+    var grade = botoes[0].parentElement;
+    if (!grade) return false;
+    grade.id = "aviso-categorias-grade";
+    grade.className = "";
+    grade.style.cssText = "display:grid;"
+      + "grid-template-columns:1fr 1fr;gap:8px;width:100%";
+    botoes.forEach(function (b) {
+      b.style.cssText = "width:100%;height:100%;min-height:44px;"
+        + "display:flex;align-items:center;justify-content:center;"
+        + "text-align:center;box-sizing:border-box;"
+        + "padding:10px 8px;border-radius:16px";
+    });
+    return true;
+  }
+
+  /* Garante os dois botoes de mandar no cartao unico, mesmo
+     se algum script antigo tirar um deles depois. */
+  function garantirBotoes() {
+    var linha = document.getElementById("receita-unica-botoes");
+    if (!linha) return;
+    var temVoz = false;
+    linha.querySelectorAll("button").forEach(function (b) {
+      if (/portalOpenBocaForm\('receitaVoz'\)/
+          .test(b.getAttribute("onclick") || "")) temVoz = true;
+    });
+    if (temVoz) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "Mandar receita com voz";
+    b.setAttribute("onclick", "portalOpenBocaForm('receitaVoz')");
+    b.className = "px-4 py-2 rounded-xl bg-terracotta-500 "
+      + "hover:bg-terracotta-600 text-white text-xs font-bold "
+      + "transition shadow";
+    b.style.flex = "1 1 160px";
+    b.style.width = "auto";
+    linha.appendChild(b);
+  }
+
+  function aplicar() {
+    try { juntarReceita(); } catch (e) {}
+    try { garantirBotoes(); } catch (e) {}
+    try { gradeCategorias(); } catch (e) {}
+  }
+  aplicar();
+  document.addEventListener("DOMContentLoaded", aplicar);
+  window.addEventListener("load", aplicar);
+  setTimeout(aplicar, 700);
+  setTimeout(aplicar, 2000);
+  setTimeout(aplicar, 4500);
+  setInterval(aplicar, 3000);
+})();
+</script>
 </body>
 </html>
