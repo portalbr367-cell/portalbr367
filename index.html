@@ -42463,5 +42463,398 @@ html body footer textarea::placeholder{
   opacity:1 !important;
 }
 </style>
+<style id="portal-avisos-categorias-27-12-css">
+/* Portal: campos especificos das categorias de aviso — 27/12/2026.
+   Mesmo visual bege/branco/terracota e quadrado marrom claro dos campos. */
+html body #dd-aviso-especificos input,
+html body #dd-aviso-especificos select,
+html body #dd-aviso-especificos textarea,
+html body #aviso-filtros-extra input,
+html body #aviso-filtros-extra select{
+  background:#FFFFFF !important;
+  border:1.5px solid #C19A6B !important;
+  border-radius:8px !important;
+  color:#334155 !important;
+}
+html body #dd-aviso-especificos input[type="checkbox"]{
+  width:auto !important;
+  accent-color:#B85C42;
+}
+</style>
+<script id="portal-avisos-categorias-27-12-js">
+/* Portal: categorias do Quadro de Avisos com formulario proprio — 27/12/2026.
+   Reaproveita modal, salvamento (ads/diaADia), analise da Administradora,
+   foto, WhatsApp autorizado, denunciar, compartilhar e validade que ja
+   existiam. Acrescenta campos especificos de cada uma das 25 categorias,
+   selo urgente, filtros cidade/bairro/data/situacao e acoes do dono. */
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function esc(v) { return typeof escapeHTML === "function" ? escapeHTML(v == null ? "" : v) : String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function norm(v) { return String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }
+  function toast(m, t) { if (typeof showToast === "function") showToast(m, t); }
+  function hojeSP() { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } }
+  function fmtData(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? m[3] + "/" + m[2] + "/" + m[1] : String(iso || ""); }
+  function fmtDataHora(ts) { var n = Number(ts); if (!n) return ""; try { return new Date(n).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }); } catch (e) { return new Date(n).toLocaleString("pt-BR"); } }
+  function admin() { return Boolean(window.portalEhAdminOuCeo && portalEhAdminOuCeo()); }
+  function eu() { return (typeof state !== "undefined" && state.currentParticipant) || null; }
+  function dono(ad) { var p = eu(); return Boolean(admin() || (p && p.id && ad && p.id === ad.authorId)); }
+
+  var NOMES = {
+    estrada: "🛣️ Estrada e interdição", tempo: "🌧️ Tempo e chuva", farmacia: "💊 Farmácia de plantão",
+    coleta: "🗑️ Coleta de lixo", transporte: "🚌 Transporte entre cidades", curso: "🎓 Curso gratuito",
+    igreja: "⛪ Horário de igreja", servico: "🏛️ Serviço público", achados: "🔎 Achados e perdidos",
+    doacao: "🤲 Doação", aniversariantes: "🎂 Aniversariantes", "agua-luz": "💧 Falta de água/luz",
+    documento: "🪪 Documento", escola: "🏫 Escola", "banco-horas": "⏰ Banco de horas",
+    sino: "🔔 Sino da cidade", atendimento: "📋 Atendimento", "doacao-crianca": "👶 Doação de criança",
+    "ida-consulta": "🏥 Ida pra consulta", "aviso-rua": "🚧 Aviso de rua", mutirao: "🤝 Mutirão",
+    esporte: "⚽ Esporte", caravana: "🚐 Caravana", "jogo-cidade": "🏆 Jogo da cidade", outro: "📌 Outro aviso útil",
+    agua: "💧 Falta de água", luz: "💡 Falta de luz"
+  };
+  /* [chave, rotulo, tipo, obrigatorio, opcoes] — titulo, descricao, cidade,
+     bairro, foto, WhatsApp, fonte, inicio e validade ja existem no formulario */
+  var CAMPOS = {
+    estrada: [["trecho", "Trecho da estrada/rua", "text", 1], ["situacao", "Situação", "sel", 1, ["Interditada", "Trânsito lento", "Com desvio", "Perigosa", "Liberada"]], ["localizacao", "Localização (ponto de referência)", "text", 1], ["desvio", "Desvio (se tiver)", "text", 0], ["previsao", "Previsão de liberação", "datetime", 0]],
+    tempo: [["ocorrencia", "Tipo de ocorrência", "sel", 1, ["Chuva forte", "Temporal", "Vento forte", "Seca", "Calor forte", "Frio forte", "Outro"]], ["periodo", "Período (quando acontece)", "text", 1]],
+    farmacia: [["nome", "Nome da farmácia", "text", 1], ["endereco", "Endereço", "text", 1], ["telefone", "Telefone da farmácia", "tel", 1], ["horario", "Horário do plantão", "text", 1], ["localizacao", "Localização (ponto de referência)", "text", 0]],
+    coleta: [["dias", "Dias da coleta", "text", 1], ["horarios", "Horários", "text", 1], ["observacoes", "Observações", "area", 0]],
+    transporte: [["origem", "Cidade de origem", "text", 1], ["destino", "Cidade de destino", "text", 1], ["horario", "Horário de saída", "text", 1], ["preco", "Preço (R$, se tiver)", "number", 0], ["vagas", "Vagas/lugares", "number", 1]],
+    curso: [["nome", "Nome do curso", "text", 1], ["instituicao", "Instituição", "text", 1], ["vagas", "Vagas", "number", 0], ["inscricoes", "Como se inscrever", "text", 1], ["prazo", "Prazo de inscrição", "date", 1], ["endereco", "Endereço/local", "text", 1]],
+    igreja: [["nome", "Nome da igreja", "text", 1], ["endereco", "Endereço", "text", 1], ["dia", "Dia", "text", 1], ["horario", "Horário", "text", 1], ["celebracao", "Tipo de celebração", "sel", 1, ["Missa", "Culto", "Reunião", "Novena", "Outro"]]],
+    servico: [["orgao", "Órgão responsável", "text", 1], ["servico", "Serviço", "text", 1], ["documentos", "Documentos necessários", "area", 1], ["horario", "Horário de atendimento", "text", 1], ["endereco", "Endereço", "text", 1]],
+    achados: [["tipo", "Você perdeu ou encontrou?", "sel", 1, ["Perdi", "Encontrei"]], ["local", "Local", "text", 1], ["data", "Data", "date", 1]],
+    doacao: [["tipo", "Oferecer ou solicitar?", "sel", 1, ["Ofereço", "Preciso"]], ["item", "Tipo de item", "text", 1], ["localizacao", "Localização aproximada", "text", 1]],
+    aniversariantes: [["nome", "Nome do aniversariante", "text", 1], ["data", "Data de nascimento (só dia e mês aparecem)", "date", 1], ["autorizacao", "Autorizo publicar o nome e o dia do aniversário", "check", 1]],
+    "agua-luz": [["servico", "Serviço afetado", "sel", 1, ["Água", "Luz", "Água e luz"]], ["inicio", "Começou quando", "datetime", 1], ["previsao", "Previsão de retorno", "text", 0], ["atualizacoes", "Atualizações", "area", 0]],
+    documento: [["tipoDoc", "Tipo de documento", "sel", 1, ["RG", "CPF", "CNH", "Carteira de trabalho", "Título de eleitor", "Outro"]], ["situacao", "Encontrado ou perdido?", "sel", 1, ["Encontrado", "Perdido"]], ["local", "Local aproximado", "text", 1]],
+    escola: [["instituicao", "Instituição/escola", "text", 1], ["data", "Data", "date", 1], ["horario", "Horário", "time", 0], ["publico", "Público (pra quem é)", "text", 1], ["informacoes", "Informações", "area", 0]],
+    "banco-horas": [["tipo", "Serviço oferecido ou solicitado?", "sel", 1, ["Ofereço", "Preciso"]], ["servico", "Serviço", "text", 1], ["disponibilidade", "Disponibilidade (dias e horários)", "text", 1]],
+    sino: [["publico", "Público (pra quem é o aviso)", "text", 1], ["data", "Data do comunicado", "date", 1], ["validadeEsp", "Vale até", "date", 1]],
+    atendimento: [["servico", "Serviço oferecido", "text", 1], ["responsavel", "Responsável", "text", 1], ["data", "Data", "date", 1], ["horario", "Horário", "text", 1], ["local", "Local", "text", 1], ["agendamento", "Precisa agendar?", "sel", 1, ["Sim, precisa agendar", "Não, é só chegar"]]],
+    "doacao-crianca": [["tipo", "Item oferecido ou solicitado?", "sel", 1, ["Ofereço", "Preciso"]], ["item", "Item", "text", 1], ["tamanho", "Tamanho/idade da roupa ou item", "text", 1], ["quantidade", "Quantidade", "number", 1]],
+    "ida-consulta": [["origem", "Cidade de origem", "text", 1], ["destino", "Cidade de destino", "text", 1], ["data", "Data", "date", 1], ["horario", "Horário de saída", "time", 1], ["passageiros", "Quantidade de passageiros/lugares", "number", 1]],
+    "aviso-rua": [["problema", "Tipo de problema", "sel", 1, ["Buraco", "Lâmpada queimada", "Entulho", "Esgoto", "Calçada quebrada", "Outro"]], ["endereco", "Endereço/rua", "text", 1]],
+    mutirao: [["objetivo", "Objetivo do mutirão", "text", 1], ["local", "Local", "text", 1], ["data", "Data", "date", 1], ["horario", "Horário", "time", 1], ["materiais", "Materiais necessários", "area", 0], ["voluntarios", "Voluntários podem participar", "check", 0]],
+    esporte: [["modalidade", "Modalidade", "text", 1], ["equipes", "Equipes", "text", 1], ["campeonato", "Campeonato (se tiver)", "text", 0], ["local", "Local", "text", 1], ["data", "Data", "date", 1], ["horario", "Horário", "time", 1], ["inscricoes", "Inscrições (como participar)", "text", 0], ["resultados", "Resultados", "area", 0]],
+    caravana: [["destino", "Destino", "text", 1], ["data", "Data", "date", 1], ["horario", "Horário de saída", "time", 1], ["saida", "Ponto de saída", "text", 1], ["preco", "Preço (R$, se tiver)", "number", 0], ["vagas", "Vagas", "number", 1]],
+    "jogo-cidade": [["equipes", "Equipes", "text", 1], ["placar", "Placar (se já jogou)", "text", 0], ["data", "Data", "date", 1], ["campeonato", "Campeonato (se tiver)", "text", 0], ["resultados", "Resultados", "area", 0], ["classificacao", "Classificação", "area", 0]],
+    outro: [["local", "Local aproximado (se tiver)", "text", 0]]
+  };
+  CAMPOS.agua = CAMPOS["agua-luz"]; CAMPOS.luz = CAMPOS["agua-luz"];
+  var PRIVADO = { documento: 1, "doacao-crianca": 1 };
+  var CLASSE = "w-full px-3 py-2.5 bg-white border rounded-xl";
+  var ESTILO = "border-color:#C19A6B";
+
+  function categoriaAtual() { var s = $("dd-aviso-categoria"); return (s && s.value) || "outro"; }
+  function caixa() {
+    var host = $("dd-fields-aviso"); if (!host) return null;
+    var box = $("dd-aviso-especificos");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "dd-aviso-especificos";
+      box.className = "rounded-2xl p-3 space-y-3";
+      box.setAttribute("style", "background:#F6EFE3;border:1px solid #E7DCCB");
+      if (host.children[0] && host.children[0].nextSibling) host.insertBefore(box, host.children[0].nextSibling);
+      else host.appendChild(box);
+    }
+    return box;
+  }
+  function campoHTML(c, valor) {
+    var chave = c[0], rotulo = c[1] + (c[3] ? " *" : ""), tipo = c[2];
+    var id = "dd-aviso-esp-" + chave;
+    if (tipo === "check") return '<label class="flex items-start gap-2.5 font-bold text-charcoal-800"><input autocomplete="off" type="checkbox" id="' + id + '" data-esp="' + chave + '"' + (valor ? " checked" : "") + ' class="mt-0.5" /><span>' + esc(rotulo) + "</span></label>";
+    var inner;
+    if (tipo === "sel") inner = '<select autocomplete="off" id="' + id + '" data-esp="' + chave + '" class="' + CLASSE + '" style="' + ESTILO + '"><option value="">Escolha...</option>' + c[4].map(function (o) { return '<option value="' + esc(o) + '"' + (valor === o ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select>";
+    else if (tipo === "area") inner = '<textarea autocomplete="off" id="' + id + '" data-esp="' + chave + '" rows="2" class="' + CLASSE + '" style="' + ESTILO + '">' + esc(valor || "") + "</textarea>";
+    else {
+      var t = tipo === "datetime" ? "datetime-local" : tipo;
+      var extra = tipo === "number" ? ' min="0" step="any" inputmode="decimal"' : "";
+      inner = '<input autocomplete="off" type="' + t + '" id="' + id + '" data-esp="' + chave + '" value="' + esc(valor == null ? "" : valor) + '"' + extra + ' class="' + CLASSE + '" style="' + ESTILO + '" />';
+    }
+    return '<div><label class="font-bold text-charcoal-800 block mb-1" for="' + id + '">' + esc(rotulo) + "</label>" + inner + "</div>";
+  }
+  function renderCampos(valores, urgente) {
+    var box = caixa(); if (!box) return;
+    var cat = categoriaAtual(), defs = CAMPOS[cat] || CAMPOS.outro;
+    valores = valores || {};
+    var nota = cat === "documento" ? "🔒 Nunca escreva número de documento nem dado sensível. O contato fica privado, ninguém vê seu número."
+      : cat === "doacao-crianca" ? "🔒 Não coloque nome nem foto da criança. O contato fica privado, ninguém vê seu número."
+      : cat === "aniversariantes" ? "🎂 Só o nome e o dia/mês aparecem. O ano nunca é guardado nem mostrado." : "";
+    box.innerHTML = '<p class="text-[11px] font-extrabold" style="color:#334155">' + esc(NOMES[cat] || cat) + " — campos desta categoria:</p>"
+      + (nota ? '<p class="text-[11px] font-bold" style="color:#A94F36">' + nota + "</p>" : "")
+      + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' + defs.map(function (c) { return campoHTML(c, valores[c[0]]); }).join("") + "</div>"
+      + '<label class="flex items-start gap-2.5 font-bold text-charcoal-800"><input autocomplete="off" type="checkbox" id="dd-aviso-urgente"' + (urgente ? " checked" : "") + ' class="mt-0.5" /><span>🚨 É urgente (recebe selo de urgente no quadro, depois da análise)</span></label>';
+    var autoriza = $("dd-aviso-contato-autoriza");
+    if (autoriza) {
+      if (PRIVADO[cat]) { autoriza.value = "nao"; autoriza.disabled = true; }
+      else autoriza.disabled = false;
+    }
+  }
+  function coletar() {
+    var cat = categoriaAtual(), defs = CAMPOS[cat] || CAMPOS.outro, out = {};
+    defs.forEach(function (c) {
+      var el = $("dd-aviso-esp-" + c[0]); if (!el) return;
+      out[c[0]] = c[2] === "check" ? Boolean(el.checked) : String(el.value || "").trim();
+    });
+    return out;
+  }
+  function validar() {
+    var cat = categoriaAtual(), defs = CAMPOS[cat] || CAMPOS.outro, v = coletar();
+    for (var i = 0; i < defs.length; i++) {
+      var c = defs[i], valor = v[c[0]];
+      if (c[3] && (valor === "" || valor === false || valor == null)) {
+        toast("Preencha: " + c[1] + ".", "error");
+        var el = $("dd-aviso-esp-" + c[0]); if (el) el.focus();
+        return null;
+      }
+      if (c[2] === "number" && valor !== "" && !(Number(valor) >= 0)) { toast("Confira o número em: " + c[1] + ".", "error"); return null; }
+      if (["vagas", "passageiros", "quantidade"].indexOf(c[0]) >= 0 && valor !== "" && !(Number(valor) >= 1)) { toast(c[1] + " precisa ser pelo menos 1.", "error"); return null; }
+    }
+    var bairro = $("dd-bairro") ? String($("dd-bairro").value || "").trim() : "";
+    if (!bairro && cat !== "aniversariantes") { toast("Informe o bairro ou comunidade do aviso.", "error"); if ($("dd-bairro")) $("dd-bairro").focus(); return null; }
+    var texto = [($("dd-title") || {}).value, ($("dd-description") || {}).value].concat(Object.values(v)).join(" ");
+    if (cat === "documento" && /(\d[\s.\-]?){8,}\d/.test(texto)) { toast("Não coloque número de documento no aviso. Tire o número e envie de novo.", "error"); return null; }
+    if (cat === "achados" && v.data && v.data > hojeSP()) { toast("A data não pode ser no futuro.", "error"); return null; }
+    if (["curso", "mutirao", "caravana", "ida-consulta", "atendimento", "sino"].indexOf(cat) >= 0) {
+      var dataRef = v.prazo || v.data || v.validadeEsp;
+      if (dataRef && dataRef < hojeSP()) { toast("Essa data já passou. Escolha uma data de hoje em diante.", "error"); return null; }
+    }
+    if (cat === "aniversariantes" && v.data) { v.diaMes = v.data.slice(5); delete v.data; }
+    return { campos: v, urgente: Boolean($("dd-aviso-urgente") && $("dd-aviso-urgente").checked) };
+  }
+
+  /* ---------- filtros extras ---------- */
+  function filtros() {
+    var grid = $("dia-grid-aviso"); if (!grid || $("aviso-filtros-extra")) return;
+    var cidades = ((typeof state !== "undefined" && state.settings && state.settings.cities) || []).slice().sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
+    var div = document.createElement("div");
+    div.id = "aviso-filtros-extra";
+    div.className = "flex flex-wrap gap-2";
+    div.innerHTML =
+      '<select autocomplete="off" id="aviso-filtro-cidade" class="px-3 py-2.5 bg-white border rounded-xl text-xs font-bold" style="' + ESTILO + '" aria-label="Filtrar por cidade"><option value="">Cidade selecionada</option><option value="ALL">Todas as cidades</option>'
+      + cidades.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("") + "</select>"
+      + '<input type="text" id="aviso-filtro-bairro" autocomplete="off" placeholder="Filtrar por bairro..." class="px-3 py-2.5 bg-white border rounded-xl text-xs font-bold" style="' + ESTILO + '" aria-label="Filtrar por bairro" />'
+      + '<select autocomplete="off" id="aviso-filtro-data" class="px-3 py-2.5 bg-white border rounded-xl text-xs font-bold" style="' + ESTILO + '" aria-label="Filtrar por data"><option value="ALL">Qualquer data</option><option value="hoje">Publicado hoje</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option></select>'
+      + '<select autocomplete="off" id="aviso-filtro-situacao" class="px-3 py-2.5 bg-white border rounded-xl text-xs font-bold" style="' + ESTILO + '" aria-label="Filtrar por situação"><option value="ativos">Ativos</option><option value="resolvidos">Resolvidos</option><option value="encerrados">Encerrados</option><option value="expirados">Expirados</option><option value="todos">Todos</option></select>';
+    grid.parentNode.insertBefore(div, grid);
+    ["aviso-filtro-cidade", "aviso-filtro-data", "aviso-filtro-situacao"].forEach(function (id) { $(id).addEventListener("change", function () { window.portalRenderDiaADia(); }); });
+    $("aviso-filtro-bairro").addEventListener("input", function () { window.portalRenderDiaADia(); });
+  }
+
+  /* ---------- cartao do aviso ---------- */
+  function expirado(ad) { return Boolean(ad.expiresAt && Number(ad.expiresAt) < Date.now()); }
+  function liberado(ad) { return Boolean(window.portalAvisoLiberado && portalAvisoLiberado(ad)); }
+  function origem(ad) { return window.portalQuadroOrigem ? portalQuadroOrigem(ad) : "comunidade"; }
+  function naCidade(ad, cidade) {
+    var d = ad.diaADia || {};
+    if (!cidade || cidade === "ALL") return true;
+    if (norm(ad.city) === norm(cidade)) return true;
+    if (d.divulgar === "todas") return true;
+    return (ad.serviceCities || d.cidades || []).some(function (c) { return norm(c) === norm(cidade); });
+  }
+  function detalhesHTML(ad) {
+    var d = ad.diaADia || {}, campos = d.campos || {}, defs = CAMPOS[d.categoria] || [];
+    var linhas = defs.filter(function (c) { return campos[c[0]] !== "" && campos[c[0]] != null && campos[c[0]] !== false; }).map(function (c) {
+      var v = campos[c[0]];
+      if (c[2] === "check") v = "Sim";
+      else if (c[2] === "date") v = fmtData(v);
+      else if (c[2] === "datetime") v = fmtDataHora(Date.parse(v));
+      else if (c[0] === "preco") v = "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+      return '<span class="px-2 py-0.5 rounded" style="background:#F6EFE3">' + esc(c[1].replace(/\s*\(.*\)$/, "")) + ": " + esc(v) + "</span>";
+    });
+    if (campos.diaMes) linhas.push('<span class="px-2 py-0.5 rounded" style="background:#F6EFE3">Aniversário: ' + esc(campos.diaMes.slice(3) + "/" + campos.diaMes.slice(0, 2)) + "</span>");
+    if (d.fonte) linhas.push('<span class="px-2 py-0.5 rounded" style="background:#F6EFE3">Fonte: ' + esc(d.fonte) + "</span>");
+    if (d.validade) linhas.push('<span class="px-2 py-0.5 rounded" style="background:#F6EFE3">Vale até ' + esc(fmtData(d.validade)) + "</span>");
+    if (d.divulgar === "todas") linhas.push('<span class="px-2 py-0.5 rounded" style="background:#F6EFE3">Divulgado em todas as 55 cidades</span>');
+    else if (d.cidades && d.cidades.length) linhas.push('<span class="px-2 py-0.5 rounded" style="background:#F6EFE3">Também em: ' + esc(d.cidades.join(", ")) + "</span>");
+    return linhas.join("");
+  }
+  function cartao(ad) {
+    var d = ad.diaADia || {}, meu = dono(ad), foto = ad.photos && ad.photos[0];
+    var org = { oficial: ["🏛️ Oficial", "#203A55", "#FFFFFF"], portal: ["📌 Portal", "#315B47", "#FFFFFF"], comunidade: ["👥 Comunidade", "#D9A13A", "#203A55"] }[origem(ad)];
+    var selos = '<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold" style="background:#F5F4EF;color:#203A55;border:1px solid #D9A13A">' + esc(NOMES[d.categoria] || NOMES.outro) + '</span> <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold" style="background:' + org[1] + ";color:" + org[2] + '">' + org[0] + "</span>"
+      + (d.urgente ? ' <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold" style="background:#B3261E;color:#FFFFFF">🚨 URGENTE</span>' : "");
+    var atualizado = Number(d.atualizadoEm || ad.updatedAt || 0);
+    var mostrarAtualizado = d.categoria === "servico" || (atualizado && Number(ad.createdAt) && atualizado > Number(ad.createdAt) + 60000);
+    var botoes = "";
+    if (admin() && ad.status === "pendente" && !ad.concludedStatus)
+      botoes += '<button type="button" onclick="portalQuadroAprovar(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl text-white text-xs font-extrabold" style="background:#315B47">✅ Aprovar aviso pro quadro</button>'
+        + '<button type="button" onclick="portalQuadroRecusar(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl text-white text-xs font-extrabold" style="background:#A94F36">Recusar aviso</button>';
+    if (ad.protectedPhone && d.contatoAutorizado && !PRIVADO[d.categoria] && !ad.concludedStatus && !expirado(ad))
+      botoes += '<button type="button" onclick="portalDiaContact(\'' + ad.id + '\')" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold"><i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp</button>';
+    if ((d.linkOficial || d.documentoUrl) && !PRIVADO[d.categoria])
+      botoes += '<div class="flex flex-wrap gap-2">'
+        + (d.linkOficial ? '<a href="' + esc(d.linkOficial) + '" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl text-white text-[11px] font-extrabold" style="background:#203A55">🔗 Link oficial</a>' : "")
+        + (d.documentoUrl ? '<a href="' + esc(d.documentoUrl) + '" download="' + esc(d.documentoNome || "documento") + '" class="px-3.5 py-2 rounded-xl text-[11px] font-extrabold" style="background:#D9A13A;color:#203A55">📎 Ver documento</a>' : "") + "</div>";
+    var rodape = '<button type="button" onclick="sharePortalAd(\'' + ad.id + '\')" class="font-bold text-charcoal-800"><i class="fa-solid fa-share-nodes mr-1"></i>Compartilhar</button>'
+      + '<button type="button" onclick="reportAdContent(\'' + ad.id + '\')" class="text-[11px] text-red-700 font-semibold"><i class="fa-solid fa-flag mr-1"></i>Denunciar publicação</button>';
+    if (meu && !ad.concludedStatus && !expirado(ad))
+      rodape += '<button type="button" onclick="portalOpenDiaForm(\'aviso\',\'' + ad.id + '\')" class="text-[11px] font-bold"><i class="fa-solid fa-pen mr-1"></i>Editar</button>'
+        + '<button type="button" onclick="portalAvisoSituacao(\'' + ad.id + '\',\'Resolvido\')" class="text-[11px] text-emerald-700 font-bold"><i class="fa-solid fa-check mr-1"></i>Marcar resolvido</button>'
+        + '<button type="button" onclick="portalAvisoSituacao(\'' + ad.id + '\',\'Encerrado\')" class="text-[11px] font-bold">Encerrar</button>';
+    if (meu) rodape += '<button type="button" onclick="portalAvisoApagar(\'' + ad.id + '\')" class="portal-apagar-btn"><i class="fa-solid fa-trash mr-1"></i>Apagar publicação</button>';
+    return '<article id="dia-card-' + ad.id + '" class="bg-white border rounded-3xl overflow-hidden shadow-sm flex flex-col justify-between" style="border-color:' + (d.urgente ? "#B3261E" : "#E7DCCB") + '">'
+      + "<div>"
+      + (foto ? '<div class="relative h-40 bg-sand-200"><img loading="lazy" decoding="async" src="' + esc(foto) + '" alt="' + esc(ad.title) + '" class="w-full h-full object-cover" /><span class="absolute top-3 left-3 flex flex-wrap gap-1">' + selos + "</span></div>"
+              : '<div class="px-4 pt-4 flex flex-wrap gap-1">' + selos + "</div>")
+      + '<div class="p-4 space-y-2">'
+      + '<h4 class="font-display font-bold text-base text-charcoal-900 break-words leading-snug">' + esc(ad.title) + "</h4>"
+      + (ad.status === "pendente" ? '<p class="text-[11px] font-extrabold" style="color:#A94F36">' + (admin() ? "Esperando sua aprovação: o povo ainda não vê este aviso." : "Esperando a aprovação da Administradora: ainda não aparece no quadro.") + "</p>" : "")
+      + (ad.concludedStatus ? '<p class="text-[11px] font-extrabold text-red-700">' + esc(String(ad.concludedStatus).toUpperCase()) + "</p>" : expirado(ad) ? '<p class="text-[11px] font-extrabold text-red-700">EXPIRADO</p>' : "")
+      + '<p class="text-xs text-charcoal-800/80 break-words leading-relaxed">' + esc(ad.description || "") + "</p>"
+      + '<div class="flex flex-wrap gap-1.5 text-[10px] font-bold">' + detalhesHTML(ad) + "</div>"
+      + '<p class="text-[11px] text-charcoal-800/75">📍 ' + esc(ad.city || "") + (d.bairro ? " • " + esc(d.bairro) : "") + "</p>"
+      + '<p class="text-[11px] text-charcoal-800/60">Publicou: ' + esc(ad.authorName || "") + (ad.createdAt ? " • " + esc(fmtDataHora(ad.createdAt)) : "") + "</p>"
+      + (mostrarAtualizado && atualizado ? '<p class="text-[11px] text-charcoal-800/60">Atualizado em ' + esc(fmtDataHora(atualizado)) + "</p>" : "")
+      + (admin() && (ad.history || []).length ? '<details class="text-[11px]"><summary class="font-extrabold cursor-pointer" style="color:#203A55">Histórico do aviso</summary><p class="mt-1 text-charcoal-800/75">' + ad.history.map(function (h) { return esc(h.action) + " (" + esc(fmtDataHora(h.at)) + (h.by ? ", " + esc(h.by) : "") + ")"; }).join(" • ") + "</p></details>" : "")
+      + '</div></div><div class="p-4 pt-0 space-y-3">' + botoes
+      + '<div class="flex items-center justify-between gap-2 flex-wrap text-xs pt-1 border-t border-sand-100">' + rodape + "</div></div></article>";
+  }
+  function renderQuadro() {
+    filtros();
+    var grid = $("dia-grid-aviso"); if (!grid || typeof state === "undefined") return;
+    var fcat = ($("dia-filter-aviso-categoria") || {}).value || "ALL";
+    var forg = ($("dia-filter-aviso-origem") || {}).value || "ALL";
+    var busca = norm(($("dia-search-aviso") || {}).value);
+    var fcidade = ($("aviso-filtro-cidade") || {}).value || "";
+    var cidade = fcidade === "ALL" ? "ALL" : (fcidade || state.selectedCity);
+    var fbairro = norm(($("aviso-filtro-bairro") || {}).value);
+    var fdata = ($("aviso-filtro-data") || {}).value || "ALL";
+    var fsit = ($("aviso-filtro-situacao") || {}).value || "ativos";
+    var limite = fdata === "hoje" ? Date.parse(hojeSP() + "T00:00:00-03:00") : fdata === "7" ? Date.now() - 7 * 864e5 : fdata === "30" ? Date.now() - 30 * 864e5 : 0;
+    var list = (state.ads || []).filter(function (ad) {
+      var d = ad.diaADia || {};
+      if (d.kind !== "aviso" || ad.paused) return false;
+      var meu = dono(ad);
+      var aprovado = ad.status === "aprovado" && liberado(ad);
+      if (!aprovado && !meu) return false;
+      if (ad.status === "rejeitado" && !admin()) return false;
+      var sit = ad.concludedStatus === "Resolvido" ? "resolvidos" : ad.concludedStatus ? "encerrados" : expirado(ad) ? "expirados" : "ativos";
+      if (fsit !== "todos" && sit !== fsit) return false;
+      if (sit !== "ativos" && !meu) return false;
+      if (fcat !== "ALL" && (d.categoria || "outro") !== fcat) return false;
+      if (forg !== "ALL" && origem(ad) !== forg) return false;
+      if (!naCidade(ad, cidade)) return false;
+      if (fbairro && norm(d.bairro).indexOf(fbairro) < 0) return false;
+      if (limite && Number(ad.createdAt || 0) < limite) return false;
+      if (busca && norm([ad.title, ad.description, ad.city, ad.authorName, JSON.stringify(d.campos || {})].join(" ")).indexOf(busca) < 0) return false;
+      return true;
+    });
+    list.sort(function (a, b) {
+      var ua = (a.diaADia || {}).urgente ? 1 : 0, ub = (b.diaADia || {}).urgente ? 1 : 0;
+      return ub - ua || Number(b.createdAt || 0) - Number(a.createdAt || 0);
+    });
+    grid.innerHTML = list.length ? list.map(cartao).join("")
+      : '<div class="col-span-full bg-sand-50 border border-sand-200 rounded-3xl p-6 text-center text-xs text-charcoal-800/75">Nenhum aviso no quadro de <strong>' + esc(cidade === "ALL" ? "todas as cidades" : cidade) + "</strong> com esses filtros agora.</div>";
+    /* pendentes da Administradora: editar/remover junto de aprovar/recusar */
+    var boxPend = $("quadro-admin-pendentes");
+    if (boxPend && admin()) {
+      (state.ads || []).filter(function (a) { return (a.diaADia || {}).kind === "aviso" && a.status === "pendente" && !a.concludedStatus; }).forEach(function (a) {
+        var btn = boxPend.querySelector('button[onclick*="portalQuadroAprovar"][onclick*="' + a.id + '"]');
+        if (!btn || boxPend.querySelector('[data-aviso-admin-extra="' + a.id + '"]')) return;
+        var span = document.createElement("span");
+        span.setAttribute("data-aviso-admin-extra", a.id);
+        span.className = "flex gap-1.5";
+        span.innerHTML = '<button type="button" onclick="portalOpenDiaForm(\'aviso\',\'' + a.id + '\')" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold" style="background:#F6EFE3;color:#334155;border:1px solid #C19A6B">Editar</button>'
+          + '<button type="button" onclick="portalAvisoApagar(\'' + a.id + '\')" class="px-3 py-1.5 rounded-lg text-white text-[11px] font-extrabold" style="background:#B3261E">Remover</button>';
+        btn.parentNode.appendChild(span);
+      });
+    }
+  }
+
+  window.portalAvisoSituacao = function (id, situacao) {
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    if (!ad || (ad.diaADia || {}).kind !== "aviso" || !dono(ad)) { toast("Só quem publicou ou a administração pode fazer isso.", "error"); return; }
+    if (!confirm("Marcar \"" + ad.title + "\" como " + situacao.toLowerCase() + "? Ele sai dos avisos ativos.")) return;
+    ad.concludedStatus = situacao;
+    ad.updatedAt = Date.now();
+    if (ad.diaADia) ad.diaADia.atualizadoEm = ad.updatedAt;
+    if (window.portalAdHistory) portalAdHistory(ad, situacao + (admin() ? " pela Administradora" : " por quem publicou"));
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    if (typeof saveState === "function") saveState();
+    window.portalRenderDiaADia();
+    toast("Aviso marcado como " + situacao.toLowerCase() + ".");
+  };
+  window.portalAvisoApagar = function (id) {
+    if (typeof deleteMyAd === "function") deleteMyAd(id);
+    setTimeout(function () { window.portalRenderDiaADia(); }, 50);
+  };
+  window.portalAvisoCampos = CAMPOS;
+
+  function ligar() {
+    if (window.__portalAvisosCategorias27) return;
+    if (typeof window.portalOpenDiaForm !== "function" || typeof window.portalRenderDiaADia !== "function") return;
+    window.__portalAvisosCategorias27 = true;
+    var sel = $("dd-aviso-categoria");
+    if (sel) sel.addEventListener("change", function () { renderCampos({}, false); });
+    var abrirOriginal = window.portalOpenDiaForm;
+    window.portalOpenDiaForm = function (kind, editId) {
+      var r = abrirOriginal.apply(this, arguments);
+      if (kind === "aviso" || editId) {
+        var ad = editId ? (state.ads || []).find(function (a) { return a.id === editId; }) : null;
+        if (!editId || (ad && (ad.diaADia || {}).kind === "aviso")) {
+          var d = (ad && ad.diaADia) || {};
+          var valores = Object.assign({}, d.campos || {});
+          if (valores.diaMes && !valores.data) valores.data = hojeSP().slice(0, 4) + "-" + valores.diaMes;
+          renderCampos(valores, Boolean(d.urgente));
+          var inicio = $("dd-aviso-inicio");
+          if (inicio && !inicio.value) {
+            var agora = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
+            inicio.value = agora.toISOString().slice(0, 16);
+          }
+        }
+      }
+      return r;
+    };
+    var categoriaOriginal = window.portalOpenAvisoCategoria;
+    window.portalOpenAvisoCategoria = function (categoria) {
+      var r = categoriaOriginal ? categoriaOriginal.apply(this, arguments) : window.portalOpenDiaForm("aviso");
+      var s = $("dd-aviso-categoria"); if (s && categoria) s.value = categoria;
+      renderCampos({}, false);
+      return r;
+    };
+    var enviarOriginal = window.portalSubmitDia;
+    window.portalSubmitDia = async function (e) {
+      var kind = ($("dd-kind") || {}).value;
+      if (kind !== "aviso") return enviarOriginal.apply(this, arguments);
+      var dados = validar();
+      if (!dados) { if (e && e.preventDefault) e.preventDefault(); return; }
+      var editId = ($("dd-edit-id") || {}).value || "";
+      var antes = {};
+      (state.ads || []).forEach(function (a) { antes[a.id] = true; });
+      var r = await enviarOriginal.apply(this, arguments);
+      var modal = $("dia-modal");
+      var fechou = !modal || modal.classList.contains("hidden");
+      var alvo = editId ? (state.ads || []).find(function (a) { return a.id === editId; })
+        : (state.ads || []).filter(function (a) { return !antes[a.id] && (a.diaADia || {}).kind === "aviso"; })[0];
+      if (alvo && fechou) {
+        alvo.diaADia = alvo.diaADia || {};
+        alvo.diaADia.campos = dados.campos;
+        alvo.diaADia.urgente = dados.urgente;
+        alvo.diaADia.atualizadoEm = Date.now();
+        alvo.updatedAt = alvo.diaADia.atualizadoEm;
+        if (PRIVADO[alvo.diaADia.categoria]) { alvo.diaADia.contatoAutorizado = false; }
+        if (typeof syncAdToSupabase === "function") syncAdToSupabase(alvo);
+        if (typeof saveState === "function") saveState();
+        window.portalRenderDiaADia();
+      }
+      return r;
+    };
+    var renderOriginal = window.portalRenderDiaADia;
+    var renderizando = false;
+    window.portalRenderDiaADia = function () {
+      var r = renderOriginal.apply(this, arguments);
+      if (!renderizando) { renderizando = true; try { renderQuadro(); } finally { renderizando = false; } }
+      return r;
+    };
+    filtros();
+    renderCampos({}, false);
+    window.portalRenderDiaADia();
+  }
+  ligar();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ligar);
+  [400, 1200].forEach(function (ms) { setTimeout(ligar, ms); });
+})();
+</script>
 </body>
 </html>
