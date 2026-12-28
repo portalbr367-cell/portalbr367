@@ -6478,11 +6478,9 @@ html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-ac
           <button type="button" class="arte-btn arte-btn-claro" onclick="portalLimparFiltroArtesanato()">Limpar filtros</button>
         </div>
         <div class="arte-destaques" id="arte-destaques"></div>
-        <section class="portal-artesanato-card portal-artesanato-vitrine-card" data-artesanato-card="vitrine-dos-artesaos" aria-label="Vitrine dos artesãos">
-          <h3 style="font-size:18px;font-weight:900;margin:20px 0 0"><span aria-hidden="true">🧺</span> Vitrine dos artesãos — <span id="arte-cidade-titulo">Turmalina-MG</span></h3>
-          <p class="arte-sub" style="margin-top:4px">Toque em Ver produto para ver as fotos e os detalhes. Para comprar, toque em Comprar pelo WhatsApp e fale direto com o artesão.</p>
-          <div class="arte-grade" id="arte-lista"></div>
-        </section>
+        <h3 style="font-size:18px;font-weight:900;margin:20px 0 0">Vitrine dos artesãos — <span id="arte-cidade-titulo">Turmalina-MG</span></h3>
+        <p class="arte-sub" style="margin-top:4px">Toque em Ver produto para ver as fotos e os detalhes. Para comprar, toque em Comprar pelo WhatsApp e fale direto com o artesão.</p>
+        <div class="arte-grade" id="arte-lista"></div>
         <div class="arte-form-box" id="arte-form-box" hidden>
           <h3 style="font-size:18px;font-weight:900;margin:0" id="arte-form-titulo">Cadastrar produto</h3>
           <p class="arte-sub">Preencha com calma. O produto passa pela aprovação da administração antes de aparecer na vitrine. Não paga nada para anunciar.</p>
@@ -7511,7 +7509,7 @@ html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-ac
   }
 </style>
 <section id="contribuir-portal" aria-label="Contribuir com o Portal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-  <div class="rounded-3xl border p-5 sm:p-8 shadow-sm" style="background:#FFFFFF;border-color:#C5A45B;color:#374151">
+  <div class="rounded-3xl border p-5 sm:p-8 shadow-sm" style="background:#FFFFFF;border-color:#C19A6B;color:#334155">
     <p class="text-xs font-extrabold uppercase tracking-wide" style="color:#A9764F">💛 Ajude o Portal</p>
     <h2 class="font-display text-2xl font-extrabold mt-1">Você gostaria de contribuir com algum valor para ajudar a manter o site no ar?</h2>
     <p class="text-sm mt-2 leading-relaxed">É voluntário e qualquer valor ajuda. Não é obrigatório para usar o Portal.</p>
@@ -36854,33 +36852,33 @@ html.portal-dark #artesanato-vale .arte-vazio{background:rgba(255,255,255,.08)}
     var cidadesTop = Object.keys(porCidade).sort(function (a, b) {
       return porCidade[b] - porCidade[a];
     }).slice(0, 5);
-    var bloco = function (chave, titulo, texto) {
-      return '<section class="arte-destaque portal-artesanato-card" data-artesanato-card="' + chave + '"><h3>' + titulo + "</h3><p>" + texto + "</p></section>";
+    var bloco = function (titulo, texto) {
+      return '<div class="arte-destaque"><h3>' + titulo + "</h3><p>" + texto + "</p></div>";
     };
-    return bloco("artesao-em-destaque", "🌟 Artesão em destaque",
+    return bloco("🌟 Artesão em destaque",
         nomes.length ? "<strong>" + esc(nomes[0]) + "</strong> — "
           + porArtesao[nomes[0]].pecas + " peça(s) na vitrine de " + esc(cidade) + "."
           : "Ainda não tem artesão na vitrine de " + esc(cidade)
             + ". Seja o primeiro a anunciar.")
-      + bloco("peca-da-semana", "🏺 Peça da semana",
+      + bloco("🏺 Peça da semana",
         peca ? "<strong>" + esc(detalhes(peca).nome) + "</strong>, de "
           + esc(detalhes(peca).artesao) + " — " + esc(precoTexto(peca)) + "."
           : "A peça mais vista da cidade aparece aqui.")
-      + bloco("historias-de-quem-produz", "🧑‍🎨 Histórias de quem produz",
+      + bloco("🧑‍🎨 Histórias de quem produz",
         nomes.length ? "Quem produz em " + esc(cidade) + ": "
           + nomes.slice(0, 4).map(esc).join(", ")
           + ". Cada peça carrega a história de quem fez."
           : "As histórias dos artesãos da cidade aparecem aqui.")
-      + bloco("tradicoes-do-vale", "🪵 Tradições do Vale",
+      + bloco("🪵 Tradições do Vale",
         "A cerâmica de barro é a tradição mais conhecida do nosso Vale, "
         + "passada de geração em geração. Aqui ela aparece ao lado do bordado, "
         + "da madeira, da cestaria e de tudo que nossas mãos sabem fazer.")
-      + bloco("novidades-do-artesanato", "✨ Novidades do artesanato",
+      + bloco("✨ Novidades do artesanato",
         novidades.length ? novidades.map(function (ad) {
             return esc(detalhes(ad).nome);
           }).join(" • ")
           : "As peças novas da cidade aparecem aqui.")
-      + bloco("destaques-por-cidade", "📍 Destaques por cidade",
+      + bloco("📍 Destaques por cidade",
         cidadesTop.length ? cidadesTop.map(function (c) {
             return esc(c) + " (" + porCidade[c] + ")";
           }).join(" • ")
@@ -43486,30 +43484,60 @@ html body button#portal-voltar-topo#portal-voltar-topo{
 html body main #contribuir-portal#contribuir-portal > div{border-radius:14px !important}
 html body button#portal-voltar-topo#portal-voltar-topo{border-radius:12px !important}
 </style>
-<style id="portal-cards-site-todo-28-12-css">
-/* Cards de conteudo no Portal inteiro (28/12), do primeiro
-   bloco ao rodape. Referencia visual: botao Limpar filtros.
-   Container nao vira botao: sem cursor de clique e sem
-   semantica clicavel. Botoes, campos, categorias do aviso,
-   circulos de story/perfil e botoes do topo ficam como ela
-   ja aprovou; a foto/ceu do topo tambem nao muda. */
+<style id="portal-cards-seguro-28-12-css">
+/* Portal: cards seguros (28/12/2026), sobre a base borda
+   visivel c924665. Referencia: quadros brancos de borda
+   dourada da foto (Perguntas/Termos/Regras) e Limpar filtros.
+   SO borda e fundo: nenhuma regra de cor de texto, tamanho,
+   respiro, largura, margem ou lugar. Fundo branco SO onde ja
+   era claro (bg-white/sand-50 e parecidos, destaque do
+   artesanato): caixa escura, gradiente, foto e botao colorido
+   NAO sao clareados, entao texto claro nao some no branco.
+   Foi isso que escondeu texto no pacote anterior. */
 
-/* ===== containers principais e informacoes separadas ===== */
+/* ===== fundo branco SO onde ja era claro =====
+   Fora: botao/campo/link, foto sobreposta, circulo, texto
+   claro no proprio elemento e qualquer fundo escuro/gradiente. */
+html body main div.bg-white:not(:empty):not([class*="absolute"]):not([class*="rounded-full"]):not([class*="text-white"]):not([class*="bg-gradient"]):not([class*="bg-charcoal"]):not([class*="bg-slate-7"]):not([class*="bg-slate-8"]):not([class*="bg-slate-9"]),
+html body main article.bg-white:not(:empty):not([class*="text-white"]),
+html body main li.bg-white:not(:empty):not([class*="text-white"]),
+html body main .bg-sand-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-white"]):not([class*="bg-gradient"]),
+html body main .bg-sand-100:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-white"]):not([class*="bg-gradient"]),
+html body main .bg-amber-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-white"]),
+html body main .bg-orange-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-white"]),
+html body main .bg-rose-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-white"]),
+html body main .bg-emerald-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-white"]),
+html body main .bg-green-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-white"]),
+html body main .bg-blue-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-white"]),
+html body main .bg-sky-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-white"]),
+html body main .bg-yellow-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-white"]),
+html body main .arte-destaque:not(:empty),
+html body main .arte-cartao:not(:empty),
+html body div[id$="-modal"] div.bg-white:not(:empty):not([class*="absolute"]):not([class*="rounded-full"]):not([class*="text-white"]):not([class*="bg-gradient"]),
+html body div[id$="-modal"] .bg-sand-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-white"]),
+html body div[id$="-modal"] .bg-sand-100:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-white"]),
+html body footer div.bg-white:not(:empty):not([class*="absolute"]):not([class*="text-white"]){
+  background-color:#FFFFFF !important;
+  border:1.5px solid #C19A6B !important;
+  border-radius:16px !important;
+  box-sizing:border-box !important;
+}
+
+/* ===== card: borda dourada visivel + canto 20, fundo fica ===== */
 html body main > section > div:not(:empty):not([class*="absolute"]),
 html body main > section > article:not(:empty),
 html body main > section > details:not(:empty),
 html body main > section > form:not(:empty),
 html body main > section > aside:not(:empty),
 html body main > div:not(:empty):not([class*="absolute"]),
-html body main div[id^="grupo-"][id$="-itens"] > div:not(:empty):not([class*="absolute"]),
+html body main div[id^="grupo-"][id$="-itens"] > div:not(:empty),
 html body main div[id^="grupo-"][id$="-itens"] > section:not(:empty),
 html body main div[id^="grupo-"][id$="-itens"] > article:not(:empty),
 html body main div[id^="grupo-"][id$="-itens"] > details:not(:empty),
-html body main div[id^="grupo-"][id$="-itens"] > form:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > section > div:not(:empty):not([class*="absolute"]),
+html body main div[id^="grupo-"][id$="-itens"] > section > article:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > div > div:not(:empty):not([class*="absolute"]),
 html body main section section > div:not(:empty):not([class*="absolute"]),
-html body main section section > article:not(:empty),
-html body main section section > details:not(:empty),
-html body main section section > form:not(:empty),
 html body main article:not(:empty),
 html body main details:not(:empty),
 html body main fieldset:not(:empty),
@@ -43517,57 +43545,22 @@ html body main aside:not(:empty),
 html body main .clay-card:not(button):not(:empty),
 html body main .arte-caixa:not(:empty),
 html body main .vaga-caixa:not(:empty),
-html body main .portal-artesanato-card:not(:empty),
+html body main .arte-destaque:not(:empty),
+html body main #arte-lista:not(:empty),
 html body div[id$="-modal"] > div:not(:empty),
 html body #admin-central-modal #admin-central-workspace > div:not(:empty),
 html body #admin-central-modal #admin-central-workspace section:not(:empty),
 html body footer > div:not(:empty),
 html body footer > section:not(:empty),
-html.portal-dark body main > section > div:not(:empty):not([class*="absolute"]),
-html.portal-dark body main > section > article:not(:empty),
-html.portal-dark body main > section > details:not(:empty),
-html.portal-dark body main > section > form:not(:empty),
-html.portal-dark body main > section > aside:not(:empty),
-html.portal-dark body main > div:not(:empty):not([class*="absolute"]),
-html.portal-dark body main div[id^="grupo-"][id$="-itens"] > div:not(:empty):not([class*="absolute"]),
-html.portal-dark body main div[id^="grupo-"][id$="-itens"] > section:not(:empty),
-html.portal-dark body main div[id^="grupo-"][id$="-itens"] > article:not(:empty),
-html.portal-dark body main div[id^="grupo-"][id$="-itens"] > details:not(:empty),
-html.portal-dark body main div[id^="grupo-"][id$="-itens"] > form:not(:empty),
-html.portal-dark body main section section > div:not(:empty):not([class*="absolute"]),
-html.portal-dark body main section section > article:not(:empty),
-html.portal-dark body main section section > details:not(:empty),
-html.portal-dark body main section section > form:not(:empty),
-html.portal-dark body main article:not(:empty),
-html.portal-dark body main details:not(:empty),
-html.portal-dark body main fieldset:not(:empty),
-html.portal-dark body main aside:not(:empty),
-html.portal-dark body main .clay-card:not(button):not(:empty),
-html.portal-dark body main .arte-caixa:not(:empty),
-html.portal-dark body main .vaga-caixa:not(:empty),
-html.portal-dark body main .portal-artesanato-card:not(:empty),
-html.portal-dark body div[id$="-modal"] > div:not(:empty),
-html.portal-dark body #admin-central-modal #admin-central-workspace > div:not(:empty),
-html.portal-dark body #admin-central-modal #admin-central-workspace section:not(:empty),
-html.portal-dark body footer > div:not(:empty),
-html.portal-dark body footer > section:not(:empty){
-  display:block !important;
-  width:100% !important;
-  height:auto !important;
-  box-sizing:border-box !important;
-  background:#FFFFFF !important;
-  background-color:#FFFFFF !important;
-  background-image:none !important;
-  border:1px solid #C5A45B !important;
+html body main #quadro-avisos > div:not(:empty),
+html body main #institucional-lgpd > div:not(:empty),
+html body main section#contribuir-portal#contribuir-portal > div:not(:empty){
+  border:1.5px solid #C19A6B !important;
   border-radius:20px !important;
-  padding:16px !important;
-  margin-bottom:12px !important;
-  box-shadow:none !important;
-  color:#374151 !important;
-  cursor:default !important;
+  box-sizing:border-box !important;
 }
 
-/* ===== titulo/texto solto tambem fica no proprio card ===== */
+/* titulo/texto solto e caixa interna: mesmo card, canto 16 */
 html body main > section > h2:not(:empty),
 html body main > section > h3:not(:empty),
 html body main > section > p:not(:empty),
@@ -43578,274 +43571,24 @@ html body main div[id^="grupo-"][id$="-itens"] > h3:not(:empty),
 html body main div[id^="grupo-"][id$="-itens"] > p:not(:empty),
 html body main div[id^="grupo-"][id$="-itens"] > ul:not(:empty),
 html body main div[id^="grupo-"][id$="-itens"] > ol:not(:empty),
-html.portal-dark body main > section > h2:not(:empty),
-html.portal-dark body main > section > h3:not(:empty),
-html.portal-dark body main > section > p:not(:empty),
-html.portal-dark body main > section > ul:not(:empty),
-html.portal-dark body main > section > ol:not(:empty),
-html.portal-dark body main div[id^="grupo-"][id$="-itens"] > h2:not(:empty),
-html.portal-dark body main div[id^="grupo-"][id$="-itens"] > h3:not(:empty),
-html.portal-dark body main div[id^="grupo-"][id$="-itens"] > p:not(:empty),
-html.portal-dark body main div[id^="grupo-"][id$="-itens"] > ul:not(:empty),
-html.portal-dark body main div[id^="grupo-"][id$="-itens"] > ol:not(:empty){
-  width:100% !important;
-  height:auto !important;
-  box-sizing:border-box !important;
-  background:#FFFFFF !important;
-  background-color:#FFFFFF !important;
-  background-image:none !important;
-  border:1px solid #C5A45B !important;
-  border-radius:20px !important;
-  padding:16px !important;
-  margin-bottom:12px !important;
-  box-shadow:none !important;
-  cursor:default !important;
-}
-
-/* ===== caixas internas de informacao e cartoes gerados =====
-   Etiqueta/chip pequeno, foto sobreposta e circulo ficam fora. */
-html body main div.bg-white:not(:empty):not([class*="absolute"]):not([class*="rounded-full"]):not([class*="text-xs"]):not([class*="text-[11px]"]),
-html body main article.bg-white:not(:empty),
-html body main li.bg-white:not(:empty),
-html body main li[class*="bg-"]:not(:empty):not([class*="absolute"]),
-html body main li[class*="rounded"]:not(:empty):not([class*="absolute"]),
-html body main .bg-sand-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-xs"]):not([class*="text-[11px]"]),
-html body main .bg-sand-100:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-xs"]):not([class*="text-[11px]"]),
-html body main .bg-amber-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-xs"]):not([class*="text-[11px]"]),
-html body main .bg-orange-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-xs"]):not([class*="text-[11px]"]),
-html body main .bg-rose-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-xs"]):not([class*="text-[11px]"]),
-html body main .bg-emerald-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-xs"]):not([class*="text-[11px]"]),
-html body main .bg-green-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-xs"]):not([class*="text-[11px]"]),
-html body main .bg-blue-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-xs"]):not([class*="text-[11px]"]),
-html body main .bg-sky-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-xs"]):not([class*="text-[11px]"]),
-html body main .bg-yellow-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-xs"]):not([class*="text-[11px]"]),
-html body main .bg-charcoal-700:not(button):not(a):not(input):not([class*="absolute"]),
-html body main .bg-charcoal-800:not(button):not(a):not(input):not([class*="absolute"]),
-html body main .bg-charcoal-900:not(button):not(a):not(input):not([class*="absolute"]),
-html body main .bg-slate-700:not(button):not(a):not(input):not([class*="absolute"]),
-html body main .bg-slate-800:not(button):not(a):not(input):not([class*="absolute"]),
-html body main .bg-slate-900:not(button):not(a):not(input):not([class*="absolute"]),
-html body main [class*="bg-gradient"]:not(button):not(a):not(input):not([class*="absolute"]):not(#stories-bar *),
-html body main .arte-cartao:not(:empty),
-html body main .vaga-cartao:not(:empty),
-html body main .si-card:not(:empty),
-html body main .admpro-box:not(:empty),
-html body main .admpro-card:not(:empty),
-html body main .portal-entry-card:not(:empty),
-html body main .portal-regras-caixa:not(:empty),
-html body main .arte-form-box:not(:empty),
-html body main .arte-meus-box:not(:empty),
-html body div[id$="-modal"] div.bg-white:not(:empty):not([class*="absolute"]):not([class*="rounded-full"]):not([class*="text-xs"]):not([class*="text-[11px]"]),
-html body div[id$="-modal"] .bg-sand-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]),
-html body div[id$="-modal"] .bg-sand-100:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]),
-html body div[id$="-modal"] .arte-modal-caixa:not(:empty),
-html body footer div.bg-white:not(:empty):not([class*="absolute"]),
-html body footer .portal-feedback-card:not(:empty),
-html body footer #portal-feedback-box > div:not(:empty),
-html.portal-dark body main div.bg-white:not(:empty):not([class*="absolute"]):not([class*="rounded-full"]):not([class*="text-xs"]):not([class*="text-[11px]"]),
-html.portal-dark body main article.bg-white:not(:empty),
-html.portal-dark body main li.bg-white:not(:empty),
-html.portal-dark body main .arte-cartao:not(:empty),
-html.portal-dark body main .vaga-cartao:not(:empty),
-html.portal-dark body main .si-card:not(:empty),
-html.portal-dark body main .admpro-box:not(:empty),
-html.portal-dark body main .admpro-card:not(:empty),
-html.portal-dark body div[id$="-modal"] div.bg-white:not(:empty):not([class*="absolute"]):not([class*="rounded-full"]),
-html.portal-dark body footer div.bg-white:not(:empty):not([class*="absolute"]),
-html.portal-dark body footer #portal-feedback-box > div:not(:empty){
-  width:100% !important;
-  height:auto !important;
-  box-sizing:border-box !important;
-  background:#FFFFFF !important;
-  background-color:#FFFFFF !important;
-  background-image:none !important;
-  border:1px solid #C5A45B !important;
-  border-radius:20px !important;
-  padding:16px !important;
-  margin-bottom:12px !important;
-  box-shadow:none !important;
-  color:#374151 !important;
-  cursor:default !important;
-}
-
-/* referencia de volta ao modelo dentro de Cidade acorda */
-html body main #cidade-acorda > div,
-html body main #cidade-acorda #cidade-acorda-resumo > p{
-  background:#FFFFFF !important;
-  background-color:#FFFFFF !important;
-  border:1px solid #C5A45B !important;
-  border-radius:20px !important;
-  padding:16px !important;
-  margin-bottom:12px !important;
+html body main section > div > p:not(:empty),
+html body main table,
+html body div[id$="-modal"] table{
+  border:1.5px solid #C19A6B !important;
+  border-radius:16px !important;
   box-sizing:border-box !important;
 }
 
-/* tabela tambem separada no mesmo padrao */
-html body main table,html body div[id$="-modal"] table{
-  width:100% !important;
-  box-sizing:border-box !important;
-  background:#FFFFFF !important;
-  border:1px solid #C5A45B !important;
-  border-radius:20px !important;
-  margin-bottom:12px !important;
-  color:#374151 !important;
+/* congelados dela: foto do topo e Stories bem menor ficam
+   no canto que ja tinham; fundo deles nao e tocado aqui. */
+html body main #hero-portal > div:not(:empty){
+  border-radius:14px !important;
 }
-html body main th,html body div[id$="-modal"] th{
-  background:#FFFFFF !important;
-  border-color:#C5A45B !important;
-  color:#172B45 !important;
-}
-html body main td,html body div[id$="-modal"] td{
-  border-color:#C5A45B !important;
-  color:#374151 !important;
-}
-
-/* ===== titulos azul-marinho e descricoes cinza-escuro ===== */
-html body main h1:not([class*="absolute"]),
-html body main h2:not([class*="absolute"]),
-html body main h3:not([class*="absolute"]),
-html body main h4:not([class*="absolute"]),
-html body div[id$="-modal"] h1:not([class*="absolute"]),
-html body div[id$="-modal"] h2:not([class*="absolute"]),
-html body div[id$="-modal"] h3:not([class*="absolute"]),
-html body div[id$="-modal"] h4:not([class*="absolute"]),
-html body footer h1,html body footer h2,html body footer h3,html body footer h4,
-html.portal-dark body main h1:not([class*="absolute"]),
-html.portal-dark body main h2:not([class*="absolute"]),
-html.portal-dark body main h3:not([class*="absolute"]),
-html.portal-dark body main h4:not([class*="absolute"]),
-html.portal-dark body div[id$="-modal"] h1:not([class*="absolute"]),
-html.portal-dark body div[id$="-modal"] h2:not([class*="absolute"]),
-html.portal-dark body div[id$="-modal"] h3:not([class*="absolute"]),
-html.portal-dark body div[id$="-modal"] h4:not([class*="absolute"]),
-html.portal-dark body footer h1,html.portal-dark body footer h2,
-html.portal-dark body footer h3,html.portal-dark body footer h4{
-  color:#172B45 !important;
-  font-weight:800 !important;
-  text-shadow:none !important;
-}
-html body main p:not([class*="absolute"]),
-html body div[id$="-modal"] p:not([class*="absolute"]),
-html body footer p,
-html.portal-dark body main p:not([class*="absolute"]),
-html.portal-dark body div[id$="-modal"] p:not([class*="absolute"]),
-html.portal-dark body footer p{
-  color:#374151 !important;
-  text-shadow:none !important;
-}
-
-/* ===== excecoes aprovadas por ela, sem mexer no resto ===== */
-/* Stories bem menor: so o fundo/borda entram no padrao. */
 html body main #stories-bar > div:not(:empty){
-  padding:6px 8px !important;
-  margin-bottom:0 !important;
-}
-/* Foto do monumento encostada, sem respiro em volta. */
-html body main #cidade-monumento-card > div:not(:empty){
-  padding:0 !important;
-  overflow:hidden !important;
-}
-/* Destaques do artesanato um embaixo do outro: o respiro
-   entre cards e a margem de 12px, sem somar buraco. */
-html body main #artesanato-vale .arte-destaques{
-  gap:0 !important;
-}
-html body main #artesanato-vale .portal-artesanato-vitrine-card > .arte-grade{
-  width:100% !important;
+  border:1.5px solid #C19A6B !important;
+  border-radius:10px !important;
   box-sizing:border-box !important;
 }
-
-/* reforco onde trava antiga marrom vencia no contribuir */
-html body main section#contribuir-portal#contribuir-portal > div:not(:empty){
-  border:1px solid #C5A45B !important;
-  border-color:#C5A45B !important;
-  border-radius:20px !important;
-}
 </style>
-<style id="portal-cards-contraste-28-12-css">
-/* Dica dentro do campo legivel no campo branco (28/12). */
-html body main input::placeholder,
-html body main textarea::placeholder,
-html body footer input::placeholder,
-html body footer textarea::placeholder,
-html body div[id$="-modal"] input::placeholder,
-html body div[id$="-modal"] textarea::placeholder{
-  color:#64748B !important;
-  opacity:1 !important;
-}
-</style>
-<script id="portal-cards-contraste-28-12-js">
-/* Contraste dos cards (28/12): card virou branco e texto claro de
-   cabecalho escuro/gradiente ficou invisivel. So a cor desse texto
-   vira cinza-escuro legivel. Nada apagado nem tirado do lugar.
-   Botao colorido, etiqueta sobre foto, circulo de story, cabecalho
-   ainda colorido e janela de foto escura ficam como estavam. */
-(function(){
-  if(window.__portalCardsContraste)return;
-  window.__portalCardsContraste=true;
-  var claras=['.text-white'];
-  ['sand','amber','yellow','emerald','green','teal','cyan','sky','blue','indigo','violet','purple','fuchsia','pink','rose','orange','red','slate','gray','zinc','neutral','stone','charcoal','terracotta','ochre']
-    .forEach(function(f){[50,100,200,300,400].forEach(function(n){claras.push('.text-'+f+'-'+n);});});
-  var seletor=claras.join(',')+',[style*="color:#fff"],[style*="color: #fff"],[style*="color:#FFF"],[style*="color: #FFF"],[style*="color:#F5EFE6"],[style*="color:#f5efe6"]';
-  var fundoProprio=/\b(bg-(terracotta-(500|600|700)|emerald-(500|600|700|800)|red-(500|600|700)|ochre-(500|600)|amber-(500|600|700)|green-(500|600|700)|blue-(500|600|700)|charcoal-(700|800|900)|slate-(700|800|900))|bg-black)\b/;
-  var voltaColorida='.bg-terracotta-500,.bg-terracotta-600,.bg-terracotta-700,.bg-emerald-500,.bg-emerald-600,.bg-emerald-700,.bg-emerald-800,.bg-red-500,.bg-red-600,.bg-red-700,.bg-ochre-500,.bg-ochre-600,.bg-amber-600,.bg-amber-700,.bg-green-600,.bg-green-700,.bg-blue-600,.bg-blue-700';
-  var voltaEscuraJanela='.bg-charcoal-700,.bg-charcoal-800,.bg-charcoal-900,.bg-slate-700,.bg-slate-800,.bg-slate-900,[class*="bg-gradient"]';
-  function janelaEscura(e){
-    var m=e.closest('div[id$="-modal"]');
-    return m&&['story-viewer-modal','monument-photo-modal','place-photo-modal'].indexOf(m.id)>-1;
-  }
-  function arruma(e){
-    if(!e||e.nodeType!==1||e.dataset.portalContraste)return;
-    var naJanela=!!e.closest('div[id$="-modal"]');
-    if(!naJanela&&!e.closest('main,footer'))return;
-    if(janelaEscura(e))return;
-    if(e.closest('button'))return;
-    if(/\babsolute\b/.test(e.className||''))return;
-    if(/background/.test(e.getAttribute('style')||''))return;
-    if(fundoProprio.test(e.className||''))return;
-    var volta=e.parentElement&&e.parentElement.closest(voltaColorida);
-    if(volta&&(volta.closest('main,footer')||volta.closest('div[id$="-modal"]')))return;
-    if(naJanela){
-      var escura=e.parentElement&&e.parentElement.closest(voltaEscuraJanela);
-      if(escura&&escura.closest('div[id$="-modal"]'))return;
-    }
-    e.dataset.portalContraste='1';
-    e.style.setProperty('color','#374151','important');
-    e.style.setProperty('text-shadow','none','important');
-  }
-  /* Titulo/paragrafo dentro de fundo ainda escuro/colorido: a regra
-     dos cards forcou cinza neles; volta para branco legivel. */
-  function voltaClaro(e){
-    if(!e||e.nodeType!==1||e.dataset.portalContrasteClaro)return;
-    var escuro=janelaEscura(e)
-      ||(e.parentElement&&e.parentElement.closest(voltaColorida))
-      ||(e.closest('div[id$="-modal"]')&&e.parentElement&&e.parentElement.closest(voltaEscuraJanela))
-      ||(e.parentElement&&e.parentElement.closest('[class*="absolute"][class*="bg-black"],[class*="absolute"][class*="bg-charcoal"],[class*="from-black"]'));
-    if(!escuro)return;
-    e.dataset.portalContrasteClaro='1';
-    e.style.setProperty('color','#FFFFFF','important');
-    e.style.setProperty('text-shadow','none','important');
-  }
-  var seletorTitulo='main p,main h1,main h2,main h3,main h4,footer p,footer h1,footer h2,footer h3,footer h4,div[id$="-modal"] p,div[id$="-modal"] h1,div[id$="-modal"] h2,div[id$="-modal"] h3,div[id$="-modal"] h4';
-  function varre(raiz){
-    if(!raiz||raiz.nodeType!==1)return;
-    if(raiz.matches&&raiz.matches(seletor))arruma(raiz);
-    if(raiz.querySelectorAll)raiz.querySelectorAll(seletor).forEach(arruma);
-    if(raiz.matches&&raiz.matches(seletorTitulo))voltaClaro(raiz);
-    if(raiz.querySelectorAll)raiz.querySelectorAll(seletorTitulo).forEach(voltaClaro);
-  }
-  function tudo(){varre(document.body);}
-  tudo();
-  [600,1800].forEach(function(ms){setTimeout(tudo,ms);});
-  var pendentes=[],timer=null;
-  try{
-    new MutationObserver(function(muts){
-      muts.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)pendentes.push(n);});});
-      if(!pendentes.length||timer)return;
-      timer=setTimeout(function(){timer=null;var lista=pendentes;pendentes=[];lista.forEach(varre);},120);
-    }).observe(document.body,{childList:true,subtree:true});
-  }catch(e){}
-})();
-</script>
 </body>
 </html>
