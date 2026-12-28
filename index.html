@@ -43061,5 +43061,264 @@ html body main > section{
   else window.addEventListener("load", registrar);
 })();
 </script>
+<style id="portal-quadrado-laterais-27-12-css">
+/* Portal: quadrado da foto (Esporte/Caravana/Jogo da cidade
+   e o "Voltar ao topo" circulado) em toda informacao que
+   precisa separar da outra — 27/12/2026.
+   SO AS LATERAIS: borda fina bege #E7DCCB e canto
+   arredondado do quadro da foto (bloco 14px, caixa interna
+   12px, voltar ao topo/categoria 10-12px).
+   FUNDO NAO MEXE: nenhuma regra de fundo, cor de texto,
+   tamanho, respiro ou lugar neste bloco. Quem ja tinha
+   fundo branco/bege continua; quem estava solto ganha so
+   o quadrado em volta.
+   Fora daqui, como ela pediu antes: topo Claro/Escuro/
+   Instalar app/ADM sem quadrado, campos com quadrado
+   marrom claro, botoes nas cores deles, foto/etiqueta
+   sobre foto, circulo de story/perfil. */
+
+/* ===== bloco principal: o quadrado da foto =====
+   :is(main,#portal) e so forca pra lateral nova vencer
+   regra antiga de canto menor presa em id (stories/quadro);
+   nao muda fundo nem lugar. */
+html body main > section > div:not(:empty):not([class*="absolute"]),
+html body main > section > article:not(:empty),
+html body main > section > details:not(:empty),
+html body main > section > form:not(:empty),
+html body main > section > aside:not(:empty),
+html body main > div:not(:empty):not([class*="absolute"]),
+html body main div[id^="grupo-"][id$="-itens"] > div:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > section:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > article:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > details:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > section > div:not(:empty):not([class*="absolute"]),
+html body main div[id^="grupo-"][id$="-itens"] > section > article:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > div > div:not(:empty):not([class*="absolute"]),
+html body main section section > div:not(:empty):not([class*="absolute"]),
+html body main article:not(:empty),
+html body main details:not(:empty),
+html body main fieldset:not(:empty),
+html body main aside:not(:empty),
+html body main .clay-card:not(button):not(:empty),
+html body main .arte-caixa:not(:empty),
+html body main .vaga-caixa:not(:empty),
+html body div[id$="-modal"] > div:not(:empty),
+html body #admin-central-modal #admin-central-workspace > div:not(:empty),
+html body #admin-central-modal #admin-central-workspace section:not(:empty),
+html body footer > div:not(:empty),
+html body footer > section:not(:empty){
+  border:1px solid #E7DCCB !important;
+  border-radius:14px !important;
+  box-sizing:border-box !important;
+}
+
+/* ===== cabecalho/titulo/texto solto ganha o quadrado =====
+   (ex.: "Conheca sua cidade" solto na foto; o fundo dele
+   continua o que ja era) */
+html body main > section > h2:not(:empty),
+html body main > section > h3:not(:empty),
+html body main > section > p:not(:empty),
+html body main > section > ul:not(:empty),
+html body main > section > ol:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > h2:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > h3:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > p:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > ul:not(:empty){
+  border:1px solid #E7DCCB !important;
+  border-radius:14px !important;
+  box-sizing:border-box !important;
+}
+
+/* ===== caixa interna de informacao: mesmo quadrado, menor =====
+   (a caixinha bege "Nenhum jogo..." da foto e as parecidas;
+   fundo intocado) */
+html body main div.bg-white:not(:empty):not([class*="absolute"]):not([class*="rounded-full"]),
+html body main article.bg-white:not(:empty),
+html body main li.bg-white:not(:empty),
+html body main .bg-sand-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-sand-100:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-amber-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-orange-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-rose-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-emerald-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-green-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-blue-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-sky-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-yellow-50:not(button):not(input):not(select):not(textarea):not(a),
+html body div[id$="-modal"] div.bg-white:not(:empty):not([class*="absolute"]):not([class*="rounded-full"]),
+html body div[id$="-modal"] .bg-sand-50:not(button):not(input):not(select):not(textarea):not(a),
+html body div[id$="-modal"] .bg-sand-100:not(button):not(input):not(select):not(textarea):not(a),
+html body footer div.bg-white:not(:empty):not([class*="absolute"]){
+  border:1px solid #E7DCCB !important;
+  border-radius:12px !important;
+  box-sizing:border-box !important;
+}
+
+/* tabela separada pelo mesmo quadrado, fundo intocado */
+html body main table,html body div[id$="-modal"] table{
+  border:1px solid #E7DCCB !important;
+  border-radius:12px !important;
+  box-sizing:border-box !important;
+}
+html body main th,html body main td,
+html body div[id$="-modal"] th,html body div[id$="-modal"] td{
+  border-color:#E7DCCB !important;
+}
+
+/* categorias do aviso: quadrado da foto, fundo branco fica */
+html body main #quadro-avisos button[onclick^="portalOpenAvisoCategoria"]{
+  border:1px solid #E7DCCB !important;
+  border-radius:12px !important;
+  box-sizing:border-box !important;
+}
+
+/* o circulado na foto, do mesmo jeito: so a lateral */
+html body button#portal-voltar-topo{
+  border:1px solid #E7DCCB !important;
+  border-radius:12px !important;
+  box-sizing:border-box !important;
+}
+
+/* reforco: mesmo quadrado vencendo canto antigo preso em id */
+/* ===== bloco principal: o quadrado da foto =====
+   :is(main,#portal) e so forca pra lateral nova vencer
+   regra antiga de canto menor presa em id (stories/quadro);
+   nao muda fundo nem lugar. */
+html body main:is(main,#portal) > section > div:not(:empty):not([class*="absolute"]),
+html body main:is(main,#portal) > section > article:not(:empty),
+html body main:is(main,#portal) > section > details:not(:empty),
+html body main:is(main,#portal) > section > form:not(:empty),
+html body main:is(main,#portal) > section > aside:not(:empty),
+html body main:is(main,#portal) > div:not(:empty):not([class*="absolute"]),
+html body main:is(main,#portal) div[id^="grupo-"][id$="-itens"] > div:not(:empty),
+html body main:is(main,#portal) div[id^="grupo-"][id$="-itens"] > section:not(:empty),
+html body main:is(main,#portal) div[id^="grupo-"][id$="-itens"] > article:not(:empty),
+html body main:is(main,#portal) div[id^="grupo-"][id$="-itens"] > details:not(:empty),
+html body main:is(main,#portal) div[id^="grupo-"][id$="-itens"] > section > div:not(:empty):not([class*="absolute"]),
+html body main:is(main,#portal) div[id^="grupo-"][id$="-itens"] > section > article:not(:empty),
+html body main:is(main,#portal) div[id^="grupo-"][id$="-itens"] > div > div:not(:empty):not([class*="absolute"]),
+html body main:is(main,#portal) section section > div:not(:empty):not([class*="absolute"]),
+html body main:is(main,#portal) article:not(:empty),
+html body main:is(main,#portal) details:not(:empty),
+html body main:is(main,#portal) fieldset:not(:empty),
+html body main:is(main,#portal) aside:not(:empty),
+html body main:is(main,#portal) .clay-card:not(button):not(:empty),
+html body main:is(main,#portal) .arte-caixa:not(:empty),
+html body main:is(main,#portal) .vaga-caixa:not(:empty),
+html body div[id$="-modal"]:is(div,#portal) > div:not(:empty),
+html body #admin-central-modal #admin-central-workspace > div:not(:empty),
+html body #admin-central-modal #admin-central-workspace section:not(:empty),
+html body footer:is(footer,#portal) > div:not(:empty),
+html body footer:is(footer,#portal) > section:not(:empty){
+  border:1px solid #E7DCCB !important;
+  border-radius:14px !important;
+  box-sizing:border-box !important;
+}
+
+/* ===== cabecalho/titulo/texto solto ganha o quadrado =====
+   (ex.: "Conheca sua cidade" solto na foto; o fundo dele
+   continua o que ja era) */
+html body main:is(main,#portal) > section > h2:not(:empty),
+html body main:is(main,#portal) > section > h3:not(:empty),
+html body main:is(main,#portal) > section > p:not(:empty),
+html body main:is(main,#portal) > section > ul:not(:empty),
+html body main:is(main,#portal) > section > ol:not(:empty),
+html body main:is(main,#portal) div[id^="grupo-"][id$="-itens"] > h2:not(:empty),
+html body main:is(main,#portal) div[id^="grupo-"][id$="-itens"] > h3:not(:empty),
+html body main:is(main,#portal) div[id^="grupo-"][id$="-itens"] > p:not(:empty),
+html body main:is(main,#portal) div[id^="grupo-"][id$="-itens"] > ul:not(:empty){
+  border:1px solid #E7DCCB !important;
+  border-radius:14px !important;
+  box-sizing:border-box !important;
+}
+
+/* ===== caixa interna de informacao: mesmo quadrado, menor =====
+   (a caixinha bege "Nenhum jogo..." da foto e as parecidas;
+   fundo intocado) */
+html body main:is(main,#portal) div.bg-white:not(:empty):not([class*="absolute"]):not([class*="rounded-full"]),
+html body main:is(main,#portal) article.bg-white:not(:empty),
+html body main:is(main,#portal) li.bg-white:not(:empty),
+html body main:is(main,#portal) .bg-sand-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main:is(main,#portal) .bg-sand-100:not(button):not(input):not(select):not(textarea):not(a),
+html body main:is(main,#portal) .bg-amber-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main:is(main,#portal) .bg-orange-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main:is(main,#portal) .bg-rose-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main:is(main,#portal) .bg-emerald-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main:is(main,#portal) .bg-green-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main:is(main,#portal) .bg-blue-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main:is(main,#portal) .bg-sky-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main:is(main,#portal) .bg-yellow-50:not(button):not(input):not(select):not(textarea):not(a),
+html body div[id$="-modal"]:is(div,#portal) div.bg-white:not(:empty):not([class*="absolute"]):not([class*="rounded-full"]),
+html body div[id$="-modal"]:is(div,#portal) .bg-sand-50:not(button):not(input):not(select):not(textarea):not(a),
+html body div[id$="-modal"]:is(div,#portal) .bg-sand-100:not(button):not(input):not(select):not(textarea):not(a),
+html body footer:is(footer,#portal) div.bg-white:not(:empty):not([class*="absolute"]){
+  border:1px solid #E7DCCB !important;
+  border-radius:12px !important;
+  box-sizing:border-box !important;
+}
+
+/* tabela separada pelo mesmo quadrado, fundo intocado */
+html body main:is(main,#portal) table,html body div[id$="-modal"]:is(div,#portal) table{
+  border:1px solid #E7DCCB !important;
+  border-radius:12px !important;
+  box-sizing:border-box !important;
+}
+html body main:is(main,#portal) th,html body main:is(main,#portal) td,
+html body div[id$="-modal"]:is(div,#portal) th,html body div[id$="-modal"]:is(div,#portal) td{
+  border-color:#E7DCCB !important;
+}
+
+/* categorias do aviso: quadrado da foto, fundo branco fica */
+html body main:is(main,#portal) #quadro-avisos button[onclick^="portalOpenAvisoCategoria"]{
+  border:1px solid #E7DCCB !important;
+  border-radius:12px !important;
+  box-sizing:border-box !important;
+}
+
+/* o circulado na foto, do mesmo jeito: so a lateral */
+html body button#portal-voltar-topo{
+  border:1px solid #E7DCCB !important;
+  border-radius:12px !important;
+  box-sizing:border-box !important;
+}
+
+/* blocos com canto antigo preso em id: mesmo quadrado 14 */
+html body main #stories-bar > div:not(:empty),
+html body main #quadro-avisos > div:not(:empty),
+html body main #institucional-lgpd > div:not(:empty),
+html body #admin-central-modal > div:not(:empty),
+html body #admin-login-modal > div:not(:empty),
+html body #arte-modal > div:not(:empty),
+html body #company-modal > div:not(:empty),
+html body #company-profile-modal > div:not(:empty),
+html body #create-story-modal > div:not(:empty),
+html body #dia-modal > div:not(:empty),
+html body #event-detail-modal > div:not(:empty),
+html body #mercadopago-sandbox-modal > div:not(:empty),
+html body #monument-photo-modal > div:not(:empty),
+html body #notifications-modal > div:not(:empty),
+html body #participant-auth-modal > div:not(:empty),
+html body #participant-dashboard-modal > div:not(:empty),
+html body #place-photo-modal > div:not(:empty),
+html body #public-profile-modal > div:not(:empty),
+html body #publish-modal > div:not(:empty),
+html body #register-success-modal > div:not(:empty),
+html body #rental-modal > div:not(:empty),
+html body #story-viewer-modal > div:not(:empty),
+html body #voluntary-tip-modal > div:not(:empty),
+html body #whatsapp-alert-modal > div:not(:empty){
+  border:1px solid #E7DCCB !important;
+  border-radius:14px !important;
+  box-sizing:border-box !important;
+}
+
+/* categoria no escuro: mesmo quadrado 12, fundo branco fica */
+html.portal-dark body main #quadro-avisos button[onclick][onclick^="portalOpenAvisoCategoria"],
+html body main #quadro-avisos button[onclick][onclick^="portalOpenAvisoCategoria"]{
+  border:1px solid #E7DCCB !important;
+  border-radius:12px !important;
+  box-sizing:border-box !important;
+}
+</style>
 </body>
 </html>
