@@ -42371,5 +42371,42 @@ html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-ca
   } catch (e) {}
 })();
 </script>
+<style id="portal-sem-cidade-avisos-27-12-css">
+/* Cidade e avisos (la embaixo, ate Mutirao) fora, ordem dela
+   27/12: esconde na hora pra nao piscar; o script ao lado apaga
+   o grupo inteiro e o link do menu. As categorias novas do
+   Quadro de Avisos ficam, sem tocar em mais nada. */
+html body main #grupo-cidade {
+  display: none !important;
+}
+html body header nav a[href="#grupo-cidade"] {
+  display: none !important;
+}
+</style>
+<script id="portal-sem-cidade-avisos-27-12-js">
+(function () {
+  "use strict";
+  /* Apaga o grupo Cidade e avisos inteiro (Achei ou perdi ate
+     Cidade limpa/Mutirao, que e o ultimo bloco dele) e o link
+     dele no menu. O Quadro de Avisos com as 25 categorias e
+     outra secao, no topo, e fica intacto. Poucas conferencias,
+     sem observador continuo. */
+  function apagar() {
+    var grupo = document.getElementById("grupo-cidade");
+    if (grupo && grupo.parentNode) grupo.parentNode.removeChild(grupo);
+    var links = document.querySelectorAll('header nav a[href="#grupo-cidade"]');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].parentNode) links[i].parentNode.removeChild(links[i]);
+    }
+  }
+  apagar();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", apagar);
+  }
+  [300, 1000, 2500, 5000].forEach(function (ms) {
+    setTimeout(apagar, ms);
+  });
+})();
+</script>
 </body>
 </html>
