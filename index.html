@@ -7509,7 +7509,7 @@ html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-ac
   }
 </style>
 <section id="contribuir-portal" aria-label="Contribuir com o Portal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-  <div class="rounded-3xl border p-5 sm:p-8 shadow-sm" style="background:#FFFFFF;border-color:#E7DCCB;color:#334155">
+  <div class="rounded-3xl border p-5 sm:p-8 shadow-sm" style="background:#FFFFFF;border-color:#C19A6B;color:#334155">
     <p class="text-xs font-extrabold uppercase tracking-wide" style="color:#A9764F">💛 Ajude o Portal</p>
     <h2 class="font-display text-2xl font-extrabold mt-1">Você gostaria de contribuir com algum valor para ajudar a manter o site no ar?</h2>
     <p class="text-sm mt-2 leading-relaxed">É voluntário e qualquer valor ajuda. Não é obrigatório para usar o Portal.</p>
@@ -40864,11 +40864,11 @@ html[data-theme="dark"] body [data-portal-btn]:focus-visible{
   }
   var CORES = {
     principal: ['#B85C42', '#FFFFFF', '#A34E36'],
-    navegacao: ['#F6EFE3', '#2F3E50', '#E7DCCB'],
+    navegacao: ['#F6EFE3', '#2F3E50', '#C19A6B'],
     positivo: ['#66785F', '#FFFFFF', '#55664F'],
     destaque: ['#F3DDD2', '#2F3E50', '#E3B7A6'],
     perigo: ['#A84A3F', '#FFFFFF', '#8F3B32'],
-    secundario: ['#FFFFFF', '#2F3E50', '#E7DCCB']
+    secundario: ['#FFFFFF', '#2F3E50', '#C19A6B']
   };
   function pintar(el, novo) {
     /* estilo direto vence cor antiga presa no botao (fundo claro
@@ -40880,9 +40880,9 @@ html[data-theme="dark"] body [data-portal-btn]:focus-visible{
       /(^| )(active|ativo|is-active|selected)( |$)/.test(el.className || '');
     var cor = escolhido ? ['#F3DDD2', '#2F3E50', '#B85C42'] :
       (novo === 'secundario' && escuro ?
-        ['#FFFFFF', '#2F3E50', '#E7DCCB'] : CORES[novo]);
+        ['#FFFFFF', '#2F3E50', '#C19A6B'] : CORES[novo]);
     if (el.disabled || el.getAttribute('aria-disabled') === 'true')
-      cor = ['#EDE6DA', '#94A3B8', '#E7DCCB'];
+      cor = ['#EDE6DA', '#94A3B8', '#C19A6B'];
     el.style.setProperty('background-color', cor[0], 'important');
     el.style.setProperty('background-image', 'none', 'important');
     el.style.setProperty('color', cor[1], 'important');
@@ -41254,7 +41254,7 @@ html body main #stories-bar#stories-bar #stories-carousel#stories-carousel > div
   --modelo-texto:#334155;
   --modelo-titulo:#2F3E50;
   --modelo-suave:#64748B;
-  --modelo-borda:#E7DCCB;
+  --modelo-borda:#C19A6B;
   --modelo-verde:#66785F;
   --modelo-sombra:0 1px 3px rgba(90,70,50,.07),0 4px 14px rgba(90,70,50,.05);
 }
@@ -42182,7 +42182,7 @@ html body header #follow-portal-btn#follow-portal-btn{
         por(b, 'background-color', '#FFFFFF', 'rgb(255, 255, 255)');
         por(b, 'background-image', 'none', 'none');
         por(b, 'color', '#2F3E50', 'rgb(47, 62, 80)');
-        por(b, 'border-color', '#E7DCCB', 'rgb(231, 220, 203)');
+        por(b, 'border-color', '#C19A6B', 'rgb(193, 154, 107)');
         por(b, 'box-shadow', 'none', 'none');
       });
       var seguir = document.getElementById('follow-portal-btn');
@@ -43319,6 +43319,170 @@ html body main #quadro-avisos button[onclick][onclick^="portalOpenAvisoCategoria
   border-radius:12px !important;
   box-sizing:border-box !important;
 }
+</style>
+<style id="portal-borda-visivel-27-12-css">
+/* Portal: borda VISIVEL marrom claro #C19A6B em tudo que
+   precisa separar — 27/12/2026. A bege #E7DCCB anterior
+   sumia no fundo creme/branco (foto 23:24: "ta tudo sem
+   borda"). Agora 1.5px marrom claro, o mesmo dos campos.
+   FUNDO E LUGAR INTACTOS: nenhuma regra de fundo, cor de
+   texto, tamanho, respiro ou posicao. So border/radius.
+   Fora: botoes do topo Claro/Escuro/Instalar app/ADM sem
+   quadrado (pedido dela), circulos story/perfil/foto e
+   etiqueta sobre foto. */
+html body header{border-bottom:1.5px solid #C19A6B !important;box-sizing:border-box !important}
+
+/* bloco principal / secao / cartao */
+html body main > section > div:not(:empty):not([class*="absolute"]),
+html body main > section > article:not(:empty),
+html body main > section > details:not(:empty),
+html body main > section > form:not(:empty),
+html body main > section > aside:not(:empty),
+html body main > div:not(:empty):not([class*="absolute"]),
+html body main div[id^="grupo-"][id$="-itens"] > div:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > section:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > article:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > details:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > section > div:not(:empty):not([class*="absolute"]),
+html body main div[id^="grupo-"][id$="-itens"] > section > article:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > div > div:not(:empty):not([class*="absolute"]),
+html body main section section > div:not(:empty):not([class*="absolute"]),
+html body main article:not(:empty),
+html body main details:not(:empty),
+html body main fieldset:not(:empty),
+html body main aside:not(:empty),
+html body main .clay-card:not(button):not(:empty),
+html body main .arte-caixa:not(:empty),
+html body main .vaga-caixa:not(:empty),
+html body div[id$="-modal"] > div:not(:empty),
+html body #admin-central-modal #admin-central-workspace > div:not(:empty),
+html body #admin-central-modal #admin-central-workspace section:not(:empty),
+html body footer > div:not(:empty),
+html body footer > section:not(:empty),
+html body main #stories-bar > div:not(:empty),
+html body main #quadro-avisos > div:not(:empty){
+  border:1.5px solid #C19A6B !important;
+  border-radius:14px !important;
+  box-sizing:border-box !important;
+}
+
+/* titulo/texto solto (aprovacao, Conheca sua cidade...) */
+html body main > section > h2:not(:empty),
+html body main > section > h3:not(:empty),
+html body main > section > p:not(:empty),
+html body main > section > ul:not(:empty),
+html body main > section > ol:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > h2:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > h3:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > p:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > ul:not(:empty),
+html body main section > div > p:not(:empty){
+  border:1.5px solid #C19A6B !important;
+  border-radius:12px !important;
+  box-sizing:border-box !important;
+}
+
+/* caixa interna branca/bege/colorida clara */
+html body main div.bg-white:not(:empty):not([class*="absolute"]):not([class*="rounded-full"]),
+html body main article.bg-white:not(:empty),
+html body main li.bg-white:not(:empty),
+html body main li:not(:empty),
+html body main .bg-sand-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-sand-100:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-amber-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-orange-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-rose-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-emerald-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-green-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-blue-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-sky-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-yellow-50:not(button):not(input):not(select):not(textarea):not(a),
+html body div[id$="-modal"] div.bg-white:not(:empty):not([class*="absolute"]):not([class*="rounded-full"]),
+html body div[id$="-modal"] .bg-sand-50:not(button):not(input):not(select):not(textarea):not(a),
+html body div[id$="-modal"] .bg-sand-100:not(button):not(input):not(select):not(textarea):not(a),
+html body footer div.bg-white:not(:empty):not([class*="absolute"]){
+  border:1.5px solid #C19A6B !important;
+  border-radius:12px !important;
+  box-sizing:border-box !important;
+}
+
+/* campos e seletores da foto: Todas as categorias/origens,
+   Buscar aviso, Cidade, bairro, data, Ativos — todos */
+html body main input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+html body main select,
+html body main textarea,
+html body div[id$="-modal"] input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+html body div[id$="-modal"] select,
+html body div[id$="-modal"] textarea,
+html body footer input:not([type="checkbox"]):not([type="radio"]),
+html body footer select,
+html body footer textarea{
+  border:1.5px solid #C19A6B !important;
+  border-radius:10px !important;
+  box-sizing:border-box !important;
+}
+
+/* botoes e categorias: lateral marrom visivel, cor fica.
+   Fora circulos e topo sem quadrado. */
+html body main button:not([class*="rounded-full"]):not(:empty),
+html body div[id$="-modal"] button:not([class*="rounded-full"]):not(:empty),
+html body footer button:not([class*="rounded-full"]):not(:empty),
+html body button#portal-voltar-topo{
+  border:1.5px solid #C19A6B !important;
+  box-sizing:border-box !important;
+}
+html body main #quadro-avisos button[onclick^="portalOpenAvisoCategoria"]{
+  border:1.5px solid #C19A6B !important;
+  border-radius:12px !important;
+  box-sizing:border-box !important;
+}
+
+/* tabela */
+html body main table,html body div[id$="-modal"] table{
+  border:1.5px solid #C19A6B !important;
+  border-radius:12px !important;
+  box-sizing:border-box !important;
+}
+html body main th,html body main td,
+html body div[id$="-modal"] th,html body div[id$="-modal"] td{
+  border-color:#C19A6B !important;
+}
+
+/* bloco principal do quadro: canto 14 (caixa interna 12) */
+html body main #quadro-avisos > div:not(:empty),
+html body main #institucional-lgpd > div:not(:empty){
+  border:1.5px solid #C19A6B !important;
+  border-radius:14px !important;
+  box-sizing:border-box !important;
+}
+
+/* reforco marrom visivel onde regra antiga bege vencia */
+html body main section#contribuir-portal > div:not(:empty),
+html body div[id$="-modal"][id] > div:not(:empty){
+  border:1.5px solid #C19A6B !important;
+  border-radius:14px !important;
+  box-sizing:border-box !important;
+}
+html body button#portal-voltar-topo[id],
+html body main button[class]:not([class*="rounded-full"]):not(:empty),
+html body div[id$="-modal"] button[class]:not([class*="rounded-full"]):not(:empty),
+html body footer button[class]:not([class*="rounded-full"]):not(:empty){
+  border:1.5px solid #C19A6B !important;
+  box-sizing:border-box !important;
+}
+html body main #quadro-avisos button[onclick][onclick^="portalOpenAvisoCategoria"]{
+  border:1.5px solid #C19A6B !important;
+  border-radius:12px !important;
+  box-sizing:border-box !important;
+}
+html body main #contribuir-portal#contribuir-portal > div,
+html body button#portal-voltar-topo#portal-voltar-topo{
+  border:1.5px solid #C19A6B !important;
+  border-color:#C19A6B !important;
+  box-sizing:border-box !important;
+}
+html body main #contribuir-portal#contribuir-portal > div{border-radius:14px !important}
+html body button#portal-voltar-topo#portal-voltar-topo{border-radius:12px !important}
 </style>
 </body>
 </html>
