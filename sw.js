@@ -1,14 +1,9 @@
-/* Portal BR-367 - restaura a versao de ontem (6933d0d, 25/12).
-   Base: service worker v11 daquela versao. O nome do cache volta
-   para portal-br367-v10 porque e esse o CACHE_ATUAL que o
-   index.html exato do 6933d0d preserva na limpeza da pagina.
-   Ao ativar, apaga TODOS os caches do aparelho (minimo, leve,
-   velocidade, rollback e qualquer copia velha), assume as abas,
-   avisa pra recarregar UMA vez e guarda de novo so o essencial
-   da versao restaurada. Conta e cidade salvas no aparelho
-   (localStorage) nao sao tocadas. Login, dados e pagamento:
-   sempre rede, nunca cache. */
-const CACHE = "portal-br367-v10";
+/* Portal BR-367 - app atualizado so na versao nova (v18).
+   Ao ativar apaga cache de pagina velha, assume as abas e
+   avisa pra recarregar UMA vez. Conta, cidade e login
+   salvos no aparelho (localStorage) nao sao tocados.
+   Login, dados e pagamento: sempre rede, nunca cache. */
+const CACHE = "portal-br367-v18";
 const CORE = ["/", "/logo-portal.webp", "/logo-portal.jpg",
   "/og-image.jpg", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png",
   "/icon-maskable-512.png", "/badge-96.png", "/favicon-32.png", "/manifest.webmanifest", "/bolo-fuba.jpg",
@@ -30,7 +25,8 @@ self.addEventListener("message", (event) => {
 
 async function limparTudo() {
   const keys = await caches.keys();
-  await Promise.all(keys.map((k) => caches.delete(k)));
+  await Promise.all(keys.filter((k) => k !== CACHE)
+    .map((k) => caches.delete(k)));
 }
 
 async function guardarEssencial() {
@@ -76,7 +72,7 @@ function neverCache(url) {
 
 async function avisarNovaVersao() {
   const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-  clients.forEach((c) => c.postMessage({ type: "PORTAL_NOVA_VERSAO", versao: 17 }));
+  clients.forEach((c) => c.postMessage({ type: "PORTAL_NOVA_VERSAO", versao: 18 }));
 }
 
 self.addEventListener("fetch", (event) => {
@@ -90,7 +86,7 @@ self.addEventListener("fetch", (event) => {
        com fura-cache; a copia salva so entra se a rede falhar. */
     const sep = url.search ? "&" : "?";
     const fresco = url.origin + url.pathname + url.search +
-      sep + "portal-restaura-6933=" + Date.now();
+      sep + "portal-v18=" + Date.now();
     const network = fetch(fresco, { cache: "no-store", credentials: "same-origin" })
       .then(async (res) => {
         if (res && res.ok &&
@@ -100,8 +96,14 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       });
-    event.respondWith(network.catch(() =>
-      caches.match("/").then((hit) => hit || caches.match("/index.html"))
+    const esperaLimite = new Promise((resolve) =>
+      setTimeout(() => resolve(null), 4000));
+    event.respondWith(Promise.race([network, esperaLimite])
+      .then((res) => res || caches.match("/")
+        .then((hit) => hit || caches.match("/index.html"))
+        .then((hit) => hit || network))
+      .catch(() => caches.match("/")
+        .then((hit) => hit || caches.match("/index.html"))
         .then((hit) => hit || fallbackPage())));
     event.waitUntil(network.catch(() => {}));
     return;

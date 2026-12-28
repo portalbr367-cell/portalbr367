@@ -17044,7 +17044,7 @@ window.addEventListener("DOMContentLoaded", () => {
             window.portalRecarregarNovaVersao();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js?v=11", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=18", { updateViaCache: "none" })
             .then(function (reg) {
               function buscarNova() { reg.update().catch(function () {}); }
               if (reg.waiting && navigator.serviceWorker.controller)
@@ -31194,7 +31194,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   (function () {
     if (window.__portalAtualizaCerto) return;
     window.__portalAtualizaCerto = true;
-    try { document.documentElement.setAttribute("data-portal-versao", "10"); } catch (e) {}
+    try { document.documentElement.setAttribute("data-portal-versao", "18"); } catch (e) {}
 
     /* seguidores sem zerar */
     var confirmado = false;
@@ -31742,8 +31742,8 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   (function () {
     if (window.__portalAtualizaNovo) return;
     window.__portalAtualizaNovo = true;
-    var BUILD = "10";
-    var CACHE_ATUAL = "portal-br367-v10";
+    var BUILD = "18";
+    var CACHE_ATUAL = "portal-br367-v18";
     try { document.documentElement.setAttribute("data-portal-versao", BUILD); } catch (e) {}
 
     /* apaga cache de versao velha que tenha ficado no aparelho */
@@ -31761,7 +31761,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     try {
       if ("serviceWorker" in navigator) {
         var registrar = function () {
-          navigator.serviceWorker.register("/sw.js?v=11", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=18", { updateViaCache: "none" })
             .then(function (reg) {
               if (reg.waiting && navigator.serviceWorker.controller)
                 reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
@@ -42995,5 +42995,71 @@ html body main > section{
   padding-top:4px !important;padding-bottom:4px !important;
 }
 </style>
+<script id="portal-app-atualizado-27-12-js">
+/* APP-ATUALIZADO-27-12: app instalado fica so na versao nova.
+   Registra o atualizador v18, troca na hora quando ele chega e
+   recarrega UMA vez por versao. Nao apaga conta, cidade, login
+   nem nenhum dado salvo no aparelho; so cache de pagina velha. */
+(function () {
+  if (window.__portalAppAtualizado27) return;
+  window.__portalAppAtualizado27 = true;
+  var VERSAO = "18";
+  try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
+  function digitando() {
+    var el = document.activeElement;
+    return !!(el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" ||
+      el.tagName === "SELECT" || el.isContentEditable));
+  }
+  function recarregarUmaVez() {
+    if (digitando()) { setTimeout(recarregarUmaVez, 4000); return; }
+    try {
+      var chave = "PORTAL_BR367_RELOAD_V" + VERSAO;
+      if (sessionStorage.getItem(chave)) return;
+      sessionStorage.setItem(chave, String(Date.now()));
+    } catch (e) {}
+    try { window.location.reload(); } catch (e) {}
+  }
+  window.portalRecarregarNovaVersao = recarregarUmaVez;
+  if (!("serviceWorker" in navigator)) return;
+  var tinhaControle = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (tinhaControle) recarregarUmaVez();
+  });
+  navigator.serviceWorker.addEventListener("message", function (ev) {
+    if (ev.data && ev.data.type === "PORTAL_NOVA_VERSAO" &&
+        String(ev.data.versao) === VERSAO && tinhaControle)
+      recarregarUmaVez();
+  });
+  function ativar(reg) {
+    if (!reg) return;
+    if (reg.waiting && navigator.serviceWorker.controller)
+      reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
+    reg.addEventListener("updatefound", function () {
+      var novo = reg.installing;
+      if (!novo) return;
+      novo.addEventListener("statechange", function () {
+        if (novo.state === "installed" && navigator.serviceWorker.controller)
+          novo.postMessage({ type: "PORTAL_SKIP_WAITING" });
+      });
+    });
+  }
+  function registrar() {
+    navigator.serviceWorker.register("/sw.js?v=" + VERSAO,
+      { updateViaCache: "none" })
+      .then(function (reg) {
+        ativar(reg);
+        var buscar = function () { reg.update().catch(function () {}); };
+        buscar();
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) buscar();
+        });
+        window.addEventListener("online", buscar);
+        window.addEventListener("pageshow", buscar);
+      }).catch(function () {});
+  }
+  if (document.readyState === "complete") registrar();
+  else window.addEventListener("load", registrar);
+})();
+</script>
 </body>
 </html>
