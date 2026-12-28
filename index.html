@@ -43762,5 +43762,90 @@ html body main section#contribuir-portal#contribuir-portal > div:not(:empty){
   border-radius:20px !important;
 }
 </style>
+<style id="portal-cards-contraste-28-12-css">
+/* Dica dentro do campo legivel no campo branco (28/12). */
+html body main input::placeholder,
+html body main textarea::placeholder,
+html body footer input::placeholder,
+html body footer textarea::placeholder,
+html body div[id$="-modal"] input::placeholder,
+html body div[id$="-modal"] textarea::placeholder{
+  color:#64748B !important;
+  opacity:1 !important;
+}
+</style>
+<script id="portal-cards-contraste-28-12-js">
+/* Contraste dos cards (28/12): card virou branco e texto claro de
+   cabecalho escuro/gradiente ficou invisivel. So a cor desse texto
+   vira cinza-escuro legivel. Nada apagado nem tirado do lugar.
+   Botao colorido, etiqueta sobre foto, circulo de story, cabecalho
+   ainda colorido e janela de foto escura ficam como estavam. */
+(function(){
+  if(window.__portalCardsContraste)return;
+  window.__portalCardsContraste=true;
+  var claras=['.text-white'];
+  ['sand','amber','yellow','emerald','green','teal','cyan','sky','blue','indigo','violet','purple','fuchsia','pink','rose','orange','red','slate','gray','zinc','neutral','stone','charcoal','terracotta','ochre']
+    .forEach(function(f){[50,100,200,300,400].forEach(function(n){claras.push('.text-'+f+'-'+n);});});
+  var seletor=claras.join(',')+',[style*="color:#fff"],[style*="color: #fff"],[style*="color:#FFF"],[style*="color: #FFF"],[style*="color:#F5EFE6"],[style*="color:#f5efe6"]';
+  var fundoProprio=/\b(bg-(terracotta-(500|600|700)|emerald-(500|600|700|800)|red-(500|600|700)|ochre-(500|600)|amber-(500|600|700)|green-(500|600|700)|blue-(500|600|700)|charcoal-(700|800|900)|slate-(700|800|900))|bg-black)\b/;
+  var voltaColorida='.bg-terracotta-500,.bg-terracotta-600,.bg-terracotta-700,.bg-emerald-500,.bg-emerald-600,.bg-emerald-700,.bg-emerald-800,.bg-red-500,.bg-red-600,.bg-red-700,.bg-ochre-500,.bg-ochre-600,.bg-amber-600,.bg-amber-700,.bg-green-600,.bg-green-700,.bg-blue-600,.bg-blue-700';
+  var voltaEscuraJanela='.bg-charcoal-700,.bg-charcoal-800,.bg-charcoal-900,.bg-slate-700,.bg-slate-800,.bg-slate-900,[class*="bg-gradient"]';
+  function janelaEscura(e){
+    var m=e.closest('div[id$="-modal"]');
+    return m&&['story-viewer-modal','monument-photo-modal','place-photo-modal'].indexOf(m.id)>-1;
+  }
+  function arruma(e){
+    if(!e||e.nodeType!==1||e.dataset.portalContraste)return;
+    var naJanela=!!e.closest('div[id$="-modal"]');
+    if(!naJanela&&!e.closest('main,footer'))return;
+    if(janelaEscura(e))return;
+    if(e.closest('button'))return;
+    if(/\babsolute\b/.test(e.className||''))return;
+    if(/background/.test(e.getAttribute('style')||''))return;
+    if(fundoProprio.test(e.className||''))return;
+    var volta=e.parentElement&&e.parentElement.closest(voltaColorida);
+    if(volta&&(volta.closest('main,footer')||volta.closest('div[id$="-modal"]')))return;
+    if(naJanela){
+      var escura=e.parentElement&&e.parentElement.closest(voltaEscuraJanela);
+      if(escura&&escura.closest('div[id$="-modal"]'))return;
+    }
+    e.dataset.portalContraste='1';
+    e.style.setProperty('color','#374151','important');
+    e.style.setProperty('text-shadow','none','important');
+  }
+  /* Titulo/paragrafo dentro de fundo ainda escuro/colorido: a regra
+     dos cards forcou cinza neles; volta para branco legivel. */
+  function voltaClaro(e){
+    if(!e||e.nodeType!==1||e.dataset.portalContrasteClaro)return;
+    var escuro=janelaEscura(e)
+      ||(e.parentElement&&e.parentElement.closest(voltaColorida))
+      ||(e.closest('div[id$="-modal"]')&&e.parentElement&&e.parentElement.closest(voltaEscuraJanela))
+      ||(e.parentElement&&e.parentElement.closest('[class*="absolute"][class*="bg-black"],[class*="absolute"][class*="bg-charcoal"],[class*="from-black"]'));
+    if(!escuro)return;
+    e.dataset.portalContrasteClaro='1';
+    e.style.setProperty('color','#FFFFFF','important');
+    e.style.setProperty('text-shadow','none','important');
+  }
+  var seletorTitulo='main p,main h1,main h2,main h3,main h4,footer p,footer h1,footer h2,footer h3,footer h4,div[id$="-modal"] p,div[id$="-modal"] h1,div[id$="-modal"] h2,div[id$="-modal"] h3,div[id$="-modal"] h4';
+  function varre(raiz){
+    if(!raiz||raiz.nodeType!==1)return;
+    if(raiz.matches&&raiz.matches(seletor))arruma(raiz);
+    if(raiz.querySelectorAll)raiz.querySelectorAll(seletor).forEach(arruma);
+    if(raiz.matches&&raiz.matches(seletorTitulo))voltaClaro(raiz);
+    if(raiz.querySelectorAll)raiz.querySelectorAll(seletorTitulo).forEach(voltaClaro);
+  }
+  function tudo(){varre(document.body);}
+  tudo();
+  [600,1800].forEach(function(ms){setTimeout(tudo,ms);});
+  var pendentes=[],timer=null;
+  try{
+    new MutationObserver(function(muts){
+      muts.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)pendentes.push(n);});});
+      if(!pendentes.length||timer)return;
+      timer=setTimeout(function(){timer=null;var lista=pendentes;pendentes=[];lista.forEach(varre);},120);
+    }).observe(document.body,{childList:true,subtree:true});
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
