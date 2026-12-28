@@ -43590,5 +43590,159 @@ html body main #stories-bar > div:not(:empty){
   box-sizing:border-box !important;
 }
 </style>
+<style id="portal-apagados-28-12-css">
+/* Portal: apagados/cortados/contraste — 28/12/2026.
+   Base cards seguro. Pedido: ver tudo que esta apagado e
+   resolver, so isso. Varredura na pagina executada
+   (Setubinha-MG, claro e escuro) + regras escritas:
+   selo verde 1,26 e dourado 3,30 no claro, 1,04 e 1,37 no
+   escuro (cor clara do tema escuro sobre cartao claro do
+   modelo bege); placeholder #94A3B8 = 2,56 no branco e
+   quase branco no escuro; botao desligado #94A3B8 sobre
+   #EDE6DA; texto sand-300/400 e charcoal/40-65 fora do
+   rodape; estrela apagada #C9B99B; aba institucional e
+   descricao de anuncio cortadas com reticencias.
+   Sobre foto/gradiente escuro NAO mexe: selo ambar e
+   meta do story, texto verde-claro do menu WhatsApp.
+   So cor/opacidade/corte: lugar, tamanho (menos a letra
+   de 9px), fundo dos cartoes e funcao intocados. */
+
+/* texto suave/verde do modelo: um tom mais fechado pra
+   passar de 4,5 tambem sobre o bege interno */
+:root{
+  --modelo-suave:#5B6B82;
+  --modelo-verde:#55684E;
+}
+
+/* palavra de dentro do campo: legivel no claro e no escuro
+   (campo continua branco nos dois temas) */
+html body input::placeholder,
+html body textarea::placeholder,
+html.portal-dark body input::placeholder,
+html.portal-dark body textarea::placeholder,
+html body #hero-search-input::placeholder,
+html.portal-dark body #hero-search-input::placeholder,
+html body .portal-city-search::placeholder,
+html.portal-dark body .portal-city-search::placeholder{
+  color:#5B6B82 !important;
+  opacity:1 !important;
+  font-weight:600 !important;
+}
+
+/* botao desligado: continua desligado, mas da pra ler */
+html body [data-portal-btn]:disabled,
+html body [data-portal-btn][aria-disabled="true"]{
+  color:#4E5E75 !important;
+  opacity:1 !important;
+}
+html body .disabled\:opacity-40:disabled{
+  opacity:1 !important;
+  color:#4E5E75 !important;
+  background-color:#F1E9DB !important;
+}
+
+/* texto claro que ficou sobre cartao claro do modelo
+   (vale no escuro tambem: la a cor era ainda mais clara).
+   Fora: meta/selo do story sobre foto e menu WhatsApp. */
+html body .text-sand-300:not(#story-viewer-meta),
+html.portal-dark body .text-sand-300:not(#story-viewer-meta),
+html body .text-sand-400,
+html.portal-dark body .text-sand-400,
+html body .text-charcoal-800\/40,
+html body .text-charcoal-800\/50,
+html body .text-charcoal-800\/65{
+  color:#5B6B82 !important;
+}
+html body .text-ochre-500,
+html.portal-dark body .text-ochre-500{
+  color:#9A5B13 !important;
+}
+html body .text-ochre-600,
+html.portal-dark body .text-ochre-600{
+  color:#8A4F0E !important;
+}
+html body .hover\:text-ochre-500:hover{
+  color:#8A4F0E !important;
+}
+html body .text-amber-600,
+html.portal-dark body .text-amber-600{
+  color:#92400E !important;
+}
+html body .text-emerald-600,
+html.portal-dark body .text-emerald-600{
+  color:#047857 !important;
+}
+html body .text-emerald-300,
+html body .text-emerald-400,
+html.portal-dark body .text-emerald-300,
+html.portal-dark body .text-emerald-400{
+  color:#065F46 !important;
+}
+html body .text-white\/80{
+  color:#FFFFFF !important;
+}
+
+/* botao dourado/verde claro com palavra branca */
+html body .bg-ochre-500,
+html body .bg-ochre-600,
+html body .hover\:bg-ochre-500:hover{
+  background-color:#9A5B13 !important;
+}
+html body .bg-emerald-500{
+  background-color:#047857 !important;
+}
+
+/* opacidade que apaga palavra e estrela */
+html body .opacity-75{
+  opacity:1 !important;
+}
+html body .opacity-30{
+  opacity:.6 !important;
+}
+/* estrela do rodape: apagada aparece, marcada destaca */
+html body footer .portal-feedback-star{
+  color:#A98F66 !important;
+  opacity:1 !important;
+}
+html body footer .portal-feedback-star.on{
+  color:#9A6B14 !important;
+}
+
+/* caixinha de marcar visivel */
+html body input[type="checkbox"],
+html body input[type="radio"]{
+  accent-color:#A34E36 !important;
+}
+
+/* letra de 9px nao da pra ler no celular */
+html body [class*="text-[9px]"]{
+  font-size:10.5px !important;
+}
+
+/* cortado com reticencias: palavra inteira, quebrando linha */
+html body #institucional-lgpd .inst-tab-btn{
+  white-space:normal !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+  height:auto !important;
+}
+html body .portal-ad-enxuto .portal-ad-desc,
+html body .portal-ad-vendido .portal-ad-desc{
+  display:block !important;
+  -webkit-line-clamp:unset !important;
+  overflow:visible !important;
+}
+html body .truncate{
+  white-space:normal !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+}
+html body #portal-mini-bar .portal-mini-city,
+html body #portal-mini-bar #portal-mini-section{
+  white-space:normal !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+}
+</style>
 </body>
 </html>
