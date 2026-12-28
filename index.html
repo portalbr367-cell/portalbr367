@@ -43744,5 +43744,117 @@ html body #portal-mini-bar #portal-mini-section{
   text-overflow:clip !important;
 }
 </style>
+<style id="portal-story-selos-28-12-css">
+/* Portal: Story Adicionar inteiro + selos da foto legiveis
+   — 28/12/2026. Print dela: Adicionar cortando e
+   "ALTO JEQUITINHONHA" / "Abrir foto" apagados.
+   Causa dos selos: a regra do modelo bege escurecia todo
+   .text-white que nao fosse botao, inclusive a etiqueta
+   escura sobre a foto do monumento (bg-charcoal-900/85
+   nao estava na lista de excecoes) — palavra escura
+   sobre fundo escuro.
+   Causa do corte: botao/nome presos em 54px com a palavra
+   encostada nas laterais e anel em degrade que some de um
+   lado, parecendo cortado. So isso: mesmo lugar, tamanho
+   do circulo (40px), cor e funcao; nada fora muda. */
+
+/* fileira com respiro dos dois lados, sem encostar */
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel{
+  padding:10px 10px 12px !important;
+  scroll-padding-left:10px !important;
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+}
+/* botao mais largo que a palavra: Adicionar inteiro */
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button{
+  flex:0 0 64px !important;
+  width:64px !important;min-width:64px !important;max-width:64px !important;
+  overflow:visible !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button > span{
+  width:64px !important;max-width:64px !important;
+  padding:0 2px 3px !important;
+  box-sizing:border-box !important;
+  white-space:nowrap !important;
+  overflow:visible !important;text-overflow:clip !important;
+}
+/* anel completo em volta do +, sem lado sumido */
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > div:first-child{
+  border:2.5px solid #C5A45B !important;
+  outline:1.5px solid #C2593F !important;
+  outline-offset:1px !important;
+  background-image:linear-gradient(145deg,#FFF7EA 0%,#F7EFE3 100%) !important;
+  box-sizing:border-box !important;
+  overflow:visible !important;
+}
+
+/* selos sobre a foto do monumento: palavra branca no
+   fundo escuro, como era pra ser */
+html body main #cidade-monumento-card .bg-charcoal-900\/85{
+  background-color:rgba(20,24,32,.88) !important;
+  color:#FFFFFF !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+}
+html body main #cidade-monumento-card .bg-charcoal-900\/85 i{
+  color:#F3D194 !important;
+  opacity:1 !important;
+}
+</style>
+<script id="portal-story-selos-28-12-js">
+/* Portal: Story Adicionar inteiro — trava 28/12/2026.
+   A trava antiga prendia botao/nome em 54px direto no
+   elemento; esta prende em 64px (circulo continua 40px)
+   e volta a fileira pro comeco enquanto ela nao rolou,
+   pra Adicionar nunca abrir cortado. Sem observador
+   continuo alem da remontagem da fileira. */
+(function () {
+  var mexeu = false;
+  function por(el, prop, val) {
+    try { if (el) el.style.setProperty(prop, val, 'important'); } catch (e) {}
+  }
+  function arrumar() {
+    try {
+      var car = document.getElementById('stories-carousel');
+      if (!car) return;
+      por(car, 'padding', '10px 10px 12px');
+      por(car, 'scroll-padding-left', '10px');
+      por(car, 'overflow-x', 'auto'); por(car, 'overflow-y', 'hidden');
+      if (!mexeu) { try { car.scrollLeft = 0; } catch (e) {} }
+      car.querySelectorAll(':scope > button').forEach(function (btn, i) {
+        por(btn, 'flex', '0 0 64px'); por(btn, 'width', '64px');
+        por(btn, 'min-width', '64px'); por(btn, 'max-width', '64px');
+        por(btn, 'overflow', 'visible');
+        var nome = btn.querySelector(':scope > span');
+        por(nome, 'width', '64px'); por(nome, 'max-width', '64px');
+        por(nome, 'padding', '0 2px 3px');
+        por(nome, 'box-sizing', 'border-box');
+        por(nome, 'white-space', 'nowrap');
+        por(nome, 'overflow', 'visible'); por(nome, 'text-overflow', 'clip');
+        if (i === 0) {
+          var circ = btn.querySelector(':scope > div:first-child');
+          por(circ, 'border', '2.5px solid #C5A45B');
+          por(circ, 'outline', '1.5px solid #C2593F');
+          por(circ, 'outline-offset', '1px');
+          por(circ, 'overflow', 'visible');
+        }
+      });
+    } catch (e) {}
+  }
+  arrumar();
+  document.addEventListener('DOMContentLoaded', arrumar);
+  window.addEventListener('load', arrumar);
+  [300, 900, 1800, 3500].forEach(function (ms) { setTimeout(arrumar, ms); });
+  try {
+    var car2 = document.getElementById('stories-carousel');
+    if (car2) {
+      car2.addEventListener('pointerdown', function () { mexeu = true; }, { passive: true });
+      car2.addEventListener('touchstart', function () { mexeu = true; }, { passive: true });
+      new MutationObserver(function () { arrumar(); })
+        .observe(car2, { childList: true });
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
