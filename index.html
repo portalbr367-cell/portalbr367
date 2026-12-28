@@ -42856,5 +42856,144 @@ html body #dd-aviso-especificos input[type="checkbox"]{
   [400, 1200].forEach(function (ms) { setTimeout(ligar, ms); });
 })();
 </script>
+<style id="portal-modelo-ouvir-27-12-css">
+/* Portal: modelo exato "Ouvir avisos e ofertas" (A cidade
+   acorda) no Portal inteiro — 27/12/2026.
+   Referencia como ela ve hoje, depois do bege/compacto:
+   cartao branco, borda fina #E7DCCB, retangulo canto 10px,
+   respiro interno 8px, sombra leve, texto #334155; area
+   interna bege suave #F6EFE3, borda #E7DCCB, canto 8px,
+   respiro 7px/9px. Mesmo padrao nas areas soltas, sem
+   apagar funcao, sem mover nada, sem cartao diferente.
+   Ficam como ela pediu: topo sem quadrado, Stories bem
+   menor, categorias do aviso brancas uma embaixo da outra,
+   campos com quadrado marrom claro, Seguir terracota,
+   Aberto agora piscando, urgente com borda vermelha. */
+
+/* ===== o quadro de referencia, travado no modelo ===== */
+html body main #cidade-acorda > div{
+  background-color:#FFFFFF !important;background-image:none !important;
+  border:1px solid #E7DCCB !important;border-radius:10px !important;
+  padding:8px !important;box-shadow:0 1px 4px rgba(90,70,50,.08) !important;
+  color:#334155 !important;box-sizing:border-box !important;
+}
+html body main #cidade-acorda #cidade-acorda-resumo > p{
+  background-color:#F6EFE3 !important;background-image:none !important;
+  border:1px solid #E7DCCB !important;border-radius:8px !important;
+  padding:7px 9px !important;margin:0 !important;color:#334155 !important;
+}
+
+/* ===== todo bloco principal vira o mesmo retangulo =====
+   secao da pagina, grupo, subsecao, cartao gerado, janela
+   (modal), painel ADM e rodape: um padrao so. */
+html body main > section > div:not(:empty),
+html body main > section > article:not(:empty),
+html body main > section > details:not(:empty),
+html body main > section > form:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > div:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > section:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > article:not(:empty),
+html body main section section > div:not(:empty),
+html body main article:not(:empty),
+html body main details:not(:empty),
+html body main fieldset:not(:empty),
+html body main .clay-card:not(button):not(:empty),
+html body main .arte-caixa:not(:empty),
+html body main .vaga-caixa:not(:empty),
+html body div[id$="-modal"] > div:not(:empty),
+html body #admin-central-modal #admin-central-workspace > div:not(:empty),
+html body #admin-central-modal #admin-central-workspace section:not(:empty),
+html body footer > div:not(:empty){
+  background-color:#FFFFFF !important;background-image:none !important;
+  border:1px solid #E7DCCB !important;border-radius:10px !important;
+  padding:8px !important;box-shadow:0 1px 4px rgba(90,70,50,.08) !important;
+  color:#334155 !important;box-sizing:border-box !important;
+}
+/* Stories continua bem menor do jeito que ela aprovou */
+html body main #stories-bar > div{
+  padding:6px 8px !important;
+}
+/* foto do monumento encosta na borda, sem respiro */
+html body main #cidade-monumento-card > div{
+  padding:0 !important;overflow:hidden !important;
+}
+/* janela que abre: fundo de tras continua escuro pra destacar,
+   a caixa de dentro e o cartao do modelo */
+html body div[id$="-modal"] > div > div:not(:empty){
+  border-radius:10px !important;box-sizing:border-box !important;
+}
+
+/* ===== texto solto sem fundo ganha o mesmo retangulo ===== */
+html body main > section > h2:not(:empty),
+html body main > section > h3:not(:empty),
+html body main > section > p:not(:empty),
+html body main > section > ul:not(:empty),
+html body main > section > ol:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > h2:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > h3:not(:empty),
+html body main div[id^="grupo-"][id$="-itens"] > p:not(:empty){
+  background-color:#FFFFFF !important;background-image:none !important;
+  border:1px solid #E7DCCB !important;border-radius:10px !important;
+  padding:8px !important;box-shadow:0 1px 4px rgba(90,70,50,.08) !important;
+  box-sizing:border-box !important;
+}
+
+/* ===== area interna: bege suave igual item do resumo ===== */
+html body main .bg-sand-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-sand-100:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-amber-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-orange-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-rose-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-emerald-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-green-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-blue-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-sky-50:not(button):not(input):not(select):not(textarea):not(a),
+html body main .bg-yellow-50:not(button):not(input):not(select):not(textarea):not(a),
+html body div[id$="-modal"] .bg-sand-50:not(button):not(input):not(select):not(textarea):not(a),
+html body div[id$="-modal"] .bg-sand-100:not(button):not(input):not(select):not(textarea):not(a){
+  background-color:#F6EFE3 !important;background-image:none !important;
+  border-color:#E7DCCB !important;border-radius:8px !important;
+  color:#334155 !important;box-shadow:none !important;
+}
+/* caixa escura/colorida solta (nao e botao nem etiqueta sobre
+   foto) entra no modelo claro, funcao igual */
+html body main .bg-charcoal-700:not(button):not(a):not(input):not([class*="absolute"]),
+html body main .bg-charcoal-800:not(button):not(a):not(input):not([class*="absolute"]),
+html body main .bg-charcoal-900:not(button):not(a):not(input):not([class*="absolute"]),
+html body main .bg-slate-700:not(button):not(a):not(input):not([class*="absolute"]),
+html body main .bg-slate-800:not(button):not(a):not(input):not([class*="absolute"]),
+html body main .bg-slate-900:not(button):not(a):not(input):not([class*="absolute"]),
+html body main [class*="bg-gradient"]:not(button):not(a):not(input):not([class*="absolute"]):not(#stories-bar *){
+  background-color:#FFFFFF !important;background-image:none !important;
+  border-color:#E7DCCB !important;border-radius:10px !important;
+  color:#334155 !important;box-shadow:0 1px 4px rgba(90,70,50,.08) !important;
+}
+/* titulo/texto dentro dessas caixas legivel no claro */
+html body main .bg-charcoal-700 h2,html body main .bg-charcoal-700 h3,html body main .bg-charcoal-700 p,
+html body main .bg-charcoal-800 h2,html body main .bg-charcoal-800 h3,html body main .bg-charcoal-800 p,
+html body main .bg-charcoal-900 h2,html body main .bg-charcoal-900 h3,html body main .bg-charcoal-900 p,
+html body main [class*="bg-gradient"] h2,html body main [class*="bg-gradient"] h3,html body main [class*="bg-gradient"] p{
+  color:#334155 !important;text-shadow:none !important;
+}
+/* tabela no mesmo modelo */
+html body main table,html body div[id$="-modal"] table{
+  background-color:#FFFFFF !important;border:1px solid #E7DCCB !important;
+  border-radius:8px !important;color:#334155 !important;
+}
+html body main th,html body div[id$="-modal"] th{
+  background-color:#F6EFE3 !important;border-color:#E7DCCB !important;color:#2F3E50 !important;
+}
+html body main td,html body div[id$="-modal"] td{
+  border-color:#E7DCCB !important;color:#334155 !important;
+}
+/* espaco entre blocos igual ao do modelo, sem buraco */
+html body main > section > div + div,
+html body main div[id^="grupo-"][id$="-itens"] > * + *{
+  margin-top:6px !important;
+}
+html body main > section{
+  padding-top:4px !important;padding-bottom:4px !important;
+}
+</style>
 </body>
 </html>
