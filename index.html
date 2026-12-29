@@ -2,6 +2,136 @@
 <html lang="pt-BR" class="scroll-smooth">
 <head>
 <script id="portal-lista-28-12-tema">try{localStorage.setItem("PORTAL_BR367_THEME","light");}catch(e){}document.documentElement.setAttribute("data-theme","light");document.documentElement.classList.remove("portal-dark");document.documentElement.style.colorScheme="light";</script>
+<style id="portal-piscando-29-12-css">
+/* PISCANDO-29-12: abertura calma. Enquanto os blocos da pagina
+   assentam atras do veu, nada pisca na frente da pessoa.
+   Visual final igual; veu some sozinho (maximo ~4,5s, com
+   trava de seguranca em CSS aos 6s mesmo se algo falhar). */
+html.portal-abrindo body{visibility:hidden !important;animation:portal-revelar-seguranca 0s linear 6s forwards}
+html.portal-abrindo::after{
+  content:"PORTAL BR-367\A Abrindo o Vale\2026";
+  white-space:pre-line;position:fixed;inset:0;z-index:2147483647;
+  background:#F5EFE6;color:#2F3E50;text-align:center;
+  font:700 20px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding-top:38vh;box-sizing:border-box;
+  animation:portal-veu-seguranca 0s linear 6s forwards;
+}
+@keyframes portal-revelar-seguranca{to{visibility:visible}}
+@keyframes portal-veu-seguranca{to{opacity:0;visibility:hidden}}
+</style>
+<script id="portal-piscando-29-12-js">
+/* PISCANDO-29-12 (video dela 11:12): pagina repintando sem parar
+   na abertura - dezenas de blocos vigiando a pagina toda e
+   repintando em cascata, cores/layout pulando por ~20s.
+   Conserto sem mudar visual nem funcao:
+   1) veu calmo de abertura ate a pagina assentar (some sozinho);
+   2) observadores agrupados: cada um roda no maximo a cada
+      1s, juntando os avisos (antes: centenas por segundo,
+      um disparando o outro);
+   3) repintura periodica (aplicar/rodar) de 3-5s vira 30s;
+      relogio, carrossel e pagamento ficam como estao. */
+(function () {
+  if (window.__portalPiscando2912) return;
+  window.__portalPiscando2912 = true;
+  var inicio = Date.now();
+  try { document.documentElement.classList.add("portal-abrindo"); } catch (e) {}
+
+  /* 0) escrever o mesmo valor de novo vira nada: estilo e
+     atributo iguais nao disparam observador nem repintura */
+  try {
+    var normCor = function (v) {
+      v = String(v || "").trim().toLowerCase();
+      var m = v.match(/^#([0-9a-f]{6})$/);
+      if (m) { var n = parseInt(m[1], 16);
+        return "rgb(" + (n >> 16 & 255) + ", " + (n >> 8 & 255) + ", " + (n & 255) + ")"; }
+      return v.replace(/\s+/g, " ");
+    };
+    var setPropOriginal = CSSStyleDeclaration.prototype.setProperty;
+    CSSStyleDeclaration.prototype.setProperty = function (prop, valor, prioridade) {
+      try {
+        if (normCor(this.getPropertyValue(prop)) === normCor(valor) &&
+            this.getPropertyPriority(prop) === (prioridade || ""))
+          return;
+      } catch (e) {}
+      return setPropOriginal.call(this, prop, valor, prioridade);
+    };
+    var setAttrOriginal = Element.prototype.setAttribute;
+    Element.prototype.setAttribute = function (nome, valor) {
+      try { if (this.getAttribute(nome) === String(valor)) return; } catch (e) {}
+      return setAttrOriginal.call(this, nome, valor);
+    };
+    var descHTML = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
+    if (descHTML && descHTML.set && descHTML.get) {
+      Object.defineProperty(Element.prototype, "innerHTML", {
+        configurable: true, enumerable: descHTML.enumerable,
+        get: descHTML.get,
+        set: function (valor) {
+          try { if (descHTML.get.call(this) === String(valor)) return; } catch (e) {}
+          return descHTML.set.call(this, valor);
+        }
+      });
+    }
+  } catch (e) {}
+
+  /* 2) observadores agrupados */
+  try {
+    var MOOriginal = window.MutationObserver;
+    if (MOOriginal && !MOOriginal.__portalAgrupado) {
+      var MOAgrupado = function (callback) {
+        var fila = [], agendado = false, ultimo = 0, instancia = null;
+        instancia = new MOOriginal(function (muts) {
+          for (var i = 0; i < muts.length && fila.length < 2000; i++) fila.push(muts[i]);
+          if (agendado) return;
+          agendado = true;
+          var espera = Math.max(0, 1000 - (Date.now() - ultimo));
+          setTimeout(function () {
+            agendado = false; ultimo = Date.now();
+            var lote = fila; fila = [];
+            try { callback.call(instancia, lote, instancia); } catch (e) {}
+          }, espera);
+        });
+        return instancia;
+      };
+      MOAgrupado.prototype = MOOriginal.prototype;
+      MOAgrupado.__portalAgrupado = true;
+      window.MutationObserver = MOAgrupado;
+    }
+  } catch (e) {}
+
+  /* 3) repintura periodica espacada */
+  try {
+    var intervaloOriginal = window.setInterval;
+    window.setInterval = function (fn, ms) {
+      var nome = (fn && fn.name) || "";
+      if ((nome === "aplicar" || nome === "rodar") && ms && ms < 30000)
+        ms = 30000;
+      var args = [fn, ms];
+      for (var i = 2; i < arguments.length; i++) args.push(arguments[i]);
+      return intervaloOriginal.apply(window, args);
+    };
+  } catch (e) {}
+
+  /* 1) revelar quando assentar: sem mutacao por 700ms depois
+     do DOM pronto (minimo 1s), ou no maximo em 4,5s */
+  var revelado = false;
+  function revelar() {
+    if (revelado) return;
+    revelado = true;
+    window.__portalRevelado = true;
+    try { document.documentElement.classList.remove("portal-abrindo"); } catch (e) {}
+  }
+  window.__portalRevelarAgora = revelar;
+  var revelarEm = function (ms) {
+    setTimeout(revelar, Math.max(0, ms - (Date.now() - inicio)));
+  };
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", function () { revelarEm(2200); });
+  else revelarEm(2200);
+  window.addEventListener("load", function () { revelarEm(2600); });
+  setTimeout(revelar, 5000); /* trava final */
+})();
+</script>
+
   <!-- LUA-SOL-NUNCA-21-12: lua e sol fora por enquanto, nem no
        primeiro quadro ao atualizar. CSS inicial, antes de pintar. -->
   <style id="lua-sol-nunca-21-12-css">
@@ -17095,7 +17225,7 @@ window.addEventListener("DOMContentLoaded", () => {
             window.portalRecarregarNovaVersao();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js?v=19", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=20", { updateViaCache: "none" })
             .then(function (reg) {
               function buscarNova() { reg.update().catch(function () {}); }
               if (reg.waiting && navigator.serviceWorker.controller)
@@ -17311,7 +17441,7 @@ window.addEventListener("DOMContentLoaded", () => {
   <script>
     /* FUNCIONA-SEM-CDN-17-12: vigia da abertura */
     setTimeout(function () {
-      if (window.__portalMainReady) return;
+      if (window.__portalMainReady || window.__portalRevelado) return;
       var b = document.createElement("button");
       b.textContent = "A página demorou pra abrir. Toque aqui pra recarregar.";
       b.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;padding:14px;border-radius:14px;border:0;background:#9E422B;color:#fff;font-weight:700;font-size:15px";
@@ -31793,7 +31923,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   (function () {
     if (window.__portalAtualizaNovo) return;
     window.__portalAtualizaNovo = true;
-    var BUILD = "19";
+    var BUILD = "20";
     var CACHE_ATUAL = "portal-br367-v18";
     try { document.documentElement.setAttribute("data-portal-versao", BUILD); } catch (e) {}
 
@@ -31812,7 +31942,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     try {
       if ("serviceWorker" in navigator) {
         var registrar = function () {
-          navigator.serviceWorker.register("/sw.js?v=19", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=20", { updateViaCache: "none" })
             .then(function (reg) {
               if (reg.waiting && navigator.serviceWorker.controller)
                 reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
@@ -33168,25 +33298,32 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     if (!raiz) return 0;
     var total = parseInt(raiz.getAttribute("data-total"), 10) || 1;
     indice = Math.max(0, Math.min(total - 1, indice || 0));
-    raiz.setAttribute("data-indice", String(indice));
+    if (raiz.getAttribute("data-indice") !== String(indice))
+      raiz.setAttribute("data-indice", String(indice));
     window.__portalCidadeFotoIndice = indice;
     var trilha = raiz.querySelector("[data-foto-trilha]");
     if (trilha) {
       var semMovimento = window.matchMedia &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      trilha.style.transition = (arrasto || semMovimento)
+      var transicao = (arrasto || semMovimento)
         ? "none" : "transform .32s ease";
-      trilha.style.transform = "translate3d(" +
+      if (trilha.style.transition !== transicao)
+        trilha.style.transition = transicao;
+      var desloc = "translate3d(" +
         (-indice * passo(raiz) + (arrasto || 0)) + "px,0,0)";
+      if (trilha.style.transform !== desloc)
+        trilha.style.transform = desloc;
     }
     var conta = raiz.querySelector("[data-foto-contador]");
-    if (conta) conta.textContent = (indice + 1) + "/" + total;
+    if (conta && conta.textContent !== (indice + 1) + "/" + total)
+      conta.textContent = (indice + 1) + "/" + total;
     raiz.querySelectorAll("[data-foto-seta]").forEach(function (b) {
       var delta = parseInt(b.getAttribute("data-foto-seta"), 10);
       var desligada = (delta < 0 && indice === 0) ||
         (delta > 0 && indice === total - 1);
-      b.disabled = desligada;
-      b.style.opacity = desligada ? ".35" : "1";
+      if (b.disabled !== desligada) b.disabled = desligada;
+      var opacidade = desligada ? ".35" : "1";
+      if (b.style.opacity !== opacidade) b.style.opacity = opacidade;
     });
     return indice;
   }
@@ -40906,6 +41043,8 @@ html[data-theme="dark"] body [data-portal-btn]:focus-visible{
     /* circulo de story, flutuante de icone, estrela e foto de
        perfil continuam como estao (nao sao botao de frase) */
     if (el.closest('#stories-bar, #stories-carousel, .portal-top-strip,' +
+        ' #quadro-avisos button[onclick^="portalOpenAvisoCategoria"],' +
+        ' #follow-portal-btn, #portal-instalar-sem-quadro,' + /* PISCANDO-FORA */
         ' .portal-acoes-flutuantes')) return true;
     var c = String(el.className || '');
     if (/feedback-star|avatar|story-/.test(c)) return true;
@@ -40934,15 +41073,29 @@ html[data-theme="dark"] body [data-portal-btn]:focus-visible{
         ['#FFFFFF', '#2F3E50', '#C19A6B'] : CORES[novo]);
     if (el.disabled || el.getAttribute('aria-disabled') === 'true')
       cor = ['#EDE6DA', '#94A3B8', '#C19A6B'];
-    el.style.setProperty('background-color', cor[0], 'important');
-    el.style.setProperty('background-image', 'none', 'important');
-    el.style.setProperty('color', cor[1], 'important');
-    el.style.setProperty('border-color', cor[2], 'important');
-    el.style.setProperty('box-shadow', 'none', 'important');
-    el.style.setProperty('border-radius', '12px', 'important');
-    el.style.setProperty('opacity',
+    /* PISCANDO-29-12: so escreve se o valor mudou; escrever
+       igual disparava observador dos outros blocos sem parar */
+    var por = function (prop, valor, esperado) {
+      if (el.style.getPropertyValue(prop) !== esperado ||
+          el.style.getPropertyPriority(prop) !== 'important')
+        el.style.setProperty(prop, valor, 'important');
+    };
+    var rgb = function (hex) {
+      var n = parseInt(hex.slice(1), 16);
+      return 'rgb(' + (n >> 16 & 255) + ', ' + (n >> 8 & 255) +
+        ', ' + (n & 255) + ')';
+    };
+    por('background-color', cor[0], rgb(cor[0]));
+    por('background-image', 'none', 'none');
+    por('color', cor[1], rgb(cor[1]));
+    por('border-color', cor[2], rgb(cor[2]));
+    por('box-shadow', 'none', 'none');
+    por('border-radius', '12px', '12px');
+    por('opacity',
       (el.disabled || el.getAttribute('aria-disabled') === 'true') ?
-        '.62' : '1', 'important');
+        '.62' : '1',
+      (el.disabled || el.getAttribute('aria-disabled') === 'true') ?
+        '0.62' : '1');
   }
   function marcar(raiz) {
     try {
@@ -43054,7 +43207,7 @@ html body main > section{
 (function () {
   if (window.__portalAppAtualizado27) return;
   window.__portalAppAtualizado27 = true;
-  var VERSAO = "19";
+  var VERSAO = "20";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -45076,7 +45229,7 @@ html body #portal-tela-propria form label { margin-bottom: 4px !important; }
 (function () {
   if (window.__portalAtualizacao29) return;
   window.__portalAtualizacao29 = true;
-  var VERSAO = "19";
+  var VERSAO = "20";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
