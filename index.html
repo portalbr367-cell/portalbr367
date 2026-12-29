@@ -44580,5 +44580,415 @@ html body #cidade-monumento-card .portal-enviar-foto-monumento{
   [400, 1200, 2500].forEach(function (ms) { setTimeout(aplicar, ms); });
 })();
 </script>
+<style id="portal-farmacia-coleta-rankings-28-12-css">
+/* Portal: Farmacia/Coleta selos + Rankings legivel — 28/12/2026.
+   So selos novos do cartao e a cor apagada de Rankings &
+   Melhor do Mes; visual do resto intacto. */
+.portal-fc-nota { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 4px; }
+.portal-fc-selo {
+  display: inline-block; padding: 3px 9px; border-radius: 999px;
+  font-size: 10px; font-weight: 800; line-height: 1.35; opacity: 1;
+}
+.portal-fc-ativo { background: #315B47; color: #FFFFFF; }
+.portal-fc-risco { background: #B3261E; color: #FFFFFF; }
+.portal-fc-alerta { background: #92400E; color: #FFFFFF; }
+.portal-fc-info { background: #F6EFE3; color: #334155; border: 1px solid #C19A6B; }
+.portal-fc-encerrado { background: #5B6B82; color: #FFFFFF; }
+.portal-fc-info-linha {
+  display: inline-block; padding: 3px 9px; border-radius: 999px;
+  font-size: 10px; font-weight: 800; line-height: 1.35;
+  background: #F6EFE3; color: #334155; border: 1px solid #C19A6B;
+}
+.portal-fc-links { display: flex; flex-wrap: wrap; gap: 4px; }
+.portal-fc-link {
+  display: inline-block; padding: 5px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 800; line-height: 1.35;
+  text-decoration: none; opacity: 1;
+}
+.portal-fc-zap { background: #047857; color: #FFFFFF; }
+.portal-fc-maps { background: #203A55; color: #FFFFFF; }
+
+/* Rankings Oficiais & Programa Melhor do Mes apagado:
+   o modelo clareou o cabecalho em gradiente pra branco, mas a
+   regra antiga de 21/12 forcava titulo/texto off-white e as
+   abas inativas eram branco sobre branco. So cor, dentro da
+   secao; lugar, tamanho e funcao intocados. */
+html body main #rankings-melhor-mes > div > div:first-child h2{
+  color:#2F3E50 !important;opacity:1 !important;
+}
+html body main #rankings-melhor-mes > div > div:first-child p{
+  color:#334155 !important;opacity:1 !important;
+}
+html body main #rankings-melhor-mes button.bg-white\/15{
+  background-color:#F6EFE3 !important;color:#334155 !important;
+  border:1px solid #C19A6B !important;opacity:1 !important;
+}
+html body main #rankings-melhor-mes button.bg-white\/15 i{
+  color:#9A5B13 !important;opacity:1 !important;
+}
+html body main #rankings-melhor-mes .text-charcoal-800\/75,
+html body main #rankings-melhor-mes .text-charcoal-800\/80,
+html body main #rankings-melhor-mes .text-charcoal-800\/60{
+  color:#4E5E75 !important;opacity:1 !important;
+}
+</style>
+<script id="portal-farmacia-coleta-rankings-28-12-js">
+/* Portal: Farmacia de plantao + Coleta de lixo completas e
+   Rankings/Melhor do Mes legivel — 28/12/2026.
+   Farmacia: dia, 24h ou horario, funcionando agora, WhatsApp
+   autorizado, link Maps e ultima confirmacao. Plantao so e
+   ativo com confirmacao e dia de hoje; validade nao ativa.
+   Coleta: tipo, bairros (mais de um), rua/regiao, dia, horario
+   previsto, situacao, motivo, retorno, orientacoes, foto/doc e
+   responsavel. Mudanca/atraso/suspensao ganha destaque; normal
+   so com informacao confirmada. Admin atualiza/confirma/encerra.
+   Rankings: o cabecalho clareado pelo modelo tinha titulo
+   off-white (regra antiga) e abas brancas no branco. */
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function toast(m, t) { if (typeof showToast === "function") showToast(m, t); }
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function hojeSP() {
+    try { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  function fmtData(iso) { var m = /(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? m[3] + "/" + m[2] + "/" + m[1] : String(iso || ""); }
+  function fmtDataHora(v) {
+    var n = typeof v === "number" ? v : Date.parse(v);
+    if (!n) return "";
+    try { return new Date(n).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }); }
+    catch (e) { return new Date(n).toLocaleString("pt-BR"); }
+  }
+  function admin() { return Boolean(window.portalEhAdminOuCeo && portalEhAdminOuCeo()); }
+  function camposDe(ad) { return ((ad && ad.diaADia) || {}).campos || {}; }
+  function ehCat(ad, cat) {
+    var d = (ad && ad.diaADia) || {};
+    return d.kind === "aviso" && d.categoria === cat;
+  }
+
+  var CAMPOS_FARMACIA = [
+    ["diaPlantao", "Dia do plantão", "date", 1],
+    ["atendimento24", "Atendimento", "sel", 1, ["24 horas", "Horário específico"]],
+    ["funcionandoAgora", "Farmácia funcionando agora?", "sel", 1, ["Sim", "Não"]],
+    ["whatsappFarmacia", "WhatsApp da farmácia (se tiver)", "tel", 0],
+    ["autorizaWhatsappFarmacia", "A farmácia autoriza mostrar o WhatsApp no aviso", "check", 0],
+    ["linkMaps", "Link da localização no Google Maps (se tiver)", "text", 0],
+    ["ultimaConfirmacao", "Data e horário da última confirmação do plantão (se já foi confirmado)", "datetime", 0]
+  ];
+  var CAMPOS_COLETA = [
+    ["tipoColeta", "Tipo de coleta", "sel", 1, ["Doméstica", "Reciclável", "Entulho", "Galhos", "Volumosos"]],
+    ["bairrosAtendidos", "Bairros ou comunidades atendidas (pode ser mais de um, separe por vírgula)", "text", 1],
+    ["ruaRegiao", "Rua ou região específica (se tiver)", "text", 0],
+    ["diaColeta", "Dia da coleta", "sel", 1, ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado", "Domingo", "Todo dia"]],
+    ["horarioPrevisto", "Horário previsto", "time", 0],
+    ["situacaoColeta", "Situação da coleta", "sel", 1, ["Normal", "Atrasada", "Suspensa", "Alterada"]],
+    ["motivoAlteracao", "Motivo da alteração, atraso ou suspensão (se tiver)", "area", 0],
+    ["previsaoRetorno", "Data e previsão de retorno da coleta (se souber)", "date", 0],
+    ["orientacoesMoradores", "Orientações aos moradores", "area", 0],
+    ["orgaoResponsavel", "Órgão ou empresa responsável pela coleta", "text", 1],
+    ["confirmacaoColeta", "Informação confirmada com o órgão ou empresa responsável", "check", 0]
+  ];
+
+  function acrescentar(cat, defs) {
+    var campos = window.portalAvisoCampos;
+    if (!campos || !Array.isArray(campos[cat])) return;
+    defs.forEach(function (c) {
+      if (!campos[cat].some(function (x) { return x[0] === c[0]; })) campos[cat].push(c);
+    });
+  }
+  function camposNovos() { acrescentar("farmacia", CAMPOS_FARMACIA); acrescentar("coleta", CAMPOS_COLETA); }
+
+  function ligarUpload(input, alvoId, previewFn) {
+    input.addEventListener("change", function () {
+      var alvo = $(alvoId);
+      if (!alvo || !input.files || !input.files.length) return;
+      try {
+        var dt = new DataTransfer();
+        dt.items.add(input.files[0]);
+        alvo.files = dt.files;
+      } catch (e) {}
+      alvo.dispatchEvent(new Event("change", { bubbles: true }));
+      if (previewFn && typeof window[previewFn] === "function") window[previewFn](alvo);
+    });
+  }
+
+  function formExtra() {
+    var sel = $("dd-aviso-categoria");
+    var box = $("dd-aviso-especificos");
+    if (!sel || !box) return;
+    if (sel.value === "farmacia" && !$("dd-aviso-farmacia-extra")) {
+      var div = document.createElement("div");
+      div.id = "dd-aviso-farmacia-extra";
+      div.className = "space-y-3";
+      div.innerHTML = '<p class="text-[11px] font-bold" style="color:#A94F36">💊 Plantão só aparece como ativo se estiver confirmado e for o dia de hoje. '
+        + 'A validade do aviso sozinha não quer dizer que a farmácia está de plantão — sem confirmação, o aviso pede pra ligar antes de sair.</p>';
+      box.appendChild(div);
+    }
+    if (sel.value === "coleta" && !$("dd-aviso-coleta-extra")) {
+      var div2 = document.createElement("div");
+      div2.id = "dd-aviso-coleta-extra";
+      div2.className = "space-y-3";
+      div2.innerHTML =
+        '<p class="text-[11px] font-bold" style="color:#A94F36">🗑️ Não invente dia nem horário de coleta. '
+        + 'Só marque “Normal” se a informação foi confirmada com o órgão ou empresa responsável. '
+        + 'Atraso, suspensão e mudança ganham destaque no quadro.</p>'
+        + '<div><label class="font-bold text-charcoal-800 block mb-1" for="dd-aviso-esp-fotoColeta">Foto da coleta (se tiver)</label>'
+        + '<input autocomplete="off" type="file" id="dd-aviso-esp-fotoColeta" accept="image/*" class="w-full px-3 py-2.5 bg-white border rounded-xl" style="border-color:#C19A6B" /></div>'
+        + '<div><label class="font-bold text-charcoal-800 block mb-1" for="dd-aviso-esp-documentoColeta">Documento ou comunicado da coleta (se tiver)</label>'
+        + '<input autocomplete="off" type="file" id="dd-aviso-esp-documentoColeta" accept=".pdf,image/*" class="w-full px-3 py-2.5 bg-white border rounded-xl" style="border-color:#C19A6B" /></div>';
+      box.appendChild(div2);
+      ligarUpload(div2.querySelector("#dd-aviso-esp-fotoColeta"), "dd-photo", "portalDiaPhotoPreview");
+      ligarUpload(div2.querySelector("#dd-aviso-esp-documentoColeta"), "dd-aviso-documento", "portalAvisoDocumentoPreview");
+    }
+  }
+
+  function valor(id) { var el = $(id); return el ? String(el.value || "").trim() : ""; }
+  function marcado(id) { var el = $(id); return Boolean(el && el.checked); }
+
+  function validarFarmacia() {
+    var zap = valor("dd-aviso-esp-whatsappFarmacia");
+    if (zap && !marcado("dd-aviso-esp-autorizaWhatsappFarmacia")) {
+      toast("Pra mostrar o WhatsApp da farmácia, marque que ela autoriza. Sem autorização, apague o número.", "error");
+      return false;
+    }
+    if (zap && zap.replace(/\D/g, "").length < 10) {
+      toast("Confira o WhatsApp da farmácia: faltam números.", "error");
+      return false;
+    }
+    var maps = valor("dd-aviso-esp-linkMaps");
+    if (maps && !/^https:\/\//i.test(maps)) {
+      toast("O link do Google Maps precisa começar com https:// — copie o link inteiro do Maps.", "error");
+      return false;
+    }
+    return true;
+  }
+  function validarColeta() {
+    var sit = valor("dd-aviso-esp-situacaoColeta");
+    if (sit === "Normal" && !marcado("dd-aviso-esp-confirmacaoColeta")) {
+      toast("Coleta normal só com informação confirmada: marque a confirmação com o responsável ou escolha a situação certa.", "error");
+      return false;
+    }
+    if ((sit === "Atrasada" || sit === "Suspensa" || sit === "Alterada") && !valor("dd-aviso-esp-motivoAlteracao")) {
+      toast("Escreva o motivo da " + sit.toLowerCase() + " da coleta, pra população entender.", "error");
+      var el = $("dd-aviso-esp-motivoAlteracao"); if (el) el.focus();
+      return false;
+    }
+    return true;
+  }
+
+  function plantaoAtivo(c) {
+    return c.funcionandoAgora === "Sim" && Boolean(c.ultimaConfirmacao)
+      && c.diaPlantao === hojeSP();
+  }
+  function coletaDestaque(c) {
+    return ["Atrasada", "Suspensa", "Alterada"].indexOf(c.situacaoColeta) >= 0;
+  }
+
+  function botoesAdmin(ad, tipo) {
+    if (!admin() || ad.concludedStatus) return "";
+    var atualizar = tipo === "farmacia" ? "portalFarmaciaAtualizar" : "portalColetaAtualizar";
+    var encerrar = tipo === "farmacia" ? "portalFarmaciaEncerrar" : "portalColetaEncerrar";
+    var confirmar = tipo === "farmacia"
+      ? '<button type="button" onclick="portalFarmaciaConfirmar(\'' + ad.id + '\')" class="px-3 py-2 rounded-xl text-white text-[11px] font-extrabold" style="background:#315B47">Confirmar plantão agora</button>'
+      : "";
+    return '<div class="flex flex-wrap gap-2" data-' + tipo + '-admin="1">'
+      + '<button type="button" onclick="' + atualizar + '(\'' + ad.id + '\')" class="px-3 py-2 rounded-xl text-[11px] font-extrabold" style="background:#F6EFE3;color:#334155;border:1px solid #C19A6B">Atualizar aviso</button>'
+      + confirmar
+      + '<button type="button" onclick="' + encerrar + '(\'' + ad.id + '\')" class="px-3 py-2 rounded-xl text-white text-[11px] font-extrabold" style="background:#A94F36">Encerrar aviso</button></div>';
+  }
+
+  function anotarCards() {
+    var grid = $("dia-grid-aviso");
+    if (!grid || typeof state === "undefined") return;
+    (state.ads || []).forEach(function (ad) {
+      var ehFarmacia = ehCat(ad, "farmacia"), ehColeta = ehCat(ad, "coleta");
+      if (!ehFarmacia && !ehColeta) return;
+      var card = $("dia-card-" + ad.id);
+      if (!card || card.querySelector("[data-farmacia-coleta-nota]")) return;
+      var c = camposDe(ad);
+      var nota = document.createElement("p");
+      nota.setAttribute("data-farmacia-coleta-nota", "1");
+      nota.className = "portal-fc-nota";
+      var selos = "", extra = "";
+      if (ehFarmacia) {
+        if (ad.concludedStatus) selos = '<span class="portal-fc-selo portal-fc-encerrado">Plantão encerrado pela administração</span>';
+        else if (plantaoAtivo(c)) {
+          selos = '<span class="portal-fc-selo portal-fc-ativo">💊 PLANTÃO CONFIRMADO HOJE'
+            + (c.atendimento24 === "24 horas" ? " — 24 HORAS" : "") + "</span>";
+          card.style.borderColor = "#315B47";
+        } else if (c.diaPlantao && c.diaPlantao < hojeSP()) {
+          selos = '<span class="portal-fc-selo portal-fc-alerta">⚠️ Plantão de ' + esc(fmtData(c.diaPlantao))
+            + " já passou — não considere ativo, mesmo dentro da validade</span>";
+        } else if (c.diaPlantao && c.diaPlantao > hojeSP()) {
+          selos = '<span class="portal-fc-selo portal-fc-info">Plantão do dia ' + esc(fmtData(c.diaPlantao))
+            + (c.ultimaConfirmacao ? " (confirmado)" : " — ainda sem confirmação") + "</span>";
+        } else {
+          selos = '<span class="portal-fc-selo portal-fc-alerta">⚠️ Plantão ainda sem confirmação — ligue pra farmácia antes de sair</span>';
+        }
+        if (c.ultimaConfirmacao) extra += '<span class="portal-fc-info-linha">Última confirmação: ' + esc(fmtDataHora(c.ultimaConfirmacao)) + "</span>";
+        var links = "";
+        if (c.whatsappFarmacia && c.autorizaWhatsappFarmacia && !ad.concludedStatus) {
+          var digitos = String(c.whatsappFarmacia).replace(/\D/g, "");
+          if (digitos.length >= 10) {
+            if (digitos.length <= 11) digitos = "55" + digitos;
+            links += '<a href="https://wa.me/' + esc(digitos) + '" target="_blank" rel="noopener" class="portal-fc-link portal-fc-zap">WhatsApp da farmácia</a>';
+          }
+        }
+        if (c.linkMaps && /^https:\/\//i.test(c.linkMaps)) {
+          links += '<a href="' + esc(c.linkMaps) + '" target="_blank" rel="noopener" class="portal-fc-link portal-fc-maps">📍 Ver no Google Maps</a>';
+        }
+        if (links) extra += '<span class="portal-fc-links">' + links + "</span>";
+      } else {
+        if (ad.concludedStatus) selos = '<span class="portal-fc-selo portal-fc-encerrado">Aviso de coleta encerrado pela administração</span>';
+        else if (coletaDestaque(c)) {
+          selos = '<span class="portal-fc-selo portal-fc-risco">⚠️ COLETA ' + esc(String(c.situacaoColeta).toUpperCase()) + "</span>";
+          card.style.borderColor = "#B3261E";
+          card.style.outline = "1.5px solid #B3261E";
+          card.style.outlineOffset = "2px";
+        } else if (c.situacaoColeta === "Normal" && c.confirmacaoColeta) {
+          selos = '<span class="portal-fc-selo portal-fc-ativo">✅ Coleta normal — informação confirmada</span>';
+        } else if (c.situacaoColeta === "Normal") {
+          selos = '<span class="portal-fc-selo portal-fc-alerta">⚠️ Coleta sem confirmação — confira com o responsável</span>';
+        }
+        if (c.previsaoRetorno) extra += '<span class="portal-fc-info-linha">Previsão de retorno: ' + esc(fmtData(c.previsaoRetorno)) + "</span>";
+      }
+      nota.innerHTML = selos + extra;
+      var alvo = card.querySelector(".p-4.space-y-2") || card;
+      alvo.insertBefore(nota, alvo.firstChild);
+      var btns = botoesAdmin(ad, ehFarmacia ? "farmacia" : "coleta");
+      if (btns) {
+        var linha = document.createElement("div");
+        linha.innerHTML = btns;
+        alvo.appendChild(linha.firstChild);
+      }
+    });
+  }
+
+  function achar(id, cat) {
+    if (typeof state === "undefined") return null;
+    var ad = (state.ads || []).find(function (a) { return a.id === id; });
+    return ad && ehCat(ad, cat) ? ad : null;
+  }
+  function salvar(ad, historico) {
+    ad.updatedAt = Date.now();
+    ad.diaADia = ad.diaADia || {};
+    ad.diaADia.atualizadoEm = ad.updatedAt;
+    if (historico && window.portalAdHistory) portalAdHistory(ad, historico);
+    if (typeof syncAdToSupabase === "function") syncAdToSupabase(ad);
+    if (typeof saveState === "function") saveState();
+    if (window.portalRenderDiaADia) window.portalRenderDiaADia();
+  }
+  function atualizar(id, cat, nome) {
+    if (!admin()) { toast("Só a administração atualiza este aviso.", "error"); return; }
+    if (!achar(id, cat)) return;
+    if (window.portalOpenDiaForm) window.portalOpenDiaForm("aviso", id);
+    setTimeout(formExtra, 80);
+    void nome;
+  }
+  function encerrar(id, cat, texto) {
+    if (!admin()) { toast("Só a administração encerra este aviso.", "error"); return; }
+    var ad = achar(id, cat);
+    if (!ad) return;
+    if (!confirm(texto)) return;
+    ad.concludedStatus = "Encerrado";
+    salvar(ad, "Encerrado pela Administradora");
+    toast("Aviso encerrado.");
+  }
+  window.portalFarmaciaAtualizar = function (id) { atualizar(id, "farmacia"); };
+  window.portalColetaAtualizar = function (id) { atualizar(id, "coleta"); };
+  window.portalFarmaciaEncerrar = function (id) { encerrar(id, "farmacia", "Encerrar este aviso de plantão?"); };
+  window.portalColetaEncerrar = function (id) { encerrar(id, "coleta", "Encerrar este aviso de coleta?"); };
+  window.portalFarmaciaConfirmar = function (id) {
+    if (!admin()) { toast("Só a administração confirma o plantão.", "error"); return; }
+    var ad = achar(id, "farmacia");
+    if (!ad) return;
+    if (!confirm("Confirmar que a farmácia está de plantão hoje, funcionando agora?")) return;
+    ad.diaADia.campos = ad.diaADia.campos || {};
+    var c = ad.diaADia.campos;
+    c.funcionandoAgora = "Sim";
+    c.diaPlantao = hojeSP();
+    var agora = new Date();
+    var pad = function (n) { return String(n).padStart(2, "0"); };
+    c.ultimaConfirmacao = agora.getFullYear() + "-" + pad(agora.getMonth() + 1) + "-" + pad(agora.getDate())
+      + "T" + pad(agora.getHours()) + ":" + pad(agora.getMinutes());
+    salvar(ad, "Plantão confirmado pela Administradora");
+    toast("Plantão confirmado: ativo hoje.");
+  };
+
+  function ligarSubmit() {
+    if (window.__portalFarmaciaColetaSubmit28 || typeof window.portalSubmitDia !== "function") return;
+    window.__portalFarmaciaColetaSubmit28 = true;
+    var original = window.portalSubmitDia;
+    window.portalSubmitDia = async function (e) {
+      var kind = ($("dd-kind") || {}).value;
+      var cat = ($("dd-aviso-categoria") || {}).value;
+      if (kind === "aviso" && cat === "farmacia" && !validarFarmacia()) {
+        if (e && e.preventDefault) e.preventDefault();
+        return;
+      }
+      if (kind === "aviso" && cat === "coleta" && !validarColeta()) {
+        if (e && e.preventDefault) e.preventDefault();
+        return;
+      }
+      var editId = ($("dd-edit-id") || {}).value || "";
+      var antes = {};
+      if (typeof state !== "undefined") (state.ads || []).forEach(function (a) { antes[a.id] = true; });
+      var r = await original.apply(this, arguments);
+      if (kind === "aviso" && cat === "coleta" && typeof state !== "undefined") {
+        var alvo = editId
+          ? (state.ads || []).find(function (a) { return a.id === editId; })
+          : (state.ads || []).filter(function (a) { return !antes[a.id] && ehCat(a, "coleta"); })[0];
+        if (alvo && coletaDestaque(camposDe(alvo))) {
+          alvo.diaADia = alvo.diaADia || {};
+          alvo.diaADia.urgente = true;
+          alvo.diaADia.campos = alvo.diaADia.campos || {};
+          alvo.diaADia.campos.coletaDestacada = true;
+          if (typeof syncAdToSupabase === "function") syncAdToSupabase(alvo);
+          if (typeof saveState === "function") saveState();
+          if (window.portalRenderDiaADia) window.portalRenderDiaADia();
+        }
+      }
+      return r;
+    };
+  }
+  function ligarRender() {
+    if (window.__portalFarmaciaColetaRender28 || typeof window.portalRenderDiaADia !== "function") return;
+    window.__portalFarmaciaColetaRender28 = true;
+    var original = window.portalRenderDiaADia;
+    window.portalRenderDiaADia = function () {
+      var r = original.apply(this, arguments);
+      try { anotarCards(); } catch (e) {}
+      return r;
+    };
+  }
+  function ligarAbrir() {
+    if (window.__portalFarmaciaColetaAbrir28) return;
+    window.__portalFarmaciaColetaAbrir28 = true;
+    ["portalOpenAvisoCategoria", "portalOpenDiaForm"].forEach(function (nome) {
+      var original = window[nome];
+      if (typeof original !== "function") return;
+      window[nome] = function () {
+        var r = original.apply(this, arguments);
+        setTimeout(formExtra, 80);
+        return r;
+      };
+    });
+  }
+  function aplicar() {
+    try { camposNovos(); formExtra(); ligarSubmit(); ligarRender(); ligarAbrir(); anotarCards(); } catch (e) {}
+  }
+  aplicar();
+  document.addEventListener("DOMContentLoaded", aplicar);
+  window.addEventListener("load", aplicar);
+  var selCat = $("dd-aviso-categoria");
+  if (selCat) selCat.addEventListener("change", function () { setTimeout(formExtra, 80); });
+  [400, 1200, 2500].forEach(function (ms) { setTimeout(aplicar, ms); });
+})();
+</script>
 </body>
 </html>
