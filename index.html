@@ -17095,7 +17095,7 @@ window.addEventListener("DOMContentLoaded", () => {
             window.portalRecarregarNovaVersao();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js?v=18", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=19", { updateViaCache: "none" })
             .then(function (reg) {
               function buscarNova() { reg.update().catch(function () {}); }
               if (reg.waiting && navigator.serviceWorker.controller)
@@ -31793,7 +31793,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
   (function () {
     if (window.__portalAtualizaNovo) return;
     window.__portalAtualizaNovo = true;
-    var BUILD = "18";
+    var BUILD = "19";
     var CACHE_ATUAL = "portal-br367-v18";
     try { document.documentElement.setAttribute("data-portal-versao", BUILD); } catch (e) {}
 
@@ -31812,7 +31812,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     try {
       if ("serviceWorker" in navigator) {
         var registrar = function () {
-          navigator.serviceWorker.register("/sw.js?v=18", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=19", { updateViaCache: "none" })
             .then(function (reg) {
               if (reg.waiting && navigator.serviceWorker.controller)
                 reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
@@ -43054,7 +43054,7 @@ html body main > section{
 (function () {
   if (window.__portalAppAtualizado27) return;
   window.__portalAppAtualizado27 = true;
-  var VERSAO = "18";
+  var VERSAO = "19";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -45001,5 +45001,137 @@ html body main #rankings-melhor-mes .text-charcoal-800\/60{
    secao sai do main e esta regra nao vale, abre completa. */
 html body main #vagas-emprego { order: 61 !important; }
 </style>
+<style id="portal-espacamento-29-12-css">
+/* ESPACAMENTO-29-12: pedido Adellia — ajuste geral leve de
+   espacamento, principalmente celular: afastar o que esta
+   grudado, respiro entre botoes/quadros/cartoes/textos/secoes
+   e dentro dos quadros. SEM aumentar letra, sem altura
+   exagerada, sem espaco vazio grande. Cores, formatos,
+   funcoes e identidade iguais. So gap/margin/padding. */
+
+/* distancia entre uma secao/quadro e outro */
+html body main > section { margin-bottom: 10px !important; }
+html body main > div { margin-bottom: 10px !important; }
+
+/* respiro dentro dos quadros/cartoes claros (nunca foto,
+   sobreposto ou quadro sem respiro de proposito p-0) */
+html body main div.bg-white:not(:empty):not(.p-0):not(.p-4):not(.p-5):not(.p-6):not(.p-8):not(.py-4):not(.py-5):not(.py-6):not(.py-8):not([class*="absolute"]):not([class*="rounded-full"]):not([class*="overflow-hidden"]),
+html body main article.bg-white:not(:empty):not(.p-0):not(.p-4):not(.p-5):not(.p-6):not(.p-8):not(.py-4):not(.py-5):not(.py-6):not(.py-8),
+html body main li.bg-white:not(:empty):not(.p-0):not(.p-4):not(.p-5):not(.p-6):not(.p-8):not(.py-4):not(.py-5):not(.py-6):not(.py-8),
+html body main .bg-sand-50:not(button):not(input):not(select):not(textarea):not(a):not(.p-0):not(.p-4):not(.p-5):not(.p-6):not(.p-8):not(.py-4):not(.py-5):not(.py-6):not(.py-8):not([class*="absolute"]),
+html body main .bg-sand-100:not(button):not(input):not(select):not(textarea):not(a):not(.p-0):not(.p-4):not(.p-5):not(.p-6):not(.p-8):not(.py-4):not(.py-5):not(.py-6):not(.py-8):not([class*="absolute"]),
+html body #portal-tela-propria div.bg-white:not(:empty):not(.p-0):not(.p-4):not(.p-5):not(.p-6):not(.p-8):not(.py-4):not(.py-5):not(.py-6):not(.py-8):not([class*="absolute"]):not([class*="overflow-hidden"]) {
+  padding: 14px !important;
+}
+
+/* afastar botoes/cartoes/itens grudados nas grades e fileiras */
+html body main .grid,
+html body #portal-tela-propria .grid { gap: 10px !important; }
+html body main .flex.flex-wrap,
+html body #portal-tela-propria .flex.flex-wrap { gap: 8px !important; }
+
+/* texto respirando: titulo e paragrafo com folga embaixo,
+   tamanho da letra igual */
+html body main section h2:not([class*="absolute"]),
+html body main div h2:not([class*="absolute"]),
+html body main section h3:not([class*="absolute"]),
+html body main div h3:not([class*="absolute"]) { margin-bottom: 6px !important; }
+html body main section p:not([class*="absolute"]),
+html body main div p:not([class*="absolute"]) { margin-bottom: 7px !important; }
+html body main section li,
+html body main div li { margin-bottom: 5px !important; }
+
+/* formularios de todas as categorias: campo afastado do outro */
+html body main form .grid,
+html body #portal-tela-propria form .grid { gap: 10px !important; }
+html body main form label,
+html body #portal-tela-propria form label { margin-bottom: 4px !important; }
+
+/* celular: aproveitar a largura, respiro leve sem exagero */
+@media (max-width: 640px) {
+  html body main > section {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    margin-bottom: 9px !important;
+  }
+  html body main div.bg-white:not(:empty):not(.p-0):not(.p-4):not(.p-5):not(.p-6):not(.p-8):not(.py-4):not(.py-5):not(.py-6):not(.py-8):not([class*="absolute"]):not([class*="rounded-full"]):not([class*="overflow-hidden"]),
+  html body main article.bg-white:not(:empty):not(.p-0):not(.p-4):not(.p-5):not(.p-6):not(.p-8):not(.py-4):not(.py-5):not(.py-6):not(.py-8),
+  html body #portal-tela-propria div.bg-white:not(:empty):not(.p-0):not(.p-4):not(.p-5):not(.p-6):not(.p-8):not(.py-4):not(.py-5):not(.py-6):not(.py-8):not([class*="absolute"]):not([class*="overflow-hidden"]) {
+    padding: 13px !important;
+  }
+  html body main .grid,
+  html body #portal-tela-propria .grid { gap: 9px !important; }
+  html body main .flex.flex-wrap,
+  html body #portal-tela-propria .flex.flex-wrap { gap: 7px !important; }
+}
+</style>
+<script id="portal-atualizacao-29-12-js">
+/* ATUALIZACAO-29-12: celular preso na versao antiga (Claro/Escuro,
+   Minhas vagas, Vagas no topo) mesmo atualizando. O atualizador
+   estava parado na v18 desde 27/12. Agora v19: registra o
+   atualizador novo, procura atualizacao ao abrir/voltar/ficar
+   online e recarrega UMA vez quando a versao nova assume.
+   Nao apaga conta, cidade, login nem dado salvo; so cache de
+   pagina velha (no sw.js). Sem reinstalar, sem limpar nada. */
+(function () {
+  if (window.__portalAtualizacao29) return;
+  window.__portalAtualizacao29 = true;
+  var VERSAO = "19";
+  try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
+  function digitando() {
+    var el = document.activeElement;
+    return !!(el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" ||
+      el.tagName === "SELECT" || el.isContentEditable));
+  }
+  function recarregarUmaVez() {
+    if (digitando()) { setTimeout(recarregarUmaVez, 4000); return; }
+    try {
+      var chave = "PORTAL_BR367_RELOAD_V" + VERSAO;
+      if (sessionStorage.getItem(chave)) return;
+      sessionStorage.setItem(chave, String(Date.now()));
+    } catch (e) {}
+    try { window.location.reload(); } catch (e) {}
+  }
+  if (!("serviceWorker" in navigator)) return;
+  var tinhaControle = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (tinhaControle) recarregarUmaVez();
+  });
+  navigator.serviceWorker.addEventListener("message", function (ev) {
+    if (ev.data && ev.data.type === "PORTAL_NOVA_VERSAO" &&
+        String(ev.data.versao) === VERSAO && tinhaControle)
+      recarregarUmaVez();
+  });
+  function ativar(reg) {
+    if (!reg) return;
+    if (reg.waiting && navigator.serviceWorker.controller)
+      reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
+    reg.addEventListener("updatefound", function () {
+      var novo = reg.installing;
+      if (!novo) return;
+      novo.addEventListener("statechange", function () {
+        if (novo.state === "installed" && navigator.serviceWorker.controller)
+          novo.postMessage({ type: "PORTAL_SKIP_WAITING" });
+      });
+    });
+  }
+  function registrar() {
+    navigator.serviceWorker.register("/sw.js?v=" + VERSAO,
+      { updateViaCache: "none" })
+      .then(function (reg) {
+        ativar(reg);
+        var buscar = function () { reg.update().catch(function () {}); };
+        buscar();
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) buscar();
+        });
+        window.addEventListener("online", buscar);
+        window.addEventListener("pageshow", buscar);
+      }).catch(function () {});
+  }
+  if (document.readyState === "complete") registrar();
+  else window.addEventListener("load", registrar);
+})();
+</script>
 </body>
 </html>
