@@ -44990,5 +44990,16 @@ html body main #rankings-melhor-mes .text-charcoal-800\/60{
   [400, 1200, 2500].forEach(function (ms) { setTimeout(aplicar, ms); });
 })();
 </script>
+<style id="portal-vagas-lugar-29-12-css">
+/* VAGAS-LUGAR-29-12: pedido Adellia (foto 29/12 08:06) —
+   Vagas de emprego aparecendo logo depois do topo, antes da
+   busca, lugar errado: tirar dali, sem modificar nada.
+   A area continua inteira, no lugar dela depois de Servicos
+   e empresas (grupo-servicos order 60) e antes de Pra onde
+   ir/comer (order 70): order 61. Texto, botoes, filtros,
+   formulario e funcao iguais. Na tela propria de Emprego a
+   secao sai do main e esta regra nao vale, abre completa. */
+html body main #vagas-emprego { order: 61 !important; }
+</style>
 </body>
 </html>
