@@ -43,8 +43,13 @@ html.portal-abrindo::after{
       v = String(v || "").trim().toLowerCase();
       var m = v.match(/^#([0-9a-f]{6})$/);
       if (m) { var n = parseInt(m[1], 16);
-        return "rgb(" + (n >> 16 & 255) + ", " + (n >> 8 & 255) + ", " + (n & 255) + ")"; }
-      return v.replace(/\s+/g, " ");
+        return "rgb(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + ")"; }
+      /* CONSERTO-TESTE-30-12: mesmo valor escrito de outro jeito
+         (minmax(0,1fr) x minmax(0, 1fr), .62 x 0.62, 0 x 0px)
+         tambem vira nada, sem disparar observador/repintura */
+      return v.replace(/\s+/g, " ").replace(/,\s+/g, ",")
+        .replace(/(^|[\s(,])\.(\d)/g, "$10.$2")
+        .replace(/(^|[\s(,])0(px|em|rem|%)(?=$|[\s,)])/g, "$10");
     };
     var setPropOriginal = CSSStyleDeclaration.prototype.setProperty;
     CSSStyleDeclaration.prototype.setProperty = function (prop, valor, prioridade) {
@@ -60,6 +65,46 @@ html.portal-abrindo::after{
       try { if (this.getAttribute(nome) === String(valor)) return; } catch (e) {}
       return setAttrOriginal.call(this, nome, valor);
     };
+    /* CONSERTO-TESTE-30-12: texto/classe/estilo iguais nao
+       reescrevem (era repintura a toa na abertura) */
+    var descTexto = Object.getOwnPropertyDescriptor(Node.prototype, "textContent");
+    if (descTexto && descTexto.set && descTexto.get) {
+      Object.defineProperty(Node.prototype, "textContent", {
+        configurable: true, enumerable: descTexto.enumerable,
+        get: descTexto.get,
+        set: function (valor) {
+          try { if (descTexto.get.call(this) === String(valor == null ? "" : valor)) return; } catch (e) {}
+          return descTexto.set.call(this, valor);
+        }
+      });
+    }
+    var descClasse = Object.getOwnPropertyDescriptor(Element.prototype, "className");
+    if (descClasse && descClasse.set && descClasse.get) {
+      Object.defineProperty(Element.prototype, "className", {
+        configurable: true, enumerable: descClasse.enumerable,
+        get: descClasse.get,
+        set: function (valor) {
+          try { if (descClasse.get.call(this) === String(valor)) return; } catch (e) {}
+          return descClasse.set.call(this, valor);
+        }
+      });
+    }
+    var descCss = Object.getOwnPropertyDescriptor(CSSStyleDeclaration.prototype, "cssText");
+    if (descCss && descCss.set && descCss.get) {
+      Object.defineProperty(CSSStyleDeclaration.prototype, "cssText", {
+        configurable: true, enumerable: descCss.enumerable,
+        get: descCss.get,
+        set: function (valor) {
+          try {
+            var atual = descCss.get.call(this);
+            if (atual === String(valor) ||
+                atual.replace(/\s+/g, "") === String(valor).replace(/\s+/g, ""))
+              return;
+          } catch (e) {}
+          return descCss.set.call(this, valor);
+        }
+      });
+    }
     var descHTML = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
     if (descHTML && descHTML.set && descHTML.get) {
       Object.defineProperty(Element.prototype, "innerHTML", {
@@ -10485,6 +10530,10 @@ const state = {
     xpLevels: JSON.parse(JSON.stringify(XP_LEVELS_DEFAULT))
   }
 };
+/* CONSERTO-TESTE-30-12: pagamento (evento/taxi/socorro/
+   contribuicao) le window.state; const nao fica no window,
+   entao a conta ativa nunca chegava e pedia login logado. */
+window.state = state;
 
 /* SESSAO-REFRESH-26-12: conta e cidade lembradas em copia leve,
    separada do estado grande. Atualizar nao pede cadastro/senha
@@ -17225,7 +17274,7 @@ window.addEventListener("DOMContentLoaded", () => {
             window.portalRecarregarNovaVersao();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js?v=20", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=21", { updateViaCache: "none" })
             .then(function (reg) {
               function buscarNova() { reg.update().catch(function () {}); }
               if (reg.waiting && navigator.serviceWorker.controller)
@@ -31942,7 +31991,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     try {
       if ("serviceWorker" in navigator) {
         var registrar = function () {
-          navigator.serviceWorker.register("/sw.js?v=20", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=21", { updateViaCache: "none" })
             .then(function (reg) {
               if (reg.waiting && navigator.serviceWorker.controller)
                 reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
@@ -37707,21 +37756,12 @@ html.portal-dark #artesanato-vale .arte-vazio{background:rgba(255,255,255,.08)}
   }
 
   function gradeCategorias() {
-    var botoes = document.querySelectorAll(
-      "button[onclick^=\"portalOpenAvisoCategoria\"]");
-    if (!botoes.length) return false;
-    var grade = botoes[0].parentElement;
-    if (!grade) return false;
-    grade.id = "aviso-categorias-grade";
-    grade.className = "";
-    grade.style.cssText = "display:grid;"
-      + "grid-template-columns:1fr 1fr;gap:8px;width:100%";
-    botoes.forEach(function (b) {
-      b.style.cssText = "width:100%;height:100%;min-height:44px;"
-        + "display:flex;align-items:center;justify-content:center;"
-        + "text-align:center;box-sizing:border-box;"
-        + "padding:10px 8px;border-radius:16px";
-    });
+    /* CONSERTO-TESTE-30-12: a grade de 2 colunas daqui brigava
+       com a regra nova de 1 coluna (27/12): cada rodada os dois
+       reescreviam o estilo das 25 categorias e a abertura
+       repintava sem parar. A regra nova (CSS + script das
+       categorias embaixo) ja deixa o visual final; aqui nao
+       escreve mais nada. */
     return true;
   }
 
@@ -41073,29 +41113,49 @@ html[data-theme="dark"] body [data-portal-btn]:focus-visible{
         ['#FFFFFF', '#2F3E50', '#C19A6B'] : CORES[novo]);
     if (el.disabled || el.getAttribute('aria-disabled') === 'true')
       cor = ['#EDE6DA', '#94A3B8', '#C19A6B'];
-    /* PISCANDO-29-12: so escreve se o valor mudou; escrever
-       igual disparava observador dos outros blocos sem parar */
-    var por = function (prop, valor, esperado) {
-      if (el.style.getPropertyValue(prop) !== esperado ||
-          el.style.getPropertyPriority(prop) !== 'important')
-        el.style.setProperty(prop, valor, 'important');
-    };
+    /* PISCANDO-29-12 + CONSERTO-TESTE-30-12: so escreve se
+       mudou e escreve tudo de uma vez so (antes: 7 escritas
+       por botao a cada rodada, repintura pesada na abertura).
+       Cor/borda/raio/opacidade finais iguais. */
     var rgb = function (hex) {
       var n = parseInt(hex.slice(1), 16);
       return 'rgb(' + (n >> 16 & 255) + ', ' + (n >> 8 & 255) +
         ', ' + (n & 255) + ')';
     };
-    por('background-color', cor[0], rgb(cor[0]));
-    por('background-image', 'none', 'none');
-    por('color', cor[1], rgb(cor[1]));
-    por('border-color', cor[2], rgb(cor[2]));
-    por('box-shadow', 'none', 'none');
-    por('border-radius', '12px', '12px');
-    por('opacity',
-      (el.disabled || el.getAttribute('aria-disabled') === 'true') ?
-        '.62' : '1',
-      (el.disabled || el.getAttribute('aria-disabled') === 'true') ?
-        '0.62' : '1');
+    var apagado = el.disabled ||
+      el.getAttribute('aria-disabled') === 'true';
+    var quer = [
+      ['background-color', cor[0], rgb(cor[0])],
+      ['background-image', 'none', 'none'],
+      ['color', cor[1], rgb(cor[1])],
+      ['border-color', cor[2], rgb(cor[2])],
+      ['box-shadow', 'none', 'none'],
+      ['border-radius', '12px', '12px'],
+      ['opacity', apagado ? '.62' : '1', apagado ? '0.62' : '1']
+    ];
+    var igual = quer.every(function (q) {
+      return el.style.getPropertyValue(q[0]) === q[2] &&
+        el.style.getPropertyPriority(q[0]) === 'important';
+    });
+    if (igual) return;
+    var atual = el.style.cssText || '';
+    if (/url\(|data:/i.test(atual)) {
+      quer.forEach(function (q) {
+        if (el.style.getPropertyValue(q[0]) !== q[2] ||
+            el.style.getPropertyPriority(q[0]) !== 'important')
+          el.style.setProperty(q[0], q[1], 'important');
+      });
+      return;
+    }
+    var nomes = {};
+    quer.forEach(function (q) { nomes[q[0]] = true; });
+    var resto = atual.split(';').filter(function (parte) {
+      var nome = parte.split(':')[0].trim().toLowerCase();
+      return nome && !nomes[nome];
+    });
+    el.style.cssText = resto.concat(quer.map(function (q) {
+      return q[0] + ':' + q[1] + ' !important';
+    })).join(';');
   }
   function marcar(raiz) {
     try {
@@ -43207,7 +43267,7 @@ html body main > section{
 (function () {
   if (window.__portalAppAtualizado27) return;
   window.__portalAppAtualizado27 = true;
-  var VERSAO = "20";
+  var VERSAO = "21";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -44464,18 +44524,34 @@ html body #cidade-monumento-card .portal-enviar-foto-monumento{
       return r;
     };
   }
+  /* CONSERTO-TESTE-30-12: trava da Estrada (validade ate
+     confirmar liberacao + foto) entra na hora que o formulario
+     abre, sem esperar o relogio periodico (atraso variavel) */
+  function ligarAbrirEstrada() {
+    if (window.__portalEstradaAbrir30) return;
+    window.__portalEstradaAbrir30 = true;
+    ["portalOpenAvisoCategoria", "portalOpenDiaForm"].forEach(function (nome) {
+      var original = window[nome];
+      if (typeof original !== "function") return;
+      window[nome] = function () {
+        var r = original.apply(this, arguments);
+        try { estradaCampos(); estradaForm(); } catch (e) {}
+        return r;
+      };
+    });
+  }
   function aplicar() {
     try { semTema(); } catch (e) {}
     try { enviarFotoNaLinha(); } catch (e) {}
     try { vagasDisponiveis(); } catch (e) {}
     try { receitaVovo(); } catch (e) {}
-    try { estradaCampos(); estradaForm(); ligarEstradaSubmit(); ligarRender(); estradaReviver(); estradaAnotarCards(); } catch (e) {}
+    try { estradaCampos(); estradaForm(); ligarEstradaSubmit(); ligarRender(); ligarAbrirEstrada(); estradaReviver(); estradaAnotarCards(); } catch (e) {}
   }
   aplicar();
   document.addEventListener("DOMContentLoaded", aplicar);
   window.addEventListener("load", aplicar);
   var selCat = $("dd-aviso-categoria");
-  if (selCat) selCat.addEventListener("change", function () { setTimeout(estradaForm, 60); });
+  if (selCat) selCat.addEventListener("change", function () { estradaForm(); });
   [400, 1200, 2500].forEach(function (ms) { setTimeout(aplicar, ms); });
   setInterval(aplicar, 3000);
 })();
@@ -45229,7 +45305,7 @@ html body #portal-tela-propria form label { margin-bottom: 4px !important; }
 (function () {
   if (window.__portalAtualizacao29) return;
   window.__portalAtualizacao29 = true;
-  var VERSAO = "20";
+  var VERSAO = "21";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
