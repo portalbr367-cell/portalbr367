@@ -1,9 +1,9 @@
-/* Portal BR-367 - app atualizado so na versao nova (v21).
+/* Portal BR-367 - app atualizado so na versao nova (v22).
    Ao ativar apaga cache de pagina velha, assume as abas e
    avisa pra recarregar UMA vez. Conta, cidade e login
    salvos no aparelho (localStorage) nao sao tocados.
    Login, dados e pagamento: sempre rede, nunca cache. */
-const CACHE = "portal-br367-v21";
+const CACHE = "portal-br367-v22";
 const CORE = ["/", "/logo-portal.webp", "/logo-portal.jpg",
   "/og-image.jpg", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png",
   "/icon-maskable-512.png", "/badge-96.png", "/favicon-32.png", "/manifest.webmanifest", "/bolo-fuba.jpg",
@@ -72,7 +72,7 @@ function neverCache(url) {
 
 async function avisarNovaVersao() {
   const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-  clients.forEach((c) => c.postMessage({ type: "PORTAL_NOVA_VERSAO", versao: 21 }));
+  clients.forEach((c) => c.postMessage({ type: "PORTAL_NOVA_VERSAO", versao: 22 }));
 }
 
 self.addEventListener("fetch", (event) => {
@@ -86,7 +86,7 @@ self.addEventListener("fetch", (event) => {
        com fura-cache; a copia salva so entra se a rede falhar. */
     const sep = url.search ? "&" : "?";
     const fresco = url.origin + url.pathname + url.search +
-      sep + "portal-v21=" + Date.now();
+      sep + "portal-v22=" + Date.now();
     const network = fetch(fresco, { cache: "no-store", credentials: "same-origin" })
       .then(async (res) => {
         if (res && res.ok &&
@@ -96,8 +96,13 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       });
+    /* VAGAS-ABERTURA-30-12: com internet, espera a pagina nova
+       (ate 12s) em vez de abrir a copia velha depois de 4s;
+       sem internet, a copia salva abre na hora. */
+    const esperaMs = (self.navigator && self.navigator.onLine === false)
+      ? 0 : 12000;
     const esperaLimite = new Promise((resolve) =>
-      setTimeout(() => resolve(null), 4000));
+      setTimeout(() => resolve(null), esperaMs));
     let serviuCopia = false;
     event.respondWith(Promise.race([network, esperaLimite])
       .then((res) => { if (!res) serviuCopia = true; return res || caches.match("/")
