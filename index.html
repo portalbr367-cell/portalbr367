@@ -11616,14 +11616,42 @@ const SUPABASE_KEY = "sb_publishable_deTuYFoZmpxjTC5_OWSslw_OXSCtdMq";
     d.id = id; d._type = r.kind; d.status = r.status;
     return { id: id, data: d, created_at: r.created_at };
   }
+  /* V35-RAPIDO: leitura nunca trava a abertura. Rede lenta/caiu:
+     volta a copia publica salva no aparelho (so aprovado publico,
+     privado nunca entra no cache). */
+  function comLimite(p, ms) {
+    return Promise.race([p, new Promise(function (res) {
+      setTimeout(function () { res(null); }, ms);
+    })]);
+  }
+  function cacheLer(chave) {
+    try { return JSON.parse(localStorage.getItem(chave) || "[]"); }
+    catch (e) { return []; }
+  }
+  function cacheGravar(chave, rows) {
+    try {
+      var txt = JSON.stringify(rows);
+      if (txt.length < 900000) localStorage.setItem(chave, txt);
+    } catch (e) {}
+  }
   async function lerAds() {
-    var rows = [];
-    var r = await req("/rest/v1/portal_items?select=legacy_id,kind,city,status,public_data,created_at&order=created_at.desc&limit=1000");
-    if (r.ok) rows = rows.concat((await r.json()).map(formaItem));
-    if (token()) {
-      var p = await req("/rest/v1/private_records?select=id,kind,status,private_data,created_at&order=created_at.desc&limit=1000");
-      if (p.ok) rows = rows.concat((await p.json()).map(formaPrivado));
+    var pubP = comLimite(req("/rest/v1/portal_items?select=legacy_id,kind,city,status,public_data,created_at&order=created_at.desc&limit=400")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; }), 2500);
+    var privP = token()
+      ? comLimite(req("/rest/v1/private_records?select=id,kind,status,private_data,created_at&order=created_at.desc&limit=400")
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; }), 2500)
+      : Promise.resolve(null);
+    var par = await Promise.all([pubP, privP]);
+    var rows;
+    if (par[0]) {
+      rows = par[0].map(formaItem);
+      cacheGravar("PORTAL_V35_CACHE_ADS", rows);
+    } else {
+      rows = cacheLer("PORTAL_V35_CACHE_ADS");
     }
+    if (par[1]) rows = rows.concat(par[1].map(formaPrivado));
     return resposta(rows);
   }
   async function escreverAds(body) {
@@ -11640,9 +11668,11 @@ const SUPABASE_KEY = "sb_publishable_deTuYFoZmpxjTC5_OWSslw_OXSCtdMq";
     return semConteudo();
   }
   async function lerStories() {
-    var r = await req("/rest/v1/portal_items?kind=eq.portal_story&select=legacy_id,public_data,created_at&order=created_at.desc&limit=500");
-    if (!r.ok) return resposta([]);
-    var rows = (await r.json()).map(function (x) {
+    var dados = await comLimite(req("/rest/v1/portal_items?kind=eq.portal_story&select=legacy_id,public_data,created_at&order=created_at.desc&limit=200")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; }), 2500);
+    if (!dados) return resposta(cacheLer("PORTAL_V35_CACHE_STORIES"));
+    var rows = dados.map(function (x) {
       var d = x.public_data || {};
       return {
         id: x.legacy_id || d.id, author_name: d.authorName || "",
@@ -11651,6 +11681,7 @@ const SUPABASE_KEY = "sb_publishable_deTuYFoZmpxjTC5_OWSslw_OXSCtdMq";
         views: d.views || 0, likes: [], created_at: x.created_at
       };
     });
+    cacheGravar("PORTAL_V35_CACHE_STORIES", rows);
     return resposta(rows);
   }
   async function escreverStory(body) {
@@ -17542,7 +17573,7 @@ window.addEventListener("DOMContentLoaded", () => {
             window.portalRecarregarNovaVersao();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js?v=34", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=35", { updateViaCache: "none" })
             .then(function (reg) {
               function buscarNova() { reg.update().catch(function () {}); }
               if (reg.waiting && navigator.serviceWorker.controller)
@@ -32259,7 +32290,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     try {
       if ("serviceWorker" in navigator) {
         var registrar = function () {
-          navigator.serviceWorker.register("/sw.js?v=34", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=35", { updateViaCache: "none" })
             .then(function (reg) {
               if (reg.waiting && navigator.serviceWorker.controller)
                 reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
@@ -43535,7 +43566,7 @@ html body main > section{
 (function () {
   if (window.__portalAppAtualizado27) return;
   window.__portalAppAtualizado27 = true;
-  var VERSAO = "33";
+  var VERSAO = "35";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -45573,7 +45604,7 @@ html body #portal-tela-propria form label { margin-bottom: 4px !important; }
 (function () {
   if (window.__portalAtualizacao29) return;
   window.__portalAtualizacao29 = true;
-  var VERSAO = "33";
+  var VERSAO = "35";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
