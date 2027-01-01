@@ -17373,7 +17373,7 @@ window.addEventListener("DOMContentLoaded", () => {
             window.portalRecarregarNovaVersao();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js?v=26", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=27", { updateViaCache: "none" })
             .then(function (reg) {
               function buscarNova() { reg.update().catch(function () {}); }
               if (reg.waiting && navigator.serviceWorker.controller)
@@ -32090,7 +32090,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     try {
       if ("serviceWorker" in navigator) {
         var registrar = function () {
-          navigator.serviceWorker.register("/sw.js?v=26", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=27", { updateViaCache: "none" })
             .then(function (reg) {
               if (reg.waiting && navigator.serviceWorker.controller)
                 reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
@@ -43366,7 +43366,7 @@ html body main > section{
 (function () {
   if (window.__portalAppAtualizado27) return;
   window.__portalAppAtualizado27 = true;
-  var VERSAO = "26";
+  var VERSAO = "27";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -45404,7 +45404,7 @@ html body #portal-tela-propria form label { margin-bottom: 4px !important; }
 (function () {
   if (window.__portalAtualizacao29) return;
   window.__portalAtualizacao29 = true;
-  var VERSAO = "26";
+  var VERSAO = "27";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -46257,6 +46257,175 @@ html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-ca
           attributes: true, attributeFilter: ['style'] });
   } catch (e) {}
   window.__portalStoryAdicionarV26 = arrumar;
+})();
+</script>
+<style id="portal-story-adicionar-v27-01-01-css">
+/* Portal: Adicionar sem corte diagonal no canto — 01/01/2027 (v27).
+   Pos-v26 (fa6fa18): nome inteiro e topo em curva, mas o canto
+   superior esquerdo do circulo cortado na diagonal e o anel
+   interrompido no desktop.
+   Investigacao: nao ha selo/badge/pseudo novo no botao; o que
+   sobrou foi o recorte do anel antigo em degrade conico
+   (background-clip:padding-box,border-box + background-origin:
+   border-box, das regras "anel story" de 26/12, duplicadas no
+   fim) — o v26 trocou fundo/borda/anel, mas nao desfez esse
+   clip/origin, e ele continuava valendo no circulo.
+   Correcao so no botao/circulo: desfazer clip/origin/mascara/
+   pseudo e qualquer camada por cima, borda e canto iguais nos
+   quatro lados, sem transicao animando a troca. Forte igual ao
+   v26: circulo 52 terracota, borda 3px escura, anel dourado
+   por dentro, + branco 24px, nome inteiro, mesmo lugar/funcao. */
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child,
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > div:first-child{
+  clip-path:none !important;
+  mask:none !important;
+  -webkit-mask:none !important;
+  mask-image:none !important;
+  -webkit-mask-image:none !important;
+  background-clip:border-box !important;
+  background-origin:border-box !important;
+  border-image:none !important;
+  transition:none !important;
+  animation:none !important;
+  transform:none !important;
+  filter:none !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child::before,
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child::after,
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > div:first-child::before,
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > div:first-child::after{
+  content:none !important;
+  display:none !important;
+  background:none !important;
+  background-color:transparent !important;
+  background-image:none !important;
+  border:0 solid transparent !important;
+  box-shadow:none !important;
+  clip-path:none !important;
+  mask:none !important;
+  -webkit-mask:none !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > div:first-child{
+  background-color:#B85C42 !important;
+  background-image:none !important;
+  border-top:3px solid #7C2D1E !important;
+  border-right:3px solid #7C2D1E !important;
+  border-bottom:3px solid #7C2D1E !important;
+  border-left:3px solid #7C2D1E !important;
+  border-top-left-radius:50% !important;
+  border-top-right-radius:50% !important;
+  border-bottom-right-radius:50% !important;
+  border-bottom-left-radius:50% !important;
+  box-shadow:inset 0 0 0 2px #C5A45B !important;
+  outline:none !important;
+  overflow:visible !important;
+  position:static !important;
+}
+</style>
+<script id="portal-story-adicionar-v27-01-01-js">
+/* Trava v27: desfaz o recorte antigo direto no elemento e
+   tira qualquer camada/selo que apareca por cima do circulo
+   (filho extra do botao/circulo que nao seja o circulo, o +
+   ou o nome). So escreve quando o valor muda. So o primeiro
+   botao dos Stories; forte, lugar e funcao iguais ao v26. */
+(function () {
+  function por(el, prop, val) {
+    try {
+      if (!el) return;
+      var atual = String(el.style.getPropertyValue(prop) || '')
+        .toLowerCase().replace(/\s+/g, ' ').trim();
+      var alvo = String(val).toLowerCase().replace(/\s+/g, ' ').trim();
+      if (prop === 'box-shadow' && atual.indexOf('inset') >= 0 &&
+          atual.indexOf('2px') >= 0 &&
+          (atual.indexOf('#c5a45b') >= 0 ||
+           atual.indexOf('rgb(197, 164, 91)') >= 0)) return;
+      if (atual !== alvo)
+        el.style.setProperty(prop, val, 'important');
+    } catch (e) {}
+  }
+  function limparCamadas(btn, circ) {
+    try {
+      /* circulo so guarda o + (i ou svg do icone) */
+      if (circ) Array.prototype.slice.call(circ.children).forEach(function (filho) {
+        var tag = (filho.tagName || '').toLowerCase();
+        if (tag !== 'i' && tag !== 'svg') filho.remove();
+      });
+      /* botao so guarda o circulo e o nome (primeiro span) */
+      if (btn) {
+        var nome = btn.querySelector(':scope > span');
+        Array.prototype.slice.call(btn.children).forEach(function (filho) {
+          if (filho !== circ && filho !== nome) filho.remove();
+        });
+      }
+    } catch (e) {}
+  }
+  function arrumar() {
+    try {
+      var car = document.getElementById('stories-carousel');
+      if (!car) return;
+      var btn = car.querySelector(':scope > button:first-child');
+      if (!btn) return;
+      var circ = btn.querySelector(':scope > div:first-child');
+      limparCamadas(btn, circ);
+      [btn, circ].forEach(function (el) {
+        por(el, 'clip-path', 'none');
+        por(el, 'mask', 'none');
+        por(el, '-webkit-mask', 'none');
+        por(el, 'mask-image', 'none');
+        por(el, '-webkit-mask-image', 'none');
+        por(el, 'background-clip', 'border-box');
+        por(el, 'background-origin', 'border-box');
+        por(el, 'border-image', 'none');
+        por(el, 'transition', 'none');
+        por(el, 'animation', 'none');
+        por(el, 'transform', 'none');
+        por(el, 'filter', 'none');
+      });
+      por(circ, 'background-color', '#B85C42');
+      por(circ, 'background-image', 'none');
+      /* lado a lado: cor transparente escrita num lado so
+         nao some com a forma curta (border-top) */
+      ['top','right','bottom','left'].forEach(function (lado) {
+        por(circ, 'border-' + lado + '-width', '3px');
+        por(circ, 'border-' + lado + '-style', 'solid');
+        por(circ, 'border-' + lado + '-color', '#7C2D1E');
+      });
+      por(circ, 'border-top-left-radius', '50%');
+      por(circ, 'border-top-right-radius', '50%');
+      por(circ, 'border-bottom-right-radius', '50%');
+      por(circ, 'border-bottom-left-radius', '50%');
+      por(circ, 'box-shadow', 'inset 0 0 0 2px #C5A45B');
+      por(circ, 'outline', 'none');
+      por(circ, 'overflow', 'visible');
+      por(circ, 'position', 'static');
+    } catch (e) {}
+  }
+  function prenderRemontagem() {
+    try {
+      if (window.__portalStoryV27Remontagem) return;
+      if (typeof window.renderStoriesBar !== 'function') return;
+      var original = window.renderStoriesBar;
+      window.renderStoriesBar = function () {
+        var r = original.apply(this, arguments);
+        arrumar();
+        return r;
+      };
+      window.__portalStoryV27Remontagem = true;
+    } catch (e) {}
+  }
+  prenderRemontagem();
+  arrumar();
+  document.addEventListener('DOMContentLoaded', function(){ prenderRemontagem(); arrumar(); });
+  window.addEventListener('load', arrumar);
+  [300, 900, 1800, 3500, 5000, 7000, 10000].forEach(function (ms) { setTimeout(arrumar, ms); });
+  try {
+    var car2 = document.getElementById('stories-carousel');
+    if (car2 && window.MutationObserver)
+      new MutationObserver(function () { arrumar(); })
+        .observe(car2, { childList: true, subtree: true,
+          attributes: true, attributeFilter: ['style'] });
+  } catch (e) {}
+  window.__portalStoryAdicionarV27 = arrumar;
 })();
 </script>
 </body>
