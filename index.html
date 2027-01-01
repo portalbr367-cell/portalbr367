@@ -17373,7 +17373,7 @@ window.addEventListener("DOMContentLoaded", () => {
             window.portalRecarregarNovaVersao();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js?v=31", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=32", { updateViaCache: "none" })
             .then(function (reg) {
               function buscarNova() { reg.update().catch(function () {}); }
               if (reg.waiting && navigator.serviceWorker.controller)
@@ -32090,7 +32090,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     try {
       if ("serviceWorker" in navigator) {
         var registrar = function () {
-          navigator.serviceWorker.register("/sw.js?v=31", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=32", { updateViaCache: "none" })
             .then(function (reg) {
               if (reg.waiting && navigator.serviceWorker.controller)
                 reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
@@ -43366,7 +43366,7 @@ html body main > section{
 (function () {
   if (window.__portalAppAtualizado27) return;
   window.__portalAppAtualizado27 = true;
-  var VERSAO = "31";
+  var VERSAO = "32";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -45404,7 +45404,7 @@ html body #portal-tela-propria form label { margin-bottom: 4px !important; }
 (function () {
   if (window.__portalAtualizacao29) return;
   window.__portalAtualizacao29 = true;
-  var VERSAO = "31";
+  var VERSAO = "32";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -46756,18 +46756,18 @@ html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-ca
    nome, cores e funcao iguais. Nada mais muda. */
 html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child{
   position:relative !important;
-  z-index:9999 !important;
-  isolation:isolate !important;
+  z-index:1 !important;
+  isolation:auto !important;
 }
 html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > div:first-child{
   position:relative !important;
-  z-index:10000 !important;
-  isolation:isolate !important;
+  z-index:1 !important;
+  isolation:auto !important;
 }
 html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > div:first-child > svg[data-portal-adicionar-svg="30"]{
   position:relative !important;
-  z-index:10001 !important;
-  isolation:isolate !important;
+  z-index:1 !important;
+  isolation:auto !important;
 }
 </style>
 <script id="portal-story-adicionar-v31-01-01-js">
@@ -46794,7 +46794,7 @@ html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-ca
   function pilha(el, z) {
     por(el, 'position', 'relative');
     por(el, 'z-index', z);
-    por(el, 'isolation', 'isolate');
+    por(el, 'isolation', 'auto');
   }
   function arrumar() {
     try {
@@ -46804,10 +46804,10 @@ html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-ca
       if (!btn) return;
       var circ = btn.querySelector(':scope > div:first-child');
       if (!circ) return;
-      pilha(btn, '9999');
-      pilha(circ, '10000');
+      pilha(btn, '1');
+      pilha(circ, '1');
       var svg = circ.querySelector(':scope > svg[data-portal-adicionar-svg="30"]');
-      if (svg) pilha(svg, '10001');
+      if (svg) pilha(svg, '1');
     } catch (e) {}
   }
   function prenderRemontagem() {
@@ -46836,6 +46836,101 @@ html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-ca
           attributes: true, attributeFilter: ['style', 'class'] });
   } catch (e) {}
   window.__portalStoryAdicionarV31 = arrumar;
+})();
+</script>
+<style id="portal-story-adicionar-v32-01-01-css">
+/* Portal: Adicionar dentro do cartao Stories — 01/01/2027 (v32).
+   Foto celular v31: circulo inteiro forte, mas botao subiu
+   escapando do cartao e sobrepondo texto acima. So botao/fileira:
+   fluxo normal dentro do cartao, sem deslocamento pra cima,
+   sem transform, margem zero, pilha baixa (nao cobre secao
+   acima). Circulo SVG inteiro, nome e funcao iguais. */
+html body main #stories-bar#stories-bar#stories-bar{
+  position:relative !important;top:auto !important;left:auto !important;
+  transform:none !important;translate:none !important;
+  margin-top:0 !important;clear:both !important;
+  height:auto !important;max-height:none !important;overflow:visible !important;
+}
+html body main #stories-bar#stories-bar#stories-bar > div:first-child{
+  position:relative !important;top:auto !important;left:auto !important;
+  transform:none !important;translate:none !important;
+  margin-top:0 !important;display:block !important;
+  height:auto !important;max-height:none !important;overflow:visible !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel{
+  position:relative !important;top:auto !important;left:auto !important;
+  transform:none !important;translate:none !important;
+  margin:0 !important;clear:both !important;
+  display:flex !important;align-items:flex-start !important;
+  height:auto !important;min-height:132px !important;max-height:none !important;
+  padding:16px !important;box-sizing:border-box !important;
+  overflow-x:auto !important;overflow-y:hidden !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child{
+  position:relative !important;top:auto !important;left:auto !important;
+  right:auto !important;bottom:auto !important;
+  transform:none !important;translate:none !important;
+  margin:0 !important;align-self:flex-start !important;
+  z-index:1 !important;isolation:auto !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > div:first-child{
+  position:relative !important;top:auto !important;left:auto !important;
+  transform:none !important;translate:none !important;
+  margin:0 auto !important;z-index:1 !important;isolation:auto !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > div:first-child > svg[data-portal-adicionar-svg="30"]{
+  position:relative !important;top:auto !important;left:auto !important;
+  transform:none !important;translate:none !important;
+  margin:0 !important;z-index:1 !important;isolation:auto !important;
+  display:block !important;
+}
+</style>
+<script id="portal-story-adicionar-v32-01-01-js">
+/* Trava v32: mantem Adicionar dentro do cartao (fluxo normal,
+   top/left auto, sem transform/translate, margem zero, pilha
+   baixa). Reaplica na remontagem, abertura e observador; so
+   escreve quando muda. Pilha alta v31 alinhada no patch. */
+(function () {
+  function igual(a,b){return String(a||'').toLowerCase().replace(/\s+/g,' ').trim()===String(b).toLowerCase().replace(/\s+/g,' ').trim();}
+  function por(el,p,v){try{if(el&&!igual(el.style.getPropertyValue(p),v))el.style.setProperty(p,v,'important');}catch(e){}}
+  function dentro(el,margin){por(el,'position','relative');por(el,'top','auto');por(el,'left','auto');por(el,'right','auto');por(el,'bottom','auto');por(el,'transform','none');por(el,'translate','none');por(el,'margin',margin);por(el,'z-index','1');por(el,'isolation','auto');}
+  function arrumar(){
+    try{
+      var sec=document.getElementById('stories-bar'); if(!sec)return;
+      dentro(sec,'0'); por(sec,'margin-top','0'); por(sec,'clear','both');
+      por(sec,'height','auto'); por(sec,'max-height','none'); por(sec,'overflow','visible');
+      var cartao=sec.querySelector(':scope > div:first-child');
+      if(cartao){dentro(cartao,'0');por(cartao,'margin-top','0');por(cartao,'display','block');por(cartao,'height','auto');por(cartao,'max-height','none');por(cartao,'overflow','visible');}
+      var car=document.getElementById('stories-carousel'); if(!car)return;
+      dentro(car,'0'); por(car,'clear','both'); por(car,'display','flex');
+      por(car,'align-items','flex-start'); por(car,'min-height','132px');
+      por(car,'padding','16px'); por(car,'overflow-x','auto'); por(car,'overflow-y','hidden');
+      var btn=car.querySelector(':scope > button:first-child'); if(!btn)return;
+      dentro(btn,'0'); por(btn,'align-self','flex-start');
+      var circ=btn.querySelector(':scope > div:first-child'); if(!circ)return;
+      dentro(circ,'0 auto');
+      var svg=circ.querySelector(':scope > svg[data-portal-adicionar-svg="30"]');
+      if(svg){dentro(svg,'0');por(svg,'display','block');}
+    }catch(e){}
+  }
+  function prender(){
+    try{
+      if(window.__portalStoryV32Remontagem)return;
+      if(typeof window.renderStoriesBar!=='function')return;
+      var original=window.renderStoriesBar;
+      window.renderStoriesBar=function(){var r=original.apply(this,arguments);arrumar();return r;};
+      window.__portalStoryV32Remontagem=true;
+    }catch(e){}
+  }
+  prender(); arrumar();
+  document.addEventListener('DOMContentLoaded',function(){prender();arrumar();});
+  window.addEventListener('load',arrumar);
+  [300,900,1800,3500,5000,7000,10000].forEach(function(ms){setTimeout(arrumar,ms);});
+  try{
+    var car2=document.getElementById('stories-carousel');
+    if(car2&&window.MutationObserver)new MutationObserver(function(){arrumar();}).observe(car2,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});
+  }catch(e){}
+  window.__portalStoryAdicionarV32=arrumar;
 })();
 </script>
 </body>
