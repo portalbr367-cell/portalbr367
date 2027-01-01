@@ -1,9 +1,9 @@
-/* Portal BR-367 - app atualizado so na versao nova (v32).
+/* Portal BR-367 - app atualizado so na versao nova (v33).
    Ao ativar apaga cache de pagina velha, assume as abas e
    avisa pra recarregar UMA vez. Conta, cidade e login
    salvos no aparelho (localStorage) nao sao tocados.
    Login, dados e pagamento: sempre rede, nunca cache. */
-const CACHE = "portal-br367-v32";
+const CACHE = "portal-br367-v33";
 const CORE = ["/", "/logo-portal.webp", "/logo-portal.jpg",
   "/og-image.jpg", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png",
   "/icon-maskable-512.png", "/badge-96.png", "/favicon-32.png", "/manifest.webmanifest", "/bolo-fuba.jpg",
@@ -72,7 +72,7 @@ function neverCache(url) {
 
 async function avisarNovaVersao() {
   const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-  clients.forEach((c) => c.postMessage({ type: "PORTAL_NOVA_VERSAO", versao: 32 }));
+  clients.forEach((c) => c.postMessage({ type: "PORTAL_NOVA_VERSAO", versao: 33 }));
 }
 
 self.addEventListener("fetch", (event) => {
@@ -86,7 +86,7 @@ self.addEventListener("fetch", (event) => {
        com fura-cache; a copia salva so entra se a rede falhar. */
     const sep = url.search ? "&" : "?";
     const fresco = url.origin + url.pathname + url.search +
-      sep + "portal-v32=" + Date.now();
+      sep + "portal-v33=" + Date.now();
     const network = fetch(fresco, { cache: "no-store", credentials: "same-origin" })
       .then(async (res) => {
         if (res && res.ok &&
