@@ -17373,7 +17373,7 @@ window.addEventListener("DOMContentLoaded", () => {
             window.portalRecarregarNovaVersao();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js?v=22", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=23", { updateViaCache: "none" })
             .then(function (reg) {
               function buscarNova() { reg.update().catch(function () {}); }
               if (reg.waiting && navigator.serviceWorker.controller)
@@ -32090,7 +32090,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     try {
       if ("serviceWorker" in navigator) {
         var registrar = function () {
-          navigator.serviceWorker.register("/sw.js?v=22", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=23", { updateViaCache: "none" })
             .then(function (reg) {
               if (reg.waiting && navigator.serviceWorker.controller)
                 reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
@@ -43366,7 +43366,7 @@ html body main > section{
 (function () {
   if (window.__portalAppAtualizado27) return;
   window.__portalAppAtualizado27 = true;
-  var VERSAO = "22";
+  var VERSAO = "23";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -45404,7 +45404,7 @@ html body #portal-tela-propria form label { margin-bottom: 4px !important; }
 (function () {
   if (window.__portalAtualizacao29) return;
   window.__portalAtualizacao29 = true;
-  var VERSAO = "22";
+  var VERSAO = "23";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -45534,6 +45534,110 @@ html body main #alugar-imovel .portal-rent-filtro-quadro>select{
         .observe(alvo, { childList: true, subtree: true });
   } catch (e) {}
   window.__portalCasasFiltrosEmbrulhar = embrulhar;
+})();
+</script>
+<style id="portal-story-adicionar-forte-01-01-css">
+/* Portal: botao Adicionar do story forte — 01/01/2027.
+   Foto dela: circulo clarinho, + fraco, parecia apagado.
+   So esse botao: circulo terracota cheio, anel completo,
+   + branco grande, nome bem escuro, inteiro sem corte.
+   Lugar, funcao e resto do Portal ficam como estavam. */
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child{
+  flex:0 0 72px !important;
+  width:72px !important;min-width:72px !important;max-width:72px !important;
+  opacity:1 !important;filter:none !important;
+  overflow:visible !important;
+  background:transparent !important;
+  color:#1F2D3D !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > div:first-child{
+  width:52px !important;height:52px !important;
+  min-width:52px !important;min-height:52px !important;
+  border-radius:999px !important;
+  background:#B85C42 !important;
+  background-color:#B85C42 !important;
+  background-image:none !important;
+  border:3px solid #7C2D1E !important;
+  outline:2px solid #C5A45B !important;
+  outline-width:2px !important;outline-style:solid !important;outline-color:#C5A45B !important;
+  outline-offset:2px !important;
+  box-shadow:0 0 0 2px #C5A45B !important;
+  box-sizing:border-box !important;
+  opacity:1 !important;filter:none !important;
+  overflow:visible !important;
+  display:flex !important;align-items:center !important;justify-content:center !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > div:first-child i{
+  color:#FFFFFF !important;
+  opacity:1 !important;filter:none !important;
+  font-size:24px !important;font-weight:900 !important;line-height:1 !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > span{
+  width:72px !important;max-width:72px !important;
+  color:#1F2D3D !important;
+  opacity:1 !important;filter:none !important;
+  font-size:13px !important;font-weight:900 !important;line-height:1.2 !important;
+  white-space:nowrap !important;
+  overflow:visible !important;text-overflow:clip !important;
+  padding:0 2px 3px !important;box-sizing:border-box !important;
+}
+</style>
+<script id="portal-story-adicionar-forte-01-01-js">
+/* Trava do Adicionar forte: a trava antiga poe borda/anel
+   direto no elemento; esta poe os valores fortes por cima
+   quando a fileira remonta. So o primeiro botao. */
+(function () {
+  function por(el, prop, val) {
+    try {
+      if (el && el.style.getPropertyValue(prop) !== val)
+        el.style.setProperty(prop, val, 'important');
+    } catch (e) {}
+  }
+  function arrumar() {
+    try {
+      var car = document.getElementById('stories-carousel');
+      if (!car) return;
+      var btn = car.querySelector(':scope > button:first-child');
+      if (!btn) return;
+      por(btn, 'flex', '0 0 72px'); por(btn, 'width', '72px');
+      por(btn, 'min-width', '72px'); por(btn, 'max-width', '72px');
+      por(btn, 'opacity', '1'); por(btn, 'overflow', 'visible');
+      var circ = btn.querySelector(':scope > div:first-child');
+      por(circ, 'width', '52px'); por(circ, 'height', '52px');
+      por(circ, 'min-width', '52px'); por(circ, 'min-height', '52px');
+      por(circ, 'border-radius', '999px');
+      por(circ, 'background', '#B85C42');
+      por(circ, 'background-color', '#B85C42');
+      por(circ, 'background-image', 'none');
+      por(circ, 'border', '3px solid #7C2D1E');
+      por(circ, 'outline', '2px solid #C5A45B');
+      por(circ, 'outline-width', '2px'); por(circ, 'outline-style', 'solid');
+      por(circ, 'outline-color', '#C5A45B');
+      por(circ, 'outline-offset', '2px');
+      por(circ, 'box-shadow', '0 0 0 2px #C5A45B');
+      por(circ, 'opacity', '1'); por(circ, 'overflow', 'visible');
+      var icone = btn.querySelector(':scope > div:first-child i');
+      por(icone, 'color', '#FFFFFF'); por(icone, 'opacity', '1');
+      por(icone, 'font-size', '24px'); por(icone, 'font-weight', '900');
+      var nome = btn.querySelector(':scope > span');
+      por(nome, 'width', '72px'); por(nome, 'max-width', '72px');
+      por(nome, 'color', '#1F2D3D'); por(nome, 'opacity', '1');
+      por(nome, 'font-size', '13px'); por(nome, 'font-weight', '900');
+      por(nome, 'white-space', 'nowrap');
+      por(nome, 'overflow', 'visible'); por(nome, 'text-overflow', 'clip');
+    } catch (e) {}
+  }
+  arrumar();
+  document.addEventListener('DOMContentLoaded', arrumar);
+  window.addEventListener('load', arrumar);
+  [300, 900, 1800, 3500, 5000].forEach(function (ms) { setTimeout(arrumar, ms); });
+  try {
+    var car2 = document.getElementById('stories-carousel');
+    if (car2 && window.MutationObserver)
+      new MutationObserver(function () { arrumar(); })
+        .observe(car2, { childList: true });
+  } catch (e) {}
+  window.__portalStoryAdicionarForte = arrumar;
 })();
 </script>
 </body>
