@@ -17373,7 +17373,7 @@ window.addEventListener("DOMContentLoaded", () => {
             window.portalRecarregarNovaVersao();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js?v=27", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=28", { updateViaCache: "none" })
             .then(function (reg) {
               function buscarNova() { reg.update().catch(function () {}); }
               if (reg.waiting && navigator.serviceWorker.controller)
@@ -32090,7 +32090,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     try {
       if ("serviceWorker" in navigator) {
         var registrar = function () {
-          navigator.serviceWorker.register("/sw.js?v=27", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=28", { updateViaCache: "none" })
             .then(function (reg) {
               if (reg.waiting && navigator.serviceWorker.controller)
                 reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
@@ -43366,7 +43366,7 @@ html body main > section{
 (function () {
   if (window.__portalAppAtualizado27) return;
   window.__portalAppAtualizado27 = true;
-  var VERSAO = "27";
+  var VERSAO = "28";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -45404,7 +45404,7 @@ html body #portal-tela-propria form label { margin-bottom: 4px !important; }
 (function () {
   if (window.__portalAtualizacao29) return;
   window.__portalAtualizacao29 = true;
-  var VERSAO = "27";
+  var VERSAO = "28";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -46426,6 +46426,79 @@ html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-ca
           attributes: true, attributeFilter: ['style'] });
   } catch (e) {}
   window.__portalStoryAdicionarV27 = arrumar;
+})();
+</script>
+<style id="portal-story-adicionar-v28-01-01-css">
+/* Portal: Adicionar sem tracejado no circulo — 01/01/2027 (v28).
+   Causa achada na renderizacao: o circulo do Adicionar nasce
+   com a classe border-dashed (borda tracejada) no addCard dos
+   Stories. O trecho tracejado some no canto superior esquerdo
+   e parece corte diagonal, com o anel interrompido.
+   Correcao so nesse botao/circulo: estilo de borda solido
+   explicito nos quatro lados, por cima de qualquer tracejado.
+   Forte igual ao v27: circulo 52 terracota, borda 3px escura,
+   anel dourado por dentro, + branco 24px, nome inteiro,
+   mesmo lugar/funcao. Nada mais muda. */
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > div:first-child{
+  border-style:solid !important;
+  border-top-style:solid !important;
+  border-right-style:solid !important;
+  border-bottom-style:solid !important;
+  border-left-style:solid !important;
+}
+</style>
+<script id="portal-story-adicionar-v28-01-01-js">
+/* Trava v28: tira a classe border-dashed do circulo do
+   Adicionar (so dele) e prende border-style solid nos quatro
+   lados direto no elemento, reaplicando na remontagem e se
+   algo escrever tracejado por cima. So escreve quando muda.
+   Forte, lugar e funcao iguais ao v27. */
+(function () {
+  function arrumar() {
+    try {
+      var car = document.getElementById('stories-carousel');
+      if (!car) return;
+      var btn = car.querySelector(':scope > button:first-child');
+      if (!btn) return;
+      var circ = btn.querySelector(':scope > div:first-child');
+      if (!circ) return;
+      if (circ.classList && circ.classList.contains('border-dashed'))
+        circ.classList.remove('border-dashed');
+      ['border-style','border-top-style','border-right-style',
+       'border-bottom-style','border-left-style'].forEach(function (prop) {
+        var atual = String(circ.style.getPropertyValue(prop) || '')
+          .toLowerCase().trim();
+        if (atual !== 'solid')
+          circ.style.setProperty(prop, 'solid', 'important');
+      });
+    } catch (e) {}
+  }
+  function prenderRemontagem() {
+    try {
+      if (window.__portalStoryV28Remontagem) return;
+      if (typeof window.renderStoriesBar !== 'function') return;
+      var original = window.renderStoriesBar;
+      window.renderStoriesBar = function () {
+        var r = original.apply(this, arguments);
+        arrumar();
+        return r;
+      };
+      window.__portalStoryV28Remontagem = true;
+    } catch (e) {}
+  }
+  prenderRemontagem();
+  arrumar();
+  document.addEventListener('DOMContentLoaded', function(){ prenderRemontagem(); arrumar(); });
+  window.addEventListener('load', arrumar);
+  [300, 900, 1800, 3500, 5000, 7000, 10000].forEach(function (ms) { setTimeout(arrumar, ms); });
+  try {
+    var car2 = document.getElementById('stories-carousel');
+    if (car2 && window.MutationObserver)
+      new MutationObserver(function () { arrumar(); })
+        .observe(car2, { childList: true, subtree: true,
+          attributes: true, attributeFilter: ['style', 'class'] });
+  } catch (e) {}
+  window.__portalStoryAdicionarV28 = arrumar;
 })();
 </script>
 </body>
