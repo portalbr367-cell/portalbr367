@@ -17373,7 +17373,7 @@ window.addEventListener("DOMContentLoaded", () => {
             window.portalRecarregarNovaVersao();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js?v=30", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=31", { updateViaCache: "none" })
             .then(function (reg) {
               function buscarNova() { reg.update().catch(function () {}); }
               if (reg.waiting && navigator.serviceWorker.controller)
@@ -32090,7 +32090,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     try {
       if ("serviceWorker" in navigator) {
         var registrar = function () {
-          navigator.serviceWorker.register("/sw.js?v=30", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=31", { updateViaCache: "none" })
             .then(function (reg) {
               if (reg.waiting && navigator.serviceWorker.controller)
                 reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
@@ -43366,7 +43366,7 @@ html body main > section{
 (function () {
   if (window.__portalAppAtualizado27) return;
   window.__portalAppAtualizado27 = true;
-  var VERSAO = "30";
+  var VERSAO = "31";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -45404,7 +45404,7 @@ html body #portal-tela-propria form label { margin-bottom: 4px !important; }
 (function () {
   if (window.__portalAtualizacao29) return;
   window.__portalAtualizacao29 = true;
-  var VERSAO = "30";
+  var VERSAO = "31";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -46397,7 +46397,7 @@ html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-ca
       por(circ, 'box-shadow', 'none');
       por(circ, 'outline', 'none');
       por(circ, 'overflow', 'visible');
-      por(circ, 'position', 'static');
+      por(circ, 'position', 'relative');
     } catch (e) {}
   }
   function prenderRemontagem() {
@@ -46744,6 +46744,98 @@ html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-ca
           attributes: true, attributeFilter: ['style', 'class'] });
   } catch (e) {}
   window.__portalStoryAdicionarV30 = arrumar;
+})();
+</script>
+<style id="portal-story-adicionar-v31-01-01-css">
+/* Portal: Adicionar acima de qualquer camada — 01/01/2027 (v31).
+   v30 (SVG redondo inteiro) ainda canto diagonal no celular:
+   alguma camada antiga continua por cima do botao. So sobe a
+   pilha desse botao: botao e circulo position relative,
+   z-index alto e isolation isolate; o SVG v30 acima deles.
+   Lugar, tamanho (botao 92x96, circulo/SVG 52, nome 84),
+   nome, cores e funcao iguais. Nada mais muda. */
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child{
+  position:relative !important;
+  z-index:9999 !important;
+  isolation:isolate !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > div:first-child{
+  position:relative !important;
+  z-index:10000 !important;
+  isolation:isolate !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > div:first-child > svg[data-portal-adicionar-svg="30"]{
+  position:relative !important;
+  z-index:10001 !important;
+  isolation:isolate !important;
+}
+</style>
+<script id="portal-story-adicionar-v31-01-01-js">
+/* Trava v31: mantem botao/circulo/SVG do Adicionar por cima
+   (position relative, z-index alto, isolation isolate; SVG
+   acima). Reaplica na remontagem (renderStoriesBar), nos
+   tempos de abertura e por observador; so escreve quando
+   algo mudou, pra nao brigar com as travas antigas nem
+   travar a pagina. A trava antiga que prendia o circulo em
+   position static foi alinhada pra relative no patch.
+   Nome, tamanho e funcao (openCreateStoryModal) intactos. */
+(function () {
+  function igual(atual, alvo) {
+    return String(atual || '').toLowerCase().replace(/\s+/g, ' ').trim() ===
+      String(alvo).toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  function por(el, prop, val) {
+    try {
+      if (!el) return;
+      if (!igual(el.style.getPropertyValue(prop), val))
+        el.style.setProperty(prop, val, 'important');
+    } catch (e) {}
+  }
+  function pilha(el, z) {
+    por(el, 'position', 'relative');
+    por(el, 'z-index', z);
+    por(el, 'isolation', 'isolate');
+  }
+  function arrumar() {
+    try {
+      var car = document.getElementById('stories-carousel');
+      if (!car) return;
+      var btn = car.querySelector(':scope > button:first-child');
+      if (!btn) return;
+      var circ = btn.querySelector(':scope > div:first-child');
+      if (!circ) return;
+      pilha(btn, '9999');
+      pilha(circ, '10000');
+      var svg = circ.querySelector(':scope > svg[data-portal-adicionar-svg="30"]');
+      if (svg) pilha(svg, '10001');
+    } catch (e) {}
+  }
+  function prenderRemontagem() {
+    try {
+      if (window.__portalStoryV31Remontagem) return;
+      if (typeof window.renderStoriesBar !== 'function') return;
+      var original = window.renderStoriesBar;
+      window.renderStoriesBar = function () {
+        var r = original.apply(this, arguments);
+        arrumar();
+        return r;
+      };
+      window.__portalStoryV31Remontagem = true;
+    } catch (e) {}
+  }
+  prenderRemontagem();
+  arrumar();
+  document.addEventListener('DOMContentLoaded', function(){ prenderRemontagem(); arrumar(); });
+  window.addEventListener('load', arrumar);
+  [300, 900, 1800, 3500, 5000, 7000, 10000].forEach(function (ms) { setTimeout(arrumar, ms); });
+  try {
+    var car2 = document.getElementById('stories-carousel');
+    if (car2 && window.MutationObserver)
+      new MutationObserver(function () { arrumar(); })
+        .observe(car2, { childList: true, subtree: true,
+          attributes: true, attributeFilter: ['style', 'class'] });
+  } catch (e) {}
+  window.__portalStoryAdicionarV31 = arrumar;
 })();
 </script>
 </body>
