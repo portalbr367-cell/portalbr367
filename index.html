@@ -17373,7 +17373,7 @@ window.addEventListener("DOMContentLoaded", () => {
             window.portalRecarregarNovaVersao();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js?v=25", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=26", { updateViaCache: "none" })
             .then(function (reg) {
               function buscarNova() { reg.update().catch(function () {}); }
               if (reg.waiting && navigator.serviceWorker.controller)
@@ -32090,7 +32090,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     try {
       if ("serviceWorker" in navigator) {
         var registrar = function () {
-          navigator.serviceWorker.register("/sw.js?v=25", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=26", { updateViaCache: "none" })
             .then(function (reg) {
               if (reg.waiting && navigator.serviceWorker.controller)
                 reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
@@ -43366,7 +43366,7 @@ html body main > section{
 (function () {
   if (window.__portalAppAtualizado27) return;
   window.__portalAppAtualizado27 = true;
-  var VERSAO = "25";
+  var VERSAO = "26";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -45404,7 +45404,7 @@ html body #portal-tela-propria form label { margin-bottom: 4px !important; }
 (function () {
   if (window.__portalAtualizacao29) return;
   window.__portalAtualizacao29 = true;
-  var VERSAO = "25";
+  var VERSAO = "26";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -46028,6 +46028,235 @@ html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-ca
           attributes: true, attributeFilter: ['style'] });
   } catch (e) {}
   window.__portalStoryAdicionarV25 = arrumar;
+})();
+</script>
+<style id="portal-story-adicionar-v26-01-01-css">
+/* Portal: Adicionar sem corte no topo/esquerda — 01/01/2027 (v26).
+   Pos-v25 (bfe05ed): nome aparece, mas topo do circulo cortado
+   reto e o A de Adicionar cortado a esquerda no desktop.
+   Causa: anel dourado por FORA do circulo (outline 2px afastado
+   2px + sombra externa 2px = 4px pra fora) encostando no corte
+   da fileira (overflow), e nome com a mesma largura do botao
+   (76px, texto centrado sem quebra: sobra dos dois lados e a
+   esquerda do primeiro item nao tem pra onde rolar).
+   Correcao so botao/fileira: sem outline/sombra pra fora, anel
+   dourado por DENTRO (box-shadow inset), respiro maior no topo
+   e na esquerda da fileira, botao/nome mais largos que o texto.
+   Lugar, cor forte, texto, funcao e resto intactos. */
+html body main #stories-bar#stories-bar#stories-bar{
+  height:auto !important;max-height:none !important;
+  overflow:visible !important;
+  flex:0 0 auto !important;flex-shrink:0 !important;
+}
+html body main #stories-bar#stories-bar#stories-bar > div:first-child{
+  height:auto !important;max-height:none !important;
+  overflow:visible !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel{
+  height:auto !important;min-height:132px !important;max-height:none !important;
+  padding:16px 16px 16px !important;
+  box-sizing:border-box !important;
+  align-items:flex-start !important;
+  overflow-x:auto !important;overflow-y:hidden !important;
+  scrollbar-width:none !important;
+  -ms-overflow-style:none !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel::-webkit-scrollbar{
+  display:none !important;width:0 !important;height:0 !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child{
+  flex:0 0 92px !important;flex-shrink:0 !important;
+  align-self:flex-start !important;
+  width:92px !important;min-width:92px !important;max-width:92px !important;
+  height:auto !important;min-height:96px !important;max-height:none !important;
+  padding:8px 4px 7px !important;margin:0 !important;gap:5px !important;
+  display:flex !important;flex-direction:column !important;
+  align-items:center !important;justify-content:flex-start !important;
+  box-sizing:border-box !important;
+  overflow:visible !important;
+  opacity:1 !important;filter:none !important;
+  background:transparent !important;color:#1F2D3D !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > div:first-child{
+  flex:0 0 52px !important;flex-shrink:0 !important;
+  width:52px !important;height:52px !important;
+  min-width:52px !important;min-height:52px !important;
+  max-width:52px !important;max-height:52px !important;
+  padding:0 !important;margin:0 auto !important;
+  border-radius:999px !important;
+  background:#B85C42 !important;background-color:#B85C42 !important;
+  background-image:none !important;
+  border:3px solid #7C2D1E !important;
+  outline:none !important;
+  outline-width:0 !important;outline-style:none !important;outline-color:transparent !important;
+  outline-offset:0 !important;
+  box-shadow:inset 0 0 0 2px #C5A45B !important;
+  box-sizing:border-box !important;
+  opacity:1 !important;filter:none !important;
+  overflow:visible !important;
+  display:flex !important;align-items:center !important;justify-content:center !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > div:first-child i{
+  color:#FFFFFF !important;
+  opacity:1 !important;filter:none !important;
+  font-size:24px !important;font-weight:900 !important;line-height:1 !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > span{
+  display:block !important;flex:0 0 auto !important;flex-shrink:0 !important;
+  width:84px !important;max-width:84px !important;
+  height:auto !important;min-height:22px !important;max-height:none !important;
+  margin:0 auto !important;padding:0 2px 4px !important;
+  box-sizing:border-box !important;
+  color:#1F2D3D !important;
+  opacity:1 !important;filter:none !important;
+  font-size:13px !important;font-weight:900 !important;line-height:1.3 !important;
+  text-align:center !important;white-space:nowrap !important;
+  overflow:visible !important;text-overflow:clip !important;
+}
+</style>
+<script id="portal-story-adicionar-v26-01-01-js">
+/* Trava v26 do Adicionar sem corte: poe os valores direto no
+   elemento e vigia a fileira (remontagem e escrita de estilo
+   das travas antigas, que punham outline/sombra pra fora),
+   reaplicando so quando algum valor muda — pagina parada nao
+   repinta. Conta: fileira 16 + botao 96 + 16 = 128 <= 132;
+   botao 8 + circulo 52 + gap 5 + nome 22 + 7 = 94 <= 96;
+   nome 84 de largura (area de texto 80) pro Adicionar caber
+   sem sobrar pra esquerda; anel so por dentro, nada pra fora
+   do circulo pra fileira cortar. So fileira e primeiro botao. */
+(function () {
+  function norm(v) {
+    return String(v || '').toLowerCase()
+      .replace(/#b85c42/g, 'rgb(184, 92, 66)')
+      .replace(/#7c2d1e/g, 'rgb(124, 45, 30)')
+      .replace(/#c5a45b/g, 'rgb(197, 164, 91)')
+      .replace(/#1f2d3d/g, 'rgb(31, 45, 61)')
+      .replace(/#ffffff/g, 'rgb(255, 255, 255)')
+      .replace(/\b0px\b/g, '0').replace(/\s+/g, ' ').trim();
+  }
+  function por(el, prop, val) {
+    try {
+      if (!el) return;
+      var atual = norm(el.style.getPropertyValue(prop));
+      /* navegador reescreve box-shadow/outline noutra ordem;
+         reconhecer o mesmo valor pra nao escrever em loop */
+      if (prop === 'box-shadow' && atual.indexOf('inset') >= 0 &&
+          atual.indexOf('2px') >= 0 && atual.indexOf('rgb(197, 164, 91)') >= 0) return;
+      if (prop === 'outline' && atual.indexOf('none') >= 0) return;
+      if (atual !== norm(val))
+        el.style.setProperty(prop, val, 'important');
+    } catch (e) {}
+  }
+  function arrumar() {
+    try {
+      var sec = document.getElementById('stories-bar');
+      if (!sec) return;
+      por(sec, 'height', 'auto'); por(sec, 'max-height', 'none');
+      por(sec, 'overflow', 'visible'); por(sec, 'flex-shrink', '0');
+      var cartao = sec.querySelector(':scope > div:first-child');
+      por(cartao, 'height', 'auto'); por(cartao, 'max-height', 'none');
+      por(cartao, 'overflow', 'visible');
+      var car = document.getElementById('stories-carousel');
+      if (!car) return;
+      por(car, 'height', 'auto'); por(car, 'min-height', '132px');
+      por(car, 'max-height', 'none');
+      por(car, 'padding', '16px 16px 16px');
+      por(car, 'align-items', 'flex-start');
+      por(car, 'overflow-x', 'auto'); por(car, 'overflow-y', 'hidden');
+      por(car, 'scrollbar-width', 'none');
+      var btn = car.querySelector(':scope > button:first-child');
+      if (!btn) return;
+      por(btn, 'flex', '0 0 92px'); por(btn, 'flex-shrink', '0');
+      por(btn, 'align-self', 'flex-start');
+      por(btn, 'width', '92px'); por(btn, 'min-width', '92px');
+      por(btn, 'max-width', '92px');
+      por(btn, 'height', 'auto'); por(btn, 'min-height', '96px');
+      por(btn, 'max-height', 'none');
+      por(btn, 'padding', '8px 4px 7px'); por(btn, 'margin', '0');
+      por(btn, 'gap', '5px');
+      por(btn, 'display', 'flex'); por(btn, 'flex-direction', 'column');
+      por(btn, 'align-items', 'center');
+      por(btn, 'justify-content', 'flex-start');
+      por(btn, 'overflow', 'visible'); por(btn, 'opacity', '1');
+      var circ = btn.querySelector(':scope > div:first-child');
+      por(circ, 'flex', '0 0 52px'); por(circ, 'flex-shrink', '0');
+      por(circ, 'width', '52px'); por(circ, 'height', '52px');
+      por(circ, 'min-width', '52px'); por(circ, 'min-height', '52px');
+      por(circ, 'max-width', '52px'); por(circ, 'max-height', '52px');
+      por(circ, 'padding', '0'); por(circ, 'margin', '0 auto');
+      por(circ, 'border-radius', '999px');
+      por(circ, 'background-color', '#B85C42');
+      por(circ, 'background-image', 'none');
+      por(circ, 'border', '3px solid #7C2D1E');
+      por(circ, 'outline', 'none');
+      por(circ, 'outline-width', '0'); por(circ, 'outline-style', 'none');
+      por(circ, 'outline-color', 'transparent');
+      por(circ, 'outline-offset', '0');
+      por(circ, 'box-shadow', 'inset 0 0 0 2px #C5A45B');
+      por(circ, 'opacity', '1'); por(circ, 'overflow', 'visible');
+      var icone = btn.querySelector(':scope > div:first-child i');
+      por(icone, 'color', '#FFFFFF'); por(icone, 'opacity', '1');
+      por(icone, 'font-size', '24px'); por(icone, 'font-weight', '900');
+      var nome = btn.querySelector(':scope > span');
+      por(nome, 'display', 'block'); por(nome, 'flex', '0 0 auto');
+      por(nome, 'flex-shrink', '0');
+      por(nome, 'width', '84px'); por(nome, 'max-width', '84px');
+      por(nome, 'height', 'auto'); por(nome, 'min-height', '22px');
+      por(nome, 'max-height', 'none');
+      por(nome, 'margin', '0 auto'); por(nome, 'padding', '0 2px 4px');
+      por(nome, 'color', '#1F2D3D'); por(nome, 'opacity', '1');
+      por(nome, 'font-size', '13px'); por(nome, 'font-weight', '900');
+      por(nome, 'line-height', '1.3'); por(nome, 'text-align', 'center');
+      por(nome, 'white-space', 'nowrap');
+      por(nome, 'overflow', 'visible');
+      por(nome, 'text-overflow', 'clip');
+    } catch (e) {}
+  }
+  /* Vigia curta depois de remontar: as travas antigas
+     escrevem atrasadas; confere a cada quadro por 2,5s e
+     so escreve se algum valor tiver mudado. Depois para. */
+  var vigiaAte = 0, vigiaRodando = false;
+  function vigiaCurta() {
+    vigiaAte = Date.now() + 2500;
+    if (vigiaRodando || !window.requestAnimationFrame) return;
+    vigiaRodando = true;
+    (function quadro() {
+      arrumar();
+      if (Date.now() < vigiaAte) requestAnimationFrame(quadro);
+      else vigiaRodando = false;
+    })();
+  }
+  /* Remontagem da fileira: reaplica na hora, sem esperar o
+     observador agrupado (ele atrasa ate 1s e nesse tempo
+     vale a geometria antiga, que cortava). So envolve a
+     funcao que remonta os Stories, sem mudar o que ela faz. */
+  function prenderRemontagem() {
+    try {
+      if (window.__portalStoryV26Remontagem) return;
+      if (typeof window.renderStoriesBar !== 'function') return;
+      var original = window.renderStoriesBar;
+      window.renderStoriesBar = function () {
+        var r = original.apply(this, arguments);
+        arrumar();
+        vigiaCurta();
+        return r;
+      };
+      window.__portalStoryV26Remontagem = true;
+    } catch (e) {}
+  }
+  prenderRemontagem();
+  arrumar();
+  document.addEventListener('DOMContentLoaded', function(){ prenderRemontagem(); arrumar(); });
+  window.addEventListener('load', arrumar);
+  [300, 900, 1800, 3500, 5000, 7000, 10000].forEach(function (ms) { setTimeout(arrumar, ms); });
+  try {
+    var car2 = document.getElementById('stories-carousel');
+    if (car2 && window.MutationObserver)
+      new MutationObserver(function () { arrumar(); })
+        .observe(car2, { childList: true, subtree: true,
+          attributes: true, attributeFilter: ['style'] });
+  } catch (e) {}
+  window.__portalStoryAdicionarV26 = arrumar;
 })();
 </script>
 </body>
