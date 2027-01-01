@@ -11528,206 +11528,6 @@ let storyPaused = false;
 let storyTimer = null;
 const SUPABASE_URL = "https://mqiiveyopiljnknikdgn.supabase.co";
 const SUPABASE_KEY = "sb_publishable_deTuYFoZmpxjTC5_OWSslw_OXSCtdMq";
-/* PORTAL-CAMINHO-SEGURO-01-01 (preparado, nao publicado):
-   Traduz as chamadas antigas participants/ads/stories para o caminho
-   seguro. Visitante so recebe aprovado (RLS de portal_items), dado
-   privado vai para private_records pela Edge, escrita passa pela
-   Edge portal-seguranca (servidor decide status e limpa campos),
-   participants antigo nao desce mais (login antigo fora).
-   Nada aqui fecha tabela nem apaga dado: isso e o zero de 04/01. */
-(function () {
-  "use strict";
-  var SESSION_KEY = "PORTAL_BR367_AUTH_SESSION_V1";
-  var PRIVADOS = {
-    portal_ticket: 1, portal_report: 1, portal_admin_audit: 1,
-    portal_notification: 1, portal_payment: 1, portal_credit_ledger: 1,
-    portal_whatsapp_alert: 1, portal_whatsapp_queue: 1,
-    portal_story_contact: 1, portal_partnership: 1,
-    portal_delete_request: 1, portal_account_state: 1, portal_deleted: 1
-  };
-  var SENSIVEIS = ["protectedPhone","organizerWhatsapp","phoneDigits","email",
-    "password","passwordHash","cpfHash","salt","hash","iterations",
-    "referralCode","referredById","gender","birthdayDayMonth","birthdayAdult",
-    "birthdayOptIn","providerAddress","authorId","participantId","userId",
-    "reporterId","reporterName","targetUserId","followerKey","deviceId",
-    "accountKey","credits","creditHistory","creditsPaid","paymentStatus",
-    "creditCost","amount","balanceAfter","plan","storyPaid","history",
-    "vehiclePlate","hasCNH","xpHistory","whatsappOptIn","notifPrefs",
-    "consentAt","whatsappFinal","blocked","adminRef","chave"];
-  function token() {
-    try {
-      var s = JSON.parse(localStorage.getItem(SESSION_KEY) ||
-        sessionStorage.getItem(SESSION_KEY) || "null");
-      return s && s.access_token ? s.access_token : null;
-    } catch (e) { return null; }
-  }
-  window.__portalSeguroToken = token;
-  function limpar(obj) {
-    if (!obj || typeof obj !== "object") return obj;
-    if (Array.isArray(obj)) return obj.map(limpar);
-    var out = {};
-    Object.keys(obj).forEach(function (k) {
-      if (SENSIVEIS.indexOf(k) >= 0) return;
-      if (k === "likes" && Array.isArray(obj[k])) { out.likesCount = obj[k].length; return; }
-      out[k] = limpar(obj[k]);
-    });
-    return out;
-  }
-  var fetchOriginal = window.fetch.bind(window);
-  function req(path, opt) {
-    opt = opt || {};
-    var t = token();
-    return fetchOriginal(SUPABASE_URL + path, {
-      method: opt.method || "GET",
-      headers: {
-        apikey: SUPABASE_KEY,
-        Authorization: "Bearer " + (t || SUPABASE_KEY),
-        "Content-Type": "application/json",
-        Prefer: opt.prefer || "return=minimal"
-      },
-      body: opt.body ? JSON.stringify(opt.body) : undefined
-    });
-  }
-  function edge(action, body) {
-    return req("/functions/v1/portal-seguranca", {
-      method: "POST", body: Object.assign({ action: action }, body || {})
-    });
-  }
-  function resposta(rows) {
-    var corpo = rows || [];
-    return { ok: true, status: 200,
-      json: function () { return Promise.resolve(corpo); },
-      text: function () { return Promise.resolve(JSON.stringify(corpo)); } };
-  }
-  function semConteudo() {
-    return { ok: true, status: 204,
-      json: function () { return Promise.resolve(null); },
-      text: function () { return Promise.resolve(""); } };
-  }
-  function formaItem(r) {
-    var id = r.legacy_id || r.id;
-    var data = Object.assign({}, r.public_data || {}, { id: id, status: r.status });
-    if (r.kind && r.kind !== "anuncio") data._type = r.kind;
-    return { id: id, data: data, created_at: r.created_at };
-  }
-  function formaPrivado(r) {
-    var d = Object.assign({}, r.private_data || {});
-    var id = d.legacy_id || d.id || r.id;
-    d.id = id; d._type = r.kind; d.status = r.status;
-    return { id: id, data: d, created_at: r.created_at };
-  }
-  /* V35-RAPIDO: leitura nunca trava a abertura. Rede lenta/caiu:
-     volta a copia publica salva no aparelho (so aprovado publico,
-     privado nunca entra no cache). */
-  function comLimite(p, ms) {
-    return Promise.race([p, new Promise(function (res) {
-      setTimeout(function () { res(null); }, ms);
-    })]);
-  }
-  function cacheLer(chave) {
-    try { return JSON.parse(localStorage.getItem(chave) || "[]"); }
-    catch (e) { return []; }
-  }
-  function cacheGravar(chave, rows) {
-    try {
-      var txt = JSON.stringify(rows);
-      if (txt.length < 900000) localStorage.setItem(chave, txt);
-    } catch (e) {}
-  }
-  async function lerAds() {
-    var pubP = comLimite(req("/rest/v1/portal_items?select=legacy_id,kind,city,status,public_data,created_at&order=created_at.desc&limit=400")
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .catch(function () { return null; }), 2500);
-    var privP = token()
-      ? comLimite(req("/rest/v1/private_records?select=id,kind,status,private_data,created_at&order=created_at.desc&limit=400")
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .catch(function () { return null; }), 2500)
-      : Promise.resolve(null);
-    var par = await Promise.all([pubP, privP]);
-    var rows;
-    if (par[0]) {
-      rows = par[0].map(formaItem);
-      cacheGravar("PORTAL_V35_CACHE_ADS", rows);
-    } else {
-      rows = cacheLer("PORTAL_V35_CACHE_ADS");
-    }
-    if (par[1]) rows = rows.concat(par[1].map(formaPrivado));
-    return resposta(rows);
-  }
-  async function escreverAds(body) {
-    var data = (body && body.data) || {};
-    var tipo = data._type || "anuncio";
-    if (PRIVADOS[tipo]) {
-      await edge("submit_record", { kind: tipo, legacy_id: body.id, data: data });
-    } else {
-      await edge("submit_item", {
-        kind: tipo, legacy_id: body.id, city: data.city || null,
-        data: limpar(data)
-      });
-    }
-    return semConteudo();
-  }
-  async function lerStories() {
-    var dados = await comLimite(req("/rest/v1/portal_items?kind=eq.portal_story&select=legacy_id,public_data,created_at&order=created_at.desc&limit=200")
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .catch(function () { return null; }), 2500);
-    if (!dados) return resposta(cacheLer("PORTAL_V35_CACHE_STORIES"));
-    var rows = dados.map(function (x) {
-      var d = x.public_data || {};
-      return {
-        id: x.legacy_id || d.id, author_name: d.authorName || "",
-        city: d.city || "", caption: d.caption || "",
-        media_type: d.mediaType || "", media_url: d.mediaUrl || "",
-        views: d.views || 0, likes: [], created_at: x.created_at
-      };
-    });
-    cacheGravar("PORTAL_V35_CACHE_STORIES", rows);
-    return resposta(rows);
-  }
-  async function escreverStory(body) {
-    await edge("submit_item", {
-      kind: "portal_story", legacy_id: body.id, city: body.city || null,
-      data: limpar({
-        id: body.id, authorName: body.author_name, city: body.city,
-        caption: body.caption, mediaType: body.media_type,
-        mediaUrl: body.media_url, views: 0, createdAt: Date.now()
-      })
-    });
-    return semConteudo();
-  }
-  function idDaQuery(query) {
-    var m = String(query || "").match(/[?&]id=eq\.([^&]+)/);
-    return m ? decodeURIComponent(m[1]) : null;
-  }
-  window.fetch = function (url, opt) {
-    var u = String(url || "");
-    var m = u.match(/\/rest\/v1\/(ads|stories|participants)(\?[^"]*)?$/);
-    if (!m) return fetchOriginal(url, opt);
-    var tabela = m[1], query = m[2] || "";
-    var metodo = String((opt && opt.method) || "GET").toUpperCase();
-    var body = null;
-    try { body = opt && opt.body ? JSON.parse(opt.body) : null; } catch (e) {}
-    if (tabela === "participants") {
-      /* Login antigo fora: nenhum dado de participante desce nem sobe. */
-      return Promise.resolve(metodo === "GET" ? resposta([]) : semConteudo());
-    }
-    if (tabela === "ads") {
-      if (metodo === "GET") return lerAds();
-      if (metodo === "DELETE") {
-        return edge("delete_item", { legacy_id: idDaQuery(query) })
-          .then(semConteudo);
-      }
-      return escreverAds(body || {});
-    }
-    if (metodo === "GET") return lerStories();
-    if (metodo === "DELETE") {
-      return edge("delete_item", { legacy_id: idDaQuery(query) })
-        .then(semConteudo);
-    }
-    return escreverStory(body || {});
-  };
-})();
-
 async function supabaseStories(method, body, query) {
   try {
     const res = await fetch(SUPABASE_URL + "/rest/v1/stories" + (query || ""), {
@@ -17573,7 +17373,7 @@ window.addEventListener("DOMContentLoaded", () => {
             window.portalRecarregarNovaVersao();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js?v=35", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=36", { updateViaCache: "none" })
             .then(function (reg) {
               function buscarNova() { reg.update().catch(function () {}); }
               if (reg.waiting && navigator.serviceWorker.controller)
@@ -22011,7 +21811,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if(window.portalIsCeo&&portalIsCeo(p)){showToast("Conta CEO/Equipe não paga.");return;}
     try{
       showToast("Abrindo pagamento seguro da InfinitePay...");
-      var res=await fetch("https://mqiiveyopiljnknikdgn.supabase.co/functions/v1/portal-criar-cobranca",{method:"POST",headers:{"Content-Type":"application/json",apikey:"sb_publishable_deTuYFoZmpxjTC5_OWSslw_OXSCtdMq",Authorization:"Bearer "+(window.__portalSeguroToken?window.__portalSeguroToken():"")},body:JSON.stringify({area:area,participantId:p.id,participantName:((p.firstName||"")+" "+(p.lastName||"")).trim(),city:p.city||state.selectedCity,email:p.email||"",phone:p.phoneDigits||""})});
+      var res=await fetch("https://mqiiveyopiljnknikdgn.supabase.co/functions/v1/portal-criar-cobranca",{method:"POST",headers:{"Content-Type":"application/json",apikey:"sb_publishable_deTuYFoZmpxjTC5_OWSslw_OXSCtdMq",Authorization:"Bearer sb_publishable_deTuYFoZmpxjTC5_OWSslw_OXSCtdMq"},body:JSON.stringify({area:area,participantId:p.id,participantName:((p.firstName||"")+" "+(p.lastName||"")).trim(),city:p.city||state.selectedCity,email:p.email||"",phone:p.phoneDigits||""})});
       var data=await res.json().catch(function(){return{};});
       if(!res.ok||!data.url)throw new Error(data.error||"sem link");
       location.href=data.url;
@@ -32290,7 +32090,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     try {
       if ("serviceWorker" in navigator) {
         var registrar = function () {
-          navigator.serviceWorker.register("/sw.js?v=35", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=36", { updateViaCache: "none" })
             .then(function (reg) {
               if (reg.waiting && navigator.serviceWorker.controller)
                 reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
@@ -34689,7 +34489,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
       if (window.showToast) showToast("Abrindo Pix ou cartão pra contribuir...");
       var res = await fetch("https://mqiiveyopiljnknikdgn.supabase.co/functions/v1/portal-criar-cobranca", {
         method: "POST",
-        headers: { "Content-Type": "application/json", apikey: "sb_publishable_deTuYFoZmpxjTC5_OWSslw_OXSCtdMq", Authorization: "Bearer " + (window.__portalSeguroToken ? window.__portalSeguroToken() : "") },
+        headers: { "Content-Type": "application/json", apikey: "sb_publishable_deTuYFoZmpxjTC5_OWSslw_OXSCtdMq", Authorization: "Bearer sb_publishable_deTuYFoZmpxjTC5_OWSslw_OXSCtdMq" },
         body: JSON.stringify({
           area: "contribuicao", valor: valor,
           participantId: pid,
@@ -43566,7 +43366,7 @@ html body main > section{
 (function () {
   if (window.__portalAppAtualizado27) return;
   window.__portalAppAtualizado27 = true;
-  var VERSAO = "35";
+  var VERSAO = "36";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -45604,7 +45404,7 @@ html body #portal-tela-propria form label { margin-bottom: 4px !important; }
 (function () {
   if (window.__portalAtualizacao29) return;
   window.__portalAtualizacao29 = true;
-  var VERSAO = "35";
+  var VERSAO = "36";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
