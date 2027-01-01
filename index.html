@@ -17373,7 +17373,7 @@ window.addEventListener("DOMContentLoaded", () => {
             window.portalRecarregarNovaVersao();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js?v=29", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=30", { updateViaCache: "none" })
             .then(function (reg) {
               function buscarNova() { reg.update().catch(function () {}); }
               if (reg.waiting && navigator.serviceWorker.controller)
@@ -32090,7 +32090,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     try {
       if ("serviceWorker" in navigator) {
         var registrar = function () {
-          navigator.serviceWorker.register("/sw.js?v=29", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=30", { updateViaCache: "none" })
             .then(function (reg) {
               if (reg.waiting && navigator.serviceWorker.controller)
                 reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
@@ -43366,7 +43366,7 @@ html body main > section{
 (function () {
   if (window.__portalAppAtualizado27) return;
   window.__portalAppAtualizado27 = true;
-  var VERSAO = "29";
+  var VERSAO = "30";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -44196,9 +44196,9 @@ html body main #cidade-monumento-card .bg-charcoal-900\/85 i{
         por(nome, 'overflow', 'visible'); por(nome, 'text-overflow', 'clip');
         if (i === 0) {
           var circ = btn.querySelector(':scope > div:first-child');
-          por(circ, 'border', '2.5px solid #C5A45B');
-          por(circ, 'outline', '1.5px solid #C2593F');
-          por(circ, 'outline-offset', '1px');
+          por(circ, 'border', '0 none transparent');
+          por(circ, 'outline', 'none');
+          por(circ, 'outline-offset', '0');
           por(circ, 'overflow', 'visible');
         }
       });
@@ -45404,7 +45404,7 @@ html body #portal-tela-propria form label { margin-bottom: 4px !important; }
 (function () {
   if (window.__portalAtualizacao29) return;
   window.__portalAtualizacao29 = true;
-  var VERSAO = "29";
+  var VERSAO = "30";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -45606,15 +45606,15 @@ html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-ca
       por(circ, 'width', '52px'); por(circ, 'height', '52px');
       por(circ, 'min-width', '52px'); por(circ, 'min-height', '52px');
       por(circ, 'border-radius', '999px');
-      por(circ, 'background', '#B85C42');
-      por(circ, 'background-color', '#B85C42');
+      por(circ, 'background', 'transparent');
+      por(circ, 'background-color', 'transparent');
       por(circ, 'background-image', 'none');
-      por(circ, 'border', '3px solid #7C2D1E');
-      por(circ, 'outline', '2px solid #C5A45B');
-      por(circ, 'outline-width', '2px'); por(circ, 'outline-style', 'solid');
-      por(circ, 'outline-color', '#C5A45B');
-      por(circ, 'outline-offset', '2px');
-      por(circ, 'box-shadow', '0 0 0 2px #C5A45B');
+      por(circ, 'border', '0 none transparent');
+      por(circ, 'outline', 'none');
+      por(circ, 'outline-width', '0'); por(circ, 'outline-style', 'none');
+      por(circ, 'outline-color', 'transparent');
+      por(circ, 'outline-offset', '0');
+      por(circ, 'box-shadow', 'none');
       por(circ, 'opacity', '1'); por(circ, 'overflow', 'visible');
       var icone = btn.querySelector(':scope > div:first-child i');
       por(icone, 'color', '#FFFFFF'); por(icone, 'opacity', '1');
@@ -45766,15 +45766,15 @@ html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-ca
       por(circ, 'max-width', '52px'); por(circ, 'max-height', '52px');
       por(circ, 'padding', '0'); por(circ, 'margin', '0 auto');
       por(circ, 'border-radius', '999px');
-      por(circ, 'background', '#B85C42');
-      por(circ, 'background-color', '#B85C42');
+      por(circ, 'background', 'transparent');
+      por(circ, 'background-color', 'transparent');
       por(circ, 'background-image', 'none');
-      por(circ, 'border', '3px solid #7C2D1E');
-      por(circ, 'outline', '2px solid #C5A45B');
-      por(circ, 'outline-width', '2px'); por(circ, 'outline-style', 'solid');
-      por(circ, 'outline-color', '#C5A45B');
-      por(circ, 'outline-offset', '2px');
-      por(circ, 'box-shadow', '0 0 0 2px #C5A45B');
+      por(circ, 'border', '0 none transparent');
+      por(circ, 'outline', 'none');
+      por(circ, 'outline-width', '0'); por(circ, 'outline-style', 'none');
+      por(circ, 'outline-color', 'transparent');
+      por(circ, 'outline-offset', '0');
+      por(circ, 'box-shadow', 'none');
       por(circ, 'opacity', '1'); por(circ, 'overflow', 'visible');
       var icone = btn.querySelector(':scope > div:first-child i');
       por(icone, 'color', '#FFFFFF'); por(icone, 'opacity', '1');
@@ -45956,14 +45956,14 @@ html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-ca
       por(circ, 'max-width', '52px'); por(circ, 'max-height', '52px');
       por(circ, 'padding', '0'); por(circ, 'margin', '0 auto');
       por(circ, 'border-radius', '999px');
-      por(circ, 'background-color', '#B85C42');
+      por(circ, 'background-color', 'transparent');
       por(circ, 'background-image', 'none');
-      por(circ, 'border', '3px solid #7C2D1E');
-      por(circ, 'outline', '2px solid #C5A45B');
-      por(circ, 'outline-width', '2px'); por(circ, 'outline-style', 'solid');
-      por(circ, 'outline-color', '#C5A45B');
-      por(circ, 'outline-offset', '2px');
-      por(circ, 'box-shadow', '0 0 0 2px #C5A45B');
+      por(circ, 'border', '0 none transparent');
+      por(circ, 'outline', 'none');
+      por(circ, 'outline-width', '0'); por(circ, 'outline-style', 'none');
+      por(circ, 'outline-color', 'transparent');
+      por(circ, 'outline-offset', '0');
+      por(circ, 'box-shadow', 'none');
       por(circ, 'opacity', '1'); por(circ, 'overflow', 'visible');
       var icone = btn.querySelector(':scope > div:first-child i');
       por(icone, 'color', '#FFFFFF'); por(icone, 'opacity', '1');
@@ -46185,14 +46185,14 @@ html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-ca
       por(circ, 'max-width', '52px'); por(circ, 'max-height', '52px');
       por(circ, 'padding', '0'); por(circ, 'margin', '0 auto');
       por(circ, 'border-radius', '999px');
-      por(circ, 'background-color', '#B85C42');
+      por(circ, 'background-color', 'transparent');
       por(circ, 'background-image', 'none');
-      por(circ, 'border', '3px solid #7C2D1E');
+      por(circ, 'border', '0 none transparent');
       por(circ, 'outline', 'none');
       por(circ, 'outline-width', '0'); por(circ, 'outline-style', 'none');
       por(circ, 'outline-color', 'transparent');
       por(circ, 'outline-offset', '0');
-      por(circ, 'box-shadow', 'inset 0 0 0 2px #C5A45B');
+      por(circ, 'box-shadow', 'none');
       por(circ, 'opacity', '1'); por(circ, 'overflow', 'visible');
       var icone = btn.querySelector(':scope > div:first-child i');
       por(icone, 'color', '#FFFFFF'); por(icone, 'opacity', '1');
@@ -46381,20 +46381,20 @@ html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-ca
         por(el, 'transform', 'none');
         por(el, 'filter', 'none');
       });
-      por(circ, 'background-color', '#B85C42');
+      por(circ, 'background-color', 'transparent');
       por(circ, 'background-image', 'none');
       /* lado a lado: cor transparente escrita num lado so
          nao some com a forma curta (border-top) */
       ['top','right','bottom','left'].forEach(function (lado) {
-        por(circ, 'border-' + lado + '-width', '3px');
-        por(circ, 'border-' + lado + '-style', 'solid');
-        por(circ, 'border-' + lado + '-color', '#7C2D1E');
+        por(circ, 'border-' + lado + '-width', '0');
+        por(circ, 'border-' + lado + '-style', 'none');
+        por(circ, 'border-' + lado + '-color', 'transparent');
       });
       por(circ, 'border-top-left-radius', '50%');
       por(circ, 'border-top-right-radius', '50%');
       por(circ, 'border-bottom-right-radius', '50%');
       por(circ, 'border-bottom-left-radius', '50%');
-      por(circ, 'box-shadow', 'inset 0 0 0 2px #C5A45B');
+      por(circ, 'box-shadow', 'none');
       por(circ, 'outline', 'none');
       por(circ, 'overflow', 'visible');
       por(circ, 'position', 'static');
@@ -46468,8 +46468,8 @@ html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-ca
        'border-bottom-style','border-left-style'].forEach(function (prop) {
         var atual = String(circ.style.getPropertyValue(prop) || '')
           .toLowerCase().trim();
-        if (atual !== 'solid')
-          circ.style.setProperty(prop, 'solid', 'important');
+        if (atual !== 'none')
+          circ.style.setProperty(prop, 'none', 'important');
       });
     } catch (e) {}
   }
@@ -46566,18 +46566,18 @@ html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-ca
         por(el, 'background-clip', 'border-box');
         por(el, 'background-origin', 'border-box');
       });
-      por(circ, 'background-color', '#B85C42');
+      por(circ, 'background-color', 'transparent');
       por(circ, 'background-image', 'none');
       por(circ, 'background-clip', 'border-box');
       por(circ, 'background-origin', 'border-box');
       if (circ.classList && circ.classList.contains('border-dashed'))
         circ.classList.remove('border-dashed');
       ['top','right','bottom','left'].forEach(function (lado) {
-        por(circ, 'border-' + lado + '-width', '3px');
-        por(circ, 'border-' + lado + '-style', 'solid');
-        por(circ, 'border-' + lado + '-color', '#7C2D1E');
+        por(circ, 'border-' + lado + '-width', '0');
+        por(circ, 'border-' + lado + '-style', 'none');
+        por(circ, 'border-' + lado + '-color', 'transparent');
       });
-      por(circ, 'border-style', 'solid');
+      por(circ, 'border-style', 'none');
     } catch (e) {}
   }
   function prenderRemontagem() {
@@ -46606,6 +46606,144 @@ html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-ca
           attributes: true, attributeFilter: ['style', 'class'] });
   } catch (e) {}
   window.__portalStoryAdicionarV29 = arrumar;
+})();
+</script>
+<style id="portal-story-adicionar-v30-01-01-css">
+/* Portal: Adicionar com circulo SVG inteiro — 01/01/2027 (v30).
+   v29 ainda canto diagonal: o desenho era o proprio div
+   (fundo/borda/anel), e alguma camada antiga cortava o
+   canto. Troca so o desenho desse botao: o div fica sem
+   fundo, sem borda e sem anel/sombra, e dentro dele vai um
+   SVG redondo inteiro (circulo terracota, borda escura,
+   + branco no meio). Nome, lugar, tamanho e funcao iguais.
+   As travas antigas desse circulo foram alinhadas no patch
+   pra nao repintarem o div por cima do SVG. Nada mais muda. */
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > div:first-child{
+  background:transparent !important;
+  background-color:transparent !important;
+  background-image:none !important;
+  background-clip:border-box !important;
+  background-origin:border-box !important;
+  border:0 none transparent !important;
+  border-top:0 none transparent !important;
+  border-right:0 none transparent !important;
+  border-bottom:0 none transparent !important;
+  border-left:0 none transparent !important;
+  box-shadow:none !important;
+  outline:none !important;
+  outline-width:0 !important;
+  outline-style:none !important;
+  outline-color:transparent !important;
+  outline-offset:0 !important;
+  clip-path:none !important;
+  overflow:visible !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > div:first-child > svg[data-portal-adicionar-svg="30"]{
+  display:block !important;
+  width:52px !important;
+  height:52px !important;
+  min-width:52px !important;
+  min-height:52px !important;
+  max-width:52px !important;
+  max-height:52px !important;
+  flex:0 0 52px !important;
+  margin:0 auto !important;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  outline:none !important;
+  overflow:visible !important;
+}
+</style>
+<script id="portal-story-adicionar-v30-01-01-js">
+/* Trava v30: mantem o SVG inteiro dentro do div do
+   Adicionar e o div sem fundo/borda/anel. Reaplica na
+   remontagem (renderStoriesBar), nos tempos de abertura e
+   por observador; so escreve quando algo mudou, pra nao
+   brigar com as travas antigas nem travar a pagina.
+   Nome e funcao (openCreateStoryModal) nao sao tocados. */
+(function () {
+  var SVG = '<svg data-portal-adicionar-svg="30" width="52" height="52" '
+    + 'viewBox="0 0 52 52" aria-hidden="true" focusable="false">'
+    + '<circle cx="26" cy="26" r="23" fill="#B85C42" '
+    + 'stroke="#7C2D1E" stroke-width="3"></circle>'
+    + '<path d="M26 17v18M17 26h18" fill="none" stroke="#FFFFFF" '
+    + 'stroke-width="4" stroke-linecap="round"></path></svg>';
+  function igual(atual, alvo) {
+    atual = String(atual || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    alvo = String(alvo).toLowerCase().replace(/\s+/g, ' ').trim();
+    if (atual === alvo) return true;
+    if (alvo === 'transparent' && atual === 'rgba(0, 0, 0, 0)') return true;
+    if (alvo === '0' && atual === '0px') return true;
+    if (alvo.indexOf('transparent') >= 0 &&
+        atual === alvo.replace(/transparent/g, 'rgba(0, 0, 0, 0)')) return true;
+    return false;
+  }
+  function por(el, prop, val) {
+    try {
+      if (!el) return;
+      if (!igual(el.style.getPropertyValue(prop), val))
+        el.style.setProperty(prop, val, 'important');
+    } catch (e) {}
+  }
+  function arrumar() {
+    try {
+      var car = document.getElementById('stories-carousel');
+      if (!car) return;
+      var btn = car.querySelector(':scope > button:first-child');
+      if (!btn) return;
+      var circ = btn.querySelector(':scope > div:first-child');
+      if (!circ) return;
+      var svg = circ.querySelector(':scope > svg[data-portal-adicionar-svg="30"]');
+      if (!svg || circ.children.length !== 1) circ.innerHTML = SVG;
+      if (circ.classList && circ.classList.contains('border-dashed'))
+        circ.classList.remove('border-dashed');
+      por(circ, 'background-color', 'transparent');
+      por(circ, 'background-image', 'none');
+      por(circ, 'background-clip', 'border-box');
+      por(circ, 'background-origin', 'border-box');
+      ['top', 'right', 'bottom', 'left'].forEach(function (lado) {
+        por(circ, 'border-' + lado + '-width', '0');
+        por(circ, 'border-' + lado + '-style', 'none');
+        por(circ, 'border-' + lado + '-color', 'transparent');
+      });
+      por(circ, 'border-style', 'none');
+      por(circ, 'box-shadow', 'none');
+      por(circ, 'outline', 'none');
+      por(circ, 'outline-width', '0');
+      por(circ, 'outline-style', 'none');
+      por(circ, 'outline-color', 'transparent');
+      por(circ, 'outline-offset', '0');
+      por(circ, 'clip-path', 'none');
+      por(btn, 'background-image', 'none');
+    } catch (e) {}
+  }
+  function prenderRemontagem() {
+    try {
+      if (window.__portalStoryV30Remontagem) return;
+      if (typeof window.renderStoriesBar !== 'function') return;
+      var original = window.renderStoriesBar;
+      window.renderStoriesBar = function () {
+        var r = original.apply(this, arguments);
+        arrumar();
+        return r;
+      };
+      window.__portalStoryV30Remontagem = true;
+    } catch (e) {}
+  }
+  prenderRemontagem();
+  arrumar();
+  document.addEventListener('DOMContentLoaded', function(){ prenderRemontagem(); arrumar(); });
+  window.addEventListener('load', arrumar);
+  [300, 900, 1800, 3500, 5000, 7000, 10000].forEach(function (ms) { setTimeout(arrumar, ms); });
+  try {
+    var car2 = document.getElementById('stories-carousel');
+    if (car2 && window.MutationObserver)
+      new MutationObserver(function () { arrumar(); })
+        .observe(car2, { childList: true, subtree: true,
+          attributes: true, attributeFilter: ['style', 'class'] });
+  } catch (e) {}
+  window.__portalStoryAdicionarV30 = arrumar;
 })();
 </script>
 </body>
