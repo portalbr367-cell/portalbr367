@@ -693,7 +693,7 @@ html body header.portal-main-header.portal-main-header .portal-header-text #port
         window.__portalInitialWeather = null;
         try {
           var climaSalvo = JSON.parse(localStorage.getItem(
-            "PORTAL_WEATHER_V2_" +
+            "PORTAL_WEATHER_V3_" +
             cidadeInicial.replace(/-MG$/, "").trim()) || "null");
           if (climaSalvo && climaSalvo.t &&
               Date.now() - climaSalvo.t < 45 * 60 * 1000 &&
@@ -6066,7 +6066,7 @@ html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-ac
                   var cidadeClima = window.__portalInitialCity ||
                     "Turmalina-MG";
                   var salvoClima = JSON.parse(localStorage.getItem(
-                    "PORTAL_WEATHER_V2_" +
+                    "PORTAL_WEATHER_V3_" +
                     cidadeClima.replace(/-MG$/, "").trim()) || "null");
                   var elClima = document.getElementById("portal-weather");
                   if (elClima && salvoClima && salvoClima.t &&
@@ -11890,15 +11890,19 @@ function portalSkyPeriod(hour) {
   return window.__portalSkyPartForMinutes ? window.__portalSkyPartForMinutes(m, null)
     : m < 300 ? "madrugada" : m < 390 ? "amanhecer" : m < 1020 ? "dia" : m < 1110 ? "entardecer" : "noite";
 }
-function portalWeatherKind(code, cloudCover) {
+function portalWeatherKind(code, cloudCover, precipMm) {
   /* TEMPO-CERTO-18-12: codigo do tempo + cobertura de nuvens de
      verdade, pra nao mostrar sol com ceu fechado nem nublado com
      ceu aberto. */
   if (code == null || isNaN(Number(code))) return null;
   const c = Number(code);
   const nuvem = cloudCover == null || isNaN(Number(cloudCover)) ? null : Number(cloudCover);
-  if (c >= 95) return "tempestade";
-  if (c >= 51) return "chuva";
+  /* CHUVA-DE-VERDADE-01-01: codigo do modelo sozinho nao e chuva
+     caindo. Sem precipitacao medida (>0 mm), ceu fica nublado. */
+  const precip = precipMm == null || isNaN(Number(precipMm)) ? null : Number(precipMm);
+  if (c >= 95 && precip != null && precip > 0) return "tempestade";
+  if (c >= 51 && precip != null && precip > 0) return "chuva";
+  if (c >= 51) return nuvem != null && nuvem < 55 ? "parcialmente-nublado" : "nublado";
   if (c === 45 || c === 48) return "nublado";
   if (c === 3) return nuvem != null && nuvem < 45 ? "parcialmente-nublado" : "nublado";
   if (c === 2) return nuvem != null && nuvem >= 85 ? "nublado" : "parcialmente-nublado";
@@ -11958,7 +11962,7 @@ window.loadPortalWeather = function(cityName) {
     if (window.__portalWeatherLoadingCity === city) window.__portalWeatherLoadingCity = null;
   };
   const nome = city.replace(/-MG$/, "").trim();
-  const cacheKey = "PORTAL_WEATHER_V2_" + nome;
+  const cacheKey = "PORTAL_WEATHER_V3_" + nome;
   let climaCache = null;
   try { climaCache = JSON.parse(localStorage.getItem(cacheKey) || "null"); } catch (e) {}
   const cacheFresco = !!(climaCache && climaCache.t && Date.now() - climaCache.t < 45 * 60 * 1000 && climaCache.txt && (climaCache.kind || climaCache.code != null));
@@ -11968,7 +11972,7 @@ window.loadPortalWeather = function(cityName) {
   }
   if (cacheFresco) {
     el.textContent = String(climaCache.txt).replace(/ em [^-]+-MG$/, ""); /* CLIMA-SEM-QUADRO-19-12 */
-    window.__portalWeatherKind = climaCache.kind || portalWeatherKind(climaCache.code, climaCache.cloudCover);
+    window.__portalWeatherKind = climaCache.kind || portalWeatherKind(climaCache.code, climaCache.cloudCover, climaCache.precipMm);
     window.__portalWeatherCity = city;
     window.__portalWeatherIsDay = climaCache.isDay == null ? null : Number(climaCache.isDay);
     if (window.updatePortalSky) updatePortalSky();
@@ -12009,7 +12013,8 @@ window.loadPortalWeather = function(cityName) {
     const c = Number(d.current.weather_code);
     const dia = d.current.is_day === 1;
     const nuvem = d.current.cloud_cover == null ? null : Number(d.current.cloud_cover);
-    const kind = portalWeatherKind(c, nuvem);
+    const precipMm = Math.max(Number(d.current.precipitation) || 0, Number(d.current.rain) || 0, Number(d.current.showers) || 0);
+    const kind = portalWeatherKind(c, nuvem, precipMm);
     const rotulo = kind === "tempestade" ? "⛈️ Tempestade"
       : kind === "chuva" ? "🌧️ Chuva"
       : c === 45 || c === 48 ? "🌫️ Neblina"
@@ -12040,7 +12045,7 @@ window.loadPortalWeather = function(cityName) {
     if (window.updatePortalClock) updatePortalClock();
     else if (window.updatePortalSky) updatePortalSky();
     try {
-      localStorage.setItem(cacheKey, JSON.stringify({ t: Date.now(), txt, code: c, kind, cloudCover: nuvem, isDay: dia ? 1 : 0, latitude: p.latitude, longitude: p.longitude, admin1: p.admin1 || "Minas Gerais", sunDate, sunriseMin, sunsetMin }));
+      localStorage.setItem(cacheKey, JSON.stringify({ t: Date.now(), txt, code: c, kind, cloudCover: nuvem, precipMm, isDay: dia ? 1 : 0, latitude: p.latitude, longitude: p.longitude, admin1: p.admin1 || "Minas Gerais", sunDate, sunriseMin, sunsetMin }));
     } catch (e) {}
   }).catch(() => {
     terminar();
@@ -17373,7 +17378,7 @@ window.addEventListener("DOMContentLoaded", () => {
             window.portalRecarregarNovaVersao();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js?v=36", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=37", { updateViaCache: "none" })
             .then(function (reg) {
               function buscarNova() { reg.update().catch(function () {}); }
               if (reg.waiting && navigator.serviceWorker.controller)
@@ -30445,7 +30450,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     function cacheFresco(cidade) {
       try {
         var nome = String(cidade).replace(/-MG$/, "").trim();
-        var c = JSON.parse(localStorage.getItem("PORTAL_WEATHER_V2_" + nome) || "null");
+        var c = JSON.parse(localStorage.getItem("PORTAL_WEATHER_V3_" + nome) || "null");
         if (c && c.t && Date.now() - c.t < 45 * 60 * 1000 &&
             (c.kind || c.code != null)) return c;
       } catch (e) {}
@@ -32090,7 +32095,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     try {
       if ("serviceWorker" in navigator) {
         var registrar = function () {
-          navigator.serviceWorker.register("/sw.js?v=36", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=37", { updateViaCache: "none" })
             .then(function (reg) {
               if (reg.waiting && navigator.serviceWorker.controller)
                 reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
@@ -43366,7 +43371,7 @@ html body main > section{
 (function () {
   if (window.__portalAppAtualizado27) return;
   window.__portalAppAtualizado27 = true;
-  var VERSAO = "36";
+  var VERSAO = "37";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -45404,7 +45409,7 @@ html body #portal-tela-propria form label { margin-bottom: 4px !important; }
 (function () {
   if (window.__portalAtualizacao29) return;
   window.__portalAtualizacao29 = true;
-  var VERSAO = "36";
+  var VERSAO = "37";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
