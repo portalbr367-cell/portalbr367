@@ -17447,7 +17447,7 @@ window.addEventListener("DOMContentLoaded", () => {
             window.portalRecarregarNovaVersao();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js?v=40", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=41", { updateViaCache: "none" })
             .then(function (reg) {
               function buscarNova() { reg.update().catch(function () {}); }
               if (reg.waiting && navigator.serviceWorker.controller)
@@ -32164,7 +32164,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     try {
       if ("serviceWorker" in navigator) {
         var registrar = function () {
-          navigator.serviceWorker.register("/sw.js?v=40", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=41", { updateViaCache: "none" })
             .then(function (reg) {
               if (reg.waiting && navigator.serviceWorker.controller)
                 reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
@@ -41682,7 +41682,7 @@ html body main #stories-bar#stories-bar #stories-carousel#stories-carousel > div
    Vale tambem no tema escuro: o modelo e claro e uniforme. */
 :root{
   --modelo-fundo:#FAF6EF;
-  --modelo-cartao:#FFFFFF;
+  --modelo-cartao:#F7F0E4;
   --modelo-interno:#F6EFE3;
   --modelo-selecao:#F3DDD2;
   --modelo-terracota:#B85C42;
@@ -42616,7 +42616,7 @@ html body header #follow-portal-btn#follow-portal-btn{
       document.querySelectorAll(
         '#quadro-avisos button[onclick^="portalOpenAvisoCategoria"]'
       ).forEach(function (b) {
-        por(b, 'background-color', '#FFFFFF', 'rgb(255, 255, 255)');
+        por(b, 'background-color', '#F7F0E4', 'rgb(247, 240, 228)');
         por(b, 'background-image', 'none', 'none');
         por(b, 'color', '#2F3E50', 'rgb(47, 62, 80)');
         por(b, 'border-color', '#C19A6B', 'rgb(193, 154, 107)');
@@ -43440,7 +43440,7 @@ html body main > section{
 (function () {
   if (window.__portalAppAtualizado27) return;
   window.__portalAppAtualizado27 = true;
-  var VERSAO = "40";
+  var VERSAO = "41";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -45478,7 +45478,7 @@ html body #portal-tela-propria form label { margin-bottom: 4px !important; }
 (function () {
   if (window.__portalAtualizacao29) return;
   window.__portalAtualizacao29 = true;
-  var VERSAO = "40";
+  var VERSAO = "41";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -47093,5 +47093,54 @@ html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-ca
   window.__portalStoryAdicionarV33=arrumar;
 })();
 </script>
+
+<style id="portal-informacoes-bege-v41-01-01-css">
+/* Portal: fundo das informacoes bege — 01/01/2027.
+   Pedido dela: trocar o fundo branco das informacoes por
+   outra cor do site, sem ser azul. Bege bem claro do
+   modelo #F7F0E4 (entre o fundo #FAF6EF e o interno
+   #F6EFE3). SO fundo dos cards/informacoes: texto, borda,
+   tamanho, lugar e funcao intocados. Campo de digitar,
+   botao colorido, foto, etiqueta sobre foto, circulo
+   Adicionar e topo continuam como estavam. */
+:root{--modelo-cartao:#F7F0E4}
+html body main div.bg-white:not(:empty):not([class*="absolute"]):not([class*="rounded-full"]):not([class*="text-white"]):not([class*="bg-gradient"]):not([class*="bg-charcoal"]):not([class*="bg-slate-7"]):not([class*="bg-slate-8"]):not([class*="bg-slate-9"]),
+html body main article.bg-white:not(:empty):not([class*="text-white"]),
+html body main li.bg-white:not(:empty):not([class*="text-white"]),
+html body main .bg-sand-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-white"]):not([class*="bg-gradient"]),
+html body main .clay-card:not(button):not([class*="text-white"]),
+html body main .arte-caixa:not(:empty),
+html body main .arte-cartao:not(:empty),
+html body main .arte-destaque:not(:empty),
+html body main .arte-vazio:not(:empty),
+html body main .arte-form-box:not(:empty),
+html body main .arte-meus-box:not(:empty),
+html body main .vaga-caixa:not(:empty),
+html body main .vaga-cartao:not(:empty),
+html body main #servicos-inteligente:not(:empty),
+html body main section > div.arte-caixa,
+html body main section > div.vaga-caixa,
+html body main #cidade-acorda > div,
+html body main #contribuir-portal > div,
+html body main div[id^="grupo-"][id$="-itens"] > div.bg-white,
+html body main div[id^="boca-bloco-"],
+html body main section[id^="grupo-"] > div:first-child,
+html body main #agenda-eventos > div:first-child,
+html body main #sonho-ajudante:not(:empty),
+html body main #boca-pendentes:not(:empty),
+html body main #stories-bar#stories-bar#stories-bar > div:first-child,
+html body main table,
+html body div[id$="-modal"] div.bg-white:not(:empty):not([class*="absolute"]):not([class*="rounded-full"]):not([class*="text-white"]):not([class*="bg-gradient"]),
+html body div[id$="-modal"] .bg-sand-50:not(button):not(input):not(select):not(textarea):not(a):not([class*="absolute"]):not([class*="text-white"]),
+html body div[id$="-modal"] table,
+html body footer div.bg-white:not(:empty):not([class*="absolute"]):not([class*="text-white"]),
+html body #quadro-avisos#quadro-avisos button[onclick^="portalOpenAvisoCategoria"],
+html body #quadro-avisos#quadro-avisos button[onclick^="portalOpenAvisoCategoria"]:hover,
+html body #quadro-avisos#quadro-avisos button[onclick^="portalOpenAvisoCategoria"]:active,
+html body #quadro-avisos#quadro-avisos button[onclick^="portalOpenAvisoCategoria"]:focus{
+  background-color:#F7F0E4 !important;
+  background-image:none !important;
+}
+</style>
 </body>
 </html>

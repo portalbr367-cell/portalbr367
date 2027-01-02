@@ -3,7 +3,7 @@
    avisa pra recarregar UMA vez. Conta, cidade e login
    salvos no aparelho (localStorage) nao sao tocados.
    Login, dados e pagamento: sempre rede, nunca cache. */
-const CACHE = "portal-br367-v40";
+const CACHE = "portal-br367-v41";
 const CORE = ["/", "/logo-portal.webp", "/logo-portal.jpg",
   "/og-image.jpg", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png",
   "/icon-maskable-512.png", "/badge-96.png", "/favicon-32.png", "/manifest.webmanifest", "/bolo-fuba.jpg",
@@ -72,7 +72,7 @@ function neverCache(url) {
 
 async function avisarNovaVersao() {
   const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-  clients.forEach((c) => c.postMessage({ type: "PORTAL_NOVA_VERSAO", versao: 40 }));
+  clients.forEach((c) => c.postMessage({ type: "PORTAL_NOVA_VERSAO", versao: 41 }));
 }
 
 self.addEventListener("fetch", (event) => {
