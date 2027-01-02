@@ -10525,7 +10525,6 @@ const NOTIFICATION_16_EVENTS = [
   "Campanhas",
   "Novidades relevantes da cidade"
 ];
-const ADMIN_AUTHORIZED_EMAIL = "senaadellia0@gmail.com";
 const SUPPORT_WHATSAPP = "5538999401269";
 const CITY_CHANGE_COOLDOWN_DAYS = 30;
 const STORAGE_KEY = "PORTAL_BR367_COMPLETE_STATE_V1";
@@ -16118,47 +16117,12 @@ window.openAdminGate = function() {
   }
 };
 window.handleAdminLogin = async function(e) {
-  e.preventDefault();
-  const email = document.getElementById("admin-email-input").value.trim().toLowerCase();
-  const pass = document.getElementById("admin-pass-input").value; /* REVISAO-TEXTOS-20-12: senha do jeito que foi digitada */
-  const adminLockMin = portalLoginLock("admin");
-  if (adminLockMin) {
-    showToast(`Muitas tentativas. Aguarde ${adminLockMin} min e tente de novo.`, "error");
-    return;
-  }
-  if (email !== ADMIN_AUTHORIZED_EMAIL) {
-    portalLoginFail("admin");
-    showToast("Acesso administrativo restrito.", "error");
-    return;
-  }
-  const hashBuf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pass));
-  const hash = Array.from(new Uint8Array(hashBuf)).map((b) => b.toString(16).padStart(2, "0")).join("");
-  if (hash !== "8ab2c69bcb0e77847c9ba741fbcb9b7d4fa0cc4045628ec6c45300b936dea3b6") {
-    portalLoginFail("admin");
-    document.getElementById("admin-pass-input").value = "";
-    showToast("Senha incorreta.", "error");
-    return;
-  }
-  document.getElementById("admin-pass-input").value = "";
-  state.isAdmin = true;
-  let ceo = state.participants.find((item) => item.isCEO);
-  if (!ceo) {
-    ceo = { id: "ceo-adellia", firstName: "Administradora", lastName: "", commercialName: "Administradora", city: state.selectedCity, role: "parceiro", plan: "CEO", xp: 0, xpHistory: [], credits: 0, followers: [], verified: true, status: "ativo", isCEO: true, createdAt: Date.now() };
-    state.participants.push(ceo);
-  }
-  state.currentParticipant = ceo;
-  saveState();
-  updateParticipantTopbarUI();
-  /* REVISAO-TEXTOS-20-12: nao guarda sessao destrancada no aparelho */
-  try {
-    localStorage.removeItem("PORTAL_BR367_ADMIN_SESSION");
-    localStorage.removeItem("PORTAL_BR367_ADMIN_SESSION_AT");
-  } catch (e) {}
-  updateAdminHeaderLabels();
-  closeModal("admin-login-modal");
-  openModal("admin-central-modal");
-  renderAdminCentral();
-  showToast("Painel Administrativo Central liberado!");
+  /* LOGIN-ANTIGO-APAGADO-V42: sem e-mail/hash no codigo. */
+  if (e) e.preventDefault();
+  state.isAdmin = false;
+  var campo = document.getElementById("admin-pass-input");
+  if (campo) campo.value = "";
+  showToast("Acesso administrativo restrito.", "error");
 };
 window.logoutAdmin = function() {
   var _a;
@@ -35342,6 +35306,7 @@ document.addEventListener("submit",function(e){
  }else if(e.target&&String(e.target.getAttribute("onsubmit")||"").indexOf("handleAdminLogin")>=0){
   e.preventDefault();e.stopImmediatePropagation();
   var email=formValue("admin-email-input").toLowerCase(),pass=$("admin-pass-input")?$("admin-pass-input").value:"";
+  if(email!=="portalbr367@gmail.com"){state.isAdmin=false;if($("admin-pass-input"))$("admin-pass-input").value="";toast("Acesso administrativo restrito.",true);return}
   loginEmail(email,pass,true).then(function(r){
    if(["ceo","admin"].indexOf(r.participant.portalRole)<0)throw new Error("Acesso administrativo restrito.");
    enter(r.user,r.profile,true);
@@ -43440,7 +43405,7 @@ html body main > section{
 (function () {
   if (window.__portalAppAtualizado27) return;
   window.__portalAppAtualizado27 = true;
-  var VERSAO = "41";
+  var VERSAO = "42";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -45478,7 +45443,7 @@ html body #portal-tela-propria form label { margin-bottom: 4px !important; }
 (function () {
   if (window.__portalAtualizacao29) return;
   window.__portalAtualizacao29 = true;
-  var VERSAO = "41";
+  var VERSAO = "42";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
