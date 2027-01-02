@@ -43405,7 +43405,7 @@ html body main > section{
 (function () {
   if (window.__portalAppAtualizado27) return;
   window.__portalAppAtualizado27 = true;
-  var VERSAO = "42";
+  var VERSAO = "43";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -45443,7 +45443,7 @@ html body #portal-tela-propria form label { margin-bottom: 4px !important; }
 (function () {
   if (window.__portalAtualizacao29) return;
   window.__portalAtualizacao29 = true;
-  var VERSAO = "42";
+  var VERSAO = "43";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -47107,5 +47107,195 @@ html body #quadro-avisos#quadro-avisos button[onclick^="portalOpenAvisoCategoria
   background-image:none !important;
 }
 </style>
+
+<style id="portal-bugs-foto-v43-02-01-css">
+/* Portal v43 — bugs da foto dela 02/01/2027, so estes 4:
+   1) Claro/Escuro voltou no topo: fora de novo, claro forcado.
+   2) Minha Conta cortado a esquerda: par conta/anunciar dentro
+      da tela, metade pra cada um, nome inteiro (quebra em 2
+      linhas se precisar), selo CEO dentro do botao.
+   3) Busca rapida cortada: rotulo parado, botoes rolam na area
+      propria comecando do primeiro inteiro.
+   4) Adicionar Stories enorme/cortado: botao 76, circulo 54,
+      nome inteiro embaixo, dentro do cartao.
+   Resto intocado: cor, lugar, texto e funcao iguais. */
+
+/* 1) Claro/Escuro fora */
+html body .portal-top-strip.portal-top-strip .portal-theme-choice.portal-theme-choice,
+html body .portal-top-strip button[data-theme-option][data-theme-option]{
+  display:none !important;visibility:hidden !important;
+  width:0 !important;height:0 !important;overflow:hidden !important;
+}
+
+/* 2) Minha Conta + Anunciar dentro da tela */
+html body header.portal-main-header .portal-conta-anunciar.portal-conta-anunciar{
+  display:flex !important;flex-wrap:nowrap !important;
+  align-items:stretch !important;gap:8px !important;
+  width:100% !important;max-width:100% !important;min-width:0 !important;
+  margin:0 !important;padding:0 !important;box-sizing:border-box !important;
+  overflow:hidden !important;transform:none !important;translate:none !important;
+}
+html body header.portal-main-header .portal-conta-anunciar > #topbar-participant-btn#topbar-participant-btn,
+html body header.portal-main-header .portal-conta-anunciar > #topbar-anunciar-btn#topbar-anunciar-btn{
+  flex:1 1 0 !important;width:auto !important;min-width:0 !important;
+  max-width:calc(50% - 4px) !important;box-sizing:border-box !important;
+  margin:0 !important;transform:none !important;translate:none !important;
+  overflow:hidden !important;
+}
+html body header.portal-main-header #topbar-participant-btn#topbar-participant-btn{
+  white-space:normal !important;text-align:center !important;
+  padding:.45rem .35rem !important;gap:.25rem !important;
+  font-size:clamp(.7rem,3.3vw,.85rem) !important;line-height:1.12 !important;
+}
+html body header.portal-main-header #topbar-participant-btn#topbar-participant-btn > i{
+  display:none !important;
+}
+html body header.portal-main-header #topbar-participant-label#topbar-participant-label{
+  display:block !important;max-width:100% !important;min-width:0 !important;
+  white-space:normal !important;overflow:visible !important;
+  text-overflow:clip !important;text-align:center !important;
+}
+html body header.portal-main-header #topbar-participant-label#topbar-participant-label > span{
+  display:inline-flex !important;flex-wrap:wrap !important;
+  align-items:center !important;justify-content:center !important;
+  max-width:100% !important;min-width:0 !important;
+  white-space:normal !important;overflow:visible !important;
+}
+
+/* 3) Busca rapida inteira, comecando do primeiro botao */
+html body main #hero-portal#hero-portal .portal-quick-search-highlight.portal-quick-search-highlight{
+  display:flex !important;align-items:center !important;gap:6px !important;
+  width:100% !important;max-width:100% !important;min-width:0 !important;
+  margin:0 !important;padding:2px 0 !important;box-sizing:border-box !important;
+  overflow:hidden !important;transform:none !important;translate:none !important;
+}
+html body main #hero-portal#hero-portal .portal-quick-search-highlight > span{
+  flex:0 0 auto !important;position:static !important;margin:0 !important;
+}
+html body main #hero-portal#hero-portal .portal-quick-search-buttons.portal-quick-search-buttons{
+  display:flex !important;align-items:center !important;gap:6px !important;
+  flex:1 1 auto !important;min-width:0 !important;max-width:100% !important;
+  margin:0 !important;padding:2px 2px 2px 0 !important;box-sizing:border-box !important;
+  overflow-x:auto !important;overflow-y:hidden !important;
+  scroll-padding-left:0 !important;scrollbar-width:none !important;
+}
+html body main #hero-portal#hero-portal .portal-quick-search-buttons > button{
+  flex:0 0 auto !important;margin:0 !important;transform:none !important;
+}
+html body main #hero-portal#hero-portal .portal-quick-search-buttons > button:first-of-type{
+  margin-left:0 !important;
+}
+
+/* 4) Adicionar Stories pequeno e inteiro */
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel{
+  display:flex !important;align-items:flex-start !important;gap:12px !important;
+  width:100% !important;max-width:100% !important;min-width:0 !important;
+  height:auto !important;min-height:96px !important;max-height:none !important;
+  margin:0 !important;padding:10px 10px 10px 14px !important;
+  box-sizing:border-box !important;overflow-x:auto !important;overflow-y:hidden !important;
+  scroll-padding-left:14px !important;transform:none !important;translate:none !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child{
+  flex:0 0 76px !important;width:76px !important;min-width:76px !important;max-width:76px !important;
+  height:auto !important;min-height:84px !important;max-height:none !important;
+  display:flex !important;flex-direction:column !important;
+  align-items:center !important;justify-content:flex-start !important;gap:5px !important;
+  margin:0 !important;padding:2px 0 4px !important;box-sizing:border-box !important;
+  position:relative !important;top:auto !important;left:auto !important;
+  transform:none !important;translate:none !important;overflow:visible !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > div:first-child{
+  flex:0 0 54px !important;width:54px !important;height:54px !important;
+  min-width:54px !important;min-height:54px !important;
+  max-width:54px !important;max-height:54px !important;
+  margin:0 auto !important;padding:0 !important;box-sizing:border-box !important;
+  border-radius:999px !important;overflow:visible !important;
+  transform:none !important;translate:none !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > div:first-child > svg{
+  width:54px !important;height:54px !important;
+  max-width:54px !important;max-height:54px !important;
+  display:block !important;margin:0 !important;
+  transform:none !important;translate:none !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > button:first-child > span{
+  display:block !important;flex:0 0 auto !important;
+  width:76px !important;max-width:76px !important;min-height:18px !important;
+  margin:0 auto !important;padding:0 1px 2px !important;box-sizing:border-box !important;
+  font-size:12.5px !important;font-weight:900 !important;line-height:1.2 !important;
+  text-align:center !important;white-space:nowrap !important;
+  overflow:visible !important;text-overflow:clip !important;
+}
+html body main #stories-bar#stories-bar#stories-bar #stories-carousel#stories-carousel#stories-carousel > div{
+  flex:1 1 auto !important;min-width:0 !important;box-sizing:border-box !important;
+}
+</style>
+<script id="portal-bugs-foto-v43-02-01-js">
+/* Trava v43 dos 4 bugs da foto: tira Claro/Escuro, prende
+   Minha Conta/Busca rapida/Adicionar dentro da tela.
+   So escreve quando muda; observador so de remontagem. */
+(function(){
+  var nasceu=Date.now();
+  function por(el,prop,val){try{if(el&&el.style.getPropertyValue(prop)!==val)el.style.setProperty(prop,val,'important');}catch(e){}}
+  function arrumar(){
+    try{
+      document.documentElement.setAttribute('data-theme','light');
+      document.documentElement.classList.remove('portal-dark');
+      document.querySelectorAll('.portal-theme-choice,button[data-theme-option]').forEach(function(el){
+        var sep=el.nextElementSibling; el.remove();
+        if(sep&&sep.tagName==='SPAN'&&sep.textContent.trim()==='|')sep.remove();
+      });
+      var par=document.querySelector('.portal-conta-anunciar');
+      if(par){por(par,'width','100%');por(par,'max-width','100%');por(par,'min-width','0');
+        por(par,'margin','0');por(par,'overflow','hidden');por(par,'box-sizing','border-box');}
+      ['topbar-participant-btn','topbar-anunciar-btn'].forEach(function(id){
+        var b=document.getElementById(id); if(!b)return;
+        por(b,'flex','1 1 0');por(b,'min-width','0');
+        por(b,'max-width','calc(50% - 4px)');por(b,'box-sizing','border-box');
+        por(b,'margin','0');por(b,'overflow','hidden');
+      });
+      var rot=document.getElementById('topbar-participant-label');
+      if(rot){por(rot,'max-width','100%');por(rot,'white-space','normal');por(rot,'overflow','visible');}
+      var busca=document.querySelector('.portal-quick-search-buttons');
+      if(busca){por(busca,'min-width','0');por(busca,'max-width','100%');
+        por(busca,'overflow-x','auto');por(busca,'overflow-y','hidden');
+        if(Date.now()-nasceu<6000&&busca.scrollLeft>0)busca.scrollLeft=0;}
+      var car=document.getElementById('stories-carousel'); if(!car)return;
+      por(car,'padding','10px 10px 10px 14px');por(car,'min-height','96px');
+      por(car,'height','auto');por(car,'max-height','none');
+      por(car,'overflow-x','auto');por(car,'overflow-y','hidden');
+      if(Date.now()-nasceu<6000&&car.scrollLeft>0)car.scrollLeft=0;
+      var btn=car.querySelector(':scope > button:first-child'); if(!btn)return;
+      por(btn,'flex','0 0 76px');por(btn,'width','76px');
+      por(btn,'min-width','76px');por(btn,'max-width','76px');
+      por(btn,'min-height','84px');por(btn,'margin','0');
+      por(btn,'padding','2px 0 4px');por(btn,'overflow','visible');
+      por(btn,'transform','none');por(btn,'translate','none');
+      var circ=btn.querySelector(':scope > div:first-child');
+      if(circ){por(circ,'width','54px');por(circ,'height','54px');
+        por(circ,'min-width','54px');por(circ,'min-height','54px');
+        por(circ,'max-width','54px');por(circ,'max-height','54px');
+        por(circ,'margin','0 auto');por(circ,'overflow','visible');
+        var svg=circ.querySelector(':scope > svg');
+        if(svg){por(svg,'width','54px');por(svg,'height','54px');
+          por(svg,'max-width','54px');por(svg,'max-height','54px');}}
+      var nome=btn.querySelector(':scope > span');
+      if(nome){por(nome,'width','76px');por(nome,'max-width','76px');
+        por(nome,'white-space','nowrap');por(nome,'overflow','visible');
+        por(nome,'text-overflow','clip');por(nome,'text-align','center');}
+    }catch(e){}
+  }
+  arrumar();
+  document.addEventListener('DOMContentLoaded',arrumar);
+  window.addEventListener('load',arrumar);
+  [300,900,1800,3500,5000].forEach(function(ms){setTimeout(arrumar,ms);});
+  try{
+    var car2=document.getElementById('stories-carousel');
+    if(car2&&window.MutationObserver)
+      new MutationObserver(function(){arrumar();}).observe(car2,{childList:true});
+  }catch(e){}
+  window.__portalBugsFotoV43=arrumar;
+})();
+</script>
 </body>
 </html>
