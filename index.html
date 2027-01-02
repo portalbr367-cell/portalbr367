@@ -693,10 +693,10 @@ html body header.portal-main-header.portal-main-header .portal-header-text #port
         window.__portalInitialWeather = null;
         try {
           var climaSalvo = JSON.parse(localStorage.getItem(
-            "PORTAL_WEATHER_V4_" +
+            "PORTAL_WEATHER_V5_" +
             cidadeInicial.replace(/-MG$/, "").trim()) || "null");
           if (climaSalvo && climaSalvo.t &&
-              Date.now() - climaSalvo.t < 45 * 60 * 1000 &&
+              Date.now() - climaSalvo.t < 10 * 60 * 1000 &&
               (climaSalvo.kind || climaSalvo.code != null)) {
             var codClima = Number(climaSalvo.code);
             window.__portalInitialWeather = climaSalvo.kind ||
@@ -767,7 +767,7 @@ html body header.portal-main-header.portal-main-header .portal-header-text #port
   <link rel="preload" as="image" href="/fundo-vale.jpg?v=20261218" fetchpriority="high" />
   <meta name="robots" content="index,follow" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://link.infinitepay.io; manifest-src 'self' data:; worker-src 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co https://wttr.in https://api.open-meteo.com https://geocoding-api.open-meteo.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://link.infinitepay.io; manifest-src 'self' data:; worker-src 'self'" />
   <meta name="theme-color" content="#203A55" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Portal BR-367" />
@@ -6065,11 +6065,11 @@ html body header.portal-main-header #whatsapp-alert-btn#whatsapp-alert-btn.is-ac
                   var cidadeClima = window.__portalInitialCity ||
                     "Turmalina-MG";
                   var salvoClima = JSON.parse(localStorage.getItem(
-                    "PORTAL_WEATHER_V4_" +
+                    "PORTAL_WEATHER_V5_" +
                     cidadeClima.replace(/-MG$/, "").trim()) || "null");
                   var elClima = document.getElementById("portal-weather");
                   if (elClima && salvoClima && salvoClima.t &&
-                      Date.now() - salvoClima.t < 45 * 60 * 1000 &&
+                      Date.now() - salvoClima.t < 10 * 60 * 1000 &&
                       salvoClima.txt &&
                       (salvoClima.kind || salvoClima.code != null)) {
                     elClima.textContent = String(salvoClima.txt)
@@ -11963,10 +11963,10 @@ window.loadPortalWeather = function(cityName) {
     if (window.__portalWeatherLoadingCity === city) window.__portalWeatherLoadingCity = null;
   };
   const nome = city.replace(/-MG$/, "").trim();
-  const cacheKey = "PORTAL_WEATHER_V4_" + nome;
+  const cacheKey = "PORTAL_WEATHER_V5_" + nome;
   let climaCache = null;
   try { climaCache = JSON.parse(localStorage.getItem(cacheKey) || "null"); } catch (e) {}
-  const cacheFresco = !!(climaCache && climaCache.t && Date.now() - climaCache.t < 45 * 60 * 1000 && climaCache.txt && (climaCache.kind || climaCache.code != null));
+  const cacheFresco = !!(climaCache && climaCache.t && Date.now() - climaCache.t < 10 * 60 * 1000 && climaCache.txt && (climaCache.kind || climaCache.code != null));
   if (window.__portalSunTimes && window.__portalSunTimes.city !== city) window.__portalSunTimes = null;
   if (climaCache && climaCache.sunDate && climaCache.sunriseMin != null && climaCache.sunsetMin != null) {
     window.__portalSunTimes = { date: climaCache.sunDate, sunriseMin: Number(climaCache.sunriseMin), sunsetMin: Number(climaCache.sunsetMin), city };
@@ -11986,11 +11986,73 @@ window.loadPortalWeather = function(cityName) {
     window.__portalWeatherIsDay = null;
     if (window.updatePortalSky) updatePortalSky();
   }
+  /* CLIMA-CERTO-01-01 v40: fonte principal wttr.in (condicao
+     atual da cidade, sem chave); Open-Meteo vira reserva, porque
+     o codigo dele e da hora anterior e inventava chuva. */
+  const buscarWttr = () => {
+    const temCoord = climaCache && climaCache.admin1 === "Minas Gerais" &&
+      climaCache.latitude != null && climaCache.longitude != null;
+    const lugar = temCoord
+      ? Number(climaCache.latitude).toFixed(4) + "," + Number(climaCache.longitude).toFixed(4)
+      : nome + ",Minas Gerais,Brazil";
+    const ctrl = window.AbortController ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 4000) : null;
+    return fetch("https://wttr.in/" + encodeURIComponent(lugar) + "?format=j1",
+      ctrl ? { signal: ctrl.signal } : {})
+    .then((r) => { if (timer) clearTimeout(timer); if (!r.ok) throw 0; return r.json(); })
+    .then((j) => {
+      const atual = j && j.current_condition && j.current_condition[0];
+      const area = j && j.nearest_area && j.nearest_area[0];
+      if (!atual || atual.temp_C == null || !area) throw 0;
+      const regiao = area.region && area.region[0] && area.region[0].value;
+      const pais = area.country && area.country[0] && area.country[0].value;
+      const lat = Number(area.latitude), lon = Number(area.longitude);
+      if (pais !== "Brazil" || isNaN(lat) || isNaN(lon)) throw 0;
+      if (!temCoord && regiao !== "Minas Gerais") throw 0;
+      if (temCoord && (Math.abs(lat - Number(climaCache.latitude)) > 0.6 ||
+          Math.abs(lon - Number(climaCache.longitude)) > 0.6)) throw 0;
+      const cod = Number(atual.weatherCode);
+      const nuvemW = atual.cloudcover == null ? null : Number(atual.cloudcover);
+      const precipW = Number(atual.precipMM) || 0;
+      let kindW;
+      if ([200,386,389,392,395].includes(cod)) kindW = "tempestade";
+      else if ([263,266,281,284,293,296,299,302,305,308,311,314,353,356,359].includes(cod)) kindW = "chuva";
+      else if ([143,248,260].includes(cod)) kindW = "nublado";
+      else if ([119,122,176,179,182,185,317,320,323,326,329,332,335,338,350,362,365,368,371,374,377].includes(cod))
+        kindW = nuvemW != null && nuvemW < 55 ? "parcialmente-nublado" : "nublado";
+      else if (cod === 116) kindW = nuvemW != null && nuvemW >= 85 ? "nublado" : "parcialmente-nublado";
+      else if (cod === 113) kindW = nuvemW != null && nuvemW >= 55 ? "parcialmente-nublado"
+        : nuvemW != null && nuvemW >= 25 ? "sol-nuvens" : "limpo";
+      else throw 0;
+      const astro = j.weather && j.weather[0] && j.weather[0].astronomy &&
+        j.weather[0].astronomy[0];
+      const hm12 = (v) => {
+        const m = String(v || "").match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+        if (!m) return null;
+        let h = Number(m[1]) % 12;
+        if (/PM/i.test(m[3])) h += 12;
+        return h * 60 + Number(m[2]);
+      };
+      const nascerMin = astro ? hm12(astro.sunrise) : null;
+      const porMin = astro ? hm12(astro.sunset) : null;
+      const agoraMin = portalSaoPauloParts(new Date()).minutes;
+      const diaW = nascerMin != null && porMin != null
+        ? (agoraMin >= nascerMin && agoraMin < porMin)
+        : (agoraMin >= 360 && agoraMin < 1110);
+      return { p: { latitude: lat, longitude: lon, admin1: "Minas Gerais" },
+        d: { current: { temperature_2m: Number(atual.temp_C),
+          weather_code: cod === 143 || cod === 248 || cod === 260 ? 45 : 0,
+          is_day: diaW ? 1 : 0, cloud_cover: nuvemW,
+          precipitation: precipW, rain: precipW, showers: 0 },
+          daily: { sunrise: [], sunset: [] } },
+        wttr: { kind: kindW, sunriseMin: nascerMin, sunsetMin: porMin } };
+    });
+  };
   const buscarPrevisao = (p) => fetch("https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(p.latitude) + "&longitude=" + encodeURIComponent(p.longitude) + "&current=temperature_2m,weather_code,is_day,cloud_cover,precipitation,rain,showers&daily=sunrise,sunset&timezone=America%2FSao_Paulo&forecast_days=1").then((r) => {
     if (!r.ok) throw 0;
     return r.json();
   }).then((d) => ({ p, d }));
-  let pedido;
+  const pedidoReserva = () => { let pedido;
   if (climaCache && climaCache.admin1 === "Minas Gerais" && climaCache.latitude != null && climaCache.longitude != null) {
     pedido = buscarPrevisao({ latitude: climaCache.latitude, longitude: climaCache.longitude, admin1: "Minas Gerais" });
   } else {
@@ -12007,7 +12069,8 @@ window.loadPortalWeather = function(cityName) {
       return buscarPrevisao(p);
     });
   }
-  pedido.then(({ p, d }) => {
+  return pedido; };
+  buscarWttr().catch(() => pedidoReserva()).then(({ p, d, wttr }) => {
     terminar();
     if (!aindaVale()) return;
     if (!d || !d.current || d.current.temperature_2m == null || d.current.weather_code == null) throw 0;
@@ -12015,7 +12078,7 @@ window.loadPortalWeather = function(cityName) {
     const dia = d.current.is_day === 1;
     const nuvem = d.current.cloud_cover == null ? null : Number(d.current.cloud_cover);
     const precipMm = Math.max(Number(d.current.precipitation) || 0, Number(d.current.rain) || 0, Number(d.current.showers) || 0);
-    const kind = portalWeatherKind(c, nuvem, precipMm);
+    const kind = wttr ? wttr.kind : portalWeatherKind(c, nuvem, precipMm);
     const rotulo = kind === "tempestade" ? "⛈️ Tempestade"
       : kind === "chuva" ? "🌧️ Chuva"
       : c === 45 || c === 48 ? "🌫️ Neblina"
@@ -12029,6 +12092,11 @@ window.loadPortalWeather = function(cityName) {
     window.__portalWeatherCity = city;
     window.__portalWeatherIsDay = dia ? 1 : 0;
     let sunDate = null, sunriseMin = null, sunsetMin = null;
+    if (wttr && wttr.sunriseMin != null && wttr.sunsetMin != null) {
+      sunDate = new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+      sunriseMin = wttr.sunriseMin; sunsetMin = wttr.sunsetMin;
+      window.__portalSunTimes = { date: sunDate, sunriseMin, sunsetMin, city };
+    }
     try {
       const nascer = d.daily && d.daily.sunrise && d.daily.sunrise[0];
       const por = d.daily && d.daily.sunset && d.daily.sunset[0];
@@ -12046,7 +12114,7 @@ window.loadPortalWeather = function(cityName) {
     if (window.updatePortalClock) updatePortalClock();
     else if (window.updatePortalSky) updatePortalSky();
     try {
-      localStorage.setItem(cacheKey, JSON.stringify({ t: Date.now(), txt, code: c, kind, cloudCover: nuvem, precipMm, isDay: dia ? 1 : 0, latitude: p.latitude, longitude: p.longitude, admin1: p.admin1 || "Minas Gerais", sunDate, sunriseMin, sunsetMin }));
+      localStorage.setItem(cacheKey, JSON.stringify({ t: Date.now(), txt, code: c, kind, cloudCover: nuvem, precipMm, isDay: dia ? 1 : 0, latitude: p.latitude, longitude: p.longitude, admin1: p.admin1 || "Minas Gerais", sunDate, sunriseMin, sunsetMin, fonte: wttr ? "wttr" : "open-meteo" }));
     } catch (e) {}
   }).catch(() => {
     terminar();
@@ -12066,7 +12134,7 @@ loadPortalWeather(window.__portalInitialCity || state.selectedCity);
    sozinho a cada 10 min e ao voltar pra tela, sem recarregar. */
 setInterval(function() {
   if (!document.hidden && window.loadPortalWeather) loadPortalWeather(state.selectedCity);
-}, 6e5);
+}, 3e5);
 document.addEventListener("visibilitychange", function() {
   if (!document.hidden && window.loadPortalWeather) loadPortalWeather(state.selectedCity);
 });
@@ -17379,7 +17447,7 @@ window.addEventListener("DOMContentLoaded", () => {
             window.portalRecarregarNovaVersao();
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js?v=38", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=40", { updateViaCache: "none" })
             .then(function (reg) {
               function buscarNova() { reg.update().catch(function () {}); }
               if (reg.waiting && navigator.serviceWorker.controller)
@@ -30451,8 +30519,8 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     function cacheFresco(cidade) {
       try {
         var nome = String(cidade).replace(/-MG$/, "").trim();
-        var c = JSON.parse(localStorage.getItem("PORTAL_WEATHER_V4_" + nome) || "null");
-        if (c && c.t && Date.now() - c.t < 45 * 60 * 1000 &&
+        var c = JSON.parse(localStorage.getItem("PORTAL_WEATHER_V5_" + nome) || "null");
+        if (c && c.t && Date.now() - c.t < 10 * 60 * 1000 &&
             (c.kind || c.code != null)) return c;
       } catch (e) {}
       return null;
@@ -32096,7 +32164,7 @@ html[data-theme="dark"] .portal-regra-check { border-color: #5A4030; }
     try {
       if ("serviceWorker" in navigator) {
         var registrar = function () {
-          navigator.serviceWorker.register("/sw.js?v=38", { updateViaCache: "none" })
+          navigator.serviceWorker.register("/sw.js?v=40", { updateViaCache: "none" })
             .then(function (reg) {
               if (reg.waiting && navigator.serviceWorker.controller)
                 reg.waiting.postMessage({ type: "PORTAL_SKIP_WAITING" });
@@ -43372,7 +43440,7 @@ html body main > section{
 (function () {
   if (window.__portalAppAtualizado27) return;
   window.__portalAppAtualizado27 = true;
-  var VERSAO = "39";
+  var VERSAO = "40";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
@@ -45410,7 +45478,7 @@ html body #portal-tela-propria form label { margin-bottom: 4px !important; }
 (function () {
   if (window.__portalAtualizacao29) return;
   window.__portalAtualizacao29 = true;
-  var VERSAO = "39";
+  var VERSAO = "40";
   try { document.documentElement.setAttribute("data-portal-versao", VERSAO); } catch (e) {}
   function digitando() {
     var el = document.activeElement;
